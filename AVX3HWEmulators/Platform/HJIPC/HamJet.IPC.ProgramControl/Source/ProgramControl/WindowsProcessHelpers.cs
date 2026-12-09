@@ -28,6 +28,12 @@ namespace HamJet.IPC.ProgramControl
 
         public static int DisablePowerThrottling( IntPtr? processHandleToDisable = null )
         {
+            if ( !OperatingSystem.IsWindows() )
+            {
+                // Power throttling is a Windows concept - there is nothing to disable elsewhere
+                return 0;
+            }
+
             var processInfoSize = Marshal.SizeOf<ProcessPowerThrottlingState>();
             var powerStateInfo = new ProcessPowerThrottlingState()
             {

@@ -1,7 +1,9 @@
 using System;
+using System.Buffers.Binary;
 using System.IO;
 using System.IO.Pipes;
 using System.Threading;
+using System.Threading.Tasks;
 
 using HamJet.Protocols.BaseProtocol;
 
@@ -43,6 +45,7 @@ namespace HamJet.IPC.NamedPipes
         }
 
         private uint _receiveBufferSize;
+        private readonly SemaphoreSlim _framedWriteLock = new SemaphoreSlim( 1, 1 );
 
         ///////////////////////////////////////////////////////////////////////
         // Events
@@ -125,6 +128,18 @@ namespace HamJet.IPC.NamedPipes
         ///////////////////////////////////////////////////////////////////////
         protected void BeginWrite( Data data )
         {
+            if ( PipeFraming.UseLengthPrefix )
+            {
+                _ = this.FramedWriteAsync( data.Buffer );
+                return;
+            }
+
+            if ( !this.IsConnected )
+            {
+                // Nothing to send to yet; avoids a first-chance InvalidOperationException on every write.
+                return;
+            }
+
             try
             {
                 this.Stream?.BeginWrite( data.Buffer, 0, data.Buffer.Length, this.EndWriteCallBack, data );
@@ -144,6 +159,12 @@ namespace HamJet.IPC.NamedPipes
         /// </summary>
         protected void BeginRead()
         {
+            if ( PipeFraming.UseLengthPrefix )
+            {
+                _ = this.FramedReadLoopAsync();
+                return;
+            }
+
             var data = new Data( _receiveBufferSize );
             try
             {
@@ -236,6 +257,123 @@ namespace HamJet.IPC.NamedPipes
             }
             catch ( InvalidOperationException )
             {
+            }
+        }
+
+        #endregion
+
+        #region length-prefixed framing (byte-mode pipes, i.e. non-Windows)
+
+        private async Task FramedWriteAsync( byte[] message )
+        {
+            var stream = this.Stream;
+            if ( stream == null )
+            {
+                return;
+            }
+
+            var frame = PipeFraming.Frame( message );
+
+            try
+            {
+                // Serialise writes so that frames are never interleaved on the wire
+                await _framedWriteLock.WaitAsync().ConfigureAwait( false );
+                try
+                {
+                    await stream.WriteAsync( frame, 0, frame.Length ).ConfigureAwait( false );
+                }
+                finally
+                {
+                    _framedWriteLock.Release();
+                }
+            }
+            // These exceptions probably indicate that the stream is closed or not connected.
+            // Ignore.
+            catch ( IOException )
+            {
+            }
+            catch ( InvalidOperationException )
+            {
+            }
+
+            this.WriteCompletedEvent?.Invoke( this, EventArgs.Empty );
+        }
+
+        private static async Task<bool> ReadExactAsync( PipeStream stream, byte[] buffer, int count )
+        {
+            int offset = 0;
+            while ( offset < count )
+            {
+                int read = await stream.ReadAsync( buffer, offset, count - offset ).ConfigureAwait( false );
+                if ( read <= 0 )
+                {
+                    return false;
+                }
+
+                offset += read;
+            }
+
+            return true;
+        }
+
+        private async Task FramedReadLoopAsync()
+        {
+            var stream = this.Stream;
+            if ( stream == null )
+            {
+                return;
+            }
+
+            var header = new byte[PipeFraming.HeaderSize];
+
+            try
+            {
+                while ( true )
+                {
+                    if ( !await ReadExactAsync( stream, header, header.Length ).ConfigureAwait( false ) )
+                    {
+                        break;
+                    }
+
+                    int length = BinaryPrimitives.ReadInt32LittleEndian( header );
+                    if ( ( length < 0 ) || ( length > PipeFraming.MaxFrameSize ) )
+                    {
+                        // Corrupt stream - we can't resynchronise, so treat as a disconnect
+                        break;
+                    }
+
+                    var payload = new byte[length];
+                    if ( ( length > 0 ) && !await ReadExactAsync( stream, payload, length ).ConfigureAwait( false ) )
+                    {
+                        break;
+                    }
+
+                    if ( !stream.IsConnected )
+                    {
+                        break;
+                    }
+
+                    // Consistent with message mode: messages are delivered in a buffer of the receive size,
+                    // and anything larger than that is dropped.
+                    if ( ( length > 0 ) && ( length <= _receiveBufferSize ) )
+                    {
+                        var buffer = new byte[_receiveBufferSize];
+                        Buffer.BlockCopy( payload, 0, buffer, 0, length );
+                        this.MessageReceivedEvent?.SignalEvent( this, new MessageReceivedEventArgs { Bytes = buffer } );
+                    }
+                }
+            }
+            catch ( IOException )
+            {
+            }
+            catch ( InvalidOperationException )
+            {
+            }
+
+            // If our Stream has been nulled out or replaced we've been Stopped, and shouldn't raise the event.
+            if ( ReferenceEquals( this.Stream, stream ) )
+            {
+                this.DisconnectedEvent?.SignalEvent( this, new ServerStreamEventArgs { StreamID = this.ID } );
             }
         }
 

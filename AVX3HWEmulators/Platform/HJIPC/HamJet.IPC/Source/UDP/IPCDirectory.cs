@@ -14,6 +14,11 @@ namespace HamJet.Services.IPC
         ///////////////////////////////////////////////////////////////////////
         public static int GetChannelCount()
         {
+            if ( !OperatingSystem.IsWindows() )
+            {
+                return 0;
+            }
+
             try
             {
                 return DllGetChannelCount();
@@ -28,6 +33,11 @@ namespace HamJet.Services.IPC
 
         public static string GetChannelName( int channelIndex )
         {
+            if ( !OperatingSystem.IsWindows() )
+            {
+                return string.Empty;
+            }
+
             StringBuilder channelName = new StringBuilder( 40 );
             DllGetChannelName( (ushort) channelIndex, channelName, channelName.Capacity );
 
@@ -37,6 +47,11 @@ namespace HamJet.Services.IPC
 
         public static ushort GetUDPPort( string channelName )
         {
+            if ( !OperatingSystem.IsWindows() )
+            {
+                throw new PlatformNotSupportedException( "UDP channels by name need the Windows IPC Directory; specify the UDP port explicitly instead." );
+            }
+
             ushort port = DllGetUDPPort( channelName );
             if ( port == 0 )
             {

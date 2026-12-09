@@ -14,6 +14,12 @@ namespace HJDataUtilities
         [SupportedOSPlatform( "windows" )]
         static Win32SystemEventMonitor()
         {
+            // SystemEvents is Windows-only, elsewhere the events simply never fire
+            if ( !OperatingSystem.IsWindows() )
+            {
+                return;
+            }
+
             SystemEvents.PowerModeChanged += OnPowerModeChanged;
             SystemEvents.SessionSwitch += OnSessionSwitched;
         }

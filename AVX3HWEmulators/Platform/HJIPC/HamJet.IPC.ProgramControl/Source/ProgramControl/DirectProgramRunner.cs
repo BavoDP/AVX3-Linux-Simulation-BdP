@@ -107,7 +107,7 @@ namespace HamJet.IPC.ProgramControl
                                    where process.ProcessName.Equals( processName, StringComparison.Ordinal )
                                    select process ).FirstOrDefault();
 
-            if ( runningProcess != null )
+            if ( ( runningProcess != null ) && OperatingSystem.IsWindows() )
             {
                 // Bring the other instance to the Foreground
                 ShowWindow( runningProcess.MainWindowHandle, SW_SHOWMAXIMIZED );
