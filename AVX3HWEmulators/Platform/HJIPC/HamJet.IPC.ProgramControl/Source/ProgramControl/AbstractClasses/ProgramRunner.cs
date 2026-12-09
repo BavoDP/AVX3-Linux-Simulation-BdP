@@ -139,7 +139,8 @@ namespace HamJet.IPC.ProgramControl
 
         public void Show()
         {
-            if ( _process != null )
+            // Window management is only available on Windows
+            if ( ( _process != null ) && OperatingSystem.IsWindows() )
             {
                 ShowWindowAsync( _process.MainWindowHandle, SW_SHOWNORMAL );
                 SetForegroundWindow( _process.MainWindowHandle );
@@ -150,7 +151,7 @@ namespace HamJet.IPC.ProgramControl
 
         public void Hide()
         {
-            if ( _process != null )
+            if ( ( _process != null ) && OperatingSystem.IsWindows() )
             {
                 ShowWindowAsync( _process.MainWindowHandle, SW_HIDE );
 
