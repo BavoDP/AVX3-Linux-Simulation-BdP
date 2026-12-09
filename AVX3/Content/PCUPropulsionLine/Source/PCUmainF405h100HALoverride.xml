@@ -1,0 +1,15 @@
+<HAL>
+    <!-- Override needed for CrossBus to change sendorder to Priority -->
+    <CAN name="SystemRing" port="CAN2" bitrate="250000" sendorder="Priority" queuedepth="24" description="Schematic name BUS_SYS"/>
+    <CAN name="PropulsionLine" port="CAN1" bitrate="250000" sendorder="Priority" queuedepth="24" description="Schematic name BUS_JET"/>
+
+    <!-- Add in CANOverNIL drivers -->
+    <CAN name="PeerMicroLinkTunnelA" port="PeerMicroLink" type="OverNIL" tunnel="TunnelA"/>
+    <CAN name="PeerMicroLinkTunnelB" port="PeerMicroLink" type="OverNIL" tunnel="TunnelB"/>
+    <CAN name="BackupMicroLink" port="BackupMicroLink" type="OverNIL"/>
+    <CAN name="LocalMicroLink" port="LocalMicroLink" type="OverNIL"/>
+
+    <NIL name="PeerMicroLink" port="PeerMicroLink" type="OverUSART"/>
+    <NIL name="BackupMicroLink" port="BackupMicroLink" type="OverUSART"/>
+    <NIL name="LocalMicroLink" port="LocalMicroLink" type="OverUSART"/>
+</HAL>

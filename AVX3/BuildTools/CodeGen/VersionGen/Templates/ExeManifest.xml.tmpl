@@ -1,0 +1,59 @@
+## Template for the exe manifest file
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+
+<% import sys %>\
+<% import os %>\
+<%
+    # Start with a pile of pre-processing to get things nicely arranged for easy use later...
+    doc = params['doc']
+    helpers = params['helpers']
+%>\
+
+<!--
+    ${doc.version.description}.
+
+    Automagically generated - Do not edit!
+
+   Generator:
+        ${helpers.standardise_gen_path(sys.argv[0])}
+    XML Model:
+       ${helpers.standardise_gen_path(params['model'].__file__)}
+    Generator Command Line:
+        ${' '.join(sys.argv[1:])}
+-->
+
+% if doc.version.versionInfo is not None:
+% if doc.version.group is not None:
+<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
+  <assemblyIdentity
+    version="${doc.version.group.MajorNum}.${doc.version.group.MinorNum}.0.${doc.version.group.PatchNum}"
+    processorArchitecture="*"
+    name="${doc.version.versionInfo.originalFileName.replace(".exe", "")}"
+    type="win32"
+  />
+  <description>${doc.version.versionInfo.productName}</description>
+  <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">
+    <security>
+      <requestedPrivileges>
+        <requestedExecutionLevel
+            level="asInvoker"
+            uiAccess="false">
+        </requestedExecutionLevel>
+      </requestedPrivileges>
+    </security>
+  </trustInfo>
+  <dependency>
+    <dependentAssembly>
+        <assemblyIdentity
+            type="win32"
+            name="Microsoft.Windows.Common-Controls"
+            version="6.0.0.0"
+            processorArchitecture="*"
+            publicKeyToken="6595b64144ccf1df"
+            language="*"
+        />
+    </dependentAssembly>
+  </dependency>
+</assembly>
+% endif
+% endif

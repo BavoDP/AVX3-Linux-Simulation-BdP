@@ -1,0 +1,567 @@
+## Template for the declarations of ParameterGroup/FormattedMessage structs in a Protocol.
+##
+## @file Protocol.cs.tmpl
+## @date 13/07/2015
+##
+<% import sys %>\
+<% import os %>\
+/// Packable struct declaration for ${params['doc'].codemodel.name}.
+///
+/// Automagically generated - Do not edit!
+///
+/// Generator:
+///     ${params['helpers'].standardise_gen_path(sys.argv[0])}
+/// XML Model:
+///     ${params['helpers'].standardise_gen_path(params['model'].__file__)}
+/// Generator Command Line:
+///     ${' '.join(sys.argv[1:])}
+///
+/// $generated
+///
+<%
+    doc = params['doc']
+    protocolprefix = doc.codemodel.codename + "."
+%>
+using System;
+
+using HamJet.Data.Utilities;
+using HamJet.Protocols.BaseProtocol;
+using System.Collections.Generic;
+using System.Linq;
+
+// Defines
+
+// Types
+namespace HamJet.Protocols.${doc.codemodel.codename}
+{
+% for pgn in doc.codemodel.pgns:
+    % if not pgn.isdummy:
+${writeParameterGroupDeclaration(pgn)}
+    % endif
+% endfor
+% for collection in sorted(doc.codemodel.collections, key=lambda x: x.first):
+    % for pgn in collection.pgns:
+        % if not pgn.isdummy:
+${writeParameterGroupDeclaration(pgn)}
+        % endif
+    % endfor
+% endfor
+
+% for msg in doc.codemodel.msgs:
+${writeFormattedMessageDeclaration(msg)}
+% endfor
+
+    public class ${doc.codemodel.codename}Map
+    {
+        private static List<(string PGName, PGNumber PGN, Type PGType, FieldMetadata[] FieldMetadata)> _lookup = new List<(string, PGNumber, Type, FieldMetadata[])>()
+        {
+% for collection in doc.codemodel.collections:
+    % for pg in collection.pgns:
+        % if not pg.isdummy:
+                ( "${pg.codename}", PGNumber.${pg.numbername}, typeof(${pg.codename}),  ${pg.codename}.FieldMetadata ),
+        % endif
+    % endfor
+% endfor
+        };
+
+        private static Dictionary<string, (string PGName, PGNumber PGN, Type PGType, FieldMetadata[] FieldMetadata)> _dictionaryPGName = _lookup.ToDictionary( e => e.PGName, e => e, StringComparer.OrdinalIgnoreCase );
+
+        private static Dictionary<PGNumber, (string PGName, PGNumber PGN, Type PGType, FieldMetadata[] FieldMetadata)> _dictionaryPGN = _lookup.ToDictionary( e => e.PGN, e => e);
+
+        // pgName is expected to have spaces removed.
+        // The lookup is also case insensitive.
+        public static FieldMetadata[] GetFieldMetaData( string pgName )
+        {
+            if ( _dictionaryPGName.TryGetValue( pgName, out var result ) )
+            {
+                return result.FieldMetadata;
+            }
+            return null;
+        }
+
+        public static PGNumber? GetPGN( string pgName )
+        {
+            if ( _dictionaryPGName.TryGetValue( pgName, out var result ) )
+            {
+                return result.PGN;
+            }
+            return null;
+        }
+
+        public static FieldMetadata[] GetFieldMetaData( PGNumber pgn )
+        {
+            if ( _dictionaryPGN.TryGetValue(pgn, out var result) )
+            {
+                return result.FieldMetadata;
+            }
+            return null;
+        }
+
+        public static string GetPGName( PGNumber pgn )
+        {
+            if ( _dictionaryPGN.TryGetValue( pgn, out var result ) )
+            {
+                return result.PGName;
+            }
+            return null;
+        }
+
+        public static (PGNumber PGN, uint FieldNo) GetPGAndFieldNo( string pgName, string fieldName )
+        {
+            if ( _dictionaryPGName.TryGetValue( pgName, out var result ) )
+            {
+                var field = result.FieldMetadata.FirstOrDefault( f => string.Equals( f.Name, fieldName, StringComparison.OrdinalIgnoreCase ) );
+
+                if ( field.Name != null )
+                {
+                    return (result.PGN, field.FieldNo);
+                }
+            }
+
+            // Failed
+            return default;
+        }
+
+        public static (Type PGType, FieldMetadata[] FieldMetadata) GetPGAndFieldMetadata( PGNumber pgn )
+        {
+            if ( _dictionaryPGN.TryGetValue( pgn, out var result ) )
+            {
+                return (result.PGType, result.FieldMetadata);
+            }
+            return default;
+        }
+    }
+}
+// namespace HamJet.Protocols.${doc.codemodel.codename}
+
+<%def name="writeParameterGroupDeclaration(pg)">
+% if pg.description:
+    //////////////////////////////////////////////////////////////////////////////
+    % for line in pg.description.splitlines():
+    //  ${line.strip()}
+    % endfor
+    //////////////////////////////////////////////////////////////////////////////
+% endif
+    public class ${pg.codename} : HamJet.Protocols.BaseProtocol.IParameterGroup
+    {
+        ${declareFields(pg)}
+        ${declareFieldBounds(pg)}
+        ${declareFieldMetadata(pg)}
+        ${createFieldMetadata(pg)}
+
+        /// Create a new, unfilled parameter group
+        public ${pg.codename}()
+        {
+            ${initArrays(pg)}\
+        }
+%if len(pg.fields) > 0:
+        /// Create a new parameter group filled with the given values
+        public ${pg.codename}(${pg.fieldsString["cs"]})
+        {
+            ${setFields(pg)}\
+        }
+% endif
+
+        public FieldMetadata[] ParameterGroupFieldMetadata => FieldMetadata;
+
+        public uint TimeStamp { get; set; } = 0;
+
+        ${writeToString(pg)}\
+        /// @return  The PGN for this parameter group.
+        ///
+        public uint PGN() { return (uint)PGNumber.${pg.numbername}; }
+
+        /// @return  The prority of this parameter group.
+        ///
+        public byte Priority() { return ${pg.priority}; }
+
+        /// @return  True if the parameter group should be sent using the
+        ///          NMEA2000 fast packet algorithm, False otherwise.
+        ///
+        public bool IsFastPacket() { return ${'true' if pg.isFastPacket else 'false'}; }
+        ${writeProtocolPacking(pg)}\
+        ${fieldValue(pg)}\
+        ${setFieldValue(pg)}\
+    };
+</%def>
+
+<%def name="writeFormattedMessageDeclaration(msg)">
+% if msg.description:
+    //////////////////////////////////////////////////////////////////////////////
+    % for line in msg.description.splitlines():
+    //  ${line.strip()}
+    % endfor
+    //////////////////////////////////////////////////////////////////////////////
+% endif
+    public class ${msg.codename} : HamJet.Protocols.BaseProtocol.FormattedMessage, IPackable
+    {
+        /// Fields
+        ${declareFields(msg)}
+        ${declareFieldBounds(msg)}
+
+        /// Create a new, unfilled formatted message
+        public ${msg.codename}() : base( ${msg.encodedsize}, MessageFormat.${msg.fmt})
+        {
+            ${initArrays(msg)}\
+        }
+
+        /// Create a new formatted message filled with the given values
+        public ${msg.codename}(${msg.fieldsString["cs"]}) : base( ${msg.encodedsize}, MessageFormat.${msg.fmt})
+        {
+            ${setFields(msg)}\
+        }
+        ${writeToString(msg)}\
+
+        ${writeProtocolPacking(msg)}\
+    };
+</%def>
+
+<%def name="declareFields(packet)">
+        // Fields
+    % for field in [f for f in packet.fields if not f.isSentNonArg and not f.isUnsentArg]:
+        % if field.fieldtype == "field" or field.fieldtype == "blob":
+            % if field.fixedValue["cs"] != "":
+        public ${field.csDatatype} ${field.codename} = ${field.fixedValue["cs"]};
+            % elif hasattr( field, "defaultValue" ) and field.defaultValue["cs"] != "":
+        public ${field.csDatatype} ${field.codename} = ${field.defaultValue["cs"]};
+            % else:
+        public ${field.csDatatype} ${field.codename} = new ${field.csDatatype}();
+            % endif
+        % elif field.fieldtype == "array":
+            % if field.fixedValue["cs"] != "":
+        public ${field.csDatatype} ${field.codename} = new ${field.csDatatype[0:-2]}[${field.count}] ${field.fixedValue["cs"]};
+            % elif hasattr( field, "defaultValue" ) and field.defaultValue["cs"] != "":
+        public ${field.csDatatype} ${field.codename} = new ${field.csDatatype[0:-2]}[${field.count}] ${field.defaultValue["cs"]};
+            % else:
+        public ${field.csDatatype} ${field.codename} = new ${field.csDatatype[0:-2]}[${field.count}] ;
+            % endif
+        % endif
+    % endfor
+</%def>
+
+<%def name="declareFieldBounds(packet)">
+        // Field Bounds
+    % for field in [f for f in packet.fields if not f.isSentNonArg and not f.isUnsentArg]:
+        % if field.fieldtype == "blob":
+            % if hasattr(field, 'capacity') and field.capacity != None:
+        public const uint ${field.codename}Capacity = ${field.capacity};
+            % endif
+        % endif
+    % endfor
+</%def>
+
+<%def name="declareFieldMetadata(packet)">
+        // Field Metadata
+    % for field in [f for f in packet.fields if not f.isSentNonArg and not f.isUnsentArg]:
+        public static FieldMetadata ${field.codename}Metadata = new FieldMetadata(nameof(${field.codename}), ${field.fieldno}, ${field.count}, ${field.width}, typeof(${field.csDatatype}));
+    % endfor
+</%def>
+
+
+<%def name="createFieldMetadata(packet)">
+        public static FieldMetadata[] FieldMetadata = new FieldMetadata[]
+        {
+        % for field in [f for f in packet.fields if not f.isSentNonArg and not f.isUnsentArg]:
+            ${field.codename}Metadata,
+        % endfor
+        };
+</%def>
+
+<%def name="fieldValue(packet)">
+        public object FieldValue( string fieldName )
+        {
+            object value = null;
+            switch( fieldName )
+            {
+            % for i, field in enumerate([f for f in packet.fields if not f.isSentNonArg and not f.isUnsentArg]):
+                case nameof(this.${field.codename}):
+                    value = this.${field.codename};
+                    break;
+            % endfor
+                default:
+                    // Leave at null
+                    break;
+            }
+            return value;
+        }
+</%def>
+
+<%def name="setFieldValue(packet)">
+        public void SetFieldValue( byte fieldNo, object value, int arrayIndex = -1 )
+        {
+            switch ( fieldNo )
+            {
+            % for i, field in enumerate([f for f in packet.fields if not f.isSentNonArg and not f.isUnsentArg]):
+                case ${field.fieldno}:
+                % if field.fieldtype == "field":
+                    this.${field.codename} = (${field.csDatatype})value;
+                    System.Diagnostics.Debug.Assert( arrayIndex == -1, "Cannot specify arrayIndex for a field" );
+                % elif field.fieldtype == "array":
+                    this.${field.codename}[arrayIndex] = (${field.csDatatype[:-2]})value;
+                % elif field.fieldtype == "blob":
+                    // setFieldValue for blobs (${field.codename}) not implemented
+                % else:
+                    ouchThisIsNotSupported2;
+                % endif
+                    break;
+            % endfor
+                default:
+                    break;
+            }
+        }
+</%def>
+
+<%def name="initArrays(packet)">
+    % for field in [f for f in packet.fields if f.fieldtype=="array" and not f.isSentNonArg and not f.isUnsentArg]:
+        for (uint i=0; i< ${field.count}; i++)
+        {
+            ${field.codename}[i] = new ${field.csDatatype[:-2]}();
+        }
+    % endfor
+</%def>
+
+<%def name="setFields(packet)">
+% if (len([f for f in packet.fields if not f.isSentNonArg and not f.isUnsentArg and f.fieldtype == "array" and f.fixedValue["cs"] == ""]) > 0):
+            uint toCopy;
+% endif
+% for field in [f for f in packet.fields if (not f.isSentNonArg) and (not f.isUnsentArg) and f.fixedValue["cs"] == ""]:
+    % if field.fieldtype == "field" or field.fieldtype == "blob":
+            this.${field.codename} = ${field.instancename};
+    % elif field.fieldtype == "array":
+            toCopy = num${field.codename};
+            if (num${field.codename} > ${field.count})
+            {
+                toCopy = ${field.count};
+            }
+            for (uint i = 0; i < toCopy; i++)
+            {
+                this.${field.codename}[i] = ${field.instancename}[i];
+            }
+% endif
+% endfor
+</%def>
+
+<%def name="writeToString(packet)">
+    <%
+        fieldStrings = []
+        fields = [f for f in packet.fields if not f.isUnsentArg and not f.isSentNonArg]
+        for n, field in enumerate(fields):
+            if field.fieldtype=="array":
+                valstring = ' + '.join(['"["+{}[{}].ToString()+"]"'.format(field.codename, i) for i in range(field.count)])
+            elif field.fieldtype=="blob":
+                valstring = f'HamJet.Data.Utilities.DataHelpers.DataToString({field.codename}.Data())'
+            else:
+                valstring = '{}.ToString()'.format(field.codename)
+            fieldStrings.append('"{}=" + {}'.format(field.codename, valstring))
+            if n < (len(fields) - 1):
+                fieldStrings.append(" + \" \" +")
+    %>
+        /// Override of the ToString method
+        ///
+        /// @return  A string containing the fields of this class in a format suitable for output.
+        ///
+        public override string ToString()
+        {    return (
+            % if len(packet.fields) > 0:
+                % for fieldString in fieldStrings:
+                    ${fieldString}
+                % endfor
+            % else:
+             ""
+            % endif
+                    );
+        }
+</%def>
+
+<%def name="writeProtocolPacking(packet)">
+
+        /// @return  The total encoded size of this packet in bytes.
+        ///
+        public uint EncodedSize() { return (${packet.encodedsize}${packet.blobSizeString.replace("->", ".")}); }
+
+        /// Pack the fields into bytes and store in the buffer.
+        ///
+        /// @param into            The byte array to pack the fields into.
+        ///
+        /// @return  The number of bytes encoded into the buffer.
+        ///
+        public uint PackIntoBytes( byte[] into )
+        {
+            return this.Pack( new Packer(into) );
+        }
+
+        public uint Pack( IPacker packer )
+        {
+            if ( packer.Capacity() >= this.EncodedSize() )
+            {
+<% index = 0 %>\
+    %for field in [f for f in packet.fields if not f.isUnsentArg or f.fieldtype == 'extension']:
+        %if field.fieldtype == "field":
+${PackStandardField(field)}\
+<% index += field.width %>\
+        %elif field.fieldtype == "array":
+${PackArray(field)}\
+<% index += ( field.width * field.count ) %>\
+        %elif field.fieldtype == "fill":
+${PackFill(field)}\
+<% index += field.width %>\
+        %elif field.fieldtype == "blob":
+${PackBlob(field)}\
+## index is not updated as Blob are always assumed to byte aligned.
+        % elif field.fieldtype == "extension":
+
+                //
+                // Extension. ${field.comment}
+        %else:
+                // WARNING: Unrecognised fieldtype specified for field ${field.name}
+        %endif
+    %endfor
+                ## Static assertion for C#??
+                %if ( ( index % 8 ) != 0 ):
+                #error ${packet.codename} must be byte aligned
+                %endif
+                // Pack any dead space with '1's (as per general CAN and NMEA2000 guidelines)
+                // This won't add anything if we are already byte-aligned...
+                packer.SkipToBoundary();
+
+                return packer.Size();
+            }
+            else
+            {
+                return 0;
+            }
+        }
+
+        /// @see IPackable.UnpackFromBytes
+        ///
+        public void UnpackFromBytes( byte[] bytes )
+        {
+            this.Unpack( new Unpacker( bytes ) );
+        }
+
+        public bool Unpack( IUnpacker unpacker )
+        {
+            int bufferLength = unpacker.Remaining();
+    % if packet.validEncodedSizes[0] != 0:
+            if ( bufferLength < ${packet.validEncodedSizes[0]} )
+            {
+                // Fail - message too small!
+                return false;
+            }
+    % endif
+    % if packet.sizeZeroBlob != None:
+            // Figure out size of the blob and allocate some memory for it
+            // The byte[] will be uninitialised, but we are about to fill it
+            uint blobSize = (uint) unpacker.Remaining() - this.EncodedSize();
+            ${packet.sizeZeroBlob.codename}.Allocate( blobSize );
+    % endif
+<%  validSizeIndex = 1 %>\
+## Extension marker field is included in the for loop.
+    % for field in [f for f in packet.fields if not f.isUnsentArg or f.fieldtype == 'extension']:
+        % if field.fieldtype == "field":
+${UnpackStandardField(field)}\
+        % elif field.fieldtype == "array":
+${UnpackArray(field)}\
+        % elif field.fieldtype == "fill":
+${UnpackFill(field)}\
+        % elif field.fieldtype == "blob":
+${UnpackBlob(field)}\
+        % elif field.fieldtype == "extension":
+
+            if ( bufferLength < ${packet.validEncodedSizes[validSizeIndex]} )
+            {
+                // We're awl dun here...
+                return true;
+            }
+
+            // Extension. ${field.comment}
+            //
+<% validSizeIndex += 1 %>\
+        % else:
+            // WARNING: Unrecognised fieldtype specified for field ${field.name}
+        % endif
+    % endfor
+            return true;
+        }
+</%def>
+
+<%
+#       Functions for packing and unpacking different kinds of fields:
+#       Note these should all be indented to:
+#               |here for Packers
+#           |here for Unpackers
+%>
+
+<%def name="PackStandardField(field)">
+% if field.kind == "native":
+                ${field.codename}.PackInto( ${field.width}, packer );
+% else:
+                ${field.codename}.PackInto( packer );
+% endif
+</%def>
+
+<%def name="UnpackStandardField(field)">
+% if field.kind == "native":
+            ${field.codename}.UnpackFrom( ${field.width}, unpacker );
+% else:
+            ${field.codename}.UnpackFrom( unpacker );
+% endif
+</%def>
+
+<%def name="PackArray(field)">
+                for (uint i = 0; i < ${field.count}; i++)
+                {
+% if field.kind == "native":
+                    ${field.codename}[i].PackInto( ${field.width}, packer );
+% else:
+                    ${field.codename}[i].PackInto( packer );
+% endif
+                }
+</%def>
+
+<%def name="UnpackArray(field)">
+            for (uint i = 0; i < ${field.count}; i++)
+            {
+% if field.kind == "native":
+                ${field.codename}[i].UnpackFrom( ${field.width}, unpacker );
+% else:
+                ${field.codename}[i].UnpackFrom( unpacker );
+% endif
+            }
+</%def>
+
+<%def name="PackFill(field)">
+                // ${field.width} bit fill
+% if doc.codemodel.fill == 0:
+    % if field.width <= 32:
+                packer.Add( 0, ${field.width} );
+    % else:
+                packer.AddULong( 0, ${field.width} );
+    % endif
+% else:
+    % if field.width <= 32:
+                packer.Add( 0xFFFFFFFFu, ${field.width} );
+    % else:
+                packer.AddULong( 0xFFFFFFFFFFFFFFFFuL, ${field.width} );
+    % endif
+% endif
+</%def>
+
+<%def name="UnpackFill(field)">
+            // ${field.width} bit fill
+            unpacker.Skip(${field.width});
+</%def>
+
+<%def name="PackBlob(field)">
+                for (uint i = 0; i < ${field.codename}.Count(); i++)
+                {
+                    packer.Add(${field.codename}.Byte(i), ${field.width});
+                }
+</%def>
+
+<%def name="UnpackBlob(field)">
+            for (uint i = 0; i < ${field.codename}.Count(); i++)
+            {
+                ${field.codename}.SetByte(i, (byte)unpacker.Get(${field.width}));
+            }
+</%def>

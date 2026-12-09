@@ -1,0 +1,50 @@
+## Template for the SounderNotificationDatabase C++ implementation.
+##
+## @file SounderNotificationDatabase.cpp.tmpl
+## @date 03/07/2019
+##
+<% import sys %>\
+<% import os %>\
+/// A Database of Sounder Notification Data. This just uses the base NotificationData.
+///
+/// Automagically generated - Do not edit!
+///
+/// Generator:
+///     ${params['helpers'].standardise_gen_path(sys.argv[0])}
+/// XML Model:
+///     ${params['helpers'].standardise_gen_path(params['model'].__file__)}
+/// Generator Command Line:
+///     ${' '.join(sys.argv[1:])}
+///
+
+<%
+    doc = params['doc']
+    sections = doc.database.sections
+%>
+
+// Includes
+#include "SounderNotificationDatabase.h"
+#include "HamRTime/Diagnostics/Debug.h"
+
+using namespace AVX3;
+using namespace HamJet::Types::AVX3Types;
+
+
+// This pointer will be populated on construction
+NotificationData* SounderNotificationDatabase::_punknownNotification = nullptr;
+
+NotificationData SounderNotificationDatabase::_notifications[NotificationDatabase::NotificationCount] =
+{
+    
+% for section in sections:
+    // ${section.name} Notifications:
+%   for notification in section.notifications:
+    {
+NotificationID::${notification.codename},
+NotificationData::NotificationLevel::${notification.data.level},
+NotificationData::NotificationPriority::${notification.data.priority},
+NotificationSound::${notification.data.sound}
+    },
+%   endfor
+% endfor
+};

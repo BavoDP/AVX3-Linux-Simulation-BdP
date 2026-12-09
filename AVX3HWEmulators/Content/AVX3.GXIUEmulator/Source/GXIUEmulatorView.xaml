@@ -1,0 +1,130 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:gxiuEmulator="clr-namespace:AVX3.GXIUEmulator.ViewModel;assembly=AVX3.GXIUEmulator.ViewModel">
+
+
+    <DataTemplate x:Key="XCIUInterfaceView">
+        <TextBlock HorizontalAlignment="Center"  Text="This is an XCIU!" />
+        <!--PENDING: Build XCIU interface-->
+    </DataTemplate>
+
+    <DataTemplate x:Key="VDRIUInterfaceView">
+        <StackPanel Orientation ="Vertical">
+            <ContentControl Margin="4"
+                            Content="{Binding Path=SerialPort1}"
+                            ContentTemplate="{StaticResource COMLink}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Stretch"
+                            />
+            <ContentControl Margin="4"
+                            Content="{Binding Path=SerialPort2}"
+                            ContentTemplate="{StaticResource COMLink}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Stretch"
+                            />
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="GXIUEmulatorView">
+        <Grid Background="DimGray">
+            <TabControl TabStripPlacement="Bottom" >
+                <!--<TabItem Header="GXIUmain A">-->
+                <TabItem>
+                    <TabItem.Header>
+                        <TextBlock Text="{Binding Path=ExternalUnitType, StringFormat='{}{0}main A'}" />
+                    </TabItem.Header>
+                    <!-- MainA Micro -->
+                    <Border Margin="1" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                        <ContentControl Margin="4"
+                                Content="{Binding Path=MainAMicroAndInterfaces}"
+                                ContentTemplate="{StaticResource MicroAndInterfacesView}"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                />
+                    </Border>
+                </TabItem>
+                <TabItem>
+                    <TabItem.Header>
+                        <TextBlock Text="{Binding Path=ExternalUnitType, StringFormat='{}{0}main B'}" />
+                    </TabItem.Header>
+                    <!-- MainB Micro -->
+                    <Border Margin="1" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                        <ContentControl Margin="4"
+                                Content="{Binding Path=MainBMicroAndInterfaces}"
+                                ContentTemplate="{StaticResource MicroAndInterfacesView}"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                />
+                    </Border>
+                </TabItem>
+                <TabItem>
+                    <TabItem.Header>
+                        <TextBlock Text="{Binding Path=ExternalUnitType, StringFormat='{}{0}xi'}" />
+                    </TabItem.Header>
+                    <!-- XI Micro -->
+                    <Border Margin="1" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                        <ContentControl Margin="4"
+                                Content="{Binding Path=XIMicroAndInterfaces}"
+                                ContentTemplate="{StaticResource MicroAndInterfacesView}"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                />
+                    </Border>
+                </TabItem>
+                <TabItem Header="Links">
+                    <Border Margin="1" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <!-- Main A <-> Main B USART Link Counters -->
+                            <Border Grid.Row="0" BorderBrush="Black" Margin="1" BorderThickness="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                                <ContentControl Margin="3"
+                                Content="{Binding Path=MainAMainBUSARTLink }"
+                                ContentTemplate="{StaticResource BridgingCounter}"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Top"
+                                />
+                            </Border>
+                            <!-- Main A <-> XI USART Link Counters -->
+                            <Border Grid.Row="1" BorderBrush="Black" Margin="1" BorderThickness="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                                <ContentControl Margin="3"
+                                Content="{Binding Path=XIMainAUSARTLink }"
+                                ContentTemplate="{StaticResource BridgingCounter}"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Top"
+                                />
+                            </Border>
+                            <!-- Main B <-> XI USART Link Counters -->
+                            <Border Grid.Row="2" BorderBrush="Black" Margin="1" BorderThickness="1"
+                                HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                                <ContentControl Margin="3"
+                                Content="{Binding Path=XIMainBUSARTLink }"
+                                ContentTemplate="{StaticResource BridgingCounter}"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Top"
+                                />
+                            </Border>
+                        </Grid>
+                    </Border>
+                </TabItem>
+                <TabItem Header="Interface">
+                    <Border Margin="1" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                        <ContentControl Content="{Binding Path=GXIUInterface}">
+                            <ContentControl.Resources>
+
+                                <DataTemplate DataType="{x:Type gxiuEmulator:VDRIUInterfaceViewModel}">
+                                    <ContentControl Content="{Binding}" ContentTemplate="{StaticResource VDRIUInterfaceView}" />
+                                </DataTemplate>
+
+                            </ContentControl.Resources>
+                        </ContentControl>
+                    </Border>
+                </TabItem>
+            </TabControl>
+        </Grid>
+    </DataTemplate>
+
+</ResourceDictionary>

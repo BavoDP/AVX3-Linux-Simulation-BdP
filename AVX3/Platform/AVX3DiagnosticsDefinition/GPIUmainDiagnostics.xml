@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<diagnostics name="GPIUmain" description="Diagnostic definitions for node apps running on GPIUmain hardware">
+
+    <collection name="Power">
+        <item code="Power Input 48V" kind="level" type="HJTypes::Voltage" doBackgroundRetrieval="true" priority="1">
+            <location>AVX3::GPIUmainPowerMonitor::Power48VDiagnostic()</location>
+        </item>
+        <item code="Power Internal 5V" kind="level" type="HJTypes::Voltage" doBackgroundRetrieval="true" priority="1">
+            <location>AVX3::GPIUmainPowerMonitor::Power5VDiagnostic()</location>
+        </item>
+        <item code="Power Internal 3V3" kind="level" type="HJTypes::Voltage" doBackgroundRetrieval="true" priority="1">
+            <location>AVX3::GPIUmainPowerMonitor::Power3V3Diagnostic()</location>
+        </item>
+        <item code="Power Internal 3V3M" kind="level" type="HJTypes::Voltage" doBackgroundRetrieval="true" priority="1">
+            <location>AVX3::GPIUmainPowerMonitor::Power3V3MDiagnostic()</location>
+        </item>
+        <item code="Power Analogue 5V A" kind="level" type="HJTypes::Voltage" doBackgroundRetrieval="true" priority="1">
+            <location>AVX3::GPIUmainPowerMonitor::Power5VIADiagnostic()</location>
+        </item>
+        <item code="Power Analogue 14V7 A" kind="level" type="HJTypes::Voltage" doBackgroundRetrieval="true" priority="1">
+            <location>AVX3::GPIUmainPowerMonitor::Power14V7IADiagnostic()</location>
+        </item>
+        <item code="Power Analogue VREF A" kind="level" type="HJTypes::Voltage" doBackgroundRetrieval="true" priority="1">
+            <location>AVX3::GPIUmainPowerMonitor::PowerVREFIADiagnostic()</location>
+        </item>
+        <item code="Power Analogue 5V B" kind="level" type="HJTypes::Voltage" doBackgroundRetrieval="true" priority="1">
+            <location>AVX3::GPIUmainPowerMonitor::Power5VIBDiagnostic()</location>
+        </item>
+        <item code="Power Analogue 14V7 B" kind="level" type="HJTypes::Voltage" doBackgroundRetrieval="true" priority="1">
+            <location>AVX3::GPIUmainPowerMonitor::Power14V7IBDiagnostic()</location>
+        </item>
+        <item code="Power Analogue VREF B" kind="level" type="HJTypes::Voltage" doBackgroundRetrieval="true" priority="1">
+            <location>AVX3::GPIUmainPowerMonitor::PowerVREFIBDiagnostic()</location>
+        </item>
+    </collection>
+
+    <collection name="ADC Port">
+        <content template="ADC Port" codePrefix="ADC1" labelPrefix="ADC1 ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCPortDiagnostics(HamJet::Drivers::HWMap::ADCPort::ADC1).</locationPrefix>
+        </content>
+
+        <content template="ADC Port" codePrefix="AIO_A_ADC" labelPrefix="AIO-A ADC ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCPortDiagnostics(HamJet::Drivers::HWMap::ADCPort::AIO_A_ADC).</locationPrefix>
+        </content>
+        <content template="ADC Port" codePrefix="AIO_B_ADC" labelPrefix="AIO-B ADC ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCPortDiagnostics(HamJet::Drivers::HWMap::ADCPort::AIO_B_ADC).</locationPrefix>
+        </content>
+    </collection>
+
+    <collection name="ADC Channel">
+        <content template="ADC Channel" codePrefix="ADC1_VTS" labelPrefix="1_VTS ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCChannelDiagnostics(HamJet::Drivers::HWMap::ADCChannel::ADC1_VTS).</locationPrefix>
+        </content>
+        <content template="ADC Channel" codePrefix="ADC1_VREFINT" labelPrefix="1_VREFINT ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCChannelDiagnostics(HamJet::Drivers::HWMap::ADCChannel::ADC1_VREFINT).</locationPrefix>
+        </content>
+        <content template="ADC Channel" codePrefix="ADCMON_48V" labelPrefix="MON_48V ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCChannelDiagnostics(HamJet::Drivers::HWMap::ADCChannel::ADCMON_48V).</locationPrefix>
+        </content>
+        <content template="ADC Channel" codePrefix="ADCMON_5V" labelPrefix="MON_5V ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCChannelDiagnostics(HamJet::Drivers::HWMap::ADCChannel::ADCMON_5V).</locationPrefix>
+        </content>
+        <content template="ADC Channel" codePrefix="ADCMON_3V3_M" labelPrefix="MON_3V3_M ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCChannelDiagnostics(HamJet::Drivers::HWMap::ADCChannel::ADCMON_3V3_M).</locationPrefix>
+        </content>
+
+        <content template="ADC Channel" codePrefix="ADCAIO_A_MON_REF" labelPrefix="AIO-A MON_REF ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCChannelDiagnostics(HamJet::Drivers::HWMap::ADCChannel::ADCAIO_A_MON_REF).</locationPrefix>
+        </content>
+        <content template="ADC Channel" codePrefix="ADCAIO_A_MON_14V7" labelPrefix="AIO-A MON_14V7 ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCChannelDiagnostics(HamJet::Drivers::HWMap::ADCChannel::ADCAIO_A_MON_14V7).</locationPrefix>
+        </content>
+        <content template="ADC Channel" codePrefix="ADCAIO_A_MON_5V" labelPrefix="AIO-A MON_5V ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCChannelDiagnostics(HamJet::Drivers::HWMap::ADCChannel::ADCAIO_A_MON_5V).</locationPrefix>
+        </content>
+        <content template="ADC Channel" codePrefix="ADCAIO_A_MON_OUT_L" labelPrefix="AIO-A MON_OUT_L ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCChannelDiagnostics(HamJet::Drivers::HWMap::ADCChannel::ADCAIO_A_MON_OUT_L).</locationPrefix>
+        </content>
+        <content template="ADC Channel" codePrefix="ADCAIO_A_MON_OUT_H" labelPrefix="AIO-A MON_OUT_H ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCChannelDiagnostics(HamJet::Drivers::HWMap::ADCChannel::ADCAIO_A_MON_OUT_H).</locationPrefix>
+        </content>
+        <content template="ADC Channel" codePrefix="ADCAIO_A_MON_IN1" labelPrefix="AIO-A MON_IN1 ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCChannelDiagnostics(HamJet::Drivers::HWMap::ADCChannel::ADCAIO_A_MON_IN1).</locationPrefix>
+        </content>
+        <content template="ADC Channel" codePrefix="ADCAIO_A_MON_IN2" labelPrefix="AIO-A MON_IN2 ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCChannelDiagnostics(HamJet::Drivers::HWMap::ADCChannel::ADCAIO_A_MON_IN2).</locationPrefix>
+        </content>
+
+        <content template="ADC Channel" codePrefix="ADCAIO_B_MON_REF" labelPrefix="AIO-B MON_REF ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCChannelDiagnostics(HamJet::Drivers::HWMap::ADCChannel::ADCAIO_B_MON_REF).</locationPrefix>
+        </content>
+        <content template="ADC Channel" codePrefix="ADCAIO_B_MON_14V7" labelPrefix="AIO-B MON_14V7 ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCChannelDiagnostics(HamJet::Drivers::HWMap::ADCChannel::ADCAIO_B_MON_14V7).</locationPrefix>
+        </content>
+        <content template="ADC Channel" codePrefix="ADCAIO_B_MON_5V" labelPrefix="AIO-B MON_5V ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCChannelDiagnostics(HamJet::Drivers::HWMap::ADCChannel::ADCAIO_B_MON_5V).</locationPrefix>
+        </content>
+        <content template="ADC Channel" codePrefix="ADCAIO_B_MON_OUT_L" labelPrefix="AIO-B MON_OUT_L ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCChannelDiagnostics(HamJet::Drivers::HWMap::ADCChannel::ADCAIO_B_MON_OUT_L).</locationPrefix>
+        </content>
+        <content template="ADC Channel" codePrefix="ADCAIO_B_MON_OUT_H" labelPrefix="AIO-B MON_OUT_H ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCChannelDiagnostics(HamJet::Drivers::HWMap::ADCChannel::ADCAIO_B_MON_OUT_H).</locationPrefix>
+        </content>
+        <content template="ADC Channel" codePrefix="ADCAIO_B_MON_IN1" labelPrefix="AIO-B MON_IN1 ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCChannelDiagnostics(HamJet::Drivers::HWMap::ADCChannel::ADCAIO_B_MON_IN1).</locationPrefix>
+        </content>
+        <content template="ADC Channel" codePrefix="ADCAIO_B_MON_IN2" labelPrefix="AIO-B MON_IN2 ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCChannelDiagnostics(HamJet::Drivers::HWMap::ADCChannel::ADCAIO_B_MON_IN2).</locationPrefix>
+        </content>
+    </collection>
+
+</diagnostics>

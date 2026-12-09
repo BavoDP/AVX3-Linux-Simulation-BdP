@@ -1,0 +1,46 @@
+<!DOCTYPE CrossStudio_Project_File>
+<solution Name="HJDataLinkComms-ARMv7EM" target="8" version="2">
+  <project Name="HJDataLinkComms-ARMv7EM">
+    <configuration
+      Name="Common"
+      Platform="ARM"
+      arm_architecture="v7EM"
+      arm_core_type="Cortex-M4"
+      arm_instruction_set="Thumb"
+      arm_library_instruction_set="Thumb"
+      c_enforce_ansi_checking="Yes"
+      c_additional_options="-Wshadow"
+      c_preprocessor_definitions="TOOLCHAIN_RCWARM_$(StudioMajorVersion)_$(StudioMinorVersion)"
+      c_user_include_directories="Interface"
+      gcc_c_language_standard="c11"
+      gcc_cplusplus_language_standard="c++20"
+      hidden="Yes"
+      project_type="Library" project_dependencies="HJProtocol-ARMv7EM-Prebuild(HJProtocol-ARMv7EM);ISO11783Protocol-ARMv7EM-Prebuild(ISO11783Protocol-ARMv7EM)"/>
+    <folder Name="Source Files">
+      <configuration Name="Common" filter="c;cpp;cxx;cc;h;s;asm;inc" />
+      <file file_name="Source/BusBridge.cpp" />
+      <file file_name="Source/BusPort.cpp" />
+      <file file_name="Source/MonitoringBusBridge.cpp" />
+      <file file_name="Source/AddressRecorder.cpp" />
+      <file file_name="Source/NodeMonitor.cpp" />
+      <file file_name="Source/GuardedBusPort.cpp" />
+    </folder>
+    <folder Name="Interface">
+      <file file_name="Interface/HJDataLinkComms/BusBridge.h" />
+      <file file_name="Interface/HJDataLinkComms/CANFrameBuffer.h" />
+      <file file_name="Interface/HJDataLinkComms/ICANFrameBufferPort.h" />
+      <file file_name="Interface/HJDataLinkComms/BusPort.h" />
+      <file file_name="Interface/HJDataLinkComms/MonitoringBusBridge.h" />
+      <file file_name="Interface/HJDataLinkComms/AddressRecorder.h" />
+      <file file_name="Interface/HJDataLinkComms/NodeMonitor.h" />
+      <file file_name="Interface/HJDataLinkComms/GuardedBusPort.h" />
+      <file file_name="Interface/HJDataLinkComms/DatablockBuffer.h" />
+      <file file_name="Interface/HJDataLinkComms/CANFramePool.h" />
+      <file file_name="Interface/HJDataLinkComms/DatablockPool.h" />
+    </folder>
+  </project>
+  <configuration
+    Name="Project"
+    c_preprocessor_definitions="__THUMB"
+    hidden="Yes" />
+</solution>

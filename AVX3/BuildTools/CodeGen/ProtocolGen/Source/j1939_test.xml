@@ -1,0 +1,37 @@
+<protocol name="ISO11783" version="0.0"> 
+        <pgn name="Address Claimed" acronym="AC" rate="0">
+            <description>Notifies the other nodes which NAME has
+            claimed an address.  Used for self-configuring nodes.
+            </description>
+            <field name="Manufacturer Code" type="ManufacturerCode">
+                <description>The Manufacturer Code and Identity Number in 32 bits</description>
+            </field>
+            <field name="Identity Number" type="IdentityNumber">
+                <description>The Manufacturer Code and Identity Number in 32 bits</description>
+            </field>
+            <field name="ECU Instance" type="ECUInstance">
+                <description>ECU Instance</description>
+            </field>
+            <field name="Function Instance" type="FunctionInstance">
+                <description>Function Instance</description>
+            </field>
+            <field name="Function" type="Function">
+                <description>Function</description>
+            </field>
+            <boolean name="Reserved">
+                <description>Reserved for future definition by ISO</description>
+            </boolean>
+            <field name="Device Class" type="DeviceClass"> 
+                <description>Device Class (formerly Vehicle System)</description>
+            </field>
+            <field name="Device Class Instance" type="DeviceClassInstance">
+                <description>Device Class Instance (formerly Vehicle System Instance)</description>
+            </field>
+            <field name="Industry Group" type="IndustryGroup">
+                <description>Part of the NAME field.</description>
+            </field>
+            <boolean name="Arbitrary Address Capable">
+                <description>Indicates whether an ECU is self-configurable(1) or not(0)</description>
+            </boolean>
+        </pgn>
+</protocol>

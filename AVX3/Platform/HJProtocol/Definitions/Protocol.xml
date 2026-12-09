@@ -1,0 +1,404 @@
+<?xml version="1.0" encoding="utf-8"?>
+<protocol xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+          xsi:schemaLocation="http://hamctl/svn/Software/Applications/BuildTools/CodeGeneration/trunk/Content/CodeGen/ProtocolGen/Schema/Protocol.xsd
+          file:..\..\..\BuildTools\CodeGen\ProtocolGen\Schema\Protocol.xsd"
+          name="HJ Protocol" version="0.0">
+    <!-- NOTE: Due to a previous bug in our code, some messages in this Protocol may require 'filling' to the next byte boundary before extending.
+         See Ticket #7700. Basically, since every CAN message payload is a whole number of bytes, 'defaultValue' will only work properly for
+         extensions that start on a byte boundary. Any extensions that do not cross a byte boundary will not be seen as a different size message.
+         Previous code was not initialising this empty space at the end of the payload to anything specific. Testing has suggested it is always '0',
+         but this should not be counted on. The correct thing to do according to CAN and NMEA2000 is to fill with '1's - which is exactly why we
+         assign the 'Not Fitted' value to all '1's...
+         Code has now been changed to do this (by adding a `SkipToBoundary()` at the end of every `PackIntoBytes()`).
+         You should consider 'filling' to the next byte boundary before extending (and adding a 'defaultValue') when:
+          - The existing message is not a whole number of bytes (this will be marked with a comment)
+          - AND the message is also used outside of the AVX System (by Field Support, Tools, etc)
+          - AND the external users are expected to distinguish between multiple versions of the Protocol and handle them without error
+    -->
+    <collection name="Diagnostics" first="65488" last="65503" priority="6">
+        <description>Messages used for diagnostic and system query purposes (0xFFD0 - 0xFFDF)</description>
+
+        <pgn name="Value Diagnostic">
+            <description>
+                A simple Diagnostic that only reports the immediate value and it's status.
+                NOTE: MUST be limited to 7 bytes length to fit in a 'Destination Addressable Single Frame'.
+            </description>
+            <field name="Diagnostic" type="Diagnostic Code" isParameterPair="true">
+                <description>Number identifying the particular Diagnostic. Note that this may be
+                from a System-specific protocol (e.g. AVX3Types::DiagnosticCode).</description>
+            </field>
+            <untypedfield name="Reading" width="32">
+                <description>
+                    The current value right at this moment. The actual 'Type' of this reading is
+                    determined by the Diagnostic, and can be anything that fits into 32-bits.
+                    For AVX3: "Steering Sensor Value" - type="Ratio"
+                    For AVX3: "Reverse Sensor Value"  - type="Ratio"
+                </description>
+            </untypedfield>
+            <field name="Failure" type="Failure Code" />
+
+            <extension comment="2022-EHXGlassBridge extension"/>
+            <field name="Instance" type="Diagnostic Instance" isParameterPair="true">
+                <description>
+                    Instance code can optionally be included to allow a diagnostic to return a field from a specific instance
+                    of an object in the system.
+                </description>
+            </field>
+
+            <!-- No fill - this message is full at 7 bytes. -->
+        </pgn>
+
+        <pgn name="Level Diagnostic">
+            <description>
+                A Diagnostic that reports a measured value and it's status.
+                NOTE: MUST be limited to 7 bytes length to fit in a 'Destination Addressable Single Frame'.
+            </description>
+            <field name="Diagnostic" type="Diagnostic Code" isParameterPair="true">
+                <description>
+                    Number identifying the particular Level Diagnostic. Note that this may be
+                    from a System-specific protocol (e.g. AVX3Types::DiagnosticCode).
+                </description>
+            </field>
+            <untypedfield name="Reading" width="16">
+                <description>
+                    The current value right at this moment. The actual 'Type' of this reading is
+                    determined by the Diagnostic, and can be anything that fits into 16-bits.
+                </description>
+            </untypedfield>
+            <untypedfield name="Average" width="16">
+                <description>
+                    The average value of the last 'Count' readings. The actual 'Type' of this average
+                    is determined by the Diagnostic, and can be anything that fits into 16-bits.
+                </description>
+            </untypedfield>
+            <field name="Failure" type="Failure Code" />
+
+            <extension comment="2022-EHXGlassBridge extension"/>
+            <field name="Instance" type="Diagnostic Instance" isParameterPair="true">
+                <description>
+                    Instance code can optionally be included to allow a diagnostic to return a field from a specific instance
+                    of an object in the system.
+                </description>
+            </field>
+
+            <!-- No fill - this message is full at 7 bytes. -->
+        </pgn>
+
+    </collection> <!-- "Diagnostics" -->
+
+    <collection name="Extended Diagnostics" first="131024" last="131039" priority="6">
+        <description>Extended (Fast-Packet) messages used for diagnostic and system query purposes (0x1FFD0 - 0x1FFDF)</description>
+
+        <pgn name="Value Diagnostic Range" number="0x1FFD0" isFastPacket="true">
+            <description>A Diagnostic that reports the range of a simple value.</description>
+            <field name="Diagnostic" type="Diagnostic Code" isParameterPair="true">
+                <description>
+                    Number identifying the particular Diagnostic. Note that this may be
+                    from a System-specific protocol (e.g. AVX3Types::DiagnosticCode).
+                </description>
+            </field>
+            <untypedfield name="Reading" width="32">
+                <description>
+                    The current value right at this moment. The actual 'Type' of this reading is
+                    determined by the Diagnostic, and can be anything that fits into 32-bits.
+                </description>
+            </untypedfield>
+            <field name="Count" type="u16">
+                <description>Number of readings that have been taken. Wraps from UINT16_MAX to 1.</description>
+            </field>
+            <untypedfield name="Maximum" width="32">
+                <description>All-time highest value that has been measured.</description>
+            </untypedfield>
+            <untypedfield name="Average" width="32">
+                <description>
+                    Average of the last 'Count' readings. Note that when 'Count' wraps the Average
+                    should again be treated as "low statistics" (and quite volatile) until 'Count'
+                    has accumulated to a sufficiently large number again.
+                </description>
+            </untypedfield>
+            <untypedfield name="Minimum" width="32">
+                <description>All-time lowest value that has been measured.</description>
+            </untypedfield>
+            <untypedfield name="Standard Deviation" width="32">
+                <description>Standard deviation of all values that have been measured.</description>
+            </untypedfield>
+            <field name="Failure Count" type="u16">
+                <description>
+                    Number of times the value has gone from 'OK' to 'Faulty'.
+                    Not supported by all Value Diagnostics - set to UINT16_MAX if not supported.
+                </description>
+            </field>
+        </pgn>
+
+        <pgn name="Level Diagnostic Range" number="0x1FFD1" isFastPacket="true">
+            <description>A Diagnostic that reports the range of a measured value.</description>
+            <field name="Diagnostic" type="Diagnostic Code" isParameterPair="true">
+                <description>
+                    Number identifying the particular Level Diagnostic. Note that this may be
+                    from a System-specific protocol (e.g. AVX3Types::DiagnosticCode).
+                </description>
+            </field>
+            <untypedfield name="Reading" width="16">
+                <description>
+                    The current value right at this moment. The actual 'Type' of this reading is
+                    determined by the Diagnostic, and can be anything that fits into 16-bits.
+                </description>
+            </untypedfield>
+            <field name="Count" type="u16">
+                <description>Number of readings that have been taken. Wraps from UINT16_MAX to 1.</description>
+            </field>
+            <untypedfield name="Maximum" width="16">
+                <description>All-time highest value that has been measured.</description>
+            </untypedfield>
+            <untypedfield name="Average" width="16">
+                <description>
+                    Average of the last 'Count' readings. Note that when 'Count' wraps the Average
+                    should again be treated as "low statistics" (and quite volatile) until 'Count'
+                    has accumulated to a sufficiently large number again.
+                </description>
+            </untypedfield>
+            <untypedfield name="Minimum" width="16">
+                <description>All-time lowest value that has been measured.</description>
+            </untypedfield>
+            <untypedfield name="Standard Deviation" width="16">
+                <description>Standard deviation of all values that have been measured.</description>
+            </untypedfield>
+            <field name="Failure Count" type="u16">
+                <description>
+                    Number of times the Level has gone from 'OK' to 'Faulty'.
+                    Not supported by all Level Diagnostics - set to UINT16_MAX if not supported.
+                </description>
+            </field>
+        </pgn>
+
+        <pgn name="Text Diagnostic" number="0x1FFD2" isFastPacket="true">
+            <description>A Diagnostic that reports a null terminated UTF-8 string.</description>
+            <field name="Diagnostic" type="Diagnostic Code" isParameterPair="true">
+                <description>
+                    Number identifying the particular Text Diagnostic. Note that this may be
+                    from a System-specific protocol (e.g. AVX3Types::DiagnosticCode).
+                </description>
+            </field>
+            <field name="Failure" type="Failure Code" />
+            <blob name="Text" count="0" capacity="221">
+                <description>
+                    Max text length (including null terminator) = 221
+                    (Max Fast-Packet PDU size - 1 for Diagnostic Code - 1 for Failure Code)
+                </description>
+            </blob>
+            <fill width="4" />
+        </pgn>
+
+    </collection> <!-- "Extended Diagnostics" -->
+
+    <collection name="Support" first="65520" last="65535" priority="6">
+        <description>Messages used for general system support purposes (0xFFF0 - 0xFFFF)</description>
+        <pgn name="Application Version" >
+            <description>
+                Application Software Version information. This must be restricted to 7 bytes
+                as it may need to be sent to a specific address (which uses up a byte).
+                This is actually packed into 6 bytes - so that the same packing could also be
+                used in the Bootloader - tho' that would require a change to the Bootloader...
+                BUT if I had my time over, I would actually make this the same as the Bootloader.
+                I.E.-  Major :8;  Minor :8;  Patch :8;  Build :20;  Stage :4
+                Hence, the addition of 'Application Version Extended'.
+            </description>
+            <field name="Major" type="u4"/>
+            <field name="Minor" type="u12"/>
+            <field name="Build" type="u24" />
+            <field name="Stage" type="Version Stage" />
+            <field name="Patch Number" type="Patch Number, Short"/>
+        </pgn>
+        <pgn name="Bootloader Version" >
+            <description>
+                Bootloader Software Version information. This must be restricted to 7 bytes
+                as it may need to be sent to a specific address (which uses up a byte).
+                This is actually packed into 6 bytes - so that the same packing could also be
+                used in the Bootloader - tho' that would require a change to the Bootloader...
+                BUT if I had my time over, I would actually make this the same as the Bootloader.
+                I.E.-  Major :8;  Minor :8;  Patch :8;  Build :20;  Stage :4
+                Hence, the addition of 'Bootloader Version Extended'.
+            </description>
+            <field name="Major" type="u4"/>
+            <field name="Minor" type="u12"/>
+            <field name="Build" type="u24" />
+            <field name="Stage" type="Version Stage" />
+            <field name="Patch Number" type="Patch Number, Short"/>
+        </pgn>
+        <pgn name="Package Version" >
+            <description>
+                Application Software Package information. This must be restricted to 7 bytes
+                as it may need to be sent to a specific address (which uses up a byte).
+                This is actually packed into 6 bytes - so that the same packing could also be used
+                in the Bootloader - tho' that would require a change to the Bootloader...
+                BUT if I had my time over, I would make this the same as the Bootloader.
+                I.E.-  Set :16;  Build :20;  Stage :4;  Patch :8
+                Hence, the addition of 'Package Version Extended'.
+            </description>
+            <field name="Set" type="u16"/>
+            <field name="Build" type="u24" />
+            <field name="Stage" type="Version Stage" />
+            <field name="Patch Number" type="Patch Number, Short"/>
+        </pgn>
+
+        <pgn name="Pool Counters" >
+            <field name="RX CANFrame Pool Max Claimed" type="u5" />
+            <field name="RX CANFrame Pool Rejected Claims" type="u15" />
+            <field name="TX CANFrame Pool Max Claimed" type="u5" />
+            <field name="TX CANFrame Pool Rejected Claims" type="u15" />
+            <field name="PDU Pool Max Claimed" type="u7" />
+            <field name="PDU Pool Rejected Claims" type="u16" />
+            <fill width="1" />
+        </pgn>
+        <pgn name="Port Counters" >
+            <field name="Port ID" type="u4" />
+            <field name="Fetched" type="u20"/>
+            <field name="Sent" type="u20" />
+            <field name="Unsent" type="u10" />
+            <field name="Unfetched" type="u10" />
+        </pgn>
+
+        <pgn name="Application Version Extended" >
+            <description>
+                Application Software Version information. This must be restricted to 7 bytes
+                as it may need to be sent to a specific address (which uses up a byte).
+                This is actually packed into 6 bytes - like the Bootloader - but not exactly identical.
+                Bootloader is:-  Major :8;  Minor :8;  Patch :8;  Build :20;  Stage :4
+                This is intended to replace 'Application Version' (which will be deprecated) and provide an extended 'Patch' range as well as
+                limits that line up with the Bootloader's Software Version message limits.
+            </description>
+            <field name="Major" type="u6"/>
+            <field name="Minor" type="u10"/>
+            <field name="Patch" type="Patch Number"/>
+            <field name="Build" type="u20" />
+            <field name="Stage" type="Version Stage" />
+        </pgn>
+        <pgn name="Bootloader Version Extended" >
+            <description>
+                Bootloader Software Version information. This must be restricted to 7 bytes
+                as it may need to be sent to a specific address (which uses up a byte).
+                This is actually packed into 6 bytes - like the Bootloader - but not exactly identical.
+                Bootloader is:-  Major :8;  Minor :8;  Patch :8;  Build :20;  Stage :4
+                This is intended to replace 'Bootloader Version' (which will be deprecated) and provide an extended 'Patch' range as well as
+                limits that line up with the Bootloader's Software Version message limits.
+            </description>
+            <field name="Major" type="u6"/>
+            <field name="Minor" type="u10"/>
+            <field name="Patch" type="Patch Number"/>
+            <field name="Build" type="u20" />
+            <field name="Stage" type="Version Stage" />
+        </pgn>
+        <pgn name="Package Version Extended" >
+            <description>
+                Application Software Package information. This must be restricted to 7 bytes
+                as it may need to be sent to a specific address (which uses up a byte).
+                This is actually packed into 6 bytes - and exactly the same as the Bootloader.
+                I.E.-  Set :16;  Build :20;  Stage :4;  Patch :8
+                This is intended to replace 'Package Version' (which will be deprecated) and provide an extended 'Patch' range as well as
+                limits that line up with the Bootloader Package Version message limits.
+            </description>
+            <field name="Set" type="u16"/>
+            <field name="Build" type="u20" />
+            <field name="Stage" type="Version Stage" />
+            <field name="Patch" type="Patch Number"/>
+        </pgn>
+        <pgn name="CAN Termination" hasParameterPairs="false">
+            <description>
+                Message used to set or query CAN Termination state. This must be restricted to 7 bytes
+                as it may need to be sent to a specific address (which uses up a byte).
+            </description>
+            <field name="Key" type="u16" />
+            <field name="Set State" type="bool" />
+            <field name="State" type="HJTypes::Discrete" />
+            <fill width="5" />
+        </pgn>
+
+        <pgn name="Reformat NV File System" hasParameterPairs="true">
+            <description>
+                Used by external Tools to reformat the NV File System.
+                The Node must be "Stopped", "Non-Participating", or in an equivalent application defined safe state for this to work.
+                AVX3 performs the reformat based on handling a Request, but sends an Ack rather than the requested PG.
+                Other HJ Node Apps (possibly also future versions of AVX3), perform the reformat based on handling a Command.
+                Direct transmission of this PG (not as a Request or Command) has no effect for any implementations.
+                Requests/Commands for this PG must always be addressed to a specific Node on a Network, broadcast will be ignored (not even a NACK).
+            </description>
+        </pgn>
+
+        <pgn name="NV Erase Directory" number="65530" hasParameterPairs="true">
+            <description>
+                Used by external Tools to erase a directory from the NV File System.
+                Only used by Command so always addressed to a specific Node on a Network,
+                and in AVX3 the Node must be 'Stopped' for this to work.
+            </description>
+            <field name="Directory" type="Directory ID" />
+            <fill width="4" />
+         </pgn>
+
+        <pgn name="HWV Command Block" number="65532">
+            <blob name="Block" count="0" capacity="8"/>
+        </pgn>
+        <pgn name="HWV Data Block" number="65533">
+            <blob name="Block" count="0" capacity="8"/>
+        </pgn>
+
+        <pgn name="Boot Message" number="65535" priority="7">
+            <description>Command sent to or response sent by the Bootloader, OR Reset-to-Boot
+            commands sent to the application.
+            All Bootloader commands are encapsulated within this one PGN in a "NMEA2000 Group
+            Function" style, where the first field identifies the sub-command.
+            The "Sequence" field is used only for the Start Write and Write sub-commands.
+            Additional data (0-6 bytes) may be attached in the "Data" field.
+            </description>
+            <field name="Message ID" type="Boot Message ID" />
+            <field name="Sequence" type="u8" />
+            <blob name="Data" count="0" capacity="6" />
+        </pgn>
+    </collection> <!-- "Support" -->
+
+    <collection name="Extended Support" first="131056" last="131071" priority="6">
+        <description>Extended (Fast-Packet) messages used for general system support purposes (0x1FFF0 - 0x1FFFF)</description>
+
+        <pgn name="Label" isFastPacket="true">
+            <description>A label that contains a null terminated Text string as a blob of bytes</description>
+            <field name="Label Type" type="Label Type" isParameterPair="true">
+                <description>
+                    The type of label this message contains.
+                </description>
+            </field>
+            <blob name="Text" count="0" capacity="222">
+                <description>
+                    Max text length (including null terminator) = 222 (Max Fast-Packet PDU size - 1 for Label Type)
+                </description>
+            </blob>
+        </pgn>
+        <pgn name="NV File" isFastPacket="true" >
+            <description>
+                Provides read file access to a nodes NV file system.
+                Only used with Request so always addressed to a specific Node on a Network
+            </description>
+            <field name="Directory" type="Directory ID" isParameterPair="true" />
+            <field name="Read Next File" type="bool" isParameterPair="true" fieldno="5" />
+            <fill width="3" fieldno="2" />
+            <field name="File" type="File ID" isParameterPair="true" />
+            <blob name="Content" count="0" />
+        </pgn>
+
+        <pgn name="HWV Command" number="131068" isFastPacket="true">
+            <description>Fast-Packet implementation of HWV Command Block @ 65532 [0xFFFC] (PGN = 0x1FFFC)</description>
+            <blob name="Text" count="0" capacity="223" >
+                <description>
+                    Max text length (including null terminator) = 223 (Max Fast-Packet PDU size)
+                </description>
+            </blob>
+        </pgn>
+        <pgn name="HWV Data" number="131069" isFastPacket="true">
+            <description>Fast-Packet implementation of HWV Data Block @ 65533 [0xFFFD] (PGN = 0x1FFFD)</description>
+            <blob name="Text" count="0" capacity="223">
+                <description>
+                    Max text length (including null terminator) = 223 (Max Fast-Packet PDU size)
+                </description>
+            </blob>
+        </pgn>
+    </collection> <!-- "Extended Support" -->
+
+</protocol>

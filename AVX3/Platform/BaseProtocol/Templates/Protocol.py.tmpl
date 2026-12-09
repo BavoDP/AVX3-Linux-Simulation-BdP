@@ -1,0 +1,360 @@
+## Template for the declarations of ParameterGroup/FormattedMessage structs in a Protocol.
+## Template for the declarations of ParameterGroup/FormattedMessage structs in a Protocol.
+##
+## @file Protocol.py.tmpl
+## @date 13/07/2015
+##
+<% import sys %>\
+<% import os %>\
+""" Packable struct declaration for ${params['doc'].codemodel.name}.
+    Protocol Version = ${params['doc'].codemodel.version}
+
+    Automagically generated - Do not edit!
+
+    Generator:
+        ${params['helpers'].standardise_gen_path(sys.argv[0])}
+    XML Model:
+        ${params['helpers'].standardise_gen_path(params['model'].__file__)}
+    Generator Command Line:
+        ${' '.join(sys.argv[1:])}
+"""
+
+<%
+    doc = params['doc']
+    protocolprefix = doc.codemodel.codename + "."
+%>
+
+from HamJet.Utils.Packer import Packer
+from HamJet.Utils.Unpacker import Unpacker
+
+from HamJet.BaseProtocol.FormattedMessage import FormattedMessage
+from HamJet.BaseProtocol.FormattedMessage import MessageFormat
+
+% if len(doc.codemodel.pgns) > 0:
+from HamJet.${doc.codemodel.codename}.PGN import PGNumber
+% endif
+% if 'datadocs' in params.keys():
+%   for datadoc in params['datadocs']:
+from HamJet.${datadoc.codemodel.name} import Types as ${datadoc.codemodel.name}
+%   endfor
+% endif
+
+% for pgn in doc.codemodel.pgns:
+    % if not pgn.isdummy:
+${writeParameterGroupDeclaration(pgn)}
+    % endif
+% endfor
+% for collection in sorted(doc.codemodel.collections, key=lambda x: x.first):
+    % for pgn in collection.pgns:
+        % if not pgn.isdummy:
+${writeParameterGroupDeclaration(pgn)}
+        % endif
+    % endfor
+% endfor
+
+% for msg in doc.codemodel.msgs:
+${writeFormattedMessageDeclaration(msg)}
+% endfor
+
+def signExtend(x, n):
+    """ From Macros.h:
+        Sign-extend a value (python doesn't care about how many bits to).
+        @param x    value to be sign extended
+        @param n    bit position of sign bit (the width of the serialised data - 1 to n)
+    """
+    return (x ^ (1 << (n - 1))) - (1 << (n - 1))
+
+def staticCast32(x):
+    """ The equivalent of static_cast<uint32_t> (assuming x fits in 32 bits)
+    """
+    if hasattr( x, "value"):
+        x = x.value
+
+    if (x < 0):
+        return (2**32) + x
+    else:
+        return x
+
+def staticCast64(x):
+    """ The equivalent of static_cast<uint64_t> (assuming x fits in 64 bits)
+    """
+    if hasattr( x, "value"):
+        x = x.value
+
+    if (x < 0):
+        return (2**64) + x
+    else:
+        return x
+
+<%def name="writeParameterGroupDeclaration(pg)">
+% if pg.description:
+""" ///////////////////////////////////////////////////////////////////////////
+${pg.description}
+/////////////////////////////////////////////////////////////////////////// """
+% endif
+class ${pg.codename}:
+    ${setFixedFields(pg)}\
+
+    """ Create a new parameter group filled with the given values. """
+    def __init__(self, ${pg.fieldsString["py"]}):
+${setFields(pg)}\
+
+        self.PGN = PGNumber.${pg.numbername}
+        self.Priority = ${pg.priority}
+        self.IsFastPacket = ${pg.isFastPacket}
+
+    ${writeToString(pg)}\
+    ${writeProtocolPacking(pg)}\
+</%def>
+
+<%def name="writeFormattedMessageDeclaration(msg)">
+% if msg.description:
+""" ///////////////////////////////////////////////////////////////////////////
+${msg.description}
+/////////////////////////////////////////////////////////////////////////// """
+% endif
+class ${msg.codename}(FormattedMessage):
+    ${setFixedFields(msg)}\
+
+    """ Create a new formatted message filled with the given values """
+    def __init__(self, ${msg.fieldsString["py"]}):
+        super(${msg.codename}, self).__init__( ${msg.encodedsize}, MessageFormat.${msg.fmt})
+${setFields(msg)}\
+
+    ${writeToString(msg)}\
+
+    ${writeProtocolPacking(msg)}\
+</%def>
+
+<%def name="setFields(packet)">
+% for field in [f for f in packet.fields if not f.isSentNonArg and not f.isUnsentArg and f.fixedValue["py"] == ""]:
+    % if field.fieldtype == "field" or field.fieldtype == "array" or field.fieldtype == "blob":
+        self.${field.codename} = ${field.instancename}
+    % endif
+% endfor
+</%def>
+
+<%def name="setFixedFields(packet)">
+% for field in [f for f in packet.fields if not f.isSentNonArg and not f.isUnsentArg and not f.fixedValue["py"] == ""]:
+    % if field.fieldtype == "field" or field.fieldtype == "array":
+    ${field.codename} = ${field.fixedValue["py"]}
+    % endif
+% endfor
+</%def>
+
+<%def name="writeToString(packet)">
+<%
+    fieldStrings = []
+    fields = [f for f in packet.fields if not f.isUnsentArg and not f.isSentNonArg]
+    for n, field in enumerate(fields):
+        fieldStrings.append('"' + field.codename + '=" + str(self.' + field.codename + ")")
+        if n < (len(fields) - 1):
+            fieldStrings.append(" + \" \" +")
+%>
+    """ @return  A string containing the fields of this class in a format suitable for output. """
+    def ToString(self):
+        return (
+    % if len(packet.fields) > 0:
+        % for fieldString in fieldStrings:
+                ${fieldString}
+        % endfor
+    % else:
+        ""
+    % endif
+
+                );
+</%def>
+
+<%def name="writeProtocolPacking(packet)">
+
+    """ @return  The total encoded size of this packet in bytes. """
+    def EncodedSize(self):
+        return ${packet.encodedsize}${str([" + (0 if self."+field.codename+" is None else len(self."+(field.codename)+"))" for field in packet.fields if (not field.isUnsentArg and field.fieldtype == "blob")]).replace("[", "").replace("]", "").replace("'", "").replace(",", "")}
+
+    """ Pack the fields into bytes and store in the buffer.
+        @param pbuffer  The buffer to pack the fields into.
+        @param bufferCapacity  The maximum number of encoded bytes that can be written.
+
+        @return  The number of bytes encoded into the buffer.
+    """
+    def PackIntoBytes( self, pbuffer ):
+        packer = Packer(self.EncodedSize())
+
+    % for field in [f for f in packet.fields if not f.isUnsentArg]:
+        % if field.fieldtype == "field":
+        ${PackStandardField(field)}\
+        % elif field.fieldtype == "array":
+        ${PackArray(field)}\
+        % elif field.fieldtype == "fill":
+        ${PackFill(field)}\
+        % elif field.fieldtype == "blob":
+        ${PackBlob(field)}\
+        % else:
+        # WARNING: Unrecognised fieldtype specified for field ${field.name}
+        % endif
+    % endfor
+
+        pbuffer.extend(packer.get_bytes());
+        # Pack any dead space with '1's (as per general CAN and NMEA2000 guidelines)
+        # This won't add anything if we are already byte-aligned...
+        packer.skip_to_boundary();
+        return packer.size;
+
+    """ Unpack the fields from the bytes stored in a buffer.
+
+        @param pbuffer  The buffer to unpack the fields from.
+    """
+    def UnpackFromBytes( self, pbuffer ):
+        # Create an unpacker using a copy of the data in pbuffer.
+        # Pad '0' to length if pbuffer is shorter than encoded size.
+        data = bytearray( pbuffer )
+        unpacker = Unpacker( data.ljust(self.EncodedSize(), b'\x00') )
+
+    % for field in [f for f in packet.fields if not f.isUnsentArg]:
+        % if field.fieldtype == "field":
+        ${UnpackStandardField(field)}\
+        % elif field.fieldtype == "array":
+        ${UnpackArray(field)}\
+        % elif field.fieldtype == "fill":
+        ${UnpackFill(field)}\
+        % elif field.fieldtype == "blob":
+        ${UnpackBlob(field)}\
+        % else:
+        # WARNING: Unrecognised fieldtype specified for field ${field.name}
+        % endif
+    % endfor
+        return True
+</%def>
+
+<%
+#       Functions for packing and unpacking different kinds of fields:
+#       Note these should all be indented to:
+#       |here
+%>
+
+<%def name="PackStandardField(field)">
+<%
+castFunction=""
+if field.width <= 32:
+    castFunction="staticCast32"
+elif field.width <= 64:
+    castFunction="staticCast64"
+else:
+    raise RuntimeError("PENDING: Cannot pack more than 64 bytes at a time")
+%>
+% if field.kind == "typedef":
+        packer.add(${castFunction}(self.${field.codename}.Value), ${field.width})
+% else:
+        packer.add(${castFunction}(self.${field.codename}), ${field.width})
+% endif
+</%def>
+
+<%def name="UnpackStandardField(field)">
+<%
+if field.width <= 32:
+    signExtend = ""
+    signExtendArg = ""
+    if field.isSigned:
+        signExtend = "signExtend"
+        signExtendArg = ", " + str(field.width)
+elif field.width <= 64:
+    signExtend = ""
+    signExtendArg = ""
+    if field.isSigned:
+        signExtend = "signExtend"
+        signExtendArg = ", " + str(field.width)
+else:
+    raise RuntimeError("PENDING: Cannot unpack more than 64 bytes at a time")
+%>\
+% if hasattr( field, "defaultValue" ) and field.defaultValue["py"] != "":
+        if (unpacker.remaining_bytes * 8) < ${field.width}:
+            return False
+% endif
+% if field.kind == "typedef":
+        self.${field.codename}.Value = ${signExtend}(unpacker.get(${field.width})${signExtendArg})
+% elif field.kind == "enum":
+        ${field.codename}RawValue = ${signExtend}(unpacker.get(${field.width})${signExtendArg})
+        try:
+            self.${field.codename} = ${'.'.join(field.pyDatatype.split(".")[-2:])}(${field.codename}RawValue)
+        except ValueError:
+            # Must be a value not in this enum (perhaps this enum is just a baseline and this value belongs to an extension).
+            # The caller should check the type of ${field.codename} and reinterpret it to the correct enum if required.
+            self.${field.codename} = ${field.codename}RawValue
+% else:
+        self.${field.codename} = ${signExtend}(unpacker.get(${field.width})${signExtendArg})
+% endif
+</%def>
+
+<%def name="PackArray(field)">
+<%
+castFunction=""
+if field.width <= 32:
+    castFunction="staticCast32"
+elif field.width <= 64:
+    castFunction="staticCast64"
+else:
+    raise RuntimeError("PENDING: Cannot pack more than 64 bytes at a time")
+%>
+        for i in range(${field.count}):
+            if i < len(self.${field.codename}):
+    % if field.kind == "typedef":
+                packer.add(${castFunction}(self.${field.codename}[i].Value), ${field.width})
+    % elif field.kind == "enum":
+                packer.add(${castFunction}(self.${field.codename}[i].value), ${field.width})
+    % else:
+                packer.add(${castFunction}(self.${field.codename}[i]), ${field.width})
+    % endif
+            else:
+                packer.add(0x00, ${field.width})
+</%def>
+
+<%def name="UnpackArray(field)">
+<%
+if field.width <= 32:
+    signExtend = ""
+    signExtendArg = ""
+    if field.isSigned:
+        signExtend = "signExtend"
+        signExtendArg = ", " + str(field.width)
+elif field.width <= 64:
+    signExtend = ""
+    signExtendArg = ""
+    if field.isSigned:
+        signExtend = "signExtend"
+        signExtendArg = ", " + str(field.width)
+else:
+    raise RuntimeError("PENDING: Cannot unpack more than 64 bytes at a time")
+%>
+        temp = []
+        for i in range(${field.count}):
+            temp.append(${signExtend}(unpacker.get(${field.width})${signExtendArg}))
+        self.${field.codename} = temp
+</%def>
+
+<%def name="PackFill(field)">
+        # ${field.width} bit fill
+% if doc.codemodel.fill == 0:
+        packer.add( 0, ${field.width} )
+% else:
+        packer.add( (1 << ${field.width}) - 1, ${field.width} )
+% endif
+</%def>
+
+<%def name="UnpackFill(field)">
+        # ${field.width} bit fill
+        unpacker.skip(${field.width});
+</%def>
+
+<%def name="PackBlob(field)">
+        if self.${field.codename} is not None:
+            for i in range(len(self.${field.codename})):
+                packer.add(self.${field.codename}[i], ${field.width})
+</%def>
+
+<%def name="UnpackBlob(field)">
+        temp = []
+        if self.${field.codename} is not None:
+            for i in range(len(self.${field.codename})):
+                temp.append(unpacker.get(${field.width}))
+        self.${field.codename} = temp
+</%def>

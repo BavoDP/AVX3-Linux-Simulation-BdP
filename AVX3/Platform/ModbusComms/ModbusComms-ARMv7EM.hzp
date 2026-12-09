@@ -1,0 +1,54 @@
+<!DOCTYPE CrossStudio_Project_File>
+<solution Name="ModbusComms-ARMv7EM" target="8" version="2">
+  <configuration
+    Name="Project"
+    c_preprocessor_definitions="__THUMB"
+    hidden="Yes" />
+  <project Name="ModbusComms-ARMv7EM">
+    <configuration
+      Name="Common"
+      Platform="ARM"
+      arm_architecture="v7EM"
+      arm_core_type="Cortex-M4"
+      arm_instruction_set="Thumb"
+      arm_library_instruction_set="Thumb"
+      c_additional_options="-Wshadow"
+      c_enforce_ansi_checking="Yes"
+      c_preprocessor_definitions="TOOLCHAIN_RCWARM_$(StudioMajorVersion)_$(StudioMinorVersion);ARCHITECTURE_ARMV7EM"
+      c_user_include_directories="Interface"
+      gcc_c_language_standard="c11"
+      gcc_cplusplus_language_standard="c++20"
+      hidden="Yes"
+      project_dependencies="HJTypes-ARMv7EM-Prebuild(HJTypes-ARMv7EM)"
+      project_type="Library" />
+    <folder Name="Interface">
+      <file file_name="Interface/ModbusComms/ADU.h" />
+      <file file_name="Interface/ModbusComms/ADUMaker.h" />
+      <file file_name="Interface/ModbusComms/DataItem.h" />
+      <file file_name="Interface/ModbusComms/DataItemUtilities.h" />
+      <file file_name="Interface/ModbusComms/DataModel.h" />
+      <file file_name="Interface/ModbusComms/ExceptionCode.h" />
+      <file file_name="Interface/ModbusComms/FunctionCode.h" />
+      <file file_name="Interface/ModbusComms/ModbusManager.h" />
+      <file file_name="Interface/ModbusComms/ModbusTCPClient.h" />
+      <file file_name="Interface/ModbusComms/ModbusTCPServer.h" />
+      <file file_name="Interface/ModbusComms/MonitoredModbusInterface.h" />
+      <file file_name="Interface/ModbusComms/PDU.h" />
+      <file file_name="Interface/ModbusComms/Protocol.h" />
+    </folder>
+    <folder Name="Source Files">
+      <configuration Name="Common" filter="c;cpp;cxx;cc;h;s;asm;inc" />
+      <file file_name="Source/ADU.cpp" />
+      <file file_name="Source/ADUMaker.cpp" />
+      <file file_name="Source/DataItem.cpp" />
+      <file file_name="Source/DataItemUtilities.cpp" />
+      <file file_name="Source/DataModel.cpp" />
+      <file file_name="Source/FunctionCode.cpp" />
+      <file file_name="Source/ModbusManager.cpp" />
+      <file file_name="Source/ModbusTCPClient.cpp" />
+      <file file_name="Source/ModbusTCPServer.cpp" />
+      <file file_name="Source/MonitoredModbusInterface.cpp" />
+      <file file_name="Source/Protocol.cpp" />
+    </folder>
+  </project>
+</solution>

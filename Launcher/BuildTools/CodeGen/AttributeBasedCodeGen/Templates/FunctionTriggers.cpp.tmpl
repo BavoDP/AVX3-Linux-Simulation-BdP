@@ -1,0 +1,117 @@
+## Template for the implementation of HJ "Function" Trigger functions.
+##
+## @file FunctionTriggers.tmpl.cpp
+## @date 18/06/2015
+##
+<% import sys %>\
+<% import os %>\
+///
+/// Automagically generated - Do not edit!
+///
+/// Generator:
+///     ${params['helpers'].standardise_gen_path(sys.argv[0])}
+/// XML Model:
+///     ${params['helpers'].standardise_gen_path(params['model'].__file__)}
+/// Generator Command Line:
+///     ${' '.join(sys.argv[1:])}
+///
+/// $generated
+///
+
+<%
+    # Start with a pile of pre-processing to get things nicely arranged for
+    # easy use later...
+    doc = params['doc']
+    helpers = params['helpers']
+
+    functriggers = [trigger for trigger in doc.attributes.triggers if trigger.arg == 'Function']
+    functriggers.sort(key = lambda x: x.function.owner.name)
+
+    # Determine all the #include files with their paths relative to where the
+    # output file is going...
+
+    trigger_paths = set()
+    handler_paths = set()
+    this_dir = os.path.dirname(os.path.abspath(params['outfile']))
+
+    for trigger in functriggers:
+        if trigger.function.file_location.endswith('.h'):
+            rel_path = os.path.relpath(trigger.function.file_location, this_dir).replace('\\', '/')
+            if rel_path not in trigger_paths:
+                trigger_paths.add(rel_path)
+        else:
+            assert False, 'Trigger function %s is not in Header file (%s)' % (trigger.function.name, trigger.function.file_location)
+        for handler in trigger.handlers:
+            if handler.function.file_location.endswith('.h'):
+                rel_path = os.path.relpath(handler.function.file_location, this_dir).replace('\\', '/')
+                if rel_path not in handler_paths and rel_path not in trigger_paths:
+                    handler_paths.add(rel_path)
+            else:
+                assert False, 'Handler function %s is not in Header file (%s)' % (handler.function.name, handler.function.file_location)
+%>\
+// Includes
+% if len(trigger_paths) > 0:
+// Trigger includes
+    % for path in sorted(trigger_paths):
+#include "${path}"
+    % endfor
+
+% endif
+% if len(handler_paths) > 0:
+// Handler includes
+    % for path in sorted(handler_paths):
+#include "${path}"
+    % endfor
+
+% endif
+#include "HamRTime/Diagnostics/Debug.h"
+
+
+// Defines & Macros
+
+// Types
+
+// External Data & Functions
+
+// Global data
+
+// Constant Data
+
+// Local Data
+
+// Local Functions
+
+// Class Implementation
+
+<% unique_function_triggers=[] %>\
+
+% for trigger in functriggers:
+<% func = trigger.function %>\
+${func.definition.rpartition('static ')[2]}${func.args}
+{
+    % if trigger.tag not in unique_function_triggers:
+<%
+    # Detect duplicate triggers! Ticket #7102
+    unique_function_triggers.append( trigger.tag )
+%>\
+    % else:
+    // PENDING: WLF: Requires more merging from trunk!!!
+    // static_assert( false, "Duplicate function trigger found!" );
+    % endif
+    % if len(trigger.handlers) == 0:
+        % for param in func.params:
+    (void)${param.name};
+        % endfor
+    % else:
+        % for handler in trigger.handlers:
+<%
+    funcArgs = []
+    for param in handler.function.params:
+        funcArgs.append(param.name)
+%>\
+    ::${handler.function.owner.name}::${handler.function.name}(${', '.join(funcArgs)});
+        % endfor
+    % endif
+}
+
+% endfor

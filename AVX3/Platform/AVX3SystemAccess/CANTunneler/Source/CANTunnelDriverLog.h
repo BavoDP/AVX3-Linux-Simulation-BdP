@@ -1,0 +1,41 @@
+//////////////////////////////////////////////////////////////////////////////////////////////
+///
+/// CAN Tunnel Driver Log
+///
+/// This file contains the types and routines that make up the CAN Tunnel Driver Log.
+/// They can be used to open and close the log and to record entries in the log.
+///
+/// @file   CANTunnelDriverLog.h
+///
+
+#ifndef __CANTUNNELDRIVERLOG_H__
+#define __CANTUNNELDRIVERLOG_H__
+
+//////////////////////////////////////////////////////////////////////////////////////////////
+//  Header dependencies
+//////////////////////////////////////////////////////////////////////////////////////////////
+#include "BaseProtocol/CANFrame.h"
+
+//////////////////////////////////////////////////////////////////////////////////////////////
+//  CAN Tunnel Driver Log Macro Definitions
+//////////////////////////////////////////////////////////////////////////////////////////////
+#define LOG(parameters) CANTunnelDriverLogRecordEntry parameters
+
+//////////////////////////////////////////////////////////////////////////////////////////////
+//  CAN Tunnel Driver Log Routines
+//////////////////////////////////////////////////////////////////////////////////////////////
+
+namespace HamJet {
+namespace SystemAccess {
+namespace AVX3
+{
+    int  CANTunnelDriverLogOpen( int instance, char * logFolderName, char * userId );
+    void CANTunnelDriverLogClose( int instance );
+    void CANTunnelDriverLogRecordEntry( int instance,
+                                        const char * source,
+                                        HamJet::Protocols::BaseProtocol::CANFrame frame );
+} // namespace AVX3
+} // namespace SystemAccess
+} // namespace HamJet
+
+#endif /*__CANTUNNELDRIVERLOG_H__*/

@@ -1,0 +1,138 @@
+## Template for the implementation of HJ "PGComplexRequest" Trigger functions.
+##
+<% import sys %>\
+<% import os %>\
+<% import re %>\
+///
+/// Automagically generated - Do not edit!
+///
+/// Generator:
+///     ${params['helpers'].standardise_gen_path(sys.argv[0])}
+/// XML Model:
+///     ${params['helpers'].standardise_gen_path(params['model'].__file__)}
+/// Code Model:
+///     ${params['helpers'].standardise_gen_path(params['code_model'].__file__)}
+/// Generator Command Line:
+///     ${' '.join(sys.argv[1:])}
+///
+<%
+    trigger_set = params['doc'].code_model.pg_complex_request_triggers
+    helpers = params['helpers']
+
+    # Convert header absolute paths to relative paths
+    headers = []
+    this_dir = os.path.dirname(os.path.abspath(params['outfile']))
+    for abs_path in trigger_set.headers:
+        if abs_path.endswith('.h'):
+            rel_path = os.path.relpath(abs_path, this_dir).replace('\\', '/')
+            headers.append(rel_path)
+        else:
+            assert False, 'Invalid header file path %s' % (abs_path)
+%>
+// Includes
+% if len(headers) > 0:
+    % for path in sorted(headers):
+#include "${path}"
+    % endfor
+% endif
+#include "HamRTime/Diagnostics/Debug.h"
+#include "ISO11783Protocol/ProtocolDefinitions.h"
+#include "HJNetworkComms/NetworkStack.h"
+#include "HJNetworkComms/NetworkService.h"
+% for protocol in sorted(trigger_set.all_protocols):
+#include "${protocol}Protocol/Protocol.h"
+% endfor
+
+using namespace HamJet::Protocols::NMEA2000Protocol;
+using namespace HamJet::Types::NMEA2000Types;
+using namespace HamJet::Protocols;
+
+
+// Defines & Macros
+
+// Types
+
+// External Data & Functions
+
+// Global data
+
+// Constant Data
+
+// Local Data
+
+// Local Functions
+
+// Class Implementation
+
+% for trigger in trigger_set.triggers:
+${trigger.function_definition}
+{
+    _DEBUG_ASSERT_( pdu.PGN() == PGNumber::PGNRequestGroupFunction );
+
+    // Decode the Request - everything but the variable length fields at the end.
+    // We only really need the RequestedPGN here, the rest is for the handler...
+    RequestGroupFunction request = RequestGroupFunction();
+    // Unpack the PDU into the RequestGroupFunction
+    if ( !request.UnpackFromBytes( pdu.EncodedParameterGroup(), pdu.EncodedParameterGroupLength() ) )
+    {
+        // Bung message received! Go no further!
+    }
+    else if ( request.ComplexRequestGroupFunctionCode != GroupFunction::RequestMessage )
+    {
+        // This is not a request, ignore it completely
+    }
+    else
+    {
+        // Set-up some things that MIGHT be passed to handlers
+        ISO11783Protocol::Address destinationAddress = pdu.DestinationAddress();
+        ISO11783Protocol::Address sourceAddress = pdu.SourceAddress();
+        uint32_t sourceNetwork = pdu.SourceNetwork();
+
+        // Default to a "PGN Not Supported" Error Code Ack...
+        AcknowledgeGroupFunction ack = AcknowledgeGroupFunction( request.RequestedPGN,
+                                                                 ErrorCodesAcknowledgement::NotSupported, 
+                                                                 ErrorCodesTransmitIntervalAcknowledgement::NotSupported,
+                                                                 0, nullptr );
+        // ... and we're going to send it unless someone tells us not to
+        bool sendAck = true;
+
+    % for protocol_handler in trigger.protocol_handlers:
+        if ( HamJet::Comms::Network::NetworkStack::ProtocolIsSupported( pdu.SourceNetwork(), HamJet::Protocols::BaseProtocol::ProtocolName::${protocol_handler.protocol} ) )
+        {
+            switch (request.RequestedPGN)
+            {
+        % for pgn_handler in protocol_handler.pg_handlers:
+            case ${pgn_handler.pgn}:
+                {
+                    ${pgn_handler.pgn.replace('PGNumber::PGN', '')}ParameterPairs fields;
+                    // Point the Parameter Pairs at the received Blob
+                    // (we don't really want to write to it, but have to use the 'Writable' interface)
+                    fields.Blob().Set( request.Parameters.WritableData(), request.Parameters.Count() );
+                    // Unpack the received Parameter Pairs
+                    fields.Unpack( request.NumberOfPairsOfRequestParameters );
+
+                    // Call ALL functions that will respond to the ${pgn_handler.pg_name} request
+                    // If ONE of them says "Don't send the Ack" - that wins
+            % for handler in pgn_handler.handlers:
+                    sendAck = ${handler.function_call} && sendAck;
+            % endfor
+                    break;
+                }
+        % endfor
+            default:
+                {
+                    // Unless this is handled by a default protocol,
+                    // will result in sending the default NACK
+                    break;
+                }
+            }
+        }
+    % endfor
+        if ( sendAck )
+        {
+            HamJet::Comms::Network::NetworkService::Send( &ack, sourceNetwork, sourceAddress );
+        }
+    }
+}
+
+% endfor

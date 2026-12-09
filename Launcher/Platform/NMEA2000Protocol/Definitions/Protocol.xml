@@ -1,0 +1,430 @@
+<?xml version="1.0" encoding="utf-8"?>
+<protocol xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+          xsi:schemaLocation="http://hamctl/svn/Software/Applications/BuildTools/CodeGeneration/trunk/Content/CodeGen/ProtocolGen/Schema/Protocol.xsd
+          file:..\..\..\BuildTools\CodeGen\ProtocolGen\Schema\Protocol.xsd"
+          name="NMEA2000 Protocol" version="2.101">
+    <pgn name="Request Group Function" number="126208" priority="3" isFastPacket="true">
+        <description>
+            The Request / Command / Acknowledge Group type of function is defined by first field.  The message will be a Request, Command, or Acknowledge Group Function.  These are defined as follows:
+            Request Group Function ( 0 ): This message requests the transmission of a specific set of data in a Parameter Group by setting variable parameters within the Parameter Group specified by the field number.
+            Field number and parameter value may appear in any order in this message.  When multiple fields and parameters are specified the request is treated as an "AND" function.
+            This PGN may be used to set the transmission interval and the delay before the first transmission.
+            It is recommended that only a System Tool alters the values of transmission time and that they be maintained after power cycling.
+            All parameter value fields of this request must be padded if necessary to ensure byte boundaries are adhered to.
+            Command Group Function ( 1 ): This Command message is directed to a specific address, the Global Address (255) shall not be used.
+            This command sets the value of one, some or all parameters in a Parameter Group.
+            The number of parameters to set is in field 5, then follows the field number and the new value repeated for each of them.
+            A Parameter Group may contain one group of parameters out of multiple instances where the instance number of the group is given in one field.
+            A command to set any parameter of such a group must contain the field number and value of the group instance number.
+            Example is setting the name of a Tracked Target in PGN 128520, where the Target ID must be specified with the new Name.
+            The field number and value of the group instance is included in the number of parameters to set (field 5) and is listed together with them.
+            Field number and parameter value may appear in any order in this message, also all parameter value fields will be padded if necessary to ensure byte boundaries are adhered to.
+            Acknowledge Group Function ( 2 ):  The Acknowledgement Reply is transmitted in response to a Request or Command Group Function message.
+            In response to the Request Command, the Acknowledge is only required for a request that cannot be complied with.  All fields applicable to the requested message are transmitted,
+            fields where the error does not exist are set to 0x0 (No Error/Acknowledge).
+            Read Fields Group Function ( 3 ):  This Read Fields Group Function provides a means to read specific fields in a PGN.
+            The receiver of this message is expected to transmit to the sender a Read Fields Reply Group Function.
+            Read Fields Reply Group Function ( 4 ):  This Read Fields Reply Group Function is a reply to the Read Fields Group Function.
+            Write Fields Group Function ( 5 ): This Write Fields Group Function provides a means to write specific fields in a PGN.
+            The receiver of this message is expected to transmit to the sender a Write Fields Reply Group Function.
+            Write Fields Reply Group Function ( 6 ):  This Write Fields Reply Group Function is a reply to the Write Fields Group Function.
+        </description>
+        <field name="Complex Request Group Function Code" type="Group Function" fixedValue="Request Message">
+            <description>This is the Request message, set = 0x00.</description>
+        </field>
+        <field name="Requested PGN" type="u24"/>
+        <field name="Transmission Interval" type="u32">
+            <description>0xFFFF FFFF in this field and 0xFFFF in field 4: Transmit now without changing timing variables.</description>
+        </field>
+        <field name="Transmission Interval Offset" type="u16">
+            <description>0xFFFF in this field and 0xFFFF FFFF in field 3: Transmit now without changing timing variables.</description>
+        </field>
+        <field name="Number Of Pairs Of Request Parameters" type="u8"/>
+        <blob name="Parameters" count="0"/>
+    </pgn>
+    <pgn name="Acknowledge Group Function" number="126208" priority="3" isFastPacket="true">
+        <description>See Request Group Function for description.</description>
+        <field name="Acknowledgment Group Function Code" type="Group Function" fixedValue="Acknowledge Message">
+            <description>This is the Acknowledgment message, set = 0x02.</description>
+        </field>
+        <field name="Commanded PGN" type="u24">
+            <description>Requested or Commanded PGN # being acknowledged</description>
+        </field>
+        <field name="PGN Error Code" type="Error Codes Acknowledgement">
+            <description>Value 0x4 indicates that "Request is not supported." For this condition field 4 will be 0x4 - "Request  Not Supported" and field 5 will be 0xFF indicating no additional "parameter error code" fields following.</description>
+        </field>
+        <field name="Transmission Interval_Priority Error Code" type="Error Codes Transmit Interval Acknowledgement" />
+        <field name="Number Of Requested Or Commanded Parameters" type="u8" >
+            <description>Value 0xFF indicates no fields follow</description>
+        </field>
+        <blob name="Parameters" count="0"/>
+    </pgn>
+    <pgn name="Command Group Function" number="126208" priority="3" isFastPacket="true">
+        <description>See Request Group Function for description.</description>
+        <field name="Command Group Function Code" type="Group Function" fixedValue="Command Message">
+            <description>This is the Command message, set = 0x01.</description>
+        </field>
+        <field name="Commanded PGN" type="u24"/>
+        <field name="Priority Setting" type="Priority Set"/>
+        <fill width="4"/>
+        <field name="Number Of Pairs Of Commanded Parameters" type="u8"/>
+        <blob name="Parameters" count="0"/>
+    </pgn>
+
+    <pgn name="PGN List" number="126464" priority="6" isFastPacket="true">
+        <description>
+            The list of PGNs transmitted or received by this module.
+            On J1939 networks, requesting this PGN will cause a receive list PGN and a separate
+            transmit list PGN to be transmitted. See the function code field for the type.
+        </description>
+        <field name="Group Function" type="Transmitted PGN Group Function Code">
+            <description>
+                The type of this PGN
+            </description>
+        </field>
+        <!-- PENDING:(WLF:-XCIU-:) Apparently we can't have arrays with count="0"... IMHO this would be very useful - this could be an array of type="PGN"... -->
+        <blob name="Parameter Group Numbers" count="0">
+            <description>
+                A list of PGNs
+            </description>
+        </blob>
+    </pgn>
+
+    <pgn name="System Time" number="126992" priority="3">
+        <!-- PENDING - PGN number=126992 will give a data page of 1, which means PDUForge will
+         interpret this as a fast packet PDU. However it isn't defined as such here and won't
+         be sent as a fast packet and so PDUForge will fail to process it when receiving and the
+         message won't be pushed up the stack. -->
+        <description>
+            This PGN provides a regular transmission of UTC time and
+            date, as well as a synchronising mechanism for measurement data.
+        </description>
+        <field name="SID" type="Sequence ID"/>
+        <field name="Source" type="Time Source"/>
+        <fill width="4"/>
+        <field name="Date" type="Generic Date"/>
+        <field name="Time" type="Generic Time Of Day"/>
+    </pgn>
+    <pgn name="Heartbeat" number="126993" priority="7">
+        <!-- PENDING - PGN number=126993 will give a data page of 1, which means PDUForge will
+         interpret this as a fast packet PDU. However it isn't defined as such here and won't
+         be sent as a fast packet and so PDUForge will fail to process it when receiving and the
+         message won't be pushed up the stack. -->
+        <description>
+            This PGN shall be transmitted by all NMEA devices.
+            Reception of this PGN confirms that a device is still present on the network.
+            Reception of this PGN may also be used to maintain an address to NAME association table within the receiving device.
+            The transmission interval may be used by the receiving unit to determine the time-out value for the connection supervision.
+            The value contained in Field 1 of this PGN reflects the PGN's current Transmission Interval. Changes to this PGN's Transmission
+            Interval shall be reflected in Field 1
+        </description>
+        <field name="Update Rate" type="Data Interval"/>
+        <field name="Heartbeat Sequence Counter" type="Generic Counter, Short"/>
+        <field name="Class 1 CAN Controller State" type="CAN State"/>
+        <field name="Class 2 Second CAN Controller State" type="CAN State"/>
+        <field name="Equipment Status" type="Device Status"/>
+        <fill width="2"/>
+        <fill width="32"/>
+    </pgn>
+    <pgn name="Product Information" number="126996" priority="6" isFastPacket="true">
+        <description>
+            Provides product information onto the network that could be important for determining quality of data coming from this product. Each
+            field must be provided if the data is typically available from such a product. At minimum the NMEA Network Database Version,
+            NMEA Manufacturer's Product Code, and NMEA Certification Level must be provided.
+            All ISO Request (PGN 059904) requests for the Product Information parameter group shall be destination address specific (as
+            opposed to global). Once a node issues an ISO Request for Product Information, the node shall not issue a subsequent ISO
+            Request for Product Information until the full response has been received for the first request or the response has timed out in
+            accordance with ISO 11783-3, "Controller response time and time out defaults".
+            All NMEA Request group function (PGN 126208) requests for the Product Information parameter group without specifying request
+            parameters shall be destination address specific (as opposed to global). Once a node issues an NMEA Request for Product
+            Information, the node shall not issue a subsequent NMEA Request for Product Information until the full response has been received
+            for the first request or the response has timed out in accordance with ISO 11783-3, "Controller response time and time out defaults".
+            Note 1: NMEA encourages manufacturers to provide the capability to support multiple NMEA Network Message database versions
+            within their product. This provides a means for manufacturers products to retain backwards compatibility with previous versions of
+            the database and existing legacy products.
+            This parameter group contains static information and therefore should not be requested periodically, but may be requested as
+            needed.
+        </description>
+        <field name="NMEA Network Message Database Version" type="Generic Numeric ID, Medium"/>
+        <field name="NMEA Manufacturer's Product Code" type="Generic Numeric ID, Medium"/>
+        <blob name="Manufacturer's Model ID" count="32" capacity="32" />
+        <blob name="Manufacturer's Software Version Code" count="32" capacity="32" />
+        <blob name="Manufacturer's Model Version" count="32" capacity="32" />
+        <blob name="Manufacturer's Model Serial Code" count="32" capacity="32" />
+        <field name="NMEA 2000 Certification Level" type="NMEA Certification Level"/>
+        <field name="Load Equivalency" type="Load Equivalency Number"/>
+    </pgn>
+    <pgn name="Destination Addressable Single Frame" number="61184" priority="6">
+        <description>
+            Destination Addressable Single Frame Proprietary.
+            PENDING: Priority should be the priority of the PGN we are sending. Using
+            6 for now as we will probably only send messages with a priority of 6 anyway.
+        </description>
+        <field name="PGN LSByte" type="u8" />
+        <blob name="Data" count="0" />
+    </pgn>
+    <pgn name="Destination Addressable Fast-Packet" number="126720" priority="6" isFastPacket="true">
+        <description>
+            Destination Addressable Fast-Packet Proprietary.
+            PENDING: Priority should be the priority of the PGN we are sending. Using
+            6 for now as we will probably only send messages with a priority of 6 anyway.
+        </description>
+        <field name="PGN LSByte" type="u8" />
+        <blob name="Data" count="0" />
+    </pgn>
+    <pgn name="Vessel Heading" number="127250" priority="2" isFastPacket="false">
+        <!-- PENDING - PGN number=127250 will give a data page of 1, which means PDUForge will
+         interpret this as a fast packet PDU. However it isn't defined as such here and won't
+         be sent as a fast packet and so PDUForge will fail to process it when receiving and the
+         message won't be pushed up the stack. -->
+        <description>
+            Heading sensor value with a flag for True or Magnetic.  If the sensor value is Magnetic, the deviation field can be used to produce a
+            Magnetic heading, and the variation field can be used to correct the Magnetic heading to produce a True heading.
+            To obtain Magnetic Heading from the Heading Sensor Reading: Add Deviation to Heading Sensor Reading.
+            To obtain True Heading: Add Variation to Magnetic Heading.
+            The Heading Sensor Reading may or may not be corrected for Deviation and the Deviation field set to 'DataNotAvailable'. (A
+            flux-gate compass may be compensated for Deviation without being able to produce the Deviation corresponding to every Heading)
+            If the Heading sensor does not provide Variation by itself, it shall set the value to 'Data Not Available'.
+            A source which provides Magnetic Variation only, should use PGN 127258 Magnetic Variation.
+            Variation provided in this PGN is the one currently in use by this device. If this device is also a source of variation, it should also
+            transmit Magnetic Variation PGN 127258.
+            A steering compass must send rapidly, a second backup compass may send at a slower rate, a Variation only source may send this
+            at a slow rate.
+            A deviation table may be programmed into the compass using the  Command Group Function (PGN 126208) message and sending
+            Heading Sensor Reading and Deviation for each entry of the table.
+        </description>
+        <field name="Sequence ID" type="Sequence ID" />
+        <field name="Heading Sensor Reading" type="Heading Sensor Reading" />
+        <field name="Deviation" type="Magnetic Heading Correction" />
+        <field name="Variation" type="Magnetic Heading Correction" />
+        <field name="Heading Sensor Reference" type="Direction Reference" />
+        <fill width="6" />
+    </pgn>
+    <pgn name="Rate Of Turn" number="127251" priority="2" isFastPacket="false" >
+        <!-- PENDING - PGN number=127251 will give a data page of 1, which means PDUForge will
+         interpret this as a fast packet PDU. However it isn't defined as such here and won't
+         be sent as a fast packet and so PDUForge will fail to process it when receiving and the
+         message won't be pushed up the stack. -->
+        <description>
+            Rate of Turn is the rate of change of the Heading.
+            Heading is defined as the direction of the vertical projection of the fore-and-aft line of the ship onto the horizontal plane
+        </description>
+        <field name="Sequence ID" type="Sequence ID" />
+        <field name="RoT" type="Rate of Turn" >
+            <description>
+                Ideally would be 'Rate of Turn', but cannot have a Field with the same name as the PGN
+            </description>
+        </field>
+        <fill width="24" />
+    </pgn>
+    <pgn name="Engine Parameters, Rapid Update" number="127488" priority="2" isFastPacket="false">
+        <!-- PENDING - PGN number=127488 will give a data page of 1, which means PDUForge will
+         interpret this as a fast packet PDU. However it isn't defined as such here and won't
+         be sent as a fast packet and so PDUForge will fail to process it when receiving and the
+         message won't be pushed up the stack. -->
+        <description>
+            Provides data with a high update rate for a specific engine
+            in a single frame message. The first field provides information as to
+            which engine. This PGN if used with PGN 127489 will provide most Engine
+            data.
+        </description>
+        <field name="Engine Instance" type="u8">
+            <description>
+                This data instance field shall be enumerated on a globally unique basis beginning
+                on the Port side with instance number 0 and incrementing towards Starboard.
+                Devices in Propulsion Class 50 and Function Code 140 shall be the first
+                enumeration sequence (i.e. 0, 1, 2, 3, ...n) prior to moving to a different Class and
+                Function Code. Devices of the next Class and Function Code shall continue the
+                enumeration sequence ( i.e. n+1, n+2,...).
+            </description>
+        </field>
+        <field name="Engine Speed" type="Rate Of Rotation"/>
+        <field name="Engine Boost Pressure" type="Generic Pressure"/>
+        <field name="Engine Tilt / Trim" type="Generic Percent Of Range"/>
+        <fill width="16"/>
+    </pgn>
+    <pgn name="Engine Parameters, Dynamic" number="127489" priority="2" isFastPacket="true">
+        <description>
+            Used to provide real-time operational data and status relevant to a specific
+            engine, indicated by the engine instance field. This message would normally be
+            broadcast periodically to provide information for instrumentation or control
+            functions.
+            The Engine Discrete Status 1 and Engine Discrete Status 2 fields (11 and 12)
+            are required and may not be transmitted as unavailable. Reserved bits
+            in these two fields shall be set to 0.
+            For example, if a sensor is not provided to detect water in the fuel, a 0 shall
+            be placed in the corresponding bit position; If a sensor is provided to detect
+            water in the fuel and water in the fuel is not indicated a 0 shall be placed in
+            the bit position; The only time that a 1 is placed in the bit position is when
+            both a sensor is provided to detect water in the fuel, and water in the fuel is
+            indicated.
+        </description>
+        <field name="Engine Instance" type="u8">
+            <description>
+                This data instance field shall be enumerated on a globally unique basis beginning
+                on the Port side with instance number 0 and incrementing towards Starboard.
+                Devices in Propulsion Class 50 and Function Code 140 shall be the first
+                enumeration sequence (i.e. 0, 1, 2, 3, ...n) prior to moving to a different Class and
+                Function Code. Devices of the next Class and Function Code shall continue the
+                enumeration sequence ( i.e. n+1, n+2,...).
+            </description>
+        </field>
+        <field name="Engine Oil Pressure" type="Generic Pressure"/>
+        <field name="Engine Oil Temperature" type="Temperature, High"/>
+        <field name="Engine Temperature" type="Generic Temperature"/>
+        <field name="Alternator Potential" type="Voltage, DC"/>
+        <field name="Fuel Rate" type="Flow Rate, Low"/>
+        <field name="Total Engine Hours" type="Run Time, Engine"/>
+        <field name="Engine Coolant Pressure" type="Generic Pressure"/>
+        <field name="Fuel Pressure" type="Generic Pressure, High"/>
+        <fill width="8"/>
+        <field name="Engine Discrete Status 1" type="Engine Discrete Warning Status 1 Flag ID"/>
+        <field name="Engine Discrete Status 2" type="Engine Discrete Warning Status 2 Flag ID"/>
+        <field name="Percent Engine Load" type="Generic Percent Of Range"/>
+        <field name="Percent Engine Torque" type="Generic Percent Of Range"/>
+
+    </pgn>
+    <pgn name="Position, Rapid Update" number="129025" priority="2" isFastPacket="false">
+        <!-- PENDING - PGN number=129025 will give a data page of 1, which means PDUForge will
+         interpret this as a fast packet PDU. However it isn't defined as such here and won't
+         be sent as a fast packet and so PDUForge will fail to process it when receiving and the
+         message won't be pushed up the stack. -->
+        <description>
+            This PGN provides latitude and longitude referenced to WGS84.
+            Being defined as a single frame message, as opposed to other PGNs that include
+            latitude and longitude and are defined as fast or multi-packet, this PGN lends
+            itself to being transmitted more frequently without using up excessive bandwidth
+            on the bus for the benefit of receiving equipment that may require rapid position
+            updates.
+        </description>
+        <field name="Latitude" type="Latitude, WGS-84" />
+        <field name="Longitude" type="Longitude, WGS-84" />
+    </pgn>
+    <pgn name="COG and SOG, Rapid Update" number="129026" priority="2" isFastPacket="false">
+        <!-- PENDING - PGN number=129026 will give a data page of 1, which means PDUForge will
+         interpret this as a fast packet PDU. However it isn't defined as such here and won't
+         be sent as a fast packet and so PDUForge will fail to process it when receiving and the
+         message won't be pushed up the stack. -->
+        <description>
+            This PGN is a single frame PGN that provides Course Over Ground (COG) and Speed Over Ground (SOG).
+            Being a single frame message, as opposed to other PGNs that include COG and SOG and are defined as multi-packet,
+            this PGN lends itself to being transmitted more frequently, without using up excessive bandwidth on the bus.
+            This may be of benefit to receiving equipment requiring rapid COG and SOG updates.
+        </description>
+        <field name="Sequence ID" type="Sequence ID" />
+        <field name="COG Reference" type="Direction Reference" />
+        <fill width="6" />
+        <field name="Course Over Ground" type="Course-Over-Ground" />
+        <field name="Speed Over Ground" type="Generic Speed" />
+    </pgn>
+    <pgn name="GNSS Position Data" number="129029" priority="3" isFastPacket="true">
+        <description>
+            This PGN conveys a comprehensive set of Global Navigation Satellite System (GNSS) parameters,
+            including position information. Equipment transmitting this PGN would typically also transmit PGN 129025 (Position, Rapid Update).
+            The sequence ID may be used to synchronise the data with data from other PGNs originating from the same source.
+            For example, a GPS chart plotter with integrated depth finder might output both PGN 128009 and PGN 129545 (water depth)
+            for each position.
+        </description>
+        <field name="Sequence ID" type="Sequence ID" />
+        <field name="Position date" type="Generic Date" />
+        <field name="Position Time" type="Generic Time Of Day" />
+        <field name="Latitude" type="Latitude (Extended Resolution)" />
+        <field name="Longitude" type="Longitude (Extended Resolution)" />
+        <field name="Altitude" type="Altitude (Extended Resolution)" />
+        <field name="Type Of System" type="Type Of System" />
+        <field name="Method, GNSS" type="Quality, GNSS" />
+        <field name="Integrity" type="GNSS Integrity" />
+        <fill width="6" />
+        <field name="Number Of SVs" type="Generic Counter, Short" />
+        <field name="HDOP" type="DOP" />
+        <field name="PDOP" type="DOP" />
+        <field name="Geoidal Separation" type="Geoidal Separation" />
+        <field name="Number Of Reference Stations" type="Generic Counter, Short" />
+        <!-- PENDING: Only 0 is supported for now.
+             In reality this is followed by a blob of N sets of Reference Station Type/ID/AgeOfCorrections -->
+    </pgn>
+    <pgn name="Cross Track Error" number="129283" priority="3" isFastPacket="false">
+        <!-- PENDING - PGN number=129283 will give a data page of 1, which means PDUForge will
+         interpret this as a fast packet PDU. However it isn't defined as such here and won't
+         be sent as a fast packet and so PDUForge will fail to process it when receiving and the
+         message won't be pushed up the stack. -->
+        <description>
+            This PGN provides the magnitude of position error perpendicular to the desired course.
+            Definitions of Navigation Terminated Status Pair:
+            No: Normal
+            Yes: Last PGN when Navigation was terminated
+            Error: Navigation Error
+            Unavailable: Flag not supported
+        </description>
+        <field name="Sequence ID" type="Sequence ID" />
+        <field name="XTE Mode" type="Mode, Data" />
+        <fill width="2" />
+        <field name="Navigation Terminated" type="Generic Status Pair" />
+        <field name="XTE" type="XTE" />
+    </pgn>
+    <pgn name="Navigation Data" number="129284" priority="3" isFastPacket="true" >
+        <description>
+            This PGN provides essential navigation data for following a route. Transmissions
+            will originate from products that can create and manage routes using way-points. This information
+            is intended for navigational repeaters.
+            Transmission intervals should be aligned to latitude and longitude update rates.
+        </description>
+        <field name="Sequence ID" type="Sequence ID" />
+        <field name="Distance To Destination Waypoint" type="Distance, Unsigned" />
+        <field name="Course/Bearing Reference" type="Direction Reference" />
+        <field name="Perpendicular Crossed" type="Generic Status Pair" />
+        <field name="Arrival Circle Entered" type="Generic Status Pair" />
+        <field name="Calculation Type" type="Calculation Type" />
+        <field name="ETA Time" type="Generic Time Of Day" />
+        <field name="ETA Date" type="Generic Date" />
+        <field name="Bearing, Origin To Destination Waypoint" type="Bearing" />
+        <field name="Bearing, Position To Destination Waypoint" type="Bearing" />
+        <field name="Origin Waypoint Number" type="Generic Numeric ID, Large" />
+        <field name="Destination Waypoint Number" type="Generic Numeric ID, Large" />
+        <field name="Destination Waypoint Latitude" type="Latitude, WGS-84" />
+        <field name="Destination Waypoint Longitude" type="Longitude, WGS-84" />
+        <field name="Waypoint Closing Velocity" type="Generic Speed, Signed - Large">
+            <description>
+                Positive value indicates approaching Way-point, negative indicates moving away from Way-point
+            </description>
+        </field>
+    </pgn>
+    <pgn name="Set and Drift, Rapid Update" number="129291" priority="3" isFastPacket="false" >
+        <!-- PENDING - PGN number=129291 will give a data page of 1, which means PDUForge will
+         interpret this as a fast packet PDU. However it isn't defined as such here and won't
+         be sent as a fast packet and so PDUForge will fail to process it when receiving and the
+         message won't be pushed up the stack. -->
+        <description>
+            The Set and Drift effect on the Vessel is the direction and the speed of a current. The Course and Speed (through water) vector
+            added to the Set and Drift vector is the COG and SOG vector. The bearings may be True or Magnetic referenced.
+            When Set and Drift is calculated from data from a GPS, a compass and a speed log, the Set and Drift estimate will be influenced by
+            current, weather and anything that sets the ship off from the intended Course.
+            The Sequence ID may be used to tie the data to time, position, sample number
+        </description>
+        <field name="Sequence ID" type="Sequence ID" />
+        <field name="Set Reference" type="Direction Reference" />
+        <fill width="6" />
+        <field name="Set" type="Current Flow Direction" />
+        <field name="Drift" type="Generic Speed" />
+        <fill width="16" />
+    </pgn>
+    <pgn name="GNSS DOPs" number="129539" priority="6" isFastPacket="false" >
+        <!-- PENDING - PGN number=129539 will give a data page of 1, which means PDUForge will
+         interpret this as a fast packet PDU. However it isn't defined as such here and won't
+         be sent as a fast packet and so PDUForge will fail to process it when receiving and the
+         message won't be pushed up the stack. -->
+        <description>
+            This PGN provides a single transmission containing GNSS status and dilution of precision components (DOP) that indicate the
+            contribution of satellite geometry to the overall positioning error. There are three DOP parameters reported, horizontal (HDOP),
+            Vertical (VDOP) and time (TDOP).
+        </description>
+        <field name="Sequence ID" type="Sequence ID" />
+        <field name="Set Mode" type="Mode, GNSS" />
+        <field name="Op Mode" type="Mode, GNSS" />
+        <fill width="2" />
+        <field name="HDOP" type="DOP" />
+        <field name="VDOP" type="DOP" />
+        <field name="TDOP" type="DOP" />
+    </pgn>
+
+</protocol>

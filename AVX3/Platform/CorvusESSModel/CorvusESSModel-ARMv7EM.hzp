@@ -1,0 +1,42 @@
+<!DOCTYPE CrossStudio_Project_File>
+<solution Name="CorvusESSModel-ARMv7EM" target="8" version="2">
+  <project Name="CorvusESSModel-ARMv7EM">
+    <configuration
+      Name="Common"
+      Platform="ARM"
+      arm_architecture="v7EM"
+      arm_core_type="Cortex-M4"
+      arm_instruction_set="Thumb"
+      arm_library_instruction_set="Thumb"
+      c_additional_options="-Wshadow"
+      c_enforce_ansi_checking="Yes"
+      c_preprocessor_definitions="TOOLCHAIN_RCWARM_$(StudioMajorVersion)_$(StudioMinorVersion);ARCHITECTURE_ARMV7EM"
+      c_user_include_directories="Interface"
+      gcc_c_language_standard="c11"
+      gcc_cplusplus_language_standard="c++20"
+      hidden="Yes"
+      project_dependencies="AVX3Types-ARMv7EM-Prebuild(AVX3Types-ARMv7EM);CorvusESSTypes-ARMv7EM-Prebuild(CorvusESSTypes-ARMv7EM);HJTypes-ARMv7EM-Prebuild(HJTypes-ARMv7EM)"
+      project_type="Library" />
+    <folder Name="Source Files">
+      <configuration Name="Common" filter="c;cpp;cxx;cc;h;s;asm;inc" />
+      <file file_name="Source/CorvusESSModel.cpp" />
+      <file file_name="Source/BatterySystemController.cpp" />
+      <file file_name="Source/BatteryString.cpp" />
+      <file file_name="Source/RedundantModbusInterface.cpp" />
+      <file file_name="Source/BatteryStack.cpp" />
+    </folder>
+    <folder Name="Interface">
+      <file file_name="Interface/CorvusESSModel/CorvusESSModel.h" />
+      <file file_name="Interface/CorvusESSModel/SystemConstraints.h" />
+      <file file_name="Interface/CorvusESSModel/BatterySystemController.h" />
+      <file file_name="Interface/CorvusESSModel/BatteryString.h" />
+      <file file_name="Interface/CorvusESSModel/BackupBatterySystemController.h" />
+      <file file_name="Interface/CorvusESSModel/RedundantModbusInterface.h" />
+      <file file_name="Interface/CorvusESSModel/BatteryStack.h" />
+    </folder>
+  </project>
+  <configuration
+    Name="Project"
+    c_preprocessor_definitions="__THUMB"
+    hidden="Yes" />
+</solution>

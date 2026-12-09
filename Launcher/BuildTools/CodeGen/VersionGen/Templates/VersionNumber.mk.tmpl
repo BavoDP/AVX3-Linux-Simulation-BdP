@@ -1,0 +1,69 @@
+## Template for the implementation of Makefile Version Number information.
+## Include the output into a .mk file with:
+##      include filename
+##
+## @file VersionNumber.mk.tmpl
+## @date 04/05/2016
+##
+<% import sys %>\
+<% import os %>\
+<% 
+    # Start with a pile of pre-processing to get things nicely arranged for easy use later...
+    doc = params['doc']
+    helpers = params['helpers']
+
+    defines = params['defines']
+    build = defines.get('BUILD_NUMBER', '0')
+    BuildNum = int(build, 0)
+
+    if doc.version.package is not None:
+        if doc.version.package.PatchNum is not None:
+            PackagePatchStr = '.' + str(doc.version.package.PatchNum)
+        else:
+            PackagePatchStr = ''
+%>\
+# ${doc.version.description}.
+#
+#    Automagically generated - Do not edit!
+#
+#    For an explanation of Versioning in HJ code, see:
+#    "\\hamctl\Information Libraries\Activities Library\Asset Activities\Control Systems\AVX3\Development\Design\2015-01 Source Code Organisation\Deliverables\Software Versioning.pdf"
+#
+#   Generator:
+#        ${helpers.standardise_gen_path(sys.argv[0])}
+#    XML Model:
+#        ${helpers.standardise_gen_path(params['model'].__file__)}
+#    Generator Command Line:
+#        ${' '.join(sys.argv[1:])}
+
+% if doc.version.package is not None:
+VERSION_SET = ${doc.version.package.set}
+    % if doc.version.package.PatchNum is not None:
+VERSION_PATCH = ${doc.version.package.patch}
+    % endif
+% elif doc.version.group is not None:
+VERSION_MAJOR = ${doc.version.group.major}
+VERSION_MINOR = ${doc.version.group.minor}
+VERSION_PATCH = ${doc.version.group.patch}
+% endif
+VERSION_BUILD = ${BuildNum}
+VERSION_STAGE = ${doc.version.component.stage}
+
+% if doc.version.package is not None:
+PACKAGE_VERSION = ${doc.version.package.SetNum}.${BuildNum}${PackagePatchStr}${doc.version.component.StageSuffix}
+% elif doc.version.group is not None:
+# The File Version as a Windows-compatible string - suitable for use
+# as 'FileVersion' in .rc files.
+# Note that 'Build' ALWAYS equals '0' for FileVersion / FILEVERSION.
+FILE_VERSION = ${doc.version.group.MajorNum}.${doc.version.group.MinorNum}.0.${doc.version.group.PatchNum}
+
+# The FULL Product Version as a Windows-compatible string - suitable
+# for use as 'ProductVersion' in .rc files,
+# and for presentation (in GUIs and as a response to '--version').
+    % if doc.version.component is not None:
+PRODUCT_VERSION = ${doc.version.group.MajorNum}.${doc.version.group.MinorNum}.${BuildNum}.${doc.version.group.PatchNum}${doc.version.component.StageSuffix}
+    % else:
+PRODUCT_VERSION = ${doc.version.group.MajorNum}.${doc.version.group.MinorNum}.${BuildNum}.${doc.version.group.PatchNum}
+    % endif
+% endif
+

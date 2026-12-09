@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Platform\AVX3MemoryStructures\AVX3MemoryStructures-Win32.vcxproj">
+      <Project>{08038155-864A-44FD-BE26-6CC8074B1008}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\HJTypes\HJTypes-Win32.vcxproj">
+      <Project>{BDF5F811-03E6-4015-B8D2-A8560C45D362}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{535F9D58-C47C-46F0-9EAC-6D8830DA8DD8}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>AVX3PopulationWin32</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <OutDir>$(SolutionDir)Output\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)Output\$(Configuration)\$(MSBuildProjectName)-MSVS_$(PlatformToolset)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <OutDir>$(SolutionDir)Output\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)Output\$(Configuration)\$(MSBuildProjectName)-MSVS_$(PlatformToolset)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>ARCHITECTURE_X86;TOOLCHAIN_MSVS_$(PlatformToolset);_DEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(SolutionDir)Platform\AVX3MemoryStructures\Interface;$(SolutionDir)Platform\HJMemoryStructures\Interface;$(SolutionDir)Platform\HJTypes\Interface;$(SolutionDir)Platform\AVX3Types\Interface;$(SolutionDir)Platform\HJConsoleApp\Interface;$(SolutionDir)Platform\CxxTest;$(SolutionDir)Platform\HJDataUtilities\Interface;$(SolutionDir)Platform\HamRTime\Interface;Interface;UnitTests;Source;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalOptions>/w14062 /w15038 %(AdditionalOptions)</AdditionalOptions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+    <PreBuildEvent>
+      <Command>
+      </Command>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>ARCHITECTURE_X86;TOOLCHAIN_MSVS_$(PlatformToolset);NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(SolutionDir)Platform\AVX3MemoryStructures\Interface;$(SolutionDir)Platform\HJMemoryStructures\Interface;$(SolutionDir)Platform\HJTypes\Interface;$(SolutionDir)Platform\AVX3Types\Interface;$(SolutionDir)Platform\HJConsoleApp\Interface;$(SolutionDir)Platform\CxxTest;$(SolutionDir)Platform\HJDataUtilities\Interface;$(SolutionDir)Platform\HamRTime\Interface;Interface;UnitTests;Source;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalOptions>/w14062 /w15038 %(AdditionalOptions)</AdditionalOptions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+    <PreBuildEvent>
+      <Command>
+      </Command>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="Interface\AVX3Population\ACUacPopulation.h" />
+    <ClInclude Include="Interface\AVX3Population\ACUmainPopulation.h" />
+    <ClInclude Include="Interface\AVX3Population\BIUmainPopulation.h" />
+    <ClInclude Include="Interface\AVX3Population\CCUmainPopulation.h" />
+    <ClInclude Include="Interface\AVX3Population\CIUmainPopulation.h" />
+    <ClInclude Include="Interface\AVX3Population\EIUethPopulation.h" />
+    <ClInclude Include="Interface\AVX3Population\EIUmainPopulation.h" />
+    <ClInclude Include="Interface\AVX3Population\GPIUmainPopulation.h" />
+    <ClInclude Include="Interface\AVX3Population\HRIUmainPopulation.h" />
+    <ClInclude Include="Interface\AVX3Population\JCUmainPopulation.h" />
+    <ClInclude Include="Interface\AVX3Population\LCUmainPopulation.h" />
+    <ClInclude Include="Interface\AVX3Population\MBUmainPopulation.h" />
+    <ClInclude Include="Interface\AVX3Population\NTUmainPopulation.h" />
+    <ClInclude Include="Interface\AVX3Population\PCUbackupV2Population.h" />
+    <ClInclude Include="Interface\AVX3Population\PCUbackupPopulation.h" />
+    <ClInclude Include="Interface\AVX3Population\PCUmainV2Population.h" />
+    <ClInclude Include="Interface\AVX3Population\PCUmainPopulation.h" />
+    <ClInclude Include="Interface\AVX3Population\SDUapiPopulation.h" />
+    <ClInclude Include="Interface\AVX3Population\SDUmainPopulation.h" />
+    <ClInclude Include="Interface\AVX3Population\VCUgatePopulation.h" />
+    <ClInclude Include="Interface\AVX3Population\VCUmainPopulation.h" />
+    <ClInclude Include="Interface\AVX3Population\XIUmainPopulation.h" />
+    <ClInclude Include="Interface\AVX3Population\XIUxiPopulation.h" />
+    <ClInclude Include="Interface\AVX3Population\xJUmainPopulation.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Source\ACUacPopulation.cpp" />
+    <ClCompile Include="Source\ACUmainPopulation.cpp" />
+    <ClCompile Include="Source\BIUmainPopulation.cpp" />
+    <ClCompile Include="Source\CCUmainPopulation.cpp" />
+    <ClCompile Include="Source\CIUmainPopulation.cpp" />
+    <ClCompile Include="Source\EIUethPopulation.cpp" />
+    <ClCompile Include="Source\EIUmainPopulation.cpp" />
+    <ClCompile Include="Source\GPIUmainPopulation.cpp" />
+    <ClCompile Include="Source\HRIUmainPopulation.cpp" />
+    <ClCompile Include="Source\JCUmainPopulation.cpp" />
+    <ClCompile Include="Source\LCUmainPopulation.cpp" />
+    <ClCompile Include="Source\MBUmainPopulation.cpp" />
+    <ClCompile Include="Source\NTUmainPopulation.cpp" />
+    <ClCompile Include="Source\PCUbackupV2Population.cpp" />
+    <ClCompile Include="Source\PCUbackupPopulation.cpp" />
+    <ClCompile Include="Source\PCUmainV2Population.cpp" />
+    <ClCompile Include="Source\PCUmainPopulation.cpp" />
+    <ClCompile Include="Source\SDUapiPopulation.cpp" />
+    <ClCompile Include="Source\SDUmainPopulation.cpp" />
+    <ClCompile Include="Source\VCUgatePopulation.cpp" />
+    <ClCompile Include="Source\VCUmainPopulation.cpp" />
+    <ClCompile Include="Source\XIUmainPopulation.cpp" />
+    <ClCompile Include="Source\XIUxiPopulation.cpp" />
+    <ClCompile Include="Source\xJUmainPopulation.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

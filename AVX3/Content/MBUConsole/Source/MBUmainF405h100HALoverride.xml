@@ -1,0 +1,13 @@
+<HAL>
+    <!-- Override needed for CrossBus to change sendorder to Priority -->
+    <CAN name="Cross" port="CAN1" bitrate="250000" sendorder="Priority" queuedepth="24" description="Schematic name PENDING"/>
+
+    <!-- Change the MICRO_TX and MICRO_RX pins to Output/Inputs so that we can use them
+         to communicated out Operational status for Mux switching purposes (they were
+         configured as Alternate function) -->
+    <GPIO port="GPIOA">
+        <channel name="MICRO_TX" id="9" type="Output" mode="PushPull" speed="Low"/>
+        <channel name="MICRO_RX" id="10" type="Input" pull="Up"/>
+    </GPIO>
+
+</HAL>

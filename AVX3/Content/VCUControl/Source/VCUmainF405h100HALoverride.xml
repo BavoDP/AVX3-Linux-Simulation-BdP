@@ -1,0 +1,9 @@
+<HAL>
+    <!-- Override needed for CrossBus to change sendorder to Priority -->
+    <CAN name="Extension" port="CAN1" bitrate="250000" sendorder="Priority" queuedepth="24" description="Schematic name BUS_EXT"/>
+    <CAN name="SystemRing" port="CAN2" bitrate="250000" sendorder="Priority" queuedepth="24" description="Schematic name BUS_S1"/>
+
+    <!-- Add in CANOverNIL drivers -->
+    <CAN name="GateMicroLink" port="GateMicroLink" type="OverNIL"/>
+    <NIL name="GateMicroLink" port="GateMicroLink" type="OverUSART"/>
+</HAL>

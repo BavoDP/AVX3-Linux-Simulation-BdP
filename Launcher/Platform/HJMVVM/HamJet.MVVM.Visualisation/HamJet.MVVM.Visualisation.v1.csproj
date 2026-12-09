@@ -1,0 +1,104 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <LangVersion>14.0</LangVersion>
+    <OutputType>Library</OutputType>
+
+    <RootNamespace>HamJet.MVVM</RootNamespace>
+    <AssemblyName>HamJet.MVVM.Visualisation.v1</AssemblyName>
+
+    <!-- WPF + WinForms -->
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+
+    <!-- Match old behaviour: only compile explicitly listed files -->
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+	<EnableDefaultPageItems>false</EnableDefaultPageItems>
+
+    <!-- Because you have Properties\AssemblyInfo.cs -->
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+
+    <!-- Keep behaviour close to old project -->
+    <ImplicitUsings>false</ImplicitUsings>
+    <Nullable>disable</Nullable>
+	
+	<Deterministic>false</Deterministic>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>$(SolutionDir)\Output\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>$(SolutionDir)\Output\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+
+  <!-- Extra desktop reference that isn't automatically added by the SDK -->
+
+  <!-- Explicit compile items because default compile items are disabled -->
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Source\Generated\VersionNumber.cs" />
+    <Compile Include="Source\ViewModel\HelperClasses\Point.cs" />
+    <Compile Include="Source\ViewModel\CartesianGraphViewModel.cs" />
+    <Compile Include="Source\ViewModel\LineSeriesViewModel.cs" />
+    <Compile Include="Source\ViewResources\CustomControls\BaseGraphControl.cs" />
+    <Compile Include="Source\ViewModel\AbstractClasses\BaseGraphViewModel.cs" />
+    <Compile Include="Source\ViewModel\AbstractClasses\BaseSeriesViewModel.cs" />
+    <Compile Include="Source\ViewModel\AxisViewModel.cs" />
+    <Compile Include="Source\ViewModel\HelperClasses\ImmutablePoint.cs" />
+    <Compile Include="Source\ViewModel\LiveGraphViewModel.cs" />
+    <Compile Include="Source\ViewModel\LiveSeriesViewModel.cs" />
+    <Compile Include="Source\ViewResources\CustomControls\CartesianGraphControl.xaml.cs">
+      <DependentUpon>CartesianGraphControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Source\ViewResources\CustomControls\LiveGraphControl.xaml.cs">
+      <DependentUpon>LiveGraphControl.xaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <!-- XAML controls -->
+  <ItemGroup>
+    <Page Include="Source\ViewResources\CustomControls\CartesianGraphControl.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Source\ViewResources\CustomControls\LiveGraphControl.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+
+  <!-- Project references -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Platform\HJSupportModelBase\HamJet.Models.Support.Base\HamJet.Models.Support.Base.v1.csproj" />
+    <ProjectReference Include="..\..\..\Platform\HJAppDiagnostics\HamJet.Diagnostics.App\HamJet.Diagnostics.App.v1.csproj" />
+    <ProjectReference Include="..\HamJet.MVVM\HamJet.MVVM.v1.csproj" />
+  </ItemGroup>
+
+  <!-- NuGet packages -->
+  <ItemGroup>
+    <PackageReference Include="ZedGraph" />
+  </ItemGroup>
+
+  <!-- Pre-build make step, converted from old PreBuildEvent -->
+  <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
+    <Exec Command="HJBash -c make -s -C $(ProjectDir) -f $(ProjectDir)HamJet.MVVM.Visualisation-CodeGen.mk all" />
+  </Target>
+
+</Project>

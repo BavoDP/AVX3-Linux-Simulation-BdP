@@ -1,0 +1,117 @@
+<!DOCTYPE CrossStudio_Project_File>
+<solution Name="HJHAL-STM32F3xx" target="8" version="2">
+  <project Name="HJHAL-STM32F3xx">
+    <configuration
+      Name="Common"
+      Platform="ARM"
+      arm_architecture="v7EM"
+      arm_core_type="Cortex-M4"
+      arm_instruction_set="Thumb"
+      arm_library_instruction_set="Thumb"
+      c_enforce_ansi_checking="Yes"
+      c_additional_options="-Wshadow"
+      c_preprocessor_definitions="TOOLCHAIN_RCWARM_$(StudioMajorVersion)_$(StudioMinorVersion);ARCHITECTURE_ARMV7EM"
+      c_user_include_directories="Interface"
+      gcc_c_language_standard="c11"
+      gcc_cplusplus_language_standard="c++20"
+      hidden="Yes"
+      project_type="Library" project_dependencies="HJTypes-ARMv7EM-Prebuild(HJTypes-ARMv7EM);NMEA0183Protocol-ARMv7EM-Prebuild(NMEA0183Protocol-ARMv7EM);ISO11783Protocol-ARMv7EM-Prebuild(ISO11783Protocol-ARMv7EM);ISO11783Types-ARMv7EM-Prebuild(ISO11783Types-ARMv7EM)"/>
+    <folder Name="Source Files">
+      <configuration Name="Common" filter="c;cpp;cxx;cc;h;s;asm;inc" />
+      <folder Name="Drivers">
+        <file file_name="Source/Extensions/STM32F3xxADCDriver.cpp" />
+        <file file_name="Source/Extensions/STM32F3xxuPClockDriver.cpp" />
+        <file file_name="Source/Extensions/STM32F3xxuPDriver.cpp" />
+        <file file_name="Source/Extensions/STM32F3xxGPIODriver.cpp" />
+        <file file_name="Source/Extensions/STM32F3xxBlockingSPIMasterDriver.cpp" />
+        <file file_name="Source/Extensions/STM32F3xxCANDriver.cpp" />
+        <file file_name="Source/Extensions/STM32F3xxUSARTDriver.cpp" />
+        <file file_name="Source/Extensions/STM32F3xxBlockingI2CMasterDriver.cpp" />
+        <file file_name="Source/Extensions/STM32F3xxDMADriver.cpp" />
+        <file file_name="Source/Extensions/STM32F3xxDMAedRxUSARTDriver.cpp" />
+        <file file_name="Source/Extensions/STM32F3xxRTCDriver.cpp" />
+        <file file_name="Source/Extensions/STM32F3xxPWMDriver.cpp" />
+        <file file_name="Source/Extensions/STM32F3xxPulseOutDriver.cpp" />
+        <file file_name="Source/Extensions/STM32F3xxDMAedSPIMasterDriver.cpp" />
+      </folder>
+      <file file_name="Source/HAL.cpp" />
+      <file file_name="Source/ADCDriver.cpp" />
+      <file file_name="Source/NILOverUSARTDriver.cpp" />
+      <file file_name="Source/CANOverNILDriver.cpp" />
+      <file file_name="Source/MLX90316ADCDriver.cpp" />
+      <file file_name="Source/MLX90333ADCDriver.cpp" />
+      <file file_name="Source/TLC5971PWMDriver.cpp" />
+      <file file_name="Source/ISL28023ADCDriver.cpp" />
+      <file file_name="Source/PCA9655EGPIODriver.cpp" />
+      <file file_name="Source/AD5623RDACDriver.cpp" />
+      <file file_name="Source/AD575xAACDriver.cpp" />
+      <file file_name="Source/FRAMNVDriver.cpp" />
+      <file file_name="Source/MB85RSxxxFRAMNVDriver.cpp" />
+      <file file_name="Source/CHIMUMicroVRUDriver.cpp" />
+      <file file_name="Source/AD7327ADCDriver.cpp" />
+      <file file_name="Source/AD514xPotentiometerDriver.cpp" />
+      <file file_name="Source/GPSDriver.cpp" />
+    </folder>
+    <folder Name="Interface">
+      <file file_name="Interface/HJHAL/ADCDriver.h" />
+      <file file_name="Interface/HJHAL/CANDriver.h" />
+      <file file_name="Interface/HJHAL/GPIODriver.h" />
+      <file file_name="Interface/HJHAL/SPIMasterDriver.h" />
+      <file file_name="Interface/HJHAL/uPClockDriver.h" />
+      <file file_name="Interface/HJHAL/uPDriver.h" />
+      <folder Name="Extensions">
+        <folder Name="STM32F3xx">
+          <file file_name="Interface/HJHAL/Extensions/STM32F3xxADCDriver.h" />
+          <file file_name="Interface/HJHAL/Extensions/STM32F3xxBlockingSPIMasterDriver.h" />
+          <file file_name="Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" />
+          <file file_name="Interface/HJHAL/Extensions/STM32F3xxGPIODriver.h" />
+          <file file_name="Interface/HJHAL/Extensions/STM32F3xxuPClockDriver.h" />
+          <file file_name="Interface/HJHAL/Extensions/STM32F3xxUSARTDriver.h" />
+          <file file_name="Interface/HJHAL/Extensions/STM32F3xxBlockingI2CMasterDriver.h" />
+          <file file_name="Interface/HJHAL/Extensions/STM32F3xxDMADriver.h" />
+          <file file_name="Interface/HJHAL/Extensions/STM32F3xxDMAedRxUSARTDriver.h" />
+          <file file_name="Interface/HJHAL/Extensions/STM32F3xxRTCDriver.h" />
+          <file file_name="Interface/HJHAL/Extensions/STM32F3xxPWMDriver.h" />
+          <file file_name="Interface/HJHAL/Extensions/STM32F3xxPulseOutDriver.h" />
+          <file file_name="Interface/HJHAL/Extensions/STM32F3xxuPDriver.h" />
+          <file file_name="Interface/HJHAL/Extensions/STM32F3xxDMAedSPIMasterDriver.h" />
+        </folder>
+      </folder>
+      <file file_name="Interface/HJHAL/HAL.h" />
+      <file file_name="Interface/HJHAL/USARTDriver.h" />
+      <file file_name="Interface/HJHAL/CANFrame.h" />
+      <file file_name="Interface/HJHAL/NILDriver.h" />
+      <file file_name="Interface/HJHAL/CANOverNILDriver.h" />
+      <file file_name="Interface/HJHAL/NILOverUSARTDriver.h" />
+      <file file_name="Interface/HJHAL/MLX90316ADCDriver.h" />
+      <file file_name="Interface/HJHAL/MLX90333ADCDriver.h" />
+      <file file_name="Interface/HJHAL/TLC5971PWMDriver.h" />
+      <file file_name="Interface/HJHAL/PWMDriver.h" />
+      <file file_name="Interface/HJHAL/ISL28023ADCDriver.h" />
+      <file file_name="Interface/HJHAL/PCA9655EGPIODriver.h" />
+      <file file_name="Interface/HJHAL/DACDriver.h" />
+      <file file_name="Interface/HJHAL/I2CMasterDriver.h" />
+      <file file_name="Interface/HJHAL/AD5623RDACDriver.h" />
+      <file file_name="Interface/HJHAL/AACDriver.h" />
+      <file file_name="Interface/HJHAL/AD575xAACDriver.h" />
+      <file file_name="Interface/HJHAL/NVDriver.h" />
+      <file file_name="Interface/HJHAL/FRAMNVDriver.h" />
+      <file file_name="Interface/HJHAL/MB85RSxxxFRAMNVDriver.h" />
+      <file file_name="Interface/HJHAL/CANDriverDiagnostics.h" />
+      <file file_name="Interface/HJHAL/NILDriverDiagnostics.h" />
+      <file file_name="Interface/HJHAL/USARTDriverDiagnostics.h" />
+      <file file_name="Interface/HJHAL/RingDriver.h" />
+      <file file_name="Interface/HJHAL/RingDriverDiagnostics.h" />
+      <file file_name="Interface/HJHAL/AHRSDriver.h" />
+      <file file_name="Interface/HJHAL/IMUDriver.h" />
+      <file file_name="Interface/HJHAL/GPSDriver.h" />
+      <file file_name="Interface/HJHAL/GPSDriverDiagnostics.h" />
+      <file file_name="Interface/HJHAL/CHIMUMicroVRUDriver.h" />
+      <file file_name="Interface/HJHAL/AD7327ADCDriver.h" />
+      <file file_name="Interface/HJHAL/RTCDriver.h" />
+      <file file_name="Interface/HJHAL/PulseOutDriver.h" />
+      <file file_name="Interface/HJHAL/AD514xPotentiometerDriver.h" />
+    </folder>
+  </project>
+  <configuration Name="Project" c_preprocessor_definitions="" hidden="Yes" />
+</solution>

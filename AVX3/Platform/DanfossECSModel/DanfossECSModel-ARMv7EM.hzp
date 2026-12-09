@@ -1,0 +1,62 @@
+<!DOCTYPE CrossStudio_Project_File>
+<solution Name="DanfossECSModel-ARMv7EM" target="8" version="2">
+  <project Name="DanfossECSModel-ARMv7EM">
+    <configuration
+      Name="Common"
+      Platform="ARM"
+      arm_architecture="v7EM"
+      arm_core_type="Cortex-M4"
+      arm_instruction_set="Thumb"
+      arm_library_instruction_set="Thumb"
+      c_additional_options="-Wshadow"
+      c_enforce_ansi_checking="Yes"
+      c_preprocessor_definitions="TOOLCHAIN_RCWARM_$(StudioMajorVersion)_$(StudioMinorVersion);ARCHITECTURE_ARMV7EM"
+      c_user_include_directories="Interface"
+      gcc_c_language_standard="c11"
+      gcc_cplusplus_language_standard="c++20"
+      hidden="Yes"
+      project_dependencies="AVX3Types-ARMv7EM-Prebuild(AVX3Types-ARMv7EM);DanfossECSTypes-ARMv7EM-Prebuild(DanfossECSTypes-ARMv7EM);HJTypes-ARMv7EM-Prebuild(HJTypes-ARMv7EM)"
+      project_type="Library" />
+    <folder Name="Source Files">
+      <configuration Name="Common" filter="c;cpp;cxx;cc;h;s;asm;inc" />
+      <file file_name="Source/DanfossECSModel.cpp" />
+      <file file_name="Source/DCDCConverter.cpp" />
+      <file file_name="Source/ElectricMachine.cpp" />
+      <file file_name="Source/ElectricPropulsionLine.cpp" />
+      <file file_name="Source/EnergyStorageSystem.cpp" />
+      <file file_name="Source/Inverter.cpp" />
+      <file file_name="Source/ACHouseLoad.cpp" />
+      <file file_name="Source/EditronControlSystem.cpp" />
+      <file file_name="Source/DCLink.cpp" />
+      <file file_name="Source/Genset.cpp" />
+      <file file_name="Source/SystemControl.cpp" />
+      <file file_name="Source/BatteryStringGroup.cpp" />
+      <file file_name="Source/Utilities.cpp" />
+      <file file_name="Source/ControlModule.cpp" />
+    </folder>
+    <folder Name="Interface">
+      <file file_name="Interface/DanfossECSModel/DanfossECSModel.h" />
+      <file file_name="Interface/DanfossECSModel/DanfossECSModelDefinitions.h" />
+      <file file_name="Interface/DanfossECSModel/DCDCConverter.h" />
+      <file file_name="Interface/DanfossECSModel/ElectricMachine.h" />
+      <file file_name="Interface/DanfossECSModel/ElectricPowerConverter.h" />
+      <file file_name="Interface/DanfossECSModel/ElectricPropulsionLine.h" />
+      <file file_name="Interface/DanfossECSModel/EnergyStorageSystem.h" />
+      <file file_name="Interface/DanfossECSModel/IExternalSourceOwner.h" />
+      <file file_name="Interface/DanfossECSModel/Inverter.h" />
+      <file file_name="Interface/DanfossECSModel/SystemConstraints.h" />
+      <file file_name="Interface/DanfossECSModel/EditronControlSystem.h" />
+      <file file_name="Interface/DanfossECSModel/DCLink.h" />
+      <file file_name="Interface/DanfossECSModel/Genset.h" />
+      <file file_name="Interface/DanfossECSModel/SystemControl.h" />
+      <file file_name="Interface/DanfossECSModel/BatteryStringGroup.h" />
+      <file file_name="Interface/DanfossECSModel/Utilities.h" />
+      <file file_name="Interface/DanfossECSModel/IConverter.h" />
+      <file file_name="Interface/DanfossECSModel/ControlModule.h" />
+    </folder>
+  </project>
+  <configuration
+    Name="Project"
+    c_preprocessor_definitions="__THUMB"
+    hidden="Yes" />
+</solution>

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<memorystructure name="BIUmain Environment Hardware Table" version="1" namespace="AVX3MemoryStructures" header="EnvironmentHardwareTable" linkersymbol="__environment_hardware_table_start__">
+    <comment>
+        Environment Hardware Table Memory Structure for the BIUmain.
+        This structure contains calibration and population data.
+    </comment>
+    <warning>
+        This structure is controlled as it is used in Manufacturing.
+        Changes to this structure CAN lead to Engineering Change Notices (ECNs) which affect part numbering.
+        PENDING: Simulation values could depend on PCBA schematic revision - These values are from 117010-B0 and 117011-B0
+    </warning>
+
+    <field name="MON48V R High" type="Resistance, High" description="MON48V High resistor value" simdefault="47000" />
+    <field name="MON48V R Low" type="Resistance, High" description="MON48V Low resistor value" simdefault="2400" />
+    <field name="MON5V R High" type="Resistance, High" description="MON5V High resistor value" simdefault="10000" />
+    <field name="MON5V R Low" type="Resistance, High" description="MON5V Low resistor value" simdefault="10000" />
+    <field name="MON5VEXT R High" type="Resistance, High" description="MON5VEXT High resistor value" simdefault="10000" />
+    <field name="MON5VEXT R Low" type="Resistance, High" description="MON5VEXT Low resistor value" simdefault="10000" />
+    
+    <field name="Internal ADC VREF" type="Voltage" description="Reference voltage for internal ADCs" simdefault="3.3" />
+
+    <field name="BTN Not Pressed Threshold" type="Voltage" description="Button not pressed threshold value" simdefault="1.5" />
+    <field name="BTN Pressed Threshold" type="Voltage" description="Button pressed threshold value" simdefault="0.5" />
+
+    <extension version="1">
+        <comment>Illumination balancing values</comment>
+        <field name="BTN1 Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="BTN1 Balanced Illumination Min" type="uint16_t" />
+        <field name="BTN2 Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="BTN2 Balanced Illumination Min" type="uint16_t" />
+        <field name="BTN3 Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="BTN3 Balanced Illumination Min" type="uint16_t" />
+        <field name="BTN4 Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="BTN4 Balanced Illumination Min" type="uint16_t" />
+        <field name="BTN5 Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="BTN5 Balanced Illumination Min" type="uint16_t" />
+        <field name="BTN6 Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="BTN6 Balanced Illumination Min" type="uint16_t" />
+        <field name="BTN7 Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="BTN7 Balanced Illumination Min" type="uint16_t" />
+        <field name="BTN8 Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="BTN8 Balanced Illumination Min" type="uint16_t" />
+
+        <field name="LAMP1 Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="LAMP1 Balanced Illumination Min" type="uint16_t" />
+        <field name="LAMP2 Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="LAMP2 Balanced Illumination Min" type="uint16_t" />
+        <field name="LAMP3 Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="LAMP3 Balanced Illumination Min" type="uint16_t" />
+        <field name="LAMP4 Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="LAMP4 Balanced Illumination Min" type="uint16_t" />
+        <field name="LAMP5 Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="LAMP5 Balanced Illumination Min" type="uint16_t" />
+        <field name="LAMP6 Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="LAMP6 Balanced Illumination Min" type="uint16_t" />
+        <field name="LAMP7 Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="LAMP7 Balanced Illumination Min" type="uint16_t" />
+
+        <field name="TRACKBAR1 Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="TRACKBAR1 Balanced Illumination Min" type="uint16_t" />
+        <field name="TRACKBAR2 Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="TRACKBAR2 Balanced Illumination Min" type="uint16_t" />
+        <field name="TRACKBAR3 Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="TRACKBAR3 Balanced Illumination Min" type="uint16_t" />
+        <field name="TRACKBAR4 Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="TRACKBAR4 Balanced Illumination Min" type="uint16_t" />
+    </extension>
+
+    <extension version="2">
+        <comment>Extended Illumination balancing values (Separate A/B Control)</comment>
+        <field name="BTN1A Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="BTN1A Balanced Illumination Min" type="uint16_t" />
+        <field name="BTN1B Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="BTN1B Balanced Illumination Min" type="uint16_t" />
+        <field name="BTN2A Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="BTN2A Balanced Illumination Min" type="uint16_t" />
+        <field name="BTN2B Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="BTN2B Balanced Illumination Min" type="uint16_t" />
+        <field name="BTN3A Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="BTN3A Balanced Illumination Min" type="uint16_t" />
+        <field name="BTN3B Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="BTN3B Balanced Illumination Min" type="uint16_t" />
+        <field name="BTN4A Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="BTN4A Balanced Illumination Min" type="uint16_t" />
+        <field name="BTN4B Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="BTN4B Balanced Illumination Min" type="uint16_t" />
+        <field name="BTN5A Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="BTN5A Balanced Illumination Min" type="uint16_t" />
+        <field name="BTN5B Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="BTN5B Balanced Illumination Min" type="uint16_t" />
+        <field name="BTN6A Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="BTN6A Balanced Illumination Min" type="uint16_t" />
+        <field name="BTN6B Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="BTN6B Balanced Illumination Min" type="uint16_t" />
+        <field name="BTN7A Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="BTN7A Balanced Illumination Min" type="uint16_t" />
+        <field name="BTN7B Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="BTN7B Balanced Illumination Min" type="uint16_t" />
+        <field name="BTN8A Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="BTN8A Balanced Illumination Min" type="uint16_t" />
+        <field name="BTN8B Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="BTN8B Balanced Illumination Min" type="uint16_t" />
+
+        <field name="LAMP1A Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="LAMP1A Balanced Illumination Min" type="uint16_t" />
+        <field name="LAMP1B Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="LAMP1B Balanced Illumination Min" type="uint16_t" />
+        <field name="LAMP3A Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="LAMP3A Balanced Illumination Min" type="uint16_t" />
+        <field name="LAMP3B Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="LAMP3B Balanced Illumination Min" type="uint16_t" />
+        <field name="LAMP4A Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="LAMP4A Balanced Illumination Min" type="uint16_t" />
+        <field name="LAMP4B Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="LAMP4B Balanced Illumination Min" type="uint16_t" />
+    </extension>
+
+</memorystructure>

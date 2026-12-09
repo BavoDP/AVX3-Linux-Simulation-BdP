@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<memorystructure name="GPIUmain Environment Hardware Table" version="1" namespace="AVX3MemoryStructures" header="EnvironmentHardwareTable" linkersymbol="__environment_hardware_table_start__">
+    <comment>
+        Environment Hardware Table Memory Structure for the GPIUmain.
+        This structure contains calibration and population data.
+    </comment>
+    <warning>
+        This structure is controlled as it is used in Manufacturing.
+        Changes to this structure CAN lead to Engineering Change Notices (ECNs) which affect part numbering.
+        PENDING: Simulation values could depend on PCBA schematic revision - These values are from 117903-C0
+    </warning>
+
+    <field name="Internal ADC VREF" type="Voltage" description="Reference voltage for internal ADCs" simdefault="3.3" />
+
+    <!-- All values correct as at 117903-C0 -->
+    <field name="MON48V R High" type="Resistance, High" description="MON48V High resistor value" simdefault="47000" />
+    <field name="MON48V R Low" type="Resistance, High" description="MON48V Low resistor value" simdefault="2400" />
+    <field name="MON5V R High" type="Resistance, High" description="MON5V High resistor value" simdefault="15000" />
+    <field name="MON5V R Low" type="Resistance, High" description="MON5V Low resistor value" simdefault="15000" />
+    <field name="MON3V3M R High" type="Resistance, High" description="MON3V3M High resistor value" simdefault="15000" />
+    <field name="MON3V3M R Low" type="Resistance, High" description="MON3V3M Low resistor value" simdefault="15000" />
+
+    <field name="AIO Monitor ADC VREF" type="Voltage" description="Reference voltage for external AIO Monitor ADCs (AD7327)" simdefault="2.5" />
+    <field name="AIOMON14V7 R High" type="Resistance, High" description="AIOMON14V7 High resistor value" simdefault="10000" />
+    <field name="AIOMON14V7 R Low" type="Resistance, High" description="AIOMON14V7 Low resistor value" simdefault="15000" />
+    <field name="AIN1 R Shunt" type="Resistance, Very Low" description="Analog Current Input 1 Shunt resistor value" simdefault="100">
+        <comment>(R70 in schematic 117903-C0)</comment>
+    </field>
+    <field name="AIN2 R Shunt" type="Resistance, Very Low" description="Analog Current Input 2 Shunt resistor value" simdefault="100">
+        <comment>(R71 in schematic 117903-C0)</comment>
+    </field>
+    <field name="AIO Monitor R Shunt" type="Resistance, Very Low" description="AIO Current Output Monitoring Shunt resistor value" simdefault="100">
+        <comment>(R63 in schematic 117903-C0)</comment>
+    </field>
+
+</memorystructure>

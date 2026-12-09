@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<diagnostics name="SDUConsole" description="Diagnostic definitions for a SDUConsole Node">
+
+    <include path="SDUmainPowerMonitor.h" />
+    <include path="MainTask.h" />
+    <include path="CommandTask.h" />
+    <include path="HJHAL/uPDriver.h" />
+    <include path="HamRTime/Diagnostics/Trace.h" />
+    <include path="HamRTime/Memory/SystemHeap.h" />
+    <include path="HJDataLinkComms/CANFramePool.h" />
+    <include path="HJDataLinkComms/DatablockPool.h" />
+    <include path="ISO11783Comms/PDUPool.h" />
+    <include path="Generated/HWMap.h" />
+    <include path="Generated/NetworkMap.h" />
+    <include path="HJFileSystem/FileSystemManager.h" />
+    <include path="PerformanceMonitor.h"/>
+
+    <collection name="Power">
+        <item code="Power Input 48V" kind="level" type="HJTypes::Voltage" doBackgroundRetrieval="true" priority="1">
+            <location>AVX3::SDUmainPowerMonitor::Power48VDiagnostic()</location>
+        </item>
+        <item code="Power Internal 5V" kind="level" type="HJTypes::Voltage" doBackgroundRetrieval="true" priority="1">
+            <location>AVX3::SDUmainPowerMonitor::Power5VDiagnostic()</location>
+        </item>
+        <item code="Power Internal 5VS" kind="level" type="HJTypes::Voltage" doBackgroundRetrieval="true" priority="1">
+            <location>AVX3::SDUmainPowerMonitor::Power5VSDiagnostic()</location>
+        </item>
+        <item code="Power Internal 3V3" kind="level" type="HJTypes::Voltage" doBackgroundRetrieval="true" priority="1">
+            <location>AVX3::SDUmainPowerMonitor::Power3V3Diagnostic()</location>
+        </item>
+    </collection>
+
+    <collection name="Comms">
+        <collection name="System Network">
+            <content template="Network">
+                <locationPrefix>HamJet::Comms::Network::NetworkStack::NetworkPortDiagnostics(HamJet::Comms::Network::NetworkPortID::SystemNetwork).</locationPrefix>
+            </content>
+        </collection>
+        <collection name="Cross Bus">
+            <content template="Bus">
+                <locationPrefix>HamJet::Comms::Network::NetworkStack::BusPortDiagnostics(HamJet::Comms::Network::BusPortID::Cross).</locationPrefix>
+            </content>
+        </collection>
+        <collection name="COM Micro Bus">
+            <content template="CAN Frame Buffer Port">
+                <locationPrefix>HamJet::Comms::Network::NetworkStack::CANFrameBufferPortDiagnostics(HamJet::Comms::Network::BusPortID::COMMicro).</locationPrefix>
+            </content>
+            <content template="Bus">
+                <locationPrefix>HamJet::Comms::Network::NetworkStack::BusPortDiagnostics(HamJet::Comms::Network::BusPortID::COMMicro).</locationPrefix>
+            </content>
+        </collection>
+        <collection name="API Micro Bus">
+            <content template="CAN Frame Buffer Port">
+                <locationPrefix>HamJet::Comms::Network::NetworkStack::CANFrameBufferPortDiagnostics(HamJet::Comms::Network::BusPortID::APIMicro).</locationPrefix>
+            </content>
+            <content template="Bus">
+                <locationPrefix>HamJet::Comms::Network::NetworkStack::BusPortDiagnostics(HamJet::Comms::Network::BusPortID::APIMicro).</locationPrefix>
+            </content>
+        </collection>
+        <collection name="Bus Bridge">
+            <content template="CAN Frame Buffer Port">
+                <locationPrefix>HamJet::Comms::Network::NetworkStack::CANFrameBufferPortDiagnostics(HamJet::Comms::Network::BusBridgeID::System).</locationPrefix>
+            </content>
+            <content template="Bus Bridge">
+                <locationPrefix>HamJet::Comms::Network::NetworkStack::BusBridgeDiagnostics(HamJet::Comms::Network::BusBridgeID::System).</locationPrefix>
+            </content>
+        </collection>
+        <collection name="Cross CAN">
+            <content template="CAN">
+                <locationPrefix>HamJet::Drivers::HAL::CANPortDiagnostics(HamJet::Drivers::HWMap::CANPort::Cross).</locationPrefix>
+            </content>
+        </collection>
+        <collection name="COM Micro Link CAN">
+            <content template="Link CAN">
+                <locationPrefix>HamJet::Drivers::HAL::CANPortDiagnostics(HamJet::Drivers::HWMap::CANPort::COMMicroLink).</locationPrefix>
+            </content>
+        </collection>
+        <collection name="API Micro Link CAN">
+            <content template="Link CAN">
+                <locationPrefix>HamJet::Drivers::HAL::CANPortDiagnostics(HamJet::Drivers::HWMap::CANPort::APIMicroLink).</locationPrefix>
+            </content>
+        </collection>
+        <collection name="COM Micro Link NIL">
+            <content template="NIL">
+                <locationPrefix>HamJet::Drivers::HAL::NILPortDiagnostics(HamJet::Drivers::HWMap::NILPort::COMMicroLink).</locationPrefix>
+            </content>
+        </collection>
+        <collection name="API Micro Link NIL">
+            <content template="NIL">
+                <locationPrefix>HamJet::Drivers::HAL::NILPortDiagnostics(HamJet::Drivers::HWMap::NILPort::APIMicroLink).</locationPrefix>
+            </content>
+        </collection>
+        <collection name="COM Micro Link USART">
+            <content template="USART">
+                <locationPrefix>HamJet::Drivers::HAL::USARTPortDiagnostics(HamJet::Drivers::HWMap::USARTPort::COMMicroLink).</locationPrefix>
+            </content>
+        </collection>
+        <collection name="API Micro Link USART">
+            <content template="USART">
+                <locationPrefix>HamJet::Drivers::HAL::USARTPortDiagnostics(HamJet::Drivers::HWMap::USARTPort::APIMicroLink).</locationPrefix>
+            </content>
+        </collection>
+    </collection>
+
+</diagnostics>

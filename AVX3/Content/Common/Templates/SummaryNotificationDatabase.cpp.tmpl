@@ -1,0 +1,55 @@
+## Template for the SummaryNotificationDatabase C++ implementation.
+##
+<% import sys %>\
+<% import os %>\
+/// A Database of Notification Data for generating text Summaries.
+///
+/// Automagically generated - Do not edit!
+///
+/// Generator:
+///     ${params['helpers'].standardise_gen_path(sys.argv[0])}
+/// XML Model:
+///     ${params['helpers'].standardise_gen_path(params['model'].__file__)}
+/// Generator Command Line:
+///     ${' '.join(sys.argv[1:])}
+///
+
+<%
+    doc = params['doc']
+    sections = doc.database.sections
+%>
+
+#include "SummaryNotificationDatabase.h"
+
+using namespace AVX3;
+using namespace HamJet::Types::AVX3Types;
+
+// Constant data
+// This pointer will be populated on construction
+SummaryNotificationData* SummaryNotificationDatabase::_punknownNotification = nullptr;
+SummaryNotificationData SummaryNotificationDatabase::_notifications[NotificationDatabase::NotificationCount] =
+{
+% for section in sections:
+    // ${section.name} Notifications:
+%   for notification in section.notifications:
+    {
+NotificationID::${notification.codename},
+NotificationData::NotificationLevel::${notification.data.level},
+"${notification.display.summary}"
+    },
+%   endfor
+% endfor
+};
+
+// Data validation (strictly less than to account for the requirement for null terminator):
+% for section in sections:
+    // ${section.name} Notifications:
+%   for notification in section.notifications:
+%       if notification.data.level in [ "Confirmation", "Warning", "Alarm" ] and notification.display.maximumSummaryLength == 0:
+    static_assert( false, "${notification.name} must have summary text!" );
+%       endif
+%       if notification.display.maximumSummaryLength > 0:
+    static_assert( ${notification.display.maximumSummaryLength} < SummaryNotificationData::MaximumSummaryTextLength, "${notification.name} summary is too long to fit" );
+%       endif
+%   endfor
+% endfor

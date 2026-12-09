@@ -1,0 +1,472 @@
+<?xml version="1.0" encoding="utf-8"?>
+<dictionary xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+xsi:schemaLocation="http://hamctl/svn/Software/Applications/BuildTools/CodeGeneration/trunk/Content/CodeGen/TypesGen/Schema/Types.xsd
+file:..\..\..\BuildTools\CodeGen\TypesGen\Schema\Types.xsd" name="InTechCCLTypes" version="0.21">
+    <enum name="Discrete" datatype="u2" default="Signal Not Available">
+        <entry value="0x0" name="False" />
+        <entry value="0x1" name="True" />
+        <entry value="0x3" name="Signal Not Available" />
+    </enum>
+    <enum name="Button State" datatype="u2" default="Signal Not Available">
+        <entry value="0x0" name="Not Pressed" />
+        <entry value="0x1" name="Pressed" />
+        <entry value="0x2" name="Error" />
+        <entry value="0x3" name="Signal Not Available" />
+    </enum>
+    <enum name="Sleep Request" datatype="u2" default="None">
+        <entry value="0x0" name="None" />
+        <entry value="0x1" name="Prevent Sleep" />
+        <entry value="0x2" name="Force Sleep" />
+        <entry value="0x3" name="Signal Not Available" />
+    </enum>
+    <enum name="Silent Request" datatype="u2" default="None">
+        <entry value="0x0" name="None" />
+        <entry value="0x1" name="ForceSilent" />
+        <entry value="0x3" name="Signal Not Available" />
+    </enum>
+    <enum name="Switch State Demand" datatype="u2" default="Signal Not Available">
+        <entry value="0x0" name="Open" />
+        <entry value="0x1" name="Closed" />
+        <entry value="0x3" name="Signal Not Available" />
+    </enum>
+    <enum name="Restart Signal" datatype="u2" default="False">
+        <entry value="0x0" name="False" />
+        <entry value="0x1" name="True" />
+        <entry value="0x2" name="Abort" />
+    </enum>
+    <enum name="Switch State Feedback" datatype="u2" default="Signal Not Available">
+        <entry value="0x0" name="Open" />
+        <entry value="0x1" name="Closed" />
+        <entry value="0x2" name="Error" />
+        <entry value="0x3" name="Signal Not Available" />
+    </enum>
+    <enum name="Aggregated Switch State Feedback" datatype="u2" default="Signal Not Available (0b11)">
+        <entry value="0x0" name="Signal Not Available (0b00)" comment="Both 0b00 and 0b11 are defined in the dbc as SNA."/>
+        <entry value="0x1" name="Low" />
+        <entry value="0x2" name="High" />
+        <entry value="0x3" name="Signal Not Available (0b11)" comment="Both 0b00 and 0b11 are defined in the dbc as SNA." />
+    </enum>
+    <enum name="Fake Disconnect Demand" datatype="u2" default="Signal Not Available">
+        <entry value="0x0" name="Signal Not Available" />
+        <entry value="0x1" name="Default" />
+        <entry value="0x2" name="Disconnect" />
+    </enum>
+    <!-- Note: Precondition here is in the sense of VDV261, where the EVSE supplies power to "precondition" the vehicle for passengers: i.e. Hotel for Air Con/Heating, etc.
+         It is not Precondition in the usual logical sense of "A is a precondition for B"
+    -->
+    <enum name="Air Conditioning Precondition" datatype="u2" default="Signal Not Available">
+        <entry value="0x0" name="Only Warm Water and Ventilation" />
+        <entry value="0x1" name="Hot Water and Heating" />
+        <entry value="0x2" name="No Hot Water, Cooling or Vent" />
+        <entry value="0x3" name="Signal Not Available" />
+    </enum>
+    <enum name="Lock State" datatype="u4" default="Signal Not Available">
+        <entry value="0x0" name="Lock Open" />
+        <entry value="0x1" name="Lock Closed" />
+        <entry value="0x2" name="Error" />
+        <entry value="0x3" name="Moving" />
+        <entry value="0x4" name="Unclear" />
+        <entry value="0xF" name="Signal Not Available" />
+    </enum>
+    <enum name="CCS Plug Type" datatype="u4" default="Signal Not Available">
+        <entry value="0x0" name="Not Connected" />
+        <entry value="0x1" name="Type1 Not Latched" />
+        <entry value="0x2" name="Type1 Latched" />
+        <entry value="0x3" name="Type2 Connected 13A" />
+        <entry value="0x4" name="Type2 Connected 20A" />
+        <entry value="0x5" name="Type2 Connected 32A" />
+        <entry value="0x6" name="Type2 Connected 63A" />
+        <entry value="0xE" name="Invalid" />
+        <entry value="0xF" name="Signal Not Available" />
+    </enum>
+    <enum name="EVSE ID Sequence Number" datatype="u4" default="Signal Not Available">
+        <entry value="0x0" name="EVSEID1" />
+        <entry value="0x1" name="EVSEID2" />
+        <entry value="0x2" name="EVSEID3" />
+        <entry value="0x3" name="EVSEID4" />
+        <entry value="0x4" name="EVSEID5" />
+        <entry value="0x5" name="EVSEID6" />
+        <entry value="0x6" name="muxLen" />
+        <entry value="0xF" name="Signal Not Available" />
+    </enum>
+    <enum name="CCL State" datatype="u4" default="Signal Not Available">
+        <entry value="0x0" name="Start Up" />
+        <entry value="0x1" name="Stand By" />
+        <entry value="0x2" name="Connected" />
+        <entry value="0x3" name="Charging" />
+        <entry value="0x4" name="Safe State" />
+        <entry value="0x5" name="Diagnostic CCL" />
+        <entry value="0x6" name="Diagnostic CMS" />
+        <entry value="0x7" name="AC Sleep" />
+        <entry value="0xF" name="Signal Not Available" />
+    </enum>
+    <enum name="Wakeup Reason" datatype="u4" default="Signal Not Available">
+        <entry value="0x0" name="Unknown" />
+        <entry value="0x1" name="WU_IN" />
+        <entry value="0x2" name="Plug Connect/Release" />
+        <entry value="0x3" name="VCU_CAN" />
+        <entry value="0x4" name="CHARGING_CAN" />
+        <entry value="0x5" name="Plug Connect" />
+        <entry value="0x6" name="Plug Release" />
+        <entry value="0x7" name="EVSE" />
+        <entry value="0x8" name="MCU Fault Pin" />
+        <entry value="0x9" name="Auto Wake Up" />
+        <entry value="0xA" name="Long Duration Timer" />
+        <entry value="0xF" name="Signal Not Available" />
+    </enum>
+    <enum name="EVSE AC/DC Parameter ID" datatype="u4" default="Signal Not Available">
+        <entry value="0x0" name="DC Max Discharge Values" />
+        <entry value="0x1" name="DC Min Discharge Values" />
+        <entry value="0x2" name="AC/DC MinChargePower" />
+        <entry value="0x3" name="AC Max ChargePower" />
+        <entry value="0x4" name="AC PresentActivePower" />
+        <entry value="0x5" name="AC TargetActivePower" />
+        <entry value="0x6" name="AC TargetReactivePower" />
+        <entry value="0x7" name="muxLen" />
+        <entry value="0xF" name="Signal Not Available" />
+    </enum>
+    <enum name="High Voltage Switch State" datatype="u4" default="Signal Not Available">
+        <entry value="0x0" name="Open" />
+        <entry value="0x1" name="Ready To Close" />
+        <entry value="0x2" name="Closed" />
+        <entry value="0x3" name="Error" />
+        <entry value="0xF" name="Signal Not Available" />
+    </enum>
+    <enum name="EVSE Status" datatype="u4" default="Signal Not Available">
+        <entry value="0x0" name="EVSE Not Ready" />
+        <entry value="0x1" name="EVSE Ready" />
+        <entry value="0x2" name="EVSE Shutdown" />
+        <entry value="0x3" name="EVSE Utility Interrupt Event" />
+        <entry value="0x4" name="EVSE Isolation Monitoring Active" />
+        <entry value="0x5" name="EVSE Emergency Shutdown" />
+        <entry value="0x6" name="EVSE Malfunction" />
+        <entry value="0xE" name="Invalid" />
+        <entry value="0xF" name="Signal Not Available" />
+    </enum>
+    <enum name="Charging Protocol" datatype="u4" default="Signal Not Available">
+        <entry value="0x0" name="Not Defined" />
+        <entry value="0x1" name="DIN70121" />
+        <entry value="0x2" name="ISO15118" />
+        <entry value="0x3" name="Not Supported" />
+        <entry value="0x4" name="ISO15118-20 DC" />
+        <entry value="0x5" name="ISO15118-20 AC" />
+        <entry value="0xF" name="Signal Not Available" />
+    </enum>
+    <enum name="Charging Mode" datatype="u4" default="Signal Not Available">
+        <entry value="0x0" name="None" />
+        <entry value="0x1" name="Not Supported" />
+        <entry value="0x2" name="Mode 1" />
+        <entry value="0x3" name="Mode 2" />
+        <entry value="0x4" name="Mode 3" />
+        <entry value="0x5" name="Mode 4" />
+        <entry value="0x7" name="Signal Not Available" />
+    </enum>
+    <enum name="Plug State" datatype="u4" default="Signal Not Available">
+        <entry value="0x0" name="No Plug" />
+        <entry value="0x1" name="Plug Present" />
+        <entry value="0x2" name="AC Plug Present" />
+        <entry value="0x3" name="Defect" />
+        <entry value="0xF" name="Signal Not Available" />
+    </enum>
+    <enum name="EVSE State" datatype="u4" default="Signal Not Available">
+        <entry value="0x0" name="Default" />
+        <entry value="0x1" name="Init" />
+        <entry value="0x2" name="Authentification" />
+        <entry value="0x3" name="Parameter" />
+        <entry value="0x4" name="Isolation" />
+        <entry value="0x5" name="Pre-Charge" />
+        <entry value="0x6" name="Charge" />
+        <entry value="0x7" name="Welding" />
+        <entry value="0x8" name="Stop Charge" />
+        <entry value="0x9" name="Session Stop" />
+        <entry value="0xA" name="Shut Off" />
+        <entry value="0xB" name="Paused" />
+        <entry value="0xC" name="Error" />
+        <entry value="0xD" name="Resume" />
+        <entry value="0xF" name="Signal Not Available" />
+    </enum>
+    <enum name="VDV261 Vehicle Conditioning Parameter ID" datatype="u4" default="Signal Not Available">
+        <entry value="0x0" name="Multiplexed Message No 0" />
+        <entry value="0x1" name="Multiplexed Message No 1" />
+        <entry value="0x2" name="Multiplexed Message No 2" />
+        <entry value="0x3" name="Multiplexed Message No 3" />
+        <entry value="0x4" name="Multiplexed Message No 4" />
+        <entry value="0xF" name="Signal Not Available" />
+    </enum>
+    <enum name="Control Pilot State" datatype="u4" default="Signal Not Available">
+        <entry value="0x0" name="A" />
+        <entry value="0x1" name="B" />
+        <entry value="0x2" name="C" />
+        <entry value="0x3" name="D" />
+        <entry value="0x4" name="E" />
+        <entry value="0x5" name="F" />
+        <entry value="0xE" name="Invalid" />
+        <entry value="0xF" name="Signal Not Available" />
+    </enum>
+    <enum name="VCU Error Number" datatype="u4" default="No Data">
+        <entry value="0x0" name="No Error" />
+        <entry value="0x1" name="Failed RESS Temperature Inhibit" />
+        <entry value="0x2" name="Failed EV Shift Position" />
+        <entry value="0x3" name="Failed Charger Connector Lock Fault" />
+        <entry value="0x4" name="Failed EV RESS Malfunction" />
+        <entry value="0x5" name="Failed Charging Current Diff" />
+        <entry value="0x6" name="Failed Charging Voltage OOR" />
+        <entry value="0x7" name="Reserved A" />
+        <entry value="0x8" name="Reserved B" />
+        <entry value="0x9" name="Reserved C" />
+        <entry value="0xA" name="Failed Charging System Incom" comment="Incom-patible? -plete?"/>
+        <entry value="0xB" name="No Data" />
+    </enum>
+    <enum name="EVSE Precondition" datatype="u8" default="Signal Not Available">
+        <comment>
+            Precondition here is in the sense of VDV261, where the EVSE supplies power to "precondition" the vehicle for passengers: i.e. Hotel for Air Con/Heating, etc.
+            It is not Precondition in the usual logical sense of "A is a precondition for B"
+        </comment>
+        <entry value="0x0" name="No" />
+        <entry value="0x1" name="Yes" />
+        <entry value="0xFF" name="Signal Not Available" />
+    </enum>
+    <enum name="CCL Error Number" datatype="u16" default="Signal Not Available">
+        <entry value="0x0" name="No Error" />
+        <entry value="0x1" name="Commnication Incompatible" comment="[sic]" />
+        <entry value="0x2" name="Communication Intermitted" />
+        <entry value="0x3" name="Plug Not Detected" />
+        <entry value="0x4" name="Temperature To High" comment="[sic]" />
+        <entry value="0x5" name="Isolation Error" />
+        <entry value="0x6" name="Payment Incompatible" />
+        <entry value="0x7" name="Pre-Charge Error" />
+        <entry value="0x8" name="Unknown DC Temperature" />
+        <entry value="0x9" name="Locking Not Possible" />
+        <entry value="0xA" name="SECC Error" />
+        <entry value="0xB" name="HV Ready Timeout" />
+        <entry value="0xC" name="Isolation Timeout" />
+        <entry value="0xD" name="HV SW Timeout" />
+        <entry value="0xE" name="Unknown AC Temperature" />
+        <entry value="0xF" name="Unknown Switch State" />
+        <entry value="0x10" name="Unknown Statemachine State" />
+        <entry value="0x11" name="Lock Lost" />
+        <entry value="0x12" name="Reverse Current Flow Over Limit" />
+        <entry value="0x13" name="Emergency Disconnect Received" />
+        <entry value="0x14" name="CP Value Out Of Range" />
+        <entry value="0x15" name="HV SW Startup Error" />
+        <entry value="0x16" name="S2 Open Request Received" />
+        <entry value="0x17" name="Min Current Incompatible" />
+        <entry value="0x18" name="Min Voltage Incompatible" />
+        <entry value="0x19" name="Max Voltage Incompatible" />
+        <entry value="0x1A" name="Stop Received By Communication" />
+        <entry value="0x1B" name="External Switch Failure" />
+        <entry value="0x1C" name="Missing Lock Permission" />
+        <entry value="0x1D" name="Missing EV Max Current" />
+        <entry value="0x1E" name="Missing EV Max Voltage" />
+        <entry value="0x1F" name="Missing DC High Level Communication" />
+        <entry value="0x20" name="Missing EVSE Limits" />
+        <entry value="0x21" name="Unknown Vehicle Voltage" />
+        <entry value="0x22" name="Unknown Inlet Voltage" />
+        <entry value="0x23" name="Unknown Charging Current" />
+        <entry value="0x24" name="VCU CAN Com Intermitted" />
+        <entry value="0x25" name="CHARGING CAN Com Intermitted" />
+        <entry value="0x26" name="PP Measuring Error" />
+        <entry value="0x27" name="BCB Not Sucessful" comment="[sic]" />
+        <entry value="0x28" name="Normal Shutdown Timeout" />
+        <entry value="0x29" name="EV Error Detected" comment="Was Communication Stack Error" />
+        <entry value="0x2A" name="Missing Cp Signal" />
+        <entry value="0x2B" name="EVSE Incompatible" />
+        <entry value="0x2C" name="Missing Charge Permission" />
+        <entry value="0x2D" name="Welding Sequence Error" />
+        <entry value="0x2E" name="Unlock Permission Failure" />
+        <entry value="0x2F" name="Welding Timeout" />
+        <entry value="0x30" name="Lost Of Hv Ready" comment="[sic]" />
+        <entry value="0x31" name="AC Unintended Unlock permisson" />
+        <entry value="0x32" name="Switch Not Closed While Charging" />
+        <entry value="0x33" name="Lock Error" />
+        <entry value="0x34" name="Unknown EV SOC" />
+        <entry value="0x35" name="EVSE BAB Not Successful" />
+        <entry value="0x36" name="CMS Communication Intermitted" />
+        <entry value="0x37" name="HLC Protocol Issue" />
+        <entry value="0x38" name="SLAC Communication Error" />
+        <entry value="0x39" name="VDV261 Communication Issue" />
+        <entry value="0x3A" name="Duty Cycle Start Up Issue" />
+        <entry value="0x3B" name="Certificate Issue" />
+        <entry value="0x63" name="Safe State Appl State Error" comment="Appl->Application?" />
+        <entry value="0x64" name="Safe State Switch Ctrl" />
+        <entry value="0x65" name="Safe State Inlet Ctrl" />
+        <entry value="0x66" name="Safe State Temp Ctrl" />
+        <entry value="0x67" name="Safe State CP Plug Ctrl" />
+        <entry value="0x68" name="Safe State No Lock While HV" />
+        <entry value="0x69" name="Safe State Negative Current While Charging" />
+        <entry value="0x6A" name="Safe State Overtemp" />
+        <entry value="0x6B" name="Safe State No Plug While Charging" />
+        <entry value="0x6C" name="Safe State Overvoltage" />
+        <entry value="0x6D" name="Safe State Undervoltage" />
+        <entry value="0x6E" name="Safe State Overcurrent" />
+        <entry value="0x6F" name="Safe State E2E Protection CRC" />
+        <entry value="0x70" name="Safe State E2E Protection SEQ" />
+        <entry value="0x71" name="Safe State Platform Overtemperature" />
+        <entry value="0x72" name="Safe State Emergency Disconnect" />
+        <entry value="0x73" name="Safe State Param Check" />
+        <entry value="0x74" name="Safe State Out-Dated Bootloader" />
+        <entry value="0x75" name="Safe State Interlock Ctrl" />
+        <entry value="0x76" name="Safe State Safety Supervisor" />
+        <entry value="0x77" name="Safe State Internal Supply" />
+        <entry value="0xFFFF" name="Signal Not Available" />
+    </enum>
+    <enum name="VDV261 Charge State" datatype="u16" default="Signal Not Available">
+        <entry value="0x0" name="Ready To Charge" />
+        <entry value="0x1" name="Charging" />
+        <entry value="0x2" name="Charging Impossible" />
+        <entry value="0xFF" name="Signal Not Available" />
+    </enum>
+    <!-- Not safe as a workaround to get Protocol CodeGen fixedValue="0x00" to work. -->
+    <type name="ISO15118-20 Limit Settings Parameter ID" datatype="u3" resolution="1" units="" range="0 to 4" offset="0" default="0">
+    </type>
+    <type name="Counter, Short" datatype="u4" resolution="1" units="" range="0 to 15" offset="0" default="0" safe="true">
+        <comment>A value from 0 to 15, usually as a wrapping sequence counter</comment>
+    </type>
+    <type name="Power Schedule Index" datatype="u8" resolution="1" units="" range="0 to 254" offset="0" default="Signal Not Available" safe="true">
+        <comment>Actually works like a bitmask, but the values aren't defined in the dbc.</comment>
+        <!-- Based on this being a bitmask, "0"/"0b00" would correspond to "None", however this has not been confirmed. -->
+        <entry value="1" name="Scheduled" comment="0b01"/>
+        <entry value="2" name="Dynamic" comment="0b10"/>
+        <entry value="3" name="Both" comment="0b11"/>
+        <entry value="0xFF" name="Signal Not Available" comment="was: Description for the value '0x0'" />
+    </type>
+    <type name="EVSE Final ID Segment, Truncated" datatype="u24" resolution="1" units=""
+        range="0 to 16777215" offset="0" default="0" safe="true">
+    </type>
+    <type name="VDC261 Final ID Segment, Truncated" datatype="u24" resolution="1" units="" range="0 to 16777215" offset="0" default="0" safe="true">
+        <entry value="0xFFFFFF" name="Signal Not Available" />
+    </type>
+    <type name="Checksum, 32" datatype="u32" resolution="1" units="" range="0 to 4294967295" offset="0" default="Signal Not Available" safe="true">
+        <entry value="0xFFFFFFFF" name="Signal Not Available" />
+    </type>
+    <!-- units="s" is not defined in the .dbc, but has been confirmed via email from chargebyte -->
+    <type name="Unix Time" datatype="u48" resolution="1" units="s" range="0 to 281474976710655" offset="0" default="0" safe="true">
+    </type>
+    <type name="ID Segment" datatype="u56" resolution="1" units="" range="0 to 72057594037927904" offset="0" default="0" safe="true">
+    </type>
+    <type name="Duty Cycle" datatype="u7" resolution="1" units="%" range="0 to 100" offset="0" default="Signal Not Available" safe="true">
+        <comment>Duty Cycle from 0% to 100% with 1% resolution.</comment>
+        <entry value="0x7E" name="Invalid" />
+        <entry value="0x7F" name="Signal Not Available" />
+    </type>
+    <type name="State Of Charge" datatype="u8" resolution="0.5" units="%" range="0 to 200" offset="0" default="Signal Not Available" safe="true">
+        <comment>Percentage of SoC from 0% to 100% with 0.5% resolution.</comment>
+        <entry value="0xFF" name="Signal Not Available" />
+    </type>
+    <type name="LED Brightness" datatype="u10" resolution="0.1" units="%" range="0 to 1000" offset="0" default="Signal Not Available" safe="true">
+        <comment>LED Brightness from 0% to 100% with 0.1% resolution.</comment>
+        <entry value="0x3FF" name="Signal Not Available" />
+    </type>
+    <type name="Ramp Rate" datatype="u8" resolution="1" units="%/min" range="0 to 254" offset="0" default="255" safe="true">
+        <entry value="0xFF" name="Signal Not Available" comment="was: Description for the value '0x0'" />
+    </type>
+    <type name="Current, Very Low, Short" datatype="u8" resolution="0.2" units="A" range="0 to 250" offset="0" default="Signal Not Available" safe="true">
+        <comment>Current from 0A to 50A with 200mA resolution.</comment>
+        <entry value="0xFF" name="Signal Not Available" />
+    </type>
+    <type name="Current" datatype="u16" resolution="0.1" units="A" range="0 to 32760" offset="0" default="Signal Not Available" safe="true">
+        <comment>Current from 0A to 3,276A with 100mA resolution.</comment>
+        <entry value="0xFFFF" name="Signal Not Available" />
+    </type>
+    <type name="Current, Bipolar" datatype="u16" resolution="0.1" units="A" range="0 to 65000" offset="-3250" default="Signal Not Available" safe="true">
+        <comment>Current from -3,250A to 3,250A with 100mA resolution.</comment>
+        <entry value="0xFFFF" name="Signal Not Available" />
+    </type>
+    <type name="Current, High" datatype="u16" resolution="0.1" units="A" range="0 to 65000" offset="0" default="Signal Not Available" safe="true">
+        <comment>Current from 0A to 6,500A with 100mA resolution.</comment>
+        <entry value="0xFFFF" name="Signal Not Available" />
+    </type>
+    <type name="Current, Discharge" datatype="u16" resolution="0.1" units="A" range="0 to 32500" offset="0" default="Signal Not Available" safe="true">
+        <comment>
+            Current from 0 to 3,250A with 100mA resolution.
+
+            Not standard HJ convention naming, but this has the same range as the negative values as Current, Bipolar, and is only used for Discharge.
+            It seems like this type has been deliberately chosen to be convenient like this, so this naming reflects that.
+        </comment>
+        <entry value="0xFFFF" name="Signal Not Available" />
+    </type>
+    <!-- Note: In the DBC this does not have units defined, but we assume degrees celcius -->
+    <type name="Temperature, Ambient" datatype="u8" resolution="1" units="°C" unitsASCII=" C" range="0 to 254" offset="-50" default="Signal Not Available" safe="true">
+        <entry value="0xFF" name="Signal Not Available" />
+    </type>
+    <type name="Temperature" datatype="u16" resolution="0.1" units="°C" unitsASCII=" C" range="0 to 2000" offset="-50" default="Signal Not Available" safe="true">
+        <comment>Temperature from -50 degrees-Celsius to 150 degrees-Celsius with 0.1 degrees-Celsius resolution.</comment>
+        <entry value="0xFFE1" name="High" />
+        <entry value="0xFFF0" name="Low" />
+        <entry value="0xFFFE" name="Error" />
+        <entry value="0xFFFF" name="Signal Not Available" />
+    </type>
+    <type name="Frequency" datatype="u12" resolution="0.1" units="Hz" range="0 to 4094" offset="0" default="Signal Not Available" safe="true">
+        <entry value="0xFFF" name="Signal Not Available" />
+    </type>
+    <type name="Resistance, Short" datatype="u8" resolution="20" units="Ohm" range="0 to 254" offset="0" default="Signal Not Available" safe="true">
+        <entry value="0xFF" name="Signal Not Available" />
+    </type>
+    <type name="Resistance" datatype="u16" resolution="1" units="Ohm" range="0 to 1600" offset="0" default="Signal Not Available" safe="true">
+        <entry value="0xFFFD" name="VALID HIGH" />
+        <entry value="0xFFFE" name="Error" />
+        <entry value="0xFFFF" name="Signal Not Available" />
+    </type>
+    <type name="Voltage" datatype="u16" resolution="0.1" units="V" range="0 to 65000" offset="0" default="Signal Not Available" safe="true">
+        <comment>Voltage from 0A to 6,500V with 100mV resolution.</comment>
+        <entry value="0xFFFF" name="Signal Not Available" />
+    </type>
+    <type name="Voltage, Reduced Range" datatype="u16" resolution="0.1" units="V" range="0 to 32760" offset="0" default="Signal Not Available" safe="true">
+        <entry value="0xFFFF" name="Signal Not Available" />
+    </type>
+    <type name="Power, Shortish" datatype="u12" resolution="100" units="W" range="0 to 4094" offset="0" default="Signal Not Available" safe="true">
+        <entry value="0xFFF" name="Signal Not Available" />
+    </type>
+    <type name="Power, High" datatype="u16" resolution="100" units="W" range="0 to 32768" offset="0" default="Signal Not Available" safe="true">
+        <comment>Power from 0W to 3,276,700W with 100W resolution.</comment>
+        <entry value="0xFFFF" name="Signal Not Available" />
+    </type>
+    <type name="Power, Bipolar" datatype="u16" resolution="100" units="W" range="0 to 65534" offset="-3276700" default="Signal Not Available" safe="true">
+        <comment>Power from -3,276,700W to 3,276,700W with 100W resolution.</comment>
+        <entry value="0xFFFF" name="Signal Not Available" />
+    </type>
+    <!-- Note: In the DBC this is defined as 100 Wh, but to align the units this has been done as 0.1 kWh.
+         In HJTypes the conventional unit is kWh, so choosing the same here makes our automatic conversion functions work across protocols.
+    -->
+    <type name="Battery Energy, Bipolar, Shortish" datatype="u15" resolution="0.1" units="kWh" range="0 to 32766" offset="-1638.3" default="Signal Not Available" safe="true">
+        <comment>Energy from -1,638.3kWh to 1,638.3kWh with 100Wh resolution.</comment>
+        <entry value="0x7FFF" name="Signal Not Available" />
+    </type>
+    <!-- Note: In the DBC this is defined as 100 Wh, but to align the units this has been done as 0.1 kWh.
+         In HJTypes the conventional unit is kWh, so choosing the same here makes our automatic conversion functions work across protocols.
+    -->
+    <type name="Battery Energy" datatype="u16" resolution="0.1" units="kWh" range="0 to 32767" offset="0" default="Signal Not Available" safe="true">
+        <comment>Energy from 0kWh to 3,276.7kWh with 100Wh resolution.</comment>
+        <entry value="0xFFFF" name="Signal Not Available" />
+    </type>
+    <!-- Note: In the DBC this is defined as 100 Wh, but to align the units this has been done as 0.1 kWh.
+         In HJTypes the conventional unit is kWh, so choosing the same here makes our automatic conversion functions work across protocols.
+    -->
+    <type name="Battery Energy, Bipolar" datatype="u16" resolution="0.1" units="kWh" range="0 to 65534" offset="-3276.7" default="Signal Not Available" safe="true">
+        <comment>Energy from -3,276.7kWh to 3,276.7kWh with 100Wh resolution.</comment>
+        <entry value="0xFFFF" name="Signal Not Available" />
+    </type>
+    <!-- Note: In the DBC this is already defined as 1 kWh: we didn't change this one! -->
+    <type name="Battery Energy, Coarse" datatype="u16" resolution="1" units="kWh" range="0 to 65534" offset="0" default="Signal Not Available" safe="true">
+        <entry value="0xFFFF" name="Signal Not Available" />
+    </type>
+    <type name="Distance, Odometer" datatype="u32" resolution="1" units="km" range="0 to 4294967294" offset="0" default="Signal Not Available" safe="true">
+        <entry value="0xFFFFFFFF" name="Signal Not Available" />
+    </type>
+    <!-- Note: In the DBC this is defined as 1 min, but to align the units this has been done as 60 s -->
+    <type name="Time Interval, Short" datatype="u8" resolution="60" units="s" range="0 to 254" offset="0" default="Signal Not Available" safe="true">
+        <entry value="0xFF" name="Signal Not Available" />
+    </type>
+    <!-- Note: In the DBC this does not have units defined, but we assume seconds -->
+    <type name="Time Interval" datatype="u16" resolution="1" units="s" range="0 to 65534" offset="0" default="Signal Not Available" safe="true">
+        <entry value="0xFFFF" name="Signal Not Available" />
+    </type>
+    <type name="Time Interval, Longish" datatype="u18" resolution="1" units="s" range="0 to 172800" offset="0" default="Signal Not Available" safe="true">
+        <comment>Time from 0s to 48hrs with 1s resolution.</comment>
+        <entry value="0x3FFFF" name="Signal Not Available" />
+    </type>
+    <!-- Note: In the DBC this is defined as 1 ms, but to align the units this has been done as 0.001 s -->
+    <type name="Time Interval, Long" datatype="u32" resolution="0.001" units="s" range="0 to 4294967294" offset="0" default="0" safe="true">
+        <entry value="0xFFFFFFFF" name="Signal Not Available" />
+    </type>
+</dictionary>

@@ -1,0 +1,153 @@
+<!DOCTYPE CrossStudio_Project_File>
+<solution Name="CIUConsole-STM32F303RC" target="8" version="2">
+  <project Name="CIUConsole-STM32F303RC-Prebuild">
+    <configuration
+      Name="Common"
+      build_always_rebuild="Yes"
+      combine_command="HJBash -c make -s -f GenerateCode.mk all"
+      combine_output_filepath="Source/Generated/Attributes.xml"
+      project_type="Combining" />
+    <folder Name="Source Files">
+      <file file_name="../../Platform/HJHardwareDefinitions/CIUmainF303h100HAL.xml" />
+      <file file_name="Source/CIUmainF303h100HALoverride.xml" />
+      <file file_name="../Version-AVX3.xml" />
+      <file file_name="Version-CIUConsole.xml" />
+      <file file_name="../../Platform/AVX3DiagnosticsDefinition/CIUConsoleDiagnostics.xml" />
+      <file file_name="../../Platform/AVX3DiagnosticsDefinition/CommonDiagnostics.xml" />
+      <file file_name="Definitions/CIUConsoleNetworkStack.xml" />
+    </folder>
+    <file file_name="Doxyfile" />
+    <file file_name="GenerateCode.mk" />
+  </project>
+  <project Name="CIUConsole-STM32F303RC">
+    <configuration
+      Name="Common"
+      Placement="Flash"
+      Platform="ARM"
+      Target="STM32F303RC"
+      arm_architecture="v7EM"
+      arm_core_type="Cortex-M4"
+      arm_fpu_type="FPv4-SP-D16"
+      arm_gcc_target="arm-unknown-eabi"
+      arm_instruction_set="Thumb"
+      arm_library_instruction_set="Thumb"
+      arm_linker_heap_size="8192"
+      arm_linker_jtag_pad_pre_dr="1"
+      arm_linker_jtag_pad_pre_ir="5"
+      arm_simulator_memory_simulation_filename="$(ProjectDir)/../../Platform/RowleySTM32CPUSupport/STM32SimulatorMemory.dll"
+      arm_simulator_memory_simulation_parameter="STM32F303RC;0x40000;0xC000"
+      arm_target_connect_with_reset="Yes"
+      arm_target_debug_interface_type="ADIv5"
+      arm_target_interface_type="Default"
+      arm_target_loader_applicable_loaders="Flash"
+      arm_target_loader_default_loader="Flash"
+      arm_target_restrict_memory_accesses="Yes"
+      c_enforce_ansi_checking="Yes"
+      c_additional_options="-Wshadow"
+      c_preprocessor_definitions="TOOLCHAIN_RCWARM_$(StudioMajorVersion)_$(StudioMinorVersion);ARCHITECTURE_ARMV7EM"
+      debug_register_definition_file="$(ProjectDir)/../../Platform/RowleySTM32CPUSupport/STM32F30x_Peripherals.xml"
+      debug_threads_script="../../Platform/RowleyCTL/source/threads.js"
+      gcc_c_language_standard="c11"
+      gcc_cplusplus_language_standard="c++20"
+      libctl="Yes"
+      link_use_multi_threaded_libraries="Yes"
+      linker_additional_files="../../Output/$(Configuration)/AVX3NodeRecords-ARMv7EM.a;../../Platform/RowleyCTL/lib/libctl$(LibExt).a;../../Output/$(Configuration)/HamRTime-RACTL-ARMv7EM.a;../../Output/$(Configuration)/HJHAL-STM32F3xx.a;../../Output/$(Configuration)/HJNetworkComms-ARMv7EM.a;../../Output/$(Configuration)/HJDataLinkComms-ARMv7EM.a;../../Output/$(Configuration)/HJIdentity-ARMv7EM.a;../../Output/$(Configuration)/ISO11783Types-ARMv7EM.a;../../Output/$(Configuration)/ISO11783Protocol-ARMv7EM.a;../../Output/$(Configuration)/ISO11783Comms-ARMv7EM.a;../../Output/$(Configuration)/NMEA2000Comms-ARMv7EM.a;../../Output/$(Configuration)/NMEA2000Protocol-ARMv7EM.a;../../Output/$(Configuration)/NMEA2000Types-ARMv7EM.a;../../Output/$(Configuration)/AVX3Protocol-ARMv7EM.a;../../Output/$(Configuration)/AVX3Types-ARMv7EM.a;../../Output/$(Configuration)/HJProtocol-ARMv7EM.a;../../Output/$(Configuration)/HJTypes-ARMv7EM.a;../../Output/$(Configuration)/AVX3SystemModel-ARMv7EM.a;../../Output/$(Configuration)/Common-ARMv7EM.a"
+      linker_memory_map_file="../../Platform/RowleySTM32CPUSupport/STM32F303RC_MemoryMap.xml"
+      project_dependencies="AVX3NodeRecords-ARMv7EM(AVX3NodeRecords-ARMv7EM);HamRTime-RACTL-ARMv7EM(HamRTime-RACTL-ARMv7EM);HJHAL-STM32F3xx(HJHAL-STM32F3xx);CIUConsole-STM32F303RC-Prebuild;CIUConsole-STM32F303RC-Prebuild(CIUConsole-STM32F303RC);ISO11783Protocol-ARMv7EM(ISO11783Protocol-ARMv7EM);ISO11783Types-ARMv7EM(ISO11783Types-ARMv7EM);HJIdentity-ARMv7EM(HJIdentity-ARMv7EM);AVX3Protocol-ARMv7EM(AVX3Protocol-ARMv7EM);BaseProtocol-ARMv7EM(BaseProtocol-ARMv7EM);AVX3Types-ARMv7EM(AVX3Types-ARMv7EM);HJDataLinkComms-ARMv7EM(HJDataLinkComms-ARMv7EM);HJNetworkComms-ARMv7EM(HJNetworkComms-ARMv7EM);ISO11783Comms-ARMv7EM(ISO11783Comms-ARMv7EM);NMEA2000Comms-ARMv7EM(NMEA2000Comms-ARMv7EM);HJProtocol-ARMv7EM(HJProtocol-ARMv7EM);HJTypes-ARMv7EM(HJTypes-ARMv7EM);NMEA2000Protocol-ARMv7EM(NMEA2000Protocol-ARMv7EM);NMEA2000Types-ARMv7EM(NMEA2000Types-ARMv7EM);AVX3Calibration-ARMv7EM(AVX3Calibration-ARMv7EM);AVX3MemoryStructures-ARMv7EM(AVX3MemoryStructures-ARMv7EM);AVX3Population-ARMv7EM(AVX3Population-ARMv7EM);AVX3SystemModel-ARMv7EM(AVX3SystemModel-ARMv7EM);AVX3NodeDataStore-ARMv7EM(AVX3NodeDataStore-ARMv7EM);AVX3SystemTracking-ARMv7EM(AVX3SystemTracking-ARMv7EM);HJFileSystem-ARMv7EM(HJFileSystem-ARMv7EM);Common-ARMv7EM(Common-ARMv7EM);HJDataUtilities-ARMv7EM(HJDataUtilities-ARMv7EM);SystemModelBase-ARMv7EM(SystemModelBase-ARMv7EM);AVX3MemoryStructures-ARMv7EM-Prebuild(AVX3MemoryStructures-ARMv7EM);AVX3NodeRecords-ARMv7EM-Prebuild(AVX3NodeRecords-ARMv7EM);AVX3Protocol-ARMv7EM-Prebuild(AVX3Protocol-ARMv7EM);AVX3Types-ARMv7EM-Prebuild(AVX3Types-ARMv7EM);HJProtocol-ARMv7EM-Prebuild(HJProtocol-ARMv7EM);HJTypes-ARMv7EM-Prebuild(HJTypes-ARMv7EM);ISO11783Comms-ARMv7EM-Prebuild(ISO11783Comms-ARMv7EM);ISO11783Protocol-ARMv7EM-Prebuild(ISO11783Protocol-ARMv7EM);NMEA2000Protocol-ARMv7EM-Prebuild(NMEA2000Protocol-ARMv7EM);NMEA0183Types-ARMv7EM-Prebuild(NMEA0183Types-ARMv7EM);XCTypes-ARMv7EM-Prebuild(XCTypes-ARMv7EM)"
+      project_type="Executable"
+      property_groups_file_path="$(ProjectDir)/../../Platform/RowleySTM32CPUSupport/propertyGroups.xml"
+      target_get_partname_script="GetPartName()"
+      target_match_partname_script="MatchPartName(&quot;$(Target)&quot;)"
+      target_script_file="$(ProjectDir)/../../Platform/RowleySTM32CPUSupport/STM32_Target.js"
+      target_trace_initialize_script="EnableTrace(&quot;$(TraceInterfaceType)&quot;)" />
+    <configuration
+      Name="Flash"
+      arm_target_flash_loader_file_path="$(ProjectDir)/../../Platform/RowleySTM32CPUSupport/Release/Loader_rpc.elf"
+      arm_target_flash_loader_type="LIBMEM RPC Loader"
+      arm_target_loader_can_erase_all="Yes"
+      arm_target_loader_can_lock_all="No"
+      arm_target_loader_can_lock_range="No"
+      arm_target_loader_can_unlock_all="No"
+      arm_target_loader_can_unlock_range="No"
+      target_reset_script="FLASHReset()" />
+    <configuration Name="RAM" target_reset_script="Reset()" />
+    <file file_name="Version-CIUConsole.xml" />
+    <file file_name="../Version-AVX3.xml" />
+    <folder Name="Source Files">
+      <configuration Name="Common" filter="c;cpp;cxx;cc;h;s;asm;inc" />
+      <folder Name="Generated">
+        <file file_name="Source/Generated/PeriodicTriggers.cpp" />
+        <file file_name="Source/Generated/FunctionTriggers.cpp" />
+        <file file_name="Source/Generated/PGTriggers.cpp" />
+        <file file_name="Source/Generated/HAL-STM32F3xx.cpp" />
+        <file file_name="Source/Generated/PGComplexRequestTriggers.cpp" />
+        <file file_name="Source/Generated/PGRequestTriggers.cpp" />
+        <file file_name="Source/Generated/PGCommandTriggers.cpp" />
+        <file file_name="Source/Generated/CIUConsoleDiagnostics.cpp" />
+        <file file_name="Source/Generated/NetworkPools-STM32.cpp" />
+        <file file_name="Source/Generated/NetworkStack.cpp" />
+      </folder>
+      <folder Name="Common">
+        <file file_name="../Common/Source/AppHeader.cpp" />
+        <file file_name="../Common/Source/Startup.cpp" />
+        <file file_name="../Common/Source/SoftwareVersionReporter.cpp" />
+      </folder>
+      <folder Name="CIUConsole">
+        <file file_name="Source/MainTask.cpp" />
+        <file file_name="Source/CIUConsole.cpp" />
+        <file file_name="Source/CIUModelManager.cpp" />
+        <file file_name="Source/CIUSourceManager.cpp" />
+        <file file_name="Source/CIUConsoleFaultMonitor.cpp" />
+        <file file_name="Source/CIUmainPowerMonitor.cpp" />
+        <folder Name="Indication">
+          <file file_name="Source/CIUConsoleIndicatorMap.cpp" />
+        </folder>
+        <folder Name="Input">
+          <file file_name="Source/CIUConsoleInputMap.cpp" />
+        </folder>
+        <file file_name="Source/Context.cpp" />
+      </folder>
+    </folder>
+    <folder Name="Support Files">
+      <file file_name="../../Platform/RowleyCrossWorksCLibrary/targets/Cortex_M/HJ_STM32F3xx_flash_placement.xml">
+        <configuration Name="Common" file_type="Section Placement" />
+      </file>
+      <file file_name="../../Platform/RowleySTM32CPUSupport/STM32_ctl.c" />
+      <file file_name="../../Platform/RowleySTM32CPUSupport/STM32_Startup.s" />
+      <file file_name="../../Platform/RowleySTM32CPUSupport/STM32_Target.js" />
+      <file file_name="../../Platform/RowleyCrossWorksCLibrary/Source/thumb_crt0.s" />
+      <file file_name="../../Platform/RowleyCTL/source/threads.js" />
+    </folder>
+    <folder Name="Header Files">
+      <folder Name="Generated">
+        <file file_name="Source/Generated/HWMap.h" />
+        <file file_name="Source/Generated/VersionNumber.h" />
+        <file file_name="Source/Generated/CIUConsoleDiagnostics.h" />
+        <file file_name="Source/Generated/NetworkMap.h" />
+      </folder>
+      <folder Name="Common">
+        <file file_name="../Common/Interface/SoftwareVersionReporter.h" />
+      </folder>
+      <folder Name="CIUConsole">
+        <file file_name="Source/AppInfo.h" />
+        <file file_name="Source/CIUConsole.h" />
+        <file file_name="Source/CIUModelManager.h" />
+        <file file_name="Source/CIUSourceManager.h" />
+        <file file_name="Source/CIUmainPowerMonitor.h" />
+        <folder Name="Indication">
+          <file file_name="Source/CIUConsoleIndicatorMap.h" />
+        </folder>
+        <folder Name="Inputs">
+          <file file_name="Source/CIUConsoleInputMap.h" />
+        </folder>
+      </folder>
+    </folder>
+    <configuration
+      Name="Release"
+      linker_post_build_command="python $(ProjectDir)/../../BuildTools/ApplicationCRCer/Source/ApplicationCRCer.py $(OutDir)/$(ProjectName).hex" />
+  </project>
+  <configuration
+    Name="Project"
+    c_preprocessor_definitions="__GCCARM__;__THUMB;CTL_TASKING;__SYSTEM_STM32F3XX;STM32F303xC"
+    hidden="Yes" />
+</solution>

@@ -1,0 +1,69 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <LangVersion>14.0</LangVersion>
+    <OutputType>Library</OutputType>
+
+    <RootNamespace>HamJet.Protocols.HJProtocol</RootNamespace>
+    <AssemblyName>HamJet.Protocols.HJProtocol.v1</AssemblyName>
+
+    <!-- Match old behaviour: only compile explicitly listed files -->
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+
+    <!-- You still have Properties\AssemblyInfo.cs -->
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+
+    <!-- Keep behaviour close to old project -->
+    <ImplicitUsings>false</ImplicitUsings>
+    <Nullable>disable</Nullable>
+	
+	<Deterministic>false</Deterministic>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\Output\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\..\Output\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+
+  <!-- Explicit compile items because default compile items are disabled -->
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Source\Generated\PGN.cs" />
+    <Compile Include="Source\Generated\Protocol.cs" />
+    <Compile Include="Source\Generated\VersionNumber.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Definitions\Protocol.xml" />
+    <Content Include="HJProtocol-CodeGen.mk" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Platform\HJDataUtilities\HamJet.Data.Utilities.v2.csproj" />
+    <ProjectReference Include="..\..\Platform\BaseProtocol\HamJet.Protocol.Base.v1.csproj" />
+    <ProjectReference Include="..\..\Platform\HJTypes\HamJet.Types.HJ.v1.csproj" />
+  </ItemGroup>
+
+  <!-- Pre-build codegen hook -->
+  <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
+    <Exec Command="HJBash -c make -s -C $(ProjectDir) -f $(ProjectDir)HJProtocol-CodeGen.mk Csharp CSTARGETDIR=./Source/Generated/" />
+  </Target>
+
+</Project>

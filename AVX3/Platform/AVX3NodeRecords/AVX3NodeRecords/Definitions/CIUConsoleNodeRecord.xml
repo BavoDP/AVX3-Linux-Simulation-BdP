@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Refer to the 'Software Version Matrix' in \\hamctl\Information Libraries\Resources Library\Knowledge\Technology\SoftwareKnowledgeBase.xlsx
+     For releases (especially releases off devbranches) it is important to get the node record versions numbers right,
+     and to update the spreadsheet.
+     For trunk/devbranches it is sufficient to ensure the branch doesn't reuse one of the release versions -->
+<noderecord name="CIUConsole" description="Node Record for a CIUConsole Node" version="8">
+    <section name="Vessel">
+        <data name="Identity" >
+            <field name="Vessel Key" type="HJTypes::Key32" />
+        </data>
+    </section>
+    <section name="Binding">
+        <data name="Remote Controller" count="2" >
+            <field name="Unit Design Reference" type="AVX3Types::Design Reference" />
+        </data>
+    </section>
+    <section name="Configuration">
+        <section name="Local">
+            <data name="Input" count="2" >
+                <field name="Position Input Is Inverted" type="bool" >
+                    <description>
+                        Indicates if the Control Input should be of the opposite sign.
+                        This could be because the CIU is mounted in the inverse
+                        orientation, or is a reverse input at an aft-facing station.
+                    </description>
+                </field>
+            </data>
+        </section>
+    </section>
+    <section name="Context">
+        <data name="Local">
+            <field name="Area Index" type="HJTypes::Area Index" />
+            <field name="Control Station Index" type="HJTypes::Control Station Index" />
+            <field name="Operating Position Index" type="HJTypes::Operating Position Index" />
+            <field name="Primary Standard Control Set Index" type="HJTypes::Control Set Index" />
+        </data>
+        <!-- DLUs may additionally be shared with any of the other Standard Control Sets in the same Operating Position -->
+        <data name="Extended" count="3">
+            <field name="Secondary Standard Control Set Index" type="HJTypes::Control Set Index" />
+        </data>
+    </section>
+</noderecord>

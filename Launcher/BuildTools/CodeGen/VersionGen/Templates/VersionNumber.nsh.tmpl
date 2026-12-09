@@ -1,0 +1,77 @@
+## Template for the implementation of Nullsoft Scriptable Installer information.
+## Include the output into a .nsi file with:
+##      <?include filename.nsh ?>
+##
+##
+<% import sys %>\
+<% import os %>\
+<%
+    # Start with a pile of pre-processing to get things nicely arranged for easy use later...
+    doc = params['doc']
+    helpers = params['helpers']
+
+    defines = params['defines']
+    build = defines.get('BUILD_NUMBER', '0')
+    BuildNum = int(build, 0)
+
+    if doc.version.package is not None:
+        if doc.version.package.PatchNum is not None:
+            PackagePatchStr = '.' + str(doc.version.package.PatchNum)
+        else:
+            # Product Version MUST be 4 integers in the form 'x.x.x.x'
+            PackagePatchStr = '.0'
+%>\
+
+; ${doc.version.description}.
+
+;    Automagically generated - Do not edit!
+
+;    For an explanation of Versioning in HJ code, see:
+;    "\\hamctl\Information Libraries\Activities Library\Asset Activities\Control Systems\AVX3\Development\Design\2015-01 Source Code Organisation\Deliverables\Software Versioning.pdf"
+
+;   Generator:
+;        ${helpers.standardise_gen_path(sys.argv[0])}
+;    XML Model:
+;        ${helpers.standardise_gen_path(params['model'].__file__)}
+;    Generator Command Line:
+;        ${' '.join(sys.argv[1:])}
+
+% if doc.version.package is not None:
+; Note that we can't include the Stage suffix on the Product Version - it MUST be 4 integers in the form 'x.x.x.x'
+  !define PRODUCTVERSIONMAJOR ${doc.version.package.SetNum}
+  !define PRODUCTVERSIONMINOR 0
+  !define PRODUCTVERSIONBUILD ${BuildNum}
+  % if doc.version.package.PatchNum is not None:
+  !define PRODUCTVERSIONPATCH ${doc.version.package.PatchNum}
+  % else:
+  !define PRODUCTVERSIONPATCH 0
+  % endif
+% elif doc.version.group is not None:
+  !define FILEVERSIONMAJOR ${doc.version.group.MajorNum}
+  !define FILEVERSIONMINOR ${doc.version.group.MinorNum}
+  !define FILEVERSIONBUILD 0
+  !define FILEVERSIONPATCH ${doc.version.group.PatchNum}
+;  Note that we can't include the Stage suffix on the Product Version - it must be 4 integers in the form 'x.x.x.x'
+  !define PRODUCTVERSIONMAJOR ${doc.version.group.MajorNum}
+  !define PRODUCTVERSIONMINOR ${doc.version.group.MinorNum}
+  !define PRODUCTVERSIONBUILD ${BuildNum}
+  !define PRODUCTVERSIONPATCH ${doc.version.group.PatchNum}
+% endif
+
+; Possible component Stages:
+; Release -> ""
+; ReleaseCandidate -> "RC"
+; Beta -> "BETA"
+; InDevelopment -> "DEV"
+
+% if doc.version.component.stage is not None:
+  % if doc.version.component.stage == "ReleaseCandidate":
+  !define STAGE "RC"
+  % elif doc.version.component.stage == "Beta":
+  !define STAGE "BETA"
+  % elif doc.version.component.stage == "InDevelopment":
+  !define STAGE "DEV"
+  % else:
+  !define STAGE ""
+  % endif
+% endif

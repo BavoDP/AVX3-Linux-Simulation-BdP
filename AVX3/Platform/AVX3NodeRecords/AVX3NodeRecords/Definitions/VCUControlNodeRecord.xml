@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Refer to the 'Software Version Matrix' in \\hamctl\Information Libraries\Resources Library\Knowledge\Technology\SoftwareKnowledgeBase.xlsx
+     For releases (especially releases off devbranches) it is important to get the node record versions numbers right,
+     and to update the spreadsheet.
+     For trunk/devbranches it is sufficient to ensure the branch doesn't reuse one of the release versions -->
+<noderecord name="VCUControl" description="Node Record for a VCUControl Node" version="255">
+    <section name="Vessel">
+        <data name="Identity" >
+            <field name="Vessel Key" type="HJTypes::Key32" />
+        </data>
+    </section>
+    <section name="Binding">
+        <section name="Propulsion Line" count="6" >
+            <data name="Propulsion Controller">
+                <field name="Unit Design Reference" type="AVX3Types::Design Reference" />
+                <field name="Location" type="HJTypes::Propulsion-Line Location" />
+                <field name="Jet Role" type="HJTypes::Jet Role" />
+                <field name="Gearbox Is Fitted" type="bool" />
+                <field name="Shaft Engagement Control Is Fitted" type="bool" />
+                <field name="Gearbox Backflush Is Fitted" type="bool" />
+                <field name="Electric Backflush Is Fitted" type="bool" />
+                <field name="Electric Machine Coupling" type="HJTypes::Electric Machine Coupling" />
+                <field name="Shaft Brake Configuration" type="HJTypes::Shaft Brake Configuration" />
+            </data>
+            <data name="Electric Machine Interface" option="IsFitted" >
+                <field name="Unit Design Reference" type="AVX3Types::Design Reference" />
+                <field name="Inverter Count" type="HJTypes::Count, Shorter" />
+            </data>
+        </section>
+        <data name="Advanced Controller" count="2">
+            <field name="Unit Design Reference" type="AVX3Types::Design Reference" />
+        </data>
+        <data name="Autopilot Interface" option="IsFitted">
+            <field name="Unit Design Reference" type="AVX3Types::Design Reference" />
+        </data>
+        <data name="Vessel IO Expander" count="1">
+            <field name="Unit Design Reference" type="AVX3Types::Design Reference" />
+        </data>
+        <section name="Electrical System Interface" count="4">
+            <data name="Provider">
+                <field name="Unit Design Reference" type="AVX3Types::Design Reference" />
+            </data>
+            <data name="Context">
+                <field name="Identifier" type="HJTypes::Electrical System Interface Identifier" />
+            </data>
+            <section name="Electrical System">
+                <data name="Context">
+                    <field name="Scope" type="HJTypes::Electrical System Scope" />
+                </data>
+                <data name="Configuration">
+                    <!-- PENDING: We only need a 3-bit type here (a maximum of 2 plus Error) -->
+                    <field name="Electrical Control System Count" type="HJTypes::Validated UInt8"/>
+                </data>
+                <data name="Energy Storage System" option="IsFitted">
+                    <!-- PENDING: We only need a 6-bit type here (a maximum of 31 plus Error) -->
+                    <field name="String Group Count" type="HJTypes::Validated UInt8"/>
+                    <!-- PENDING: We only need a 7-bit type here (a maximum of 63 plus Error) -->
+                    <field name="String Count" type="HJTypes::Validated UInt8"/>
+                </data>
+            </section>
+        </section>
+        <data name="Integrated Bridge System Interface" option="IsFitted" >
+            <field name="Unit Design Reference" type="AVX3Types::Design Reference" />
+        </data>
+        <data name="Voyage Data Recorder Interface" option="IsFitted" >
+            <field name="Unit Design Reference" type="AVX3Types::Design Reference" />
+        </data>
+        <data name="Peer Remote Controller" >
+            <field name="Unit Design Reference" type="AVX3Types::Design Reference" >
+                <description>The other VCU</description>
+            </field>
+        </data>
+        <data name="Local Remote Network Extender" count="5">
+            <field name="Unit Design Reference" type="AVX3Types::Design Reference" >
+                <description>
+                    The set of NTUs on the Extension Bus local to this unit.
+                </description>
+            </field>
+        </data>
+        <data name="Peer Remote Network Extender" count="5">
+            <field name="Unit Design Reference" type="AVX3Types::Design Reference" >
+                <description>
+                    The set of NTUs on the Extension Bus for this unit's Peer.
+                </description>
+            </field>
+        </data>
+        <section name="Area" count="6" >
+            <!-- This section intentionally left blank -->
+        </section>
+        <section name="Engineering Station" count="8" >
+            <data name="Context" >
+                <field name="Area Index" type="HJTypes::Area Index" />
+            </data>
+            <data name="Configuration">
+                <field name="Role" type="HJTypes::Engineering Station Role" />
+            </data>
+            <!-- Only EVER 1 SDU per Engineering Station -->
+            <section name="Engineer HMI" >
+                <data name="Provider">
+                    <field name="Unit Design Reference" type="AVX3Types::Design Reference" />
+                </data>
+            </section>
+        </section>
+        <section name="Control Station" count="6" >
+            <data name="Context" >
+                <field name="Area Index" type="HJTypes::Area Index" />
+            </data>
+            <data name="Configuration">
+                <field name="Ignore Lock" type="bool" />
+                <field name="Autopilot Is Allowed" type="bool" />
+                <field name="DP1 Is Allowed" type="bool" />
+                <field name="DP2 Is Allowed" type="bool" />
+                <field name="DP3 Is Allowed" type="bool" />
+                <field name="Name" type="HJTypes::Control Station Name" />
+            </data>
+            <!-- This Section only present IF we are "sharing" Gearbox Buttons between Backup and Remote -->
+            <data name="Backup Control Set" count="6">
+                <field name="Unit Design Reference" type="AVX3Types::Design Reference" />
+                <field name="Target" type="HJTypes::Propulsion-Line Location" />
+            </data>
+            <data name="Fire Fighting Control Set" count="6">
+                <field name="Unit Design Reference" type="AVX3Types::Design Reference" />
+                <field name="Target" type="HJTypes::Propulsion-Line Location" />
+            </data>
+        </section>
+        <section name="Operating Position" count="15" >
+            <data name="Context" >
+                <field name="Area Index" type="HJTypes::Area Index" />
+                <field name="Control Station Index" type="HJTypes::Control Station Index" />
+            </data>
+            <data name="Configuration">
+                <field name="Is Aft Facing" type="bool" />
+                <field name="FiFi Is Allowed" type="bool" />
+            </data>
+            <!-- There can be 2 * SDU per Operating Position to support 6 Jets -->
+            <section name="Operator HMI" count="2">
+                <data name="Provider">
+                    <field name="Unit Design Reference" type="AVX3Types::Design Reference" />
+                    <field name="Role" type="AVX3Types::Operator HMI Role" />
+                </data>
+                <data name="Gearbox Input" count="5" >
+                    <field name="Target" type="HJTypes::Propulsion-Line Location" />
+                </data>
+            </section>
+            <data name="Associated Operator HMI" option="IsFitted">
+                <field name="Unit Design Reference" type="AVX3Types::Design Reference" />
+            </data>
+        </section>
+        <section name="Standard Control Set" count="15" >
+            <data name="Context" >
+                <field name="Area Index" type="HJTypes::Area Index" />
+                <field name="Control Station Index" type="HJTypes::Control Station Index" />
+                <field name="Operating Position Index" type="HJTypes::Operating Position Index" />
+            </data>
+            <data name="Helm" >
+                <field name="Unit Design Reference" type="AVX3Types::Design Reference" />
+            </data>
+            <section name="Targeted Inputs" count="2">
+                <data name="Provider">
+                    <field name="Unit Design Reference" type="AVX3Types::Design Reference" />
+                </data>
+                <data name="Input" count="2" >
+                    <field name="Surface" type="HJTypes::Control Surface" />
+                    <field name="Target" type="HJTypes::Input Target" />
+                </data>
+            </section>
+        </section>
+        <section name="Three Axis Control Set" count="14" >
+            <data name="Context" >
+                <field name="Area Index" type="HJTypes::Area Index" />
+                <field name="Control Station Index" type="HJTypes::Control Station Index" />
+                <field name="Operating Position Index" type="HJTypes::Operating Position Index" />
+            </data>
+            <data name="Provider">
+                <field name="Unit Design Reference" type="AVX3Types::Design Reference" />
+            </data>
+        </section>
+        <!-- 1 External Illumination Control Interface * 6 Areas -->
+        <section name="External Illumination Control Interface" count="6" >
+            <data name="Context" >
+                <field name="Area Index" type="HJTypes::Area Index" />
+            </data>
+            <data name="Provider">
+                <field name="Unit Design Reference" type="AVX3Types::Design Reference" />
+            </data>
+        </section>
+        <section name="External Control Station" count="2" >
+            <data name="Context" >
+                <field name="Area Index" type="HJTypes::Area Index" />
+            </data>
+            <data name="Configuration">
+                <field name="Ignore Lock" type="bool" />
+                <field name="Name" type="HJTypes::Control Station Name" />
+            </data>
+            <data name="Provider">
+                <field name="Unit Design Reference" type="AVX3Types::Design Reference" />
+            </data>
+        </section>
+    </section>
+    <section name="Configuration">
+        <data name="Local">
+            <field name="Thrust Vector Control Method Is Enabled" type="bool" />
+            <field name="Is Lockable" type="bool" />
+            <field name="Is Exempt From Registration" type="bool" />
+            <field name="SDU Backup Is Fitted" type="bool" />
+        </data>
+        <data name="Vessel">
+            <field name="Propulsion Type" type="HJTypes::Vessel Propulsion Type" />
+            <field name="Hybrid Boost Mode Is Fitted" type="bool"/>
+            <field name="Hybrid Generation Mode Is Fitted" type="bool"/>
+            <field name="Hybrid Automatic Mode Is Fitted" type="bool" />
+            <field name="Hybrid Power Mode Depends on Battery SOC" type="bool"/>
+            <field name="Hybrid Boost Mode Requires Button Hold" type="bool"/>
+            <field name="FFS Is Fitted" type="bool"/>
+            <field name="DP Is Fitted" type="bool" />
+        </data>
+    </section>
+    <section name="Parameters">
+        <data name="Autopilot" >
+            <field name="Engage Limit" type="HJTypes::Percentage, Short" pg="Vessel Control" field="Autopilot Engage Limit"/>
+            <field name="Autopilot Prevents DP" type="bool" pg="Vessel Control" field="Autopilot Prevents DP"  />
+        </data>
+        <data name="StandardControl" >
+            <!-- PENDING:(WLF:) Current Curve Id is limited to 0 - 6. But allow 8 bits to be future-proof. -->
+            <field name="Helm Wheel Curve Id" type="HJTypes::Validated UInt8" pg="Standard Control" field="Helm Wheel Curve Id"/>
+            <field name="Helm Joystick Curve Id" type="HJTypes::Validated UInt8" pg="Standard Control" field="Helm Joystick Curve Id"/>
+            <field name="Helm Tiller Curve Id" type="HJTypes::Validated UInt8" pg="Standard Control" field="Helm Tiller Curve Id"/>
+            <field name="Steering Joystick Curve Id" type="HJTypes::Validated UInt8" pg="Standard Control" field="Steering Joystick Curve Id"/>
+            <field name="Bucket Assisted Steering On" type="bool" pg="Standard Control" field="Bucket Assisted Steering On"/>
+            <field name="Lever Width" type="HJTypes::Percentage, Short" pg="Standard Control" field="Lever Width"/>
+            <field name="Centre Demand Allocation Is Calculated" type="bool" pg="Standard Control" field="Centre Demand Allocation Is Calculated">
+                <description>
+                    If parameter is true the Centre propulsion-line demand is allocated based on a calculation that combines the control set inputs and the Centre Demand Allocation Bias.
+                    If this is false then the Centre propulsion-line demand is simply determined from the average of the port and starboard inputs.
+                </description>
+            </field>
+            <field name="Centre Demand Allocation Bias" type="HJTypes::Percentage, Short" pg="Standard Control" field="Centre Demand Allocation Bias">
+                <description>
+                    This value is applied to determine the amount of thrust to allocate to the Centre propulsion-line.
+                    It varies between minimum thrust out of port and starboard (0%) and average thrust out of port and starboard (100%)
+                </description>
+            </field>
+            <field name="Combined Lever Maximum Astern Throttle" type="HJTypes::Percentage, Unipolar" pg="Standard Control" field="Combined Lever Maximum Astern Throttle"/>
+        </data>
+        <!-- PENDING - Should really be part of StandardControl, but you can't nest data -->
+        <data name="Throttle Lever Curve" count="15">
+            <field name="Input" type="HJTypes::Percentage, Unipolar" pg="Throttle Lever Curve" field="Input"/>
+            <field name="Demand" type="HJTypes::Percentage, Unipolar" pg="Throttle Lever Curve" field="Demand"/>
+        </data>
+        <data name="ThreeAxisControl">
+            <field name="Initial Maximum Sway Throttle" type="HJTypes::Percentage, Short" pg="Three Axis Control" field="Maximum Sway Throttle">
+                <description>
+                    The percentage throttle demand when the Three Axis Controller is pushed hard to port or hard to starboard.
+                    This is the initial value and will be superseded by the measurement when set.
+                </description>
+            </field>
+            <field name="Initial Maximum Ahead Throttle" type="HJTypes::Percentage, Short" pg="Three Axis Control" field="Maximum Ahead Throttle">
+                <description>
+                    The percentage throttle demand when the Three Axis Controller is pushed hard ahead.
+                    This is the initial value and will be superseded by the measurement when set.
+                </description>
+            </field>
+            <field name="Initial Maximum Astern Throttle" type="HJTypes::Percentage, Short" pg="Three Axis Control" field="Maximum Astern Throttle">
+                <description>
+                    The percentage throttle demand when the Three Axis Controller is pushed hard astern.
+                    This is the initial value and will be superseded by the measurement when set.
+                </description>
+            </field>
+            <field name="Initial Maximum Yaw Throttle" type="HJTypes::Percentage, Short" pg="Three Axis Control" field="Maximum Yaw Throttle">
+                <description>
+                    The percentage throttle demand when the Three Axis Controller is rotated hard to port or hard to starboard.
+                    This is the initial value and will be superseded by the measurement when set.
+                </description>
+            </field>
+            <field name="Initial Sway Heading Compensation" type="HJTypes::Angle Degrees" pg="Three Axis Control" field="Sway Heading Compensation">
+                <description>
+                    The number of degrees of steering offset needed to stop the vessel rotating when under Three Axis control.
+                    This is the initial value and will be superseded by the measurement when set.
+                </description>
+            </field>
+            <field name="Initial Sway Surge Compensation" type="HJTypes::Percentage, Short" pg="Three Axis Control" field="Sway Surge Compensation">
+                <description>
+                    The reverse demand in percentage for the ahead reverse duct when moving sideways. Trim to stop the vessel from moving ahead or astern.
+                    This is the initial value and will be superseded by the measurement when set.
+                </description>
+            </field>
+            <field name="Full Ahead Demand" type="HJTypes::Percentage, Short" pg="Three Axis Control" field="Full Ahead Demand">
+                <description>The reverse demand in percentage for the reverse ducts when moving fully ahead. Set to position the duct just above the jet stream.</description>
+            </field>
+            <field name="Zero Input Deadband" type="HJTypes::Signal, Bipolar" pg="Three Axis Input" field="Zero Input Deadband">
+                <description>The dead-band around zero for a three axis control input. In absolute terms, the input will be considered to be at zero while less than this value.</description>
+            </field>
+            <field name="Initial Maximum Throttle" type="HJTypes::Percentage, Short" pg="Three Axis Control" field="Maximum Throttle">
+                <description>
+                    Maximum throttle that the 3-Axis controller can apply. As a % of total throttle range.
+                    This is the initial value and will be superseded by the measurement when set.
+                </description>
+            </field>
+            <field name="Idle Throttle Maximum" type="HJTypes::Percentage, Short" pg="Three Axis Control" field="Idle Throttle Maximum">
+                <description>Maximum Idle throttle for 3-Axis control (idle at Gain = Max). As a % of 3-Axis throttle range.</description>
+            </field>
+            <field name="Full Throttle Minimum" type="HJTypes::Percentage, Short" pg="Three Axis Control" field="Full Throttle Minimum">
+                <description>Minimum Full throttle for 3-Axis control (full at Gain = 0). As a % of 3-Axis throttle range.</description>
+            </field>
+        </data>
+        <data name="Gearbox Control">
+            <field name="Gear Change Wait Time" type="HJTypes::Time Interval"  pg="Gearbox Control" field="Gear Change Wait Time"/>
+            <field name="Electric Shaft Engagement Wait Time" type="HJTypes::Time Interval"  pg="Vessel Control" field="Electric Shaft Engagement Wait Time"/>
+            <field name="Automatic Shaft Engagement Reverse Duct Threshold" type="HJTypes::Percentage, Bipolar, Shortish" pg="Vessel Control" />
+            <field name="Automatic Shaft Engagement Throttle Threshold" type="HJTypes::Percentage, Short, Fine" pg="Vessel Control" />
+            <field name="Automatic Shaft Engagement Delay" type="HJTypes::Time Interval" pg="Vessel Control" />
+            <field name="Automatic Shaft Disengagement Delay" type="HJTypes::Time Interval" pg="Automatic Gearbox Control" />
+        </data>
+        <data name="Engine Control">
+            <field name="Maximum Idle Throttle Adjustment" type="HJTypes::Percentage, Short" pg="Vessel Control" field="Maximum Idle Throttle Adjustment">
+                <description>Maximum value for idle throttle adjustment as a percentage of absolute throttle.</description>
+            </field>
+            <field name="Advanced Control Idle Throttle Limit" type="HJTypes::Percentage, Short" pg="Vessel Control" field="Advanced Control Idle Throttle Limit">
+                <description>Maximum value for idle throttle while under Advanced Control.</description>
+            </field>
+            <field name="Advanced Control Idle Throttle Jack" type="HJTypes::Percentage, Short" pg="Vessel Control" field="Advanced Control Idle Throttle Jack">
+                <description>
+                    This value increases the idle Throttle while in advanced controls.
+                    This value can not be larger than the Advanced Control Idle Throttle Limit.
+                </description>
+            </field>
+        </data>
+        <data name="HMI">
+            <field name="Illumination Off Is Allowed" type="bool" pg="Vessel Control" field="Illumination Off Is Allowed"/>
+            <field name="Night Vision Mode Is Allowed" type="bool" pg="Vessel Control" field="Night Vision Mode Is Allowed"/>
+        </data>
+        <data name="Advanced Controls">
+            <field name="Settle Timeout" type="HJTypes::Time Interval" pg="Vessel Control" field="Settle Timeout">
+                <description>The time to wait for Advanced Controls to settle. Used to delay some mode transitions.</description>
+            </field>
+            <field name="Surge Stationary Limit" type="HJTypes::Velocity" pg="Vessel Control" field="Surge Stationary Limit"/>
+            <field name="Sway Stationary Limit" type="HJTypes::Velocity" pg="Vessel Control" field="Sway Stationary Limit"/>
+            <field name="Yaw Stationary Limit" type="HJTypes::Angular Velocity" pg="Vessel Control" field="Yaw Stationary Limit"/>
+            <field name="Only Use Outer Propulsion Lines" type="bool" pg="Vessel Control" field="Advanced Control Only Use Outer Propulsion Lines"/>
+            <field name="Allow Advanced Controls In Electric Mode" type="bool" pg="Vessel Control" field="Allow Advanced Controls In Electric Mode"/>
+        </data>
+        <data name="Jet Offsets" count="6">
+            <comment>Indexing is expected to match the Propulsion Line Binding.</comment>
+            <field name="In X" type="HJTypes::Length, High" pg="Jet Offset" field="In X">
+                <description>The absolute Jet Offset in the X-axis (longitudinal axis from Stern to Bow) from the origin.</description>
+            </field>
+            <field name="In Y" type="HJTypes::Length" pg="Jet Offset" field="In Y">
+                <description>The absolute Jet Offset in the Y-axis (transverse axis from Port to Starboard) from the origin.</description>
+            </field>
+        </data>
+        <data name="Shore Charging">
+            <field name="Charge Permission Expiry Time" type="HJTypes::Time Interval, Very High" pg="Vessel Control"/>
+        </data>
+        <section name="Fire Fighting" >
+            <data name="FiFi Throttle" count="6" >
+                <field name="Maximum" type="HJTypes::Percentage, Shortish" pg="FiFi Control Set Throttle Control" field="Throttle Maximum" >
+                    <description>Maximum throttle when FiFi using Fire Fighting Control Set.</description>
+                </field>
+                <field name="Sensitivity" type="HJTypes::Ratio, High, Short" pg="Vessel FiFi Control" field="FiFi Throttle Sensitivity Factor" >
+                    <description>Throttle sensitivity when FiFi using Fire Fighting Control Set.</description>
+                </field>
+            </data>
+            <data name="FFS Control">
+                <field name="FiFi Is Allowed In Three Axis Control" type="bool" pg="Vessel FiFi Control" field="FiFi Is Allowed In Three Axis Control" />
+            </data>
+    </section>
+    </section>
+    <section name="System Ring Bus Cross Segment Units">
+        <!-- Note: Propulsion Segment Unit tracking is done through the bound PropulsionLine Design References -->
+        <data name="Expected Unit" count="15">
+            <field name="Unit Type" type="AVX3Types::Unit Type" />
+            <field name="Unit Design Reference" type="AVX3Types::Design Reference" />
+            <field name="System Context" type="AVX3Types::System Context" />
+        </data>
+        <data name="Ignored Unit" count="4">
+            <field name="Unit Design Reference" type="AVX3Types::Design Reference" />
+        </data>
+    </section>
+    <!-- Note: Extension Bus Unit tracking is done through the bound Remote Network Extender Design References-->
+</noderecord>

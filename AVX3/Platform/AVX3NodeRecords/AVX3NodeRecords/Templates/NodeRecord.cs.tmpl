@@ -1,0 +1,511 @@
+## Template for the Node Record .cs file.
+##
+<%
+    import sys
+
+    doc = params['doc']
+    nodename = doc.noderecord.name
+    standardTypes = doc.types
+%>
+## Code Layout Starts Here
+/// ${doc.noderecord.description}
+///
+/// Automagically generated - Do not edit!
+///
+/// Generator:
+///     ${params['helpers'].standardise_gen_path(sys.argv[0])}
+/// XML Model:
+///     ${params['helpers'].standardise_gen_path(params['model'].__file__)}
+/// Generator Command Line:
+///     ${' '.join(sys.argv[1:])}
+///
+
+using System;
+
+using HamJet.Data.NodeRecords.AVX3.Base;
+using HamJet.Data.Utilities;
+// This gives access to extensions methods on HJ structs, but without importing the whole namespace
+using static HamJet.Types.HJTypes.StructExtensions;
+
+
+namespace HamJet.Data.NodeRecords.AVX3
+{
+public class ${nodename}NodeRecord : BaseNodeRecord, IPackable
+{
+    public ${nodename}NodeRecord()
+    {
+        base.Version = ${doc.noderecord.version};
+    }
+
+${InsertPackableInterface(doc.noderecord)}\
+% for section in doc.noderecord.sections:
+    ${InsertSection(section)}
+% endfor
+};
+
+} // namespace HamJet.NodeRecordGeneration
+
+## Code Layout Ends Here
+## Helper Functions Start Here
+<%def name="InsertSectionDataInstance(data)" >
+    % if hasattr(data, "option") and data.option is not None and data.option != "":
+    public bool ${data.codename}${data.option};
+    public ${data.codename}Data ${data.codename} = new ${data.codename}Data();
+    % elif hasattr(data, "count") and data.count is not None:
+    public const uint Maximum${data.codename}Count = ${data.count};
+    public const uint ${data.codename}CountWidth = ${data.countWidth};
+        <%
+        pgBackedField = next((field for field in data.fields if field.pg != ""), None)
+        %>\
+        % if not pgBackedField:
+    public uint ${data.codename}Count;
+    public ${data.codename}Data[] ${data.codename} = BaseNodeRecord.InitialiseArray<${data.codename}Data>( ${data.count} );
+        % endif
+    % else:
+    public ${data.codename}Data ${data.codename} = new ${data.codename}Data();
+    % endif
+</%def>
+<%def name="SumDataBitCount(section)">
+    % for data in section.datas:
+    // ${data.name}
+        % if data.count is not None:
+    bitCount += ${data.codename}CountWidth;
+            <%
+            pgBackedField = next((field for field in data.fields if field.pg != ""), None)
+            %>\
+            % if pgBackedField:
+                % if data.alwaysPackToFull:
+    // Always pack to full length
+    uint ${data.codename}Count = ${data.count};
+                % else:
+    uint ${data.codename}Count = (uint)nodeRecord.ParameterStore.FetchIntendedArraySize( "${pgBackedField.pg}", "${pgBackedField.field}", "${pgBackedField.instance}" );
+                % endif
+            % endif
+    bitCount += ${data.codename}Count * this.${data.codename}DataBitCount();
+        % elif hasattr(data, "option") and data.option is not None and data.option != "":
+    bitCount += OptionMetadataBitCount;
+    if ( ${data.codename}${data.option} == true )
+    {
+        bitCount += this.${data.codename}DataBitCount();
+    }
+        % else:
+    bitCount += this.${data.codename}DataBitCount();
+        % endif
+
+
+    % endfor
+</%def>
+<%def name="InsertPackData(section)">
+% for data in section.datas:
+    // ${data.name}
+    % if hasattr(data, "count") and data.count is not None:
+        <%
+        pgBackedField = next((field for field in data.fields if field.pg != ""), None)
+        %>\
+        % if pgBackedField:
+            % if data.alwaysPackToFull:
+        // Always pack to full length
+        uint ${data.codename}Count = ${data.count};
+            % else:
+        uint ${data.codename}Count = (uint)nodeRecord.ParameterStore.FetchIntendedArraySize( "${pgBackedField.pg}", "${pgBackedField.field}", "${pgBackedField.instance}" );
+            % endif
+        % endif
+        ${data.codename}Count.PackInto( ${data.codename}CountWidth, packer );
+
+        for ( uint i=0; i < ${data.codename}Count; i++ )
+        {
+            % if pgBackedField:
+            ## we create a dummy, so the compiler can call the correct overloaded PackData method, but it's unused by the PG-based Parameter structure
+            ${data.codename}Data dummy = new ${data.codename}Data();
+            this.PackData( nodeRecord, ref dummy, packer, i );
+            % else:
+            this.PackData( nodeRecord, ref ${data.codename}[i], packer, i );
+            % endif
+        }
+    % elif hasattr(data, "option") and data.option is not None and data.option != "":
+        ${data.codename}${data.option}.PackInto( OptionMetadataBitCount, packer );
+        if ( ${data.codename}${data.option} == true )
+        {
+            this.PackData( nodeRecord, ref ${data.codename}, packer );
+        }
+    % else:
+        this.PackData( nodeRecord, ref ${data.codename}, packer );
+    % endif
+% endfor
+</%def>
+<%def name="InsertUnpackData(section)">
+% for data in section.datas:
+    // ${data.name}
+    % if hasattr(data, "count") and data.count is not None:
+        <%
+        pgBackedField = next((field for field in data.fields if field.pg != ""), None)
+        %>\
+        ## for PG-based Parameter sections we don't init the array ... so we'll get an exception if we access it
+        % if pgBackedField:
+        uint ${data.codename}Count = 0;
+        ${data.codename}Count.UnpackFrom( ${data.codename}CountWidth, unpacker );
+        this.Unpack${section.codename}${data.codename}Data( nodeRecord, unpacker, ${data.codename}Count );
+        % else:
+        ${data.codename}Count.UnpackFrom( ${data.codename}CountWidth, unpacker );
+        ${data.codename} = BaseNodeRecord.InitialiseArray<${data.codename}Data>( ${data.codename}Count );
+        for ( uint i=0; i < ${data.codename}Count; i++ )
+        {
+            this.UnpackData( nodeRecord, ref ${data.codename}[i], unpacker, i );
+        }
+        % endif
+    % elif hasattr(data, "option") and data.option is not None and data.option != "":
+        ${data.codename}${data.option}.UnpackFrom( OptionMetadataBitCount, unpacker );
+        if ( ${data.codename}${data.option} == true )
+        {
+            this.UnpackData( nodeRecord, ref ${data.codename}, unpacker );
+        }
+    % else:
+        this.UnpackData( nodeRecord, ref ${data.codename}, unpacker );
+    % endif
+% endfor
+</%def>
+<%def name="InsertSectionDataFunctions(section)" >
+/// Packing/Unpacking functions for Data in ${section.name} Section:
+% for data in section.datas:
+    <%
+    pgBackedField = next((field for field in data.fields if field.pg != ""), None)
+    %>\
+    public uint ${data.codename}DataBitCount()
+    {
+    % if len(data.fields) > 0:
+        const uint bitCount =
+            ${f" +\n{' ' * 16}".join([
+            f"// {field.codename}\n{field.width}"
+            if field.kind == "native" else
+            f"// {field.codename}\n{field.csType}Metadata.Width"
+            for field in data.fields])};
+        return bitCount;
+     % else:
+        // Empty
+        return 0;
+    % endif
+    }
+    % if hasattr(data, "count") and data.count is not None:
+    public void PackData( ${nodename}NodeRecord nodeRecord, ref ${data.codename}Data data, IPacker packer, uint index )
+    % else:
+    public void PackData( ${nodename}NodeRecord nodeRecord, ref ${data.codename}Data data, IPacker packer )
+    % endif
+    {
+        % for field in data.fields:
+        // ${field.codename}
+            % if field.pg != "":
+        // PG-based Parameter
+        {
+                % if hasattr(data, "count") and data.count is not None:
+            // PG-based Array Parameter
+            object value = nodeRecord.ParameterStore.FetchIntendedArrayValue( "${field.pg}", "${field.field}", "${field.instance}", (int)index );
+                % elif hasattr(field, "index") and field.index is not None:
+            // Fixed index item from PG-based Array Parameter
+            object value = nodeRecord.ParameterStore.FetchIntendedArrayValue( "${field.pg}", "${field.field}", "${field.instance}", ${field.index} );
+                % else:
+            object value = nodeRecord.ParameterStore.FetchIntendedParameterValue( "${field.pg}", "${field.field}", "${field.instance}" );
+                % endif
+            if ( value is ${field.csType} ${field.codename} )
+            {
+                % if field.kind == "native":
+                ${field.codename}.PackInto( ${field.width}, packer );
+                % else:
+                ${field.codename}.PackInto( packer );
+                % endif
+            }
+            else
+            {
+                throw new ParameterTypeMismatchException( "Incorrect type for parameter ${field.pg}.${field.field}!" );
+            }
+        }
+            % else:
+                % if field.kind == "native":
+        data.${field.codename}.PackInto( ${field.width}, packer );
+                % else:
+        data.${field.codename}.PackInto( packer );
+                % endif
+            % endif
+        % endfor
+    }
+    % if ( hasattr(data, "count") and data.count is not None ) and pgBackedField:
+    // Array parameters in this data. Unpack the entire array then assign value to parameter at once.
+    public void Unpack${section.codename}${data.codename}Data( ${nodename}NodeRecord nodeRecord, IUnpacker unpacker, uint count )
+    {
+        % for field in data.fields:
+        var ${field.codename} = new ${field.csType}[]{ ${("new " + field.csType + "(),") * data.count} };
+        var ${field.codename}ValueString = new System.Text.StringBuilder();
+        % endfor
+
+        // Note - we assign array parameter values ONCE not element by element because
+        // otherwise we end up calling SignalPropertyChanged on the same parent thousands
+        // of times, which blocks the NetworkOperationThread for too long
+        // http://hamctl-reviewboard/reviews/r/7307/
+        for ( uint i = 0; i < count; i++ )
+        {
+            string delimiter = i < ( count - 1 ) ? "," : "";
+            nodeRecord.SignalDataEntered( "${data.name}" );
+        % for field in data.fields:
+            % if field.kind == "native":
+            ${field.codename}[i].UnpackFrom( ${field.width}, unpacker );
+            % else:
+            ${field.codename}[i].UnpackFrom( unpacker );
+            % endif
+            <%
+                if field.kind == "typedef":
+                    invokeToString = "ToString( false )"
+                elif field.kind == "struct":
+                    # Note: SerialisedValue() must be implemented as an extension method on the code-gen'd struct
+                    invokeToString = "SerialisedValue()"
+                else:
+                    invokeToString = "ToString()"
+            %>\
+            ${field.codename}ValueString.Append( ${field.codename}[i].${invokeToString} );
+            ${field.codename}ValueString.Append( delimiter );
+            nodeRecord.SignalFieldUnpacked( "${field.csType}", "${field.name}", ${field.codename}[i].ToString() );
+        % endfor
+        }
+        % for field in data.fields:
+        nodeRecord.ParameterStore.AssignRetrievedParameterValue( "${field.pg}", "${field.field}", "${field.instance}", ${field.codename}ValueString.ToString(), true );
+        % endfor
+    }
+    % else:
+    ## This can be:
+    ## Array parameter but index is specified for each field rather than total count. We need to assign value individually,
+    ## OR single field PG Based parameter,
+    ## OR not a PG Based parameter
+        % if hasattr(data, "count") and data.count is not None:
+    public void UnpackData( ${nodename}NodeRecord nodeRecord, ref ${data.codename}Data data, IUnpacker unpacker, uint index )
+        % else:
+    public void UnpackData( ${nodename}NodeRecord nodeRecord, ref ${data.codename}Data data, IUnpacker unpacker )
+        % endif
+    {
+        nodeRecord.SignalDataEntered( "${data.name}" );
+        % for field in data.fields:
+            % if field.pg != "":
+            <%
+                if field.kind == "typedef":
+                    invokeToString = "ToString( false )"
+                elif field.kind == "struct":
+                    # Note: SerialisedValue() must be implemented as an extension method on the code-gen'd struct
+                    invokeToString = "SerialisedValue()"
+                else:
+                    invokeToString = "ToString()"
+            %>
+            var ${field.codename} = new ${field.csType}();
+                % if field.kind == "native":
+        ${field.codename}.UnpackFrom( ${field.width}, unpacker );
+                % else:
+        ${field.codename}.UnpackFrom( unpacker );
+                % endif
+                % if hasattr(field, "index") and field.index is not None:
+        nodeRecord.ParameterStore.AssignRetrievedArrayValue( "${field.pg}", "${field.field}", "${field.instance}", ${field.index}, ${field.codename}.${invokeToString} );
+                % else:
+        nodeRecord.ParameterStore.AssignRetrievedParameterValue( "${field.pg}", "${field.field}", "${field.instance}", ${field.codename}.${invokeToString} );
+                % endif
+        nodeRecord.SignalFieldUnpacked( "${field.csType}", "${field.name}", ${field.codename}.ToString() );
+            % else:
+                % if field.kind == "native":
+        data.${field.codename}.UnpackFrom( ${field.width}, unpacker );
+                % else:
+        data.${field.codename}.UnpackFrom( unpacker );
+                % endif
+        nodeRecord.SignalFieldUnpacked( "${field.csType}", "${field.name}", data.${field.codename}.ToString() );
+            % endif
+        % endfor
+    }
+    % endif
+% endfor
+</%def>
+<%def name="InsertSectionData(section)" >
+    /// Data Structures for ${section.name}:
+    % for data in section.datas:
+        public class ${data.codename}Data
+        {
+        % for field in data.fields:
+            % if field.pg != "":
+            // ${field.codename} is a PG-based Parameter (of ${field.csType}), so does not have a public accessor
+            % else:
+            // ${field.type}
+            public ${field.csType} ${field.codename} = new ${field.csType}();
+            % endif
+        % endfor
+        };
+        ${InsertSectionDataInstance(data)}
+    % endfor
+</%def>
+<%def name="InsertSectionInstance(section)" >
+    % if hasattr(section, "option") and section.option is not None and section.option != "":
+    public bool ${section.codename}${section.option};
+    public ${section.codename}Section ${section.codename} = new ${section.codename}Section();
+    % elif hasattr(section, "count") and section.count is not None:
+    public const uint Maximum${section.codename}Count = ${section.count};
+    public const uint ${section.codename}CountWidth = ${section.countWidth};
+    public uint ${section.codename}Count;
+    public ${section.codename}Section[] ${section.codename} = BaseNodeRecord.InitialiseArray<${section.codename}Section>( ${section.count} );
+    % else:
+    public ${section.codename}Section ${section.codename} = new ${section.codename}Section();
+    % endif
+</%def>
+<%def name="SumSectionBitCount(section, isTopLevel)">
+    // ${section.name}
+% if hasattr(section, "count") and section.count is not None:
+    bitCount += ${section.codename}CountWidth;
+    for ( uint i=0; i < ${section.codename}Count; i++ )
+    {
+        bitCount += this.${section.codename}[i].SectionBitCount( ${ 'this' if isTopLevel else 'nodeRecord' } );
+    }
+% elif hasattr(section, "option") and section.option is not None and section.option != "":
+    bitCount += OptionMetadataBitCount;
+    if ( ${section.codename}${section.option} == true )
+    {
+        bitCount += this.${section.codename}.SectionBitCount( ${ 'this' if isTopLevel else 'nodeRecord' } );
+    }
+% else:
+    bitCount += this.${section.codename}.SectionBitCount( ${ 'this' if isTopLevel else 'nodeRecord' } );
+% endif
+</%def>
+<%def name="InsertPackSection(section, isTopLevel)">
+    // ${section.name}
+% if hasattr(section, "count") and section.count is not None:
+    ${section.codename}Count.PackInto( ${section.codename}CountWidth, packer );
+    for ( uint i=0; i < ${section.codename}Count; i++ )
+    {
+    % if isTopLevel:
+        this.${section.codename}[i].PackSection( this, packer );
+    % else:
+        this.${section.codename}[i].PackSection( nodeRecord, packer );
+    % endif
+    }
+% elif hasattr(section, "option") and section.option is not None and section.option != "":
+    ${section.codename}${section.option}.PackInto( OptionMetadataBitCount, packer );
+    if ( ${section.codename}${section.option} == true )
+    {
+    % if isTopLevel:
+        this.${section.codename}.PackSection( this, packer );
+    % else:
+        this.${section.codename}.PackSection( nodeRecord, packer );
+    % endif
+    }
+% else:
+    % if isTopLevel:
+        this.${section.codename}.PackSection( this, packer );
+    % else:
+        this.${section.codename}.PackSection( nodeRecord, packer );
+    % endif
+% endif
+</%def>
+<%def name="InsertUnpackSection(section, isTopLevel)">
+    // ${section.name}
+% if hasattr(section, "count") and section.count is not None:
+    ${section.codename}Count.UnpackFrom( ${section.codename}CountWidth, unpacker );
+    ${section.codename} = BaseNodeRecord.InitialiseArray<${section.codename}Section>( ${section.codename}Count );
+    for ( uint i=0; i < ${section.codename}Count; i++ )
+    {
+    % if isTopLevel:
+        this.${section.codename}[i].UnpackSection( this, unpacker );
+    % else:
+        this.${section.codename}[i].UnpackSection( nodeRecord, unpacker );
+    % endif
+    }
+% elif hasattr(section, "option") and section.option is not None and section.option !="":
+    ${section.codename}${section.option}.UnpackFrom( OptionMetadataBitCount, unpacker );
+    if ( ${section.codename}${section.option} == true )
+    {
+    % if isTopLevel:
+        this.${section.codename}.UnpackSection( this, unpacker );
+    % else:
+        this.${section.codename}.UnpackSection( nodeRecord, unpacker );
+    % endif
+    }
+% else:
+     % if isTopLevel:
+        this.${section.codename}.UnpackSection( this, unpacker );
+    % else:
+        this.${section.codename}.UnpackSection( nodeRecord, unpacker );
+    % endif
+% endif
+</%def>
+<%def name="InsertSectionFunctions(section)" >
+/// Packing/Unpacking functions for ${section.name} Section:
+    public uint SectionBitCount( ${nodename}NodeRecord nodeRecord )
+    {
+        uint bitCount = 0;
+        ${SumDataBitCount(section)} \
+        % for subsection in section.sections:
+        ${SumSectionBitCount(subsection, False)} \
+        % endfor
+        return bitCount;
+    }
+    public void PackSection( ${nodename}NodeRecord nodeRecord, IPacker packer )
+    {
+        ${InsertPackData(section)} \
+        % for subsection in section.sections:
+        ${InsertPackSection(subsection, False)} \
+        % endfor
+    }
+    public void UnpackSection( ${nodename}NodeRecord nodeRecord, IUnpacker unpacker )
+    {
+        nodeRecord.SignalSectionEntered( "${section.name}" );
+        ${InsertUnpackData(section)} \
+        % for subsection in section.sections:
+        ${InsertUnpackSection(subsection, False)} \
+        % endfor
+        nodeRecord.SignalSectionExited( "${section.name}" );
+    }
+</%def>
+## Helper Functions End Here
+
+## Top Level Functions Start Here
+<%def name="InsertPackableInterface(record)">
+    /// @see IPackable::EncodedSize
+    /// Note this EncodedSize calculates the size based off the current state of Binding and Parameter data.
+    /// This will differ based on sizes of arrays and optional data.
+    /// Calling this before all Count and Option fields are set will give an undefined result
+    ///
+    public uint EncodedSize()
+    {
+        uint bitCount = 0;
+        % for section in record.sections:
+        ${SumSectionBitCount(section, True)} \
+        % endfor
+        // Round up to a whole number of bytes
+        return ( ( bitCount + 7 ) / 8 );
+    }
+
+    /// @see IPackable::Pack
+    ///
+    public uint Pack( IPacker packer )
+    {
+        % for section in record.sections:
+        ${InsertPackSection(section, True)} \
+        % endfor
+        return packer.Size();
+    }
+
+    /// @see IPackable::Unpack
+    ///
+    public bool Unpack( IUnpacker unpacker )
+    {
+        % for section in record.sections:
+        ${InsertUnpackSection(section, True)} \
+        % endfor
+        // PENDING: Could indicate failure here
+        return true;
+    }
+
+</%def>
+<%def name="InsertSection(section)" >
+    /// ${section.name} Section
+    public class ${section.codename}Section
+    {
+        ${InsertSectionData(section)}
+        ${InsertSectionDataFunctions(section)}
+    % for subsection in section.sections:
+        ${InsertSection(subsection)}
+    % endfor
+    ${InsertSectionFunctions(section)}
+    };
+    ${InsertSectionInstance(section)}
+    /// End of ${section.name} Section
+</%def>
+## Top Level Functions End Here

@@ -1,0 +1,30 @@
+<HAL>
+    <!-- Override needed for CrossBus to change sendorder to Priority -->
+    <CAN name="NMEA2000" description="Schematic name NMEA2K" port="CAN1" bitrate="250000" sendorder="Priority" queuedepth="24"/>
+
+    <!-- Add in CANOverNIL drivers -->
+    <CAN name="MainAMicroLink" port="MainAMicroLink" type="OverNIL"/>
+    <CAN name="MainBMicroLink" port="MainBMicroLink" type="OverNIL"/>
+
+    <NIL name="MainAMicroLink" port="MainAMicroLink" type="OverUSART"/>
+    <NIL name="MainBMicroLink" port="MainBMicroLink" type="OverUSART"/>
+
+    <!-- Extra TX Buffer to handle high data rates for the VDRI Output -->
+    <USART name="SER_2" port="USART3" mode="Asynchronous" transfermode="FullDuplex" baud="38400" txBufferSize="512" />
+    <USART name="SER_1" port="UART4" mode="Asynchronous" transfermode="FullDuplex" baud="38400" txBufferSize="512" />
+
+    <!-- Mask off the ACUac hardware not needed by VDRIUExternalInterface-->
+    <VRU name="CHIMU" port="IMU_C" mask="true" />
+    <VRU name="Xsens" port="IMU_X" mask="true"/>
+
+    <ExternalInterrupt type="Internal" mask="true" />
+
+    <GPS name="VectorVx0x" port="SER_1" mask="true"/>
+    <GPS name="vShip" port="SER_1" mask="true"/>
+
+    <SPI name="IMU_X" port="SPI1" mask="true" form="Master" transfermode="FullDuplex" bitrate="1125000" clockmode="3"/>
+    <SPI name="IMU_I" port="SPI3" mask="true" form="Master" transfermode="FullDuplex" bitrate="562500" clockmode="3"/>
+
+    <USART name="IMU_C" port="UART5" mask="true" mode="Asynchronous" baud="115200"/>
+
+</HAL>

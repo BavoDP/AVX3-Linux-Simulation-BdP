@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<memorystructure name="MBUmain Environment Hardware Table" version="1" namespace="AVX3MemoryStructures" header="EnvironmentHardwareTable" linkersymbol="__environment_hardware_table_start__">
+    <comment>
+        Environment Hardware Table Memory Structure for the MBUmain.
+        This structure contains calibration and population data.
+    </comment>
+    <warning>
+        This structure is controlled as it is used in Manufacturing.
+        Changes to this structure CAN lead to Engineering Change Notices (ECNs) which affect part numbering.
+        PENDING: Simulation values could depend on PCBA schematic revision - These values are from 117023-B0 and 117024-C0
+    </warning>
+
+    <field name="AxisR Range Low" type="Angle Degrees" description="Angular range of Rotation Axis from the midpoint to the low end" simdefault="24" />
+    <field name="AxisR Range High" type="Angle Degrees" description="Angular range of Rotation Axis from the midpoint to the high end" simdefault="24" />
+    <field name="FieldR Low" type="Field Value" description="Field value at the low calibration point of Rotation sensor" simdefault="(FieldValue::Maximum / 2) - ((FieldValue::Maximum * 24) / 360)" configuration="HW,MLX1Low" />
+    <field name="AxisR Low" type="Signal, Bipolar" description="Axis position at the low calibration point of Rotation sensor" simdefault="-102" configuration="HW,AxisRLow" />
+    <field name="FieldR Mid" type="Field Value" description="Field value at the mid calibration point of Rotation sensor" simdefault="(FieldValue::Maximum / 2)" configuration="HW,MLX1Mid" />
+    <field name="AxisR Mid" type="Signal, Bipolar" description="Axis position at the mid calibration point of Rotation sensor" configuration="HW,AxisRMid" />
+    <field name="FieldR High" type="Field Value" description="Field value at the high calibration point of Rotation sensor" simdefault="(FieldValue::Maximum / 2) + ((FieldValue::Maximum * 24) / 360)" configuration="HW,MLX1High" />
+    <field name="AxisR High" type="Signal, Bipolar" description="Axis position at the high calibration point of Rotation sensor" simdefault="102" configuration="HW,AxisRHigh" />
+    <fill count="2" description="Unnecessary padding manually added to first hand-cut table - now preserved forever" />
+
+    <field name="AxisX Range Low" type="Angle Degrees" description="Angular range of X Axis from the midpoint to the low end" simdefault="12" />
+    <field name="AxisX Range High" type="Angle Degrees" description="Angular range of X Axis from the midpoint to the high end" simdefault="12" />
+    <field name="FieldX Low" type="Field Value" description="Field value at the low calibration point of X sensor" simdefault="(FieldValue::Maximum / 2) - ((FieldValue::Maximum * 12) / 360)" configuration="HW,MLX2Low" />
+    <field name="AxisX Low" type="Signal, Bipolar" description="Axis position at the low calibration point of X sensor" simdefault="-102" configuration="HW,AxisXLow" />
+    <field name="FieldX Mid" type="Field Value" description="Field value at the mid calibration point of X sensor" simdefault="(FieldValue::Maximum / 2)" configuration="HW,MLX2Mid" />
+    <field name="AxisX Mid" type="Signal, Bipolar" description="Axis position at the mid calibration point of X sensor" configuration="HW,AxisXMid" />
+    <field name="FieldX High" type="Field Value" description="Field value at the high calibration point of X sensor" simdefault="(FieldValue::Maximum / 2) + ((FieldValue::Maximum * 12) / 360)" configuration="HW,MLX2High" />
+    <field name="AxisX High" type="Signal, Bipolar" description="Axis position at the high calibration point of X sensor" simdefault="102" configuration="HW,AxisXHigh" />
+    <fill count="2" description="Unnecessary padding manually added to first hand-cut table - now preserved forever" />
+
+    <field name="AxisY Range Low" type="Angle Degrees" description="Angular range of Y Axis from the midpoint to the low end" simdefault="12" />
+    <field name="AxisY Range High" type="Angle Degrees" description="Angular range of Y Axis from the midpoint to the high end" simdefault="12" />
+    <field name="FieldY Low" type="Field Value" description="Field value at the low calibration point of Y sensor" simdefault="(FieldValue::Maximum / 2) - ((FieldValue::Maximum * 12) / 360)" configuration="HW,MLX3Low" />
+    <field name="AxisY Low" type="Signal, Bipolar" description="Axis position at the low calibration point of Y sensor" simdefault="-102" configuration="HW,AxisYLow" />
+    <field name="FieldY Mid" type="Field Value" description="Field value at the mid calibration point of Y sensor" simdefault="(FieldValue::Maximum / 2)" configuration="HW,MLX3Mid" />
+    <field name="AxisY Mid" type="Signal, Bipolar" description="Axis position at the mid calibration point of Y sensor" configuration="HW,AxisYMid" />
+    <field name="FieldY High" type="Field Value" description="Field value at the high calibration point of Y sensor" simdefault="(FieldValue::Maximum / 2) + ((FieldValue::Maximum * 12) / 360)" configuration="HW,MLX3High" />
+    <field name="AxisY High" type="Signal, Bipolar" description="Axis position at the high calibration point of Y sensor" simdefault="102" configuration="HW,AxisYHigh" />
+    <fill count="2" description="Unnecessary padding manually added to first hand-cut table - now preserved forever" />
+
+    <field name="BTNVA Fitted" type="bool" description="Does the MBU have the Virtual Anchor button fitted?" simdefault="true" />
+    <field name="BTNSK Fitted" type="bool" description="Does the MBU have the Station Keeping button fitted?" simdefault="true" />
+    <field name="BTNTC Fitted" type="bool" description="Does the MBU have the Take Control button fitted?" simdefault="true" />
+
+    <field name="Internal ADC VREF" type="Voltage" description="Reference voltage for internal ADCs" simdefault="3.3" />
+
+    <field name="BTNVA Not Pressed Threshold" type="Voltage" description="VA BTN not pressed threshold voltage" simdefault="1.1" />
+    <field name="BTNVA Pressed Threshold" type="Voltage" description="VA BTN pressed threshold voltage" simdefault="0.5" />
+    <field name="BTNSK Not Pressed Threshold" type="Voltage" description="SK BTN2 not pressed threshold voltage" simdefault="1.1" />
+    <field name="BTNSK Pressed Threshold" type="Voltage" description="SK BTN pressed threshold voltage" simdefault="0.5" />
+    <field name="BTNTC Not Pressed Threshold" type="Voltage" description="TC BTN not pressed threshold voltage" simdefault="1.1" />
+    <field name="BTNTC Pressed Threshold" type="Voltage" description="TC BTN pressed threshold voltage" simdefault="0.5" />
+
+    <field name="MON48V R High" type="Resistance, High" description="MON48V High resistor value" simdefault="47000" />
+    <field name="MON48V R Low" type="Resistance, High" description="MON48V Low resistor value" simdefault="2400" />
+    <field name="MON5V R High" type="Resistance, High" description="MON5V High resistor value" simdefault="15000" />
+    <field name="MON5V R Low" type="Resistance, High" description="MON5V Low resistor value" simdefault="15000" />
+    <field name="MON5VMB R High" type="Resistance, High" description="MON5V Mouseboat Base High resistor value" simdefault="10000" />
+    <field name="MON5VMB R Low" type="Resistance, High" description="MON5V Mouseboat Base Low resistor value" simdefault="15000" />
+    <field name="MON5VMH R High" type="Resistance, High" description="MON5V Mouseboat Handle High resistor value" simdefault="10000" />
+    <field name="MON5VMH R Low" type="Resistance, High" description="MON5V Mouseboat Handle Low resistor value" simdefault="15000" />
+    <field name="MON5VMS R High" type="Resistance, High" description="MON5V Mouseboat Sensors  High resistor value" simdefault="10000" />
+    <field name="MON5VMS R Low" type="Resistance, High" description="MON5V Mouseboat Sensors Low resistor value" simdefault="15000" />
+
+    <!-- Illumination balancing values -->
+    <field name="BTNVA Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+    <field name="BTNVA Balanced Illumination Min" type="uint16_t" />
+    <field name="BTNSK Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+    <field name="BTNSK Balanced Illumination Min" type="uint16_t" />
+    <field name="BTNTC Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+    <field name="BTNTC Balanced Illumination Min" type="uint16_t" />
+    <field name="HDL Warning Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+    <field name="HDL Warning Balanced Illumination Min" type="uint16_t" />
+    <field name="HDL Indication Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+    <field name="HDL Indication Balanced Illumination Min" type="uint16_t" />
+    <field name="HDL Indication DIM Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+    <field name="HDL Indication DIM Balanced Illumination Min" type="uint16_t" />
+
+    <field name="CTRL Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+    <field name="CTRL Balanced Illumination Min" type="uint16_t" />
+    <field name="LOCK Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+    <field name="LOCK Balanced Illumination Min" type="uint16_t" />
+
+</memorystructure>

@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<group xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="StandardMouseBoat">
+  <env />
+  <group name="Designed System">
+    <env />
+    <group name="Cross Bus Units">
+      <env />
+      <group name="CrossBus0 Units">
+        <env>NVSTORE=StandardMouseBoat\CrossBus0</env>
+        <group name="MBU0" tags="Area1.Wing">
+          <env>UNITGUID=1374421900 UNIT=MBU</env>
+          <program name="MBUConsole0" type="NodeApp" tags="">..\AVX3\MBUConsole-Win32.exe -HW.unitinstance=0 -HW.microinstance=0 -HW.unittype=%%UNIT%% -HW.nvstore=%%NVSTORE%% -ID.unitmaturity=FieldReady -ID.unitguid=%%UNITGUID%% -ID.deviceid=0 -pipe.CANCross=CANCROSS0A</program>
+          <program name="MBUConsole1" type="NodeApp" tags="">..\AVX3\MBUConsole-Win32.exe -HW.unitinstance=0 -HW.microinstance=1 -HW.unittype=%%UNIT%% -HW.nvstore=%%NVSTORE%% -ID.unitmaturity=FieldReady -ID.unitguid=%%UNITGUID%% -ID.deviceid=1 -pipe.CANCross=CANCROSS0B</program>
+          <program name="MBUEmulator" type="HWEmulator" tags="">..\AVX3HWEmulators\AVX3.MBUEmulator.exe -appIdentifier=MBU0 -unitinstance=0</program>
+        </group>
+        <group name="SDU0" tags="Area1.Wing">
+          <env>UNITGUID=1374424603 UNIT=SDU</env>
+          <program name="SDUAPI" type="NodeApp" tags="">..\AVX3\SDUAPI-Win32.exe -HW.unitinstance=1 -HW.microinstance=0 -HW.unittype=%%UNIT%% -HW.nvstore=%%NVSTORE%% -ID.unitmaturity=FieldReady -ID.unitguid=%%UNITGUID%% -ID.deviceid=3</program>
+          <program name="SDUConsole0" type="NodeApp" tags="">..\AVX3\SDUConsole-Win32.exe -HW.unitinstance=1 -HW.microinstance=0 -HW.unittype=%%UNIT%% -HW.nvstore=%%NVSTORE%% -ID.unitmaturity=FieldReady -ID.unitguid=%%UNITGUID%% -ID.deviceid=0 -pipe.CANCross=CANCROSS0A</program>
+          <program name="SDUConsole1" type="NodeApp" tags="">..\AVX3\SDUConsole-Win32.exe -HW.unitinstance=1 -HW.microinstance=1 -HW.unittype=%%UNIT%% -HW.nvstore=%%NVSTORE%% -ID.unitmaturity=FieldReady -ID.unitguid=%%UNITGUID%% -ID.deviceid=1 -pipe.CANCross=CANCROSS0B</program>
+          <program name="SDUDisplay" type="NodeApp" tags="">..\AVX3\SDUDisplay-Win32.exe -HW.unitinstance=1 -HW.microinstance=0 -HW.unittype=%%UNIT%% -HW.nvstore=%%NVSTORE%% -ID.unitmaturity=FieldReady -ID.unitguid=%%UNITGUID%% -ID.deviceid=2</program>
+          <program name="SDUEmulator" type="HWEmulator" tags="">..\AVX3HWEmulators\AVX3.SDUEmulator.exe -appIdentifier=SDU0 -unitinstance=1</program>
+        </group>
+        <group name="NTU0" tags="NTUs">
+          <env>UNITGUID=1374431756</env>
+          <program name="NTUMonitor" type="NodeApp" tags="">..\AVX3\NTUMonitor-Win32.exe -HW.unitinstance=2 -HW.microinstance=0 -HW.nvstore=%%NVSTORE%% -ID.unitmaturity=FieldReady -ID.unitguid=%%UNITGUID%% -ID.deviceid=0 -pipe.CANCross=CANCROSS0A -pipe.CANExtension=CANEXTENSIONA</program>
+          <program name="NTUEmulator" type="HWEmulator" tags="">..\AVX3HWEmulators\AVX3.NTUEmulator.exe -appIdentifier=NTU0 -unitinstance=2</program>
+        </group>
+        <group name="NTU1" tags="NTUs">
+          <env>UNITGUID=1374432753</env>
+          <program name="NTUMonitor" type="NodeApp" tags="">..\AVX3\NTUMonitor-Win32.exe -HW.unitinstance=3 -HW.microinstance=0 -HW.nvstore=%%NVSTORE%% -ID.unitmaturity=FieldReady -ID.unitguid=%%UNITGUID%% -ID.deviceid=0 -pipe.CANCross=CANCROSS0B -pipe.CANExtension=CANEXTENSIONB</program>
+          <program name="NTUEmulator" type="HWEmulator" tags="">..\AVX3HWEmulators\AVX3.NTUEmulator.exe -appIdentifier=NTU1 -unitinstance=3</program>
+        </group>
+      </group>
+    </group>
+    <group name="Ring Bus Units">
+      <env>NVSTORE=StandardMouseBoat\RingBus</env>
+      <group name="DLU0" tags="Area0.Main">
+        <env>UNITGUID=1374419498 UNIT=DLU</env>
+        <program name="CIUConsole0" type="NodeApp" tags="">..\AVX3\CIUConsole-Win32.exe -HW.MLX1Low=21780 -HW.MLX1Mid=32767 -HW.MLX1High=43754 -HW.MLX2Low=21780 -HW.MLX2Mid=32767 -HW.MLX2High=43754 -HW.unitinstance=4 -HW.microinstance=0 -HW.unittype=%%UNIT%% -HW.nvstore=%%NVSTORE%% -ID.unitmaturity=FieldReady -ID.unitguid=%%UNITGUID%% -ID.deviceid=0 -pipe.CANCross=CANRINGA</program>
+        <program name="CIUConsole1" type="NodeApp" tags="">..\AVX3\CIUConsole-Win32.exe -HW.MLX1Low=21780 -HW.MLX1Mid=32767 -HW.MLX1High=43754 -HW.MLX2Low=21780 -HW.MLX2Mid=32767 -HW.MLX2High=43754 -HW.unitinstance=4 -HW.microinstance=1 -HW.unittype=%%UNIT%% -HW.nvstore=%%NVSTORE%% -ID.unitmaturity=FieldReady -ID.unitguid=%%UNITGUID%% -ID.deviceid=1 -pipe.CANCross=CANRINGB</program>
+        <program name="DLUEmulator" type="HWEmulator" tags="">..\AVX3HWEmulators\AVX3.DLUEmulator.exe -appIdentifier=DLU0 (Throttle) -unitinstance=4</program>
+      </group>
+      <group name="DLU1" tags="Area0.Main">
+        <env>UNITGUID=1374420447 UNIT=DLU</env>
+        <program name="CIUConsole0" type="NodeApp" tags="">..\AVX3\CIUConsole-Win32.exe -HW.MLX1Low=21780 -HW.MLX1Mid=32767 -HW.MLX1High=43754 -HW.MLX2Low=21780 -HW.MLX2Mid=32767 -HW.MLX2High=43754 -HW.unitinstance=5 -HW.microinstance=0 -HW.unittype=%%UNIT%% -HW.nvstore=%%NVSTORE%% -ID.unitmaturity=FieldReady -ID.unitguid=%%UNITGUID%% -ID.deviceid=0 -pipe.CANCross=CANRINGA</program>
+        <program name="CIUConsole1" type="NodeApp" tags="">..\AVX3\CIUConsole-Win32.exe -HW.MLX1Low=21780 -HW.MLX1Mid=32767 -HW.MLX1High=43754 -HW.MLX2Low=21780 -HW.MLX2Mid=32767 -HW.MLX2High=43754 -HW.unitinstance=5 -HW.microinstance=1 -HW.unittype=%%UNIT%% -HW.nvstore=%%NVSTORE%% -ID.unitmaturity=FieldReady -ID.unitguid=%%UNITGUID%% -ID.deviceid=1 -pipe.CANCross=CANRINGB</program>
+        <program name="DLUEmulator" type="HWEmulator" tags="">..\AVX3HWEmulators\AVX3.DLUEmulator.exe -appIdentifier=DLU1 (Reverse) -unitinstance=5</program>
+      </group>
+      <group name="HWU0" tags="Area0.Main">
+        <env>UNITGUID=1374425362 UNIT=HWU</env>
+        <program name="CIUConsole0" type="NodeApp" tags="">..\AVX3\CIUConsole-Win32.exe -HW.MLX1Low=7425 -HW.MLX1Mid=32767 -HW.MLX1High=58109 -HW.unitinstance=6 -HW.microinstance=0 -HW.unittype=%%UNIT%% -HW.nvstore=%%NVSTORE%% -ID.unitmaturity=FieldReady -ID.unitguid=%%UNITGUID%% -ID.deviceid=0 -pipe.CANCross=CANRINGA</program>
+        <program name="CIUConsole1" type="NodeApp" tags="">..\AVX3\CIUConsole-Win32.exe -HW.MLX1Low=7425 -HW.MLX1Mid=32767 -HW.MLX1High=58109 -HW.unitinstance=6 -HW.microinstance=1 -HW.unittype=%%UNIT%% -HW.nvstore=%%NVSTORE%% -ID.unitmaturity=FieldReady -ID.unitguid=%%UNITGUID%% -ID.deviceid=1 -pipe.CANCross=CANRINGB</program>
+        <program name="HWUEmulator" type="HWEmulator" tags="">..\AVX3HWEmulators\AVX3.HIUEmulator.exe -appIdentifier=HWU0 -unitinstance=6</program>
+      </group>
+      <group name="MBU1" tags="Area0.Main">
+        <env>UNITGUID=1374422829 UNIT=MBU</env>
+        <program name="MBUConsole0" type="NodeApp" tags="">..\AVX3\MBUConsole-Win32.exe -HW.unitinstance=7 -HW.microinstance=0 -HW.unittype=%%UNIT%% -HW.nvstore=%%NVSTORE%% -ID.unitmaturity=FieldReady -ID.unitguid=%%UNITGUID%% -ID.deviceid=0 -pipe.CANCross=CANRINGA</program>
+        <program name="MBUConsole1" type="NodeApp" tags="">..\AVX3\MBUConsole-Win32.exe -HW.unitinstance=7 -HW.microinstance=1 -HW.unittype=%%UNIT%% -HW.nvstore=%%NVSTORE%% -ID.unitmaturity=FieldReady -ID.unitguid=%%UNITGUID%% -ID.deviceid=1 -pipe.CANCross=CANRINGB</program>
+        <program name="MBUEmulator" type="HWEmulator" tags="">..\AVX3HWEmulators\AVX3.MBUEmulator.exe -appIdentifier=MBU1 -unitinstance=7</program>
+      </group>
+      <group name="SDU1" tags="Area0.Main">
+        <env>UNITGUID=1374424583 UNIT=SDU</env>
+        <program name="SDUAPI" type="NodeApp" tags="">..\AVX3\SDUAPI-Win32.exe -HW.unitinstance=8 -HW.microinstance=0 -HW.unittype=%%UNIT%% -HW.nvstore=%%NVSTORE%% -ID.unitmaturity=FieldReady -ID.unitguid=%%UNITGUID%% -ID.deviceid=3</program>
+        <program name="SDUConsole0" type="NodeApp" tags="">..\AVX3\SDUConsole-Win32.exe -HW.unitinstance=8 -HW.microinstance=0 -HW.unittype=%%UNIT%% -HW.nvstore=%%NVSTORE%% -ID.unitmaturity=FieldReady -ID.unitguid=%%UNITGUID%% -ID.deviceid=0 -pipe.CANCross=CANRINGA</program>
+        <program name="SDUConsole1" type="NodeApp" tags="">..\AVX3\SDUConsole-Win32.exe -HW.unitinstance=8 -HW.microinstance=1 -HW.unittype=%%UNIT%% -HW.nvstore=%%NVSTORE%% -ID.unitmaturity=FieldReady -ID.unitguid=%%UNITGUID%% -ID.deviceid=1 -pipe.CANCross=CANRINGB</program>
+        <program name="SDUDisplay" type="NodeApp" tags="">..\AVX3\SDUDisplay-Win32.exe -HW.unitinstance=8 -HW.microinstance=0 -HW.unittype=%%UNIT%% -HW.nvstore=%%NVSTORE%% -ID.unitmaturity=FieldReady -ID.unitguid=%%UNITGUID%% -ID.deviceid=2</program>
+        <program name="SDUEmulator" type="HWEmulator" tags="">..\AVX3HWEmulators\AVX3.SDUEmulator.exe -appIdentifier=SDU1 -unitinstance=8</program>
+      </group>
+      <group name="VCU0">
+        <env>UNITGUID=1374419691 UNIT=VCU</env>
+        <program name="VCUControl" type="NodeApp" tags="">..\AVX3\VCUControl-Win32.exe -HW.unitinstance=9 -HW.microinstance=0 -HW.unittype=%%UNIT%% -HW.nvstore=%%NVSTORE%% -ID.unitmaturity=FieldReady -ID.unitguid=%%UNITGUID%% -ID.deviceid=0 -pipe.CANSystemRing=CANRINGA -pipe.CANExtension=CANEXTENSIONA</program>
+        <program name="VCUGateKeeper" type="NodeApp" tags="">..\AVX3\VCUGateKeeper-Win32.exe -HW.unitinstance=9 -HW.microinstance=0 -HW.unittype=%%UNIT%% -HW.nvstore=%%NVSTORE%% -ID.unitmaturity=FieldReady -ID.unitguid=%%UNITGUID%% -ID.deviceid=1 -pipe.CANSystemRing1=CANRINGB -pipe.CANSystemRing2=CANRINGB</program>
+        <program name="VCUEmulator" type="HWEmulator" tags="">..\AVX3HWEmulators\AVX3.VCUEmulator.exe -appIdentifier=VCU0 -unitinstance=9</program>
+      </group>
+      <group name="VCU1">
+        <env>UNITGUID=1374420650 UNIT=VCU</env>
+        <program name="VCUControl" type="NodeApp" tags="">..\AVX3\VCUControl-Win32.exe -HW.unitinstance=10 -HW.microinstance=0 -HW.unittype=%%UNIT%% -HW.nvstore=%%NVSTORE%% -ID.unitmaturity=FieldReady -ID.unitguid=%%UNITGUID%% -ID.deviceid=0 -pipe.CANSystemRing=CANRINGB -pipe.CANExtension=CANEXTENSIONB</program>
+        <program name="VCUGateKeeper" type="NodeApp" tags="">..\AVX3\VCUGateKeeper-Win32.exe -HW.unitinstance=10 -HW.microinstance=0 -HW.unittype=%%UNIT%% -HW.nvstore=%%NVSTORE%% -ID.unitmaturity=FieldReady -ID.unitguid=%%UNITGUID%% -ID.deviceid=1 -pipe.CANSystemRing1=CANRINGA -pipe.CANSystemRing2=CANRINGA</program>
+        <program name="VCUEmulator" type="HWEmulator" tags="">..\AVX3HWEmulators\AVX3.VCUEmulator.exe -appIdentifier=VCU1 -unitinstance=10</program>
+      </group>
+    </group>
+    <group name="PortOuter PLine">
+      <env />
+      <group name="PLine Bus Units">
+        <env>NVSTORE=StandardMouseBoat\PortOuter\PLineBus</env>
+        <group name="PCU0" tags="P-line PortOuter">
+          <env>UNITGUID=1374417039 UNIT=PCU</env>
+          <program name="PCUBackupControl" type="NodeApp" tags="">..\AVX3\PCUBackupControl-Win32.exe -HW.unitinstance=11 -HW.microinstance=0 -HW.unittype=%%UNIT%% -HW.nvstore=%%NVSTORE%% -ID.unitmaturity=FieldReady -ID.unitguid=%%UNITGUID%% -ID.deviceid=2 -pipe.CANBackup=CANBACKUPPORTOUTER</program>
+          <program name="PCUControl0" type="NodeApp" tags="">..\AVX3\PCUPropulsionLine-Win32.exe -HW.unitinstance=11 -HW.microinstance=0 -HW.unittype=%%UNIT%% -HW.nvstore=%%NVSTORE%% -ID.unitmaturity=FieldReady -ID.unitguid=%%UNITGUID%% -ID.deviceid=0 -pipe.CANSystemRing=CANRINGA -pipe.CANPropulsionLine=CANPLINEPORTOUTERA</program>
+          <program name="PCUControl1" type="NodeApp" tags="">..\AVX3\PCUPropulsionLine-Win32.exe -HW.unitinstance=11 -HW.microinstance=1 -HW.unittype=%%UNIT%% -HW.nvstore=%%NVSTORE%% -ID.unitmaturity=FieldReady -ID.unitguid=%%UNITGUID%% -ID.deviceid=1 -pipe.CANSystemRing=CANRINGB -pipe.CANPropulsionLine=CANPLINEPORTOUTERB</program>
+          <program name="PCUEmulator" type="HWEmulator" tags="">..\AVX3HWEmulators\AVX3.PCUEmulator.exe -location=0 -appIdentifier=PCU0 -unitinstance=11</program>
+        </group>
+        <group name="JCU0" tags="P-line PortOuter">
+          <env>UNITGUID=1374416263 UNIT=JCU</env>
+          <program name="JCUControl0" type="NodeApp" tags="">..\AVX3\JCUControl-Win32.exe -HW.unitinstance=12 -HW.microinstance=0 -HW.unittype=%%UNIT%% -HW.nvstore=%%NVSTORE%% -ID.unitmaturity=FieldReady -ID.unitguid=%%UNITGUID%% -ID.deviceid=0 -pipe.CANPropulsionLine=CANPLINEPORTOUTERA</program>
+          <program name="JCUControl1" type="NodeApp" tags="">..\AVX3\JCUControl-Win32.exe -HW.unitinstance=12 -HW.microinstance=1 -HW.unittype=%%UNIT%% -HW.nvstore=%%NVSTORE%% -ID.unitmaturity=FieldReady -ID.unitguid=%%UNITGUID%% -ID.deviceid=1 -pipe.CANPropulsionLine=CANPLINEPORTOUTERB</program>
+          <program name="JCUEmulator" type="HWEmulator" tags="">..\AVX3HWEmulators\AVX3.JCUEmulator.exe -location=0 -appIdentifier=JCU0 -unitinstance=12</program>
+        </group>
+      </group>
+      <group name="Backup Bus Units">
+        <env>NVSTORE=StandardMouseBoat\PortOuter\BackupBus</env>
+        <group name="BIU0" tags="P-line PortOuter">
+          <env>UNITGUID=1374417241 UNIT=BIU</env>
+          <program name="BIUConsole" type="NodeApp" tags="">..\AVX3\BIUConsole-Win32.exe -HW.unitinstance=13 -HW.microinstance=0 -HW.unittype=%%UNIT%% -HW.nvstore=%%NVSTORE%% -ID.unitmaturity=FieldReady -ID.unitguid=%%UNITGUID%% -ID.deviceid=0 -pipe.CANBackup=CANBACKUPPORTOUTER</program>
+          <program name="BIUEmulator" type="HWEmulator" tags="">..\AVX3HWEmulators\AVX3.BIUEmulator.exe -appIdentifier=BIU0 -unitinstance=13</program>
+        </group>
+      </group>
+    </group>
+    <group name="StarboardOuter PLine">
+      <env />
+      <group name="PLine Bus Units">
+        <env>NVSTORE=StandardMouseBoat\StarboardOuter\PLineBus</env>
+        <group name="PCU1" tags="P-line StarboardOuter">
+          <env>UNITGUID=1374417988 UNIT=PCU</env>
+          <program name="PCUBackupControl" type="NodeApp" tags="">..\AVX3\PCUBackupControl-Win32.exe -HW.unitinstance=14 -HW.microinstance=0 -HW.unittype=%%UNIT%% -HW.nvstore=%%NVSTORE%% -ID.unitmaturity=FieldReady -ID.unitguid=%%UNITGUID%% -ID.deviceid=2 -pipe.CANBackup=CANBACKUPSTARBOARDOUTER</program>
+          <program name="PCUControl0" type="NodeApp" tags="">..\AVX3\PCUPropulsionLine-Win32.exe -HW.unitinstance=14 -HW.microinstance=0 -HW.unittype=%%UNIT%% -HW.nvstore=%%NVSTORE%% -ID.unitmaturity=FieldReady -ID.unitguid=%%UNITGUID%% -ID.deviceid=0 -pipe.CANSystemRing=CANRINGA -pipe.CANPropulsionLine=CANPLINESTARBOARDOUTERA</program>
+          <program name="PCUControl1" type="NodeApp" tags="">..\AVX3\PCUPropulsionLine-Win32.exe -HW.unitinstance=14 -HW.microinstance=1 -HW.unittype=%%UNIT%% -HW.nvstore=%%NVSTORE%% -ID.unitmaturity=FieldReady -ID.unitguid=%%UNITGUID%% -ID.deviceid=1 -pipe.CANSystemRing=CANRINGB -pipe.CANPropulsionLine=CANPLINESTARBOARDOUTERB</program>
+          <program name="PCUEmulator" type="HWEmulator" tags="">..\AVX3HWEmulators\AVX3.PCUEmulator.exe -location=1 -appIdentifier=PCU1 -unitinstance=14</program>
+        </group>
+        <group name="JCU1" tags="P-line StarboardOuter">
+          <env>UNITGUID=1374417204 UNIT=JCU</env>
+          <program name="JCUControl0" type="NodeApp" tags="">..\AVX3\JCUControl-Win32.exe -HW.unitinstance=15 -HW.microinstance=0 -HW.unittype=%%UNIT%% -HW.nvstore=%%NVSTORE%% -ID.unitmaturity=FieldReady -ID.unitguid=%%UNITGUID%% -ID.deviceid=0 -pipe.CANPropulsionLine=CANPLINESTARBOARDOUTERA</program>
+          <program name="JCUControl1" type="NodeApp" tags="">..\AVX3\JCUControl-Win32.exe -HW.unitinstance=15 -HW.microinstance=1 -HW.unittype=%%UNIT%% -HW.nvstore=%%NVSTORE%% -ID.unitmaturity=FieldReady -ID.unitguid=%%UNITGUID%% -ID.deviceid=1 -pipe.CANPropulsionLine=CANPLINESTARBOARDOUTERB</program>
+          <program name="JCUEmulator" type="HWEmulator" tags="">..\AVX3HWEmulators\AVX3.JCUEmulator.exe -location=1 -appIdentifier=JCU1 -unitinstance=15</program>
+        </group>
+      </group>
+      <group name="Backup Bus Units">
+        <env>NVSTORE=StandardMouseBoat\StarboardOuter\BackupBus</env>
+        <group name="BIU1" tags="P-line StarboardOuter">
+          <env>UNITGUID=1374418182 UNIT=BIU</env>
+          <program name="BIUConsole" type="NodeApp" tags="">..\AVX3\BIUConsole-Win32.exe -HW.unitinstance=16 -HW.microinstance=0 -HW.unittype=%%UNIT%% -HW.nvstore=%%NVSTORE%% -ID.unitmaturity=FieldReady -ID.unitguid=%%UNITGUID%% -ID.deviceid=0 -pipe.CANBackup=CANBACKUPSTARBOARDOUTER</program>
+          <program name="BIUEmulator" type="HWEmulator" tags="">..\AVX3HWEmulators\AVX3.BIUEmulator.exe -appIdentifier=BIU1 -unitinstance=16</program>
+        </group>
+      </group>
+    </group>
+  </group>
+  <group name="System Buses">
+    <env />
+    <group name="Cross Buses">
+      <env />
+      <program name="Cross0A" type="BusEmulator" tags="NetworkA">..\CANBusEmulator\CANBusEmulator-Win32.exe -p=CANCROSS0A</program>
+      <program name="Cross0B" type="BusEmulator" tags="NetworkB">..\CANBusEmulator\CANBusEmulator-Win32.exe -p=CANCROSS0B</program>
+    </group>
+    <group name="Extension Buses">
+      <env />
+      <program name="ExtensionA" type="BusEmulator" tags="NetworkA">..\CANBusEmulator\CANBusEmulator-Win32.exe -p=CANEXTENSIONA</program>
+      <program name="ExtensionB" type="BusEmulator" tags="NetworkB">..\CANBusEmulator\CANBusEmulator-Win32.exe -p=CANEXTENSIONB</program>
+    </group>
+    <group name="Ring Buses">
+      <env />
+      <program name="RingA" type="BusEmulator" tags="NetworkA">..\CANBusEmulator\CANBusEmulator-Win32.exe -p=CANRINGA</program>
+      <program name="RingB" type="BusEmulator" tags="NetworkB">..\CANBusEmulator\CANBusEmulator-Win32.exe -p=CANRINGB</program>
+    </group>
+    <group name="PLine Buses">
+      <env />
+      <program name="PLinePortOuterA" type="BusEmulator" tags="NetworkA">..\CANBusEmulator\CANBusEmulator-Win32.exe -p=CANPLINEPORTOUTERA</program>
+      <program name="PLinePortOuterB" type="BusEmulator" tags="NetworkB">..\CANBusEmulator\CANBusEmulator-Win32.exe -p=CANPLINEPORTOUTERB</program>
+      <program name="PLineStarboardOuterA" type="BusEmulator" tags="NetworkA">..\CANBusEmulator\CANBusEmulator-Win32.exe -p=CANPLINESTARBOARDOUTERA</program>
+      <program name="PLineStarboardOuterB" type="BusEmulator" tags="NetworkB">..\CANBusEmulator\CANBusEmulator-Win32.exe -p=CANPLINESTARBOARDOUTERB</program>
+    </group>
+    <group name="Backup Buses">
+      <env />
+      <program name="BackupPortOuter" type="BusEmulator" tags="NetworkPortOuter">..\CANBusEmulator\CANBusEmulator-Win32.exe -p=CANBACKUPPORTOUTER</program>
+      <program name="BackupStarboardOuter" type="BusEmulator" tags="NetworkStarboardOuter">..\CANBusEmulator\CANBusEmulator-Win32.exe -p=CANBACKUPSTARBOARDOUTER</program>
+    </group>
+  </group>
+</group>

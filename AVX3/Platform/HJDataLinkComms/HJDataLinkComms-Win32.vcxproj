@@ -1,0 +1,131 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Source\AddressRecorder.cpp" />
+    <ClCompile Include="Source\BusBridge.cpp" />
+    <ClCompile Include="Source\BusPort.cpp" />
+    <ClCompile Include="Source\GuardedBusPort.cpp" />
+    <ClCompile Include="Source\MonitoringBusBridge.cpp" />
+    <ClCompile Include="Source\NodeMonitor.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Interface\HJDataLinkComms\AddressRecorder.h" />
+    <ClInclude Include="Interface\HJDataLinkComms\BusBridge.h" />
+    <ClInclude Include="Interface\HJDataLinkComms\BusBridgeDiagnostics.h" />
+    <ClInclude Include="Interface\HJDataLinkComms\BusPort.h" />
+    <ClInclude Include="Interface\HJDataLinkComms\BusPortDiagnostics.h" />
+    <ClInclude Include="Interface\HJDataLinkComms\CANFrameBuffer.h" />
+    <ClInclude Include="Interface\HJDataLinkComms\CANFrameBufferPortDiagnostics.h" />
+    <ClInclude Include="Interface\HJDataLinkComms\CANFramePool.h" />
+    <ClInclude Include="Interface\HJDataLinkComms\DatablockBuffer.h" />
+    <ClInclude Include="Interface\HJDataLinkComms\DatablockPool.h" />
+    <ClInclude Include="Interface\HJDataLinkComms\GuardedBusPort.h" />
+    <ClInclude Include="Interface\HJDataLinkComms\ICANFrameBufferPort.h" />
+    <ClInclude Include="Interface\HJDataLinkComms\MonitoringBusBridge.h" />
+    <ClInclude Include="Interface\HJDataLinkComms\NodeMonitor.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Platform\HJProtocol\HJProtocol-Win32.vcxproj">
+      <Project>{634F4961-4894-44AA-9180-6550D9791A54}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\ISO11783Protocol\ISO11783Protocol-Win32.vcxproj">
+      <Project>{9F93214D-565A-4B9A-8941-4F965371FF1C}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{47AE3DCA-5AC2-4BBD-B3B5-7F198FF4921E}</ProjectGuid>
+    <RootNamespace>HJDataLinkComms</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <OutDir>$(SolutionDir)Output\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)Output\$(Configuration)\$(MSBuildProjectName)-MSVS_$(PlatformToolset)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <OutDir>$(SolutionDir)Output\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)Output\$(Configuration)\$(MSBuildProjectName)-MSVS_$(PlatformToolset)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>TOOLCHAIN_MSVS_$(PlatformToolset);_DEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>Interface;$(SolutionDir)Platform\HJDataUtilities\Interface;$(SolutionDir)Platform\BaseProtocol\Interface;$(SolutionDir)Platform\HJHAL\Interface;$(SolutionDir)Platform\HamRTime\Interface;$(SolutionDir)Platform\IPCTypes\Interface;$(SolutionDir)Platform\IPCProtocol\Interface;$(SolutionDir)Platform\ISO11783Types\Interface;$(SolutionDir)Platform\ISO11783Protocol\Interface;$(SolutionDir)Platform\HJTypes\Interface;$(SolutionDir)Platform\HJProtocol\Interface;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PrecompiledHeaderFile />
+      <PrecompiledHeaderOutputFile />
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalOptions>/w14062 /w15038 %(AdditionalOptions)</AdditionalOptions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+    <PreBuildEvent>
+      <Command>
+      </Command>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>TOOLCHAIN_MSVS_$(PlatformToolset);NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>Interface;$(SolutionDir)Platform\HJDataUtilities\Interface;$(SolutionDir)Platform\BaseProtocol\Interface;$(SolutionDir)Platform\HJHAL\Interface;$(SolutionDir)Platform\HamRTime\Interface;$(SolutionDir)Platform\IPCTypes\Interface;$(SolutionDir)Platform\IPCProtocol\Interface;$(SolutionDir)Platform\ISO11783Types\Interface;$(SolutionDir)Platform\ISO11783Protocol\Interface;$(SolutionDir)Platform\HJTypes\Interface;$(SolutionDir)Platform\HJProtocol\Interface;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PrecompiledHeaderFile />
+      <PrecompiledHeaderOutputFile />
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalOptions>/w14062 /w15038 %(AdditionalOptions)</AdditionalOptions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+    <PreBuildEvent>
+      <Command>
+      </Command>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

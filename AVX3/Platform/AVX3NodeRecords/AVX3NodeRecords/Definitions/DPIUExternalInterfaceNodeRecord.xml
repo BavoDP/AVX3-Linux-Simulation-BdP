@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Refer to the 'Software Version Matrix' in \\hamctl\Information Libraries\Resources Library\Knowledge\Technology\SoftwareKnowledgeBase.xlsx
+     For releases (especially releases off devbranches) it is important to get the node record versions numbers right,
+     and to update the spreadsheet.
+     For trunk/devbranches it is sufficient to ensure the branch doesn't reuse one of the release versions -->
+<noderecord name="DPIUExternalInterface" description="Node Record for a DPIUExternalInterface Node" version="2">
+    <section name="Vessel">
+        <data name="Identity" >
+            <field name="Vessel Key" type="HJTypes::Key32" />
+        </data>
+    </section>
+    <section name="Binding">
+        <data name="Propulsion Line" >
+            <field name="Unit Design Reference" type="AVX3Types::Design Reference" />
+        </data>
+    </section>
+
+    <section name="Parameters">
+        <data name="Handshake Signals">
+            <field name="Enable Input DIO" type="HJTypes::Validated UInt4" pg="DPIU IO Config" />            <!-- Limit to values 1-10 + NotFitted -->
+            <field name="Allowed Output DIO" type="HJTypes::Validated UInt4" pg="DPIU IO Config" />          <!-- Limit to values 1-10 + NotFitted -->
+            <field name="Available Output DIO" type="HJTypes::Validated UInt4" pg="DPIU IO Config" />        <!-- Limit to values 1-10 + NotFitted -->
+            <field name="Ready Output DIO" type="HJTypes::Validated UInt4" pg="DPIU IO Config" />            <!-- Limit to values 1-10 + NotFitted -->
+            <field name="Input Power Source Relay" type="HJTypes::Validated UInt4" pg="DPIU IO Config" />    <!-- Limit to values 1-2 + NotFitted -->
+        </data>
+        <section name="Demand Signals">
+            <data name="Allocation">
+                <field name="Azimuth Demand AIN" type="HJTypes::Validated UInt4" pg="DPIU IO Config" />      <!-- Limit to values 1-4 + NotFitted -->
+                <field name="Magnitude Demand AIN" type="HJTypes::Validated UInt4" pg="DPIU IO Config" />    <!-- Limit to values 1-4 + NotFitted -->
+            </data>
+            <data name="Azimuth Demand" >
+                <field name="Type" type="HJTypes::Analog IO Type" pg="DPIU IO Config" field="Azimuth Demand Type" />
+                <field name="Voltage Minimum" type="HJTypes::Voltage" pg="DPIU IO Config" field="Azimuth Demand Voltage Minimum" />
+                <field name="Voltage Maximum" type="HJTypes::Voltage" pg="DPIU IO Config" field="Azimuth Demand Voltage Maximum" />
+                <field name="Voltage OOR Low Limit" type="HJTypes::Voltage" pg="DPIU IO Config" field="Azimuth Demand Voltage Out Of Range Low Limit" />
+                <field name="Voltage OOR High Limit" type="HJTypes::Voltage" pg="DPIU IO Config" field="Azimuth Demand Voltage Out Of Range High Limit" />
+                <field name="Current Minimum" type="HJTypes::Current, Ultra Low" pg="DPIU IO Config" field="Azimuth Demand Current Minimum" />
+                <field name="Current Maximum" type="HJTypes::Current, Ultra Low" pg="DPIU IO Config" field="Azimuth Demand Current Maximum" />
+                <field name="Current OOR Low Limit" type="HJTypes::Current, Ultra Low" pg="DPIU IO Config" field="Azimuth Demand Current Out Of Range Low Limit" />
+                <field name="Current OOR High Limit" type="HJTypes::Current, Ultra Low" pg="DPIU IO Config" field="Azimuth Demand Current Out Of Range High Limit" />
+            </data>
+            <data name="Magnitude Demand" >
+                <field name="Type" type="HJTypes::Analog IO Type" pg="DPIU IO Config" field="Magnitude Demand Type" />
+                <field name="Voltage Minimum" type="HJTypes::Voltage" pg="DPIU IO Config" field="Magnitude Demand Voltage Minimum" />
+                <field name="Voltage Maximum" type="HJTypes::Voltage" pg="DPIU IO Config" field="Magnitude Demand Voltage Maximum" />
+                <field name="Voltage OOR Low Limit" type="HJTypes::Voltage" pg="DPIU IO Config" field="Magnitude Demand Voltage Out Of Range Low Limit" />
+                <field name="Voltage OOR High Limit" type="HJTypes::Voltage" pg="DPIU IO Config" field="Magnitude Demand Voltage Out Of Range High Limit" />
+                <field name="Current Minimum" type="HJTypes::Current, Ultra Low" pg="DPIU IO Config" field="Magnitude Demand Current Minimum" />
+                <field name="Current Maximum" type="HJTypes::Current, Ultra Low" pg="DPIU IO Config" field="Magnitude Demand Current Maximum" />
+                <field name="Current OOR Low Limit" type="HJTypes::Current, Ultra Low" pg="DPIU IO Config" field="Magnitude Demand Current Out Of Range Low Limit" />
+                <field name="Current OOR High Limit" type="HJTypes::Current, Ultra Low" pg="DPIU IO Config" field="Magnitude Demand Current Out Of Range High Limit" />
+            </data>
+        </section>
+        <section name="Feedback Signals">
+            <data name="Allocation">
+                <field name="Azimuth Feedback AOUT" type="HJTypes::Validated UInt4" pg="DPIU IO Config" />                <!-- Limit to values 1-2 + NotFitted-->
+                <field name="Magnitude Feedback AOUT" type="HJTypes::Validated UInt4" pg="DPIU IO Config" />              <!-- Limit to values 1-2 + NotFitted-->
+            </data>
+            <data name="Azimuth Feedback" >
+                <field name="Type" type="HJTypes::Analog IO Type" pg="DPIU IO Config" field="Azimuth Feedback Type" />
+                <field name="Voltage Minimum" type="HJTypes::Voltage" pg="DPIU IO Config" field="Azimuth Feedback Voltage Minimum" />
+                <field name="Voltage Maximum" type="HJTypes::Voltage" pg="DPIU IO Config" field="Azimuth Feedback Voltage Maximum" />
+                <field name="Current Minimum" type="HJTypes::Current, Ultra Low" pg="DPIU IO Config" field="Azimuth Feedback Current Minimum" />
+                <field name="Current Maximum" type="HJTypes::Current, Ultra Low" pg="DPIU IO Config" field="Azimuth Feedback Current Maximum" />
+            </data>
+            <data name="Magnitude Feedback" >
+                <field name="Type" type="HJTypes::Analog IO Type" pg="DPIU IO Config" field="Magnitude Feedback Type" />
+                <field name="Voltage Minimum" type="HJTypes::Voltage" pg="DPIU IO Config" field="Magnitude Feedback Voltage Minimum" />
+                <field name="Voltage Maximum" type="HJTypes::Voltage" pg="DPIU IO Config" field="Magnitude Feedback Voltage Maximum" />
+                <field name="Current Minimum" type="HJTypes::Current, Ultra Low" pg="DPIU IO Config" field="Magnitude Feedback Current Minimum" />
+                <field name="Current Maximum" type="HJTypes::Current, Ultra Low" pg="DPIU IO Config" field="Magnitude Feedback Current Maximum" />
+            </data>
+        </section>
+    </section>
+
+    <section name="Context">
+        <data name="Local">
+            <field name="Location" type="HJTypes::Propulsion-Line Location" />
+            <field name="Control Priority" type="HJTypes::Direct Propulsion Control Priority" />
+        </data>
+    </section>
+</noderecord>

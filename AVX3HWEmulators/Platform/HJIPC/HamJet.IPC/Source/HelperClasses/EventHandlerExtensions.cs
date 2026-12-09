@@ -1,0 +1,33 @@
+﻿using System;
+using System.Windows.Threading;
+
+namespace HamJet.IPC
+{
+    public static class EventHandlerExtensions
+    {
+        public static void SignalEvent<T>( this EventHandler<T> eventHandler, object sender, T eventArgs )
+            where T : EventArgs
+        {
+            if ( eventHandler != null )
+            {
+                Delegate[] delegates = eventHandler.GetInvocationList();
+
+                foreach ( EventHandler<T> eventHandlerDelegate in delegates )
+                {
+
+                    if ( ( eventHandlerDelegate.Target is DispatcherObject dispatcherObject ) &&
+                         ( dispatcherObject.CheckAccess() == false ) )
+                    {
+                        // Invoke eventHandler delegate in the target dispatcher's thread
+                        dispatcherObject.Dispatcher.Invoke( DispatcherPriority.DataBind, eventHandlerDelegate, sender, eventArgs );
+                    }
+                    else
+                    {
+                        // Invoke eventHandler delegate in this thread
+                        eventHandlerDelegate( sender, eventArgs );
+                    }
+                }
+            }
+        }
+    }
+}

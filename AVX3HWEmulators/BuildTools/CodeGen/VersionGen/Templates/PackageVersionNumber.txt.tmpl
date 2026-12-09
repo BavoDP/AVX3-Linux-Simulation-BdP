@@ -1,0 +1,28 @@
+## Template for the implementation of simple text based representation of the Package Version Number only.
+## For this reason the usual "Automagically generated - Do not edit!" preamble has been removed.
+##
+## @file PackageVersionNumber.txt.tmpl
+## @date 25/08/2017
+##
+<% 
+    # Start with a pile of pre-processing to get things nicely arranged for easy use later...
+    doc = params['doc']
+    defines = params['defines']
+    # Default to 0.0-DEV if no Package Version can be determined
+    SetNum = "0"
+    PackagePatchStr = ""
+    StageSuffix = "-DEV"
+    build = defines.get('BUILD_NUMBER', '0')
+    BuildNum = int(build, 0)
+    
+    if doc.version.package is not None:
+        SetNum = doc.version.package.SetNum
+        if doc.version.package.PatchNum is not None:
+            PackagePatchStr = '.' + str(doc.version.package.PatchNum)
+        else:
+            PackagePatchStr = ''
+
+    if doc.version.component is not None:
+        StageSuffix = doc.version.component.StageSuffix
+%>\
+${SetNum}.${BuildNum}${PackagePatchStr}${StageSuffix}

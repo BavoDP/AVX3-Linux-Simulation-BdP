@@ -1,0 +1,433 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\Common\Source\EIUethPowerMonitor.cpp" />
+    <ClCompile Include="..\Common\Source\Startup.cpp" />
+    <ClCompile Include="..\Common\Source\AppHeader.cpp" />
+    <ClCompile Include="Source\ChargeControllerManager.cpp" />
+    <ClCompile Include="Source\CorvusEHDUUpdater.cpp" />
+    <ClCompile Include="Source\CorvusEnergyStorageSystemManager.cpp" />
+    <ClCompile Include="Source\CorvusGen1EnergyStorageSystemManager.cpp" />
+    <ClCompile Include="Source\CorvusGen4EnergyStorageSystemManager.cpp" />
+    <ClCompile Include="Source\DanfossEHDUUpdater.cpp" />
+    <ClCompile Include="Source\HJECSEHDUUpdater.cpp" />
+    <ClCompile Include="Source\DanfossParallelElectricalSystemManager.cpp" />
+    <ClCompile Include="Source\DanfossModuleManager.cpp" />
+    <ClCompile Include="Source\DanfossSeriesElectricalSystemManager.cpp" />
+    <ClCompile Include="Source\DanfossSeriesHybridOutput.cpp" />
+    <ClCompile Include="Source\DanfossVesselModeControlSTM.cpp" />
+    <ClCompile Include="Source\ElectricalSystemCounters.cpp" />
+    <ClCompile Include="Source\ElectricalSystemErrorOverrides.cpp" />
+    <ClCompile Include="Source\ElectricalSystemOperationManager.cpp" />
+    <ClCompile Include="Source\ElectricalSystemErrorBasedStatus.cpp" />
+    <ClCompile Include="Source\ElectricalSystemStatusReporter.cpp" />
+    <ClCompile Include="Source\EnergyStorageSystemDirector.cpp" />
+    <ClCompile Include="Source\ESIUAddressManager.cpp" />
+    <ClCompile Include="Source\ChargeControllerDirector.cpp" />
+    <ClCompile Include="Source\Context.cpp" />
+    <ClCompile Include="Source\CorvusESSModelManager.cpp" />
+    <ClCompile Include="Source\DanfossElectricalSystemManager.cpp" />
+    <ClCompile Include="Source\DanfossElectricMachineInterface.cpp" />
+    <ClCompile Include="Source\DanfossECSModelManager.cpp" />
+    <ClCompile Include="Source\ElectricalSystemDirector.cpp" />
+    <ClCompile Include="Source\HJECSElectricalSystemManager.cpp" />
+    <ClCompile Include="Source\HJECSElectricMachineInterface.cpp" />
+    <ClCompile Include="Source\HJECSModelManager.cpp" />
+    <ClCompile Include="Source\ElectricalSystemFaultsCache.cpp" />
+    <ClCompile Include="Source\ElectricalSystemInterfaceSourceTracker.cpp" />
+    <ClCompile Include="Source\ElectricMachineController.cpp" />
+    <ClCompile Include="Source\ElectricMachineManager.cpp" />
+    <ClCompile Include="Source\EnergyStorageSystemStatusReporter.cpp" />
+    <ClCompile Include="Source\ESIUControlInterface.cpp" />
+    <ClCompile Include="Source\ESIUControlInterfaceFaultMonitor.cpp" />
+    <ClCompile Include="Source\ESIUControlInterfaceParameters.cpp" />
+    <ClCompile Include="Source\ESIUControlInterfaceModelManager.cpp" />
+    <ClCompile Include="Source\ESIUControlInterfaceSourceManager.cpp" />
+    <ClCompile Include="Source\Generated\AVX3ErrorCheckers.cpp" />
+    <ClCompile Include="Source\Generated\BaseDanfossVesselModeControlSTM.cpp" />
+    <ClCompile Include="Source\Generated\CorvusErrorCheckers.cpp" />
+    <ClCompile Include="Source\Generated\DanfossErrorCheckers.cpp" />
+    <ClCompile Include="Source\Generated\HJECSErrorCheckers.cpp" />
+    <ClCompile Include="Source\Generated\ElectricalSystemErrorControllerData.cpp" />
+    <ClCompile Include="Source\EthernetMuxManager.cpp" />
+    <ClCompile Include="Source\Generated\ESIUControlInterfaceDiagnostics.cpp" />
+    <ClCompile Include="Source\Generated\InTechErrorCheckers.cpp" />
+    <ClCompile Include="Source\Generated\NetworkPools-Win32.cpp" />
+    <ClCompile Include="Source\Generated\NetworkStack.cpp" />
+    <ClCompile Include="Source\Generated\PGCommandTriggers.cpp" />
+    <ClCompile Include="Source\Generated\PGComplexRequestTriggers.cpp" />
+    <ClCompile Include="Source\Generated\PGRequestTriggers.cpp" />
+    <ClCompile Include="..\Common\Source\SoftwareVersionReporter.cpp" />
+    <ClCompile Include="Source\Generated\FunctionTriggers.cpp" />
+    <ClCompile Include="Source\Generated\HAL-Win32.cpp" />
+    <ClCompile Include="Source\Generated\PeriodicTriggers.cpp" />
+    <ClCompile Include="Source\Generated\PGTriggers.cpp" />
+    <ClCompile Include="Source\EHDUReporter.cpp" />
+    <ClCompile Include="Source\Generated\XCPErrorCheckers.cpp" />
+    <ClCompile Include="Source\InletLED.cpp" />
+    <ClCompile Include="Source\InTechCCLManager.cpp" />
+    <ClCompile Include="Source\InTechCCLModelManager.cpp" />
+    <ClCompile Include="Source\InternetStack-Win32.cpp" />
+    <ClCompile Include="Source\MainTask.cpp" />
+    <ClCompile Include="Source\ElectricalSystemSourceIdentifiers.cpp" />
+    <ClCompile Include="Source\ResetRequester.cpp" />
+    <ClCompile Include="Source\PCH.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="Source\XCPElectricalSystemManager.cpp" />
+    <ClCompile Include="Source\XCPElectricalSystemModel.cpp" />
+    <ClCompile Include="Source\XCPElectricalSystemModelManager.cpp" />
+    <ClCompile Include="Source\XCPElectricMachineInterface.cpp" />
+    <ClCompile Include="Source\XCPEnergyStorageSystemManager.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\Common\Interface\EIUethPowerMonitor.h" />
+    <ClInclude Include="..\Common\Interface\SoftwareVersionReporter.h" />
+    <ClInclude Include="Source\AVX3Errors.h" />
+    <ClInclude Include="Source\CorvusEHDUUpdater.h" />
+    <ClInclude Include="Source\CorvusEnergyStorageSystemManager.h" />
+    <ClInclude Include="Source\CorvusErrors.h" />
+    <ClInclude Include="Source\CorvusGen1EnergyStorageSystemManager.h" />
+    <ClInclude Include="Source\CorvusGen4EnergyStorageSystemManager.h" />
+    <ClInclude Include="Source\DanfossEHDUUpdater.h" />
+    <ClInclude Include="Source\HJECSEHDUUpdater.h" />
+    <ClInclude Include="Source\DanfossElectricMachineOnlyElectricalSystemManager.h" />
+    <ClInclude Include="Source\DanfossErrors.h" />
+    <ClInclude Include="Source\DanfossParallelElectricalSystemManager.h" />
+    <ClInclude Include="Source\DanfossSeriesElectricalSystemManager.h" />
+    <ClInclude Include="Source\DanfossModuleManager.h" />
+    <ClInclude Include="Source\DanfossSeriesHybridOutput.h" />
+    <ClInclude Include="Source\DanfossVesselModeControlSTM.h" />
+    <ClInclude Include="Source\ElectricalSystemCounters.h" />
+    <ClInclude Include="Source\ElectricalSystemErrorOverrides.h" />
+    <ClInclude Include="Source\ElectricalSystemOperationManager.h" />
+    <ClInclude Include="Source\ElectricalSystemErrorBasedStatus.h" />
+    <ClInclude Include="Source\ElectricalSystemSourceIdentifiers.h" />
+    <ClInclude Include="Source\ElectricalSystemStatusReporter.h" />
+    <ClInclude Include="Source\EnergyStorageSystemDirector.h" />
+    <ClInclude Include="Source\EnergyStorageSystemManager.h" />
+    <ClInclude Include="Source\ESIUAddressManager.h" />
+    <ClInclude Include="Source\ChargeControllerDirector.h" />
+    <ClInclude Include="Source\ChargeControllerManager.h" />
+    <ClInclude Include="Source\CorvusESSModelManager.h" />
+    <ClInclude Include="Source\DanfossECSModelManager.h" />
+    <ClInclude Include="Source\DanfossElectricalSystemManager.h" />
+    <ClInclude Include="Source\DanfossElectricMachineInterface.h" />
+    <ClInclude Include="Source\HJECSElectricalSystemManager.h" />
+    <ClInclude Include="Source\HJECSElectricMachineInterface.h" />
+    <ClInclude Include="Source\HJECSErrors.h" />
+    <ClInclude Include="Source\HJECSModelManager.h" />
+    <ClInclude Include="Source\ElectricalSystemDirector.h" />
+    <ClInclude Include="Source\ElectricalSystemModelDirector.h" />
+    <ClInclude Include="Source\ElectricalSystemFaultCache.h" />
+    <ClInclude Include="Source\ElectricalSystemManager.h" />
+    <ClInclude Include="Source\ElectricMachineController.h" />
+    <ClInclude Include="Source\ElectricMachineInterface.h" />
+    <ClInclude Include="Source\ElectricMachineManager.h" />
+    <ClInclude Include="Source\EnergyStorageSystemStatusReporter.h" />
+    <ClInclude Include="Resources\resource.h" />
+    <ClInclude Include="Source\Generated\BaseDanfossVesselModeControlSTM.h" />
+    <ClInclude Include="Source\Generated\ElectricalSystemErrorControllerData.h" />
+    <ClInclude Include="Source\EthernetMuxManager.h" />
+    <ClInclude Include="Source\ExternalSystemInterface.h" />
+    <ClInclude Include="Source\Generated\ESIUControlInterfaceDiagnostics.h" />
+    <ClInclude Include="Source\ESIUControlInterface.h" />
+    <ClInclude Include="Source\ESIUControlInterfaceParameters.h" />
+    <ClInclude Include="Source\ESIUControlInterfaceModelManager.h" />
+    <ClInclude Include="Source\ESIUControlInterfaceSourceManager.h" />
+    <ClInclude Include="Source\Generated\NetworkMap.h" />
+    <ClInclude Include="Source\Generated\HWMap.h" />
+    <ClInclude Include="Source\Generated\VersionNumber.h" />
+    <ClInclude Include="Source\AppInfo.h" />
+    <ClInclude Include="Source\EHDUReporter.h" />
+    <ClInclude Include="Source\Generated\XCPErrorCheckers.h" />
+    <ClInclude Include="Source\GensetWarmUpRequest.h" />
+    <ClInclude Include="Source\InletLED.h" />
+    <ClInclude Include="Source\InTechCCLManager.h" />
+    <ClInclude Include="Source\InTechCCLModelManager.h" />
+    <ClInclude Include="Source\InTechErrors.h" />
+    <ClInclude Include="Source\LayoutBinder.h" />
+    <ClInclude Include="Source\ResetRequest.h" />
+    <ClInclude Include="Source\ResetRequester.h" />
+    <ClInclude Include="Source\ShoreChargingInterfaceOverrides.h" />
+    <ClInclude Include="Source\StartStopRequest.h" />
+    <ClInclude Include="Source\PCH.h" />
+    <ClInclude Include="Source\XCPElectricalSystemManager.h" />
+    <ClInclude Include="Source\XCPElectricalSystemModel.h" />
+    <ClInclude Include="Source\XCPElectricMachineInterface.h" />
+    <ClInclude Include="Source\XCPElectricalSystemModelManager.h" />
+    <ClInclude Include="Source\XCPEnergyStorageSystemManager.h" />
+    <ClInclude Include="Source\XCPErrors.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Platform\AVX3NodeDataStore\AVX3NodeDataStore-Win32.vcxproj">
+      <Project>{ef9b48b0-3709-4c6c-8443-dd4b164312b0}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\AVX3NodeRecords\AVX3NodeRecords\AVX3NodeRecords-Win32.vcxproj">
+      <Project>{e20a9a8f-a645-4b32-98e9-ae0ce53283e6}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\AVX3SystemAccess\AVX3SystemTracking\AVX3SystemTracking-Win32.vcxproj">
+      <Project>{dcff0f72-bb0a-4d7a-9f35-75d577e15fd2}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\AVX3Types\AVX3Types-Win32.vcxproj">
+      <Project>{9d2a02cd-0fea-44e7-9bbe-769b2ab78d5d}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\CorvusESSModel\CorvusESSModel-Win32.vcxproj">
+      <Project>{9775082f-965c-4b8d-af09-614da35150c8}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\CorvusESSTypes\CorvusESSTypes-Win32.vcxproj">
+      <Project>{a30fcf21-4264-4a1a-b209-77ccf8710f71}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\DanfossECSModel\DanfossECSModel-Win32.vcxproj">
+      <Project>{3d9904ae-2329-4e6d-ba98-55b9da1c29c6}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\DanfossECSTypes\DanfossECSTypes-Win32.vcxproj">
+      <Project>{45755ff5-3d6d-4eb3-981c-f44aadc3335f}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\HJECSModel\HJECSModel-Win32.vcxproj">
+      <Project>{2d837adf-4682-4d9a-bcc6-2f329429a035}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\HJDataUtilities\HJDataUtilities-Win32.vcxproj">
+      <Project>{2406ad09-b627-467c-8ccd-366ca61c53af}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\HJFileSystem\HJFileSystem-Win32.vcxproj">
+      <Project>{e276c55d-094b-45e9-9f72-56d8e672d964}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\AVX3Calibration\AVX3Calibration-Win32.vcxproj">
+      <Project>{7bd5cb8e-388e-4e2a-ad9d-5477163bd94a}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\AVX3MemoryStructures\AVX3MemoryStructures-Win32.vcxproj">
+      <Project>{08038155-864a-44fd-be26-6cc8074b1008}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\AVX3Population\AVX3Population-Win32.vcxproj">
+      <Project>{535f9d58-c47c-46f0-9eac-6d8830da8dd8}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\AVX3Protocol\AVX3Protocol-Win32.vcxproj">
+      <Project>{683eb65d-0750-4f01-815e-f533d34d9bca}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\AVX3SystemModel\AVX3SystemModel-Win32.vcxproj">
+      <Project>{918b96ee-a09b-4b9c-a6b1-938589016590}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\BaseProtocol\BaseProtocol-Win32.vcxproj">
+      <Project>{0746fdc0-6b5c-4e04-86af-18e040b03278}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\HamRTime\HamRTime-Win32.vcxproj">
+      <Project>{6e702205-3923-46ff-a7c8-c4b12738424a}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\HJConsoleApp\HJConsoleApp-Win32.vcxproj">
+      <Project>{61adee20-34e5-4aac-87d8-11e0c2bdc135}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\HJDataLinkComms\HJDataLinkComms-Win32.vcxproj">
+      <Project>{26153c2b-bb49-48c0-bab4-7b4260d28f20}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\HJHAL\HJHAL-Win32.vcxproj">
+      <Project>{dc9daa7c-2d6b-4a25-aa5e-13ca4743c269}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\HJInternetComms\HJInternetComms-Win32.vcxproj">
+      <Project>{0b656f7e-708a-457b-83d7-899ff0ffae37}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\HJIPC\HamJet.IPC.Directory\HamJet.IPC.Directory.v1.vcxproj">
+      <Project>{0e3ae381-a02e-457d-965d-3257403c7840}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\HJNetworkComms\HJNetworkComms-Win32.vcxproj">
+      <Project>{cce9845a-78c2-4fc6-9e07-0d2464053cbe}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\HJProtocol\HJProtocol-Win32.vcxproj">
+      <Project>{634f4961-4894-44aa-9180-6550d9791a54}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\HJIdentity\HJIdentity-Win32.vcxproj">
+      <Project>{77b56c1d-b55f-4bd4-8ee9-9edd9c7e79ff}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\InTechCCLProtocol\InTechCCLProtocol-Win32.vcxproj">
+      <Project>{19fcea39-26df-40ce-bfa5-4c0d8286c248}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\InTechCCLTypes\InTechCCLTypes-Win32.vcxproj">
+      <Project>{849e5618-d522-4046-9005-f9507c7d1e08}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\InTechSystemModel\InTechSystemModel-Win32.vcxproj">
+      <Project>{ad576c15-1996-4ba8-9998-4c7f5fe63ff1}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\IPCProtocol\IPCProtocol-Win32.vcxproj">
+      <Project>{3e8e408e-826b-4913-8f74-f8843e6a47db}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\ISO11783Comms\ISO11783Comms-Win32.vcxproj">
+      <Project>{9a22eab1-9131-4f07-bb63-e760426df954}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\ISO11783Protocol\ISO11783Protocol-Win32.vcxproj">
+      <Project>{9f93214d-565a-4b9a-8941-4f965371ff1c}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\ModbusComms\ModbusComms-Win32.vcxproj">
+      <Project>{bcfeb6e2-d978-47e2-8592-3fefaca6dfd6}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\NMEA0183Protocol\NMEA0183Protocol-Win32.vcxproj">
+      <Project>{56667899-8862-429a-a1b7-8039dc5654ae}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\NMEA2000Comms\NMEA2000Comms-Win32.vcxproj">
+      <Project>{8441d5ab-08be-4b94-a6e4-1bbc6da9c913}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\NMEA2000Protocol\NMEA2000Protocol-Win32.vcxproj">
+      <Project>{0f5ee27f-35b4-4949-9877-295298be68cd}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\NMEA2000Types\NMEA2000Types-Win32.vcxproj">
+      <Project>{c934ba5a-7bea-4987-980a-85ec04731ebc}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\SystemModelBase\SystemModelBase-Win32.vcxproj">
+      <Project>{4a85f40e-5389-43a6-8c8d-32d5adc8a2d8}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\XCProtocol\XCProtocol-Win32.vcxproj">
+      <Project>{5a1c59ff-4e1e-4a71-bb85-91801475a978}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\XCTypes\XCTypes-Win32.vcxproj">
+      <Project>{f279233f-de87-42e5-bf4c-badf10f0f7d1}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\Common\Common-Win32.vcxproj">
+      <Project>{8f0da0c3-0978-4a32-beec-2317452bf3eb}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\HJTypes\HJTypes-Win32.vcxproj">
+      <Project>{BDF5F811-03E6-4015-B8D2-A8560C45D362}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\ISO11783Types\ISO11783Types-Win32.vcxproj">
+      <Project>{3AE4A5FD-89A1-4ED7-AED3-DD82A03254D5}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="Doxyfile">
+      <FileType>Document</FileType>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="GenerateCode.mk" />
+  </ItemGroup>
+  <ItemGroup>
+    <Xml Include="..\..\Platform\AVX3NotificationDefinitions\ElectricalSystemErrorsAndNotifications.xml" />
+    <Xml Include="..\..\Platform\AVX3DiagnosticsDefinition\EIUethDiagnostics.xml">
+      <SubType>Designer</SubType>
+    </Xml>
+    <Xml Include="..\..\Platform\AVX3DiagnosticsDefinition\ESIUControlInterfaceDiagnostics.xml">
+      <SubType>Designer</SubType>
+    </Xml>
+    <Xml Include="..\..\Platform\AVX3DiagnosticsDefinition\CommonDiagnostics.xml">
+      <SubType>Designer</SubType>
+    </Xml>
+    <Xml Include="..\..\Platform\AVX3DiagnosticsDefinition\SourceDiagnostics.xml" />
+    <Xml Include="..\..\Platform\HJHardwareDefinitions\EIUethF469h100HAL.xml" />
+    <Xml Include="Definitions\ESIUControlInterfaceNetworkStack.xml">
+      <SubType>Designer</SubType>
+    </Xml>
+    <Xml Include="..\Version-AVX3.xml">
+      <SubType>Designer</SubType>
+    </Xml>
+    <Xml Include="Source\EIUethF469h100HALoverride.xml" />
+    <Xml Include="Version-ESIUControlInterface.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Resources\ESIUControlInterface-Win32.rc" />
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{9B9F25FE-C617-40FB-86F2-21BBB2555062}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>AVX3</RootNamespace>
+    <ProjectName>ESIUControlInterface-Win32</ProjectName>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>NotSet</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>NotSet</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>$(SolutionDir)Output\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)Output\$(Configuration)\$(MSBuildProjectName)-MSVCCL\</IntDir>
+    <IncludePath>$(VC_IncludePath);$(WindowsSDK_IncludePath);$(SolutionDir)Platform\HJTypes\Interface;$(SolutionDir)Platform\HJDataUtilities\Interface;$(SolutionDir)Platform\HJECSModel\Interface</IncludePath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+    <OutDir>$(SolutionDir)Output\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)Output\$(Configuration)\$(MSBuildProjectName)-MSVCCL\</IntDir>
+    <IncludePath>$(VC_IncludePath);$(WindowsSDK_IncludePath);$(SolutionDir)Platform\HJTypes\Interface;$(SolutionDir)Platform\HJDataUtilities\Interface;$(SolutionDir)Platform\HJECSModel\Interface</IncludePath>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>ARCHITECTURE_X86;TOOLCHAIN_MSVS_$(PlatformToolset);_DEBUG;_CONSOLE;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>Source;$(SolutionDir)Platform\AVX3NodeRecords\AVX3NodeRecords\Interface;$(SolutionDir)Platform\HJDataUtilities\Interface;$(SolutionDir)Platform\AVX3NodeDataStore\Interface;$(SolutionDir)Platform\AVX3SystemAccess\AVX3SystemTracking\Interface;$(SolutionDir)Platform\HJFileSystem\Interface;$(SolutionDir)Platform\HJTypes\Interface;$(SolutionDir)Platform\HJProtocol\Interface;$(SolutionDir)Platform\BaseProtocol\Interface;$(SolutionDir)Platform\AVX3Protocol\Interface;$(SolutionDir)Platform\HJInternetComms\Interface;$(SolutionDir)Platform\HJConsoleApp\Interface;$(SolutionDir)Content\Common\Interface;$(SolutionDir)Platform\ISO11783Types\Interface;$(SolutionDir)Platform\ISO11783Protocol\Interface;$(SolutionDir)Platform\ISO11783Comms\Interface;$(SolutionDir)Platform\HJNetworkComms\Interface;$(SolutionDir)Platform\HJDataLinkComms\Interface;$(SolutionDir)Platform\HamRTime\Interface;$(SolutionDir)Platform\HJHAL\Interface;$(SolutionDir)Platform\HJIdentity\Interface;$(SolutionDir)Platform\AVX3Types\Interface;$(SolutionDir)Platform\IPCProtocol\Interface;$(SolutionDir)Platform\XCTypes\Interface;$(SolutionDir)Platform\AVX3Calibration\Interface;$(SolutionDir)Platform\SystemModelBase\Interface;$(SolutionDir)Platform\NMEA2000Protocol\Interface;$(SolutionDir)Platform\NMEA2000Comms\Interface;$(SolutionDir)Platform\HJIPC\HamJet.IPC.Directory\Interface;$(SolutionDir)Platform\DanfossECSTypes\Interface;$(SolutionDir)Platform\DanfossECSModel\Interface;$(SolutionDir)Platform\CorvusESSModel\Interface;$(SolutionDir)Platform\HJECSModel\Interface;$(SolutionDir)Platform\AVX3SystemModel\Interface;$(SolutionDir)Platform\AVX3MemoryStructures\Interface;$(SolutionDir)Platform\HJMemoryStructures\Interface;$(SolutionDir)Platform\NMEA0183Types\Interface;$(SolutionDir)Platform\ModbusComms\Interface;$(SolutionDir)Platform\CorvusESSTypes\Interface;$(SolutionDir)Platform\AVX3Population\Interface;$(SolutionDir)Platform\NMEA2000Types\Interface;$(SolutionDir)Platform\XCProtocol\Interface;$(SolutionDir)Platform\IPCTypes\Interface;$(SolutionDir)Platform\InTechCCLTypes\Interface;$(SolutionDir)Platform\InTechCCLProtocol\Interface;$(SolutionDir)Platform\InTechSystemModel\Interface</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>PCH.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles>PCH.h</ForcedIncludeFiles>
+      <AdditionalOptions>/w14062 /w15038 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+      <ProgramDatabaseFile>$(OutDir)$(TargetName).pdb</ProgramDatabaseFile>
+      <AdditionalDependencies>Winmm.lib;shlwapi.lib</AdditionalDependencies>
+    </Link>
+    <PreBuildEvent>
+      <Command>HJBash -c make -s -f GenerateCode.mk all</Command>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>ARCHITECTURE_X86;TOOLCHAIN_MSVS_$(PlatformToolset);NDEBUG;_CONSOLE;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>Source;$(SolutionDir)Platform\AVX3NodeRecords\AVX3NodeRecords\Interface;$(SolutionDir)Platform\HJDataUtilities\Interface;$(SolutionDir)Platform\AVX3NodeDataStore\Interface;$(SolutionDir)Platform\AVX3SystemAccess\AVX3SystemTracking\Interface;$(SolutionDir)Platform\HJFileSystem\Interface;$(SolutionDir)Platform\HJTypes\Interface;$(SolutionDir)Platform\HJProtocol\Interface;$(SolutionDir)Platform\BaseProtocol\Interface;$(SolutionDir)Platform\AVX3Protocol\Interface;$(SolutionDir)Platform\HJInternetComms\Interface;$(SolutionDir)Platform\HJConsoleApp\Interface;$(SolutionDir)Content\Common\Interface;$(SolutionDir)Platform\ISO11783Types\Interface;$(SolutionDir)Platform\ISO11783Protocol\Interface;$(SolutionDir)Platform\ISO11783Comms\Interface;$(SolutionDir)Platform\HJNetworkComms\Interface;$(SolutionDir)Platform\HJDataLinkComms\Interface;$(SolutionDir)Platform\HamRTime\Interface;$(SolutionDir)Platform\HJHAL\Interface;$(SolutionDir)Platform\HJIdentity\Interface;$(SolutionDir)Platform\AVX3Types\Interface;$(SolutionDir)Platform\IPCProtocol\Interface;$(SolutionDir)Platform\XCTypes\Interface;$(SolutionDir)Platform\AVX3Calibration\Interface;$(SolutionDir)Platform\SystemModelBase\Interface;$(SolutionDir)Platform\NMEA2000Protocol\Interface;$(SolutionDir)Platform\NMEA2000Comms\Interface;$(SolutionDir)Platform\HJIPC\HamJet.IPC.Directory\Interface;$(SolutionDir)Platform\DanfossECSTypes\Interface;$(SolutionDir)Platform\DanfossECSModel\Interface;$(SolutionDir)Platform\CorvusESSModel\Interface;$(SolutionDir)Platform\HJECSModel\Interface;$(SolutionDir)Platform\AVX3SystemModel\Interface;$(SolutionDir)Platform\AVX3MemoryStructures\Interface;$(SolutionDir)Platform\HJMemoryStructures\Interface;$(SolutionDir)Platform\NMEA0183Types\Interface;$(SolutionDir)Platform\ModbusComms\Interface;$(SolutionDir)Platform\CorvusESSTypes\Interface;$(SolutionDir)Platform\AVX3Population\Interface;$(SolutionDir)Platform\NMEA2000Types\Interface;$(SolutionDir)Platform\XCProtocol\Interface;$(SolutionDir)Platform\IPCTypes\Interface;$(SolutionDir)Platform\InTechCCLTypes\Interface;$(SolutionDir)Platform\InTechCCLProtocol\Interface;$(SolutionDir)Platform\InTechSystemModel\Interface</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <AdditionalOptions>/w14062 /w15038 %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeaderFile>PCH.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles>PCH.h</ForcedIncludeFiles>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+      <ProgramDatabaseFile>$(OutDir)$(TargetName).pdb</ProgramDatabaseFile>
+      <AdditionalDependencies>Winmm.lib;shlwapi.lib</AdditionalDependencies>
+    </Link>
+    <PreBuildEvent>
+      <Command>HJBash -c make -s -f GenerateCode.mk all</Command>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

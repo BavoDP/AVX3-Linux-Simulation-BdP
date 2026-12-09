@@ -1,0 +1,336 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <LangVersion>14.0</LangVersion>
+    <OutputType>Library</OutputType>
+
+    <RootNamespace>HamJet.MVVM</RootNamespace>
+    <AssemblyName>HamJet.MVVM.v1</AssemblyName>
+
+    <!-- WPF project -->
+    <UseWPF>true</UseWPF>
+
+    <!-- Match old behaviour: only compile explicitly listed files -->
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+	<EnableDefaultPageItems>false</EnableDefaultPageItems>
+
+    <!-- Because you have Properties\AssemblyInfo.cs -->
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+
+    <!-- Keep behaviour close to old project -->
+    <ImplicitUsings>false</ImplicitUsings>
+    <Nullable>disable</Nullable>
+
+	<Deterministic>false</Deterministic>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>$(SolutionDir)\Output\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>$(SolutionDir)\Output\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Remove="Source\ViewResources\NewFolder\**" />
+    <None Remove="Source\ViewResources\NewFolder\**" />
+  </ItemGroup>
+
+  <!-- WPF/Windows-specific refs: most come from UseWPF, keep WindowsBase explicit -->
+
+  <!-- Explicit compile items because default compile items are disabled -->
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Source\Generated\VersionNumber.cs" />
+    <Compile Include="Source\Helpers\MVVMHelpers.cs" />
+    <Compile Include="Source\Helpers\WindowScreenshotHelper.cs" />
+    <Compile Include="Source\ViewModel\AbstractClasses\ChildCollectionViewModel.cs" />
+    <Compile Include="Source\ViewModel\AbstractClasses\CollectionViewModel.cs" />
+    <Compile Include="Source\ViewModel\AbstractClasses\ItemViewModel.cs" />
+    <Compile Include="Source\ViewModel\AbstractClasses\ScreenViewModel.cs" />
+    <Compile Include="Source\ViewModel\Apps\SupportAppViewModel.cs" />
+    <Compile Include="Source\ViewModel\Dialogues\AbstractClasses\UserDialogueViewModel.cs" />
+    <Compile Include="Source\ViewModel\Dialogues\HelperClasses\TextCollectionViewModel.cs" />
+    <Compile Include="Source\ViewModel\Dialogues\HelperClasses\TextItemViewModel.cs" />
+    <Compile Include="Source\ViewModel\Dialogues\SaveFileViewModel.cs" />
+    <Compile Include="Source\ViewModel\Dialogues\UserConfirmationDialogueViewModel.cs" />
+    <Compile Include="Source\ViewModel\Dialogues\UserInputDialogueViewModel.cs" />
+    <Compile Include="Source\ViewModel\Dialogues\UserQuestionDialogueViewModel.cs" />
+    <Compile Include="Source\ViewModel\EventArgs\OptionEventArgs.cs" />
+    <Compile Include="Source\ViewModel\HelperClasses\AlwaysOnTopSupressionService.cs" />
+    <Compile Include="Source\ViewModel\EventArgs\ItemEventArgs.cs" />
+    <Compile Include="Source\ViewModel\HelperClasses\BooleanNamedPipeClient.cs" />
+    <Compile Include="Source\ViewModel\HelperClasses\BooleanNamedPipeServer.cs" />
+    <Compile Include="Source\ViewModel\HelperClasses\BusyScreenVM.cs" />
+    <Compile Include="Source\ViewModel\HelperClasses\ColumnHeaderViewModel.cs" />
+    <Compile Include="Source\ViewModel\HelperClasses\EnumTypeViewModel.cs" />
+    <Compile Include="Source\ViewModel\HelperClasses\NumericTypeViewModel.cs" />
+    <Compile Include="Source\ViewModel\HelperClasses\ObservableBoolean.cs" />
+    <Compile Include="Source\ViewModel\HelperClasses\OptionCollectionViewModel.cs" />
+    <Compile Include="Source\ViewModel\HelperClasses\OptionViewModel.cs" />
+    <Compile Include="Source\ViewModel\HelperClasses\ProcessHelpers.cs" />
+    <Compile Include="Source\ViewModel\HelperClasses\PaginatorVM.cs" />
+    <Compile Include="Source\ViewModel\HelperClasses\SignalEventParameters.cs" />
+    <Compile Include="Source\ViewModel\AbstractClasses\SelectorViewModel.cs" />
+    <Compile Include="Source\ViewModel\AbstractClasses\BaseViewModel.cs" />
+    <Compile Include="Source\ViewModel\HelperClasses\SystemInfoLogger.cs" />
+    <Compile Include="Source\ViewModel\HelperClasses\TuningLog.cs" />
+    <Compile Include="Source\ViewModel\Interfaces\IConfigurable.cs" />
+    <Compile Include="Source\ViewModel\Interfaces\ISupressable.cs" />
+    <Compile Include="Source\ViewModel\Selectors\ItemSelectorViewModel.cs" />
+    <Compile Include="Source\ViewModel\Selectors\ProcedureSelectorViewModel.cs" />
+    <Compile Include="Source\ViewModel\Selectors\SequenceSelectorViewModel.cs" />
+    <Compile Include="Source\ViewModel\Selectors\StageSelectorViewModel.cs" />
+    <Compile Include="Source\ViewModel\Sequences\ProcedureCollectionViewModel.cs" />
+    <Compile Include="Source\ViewModel\Sequences\ProcedureViewModel.cs" />
+    <Compile Include="Source\ViewModel\Selectors\ItemCollectionViewModel.cs" />
+    <Compile Include="Source\ViewModel\Sequences\SequenceCollectionViewModel.cs" />
+    <Compile Include="Source\ViewModel\Sequences\SequenceViewModel.cs" />
+    <Compile Include="Source\ViewModel\Sequences\StageCollectionViewModel.cs" />
+    <Compile Include="Source\ViewModel\Sequences\StageViewModel.cs" />
+    <Compile Include="Source\ViewModel\UserFeedback\AbstractClasses\FeedbackItemViewModel.cs" />
+    <Compile Include="Source\ViewModel\UserFeedback\Enums\AlertFeedbackViewModel.cs" />
+    <Compile Include="Source\ViewModel\UserFeedback\Enums\AlertFeedbackType.cs" />
+    <Compile Include="Source\ViewModel\UserFeedback\Enums\TaskStatus.cs" />
+    <Compile Include="Source\ViewModel\UserFeedback\FeedbackHistoryViewModel.cs" />
+    <Compile Include="Source\ViewModel\UserFeedback\FeedbackItemCollectionViewModel.cs" />
+    <Compile Include="Source\ViewModel\UserFeedback\FeedbackSetViewModel.cs" />
+    <Compile Include="Source\ViewModel\UserFeedback\ColumnatedFeedbackViewModel.cs" />
+    <Compile Include="Source\ViewModel\UserFeedback\TaskFeedbackViewModel.cs" />
+    <Compile Include="Source\ViewModel\UserFeedback\UserFeedbackViewModel.cs" />
+    <Compile Include="Source\ViewResources\Behaviours\ComboBoxLostFocusBehaviour.cs" />
+    <Compile Include="Source\ViewResources\Behaviours\DoubleClickBehaviour.cs" />
+    <Compile Include="Source\ViewResources\Behaviours\SliderDragStartedBehavior.cs" />
+    <Compile Include="Source\ViewResources\Behaviours\SliderDragStoppedBehavior.cs" />
+    <Compile Include="Source\ViewResources\Behaviours\TextBoxLostFocusBehaviour.cs" />
+    <Compile Include="Source\ViewResources\Behaviours\MouseBehaviour.cs" />
+    <Compile Include="Source\ViewResources\Behaviours\ToggleSelectionBehaviour.cs" />
+    <Compile Include="Source\ViewResources\Behaviours\ListViewBehaviors.cs" />
+    <Compile Include="Source\ViewResources\Converters\AccelerationValueToStringConverter.cs" />
+    <Compile Include="Source\ViewResources\Converters\AlertFeedbackTypeToImagePathConverter.cs" />
+    <Compile Include="Source\ViewResources\Converters\CalibrationPointsParameterStateToBrushConverter.cs" />
+    <Compile Include="Source\ViewResources\Converters\DiscreteToFillConverter.cs" />
+    <Compile Include="Source\ViewResources\Converters\DiscreteToStrokeConverter.cs" />
+    <Compile Include="Source\ViewResources\Converters\NetworkIsConnectedToColourBrushConverter.cs" />
+    <Compile Include="Source\ViewResources\Converters\BoolToVisibilityConverter.cs" />
+    <Compile Include="Source\ViewResources\Converters\ButtonIsSelectedToBackgroundBrushConverter.cs" />
+    <Compile Include="Source\ViewResources\Converters\ButtonIsSelectedToForegroundBrushConverter.cs" />
+    <Compile Include="Source\ViewResources\Converters\DegreesValueTextToRadiansValueTextConverter.cs" />
+    <Compile Include="Source\ViewResources\Converters\DoubleToVisibilityConverter.cs" />
+    <Compile Include="Source\ViewResources\Converters\IndexedColourConverter.cs" />
+    <Compile Include="Source\ViewResources\Converters\InvertedBoolToBoolConverter.cs" />
+    <Compile Include="Source\ViewModel\Commands\CommandViewModel.cs" />
+    <Compile Include="Source\ViewModel\HelperClasses\ExceptionViewModel.cs" />
+    <Compile Include="Source\ViewModel\HelperClasses\GoToService.cs" />
+    <Compile Include="Source\ViewModel\Commands\ImageCommandViewModel.cs" />
+    <Compile Include="Source\ViewModel\Selectors\PipeNameSelectorViewModel.cs" />
+    <Compile Include="Source\ViewModel\Commands\RelayCommand.cs" />
+    <Compile Include="Source\ViewModel\Popups\PopupService.cs" />
+    <Compile Include="Source\ViewModel\Popups\PopupViewModel.cs" />
+    <Compile Include="Source\ViewModel\Selectors\OptionSelectorViewModel.cs" />
+    <Compile Include="Source\ViewResources\Converters\AngleValueToStringConverter.cs" />
+    <Compile Include="Source\ViewResources\Converters\AngularVelocityValueToStringConverter.cs" />
+    <Compile Include="Source\ViewResources\Converters\DistanceValueToStringConverter.cs" />
+    <Compile Include="Source\ViewResources\Converters\InvertedBoolToVisibilityConverter.cs" />
+    <Compile Include="Source\ViewResources\Converters\IsEnabledToBrushConverter.cs" />
+    <Compile Include="Source\ViewResources\Converters\IsValidToGrayStyleBrushConverter.cs" />
+    <Compile Include="Source\ViewResources\Converters\NetworkToStringConverter.cs" />
+    <Compile Include="Source\ViewResources\Converters\NullToVisibilityConverter.cs" />
+    <Compile Include="Source\ViewResources\Converters\PercentageToStringConverter.cs" />
+    <Compile Include="Source\ViewResources\Converters\RatioToPercentageStringConverter.cs" />
+    <Compile Include="Source\ViewResources\Converters\SelectOptionComboboxToBrushConverter.cs" />
+    <Compile Include="Source\ViewResources\Converters\SizeInBytesToStringConverter.cs" />
+    <Compile Include="Source\ViewResources\Converters\StringJoinWithDotConverter.cs" />
+    <Compile Include="Source\ViewResources\Converters\StringToVisibilityConverter.cs" />
+    <Compile Include="Source\ViewResources\Converters\TaskLevelToIndentConverter.cs" />
+    <Compile Include="Source\ViewResources\Converters\TaskStatusToAnimationPathConverter.cs" />
+    <Compile Include="Source\ViewResources\Converters\TaskStatusToAnimationVisibilityConverter.cs" />
+    <Compile Include="Source\ViewResources\Converters\TaskStatusToImagePathConverter.cs" />
+    <Compile Include="Source\ViewResources\Converters\ValueTo1DPStringConverter.cs" />
+    <Compile Include="Source\ViewResources\Converters\ValueTo3DPStringConverter.cs" />
+    <Compile Include="Source\ViewResources\Converters\StringMatchToVisibilityConverter.cs" />
+    <Compile Include="Source\ViewResources\Converters\ValueToStringConverter.cs" />
+    <Compile Include="Source\ViewResources\Converters\VelocityValueToStringConverter.cs" />
+    <Compile Include="Source\ViewResources\CustomControls\AnimatedGIF.cs" />
+    <Compile Include="Source\ViewResources\HelperClasses\CodeBehindHelpers.cs" />
+    <Compile Include="Source\ViewResources\PipeNameSelectorView.xaml.cs">
+      <DependentUpon>PipeNameSelectorView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Source\ViewResources\Behaviours\KeyDownWithArgsBehaviour.cs" />
+    <Compile Include="Source\ViewResources\Behaviours\TextInputWithArgsBehaviour.cs" />
+    <Compile Include="Source\ViewResources\TemplateSelectors\FeedbackItemTemplateSelector.cs" />
+    <Compile Include="Source\ViewResources\UserFeedback\UserFeedbackView.xaml.cs" />
+    <Compile Include="Source\ViewResources\WindowManager.cs" />
+  </ItemGroup>
+
+  <!-- XAML pages -->
+  <ItemGroup>
+    <Page Include="Source\ViewResources\Brushes.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Source\ViewResources\FieldSupportApp\CommonViews\FieldSupportAppUtilityViews.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Source\ViewResources\FieldSupportApp\CommonViews\FieldSupportAppViews.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Source\ViewResources\FieldSupportApp\FieldSupportAppBrushes.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Source\ViewResources\FieldSupportApp\FieldSupportAppStyles.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Source\ViewResources\PipeNameSelectorView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Source\ViewResources\Styles.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Source\ViewResources\UserFeedback\UserDialogueView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Source\ViewResources\UserFeedback\UserFeedbackView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Source\ViewResources\UtilityViews.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Source\ViewResources\Converters\Converters.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Source\ViewResources\Enums\" />
+  </ItemGroup>
+
+  <!-- Project references -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Platform\HJAppDiagnostics\HamJet.Diagnostics.App\HamJet.Diagnostics.App.v1.csproj" />
+    <ProjectReference Include="..\..\..\Platform\HJDataUtilities\HamJet.Data.Utilities.v2.csproj" />
+    <ProjectReference Include="..\..\..\Platform\HJTypes\HamJet.Types.HJ.v1.csproj" />
+    <ProjectReference Include="..\..\..\Platform\HJIPC\HamJet.IPC.ProgramControl\HamJet.IPC.ProgramControl.v1.csproj" />
+  </ItemGroup>
+
+  <!-- Fonts as resources -->
+  <ItemGroup>
+    <Resource Include="Source\ViewResources\FieldSupportApp\Fonts\PlusJakartaSans-Bold.ttf" />
+    <Resource Include="Source\ViewResources\FieldSupportApp\Fonts\PlusJakartaSans-BoldItalic.ttf" />
+    <Resource Include="Source\ViewResources\FieldSupportApp\Fonts\PlusJakartaSans-ExtraBold.ttf" />
+    <Resource Include="Source\ViewResources\FieldSupportApp\Fonts\PlusJakartaSans-ExtraBoldItalic.ttf" />
+    <Resource Include="Source\ViewResources\FieldSupportApp\Fonts\PlusJakartaSans-ExtraLight.ttf" />
+    <Resource Include="Source\ViewResources\FieldSupportApp\Fonts\PlusJakartaSans-ExtraLightItalic.ttf" />
+    <Resource Include="Source\ViewResources\FieldSupportApp\Fonts\PlusJakartaSans-Italic.ttf" />
+    <Resource Include="Source\ViewResources\FieldSupportApp\Fonts\PlusJakartaSans-Light.ttf" />
+    <Resource Include="Source\ViewResources\FieldSupportApp\Fonts\PlusJakartaSans-LightItalic.ttf" />
+    <Resource Include="Source\ViewResources\FieldSupportApp\Fonts\PlusJakartaSans-Medium.ttf" />
+    <Resource Include="Source\ViewResources\FieldSupportApp\Fonts\PlusJakartaSans-MediumItalic.ttf" />
+    <Resource Include="Source\ViewResources\FieldSupportApp\Fonts\PlusJakartaSans-Regular.ttf" />
+    <Resource Include="Source\ViewResources\FieldSupportApp\Fonts\PlusJakartaSans-SemiBold.ttf" />
+    <Resource Include="Source\ViewResources\FieldSupportApp\Fonts\PlusJakartaSans-SemiBoldItalic.ttf" />
+  </ItemGroup>
+
+  <!-- Image assets (kept as AdditionalFiles to preserve original semantics) -->
+  <ItemGroup>
+    <AdditionalFiles Include="..\..\..\Platform\CommonImages\HJLogoHorizontal.png">
+      <Link>Images\HJLogoHorizontal.png</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </AdditionalFiles>
+    <AdditionalFiles Include="..\..\..\Platform\CommonImages\HJLogoSwirl.png">
+      <Link>Images\HJLogoSwirl.png</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </AdditionalFiles>
+  </ItemGroup>
+
+  <ItemGroup>
+    <AdditionalFiles Include="..\..\..\Platform\SupportImages\DocumentLauncherDisabled.png">
+      <Link>Images\DocumentLauncherDisabled.png</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </AdditionalFiles>
+    <AdditionalFiles Include="..\..\..\Platform\SupportImages\DocumentLauncherEnabled.png">
+      <Link>Images\DocumentLauncherEnabled.png</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </AdditionalFiles>
+    <AdditionalFiles Include="..\..\..\Platform\SupportImages\DocumentLauncherSelected.png">
+      <Link>Images\DocumentLauncherSelected.png</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </AdditionalFiles>
+  </ItemGroup>
+
+  <ItemGroup>
+    <AdditionalFiles Include="..\..\..\Platform\SupportImages\PinDisabled.png">
+      <Link>Images\PinDisabled.png</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </AdditionalFiles>
+    <AdditionalFiles Include="..\..\..\Platform\SupportImages\PinEnabled.png">
+      <Link>Images\PinEnabled.png</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </AdditionalFiles>
+    <AdditionalFiles Include="..\..\..\Platform\SupportImages\PinSelected.png">
+      <Link>Images\PinSelected.png</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </AdditionalFiles>
+  </ItemGroup>
+
+  <ItemGroup>
+    <AdditionalFiles Include="..\..\..\Platform\SupportImages\TickHJBlue256.png">
+      <Link>Images\TickHJBlue256.png</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </AdditionalFiles>
+    <AdditionalFiles Include="..\..\..\Platform\SupportImages\CrossHJBlue256.png">
+      <Link>Images\CrossHJBlue256.png</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </AdditionalFiles>
+    <AdditionalFiles Include="..\..\..\Platform\SupportImages\ExclamationHJBlue256.png">
+      <Link>Images\ExclamationHJBlue256.png</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </AdditionalFiles>
+  </ItemGroup>
+
+  <ItemGroup>
+    <AdditionalFiles Include="..\..\..\Platform\SupportImages\CycleHJBlue256.png">
+      <Link>Images\CycleHJBlue256.png</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </AdditionalFiles>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+    <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" />
+  </ItemGroup>
+
+  <!-- NuGet package -->
+
+  <!-- Pre-build make step, converted from old PreBuildEvent -->
+  <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
+    <Exec Command="HJBash -c make -s -C $(ProjectDir) -f $(ProjectDir)HamJet.MVVM-CodeGen.mk all" />
+  </Target>
+
+</Project>

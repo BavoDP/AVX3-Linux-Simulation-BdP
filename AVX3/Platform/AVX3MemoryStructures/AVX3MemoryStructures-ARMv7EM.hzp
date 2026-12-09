@@ -1,0 +1,121 @@
+<!DOCTYPE CrossStudio_Project_File>
+<solution Name="AVX3MemoryStructures-ARMv7EM" target="8" version="2">
+  <project Name="AVX3MemoryStructures-ARMv7EM-Prebuild">
+    <configuration
+      Name="Common"
+      build_always_rebuild="Yes"
+      combine_command="HJBash -c make all -s -f AVX3MemoryStructures-ARMv7EM-Prebuild.mk"
+      combine_output_filepath="Source/Generated/timestamp.ts"
+      project_type="Combining" />
+    <folder Name="Source Files">
+      <folder Name="Makefiles">
+        <file file_name="GenerateCode.mk" />
+      </folder>
+    </folder>
+  </project>
+  <project Name="AVX3MemoryStructures-ARMv7EM">
+    <configuration
+      Name="Common"
+      Platform="ARM"
+      arm_architecture="v7EM"
+      arm_core_type="Cortex-M4"
+      arm_instruction_set="Thumb"
+      arm_library_instruction_set="Thumb"
+      c_enforce_ansi_checking="Yes"
+      c_additional_options="-Wshadow"
+      c_preprocessor_definitions="TOOLCHAIN_RCWARM_$(StudioMajorVersion)_$(StudioMinorVersion);ARCHITECTURE_ARMV7EM"
+      c_user_include_directories="Interface;../../../../AVX3MemoryStructures/trunk/Platform/HJTypes/Interface;../../../../AVX3MemoryStructures/trunk/Platform/HJMemoryStructures/Interface"
+      gcc_c_language_standard="c11"
+      gcc_cplusplus_language_standard="c++20"
+      hidden="Yes"
+      project_dependencies="AVX3MemoryStructures-ARMv7EM-Prebuild(AVX3MemoryStructures-ARMv7EM);HJTypes-ARMv7EM(HJTypes-ARMv7EM);HJMemoryStructures-ARMv7EM(HJMemoryStructures-ARMv7EM);HJTypes-ARMv7EM-Prebuild(HJTypes-ARMv7EM)"
+      project_type="Library" />
+    <folder Name="Source Files">
+      <configuration Name="Common" filter="c;cpp;cxx;cc;h;s;asm;inc" />
+      <folder Name="Generated">
+        <file file_name="Source/Generated/RACTLACUacEnvironmentHardwareTable.cpp" />
+        <file file_name="Source/Generated/RACTLACUmainEnvironmentHardwareTable.cpp" />
+        <file file_name="Source/Generated/RACTLBIUmainEnvironmentHardwareTable.cpp" />
+        <file file_name="Source/Generated/RACTLCCUmainEnvironmentHardwareTable.cpp" />
+        <file file_name="Source/Generated/RACTLCIUmainEnvironmentHardwareTable.cpp" />
+        <file file_name="Source/Generated/RACTLEIUethEnvironmentHardwareTable.cpp" />
+        <file file_name="Source/Generated/RACTLEIUmainEnvironmentHardwareTable.cpp" />
+        <file file_name="Source/Generated/RACTLGPIUmainEnvironmentHardwareTable.cpp" />
+        <file file_name="Source/Generated/RACTLHRIUmainEnvironmentHardwareTable.cpp" />
+        <file file_name="source/Generated/RACTLJCUmainEnvironmentHardwareTable.cpp" />
+        <file file_name="Source/Generated/RACTLLCUmainEnvironmentHardwareTable.cpp" />
+        <file file_name="Source/Generated/RACTLMBUmainEnvironmentHardwareTable.cpp" />
+        <file file_name="Source/Generated/RACTLNTUmainEnvironmentHardwareTable.cpp" />
+        <file file_name="source/Generated/RACTLPCUbackupEnvironmentHardwareTable.cpp" />
+        <file file_name="source/Generated/RACTLPCUbackupV2EnvironmentHardwareTable.cpp" />
+        <file file_name="source/Generated/RACTLPCUmainEnvironmentHardwareTable.cpp" />
+        <file file_name="source/Generated/RACTLPCUmainV2EnvironmentHardwareTable.cpp" />
+        <file file_name="Source/Generated/RACTLSDUapiEnvironmentHardwareTable.cpp" />
+        <file file_name="Source/Generated/RACTLSDUmainEnvironmentHardwareTable.cpp" />
+        <file file_name="Source/Generated/RACTLVCUgateEnvironmentHardwareTable.cpp" />
+        <file file_name="Source/Generated/RACTLVCUmainEnvironmentHardwareTable.cpp" />
+        <file file_name="Source/Generated/RACTLXIUmainEnvironmentHardwareTable.cpp" />
+        <file file_name="Source/Generated/RACTLXIUxiEnvironmentHardwareTable.cpp" />
+        <file file_name="Source/Generated/RACTLxJUmainEnvironmentHardwareTable.cpp" />
+      </folder>
+    </folder>
+    <folder Name="Interface">
+      <folder Name="AVX3MemoryStructures">
+        <file file_name="Interface/AVX3MemoryStructures/ACUacEnvironmentHardwareTable.h" />
+        <file file_name="Interface/AVX3MemoryStructures/ACUmainEnvironmentHardwareTable.h" />
+        <file file_name="Interface/AVX3MemoryStructures/BIUmainEnvironmentHardwareTable.h" />
+        <file file_name="Interface/AVX3MemoryStructures/CCUmainEnvironmentHardwareTable.h" />
+        <file file_name="Interface/AVX3MemoryStructures/CIUmainEnvironmentHardwareTable.h" />
+        <file file_name="Interface/AVX3MemoryStructures/EIUethEnvironmentHardwareTable.h" />
+        <file file_name="Interface/AVX3MemoryStructures/EIUmainEnvironmentHardwareTable.h" />
+        <file file_name="Interface/AVX3MemoryStructures/GPIUmainEnvironmentHardwareTable.h" />
+        <file file_name="Interface/AVX3MemoryStructures/HRIUmainEnvironmentHardwareTable.h" />
+        <file file_name="Interface/AVX3MemoryStructures/JCUmainEnvironmentHardwareTable.h" />
+        <file file_name="Interface/AVX3MemoryStructures/LCUmainEnvironmentHardwareTable.h" />
+        <file file_name="Interface/AVX3MemoryStructures/MBUmainEnvironmentHardwareTable.h" />
+        <file file_name="Interface/AVX3MemoryStructures/NTUmainEnvironmentHardwareTable.h" />
+        <file file_name="Interface/AVX3MemoryStructures/PCUbackupEnvironmentHardwareTable.h" />
+        <file file_name="Interface/AVX3MemoryStructures/PCUbackupV2EnvironmentHardwareTable.h" />
+        <file file_name="Interface/AVX3MemoryStructures/PCUmainEnvironmentHardwareTable.h" />
+        <file file_name="Interface/AVX3MemoryStructures/PCUmainV2EnvironmentHardwareTable.h" />
+        <file file_name="Interface/AVX3MemoryStructures/SDUapiEnvironmentHardwareTable.h" />
+        <file file_name="Interface/AVX3MemoryStructures/SDUmainEnvironmentHardwareTable.h" />
+        <file file_name="Interface/AVX3MemoryStructures/VCUgateEnvironmentHardwareTable.h" />
+        <file file_name="Interface/AVX3MemoryStructures/VCUmainEnvironmentHardwareTable.h" />
+        <file file_name="Interface/AVX3MemoryStructures/XIUmainEnvironmentHardwareTable.h" />
+        <file file_name="Interface/AVX3MemoryStructures/XIUxiEnvironmentHardwareTable.h" />
+        <file file_name="Interface/AVX3MemoryStructures/xJUmainEnvironmentHardwareTable.h" />
+      </folder>
+    </folder>
+    <folder Name="Definitions">
+      <file file_name="Definitions/ACUacEnvironmentHardwareTable.xml" />
+      <file file_name="Definitions/ACUmainEnvironmentHardwareTable.xml" />
+      <file file_name="Definitions/BIUmainEnvironmentHardwareTable.xml" />
+      <file file_name="Definitions/CCUmainEnvironmentHardwareTable.xml" />
+      <file file_name="Definitions/CIUmainEnvironmentHardwareTable.xml" />
+      <file file_name="Definitions/EIUethEnvironmentHardwareTable.xml" />
+      <file file_name="Definitions/EIUmainEnvironmentHardwareTable.xml" />
+      <file file_name="Definitions/GPIUmainEnvironmentHardwareTable.xml" />
+      <file file_name="Definitions/HRIUmainEnvironmentHardwareTable.xml" />
+      <file file_name="Definitions/JCUmainEnvironmentHardwareTable.xml" />
+      <file file_name="Definitions/LCUmainEnvironmentHardwareTable.xml" />
+      <file file_name="Definitions/MBUmainEnvironmentHardwareTable.xml" />
+      <file file_name="Definitions/NTUmainEnvironmentHardwareTable.xml" />
+      <file file_name="Definitions/PCUbackupEnvironmentHardwareTable.xml" />
+      <file file_name="Definitions/PCUbackupV2EnvironmentHardwareTable.xml" />
+      <file file_name="Definitions/PCUmainEnvironmentHardwareTable.xml" />
+      <file file_name="Definitions/PCUmainV2EnvironmentHardwareTable.xml" />
+      <file file_name="Definitions/SDUapiEnvironmentHardwareTable.xml" />
+      <file file_name="Definitions/SDUmainEnvironmentHardwareTable.xml" />
+      <file file_name="Definitions/VCUgateEnvironmentHardwareTable.xml" />
+      <file file_name="Definitions/VCUmainEnvironmentHardwareTable.xml" />
+      <file file_name="Definitions/XIUmainEnvironmentHardwareTable.xml" />
+      <file file_name="Definitions/XIUxiEnvironmentHardwareTable.xml" />
+      <file file_name="Definitions/xJUmainEnvironmentHardwareTable.xml" />
+    </folder>
+  </project>
+  <configuration
+    Name="Project"
+    c_preprocessor_definitions="__THUMB"
+    hidden="Yes" />
+</solution>

@@ -1,0 +1,23 @@
+﻿using System.Xml.Serialization;
+
+namespace HamJet.Models.SystemModels.AVX3
+{
+    public class PropulsionController : SystemFunction
+    {
+        // The controller for a single Propulsion-Line
+        //
+
+        ////////////////////////////////////////////////////////////////////////
+        // Constructor
+        ////////////////////////////////////////////////////////////////////////
+        public PropulsionController()
+        {
+        }
+
+        ////////////////////////////////////////////////////////////////////////
+        // Exposed Data
+        ////////////////////////////////////////////////////////////////////////
+        [XmlIgnore()]
+        public PropulsionLine ParentPropulsionLine { get; set; }
+    }
+}

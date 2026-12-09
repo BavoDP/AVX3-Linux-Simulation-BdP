@@ -1,0 +1,45 @@
+## Template for MockParameters.h used by the Unit Tests for the system
+<%
+import sys
+import os
+import re
+
+doc = params['doc']
+%>\
+/// MockParameter modification and access for Node Unit Tests.
+///
+/// Automagically generated - Do not edit!
+///
+/// Generator:
+///     ${params['helpers'].standardise_gen_path(sys.argv[0])}
+/// XML Model:
+///     ${params['helpers'].standardise_gen_path(params['model'].__file__)}
+/// Generator Command Line:
+///     ${' '.join(sys.argv[1:])}
+///
+/// $generated
+///
+
+#pragma once
+
+#include "HJTypes/Types.h"
+#include "AVX3Types/Types.h"
+#include "XCTypes/Types.h"
+#include "NMEA0183Types/Types.h"
+#include "AVX3Protocol/Protocol.h"
+#include "HamRTime/Collections/ArrayWrapper.h"
+
+namespace MockParameters
+{
+
+% for parameterSet in doc.codemodel.parameterSets :
+        // ${parameterSet.nodeType}
+    % for pg in parameterSet.pgs:
+        % if pg.instance != '':
+        // ${pg.instance}
+        % endif
+        inline HamJet::Protocols::AVX3Protocol::${pg.codename} ${pg.codename}${pg.instance};
+
+    % endfor
+% endfor
+}

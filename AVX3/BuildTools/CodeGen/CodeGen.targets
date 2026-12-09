@@ -1,0 +1,92 @@
+<Project>
+	<PropertyGroup>
+		<CodeGenPython>python</CodeGenPython>
+
+		<!-- If this project has been included then we need to disable VisualStudio's "fast update check".
+			This is required because Visual Studio side-steps MSBuild and skips the build if it thinks all the inputs
+			are up to date. It doesn't consider custom targets in this check, so it must be disabled.-->
+		<DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>
+
+		<BaseProtocolPath>../../Platform/BaseProtocol</BaseProtocolPath>
+
+		<TypesGenPath>../../BuildTools/CodeGen/TypesGen</TypesGenPath>
+		<TypesGenTemplate>Templates/Types.cs.tmpl</TypesGenTemplate>
+		<TypesGenSchema>Schema/Types.xsd</TypesGenSchema>
+		<TypesGenOutDir>Source/Generated</TypesGenOutDir>
+
+		<ProtocolGenPath>../../BuildTools/CodeGen/ProtocolGen</ProtocolGenPath>
+		<ProtocolGenTemplate>$(BaseProtocolPath)/Templates/Protocol.cs.tmpl</ProtocolGenTemplate>
+		<ProtocolGenPGNTemplate>$(BaseProtocolPath)/Templates/PGN.cs.tmpl</ProtocolGenPGNTemplate>
+		<ProtocolGenSchema>Schema/Protocol.xsd</ProtocolGenSchema>
+		<ProtocolGenOutDir>Source/Generated</ProtocolGenOutDir>
+		<ProtocolGenOutFile>Protocol.cs</ProtocolGenOutFile>
+		<ProtocolGenPGNOutFile>PGN.cs</ProtocolGenPGNOutFile>
+	</PropertyGroup>
+
+	<!-- Remove generated files from SDK implicit glob - we'll add them explicitly in targets after generation -->
+	<ItemGroup>
+		<Compile Remove="$(TypesGenOutDir)/Types.cs" />
+		<Compile Remove="$(ProtocolGenOutDir)/$(ProtocolGenOutFile)" />
+		<Compile Remove="$(ProtocolGenOutDir)/$(ProtocolGenPGNOutFile)" />
+	</ItemGroup>
+
+	<Target Name="CodeGenTypes"
+			BeforeTargets="CoreCompile"
+			Condition="'@(TypesGenItem)' != ''"
+			Inputs="@(TypesGenItem);$(TypesGenPath)/$(TypesGenTemplate);$(TypesGenPath)/$(TypesGenSchema)"
+			Outputs="$(TypesGenOutDir)/Types.cs">
+
+		<PropertyGroup>
+			<!--The default is to pass no extra types args-->
+			<ExtraTypesOption/>
+			<ExtraTypesOption Condition="'%(TypesGenItem.ExtraTypesArg)' != ''">-d %(TypesGenItem.ExtraTypesArg)</ExtraTypesOption>
+		</PropertyGroup>
+
+		<MakeDir Directories="$(TypesGenOutDir)"/>
+		<Exec Command="$(CodeGenPython) $(TypesGenPath)/Source/TypesGen.py -t $(TypesGenPath)/$(TypesGenTemplate) -o $(TypesGenOutDir)/Types.cs -s $(TypesGenPath)/$(TypesGenSchema) $(ExtraTypesOption) @(TypesGenItem) " />
+		<!-- Explicitly add generated file to compilation since SDK glob runs before this target -->
+		<ItemGroup>
+			<Compile Include="$(TypesGenOutDir)/Types.cs" Condition="Exists('$(TypesGenOutDir)/Types.cs')" />
+		</ItemGroup>
+	</Target>
+
+	<Target Name="CodeGenProtocol"
+			BeforeTargets="CoreCompile"
+			Condition="'@(ProtocolGenItem)' != ''"
+			Inputs="@(ProtocolGenItem);$(ProtocolGenTemplate);$(ProtocolGenPath)/$(ProtocolGenSchema)"
+			Outputs="$(ProtocolGenOutDir)/$(ProtocolGenOutFile)">
+
+		<PropertyGroup>
+			<!--The default is to pass no extra types args-->
+			<ExtraTypesOption/>
+			<ExtraTypesOption Condition="'%(ProtocolGenItem.ExtraTypesArg)' != ''">-d %(ProtocolGenItem.ExtraTypesArg)</ExtraTypesOption>
+		</PropertyGroup>
+
+		<MakeDir Directories="$(ProtocolGenOutDir)"/>
+		<Exec Command="$(CodeGenPython) $(ProtocolGenPath)/Source/ProtocolGen.py -t $(ProtocolGenTemplate) -o $(ProtocolGenOutDir)/$(ProtocolGenOutFile) -s $(ProtocolGenPath)/$(ProtocolGenSchema) $(ExtraTypesOption) @(ProtocolGenItem) " />
+		<!-- Explicitly add generated file to compilation since SDK glob runs before this target -->
+		<ItemGroup>
+			<Compile Include="$(ProtocolGenOutDir)/$(ProtocolGenOutFile)" Condition="Exists('$(ProtocolGenOutDir)/$(ProtocolGenOutFile)')" />
+		</ItemGroup>
+	</Target>
+
+	<Target Name="CodeGenProtocolPGN"
+			BeforeTargets="CoreCompile"
+			Condition="'@(ProtocolGenItem)' != ''"
+			Inputs="@(ProtocolGenItem);$(ProtocolGenTemplate);$(ProtocolGenPath)/$(ProtocolGenSchema)"
+			Outputs="$(ProtocolGenOutDir)/$(ProtocolGenPGNOutFile)">
+
+		<PropertyGroup>
+			<!--The default is to pass no extra types args-->
+			<ExtraTypesOption/>
+			<ExtraTypesOption Condition="'%(ProtocolGenItem.ExtraTypesArg)' != ''">-d %(ProtocolGenItem.ExtraTypesArg)</ExtraTypesOption>
+		</PropertyGroup>
+
+		<MakeDir Directories="$(ProtocolGenOutDir)"/>
+		<Exec Command="$(CodeGenPython) $(ProtocolGenPath)/Source/ProtocolGen.py -t $(ProtocolGenPGNTemplate) -o $(ProtocolGenOutDir)/$(ProtocolGenPGNOutFile) -s $(ProtocolGenPath)/$(ProtocolGenSchema) $(ExtraTypesOption) @(ProtocolGenItem) " />
+		<!-- Explicitly add generated file to compilation since SDK glob runs before this target -->
+		<ItemGroup>
+			<Compile Include="$(ProtocolGenOutDir)/$(ProtocolGenPGNOutFile)" Condition="Exists('$(ProtocolGenOutDir)/$(ProtocolGenPGNOutFile)')" />
+		</ItemGroup>
+	</Target>
+</Project>

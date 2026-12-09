@@ -1,0 +1,188 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="../UtilityViews.xaml" />
+        <ResourceDictionary Source="../FieldSupportApp/FieldSupportAppStyles.xaml" />
+        <ResourceDictionary Source="../FieldSupportApp/FieldSupportAppBrushes.xaml" />
+        <ResourceDictionary Source="../FieldSupportApp/CommonViews/FieldSupportAppUtilityViews.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <DataTemplate x:Key="LineView">
+        <TextBlock Style="{StaticResource FieldSupportAppMediumBoldTextStyle}" Text="{Binding Path=Text}" />
+    </DataTemplate>
+
+    <DataTemplate x:Key="UserQuestionDialogueView">
+        <Grid Background="{StaticResource TransparentGreyOutBlackBrush}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="180" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="1"
+                        BorderBrush="{StaticResource FieldSupportPopupBorderColourBrush}"
+                        BorderThickness="0,3,0,3"
+                        Background="{StaticResource FieldSupportAppSectionColourBrush}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="30" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <ItemsControl Grid.Column="1"
+                                          ItemsSource="{Binding Path=MessageLines.Items}"
+                                          ItemTemplate="{StaticResource LineView}" />
+                        </StackPanel>
+
+                        <Grid Grid.Column="3">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="40" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="10" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="40" />
+                            </Grid.RowDefinitions>
+
+                            <ContentControl Grid.Row="1"
+                                            Content="{Binding Path=YesResponse}"
+                                            ContentTemplate="{StaticResource FieldSupportAppNormalButtonView}" />
+
+                            <ContentControl Grid.Row="3"
+                                            Content="{Binding Path=NoResponse}"
+                                            ContentTemplate="{StaticResource FieldSupportAppNormalButtonView}" />
+                        </Grid>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="UserInputDialogueView">
+        <Grid Background="{StaticResource TransparentGreyOutBlackBrush}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="220" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="1"
+                        BorderBrush="{StaticResource FieldSupportPopupBorderColourBrush}"
+                        BorderThickness="0,3,0,3"
+                        Background="{StaticResource FieldSupportAppSectionColourBrush}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="30" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <ItemsControl Grid.Column="1"
+                                          ItemsSource="{Binding Path=MessageLines.Items}"
+                                          ItemTemplate="{StaticResource LineView}" />
+                        </StackPanel>
+
+                        <Grid Grid.Column="3">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="20" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="15" />
+                                <RowDefinition Height="50" />
+                                <RowDefinition Height="20" />
+                            </Grid.RowDefinitions>
+
+                            <Border Grid.Row="1"
+                                    BorderThickness="2"
+                                    CornerRadius="3"
+                                    BorderBrush="{StaticResource FieldSupportAppTextboxBorderColourBrush}">
+                                <TextBox Text="{Binding Path=Input}"
+                                         Width="240"
+                                         Height="90"
+                                         TextWrapping="Wrap"
+                                         AcceptsReturn="True"
+                                         VerticalScrollBarVisibility="Auto"
+                                         BorderThickness="0"
+                                         Style="{StaticResource FieldSupportAppNormalUserTextInputStyle}"/>
+                            </Border>
+
+                            <StackPanel Grid.Row="3" Orientation="Horizontal">
+                                <ContentControl Width="244"
+                                                Content="{Binding Path=OKResponse}"
+                                                ContentTemplate="{StaticResource FieldSupportAppNormalButtonView}"
+                                                Visibility="{Binding Path=CancelResponse.IsVisible, Converter={StaticResource InvertedBoolToVisibilityConverter}}"/>
+
+                                <ContentControl Width="123"
+                                    Content="{Binding Path=OKResponse}"
+                                                ContentTemplate="{StaticResource FieldSupportAppNormalButtonView}"
+                                                Visibility="{Binding Path=CancelResponse.IsVisible, Converter={StaticResource BoolToVisibilityConverter}}"/>
+
+                                <ContentControl Width="123"
+                                                Content="{Binding Path=CancelResponse}"
+                                                ContentTemplate="{StaticResource FieldSupportAppNormalButtonView}"
+                                                Visibility="{Binding Path=CancelResponse.IsVisible, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                            </StackPanel>
+
+                        </Grid>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="UserConfirmationDialogueView">
+        <Grid Background="{StaticResource TransparentGreyOutBlackBrush}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="180" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="1"
+                        BorderBrush="{StaticResource FieldSupportPopupBorderColourBrush}"
+                        BorderThickness="0,3,0,3"
+                        Background="{StaticResource FieldSupportAppSectionColourBrush}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="30" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <ItemsControl Grid.Column="1"
+                                          ItemsSource="{Binding Path=MessageLines.Items}"
+                                          ItemTemplate="{StaticResource LineView}" />
+                        </StackPanel>
+
+                        <Grid Grid.Column="3">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="40" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="40" />
+                            </Grid.RowDefinitions>
+
+                            <ContentControl Grid.Row="2"
+                                            Content="{Binding Path=OKResponse}"
+                                            ContentTemplate="{StaticResource FieldSupportAppNormalButtonView}" />
+                        </Grid>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+    </DataTemplate>
+
+</ResourceDictionary>

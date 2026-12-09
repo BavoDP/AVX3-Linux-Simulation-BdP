@@ -1,0 +1,2502 @@
+<?xml version="1.0" encoding="utf-8"?>
+<dictionary xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+            xsi:schemaLocation="http://hamctl/svn/Software/Applications/BuildTools/CodeGeneration/trunk/Content/CodeGen/TypesGen/Schema/Types.xsd
+                                file:..\..\..\BuildTools\CodeGen\TypesGen\Schema\Types.xsd"
+            name="HJTypes" version="1" >
+    <!-- Enumerated Types -->
+    <enum name="Boot Message ID" datatype="u8" default="0">
+        <comment>Boot message</comment>
+        <!-- These messages only used by Bootloaders -->
+        <entry name="DEPRECATEDCommandFindNodes" value="0" comment="DEPRECATED - Uses old 48-bit GUIDs - use new 'Find Nodes' with 32-bit GUIDs instead" />
+        <entry name="DEPRECATEDResponseNode" value="1" comment="DEPRECATED - Uses old 48-bit GUIDs - use new 'Find Nodes' with 32-bit GUIDs instead" />
+        <entry name="CommandSelect" value="2" />
+        <entry name="ResponseSelected" value="3" />
+        <entry name="CommandStartWrite" value="4" />
+        <entry name="ResponseStarted" value="5" />
+        <entry name="CommandWrite" value="6" />
+        <entry name="ResponseWrittenUNUSED" value="7" />
+        <entry name="CommandGetCRC" value="8" />
+        <entry name="ResponseCRC" value="9" />
+        <entry name="CommandGo" value="10" />
+        <entry name="ResponseDone" value="11" />
+        <entry name="CommandExit" value="12" />
+        <entry name="ResponseExiting" value="13" />
+        <entry name="CommandDeselect" value="14" />
+        <entry name="ResponseDeselected" value="15" />
+        <entry name="CommandPingBoot" value="16" />
+        <entry name="ResponseBootPong" value="17" />
+        <entry name="CommandGetBootStatus" value="18" />
+        <entry name="ResponseBootStatus" value="19" />
+        <entry name="CommandFindNodes" value="20" />
+        <entry name="ResponseNodeFound" value="21" />
+        <entry name="CommandGetPackageVersion" value="26" />
+        <entry name="ResponsePackageVersion" value="27" />
+        <entry name="CommandGetAppVersion" value="28" />
+        <entry name="ResponseAppVersion" value="29" />
+        <entry name="CommandGetBootVersion" value="30" />
+        <entry name="ResponseBootVersion" value="31" />
+        <!-- Boot Messages below here are actually ignored by the Boot-Block and only used by the
+            Application. They are included as Boot Commands so that Boot-Block will forward them
+            on to sub-nodes hiding behind a network node -->
+        <entry name="CommandUnlockReset" value="32">
+            <description>Unlock the processor reset. 'Data' blob should contain the
+                4 byte unlock key.
+            </description>
+        </entry>
+        <entry name="ResponseUnlockedUNUSED" value="33" />
+        <entry name="CommandResetProcessor" value="34">
+            <description>Reset the processor. 'Data' blob should contain the
+                4 byte unlock key.
+            </description>
+        </entry>
+        <entry name="ResponseResetUNUSED" value="35" />
+    </enum>
+    <enum name="Boot Instruction Code" datatype="u8" default="No-Op">
+        <comment>Codes for special warm-reset instructions from App => Boot-Loader.
+            Format is effectively IIII~IIII
+            Where IIII = Instruction Code.
+            The NOT-check-nybble limits the number of these to a maximum of 16.
+        </comment>
+        <entry name="No-Op" value="0x0F" />
+        <entry name="Write Pin" value="0x1E" />
+    </enum>
+    <enum name="EnvironmentDescriptor" datatype="u16" default="Invalid">
+        <comment>
+            Specifies a Node F/W type AND its current H/W-S/W interface for the
+            HJ-Generic Product Family.
+            Whenever a H/W change is made that is incompatible with existing S/W a new
+            number is allocated.
+            There is no partitioning of this number space into Node types - you just
+            allocate the next available number.
+        </comment>
+        <entry name="Invalid" value="0" valid="false" comment="An invalid value" />
+        <entry name="E1_F3DiscoveryF303" value="1" />
+        <entry name="E2_F4DiscoveryF407" value="2" />
+        <entry name="E3_PLEmainF303" value="3" />
+        <entry name="E4_PLEmainF303_v1" value="4" />
+        <entry name="E5_DMIUmainF405" value="5" />
+        <entry name="E6_DMIUmainF405_v1" value="6" />
+        <entry name="E7_DMIUsecF303" value="7" />
+        <entry name="E8_DMIUsecF303_v1" value="8" />
+        <entry name="E9_PLEmainF405" value="9" />
+        <!-- NOTE: There is no 'PLEmainF405_v1' as the micro change comes with the PLE V2, and calling it 'v1' would be confusing... -->
+        <entry name="E10_PLEmainF405_v2" value="10" />
+        <entry name="E11_PLEethF469" value="11" />
+        <!-- NOTE: There is no 'PLEethF469_v1' as the micro was introduced with the PLE V2, and calling it 'v1' would be confusing... -->
+        <entry name="E12_PLEethF469_v2" value="12" />
+        <entry name="E13_ESCUmainF303" value="13" />
+        <entry name="E14_ESCUethF469" value="14" />
+        <entry name="Unknown" value="0xFFFF" inrange="false" comment="Probably unprogrammed Flash" />
+    </enum>
+    <enum name="App Type" datatype="u16" default="Invalid">
+        <comment>
+            Associates an application name with an ID for the HJ-Generic Product Family.
+            Applications are specific to a Unit Micro but can support multiple
+            EnvironmentDescriptors.
+        </comment>
+        <entry name="Invalid" value="0" valid="false" comment="An invalid value" />
+        <entry name="F3DiscoveryBootloader" value="1" />
+        <entry name="F4DiscoveryBootloader" value="2" />
+        <entry name="PLEmain Bootloader" value="3" comment="Part No. 327337 (F3) or 327339 (F4)" />
+        <entry name="PLEmain HWV" value="4" comment="Part No. 327336 (F3) or 327343 (F4)" />
+        <entry name="Propulsion Line Emulator" value="5" comment="Part No. 327338 (F3) or 327341 (F4)" />
+        <entry name="DMIUmain Bootloader" value="6" comment="Part No. 348121" />
+        <entry name="DMIUsec Bootloader" value="7" comment="Part No. 348122" />
+        <entry name="DMIU Application Firmware" value="8" comment="Part No. 348120" />
+        <entry name="PLEeth Bootloader" value="9" comment="Part No. 327340" />
+        <entry name="PLEeth HWV" value="10" comment="Part No. 327345" />
+        <entry name="PLE Ethernet Extension" value="11" comment="Part No. 327342" />
+        <entry name="DMIUmain HWV" value="12" comment="Part No. TBA" />
+        <entry name="DMIUsec HWV" value="13" comment="Part No. TBA" />
+        <entry name="ESCUControlNode" value="14" comment="Part No. TBA" />
+        <entry name="ESCUBusGuardianNode" value="15" comment="Part No. TBA" />
+        <entry name="ESCUmain HWV" value="16" comment="Part No. TBA" />
+        <entry name="ESCUeth HWV" value="17" comment="Part No. TBA" />
+        <entry name="Experiment" value="254" />
+        <entry name="Unknown" value="0xFFFF" inrange="false" comment="Probably unprogrammed Flash" />
+    </enum>
+    <enum name="Unit Type" datatype="u8" default="Invalid">
+        <comment>
+            Associates a Unit Type name with an ID for the HJ-Generic Product Family.
+        </comment>
+        <entry name="Invalid" value="0" valid="false" comment="An invalid value" />
+        <entry name="PLE" value="1" />
+        <entry name="DMIU" value="2" />
+        <entry name="ESCU" value="3" />
+        <entry name="Unknown" value="0xFF" inrange="false" comment="Probably unprogrammed Flash" />
+    </enum>
+    <enum name="Version Stage" datatype="u4" default="0">
+        <comment>
+            Version Stages.
+        </comment>
+        <entry name="Release" value="0" abbreviation="" comment = "Release - Final Release and stable (never changes). Preferred deployment to customers." />
+        <entry name="ReleaseCandidate" value="1" abbreviation="-RC" comment = "Release Candidate - Intended Release and quite stable. Allows bug-fixes but doesn't allow additional features or changes to the interface. Permitted but not recommended deployment to customers." />
+        <entry name="Beta" value="2" abbreviation="-BETA" comment = "Beta - Frozen and somewhat stable. Allows bug-fixes but doesn't allow additional features or changes to the interface. Permitted but not recommended deployment to customers" />
+        <entry name="InDevelopment" value="3" abbreviation="-DEV" comment = "In Development - Most volatile and unstable. Allows any change to occur. Must not be deployed to external customers." />
+    </enum>
+    <enum name="Diagnostic Code" datatype="u16" default="Invalid">
+        <comment>Diagnostic Code - Identifies a diagnostic entry. Analogous to SPN (Suspect
+            Parameter Number) in SAE-J1939.</comment>
+        <entry name="None" value="0"/>
+        <!-- HJ COMMON Section (0x0001 [1]) !-->
+        <entry name="HJ First SPN" value="1"/>
+
+        <!-- External Electrical System Source Section (0xB000 [45056])
+             Note that some systems may use this range for other purposes, but not if they want to
+             retrieve External Electrical System Source diagnostics ! -->
+        <entry name="First Electrical System Diagnostic Code" value="0xB000"/>
+        <entry name="Last Electrical System Diagnostic Code" value="0xB0FF"/>
+
+        <!-- More to come... -->
+        <entry name="Invalid" value="0xFFFF" valid="false"/>
+    </enum>
+    <enum name="Failure Code" datatype="u4" default="Not Available">
+        <comment>
+            Error Code - Identifies the status of a diagnostic entry. Analogous to FMI
+            (Failure Mode Indicator) in SAE-J1939.
+        </comment>
+        <entry name="No Failure" />
+        <entry name="Failure" />
+        <entry name="Above High Threshold Failure" />
+        <entry name="Below Low Threshold Failure" />
+        <entry name="Lost Functionality Failure" />
+        <entry name="Lost Redundancy Failure" />
+        <entry name="Never Redundant Failure" />
+        <entry name="Never Functional Failure" />
+        <!-- More to come... -->
+        <entry name="Not Available" value="15" />
+    </enum>
+
+    <enum name="Directory ID" datatype="u4" default="0">
+        <comment>
+            Non-volatile file-system directory names. This is the base type that all specific
+            systems should emulate to define their specific list of directories.
+        </comment>
+        <entry name="Root" value="0"/>
+        <entry name="Last" value="15"/>
+    </enum>
+
+    <enum name="Reset Type" datatype="u8" default="Invalid">
+        <comment>Types of processor resets that can occur.</comment>
+        <entry name="Unknown" value="0" comment="Cause of Reset could not be determined" />
+        <entry name="Normal" comment="Started up normally from cold" />
+        <entry name="Watchdog" comment="The watchdog fired" />
+        <entry name="Brownout" comment="The power browned out" />
+        <entry name="SoftwareReset" comment="Software forced a reset" />
+        <entry name="LowPowerManagement" comment="Entering a Low-Power Mode (e.g. Standby; Stop) triggered a reset" />
+        <entry name="ResetPin" comment="The RESET pin of the device triggered a reset" />
+        <entry name="OverTemperature" comment="The device reset was triggered by an on-chip temperature sensor" />
+        <entry name="ToBoot" value="16" comment="Cause a Software Reset with a longer than normal boot time-out. '16' makes '@' when added to 0x30." />
+        <entry name="HardFault" value="17" comment="First uP Exception reset - start at 0x11 ('A' when added to 0x30)" />
+        <entry name="MemManageFault" comment="Access Violation error - may be Data or Instruction" />
+        <entry name="BusFault" comment="Bus error - may be due to Instruction Fetch, Vector Table Load, or Data Access" />
+        <entry name="UsageFault" comment="Undefined Instruction error" />
+        <entry name="SoftwareInterrupt" />
+        <entry name="NonMaskableInterrupt" />
+        <entry name="ProgramAbort" value="32" comment="The application aborted abnormally - i.e. due to a failed Trace::Assert(). '32' makes 'P' when added to 0x30." />
+        <entry name="Invalid" value="255" valid="false" />
+    </enum>
+    <enum name="Product Family" datatype="u8" default="Invalid">
+        <comment>
+            Defines a group of products such as a Control System.
+            Used to indicate how to interpret other Identity elements (such as
+            HWDescriptor and ApplicationID).
+        </comment>
+        <entry name="Invalid" value="0" comment="An invalid value" valid="false"/>
+        <entry name="blueArrow" />
+        <entry name="bA2" />
+        <entry name="AVX3" />
+        <entry name="HJGeneric" value="254" />
+        <entry name="Unknown" value="255" comment="Probably un-programmed Flash" />
+    </enum>
+    <enum name="uP Type" datatype="u8" default="Invalid">
+        <comment>
+            Describes the type of target processor.
+            Used to check software compatibility with the actual platform.
+        </comment>
+        <entry name="Invalid" value="0" comment="An invalid value" valid="false"/>
+        <entry name="STM32F10x" />
+        <entry name="STM32F2xx" />
+        <entry name="OMAP3" />
+        <entry name="imx6" />
+        <entry name="STM32F3xx" value="0x3F" />
+        <entry name="STM32F4xx" value="0x4F" />
+        <entry name="Unknown" value="0xFF" comment="Probably un-programmed Flash" />
+    </enum>
+    <enum name="Label Type" datatype="u8" default="Invalid">
+        <entry name="Invalid" value="0" valid="false"/>
+        <entry name="Identity Unit Part Number"/>
+        <entry name="Identity Unit Serial Number"/>
+        <entry name="Identity Unit Revision"/>
+        <entry name="Identity Sub-Assembly Part Number"/>
+        <entry name="Identity Sub-Assembly Serial Number"/>
+        <entry name="Identity Sub-Assembly Revision"/>
+    </enum>
+    <enum name="Unit Maturity" datatype="u8" default="Invalid">
+        <comment>
+            Defines the 'maturity' of a produced Unit.
+            Used to indicate if a Unit is OK to go on a real live vessel and actively
+            participate in vessel control.
+            Values were chosen so that 'OK' is around mid-range, and are designed as [nybble][~nybble].
+            This may or may not prove to be a useful convention to continue with. Feel free to abandon it if it becomes a pain.
+        </comment>
+        <entry name="Invalid" value="0" valid="false"/>
+        <entry name="Virgin" value="0x0F"/>
+        <entry name="ReturnedFromField" value="0x69"/>
+        <entry name="FieldReady" value="0x87" comment="Good to go out in the big wide world!."/>
+        <entry name="Unknown" value="0xFF" comment="Probably unprogrammed Flash"/>
+    </enum>
+    <enum name="Button State" datatype="u3"  default="Is Not Fitted">
+        <comment>State of a button</comment>
+        <entry name="Is Unknown" value="0" />
+        <entry name="Is Up" />
+        <entry name="Is Pressed" />
+        <entry name="Is Held" />
+        <entry name="Is Stuck" valid="false" />
+        <entry name="Is Not Fitted" value="7" />
+    </enum>
+    <enum name="Button Event" datatype="u3" default="Invalid">
+        <comment>Event caused by interpretation of received ButtonStates</comment>
+        <entry name="None" value="0" comment="The Button state did not change since last time" />
+        <entry name="Pressed" comment="The Button state just changed to Is Pressed"/>
+        <entry name="Held" comment="The Button state just changed to Is Held" />
+        <entry name="Stuck" comment="The Button state just changed to Is Stuck" />
+        <entry name="Short Press" comment="The Button state just changed to Is Up from Is Pressed" />
+        <entry name="Long Press" comment="The Button state just changed to Is Up from Is Held" />
+        <entry name="Unstuck" comment="The Button state just changed to Is Up from Is Stuck" />
+        <entry name="Invalid" comment="The Button state just changed to NotFitted" valid="false"/>
+    </enum>
+    <enum name="Language Code" datatype="u7" default="0">
+        <comment>
+            The language used when displaying information to the user.
+        </comment>
+        <entry name="English" value="0" />
+    </enum>
+    <enum name="Vessel Image" datatype="u6" default="Unknown">
+        <entry name="Generic Flat Bow" abbreviation=" Flat Bow"/>
+        <entry name="Generic Pointy Bow" abbreviation="Pointy Bow"/>
+        <entry name="Unknown" value="0x3F" valid="true" />
+    </enum>
+    <enum name="LED State" datatype="u1" default="0" >
+        <comment>State of an LED</comment>
+        <entry name="Off" value="0" />
+        <entry name="On" />
+    </enum>
+    <enum name="Switch State" datatype="u2" default="Invalid">
+        <comment>State of a basic switch</comment>
+        <entry name="Invalid" value="0" valid="false" />
+        <entry name="Open" />
+        <entry name="Closed" />
+        <entry name="Not Fitted" inrange="false"/>
+    </enum>
+    <enum name="Relay Function" datatype="u4" default="Not Fitted">
+        <!-- NOTE: Post-Edison this enum has been deprecated and replaced with a new 8-bit 'Output Function' enum -->
+        <comment>The PCU system shall allow each Aux. relay and Throttle Idle Switch to enable different functions.</comment>
+        <entry name="Output 24V" value="0" comment="Relay switch can be set to closed to enable a 24V 100mA power supply for engine related features."/>
+        <entry name="Trim Tab Park" comment="Relay switch can be set to indicate when the trim tabs should be parked." />
+        <entry name="Engine Ignition" comment="Relay switch can be set to supply (or remove) power from the Engine Ignition"/>
+        <entry name="Engine Start" comment="Relay switch can be set to start the Engine"/>
+        <entry name="Propulsion Line Fault" comment="Relay switch can be set to indicate when the propulsion line has a fault."/>
+        <entry name="System Fault" comment="Relay switch can be set to indicate when the AVX System has a fault."/>
+        <entry name="Jet Fault" comment="Relay switch can be set to indicate when the Jet Control Unit has a fault." />
+        <entry name="Run Lubrication Pump" comment="Relay switch can be set to run a lubrication pump."/>
+        <entry name="Local Control" comment="Relay switch can be set to indicate when the PCU is in Local Control Mode." />
+        <entry name="Start Interlock" comment="Relay switch can be set to indicate when the Start interlock is active." />
+        <entry name="Idle Switch" comment="Relay switch can be set to indicate when the throttle lever is at idle."/>
+        <entry name="High Throttle Switch" comment="Relay switch can be set to indicate when the throttle demand has exceeded a configurable threshold."/>
+        <entry name="Bow Thruster Enable" comment="The Aux. Relay switch can be set to enable bow thruster activation."/>
+        <!-- NOTE: NOT 0xF as it should be!!! But we can't change it now!!! Actual value is 13 (0xD). FFS. -->
+        <entry name="Not Fitted" inrange="false"/>
+        <entry name="Backup Or Local Control" comment="Relay switch can be set to indicate when the PCU is in Backup or Local Control Mode."/>
+    </enum>
+    <enum name="Output Function" datatype="u8" default="Not Fitted">
+        <comment>
+            Generalised Output Functions. Each Function may be assigned to none, one, or multiple Output(s).
+            Which Outputs and Functions are available depends on the Node App and the Hardware it is running on.
+        </comment>
+        <entry name="Always Active" value="0" comment="On some Outputs will enable a 24V 100mA power supply for engine related features."/>
+        <entry name="Trim Tab Park" comment="Indicate when the trim tabs should be parked." />
+        <entry name="Engine Ignition" comment="Supply (or remove) power from the Engine Ignition"/>
+        <entry name="Engine Start" comment="Start the Engine"/>
+        <entry name="Propulsion-Line Fault" comment="Indicate when there is a Fault with Propulsion-Line Control."/>
+        <entry name="System Fault" comment="Indicate when the AVX System has a fault."/>
+        <entry name="Jet Fault" comment="Indicate when there is a Fault with Jet Control." />
+        <entry name="Run Lubrication Pump" comment="Run a lubrication pump when the Jet Shaft is expected to be spinning."/>
+        <entry name="Propulsion-Line In Local Control" comment="Indicate when the Propulsion-Line is in Local Control Mode." />
+        <entry name="Engine Start Interlock" comment="Indicate when the Start interlock is active." />
+        <entry name="Idle Switch" comment="Indicate when the throttle lever is at idle."/>
+        <entry name="High Throttle Switch" comment="Indicate when the throttle demand has exceeded a configurable threshold."/>
+        <entry name="Bow Thruster Enable" comment="Enable bow thruster activation."/>
+        <entry name="Drive Gearbox Solenoid" comment="Drive the Gearbox's Drive Solenoid" />
+        <entry name="Neutral Gearbox Solenoid" comment="Drive the Gearbox's Neutral Solenoid"/>
+        <entry name="Backflush Gearbox Solenoid" comment="Drive the Gearbox's Backflush Solenoid"/>
+        <entry name="Increment Throttle" comment="Inc/Dec Throttle Increment Output"/>
+        <entry name="Decrement Throttle" comment="Inc/Dec Throttle Decrement Output"/>
+        <entry name="Throttle Select" comment="Primary/Secondary Throttle Select Output. Active means Primary."/>
+        <entry name="Propulsion-Line In Backup Control" comment="Indicate when the Propulsion-Line is in Backup Control Mode."/>
+        <entry name="Propulsion-Line In Backup Or Local Control" comment="Indicate when the Propulsion-Line is in Backup or Local Control Mode."/>
+        <entry name="Engine Running" comment="Indicate when the engine is in Running State."/>
+        <entry name="Auxiliary Clutch Engage" comment="Drive the Engage solenoid for the Auxiliary Clutch" />
+        <entry name="Auxiliary Clutch Disengage" comment="Drive the Disengage solenoid for the Auxiliary Clutch" />
+        <!-- JETfighter Functions -->
+        <entry name="FiFi Available" comment="JETfighter is available for fire fighting." />
+        <entry name="FiFi Active" comment="JETfighter is active." />
+        <entry name="FiFi Pump Station Active" comment="JETfighter is active in pump station mode." />
+        <entry name="FiFi Priming" comment="JETfighter is activated and priming." />
+        <entry name="FFS Pump Clutch Interlock" comment="An interlock from JETfighter to the Fire-Fighting System pump clutch to control clutch engagement." />
+        <entry name="High Ratio Gearbox" comment="JETfighter is requesting the high gearbox ratio. This signal is required for Shared engine configurations which use a fire fighting gearbox ratio." />
+        <entry name="Low Ratio Gearbox" comment="JETfighter is requesting the low gearbox ratio. This signal is required for Shared engine configurations which use a fire fighting gearbox ratio." />
+        <entry name="High Ratio Gearbox Feedback Mirror" comment="This signal is a mirror of the High Ratio Gearbox Feedback signal input." />
+        <!-- Shaft-Brake Functions -->
+        <entry name="Drive Shaft Brake" comment="Drive the Shaft Brake's Engagement" />
+        <!-- MORE JETfighter Functions -->
+        <entry name="FiFi Activated" comment="JETfighter is activated (Priming or Active)." />
+        <entry name="FFS Pump Clutch Alarm" comment="The Fire-Fighting System pump clutch alarm is present. The fire pump clutch is erroneously engaged when not requested." />
+
+        <!-- NOTE: MUST exist and MUST be 0xFF! See: HLDM:1171 -->
+        <entry name="Not Fitted" value="0xFF"/>
+    </enum>
+    <enum name="Input Function" datatype="u8" default="Not Fitted">
+        <comment>
+            Generalised Input Functions. Each Function is assignable to a single Input, or none.
+            Which Inputs and Functions are available depends on the Node App and the Hardware it is running on.
+        </comment>
+        <entry name="Gearbox Shift Inhibit 1" comment="When active, will inhibit Gearbox Shifts"/>
+        <entry name="Gearbox Shift Inhibit 2" comment="A second Function with identical behaviour to Gearbox Shift Inhibit 1"/>
+        <entry name="Drive Gearbox Feedback" comment="Whether the Gearbox has engaged Drive"/>
+        <entry name="Neutral Gearbox Feedback" comment="Whether the Gearbox has engaged Neutral"/>
+        <entry name="Backflush Gearbox Feedback" comment="Whether the Gearbox has engaged Backflush"/>
+        <entry name="Auxiliary Clutch Feedback" comment="Whether the Gearbox has engaged the Auxiliary Clutch" />
+        <entry name="Auxiliary Clutch Engage Inhibit" comment="When active, will inhibit Auxiliary Clutch Engagement" />
+        <!-- JETfighter Functions -->
+        <entry name="FFS System Ready" comment="The fire fighting system is primed and ready for fire fighting." />
+        <entry name="FFS Pump Clutch Engaged" comment="The fire pump clutch is engaged." />
+        <entry name="FiFi Pump Station Request" comment="JETfighter pump station mode request. Only used by fire fighting systems which require pump station mode." />
+        <entry name="FiFi Request" comment="The fire fighting system is requesting JETfighter active mode. This is used for systems with no FFCU." />
+        <entry name="FFS System Fault" comment="The fire fighting system has a fault which renders the system inoperable." />
+        <entry name="High Ratio Gearbox Feedback" comment="Feedback from the gearbox that the high gearbox ratio is engaged. This signal is required for Shared engine configurations which use a fire fighting gearbox ratio." />
+        <!-- Shaft-Brake Functions -->
+        <entry name="Shaft Brake Engaged" comment="Whether the Shaft Brake has engaged"/>
+        <entry name="Shaft Brake Failed" comment="Whether the shaft Brake has Failed"/>
+        <entry name="Shaft Brake Inhibit" comment="When active, will inhibit Shaft Brake"/>
+        <!-- MORE JETfighter Functions -->
+        <entry name="FFS System Allowed" comment="The fire fighting system allows fire fighting." />
+
+        <!-- NOTE: MUST exist and MUST be 0xFF! See: HLDM:1171 -->
+        <entry name="Not Fitted" value="0xFF"/>
+    </enum>
+    <enum name="Analog Output Function" datatype="u8" default="Not Fitted">
+        <comment>
+            Generalised Analog Output Functions. Each Function may be assigned to none, one, or multiple Analog Output(s).
+            Which Outputs and Functions are available depends on the Node App and the Hardware it is running on.
+        </comment>
+        <!-- PENDING: FiFi: FOR FUTURE USE!!! -->
+
+        <!-- NOTE: MUST exist and MUST be 0xFF! See: HLDM:1171 -->
+        <entry name="Not Fitted" value="0xFF"/>
+    </enum>
+    <enum name="Analog Input Function" datatype="u8" default="Not Fitted">
+        <comment>
+            Generalised Analog Input Functions. Each Function is assignable to a single Analog Input, or none.
+            Which Inputs and Functions are available depends on the Node App and the Hardware it is running on.
+        </comment>
+        <entry name="Pump Station Throttle Demand" comment="The Throttle Demand supplied by the external FFS when in JETfighter Pump Station Mode." />
+
+        <!-- NOTE: MUST exist and MUST be 0xFF! See: HLDM:1171 -->
+        <entry name="Not Fitted" value="0xFF"/>
+    </enum>
+
+    <enum name="Discrete" datatype="u2" default="Error">
+        <comment>
+            A discrete value. Discrete values are used to represent parameters that may
+            be in error or may not be installed, and to represent commands that may be omitted.
+        </comment>
+        <entry name="Off" comment="Disabled/Off/Passive/Unavailable/Disengaged" value="0"/>
+        <entry name="On" comment="Enabled/On/Active/Available/Engaged"/>
+        <entry name="Error" comment="Error indicator" valid="false"/>
+        <entry name="Not Fitted" comment="Not able to be read/set, not installed, or not relevant" inrange="false"/>
+    </enum>
+    <enum name="Throttle Surface" datatype="u2" default="Invalid">
+        <entry name="Invalid" value="0" valid="false"/>
+        <entry name="Primary" />
+        <entry name="Secondary" />
+        <entry name="Increment Decrement" />
+    </enum>
+    <enum name="Throttle Type" datatype="u4" default="Invalid">
+        <entry name="Invalid" value="0" valid="false"/>
+        <entry name="Unset" inrange="false"/>
+        <entry name="Voltage"/>
+        <entry name="Current"/>
+        <entry name="Frequency"/>
+        <entry name="PWM"/>
+        <entry name="Not Fitted" value="0x0F" inrange="false"/>
+    </enum>
+    <enum name="Analog IO Type" datatype="u4" default="Not Fitted">
+        <entry name="Voltage"/>
+        <entry name="Current"/>
+        <entry name="Frequency"/>
+        <entry name="PWM"/>
+        <entry name="Not Fitted" value="0x0F" inrange="false"/>
+    </enum>
+    <enum name="Hydraulic Power Detection Method" datatype="u3" default="Invalid">
+        <comment>
+            The method used to detect whether the propulsion-line has hydraulic power.
+        </comment>
+        <entry name="Invalid" value="0" valid="false"/>
+        <entry name="Gearbox Feedback" />
+        <entry name="Jet Shaft RPM Input" />
+        <entry name="Engine Running Input" />
+        <entry name="Engine RPM Input" />
+        <entry name="Hydraulic Pressure Input" />
+        <entry name="Not Fitted" value="7" inrange="false"/>
+    </enum>
+    <enum name="Thrust Detection Method" datatype="u3" default="Invalid">
+        <comment>
+            The method used to detect whether the propulsion-line has thrust.
+        </comment>
+        <entry name="Invalid" value="0" valid="false"/>
+        <entry name="Gearbox Feedback" />
+        <entry name="Jet Shaft RPM Input" />
+        <entry name="Engine Running Input" />
+        <entry name="Engine RPM Input" />
+        <entry name="Not Fitted" value="7" inrange="false"/>
+    </enum>
+    <enum name="External Protocol Type" datatype="u7" default="Invalid">
+        <comment>
+            Types of protocol used to communicate with external systems such
+            as Integrated Bridge Systems.
+        </comment>
+        <entry name="Invalid" value="0" valid="false"/>
+        <entry name="HJXCP" value="1" />
+    </enum>
+    <enum name="Autopilot Input Type" datatype="u2" default="Invalid">
+        <entry name="Invalid" value="0" valid="false"/>
+        <entry name="BangBang" />
+        <entry name="Analog" />
+        <entry name="Not Fitted" value="3" inrange="false"/>
+    </enum>
+    <enum name="DEPRECATED Autopilot Feedback Type" datatype="u2" default="Invalid">
+        <entry name="Invalid" value="0" valid="false"/>
+        <entry name="Voltage" />
+        <entry name="Frequency" />
+        <entry name="Not Fitted" value="3" inrange="false"/>
+    </enum>
+    <enum name="Autopilot Feedback Type" datatype="u4" default="Invalid">
+        <entry name="Invalid" value="0" valid="false"/>
+        <entry name="Voltage" />
+        <entry name="Frequency" />
+        <entry name="PWM" />
+        <entry name="Current" />
+        <entry name="Not Fitted" value="0xF" inrange="false"/>
+    </enum>
+    <enum name="Analog Output Source" datatype="u4" default="Invalid">
+        <entry name="Invalid" value="0" valid="false"/>
+        <entry name="Steering Feedback" />
+        <entry name="Remote Steering Input" />
+        <entry name="Not Fitted" value="0xF" inrange="false"/>
+    </enum>
+    <enum name="Autopilot State" datatype="u2" default="Error">
+        <entry name="No Request" value="0" />
+        <entry name="Error" valid="false"/>
+        <entry name="Engaged" />
+        <entry name="Disengaged" />
+    </enum>
+    <enum name="Gearbox State" datatype="u3" default="Unknown">
+        <!-- PENDING BstJ BK - WHY should abbreviations only be one character? -->
+        <comment>State of a Gearbox. Abbreviations should be one character only.</comment>
+        <entry name="Unknown" value="0" abbreviation="U"/>
+        <entry name="Backflush" abbreviation="B"/>
+        <entry name="Neutral" abbreviation="N"/>
+        <entry name="Drive" abbreviation="D"/>
+        <entry name="Auto-Neutral" abbreviation="Nauto"/>
+        <entry name="Auto-Drive" abbreviation="Dauto"/>
+        <!-- We have ONE spare slot left here!!! PENDING BstJ BK - Reserved for FiFi "Drive 2" -->
+        <entry name="Not Fitted" value="7" abbreviation="-" inrange="false"/>
+    </enum>
+    <enum name="Gearbox Output Type" datatype="u2" default="Not Fitted">
+        <comment>
+            The method for controlling the connected gearbox.
+        </comment>
+        <entry name="One Solenoid" description="Drive only" comment="Drive and neutral gears only, controlled by a single drive solenoid" />
+        <entry name="Two Solenoid" description="Drive and Backflush" comment="Drive, neutral, and backflush gears. One solenoid controls drive and the other controls backflush." />
+        <entry name="Three Solenoid" description="Drive, Neutral, and Backflush" comment="Drive, neutral, and backflush. One solenoid for each position." />
+        <entry name="Not Fitted" comment="No transmission" inrange="false"/>
+    </enum>
+    <enum name="Gearbox Feedback Type" datatype="u2" default="Not Fitted">
+        <comment>
+            Describes the feedback wired from the gearbox to PCU.
+        </comment>
+        <entry name="Simulated" comment="Simulates the feedback based on the demand" />
+        <entry name="One Signal" description="Neutral" comment="A single line asserted when in neutral. When 'Not in Neutral' (NiN) we are in drive or backflush" />
+        <entry name="Two Signal" description="Drive and Backflush" comment="Two lines, one asserted in drive and one in backflush." />
+        <entry name="Not Fitted" comment="Simulates the feedback based on the demand (same as Simulated)" inrange="false"/>
+    </enum>
+    <enum name="Shaft Direction" datatype="u4" default="Error">
+        <comment>Shaft Direction. Represents the direction of a shaft referenced to the waterjet.</comment>
+        <entry name="Unknown" value="0" comment="The sensor is not designed to detect shaft direction" />
+        <entry name="Reverse" value="1" comment="The shaft is spinning in reverse. The waterjet is not developing thrust." />
+        <entry name="Stopped" value="2" comment="The shaft is currently stopped. The corresponding shaft speed" />
+        <entry name="Forward" value="3" comment="The shaft is spinning in the forward direction. The waterjet may be developing thrust." />
+        <entry name="Error" value="14" comment="Error" valid="false"/>
+        <entry name="Not Fitted" value="15" comment="No sensor is fitted to this shaft" inrange="false" />
+    </enum>
+    <enum name="Inc-Dec" datatype="u2" default="Invalid">
+        <comment>A demand/output to (or feedback from) an Increment/Decrement controller.</comment>
+        <entry name="None" value="0" />
+        <entry name="Increment" />
+        <entry name="Decrement" />
+        <entry name="Invalid" valid="false" />
+    </enum>
+    <enum name="Propulsion-Line Location" datatype="u3" default="Unknown">
+        <comment>The location of the propulsion-line on the vessel. The maximum length for abbreviated Propulsion-Line Locations is 8 chars.
+            Caution: some code assumes that the valid Propulsion-Line Locations are contiguous from 0 to (Count-1)
+            in order to loop over all possible Propulsion-Lines.
+        </comment>
+        <entry name="Port Outer" value="0" abbreviation="Port Out" />
+        <entry name="Starboard Outer" abbreviation="Stbd Out" />
+        <entry name="Port Inner" abbreviation="Port In"/>
+        <entry name="Starboard Inner" abbreviation="Stbd In"/>
+        <entry name="Centre" />
+        <entry name="Centre Port" abbreviation="Ctr Port"/>
+        <entry name="Centre Starboard" abbreviation="Ctr Stbd"/>
+        <entry name="Unknown" value="7" valid="false" />
+        <entry name="Count" value="7" valid="false" />
+    </enum>
+    <enum name="Jet Role" datatype="u2" default="0">
+        <comment>Role of the waterjet. Also defines its physical configuration.</comment>
+        <entry name="Normal" value="0" comment="Normal Jet - has both steering nozzle and reverse duct." />
+        <entry name="Steering Boost" value="1" comment="Boost Jet with steering nozzle but no reverse duct." />
+        <entry name="Boost" value="2" comment="Boost Jet with neither steering nozzle or reverse duct." />
+        <entry name="Unknown" value="3" valid="false" />
+        <entry name="Count" value="3" valid="false" />
+    </enum>
+    <enum name="Control Set Location" datatype="u1" default="0">
+        <comment>Location of the control set.</comment>
+        <entry name="Console" value="0" comment="Control set is on the console." />
+        <entry name="Seat" value="1" comment="Control set is on a seat." />
+    </enum>
+    <enum name="DEPRECATED Control Set Type" datatype="u2" default="None">
+        <comment>DEPRECATED - Not to be used for new messages.
+            Type of control set.</comment>
+        <entry name="Standard" value="0" comment="Control set is Standard (Helm + Levers)." />
+        <entry name="Three Axis" value="1" comment="Control set is a ThreeAxis controller." />
+        <entry name="Targeted" value="2" comment="Control set is individual per-Propulsion-Line S/R/T." />
+        <entry name="None" value="3" valid="false" />
+    </enum>
+    <enum name="Control Set Type" datatype="u3" default="None">
+        <comment>Type of control set.</comment>
+        <entry name="Standard" value="0" comment="Control set is Standard (Helm + Levers)." />
+        <entry name="Three Axis" comment="Control set is a ThreeAxis controller." />
+        <entry name="Targeted" comment="Control set is individual per-Propulsion-Line S/R/T." />
+        <entry name="Navigation" comment="Control set uses Advanced Navigation-based Control Modes such as Heading and Velocity, etc." />
+        <entry name="Throttle" comment="Control set specifically for Throttle control (e.g. Boost Lever or Throttle portion of XCIU Standard Control)" />
+        <entry name="None" value="7" valid="false" />
+    </enum>
+    <enum name="Control Mode" datatype="u4" default="Invalid">
+        <comment>Type of control mode. The maximum length for abbreviated Control Mode is 8 chars</comment>
+        <entry name="Thrust" value="0" />
+        <entry name="Velocity" />
+        <entry name="Virtual Anchor" abbreviation="V Anchor" />
+        <entry name="Station Keeping" abbreviation="Stn Keep" />
+        <entry name="Advanced Control External" abbreviation="Adv Ext"/>
+        <entry name="Three Axis External" abbreviation="Thr Ext"/>
+        <entry name="Stabilised Helm" abbreviation="Stbl Hlm"/>
+        <entry name="Heading And Velocity" abbreviation="Hdg Vel"/>
+        <entry name="Heading And Surge Thrust" abbreviation="Hdg Srge"/>
+        <entry name="Yaw Thrust And Velocity" abbreviation="Yaw Vel"/>
+        <entry name="Number" valid="false" />
+        <entry name="Invalid" value="15" valid="false" />
+    </enum>
+    <enum name="Control Action" datatype="u2" default="Invalid">
+        <comment>Type of Control Action in each control mode</comment>
+        <entry name="Manoeuvring" value="0" />
+        <entry name="Holding" />
+        <entry name="Transiting" />
+        <entry name="Invalid" value="3" valid="false" />
+    </enum>
+    <enum name="Control Method" datatype="u2" default="Direct Surface">
+        <comment>Specifies if demands and feedback are represented as Vectored X/Y ('Thrust Vector'), or Steering, Reverse and Throttle ('Direct Surface')</comment>
+        <entry name="Direct Surface" value="0" />
+        <entry name="Thrust Vector" />
+    </enum>
+    <enum name="Setpoint Type" datatype="u4" default="None">
+        <comment>Type of set-point.</comment>
+        <entry name="Tracking" />
+        <entry name="Position And Heading"/>
+        <entry name="Mooring"/>
+        <entry name="Heading Only"/>
+        <entry name="None" value="0x0F"/>
+    </enum>
+    <enum name="Input Target" datatype="u3" default="None">
+        <comment>PropulsionLine target for a control input</comment>
+        <entry name="Centre" value="0" />
+        <entry name="Port" />
+        <entry name="Starboard" />
+        <entry name="All" />
+        <entry name="None" value="7" valid="false" />
+    </enum>
+    <enum name="Mixed Lever Orientation" datatype="u3" default="Not Fitted">
+        <comment>PropulsionLine target for a control input</comment>
+        <entry name="Throttle Right" value="0" />
+        <entry name="Throttle Left" />
+        <entry name="Throttle Outer" />
+        <entry name="Throttle Inner" />
+        <entry name="Not Fitted" value="7" valid="false" />
+    </enum>
+    <enum name="DEPRECATED Helm Type" datatype="u1" default="0">
+        <comment>The Type of a Helm control input.
+            Deprecated as it is unused in favour of inferring from the Unit Type in System Code.
+            In Field Support and Project Designer, an extended version is used to properly support
+            the extended set of Helm Types, such as Tiller and SteeringJoystick.
+        </comment>
+        <entry name="Wheel" value="0" />
+        <entry name="Joystick" />
+    </enum>
+    <enum name="Helm Type" datatype="u4" default="0">
+        <comment>The Type of a Helm control input.
+            Has a 1:1 mapping to a Helm Unit Type.
+        </comment>
+        <entry name="Wheel" value="0" comment="HWU" />
+        <entry name="Joystick" comment="HJU" />
+        <entry name="Tiller" comment="HTU"/>
+        <entry name="SteeringJoystick" comment="SJU" />
+    </enum>
+    <enum name="Control Station Name" datatype="u8" default="Unknown">
+        <comment>
+            Approved names for Control Stations for AVX3
+            Station naming rules:
+            1) Maximum length, including spaces, is 17 characters
+            2) Maximum length of single word is 8 characters
+            3) Minimum length is 1 character
+            4) Each station must have a different name
+
+            Abbreviation naming rules:
+            1) Maximum length, including spaces, is 8 characters
+            3) Minimum length is 1 character
+            4) Each station must have a different name
+        </comment>
+        <entry name="Unknown" valid="false" value="0" />
+        <entry name="Aft" />
+        <entry name="Aft Bridge" abbreviation="Aft Brdg" />
+        <entry name="Aft Cabin" abbreviation="Aft Cabn" />
+        <entry name="Aft Deck" />
+        <entry name="Aft Facing" abbreviation="Aft Face" />
+        <entry name="Aft Fly" />
+        <entry name="Aft Main" />
+        <entry name="Aft Position" abbreviation="Aft Pos" />
+        <entry name="Aft Steering" abbreviation="Aft Str" />
+        <entry name="Aft Str Pos" abbreviation="Aft SP" />
+        <entry name="Bow" />
+        <entry name="Bow Cabin" abbreviation="Bow Cabn" />
+        <entry name="Bow Deck" />
+        <entry name="Bow Position" abbreviation="Bow Pos" />
+        <entry name="Bow Steering" abbreviation="Bow Str" />
+        <entry name="Bow Str Pos" abbreviation="Bow SP" />
+        <entry name="Bridge" />
+        <entry name="Cabin" />
+        <entry name="Deck" />
+        <entry name="Fly" />
+        <entry name="Fly Bridge" abbreviation="Fly Brdg" />
+        <entry name="Fly Wing" />
+        <entry name="Fore" />
+        <entry name="Fore Cabin" abbreviation="Fore Cbn" />
+        <entry name="Fore Deck" abbreviation="Fore Dck" />
+        <entry name="Fore Fly" />
+        <entry name="Fore Str Pos" abbreviation="Fore SP" />
+        <entry name="Lower Bridge" abbreviation="Low Brdg" />
+        <entry name="Lower Cabin" abbreviation="Low Cabn" />
+        <entry name="Lower Deck" abbreviation="Low Deck" />
+        <entry name="Lower Main" abbreviation="Low Main" />
+        <entry name="Lower Str Pos" abbreviation="Low SP" />
+        <entry name="Main" />
+        <entry name="Main Cabin" abbreviation="Main Cbn" />
+        <entry name="MOB Pos" />
+        <entry name="Pilot House" abbreviation="Pilot" />
+        <entry name="Port" />
+        <entry name="Port Bridge" abbreviation="Prt Brdg" />
+        <entry name="Port Cabin" abbreviation="Prt Cabn" />
+        <entry name="Port Deck" abbreviation="Prt Deck" />
+        <entry name="Port Fly" />
+        <entry name="Port Main" abbreviation="Prt Main" />
+        <entry name="Port Str Pos" abbreviation="Port SP" />
+        <entry name="Stbd" />
+        <entry name="Stbd Bridge" abbreviation="Stb Brdg" />
+        <entry name="Stbd Cabin" abbreviation="Stb Cabn" />
+        <entry name="Stbd Deck" abbreviation="Stb Deck" />
+        <entry name="Stbd Fly" />
+        <entry name="Stbd Main" abbreviation="Stb Main" />
+        <entry name="Stbd Str Pos" abbreviation="Stbd SP" />
+        <entry name="Stern" />
+        <entry name="Stern Cabin" abbreviation="Stn Cabn" />
+        <entry name="Stern Deck" abbreviation="Stn Deck" />
+        <entry name="Upper Bridge" abbreviation="Upr Brdg" />
+        <entry name="Upper Cabin" abbreviation="Upr Cabn" />
+        <entry name="Upper Deck" abbreviation="Upr Deck" />
+        <entry name="Upper Main" abbreviation="Upr Main" />
+        <entry name="Upper Str Pos" abbreviation="Upr SP" />
+        <entry name="Wheel House" abbreviation="Whl Hous" />
+        <entry name="Wing" />
+        <entry name="JETlink" />
+        <entry name="JETlink1" />
+        <entry name="JETlink2" />
+        <entry name="JETsense" comment="Sea Machines Robotics / HJ JETsense Product."/>
+        <entry name="TF Lever" comment="Transfluid Hybrid Control Lever."/>
+        <entry name="Multiple" valid="false" value="0xFF" comment="Special value only used in Errors and Alerts." />
+    </enum>
+    <enum name="Engineering Station Role" datatype="u4" default="Unknown">
+        <comment>
+            Approved roles for Engineering Stations for AVX3
+            There can be 1 per Propulsion-Line Engineering space, plus one of each of the other Roles.
+            There are 9 roles but a maximum of 8 as it's not possible to have both Centre (1, 3, 5 jets) and Centre Port/Starboard (6 jets).
+            Follows the Control Station naming rules:
+            1) Maximum length, including spaces, is 17 characters
+            2) Maximum length of single word is 8 characters
+            3) Minimum length is 1 character
+            4) Each station must have a different name
+
+            Abbreviation naming rules:
+            1) Maximum length, including spaces, is 8 characters
+            3) Minimum length is 1 character
+            4) Each station must have a different name
+        </comment>
+        <entry name="Unknown" valid="false" value="0" />
+        <entry name="Port Outer" abbreviation="Port Out" />
+        <entry name="Starboard Outer" abbreviation="Stbd Out" />
+        <entry name="Port Inner" abbreviation="Port In"/>
+        <entry name="Starboard Inner" abbreviation="Stbd In"/>
+        <entry name="Centre" />
+        <entry name="Centre Port" abbreviation="Ctr Port"/>
+        <entry name="Centre Starboard" abbreviation="Ctr Stbd"/>
+        <entry name="Vessel" />
+    </enum>
+    <enum name="Jet Axis" datatype="u2" default="0">
+        <!-- This type was called "Control Surface" up until the 1.4 branch of HJTypes
+             when "Control Surface" was generalised and extended. This type was added
+             to maintain compatibility with released AVX3 1.2 branch Software. Although this
+             type is the same on the wire as the first two bits of Control Surface, they
+             cannot be used interchangeably as unpacking a 4 bit "Control Surface" that was
+             packed as a 2 bit "Jet Axis" will lead to 2 bits of fill (or other data) being unpacked
+             and interpreted as part of the value. -->
+        <entry name="Steering" value="0" />
+        <entry name="Reverse" value="1" />
+    </enum>
+    <enum name="Control Surface" datatype="u4" default="0">
+        <entry name="Steering" value="0" />
+        <entry name="Reverse" value="1" />
+        <entry name="Throttle" value="2" />
+        <entry name="Combined" value="3" />
+        <!--The extra 2 bits at the end have been intentionally left for future use -->
+    </enum>
+    <enum name="Control Allocation Method" datatype="u2" default="Invalid">
+        <!-- PENDING: BT - we should rename this to Yaw Allocation Method and also rename Reverse to Differential-->
+        <!-- PENDING: BT: This could be replaced with 2 bools - "Yaw Allocation With Steering" and "Yaw Allocation With Differential"
+             Or even just "Yaw Allocation With Differential" 'cos we *ALWAYS* use Steering - it's either 'Steering' or 'Both'... -->
+        <entry name="Reverse"/>
+        <entry name="Steering"/>
+        <entry name="Both"/>
+        <entry name="Invalid" value="3" valid="false"/>
+        <entry name="Count" value="3" valid="false"/>
+    </enum>
+    <enum name="Sway Allocation Method" datatype="u2" default="Invalid">
+        <!-- PENDING: BT: This could be replaced with a Discrete - "Sway Allocation With Bow Thruster"
+             'cos we *ALWAYS* use the Jets - it's either 'Jets Only' or 'Both'... -->
+        <entry name="Jet Only"/>
+        <entry name="Jet And Bow Thruster"/>
+        <entry name="Invalid" value="2" valid="false"/>
+        <entry name="Count" value="2" valid="false"/>
+        <entry name="Not Fitted" value="3" />
+    </enum>
+    <enum name="GPS Type" datatype="u4" default="Invalid">
+        <entry name="Invalid" value="0" valid="false" />
+        <entry name="VectorV104" value="1" />
+        <entry name="VShip" value="2" />
+        <entry name="VectorV200" value="3" />
+        <entry name="VectorV123" value="4" />
+        <entry name="Generic" value="5" />
+    </enum>
+    <enum name="Position Fix Status" datatype="u4" default="Error">
+        <comment>
+            Defines the fix that the GNSS System has obtained.
+            Note that Unknown is valid here: with a missing or poorly configured GPS
+            the Fix Status really can be Unknown through no fault of our System,
+            therefore we do not wish to raise Source Faults on it.
+        </comment>
+        <entry name="No Fix" value="0" />
+        <entry name="Fix 2D" value="1" />
+        <entry name="Fix 2D Differential" value="2" />
+        <entry name="Fix 3D" value="3" />
+        <entry name="Fix 3D Differential" value="4" />
+        <entry name="Unknown" value="0xD" valid="true"/>
+        <entry name="Error" value="0xE" valid="false" />
+        <entry name="NotFitted" value="0xF" inrange="false" />
+    </enum>
+    <enum name="Heading Mode" datatype="u4" default="Error">
+        <entry name="Gyro" value="0" />
+        <entry name="GPS" value="1" />
+        <entry name="Unknown" value="0xD" valid="false"/>
+        <entry name="Error" value="0xE" valid="false" />
+        <entry name="Not Fitted" value="0xF" inrange="false" />
+    </enum>
+    <enum name="Vessel Axis" datatype="u3" default="Invalid">
+        <comment>
+            Defines movements around or along three perpendicular axes of the Vessel according
+            to the "Ship Motions", which are defined by the "Six degrees of freedom (6DoF)" -
+            which refer to the freedom of movement of a rigid body in three-dimensional space.
+            Specifically, the body is free to change position as forward/backward translation
+            along the longitudinal axis (surge), left/right translation along the lateral axis
+            (sway), and up/down translation along the vertical axis (heave); combined with
+            changes in orientation through rotation about the longitudinal axis
+            (roll), rotation about the lateral axis (pitch), and rotation about the vertical
+            axis (yaw).</comment>
+        <entry name="Surge" />
+        <entry name="Sway" />
+        <entry name="Heave" />
+        <entry name="Roll" />
+        <entry name="Pitch" />
+        <entry name="Yaw" />
+        <entry name="Count" value="6" valid="false"/>
+        <entry name="Invalid" value="6" valid="false"/>
+    </enum>
+    <enum name="Three-Axis Input" datatype="u8" default="0">
+        <entry name="Surge"/>
+        <entry name="Sway"/>
+        <entry name="Yaw" />
+    </enum>
+    <enum name="Signal Type" datatype="u4" default="Invalid">
+        <comment>
+            See specification BA2-0058 "AVX Jet Sensor Requirements Spec.xls".
+        </comment>
+        <entry name="Resistance, High"/>
+        <entry name="Resistance, Very Low"/>
+        <entry name="Ratio"/>
+        <entry name="Voltage"/>
+        <entry name="Current"/>
+        <entry name="Switch, Normally Open"/>
+        <entry name="Switch, Normally Closed"/>
+        <entry name="HJ 3-Pole Shaft Encoder"/>
+        <entry name="Invalid" valid="false"/>
+        <entry name="NotFitted" inrange="false"/>
+        <entry name="TTL Switch, Normally High"/>
+        <entry name="TTL Switch, Normally Low"/>
+    </enum>
+    <enum name="Illumination Step" datatype="u4" default="Invalid">
+        <entry name="Off" value="0" />
+        <entry name="Minimum" />
+        <entry name="Dark" />
+        <entry name="Dim" />
+        <entry name="Normal" />
+        <entry name="Bright" />
+        <entry name="Maximum" />
+        <entry name="Unbalanced" />
+        <entry name="Count" valid="false"/>
+        <entry name="Invalid" valid="false"/>
+        <entry name="Not Fitted" value="0xF" valid="false"/>
+    </enum>
+    <enum name="Duplex Mode" datatype="u2" default="Invalid">
+        <entry name="Half" value="0" />
+        <entry name="Full" />
+        <entry name="Invalid" valid="false"/>
+        <entry name="Not Fitted"/>
+    </enum>
+    <enum name="Ethernet Speed" datatype="u3" default="Invalid">
+        <entry name="Speed 10M" value="0" />
+        <entry name="Speed 100M" />
+        <entry name="Invalid" valid="false"/>
+        <entry name="Not Fitted" value="0x7"/>
+    </enum>
+    <enum name="Gearbox Feedback Source" datatype="u4" default="Invalid">
+        <entry name="Drive"/>
+        <entry name="Neutral"/>
+        <entry name="Backflush"/>
+        <entry name="Invalid" value="0x6" valid="false"/>
+        <entry name="Not Fitted" value="0x7" />
+    </enum>
+    <!-- PENDING: Generic Status is now ONLY used in the AVX3 Parameter Backup Status message
+                  and I don't think it's quite the right type for that. Consider replacing this
+                  with something more tailored to that use case.
+                  (we can do that without causing any compatibility issues as CAP hasn't been released)
+    -->
+    <enum name="Generic Status" datatype="u3" default="Invalid">
+        <entry name="Offline" value="0" />
+        <entry name="Pending Online" />
+        <entry name="Online" />
+        <entry name="Pending Offline" />
+        <entry name="Fault" />
+        <entry name="In Local" />
+        <entry name="Invalid" value="0x6" valid="false"/>
+        <entry name="Not Fitted" value="0x7" />
+    </enum>
+    <enum name="Operational Status" datatype="u4" default="Invalid">
+        <entry name="Offline" value="0" />
+        <entry name="Pending Online" />
+        <entry name="Online" />
+        <entry name="Pending Offline" />
+        <entry name="Invalid" value="0xE" valid="false"/>
+        <entry name="Not Fitted" value="0xF" />
+    </enum>
+    <enum name="Electric Machine Mode" datatype="u3" default="Unknown">
+        <!-- Note that ALL values are valid. It's possible that the Electric Machine
+           Mode is actually Unknown, without it being a Source Functionality Fault.
+           DanfossECSTypes::PropulsionMode::Unknown is valid. -->
+        <entry name="Unknown"/>
+        <entry name="Off"/>
+        <entry name="RPM"/>
+        <entry name="Power"/>
+        <entry name="Torque"/>
+        <entry name="Not Fitted" value="7"/>
+    </enum>
+    <enum name="Vessel Propulsion Type" datatype="u4" default="Invalid">
+        <entry name="Internal Combustion"/>
+        <entry name="Parallel Hybrid"/>
+        <entry name="Series Hybrid"/>
+        <entry name="Electric"/>
+        <entry name="External Hybrid"/>
+        <entry name="Invalid" value="0xF" valid="false"/>
+    </enum>
+    <enum name="Electrical System Interface Type" datatype="u4" default="Error">
+        <entry name="Danfoss Editron Control System" />
+        <entry name="XCP" />
+        <entry name="XCP Flag Based" />
+        <entry name="HJ ECS" />
+        <entry name="Error" value="0xE" valid="false" />
+        <entry name="Not Fitted" value="0xF" />
+    </enum>
+    <enum name="Energy Storage System Interface Type" datatype="u4" default="Error">
+        <entry name="Corvus" />
+        <entry name="XCP" />
+        <entry name="Error" value="0xE" valid="false" />
+        <entry name="Not Fitted" value="0xF" />
+    </enum>
+    <enum name="Electrical System Model Type" datatype="u3" default="Not Fitted">
+        <comment>Model type for Diagnostic retrieval purposes. XCP not included as that uses a different model for diagnostics.</comment>
+        <entry name="Danfoss ECS" />
+        <entry name="Corvus ESS" />
+        <entry name="Not Fitted" value="0x7" />
+    </enum>
+    <enum name="Charge Controller Interface Type" datatype="u4" default="Error">
+        <entry name="In-Tech CCL" />
+        <entry name="Error" value="0xE" valid="false" />
+        <entry name="Not Fitted" value="0xF" />
+    </enum>
+    <enum name="Electrical System Function" datatype="u3" default="Invalid">
+        <comment>A top level system function in an Electrical System Model</comment>
+        <entry name="Invalid" value="0x0" valid="false"/>
+        <entry name="Electric Propulsion-Line"/>
+        <entry name="Battery String Group"/>
+        <entry name="DC House Load"/>
+        <entry name="AC House Load"/>
+        <entry name="Genset"/>
+        <entry name="None" value="0xF"/>
+    </enum>
+    <enum name="Electrical System Component" datatype="u5" default="Invalid">
+        <comment>A component of an Electrical System. Note that some components are supersets of other components</comment>
+        <entry name="Invalid" value="0x0" valid="false"/>
+        <entry name="Electrical System"/>
+        <entry name="Electrical System Interface"/>
+        <entry name="Electrical Control System"/>
+        <entry name="Electric Propulsion-Line"/>
+        <entry name="Propulsion Inverter"/>
+        <entry name="Energy Storage System"/>
+        <entry name="Battery String Group" comment="A Battery String Group consists of a Battery Converter and an Array of Battery Strings"/>
+        <entry name="Battery Converter"/>
+        <entry name="Battery String Array" comment="One or more Battery Strings connected to a common bus"/>
+        <entry name="Battery String"/>
+        <entry name="DC House Load"/>
+        <entry name="DC House Load Converter"/>
+        <entry name="AC House Load"/>
+        <entry name="AC House Load Inverter"/>
+        <entry name="Genset"/>
+        <entry name="Genset Inverter"/>
+        <entry name="Battery Stack" comment="The physical layout of Battery Modules, independent to the electrical String layout" />
+        <entry name="Shore Charging System" comment="May contain multiple Inlets connected to the same Energy Storage System"/>
+        <entry name="Shore Charging Inlet" comment="An individual Inlet, and associated Charge Controller, contactors, etc"/>
+        <entry name="Electric Machine" />
+        <entry name="None" value="0x1F"/>
+    </enum>
+    <enum name="Battery Connection Mode" datatype="u3" default="Unknown">
+        <entry name="Unknown" value="0"/>
+        <entry name="Discharge"/>
+        <entry name="Charge"/>
+        <entry name="Not Fitted" value="0x7"/>
+    </enum>
+    <enum name="Parameter Instance" datatype="u6" default="None">
+        <entry name="None" value="0"/>
+        <entry name="Steering"/>
+        <entry name="Reverse"/>
+
+        <entry name="YawUsingSteeringSwayUsingJetOnly"/>
+        <entry name="YawUsingDifferentialSwayUsingJetOnly"/>
+        <entry name="YawUsingDifferentialAndSteeringSwayUsingJetOnly"/>
+        <entry name="YawUsingSteeringSwayUsingJetAndBowThruster"/>
+        <entry name="YawUsingDifferentialSwayUsingJetAndBowThruster"/>
+        <entry name="YawUsingDifferentialAndSteeringSwayUsingJetAndBowThruster"/>
+        <entry name="Surge"/>
+        <entry name="Sway"/>
+        <entry name="Yaw"/>
+        <entry name="Primary"/>
+        <entry name="Secondary"/>
+        <entry name="Generation"/>
+        <entry name="All-Speed Boost"/>
+        <entry name="High-Speed Boost"/>
+    </enum>
+    <enum name="Electrical System Scope" datatype="u4" default="Unknown">
+        <entry name="Vessel" value="0"/>
+        <entry name="Port"/>
+        <entry name="Starboard" abbreviation="Stbd"/>
+        <entry name="Port Outer" abbreviation="Port Out" />
+        <entry name="Starboard Outer" abbreviation="Stbd Out" />
+        <entry name="Port Inner" abbreviation="Port In"/>
+        <entry name="Starboard Inner" abbreviation="Stbd In"/>
+        <entry name="Centre" />
+        <entry name="Centre Port" abbreviation="Ctr Port"/>
+        <entry name="Centre Starboard" abbreviation="Ctr Stbd"/>
+        <entry name="Count" value="10" valid="false" />
+        <entry name="None" value="0xE"/>
+        <entry name="Unknown" value="0xF" valid="false"/>
+    </enum>
+    <enum name="Energy Storage System Status" datatype="u4" default="Unknown">
+        <comment>
+            Charge / discharge status for an energy storage or battery system.
+        </comment>
+        <entry name="Unknown" comment="The energy storage system status is unknown" valid="false"/>
+        <entry name="Disconnected" comment="The energy storage system is not connected to the system"/>
+        <entry name="Discharging" comment="The energy storage system is discharging"/>
+        <entry name="Vessel Charging" comment="The energy storage system is charging from a vessel based power supply"/>
+        <entry name="Shore Charging" comment="The energy storage system is charging from a shore based power supply"/>
+        <entry name="Not Fitted" value="0xF" comment="An energy storage system is not installed"/>
+    </enum>
+    <enum name="Electric Machine Coupling" datatype="u4" default="Not Fitted">
+        <entry name="Direct" description="Directly coupled to the Jet Shaft"/>
+        <entry name="Auxiliary Clutch" description="Coupled to the Main Gearbox via an Auxiliary Clutch (possibly with its own ratio)"/>
+        <entry name="Gearbox" description="Coupled via the Main Gearbox"/>
+        <!-- Plenty of space remaining as a few more are anticipated: -->
+        <entry name="Not Fitted" value="0xF"/>
+    </enum>
+    <enum name="Shore Charging Inlet Status Flag ID" datatype="u4" default="Comms Fault">
+        <comment>
+            Status flags representing the status of a shore charging inlet Plug and Lock.
+            The actual Charging State is reflected in the Shore Charging Charge State enum.
+            Each entry corresponds to a bit position in a 12-bit Flags collection (determined by the type of the field in AVX3Protocol).
+            No bits being set at all represents NotFitted.
+            These flags are selected so that they can be sensibly aggregated by a simple bit-field union across multiple inlets,
+            so Plug Not Present and Plug Locked may both be true simultaneously, despite it not being possible for a single inlet
+            to have both flags set at the same time.
+        </comment>
+        <entry name="Plug Not Present" comment="No plug is connected to the inlet"/>
+        <entry name="Plug Connected" comment="A plug is connected to the inlet"/>
+        <entry name="Plug Lock In Progress" comment="The lock is either Moving (locking OR unlocking) or Unclear"/>
+        <entry name="Plug Locked" comment="The lock is engaged"/>
+        <entry name="Comms Fault" comment="No/missing data from the charge controller"/>
+        <entry name="Plug Fault" comment="A plug or the inlet is defective" />
+        <entry name="Lock Fault" comment="The lock is defective" />
+        <entry name="Plug Unknown" comment="The charge controller is reporting Unknown (or equivalent) for the plug"/>
+        <entry name="Lock Unknown" comment="The charge controller is reporting Unknown (or equivalent) for the lock"/>
+        <!-- 3 reserved values left available for extension. -->
+    </enum>
+    <enum name="Shore Charging Charge State" datatype="u4" default="Not Fitted">
+        <comment>
+            The charging state of a shore charging inlet.
+            Designed to be convertible to the XCTypes enum of the same name, most values are numerically identical,
+            although there are some extensions that aren't currently present in XCTypes.
+        </comment>
+        <entry name="Idle Pre-Charge">
+            <description>
+                Inlet is awaiting permission to connect the plug, but there is no fault.
+            </description>
+        </entry>
+        <entry name="Signal To Connect Plug">
+            <description>
+                The permission to charge is given, but the plug is not yet connected.
+            </description>
+        </entry>
+        <entry name="Connected With Permission To Charge">
+            <description>
+                Plug is connected and permission to charge is given. Initiating charging sequence.
+                The plug is in the process of locking.
+            </description>
+        </entry>
+        <entry name="Connected Awaiting Permission To Charge" >
+            <description>
+                Plug is connected, unlocked, and permission to charge has not been given.
+                Charging has not occurred since the plug was connected.
+            </description>
+        </entry>
+        <entry name="Locked And Start Charging">
+            <description>
+                Plug is locked and Charging sequence begins.
+            </description>
+        </entry>
+        <entry name="Locked And Charging" />
+        <entry name="Locked And Charging Complete" >
+            <description>
+                Charging has completed as the battery is full.
+                The charge stop sequence is in progress.
+                The plug will either be locked or in the process of unlocking.
+            </description>
+        </entry>
+        <entry name="Locked And Stop Charging">
+            <description>
+                Charging has stopped because of a fault or charging permission was revoked.
+                The charge stop sequence is in progress.
+                The plug will either be locked or in the process of unlocking.
+            </description>
+        </entry>
+        <entry name="Signal To Remove Plug And Charging Complete">
+            <description>
+                Plug is connected and unlocked. Charging has completed.
+            </description>
+        </entry>
+        <entry name="Signal To Remove Plug And Charging Stopped">
+            <description>
+                Plug is connected and unlocked. Charging has stopped due to permission being revoked or a fault.
+            </description>
+        </entry>
+        <entry name="Charging Fault" />
+        <entry name="Idle Post-Charge">
+            <description>
+                Plug has been disconnected, after Charging has Completed (hit SOC target) or Stopped (shut down before hitting SOC target).
+                The controller remains in this state, and will not re-start charging, until charge permission is revoked or a Reset is commanded.
+            </description>
+        </entry>
+        <entry name="Error" value="0xE" valid="false" />
+        <entry name="Not Fitted" value="0xF" valid="true" />
+    </enum>
+    <enum name="Monitored Status" datatype="u2" default="OK">
+        <!-- Reserve Value 0b00 for future use, as 0b11 could be the result of a 1-fill.
+             Instead, use 0b11 to represent both OK and Not Fitted.
+             Take care to explicitly initialise to OK rather than {} in C++ or new() in C#,
+             as those will initialise to 0. -->
+        <entry name="Warning" value="1"/>
+        <entry name="Alarm" value="2" />
+        <entry name="OK" value="3" comment="May also represent Not Fitted"/>
+    </enum>
+    <enum name="Battery Charge Level" datatype="u3" default="Unknown">
+        <entry name="Full"/>
+        <entry name="High"/>
+        <entry name="Medium"/>
+        <entry name="Low"/>
+        <entry name="Flat"/>
+        <entry name="Unknown" value="0xF" valid="false"/>
+    </enum>
+    <enum name="Bow Thruster State" datatype="u4" default="Unknown">
+        <comment>State of a single Bow Thruster.</comment>
+        <entry name="Unknown" value="0" valid="false"/>
+        <entry name="Fault" description="Bow Thruster is in a Fault condition and cannot be used."/>
+        <entry name="Available" description="Bow Thruster is ready to be activated."/>
+        <entry name="Deploying" description="Bow Thruster is currently deploying."/>
+        <entry name="Active" description="Bow Thruster is deployed and available for thrusting."/>
+        <entry name="Recovering" description="Bow Thruster is temporarily unavailable for internal reasons (e.g. Change of direction)."/>
+        <!-- This one needs to be regarded as different to the above - The Display needs to be able to distinguish them... -->
+        <entry name="Continuous-Use Recovery" description="Bow Thruster is temporarily unavailable due to overuse." />
+        <!-- Leaving space remaining for more (although none are currently anticipated) -->
+        <entry name="Not Fitted" value="0xF"/>
+    </enum>
+    <enum name="JETfighter State" datatype="u4" default="Unknown">
+        <comment>State of the FFS Interface for a single Propulsion-Line.</comment>
+        <entry name="Unknown" value="0" valid="false"/>
+        <entry name="Unavailable" description="JETfighter is NOT available. The FFS cannot be activated."/>
+        <entry name="Available" description="JETfighter is available for fire fighting."/>
+        <entry name="Priming" description="The FFS has been Activated and is priming."/>
+        <entry name="Active" description="JETfighter Active. The FFS is actively engaged in a Shared or Non-Shared Mode."/>
+        <entry name="Pump Station Mode" description="The FFS is engaged in Pump Station Mode."/>
+        <entry name="Throttle Shutdown" description="The FFS has been disengaged and the Propulsion-Line set to Throttle Shutdown (forced to Idle)."/>
+        <!-- Leaving space remaining for more (although none are currently anticipated) -->
+        <entry name="Not Fitted" value="0xF"/>
+    </enum>
+    <enum name="JETfighter Request Denied Reason" datatype="u4" default="None">
+        <comment>Enum of reasons that request to enter JETfighter is denied.</comment>
+        <entry name="None" value="0"/>
+        <entry name="Not Supported Operating Position" value="1"/>
+        <entry name="Throttle Too High" value="2"/>
+        <entry name="Gearbox Engaged" value="3"/>
+        <entry name="Three Axis In Control" value="4"/>
+        <entry name="Other Criteria Not Met" value="5"/>
+        <entry name="Error" value="0xF" valid="false" />
+    </enum>
+    <enum name="Direct Propulsion Control Priority" datatype="u2" default="None">
+        <comment>Value used for defining the Priority level for Direct Propulsion Control.
+                 Designed for easy use with Flags.</comment>
+        <entry name="One" value="0"/>
+        <entry name="Two"/>
+        <entry name="Three"/>
+        <entry name="None"/>
+    </enum>
+    <enum name="Triggering Type" datatype="u2" default="Invalid">
+        <entry name="Edge Triggered" />
+        <entry name="Level Triggered" />
+        <entry name="Invalid" value="3" valid="false" />
+    </enum>
+    <enum name="Shaft Brake Configuration" datatype="u3" default="Not Fitted">
+        <entry name="Manual" />
+        <entry name="Auto" />
+        <entry name="Emergency Disengage" />
+        <entry name="Not Fitted" value="0x7" />
+    </enum>
+    <enum name="Shaft Brake Status" datatype="u3" default="Not Fitted">
+        <entry name="Active" />
+        <entry name="Inhibited" />
+        <entry name="Failed" />
+        <entry name="Inactive" />
+        <entry name="Error" value="0x6" />
+        <entry name="Not Fitted" value="0x7" />
+    </enum>
+    <enum name="Pre-Charging State" datatype="u2" default="0">
+        <entry name="Off" />
+        <entry name="In Progress" />
+        <entry name="Done" />
+    </enum>
+
+    <!-- Numeric Types
+         The Convention here is to name types based on the Range multiplier in relation to the base type
+                  1000000 Tremendously High
+                   100000 Extremely High
+                    10000 Super High
+                     1000 Ultra High
+                      100 Very High
+                       10 High
+                        1 Base
+                      0.1 Low
+                     0.01 Very Low
+                    0.001 Ultra Low
+                   0.0001 Super Low
+                  0.00001 Extremely Low
+                 0.000001 Tremendously Low
+    -->
+    <type name="GUID32" datatype="u32" range="1 to 4294967294" default="Invalid">
+        <!-- It is not necessarily Invalid to have a GUID of "None", for example in a Node Record.
+             To check for an actual usable GUID, IsInRange() should be used instead of IsValid(). -->
+        <entry name="None" value="0" valid="true"/>
+        <entry name="Invalid" value="0xFFFFFFFF" valid="false"/>
+    </type>
+    <type name="GUID28" datatype="u28" range="1 to 268435454" default="Invalid">
+        <!-- It is not necessarily Invalid to have a GUID of "None", for example in a Node Record.
+             To check for an actual usable GUID, IsInRange() should be used instead of IsValid(). -->
+        <entry name="None" value="0" valid="true"/>
+        <entry name="Invalid" value="0xFFFFFFF" valid="false"/>
+    </type>
+    <type name="Key32" datatype="u32" range="1 to 4294967295" default="None">
+        <entry name="None" value="0" valid="false"/>
+    </type>
+    <type name="Node Number" datatype="u4" range="0 to 14" default="Invalid">
+        <entry name="Invalid" value="0xF" valid="false"/>
+    </type>
+    <type name="Field Value" datatype="u17" range="0 to 65535" resolution="1" default="Error">
+        <comment>Field Value from 0 to 65535 with single resolution</comment>
+        <entry name="Not Fitted" value="0x1FFFF" />
+        <entry name="Error" value="0x1FFFE" valid="false"/>
+        <entry name="Out Of Range" value="0x1FFFD"  valid="false"/>
+        <entry name="Out Of Range High" value="0x1FFFC" valid="false"/>
+        <entry name="Out Of Range Low" value="0x1FFFB" valid="false"/>
+        <entry name="Invalid Calibration" value="0x1FFFA" valid="false"/>
+    </type>
+    <!-- Should really be called "RPM, Unipolar, Shortish" -->
+    <type name="RPM" datatype="u13" resolution="1" units="RPM" range="+0 to +8100" default="Error">
+        <comment>Revolutions Per Minute from 0 to 8100 with single resolution</comment>
+        <entry name="Not Fitted" value="0x1FFF" />
+        <entry name="Error" value="0x1FFE" valid="false"/>
+        <entry name="Out Of Range" value="0x1FFD" valid="false"/>
+        <entry name="Out Of Range High" value="0x1FFC" valid="false"/>
+        <entry name="Out Of Range Low" value="0x1FFB" valid="false"/>
+        <entry name="Invalid Calibration" value="0x1FFA" valid="false"/>
+        <entry name="Stopped" value="0x1FF9">
+            <description>
+                The unit is stopped.  Used for signals that may have a
+                stopped/running signal but no absolute RPM.
+            </description>
+        </entry>
+        <entry name="Running" value="0x1FF8">
+            <description>
+                The unit is running/spinning.  Used for signals that may have a
+                stopped/running signal but no absolute RPM.
+            </description>
+        </entry>
+        <entry name="Unknown" value="0x1FF7" valid="false"/>
+    </type>
+    <!-- Should really be called "RPM, Bipolar, Shortish" -->
+    <type name="RPM, Bipolar" datatype="i14" resolution="1" units="RPM" range="-8100 to +8100" default="Error">
+        <comment>Revolutions Per Minute from -8100 to 8100 with single resolution</comment>
+        <entry name="Not Fitted" value="0x1FFF" />
+        <entry name="Error" value="0x1FFE" valid="false"/>
+        <entry name="Out Of Range" value="0x1FFD" valid="false"/>
+        <entry name="Out Of Range High" value="0x1FFC" valid="false"/>
+        <entry name="Out Of Range Low" value="0x1FFB" valid="false"/>
+        <entry name="Invalid Calibration" value="0x1FFA" valid="false"/>
+        <entry name="Stopped" value="0x1FF9">
+            <description>
+                The unit is stopped.  Used for signals that may have a
+                stopped/running signal but no absolute RPM.
+            </description>
+        </entry>
+        <entry name="Running" value="0x1FF8">
+            <description>
+                The unit is running/spinning.  Used for signals that may have a
+                stopped/running signal but no absolute RPM.
+            </description>
+        </entry>
+        <entry name="Unknown" value="0x1FF7" valid="false"/>
+    </type>
+    <type name="RPM, Unipolar, Coarse" datatype="u12" resolution="2" units="RPM" range="0 to +4050" default="Error">
+        <comment>Revolutions Per Minute from 0 to 8100 with 2 RPM resolution</comment>
+        <entry name="Not Fitted" value="0xFFF" />
+        <entry name="Error" value="0xFFE" valid="false"/>
+    </type>
+    <type name="RPM, Bipolar, Coarse" datatype="i13" resolution="2" units="RPM" range="-4050 to +4050" default="Error">
+        <comment>Revolutions Per Minute from -8100 to 8100 with 2 RPM resolution</comment>
+        <entry name="Not Fitted" value="0xFFF" />
+        <entry name="Error" value="0xFFE" valid="false"/>
+    </type>
+    <!--<type name="Temperature" datatype="u16" units="°C" unitsASCII=" C" prefixSpaceToUnits="false" range="0 to 65500" >
+        <description>Temperature from 0 to 655.00 degrees-Celsius with centi-degrees resolution.</description>
+        <entry name="Not Fitted" value="0xFFFF" />
+        <entry name="Error" value="0xFFFE"/>
+    </type>-->
+    <type name="Temperature, Bipolar" datatype="i16" resolution="0.01" units="°C" unitsASCII=" C" prefixSpaceToUnits="false" range="-32700 to 32700" default="Error">
+        <comment>Temperature from -327.0 to 327.0 degrees-Celsius with centi-degrees resolution.</comment>
+        <entry name="Not Fitted" value="0x7FFF"/>
+        <entry name="Error" value="0x7FFE" valid="false"/>
+    </type>
+    <type name="Temperature, Bipolar, Shortish" datatype="i9" resolution="1" units="°C" unitsASCII=" C" prefixSpaceToUnits="false" range="-256 to +250" default="Error">
+        <comment>Temperature from -256 to 250 degrees-Celsius with single degree-Celsius resolution</comment>
+        <entry name="Not Fitted" value="0x0FF"/>
+        <entry name="Error" value="0x0FE" valid="false"/>
+        <entry name="OK" value="0x0FD"/>
+        <entry name="Out Of Limit" value="0x0FC"/>
+    </type>
+    <type name="Temperature, Bipolar, Short" datatype="i8" resolution="1" units="°C" unitsASCII=" C" prefixSpaceToUnits="false" range="-128 to +120" default="Error">
+        <comment>Temperature from -128 to 120 degrees-Celsius with single degree-Celsius resolution</comment>
+        <entry name="Not Fitted" value="0x7F"/>
+        <entry name="Error" value="0x7E" valid="false"/>
+        <entry name="OK" value="0x7D"/>
+        <entry name="Out Of Limit" value="0x7C"/>
+    </type>
+    <!-- This is the base type for Torque - not currently used, but here for reference to create the other Torque types
+    <type name="Torque" datatype="u16" resolution="1" units="N m" range="0 to 65000" default="Error">
+       <comment>Torque from 0 to 65000 N m (65 kN m) with 1 N m resolution.</comment>
+       <entry name="Not Fitted" value="0xFFFF"/>
+       <entry name="Error" value="0xFFFE" valid="false"/>
+     </type>-->
+    <type name="Torque, Bipolar" datatype="i16" resolution="1" units="N m" range="-32500 to 32500" default="Error">
+        <comment>
+            Power from -32500 to 32500 Newton-metres (+/-32.5kN m) with 1N m resolution.
+        </comment>
+        <entry name="Not Fitted" value="0x7FFF"/>
+        <entry name="Error" value="0x7FFE" valid="false"/>
+    </type>
+    <type name="Torque, Tremendously High, Longer" datatype="u48" resolution="0.001" units="N m" range="0 to 280000000000000" default="Error" safe="true">
+        <comment>Torque from 0 to 280,000,000,000  Newton-metres with 1 mN m resolution.</comment>
+        <entry name="Not Fitted" value="0xFFFFFFFFFFFF"/>
+        <entry name="Error" value="0xFFFFFFFFFFFE" valid="false"/>
+    </type>
+    <type name="Voltage, Low, Shortish" datatype="u9" resolution="0.01" units="V" range="0 to 500" default="Error" safe="true">
+        <comment>Voltage from 0 to 5 V with deci-V resolution</comment>
+        <entry name="Not Fitted" value="0x1FF"/>
+        <entry name="Error" value="0x1FE" valid="false"/>
+    </type>
+    <type name="Voltage" datatype="u16" resolution="0.001" units="V" range="0 to 65500" default="Error">
+        <comment>Voltage from 0 to 65.5 V with milli-V resolution</comment>
+        <entry name="Not Fitted" value="0xFFFF"/>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+        <entry name="Floating" value="0xFFFD" valid="true"/>
+        <entry name="Mid Range" value="0xFFFC" valid="true" comment="Special-use value that was added for #6298; but then not required." />
+    </type>
+    <type name="Voltage, Bipolar" datatype="i16" resolution="0.001" units="V" range="-32700 to +32700" default="Error">
+        <comment>Bipolar voltage from -32.7 V to 32.7 V with milli-V resolution</comment>
+        <entry name="Not Fitted" value="0x7FFF"/>
+        <entry name="Error" value="0x7FFE" valid="false"/>
+        <entry name="Floating" value="0x7FFD" valid="true"/>
+        <entry name="Mid Range" value="0x7FFC" valid="true" comment="Special-use value that was added for #6298; but then not required." />
+    </type>
+    <type name="Voltage, Bipolar, Long" datatype="i32" resolution="0.000001" units="V" range="-2000000000 to +2000000000" default="Error">
+        <comment>
+            Bipolar voltage from -2000.0 V to 2000 V with micro-V resolution.
+            Generally intended for internal use more than on-the-wire and designed to span all potential uses of Voltage.
+        </comment>
+        <entry name="Not Fitted" value="0x7FFFFFFF"/>
+        <entry name="Error" value="0x7FFFFFFE" valid="false"/>
+        <entry name="Floating" value="0x7FFFFFFD" valid="true"/>
+    </type>
+    <type name="Voltage, Very High" datatype="u16" resolution="0.1" units="V" range="0 to 65500" default="Error">
+        <comment>Voltage from 0 to 6,550 V with 0.1 V resolution</comment>
+        <entry name="Not Fitted" value="0xFFFF"/>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+        <entry name="Floating" value="0xFFFD" valid="true"/>
+    </type>
+    <!-- This is a currently unused prototype base type for a Voltage Slew Rate, intended to help explain the design and naming.
+         Design: Given a tick rate of 100ms, the Slew Rate resolution being 10x coarser than the target type has numerical advantages.
+         A calculated change-per-tick in the target type will have an exactly matching resolution.
+         This means all In-Range values will result in smooth and unique slews with respect to the target type (no stepping or aliasing).
+         Because the minimum is BaseT{ 1 }, it is also guaranteed that all In-Range values can never result in a rounded-down change-per-tick of 0.
+         Without these guarantees it is still possible to have a working implementation, but it will require:
+             * extra checks and/or
+             * a higher resolution internal target type and/or
+             * conceding some loss of resolution when slewing and/or
+             * spending more bits on the type than are actually usable
+         These design concerns should be kept in mind when using, defining, or changing the usage of a Slew Rate type.
+
+         Naming: It's helpful for any Slew Rate type to "inherit" the naming of the target type.
+         Otherwise, we'd create scenarios where "Voltage Slew Rate" was best used with "Voltage Very High",
+         and "Voltage" would instead match with a "Voltage Slew Rate, Extremely Low".
+         Keeping the same width means that the range is likely going to be overkill, so "Short" variants are usually going to be more useful.
+         This bends the naming rules a little, as Short conventionally sacrifices resolution rather than range.
+         This may cause naming issues when deriving a Slew Rate type from a type that is already Short/Long.
+         However, this avoids the first use case needing to be "Voltage, Very High, Slew Rate, Very Low, Short".
+    <type name="Voltage Slew Rate" datatype="u16" resolution="0.01" units="V/s" range="1 to 65500" safe="true" default="Error">
+        <comment>
+            Voltage Slew Rate from 0.01 to 655 V/s with deci-V resolution.
+            Designed to interoperate nicely with Voltage at a 100ms tick rate.
+        </comment>
+        <entry name="None" value="0" comment="Numerically, a slew rate of 0 means the value can never move at all. This needs special treatment in code, so has been assigned an OOR value."/>
+        <entry name="Not Fitted" value="0xFFFF"/>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+    </type> -->
+    <type name="Voltage Slew Rate, Very High, Short" datatype="u8" resolution="1" units="V/s" range="1 to 250" safe="true" default="Error">
+        <comment>
+            Voltage Slew Rate from 1 to 250 V/s with 1 V/s resolution.
+            Designed to interoperate nicely with Voltage, Very High at a 100ms tick rate.
+        </comment>
+        <entry name="None" value="0" comment="Numerically, a slew rate of 0 means the value can never move at all. This needs special treatment in code, so has been assigned an OOR value."/>
+        <entry name="Not Fitted" value="0xFF"/>
+        <entry name="Error" value="0xFE" valid="false"/>
+    </type>
+    <!--<type name="Percentage" datatype="u16" range="0 to +60000" resolution="0.005" units="%" prefixSpaceToUnits="false" default="Error">
+      <comment>Percentage from 0 to 300 % with 5-milli-% resolution.</comment>
+      <entry name="Not Fitted" value="0x7FFF" />
+      <entry name="Error" value="0x7FFE" valid="false"/>
+      <entry name="Unknown" value="0x7FFD" valid="false"/>
+    </type>-->
+    <type name="Percentage, Unipolar" datatype="u15" range="0 to +20000" resolution="0.005" units="%" prefixSpaceToUnits="false" safe="true" default="Error">
+        <comment>Percentage from 0 to 100 % with 5-milli-% resolution. Replaces, yet is bit compatible with, the now deprecated Demand type.</comment>
+        <entry name="Not Fitted" value="0x7FFF" />
+        <entry name="Error" value="0x7FFE" valid="false"/>
+        <entry name="Unknown" value="0x7FFD" valid="false"/>
+    </type>
+    <type name="Percentage, Bipolar" datatype="i16" range="-20000 to +20000" resolution="0.005" units="%" prefixSpaceToUnits="false" default="Error">
+        <comment>Percentage from -100 to 100 % with 5-milli-% resolution. Replaces, yet is bit compatible with, the now deprecated Demand, Bipolar type.</comment>
+        <entry name="Not Fitted" value="0x7FFF" />
+        <entry name="Error" value="0x7FFE" valid="false"/>
+        <entry name="Unknown" value="0x7FFD" valid="false"/>
+    </type>
+    <type name="Percentage, Low, Short" datatype="u8" range="0 to +250" resolution="0.1" units="%" prefixSpaceToUnits="false" default="Error">
+        <comment>Percentage from 0 to 25.0 percent with centi-percent resolution</comment>
+        <entry name="Not Fitted" value="0xFF" />
+        <entry name="Error" value="0xFE"  valid="false"/>
+        <entry name="Unknown" value="0xFD"  valid="false"/>
+    </type>
+    <type name="Percentage, Low, Shorter" datatype="u6" range="0 to +60" resolution="1" units="%" prefixSpaceToUnits="false" default="Error">
+        <comment>Percentage from 0 to 60 percent with single percent resolution</comment>
+        <entry name="Not Fitted" value="0x3F" />
+        <entry name="Error" value="0x3E"  valid="false"/>
+        <entry name="Unknown" value="0x3D"  valid="false"/>
+    </type>
+    <type name="Percentage, Shorter" datatype="u7" resolution="1" units="%" range="0 to +100" prefixSpaceToUnits="false" default="Error">
+        <comment>Percentage from 0 to 100 percent with single percent resolution</comment>
+        <entry name="Not Fitted" value="0x7F"/>
+        <entry name="Error" value="0x7E" valid="false"/>
+        <entry name="Unknown" value="0x7D"  valid="false"/>
+    </type>
+    <type name="Percentage, Short" datatype="u8" resolution="1" units="%" range="0 to +100" prefixSpaceToUnits="false" default="Error">
+        <comment>Percentage from 0 to 100 percent with single percent resolution</comment>
+        <entry name="Not Fitted" value="0xFF"/>
+        <entry name="Error" value="0xFE" valid="false"/>
+        <entry name="OK" value="0xFD" />
+        <entry name="Out Of Limit" value="0xFC"/>
+    </type>
+    <type name="Percentage, Short, Bipolar" datatype="i8" resolution="1" units="%" range="-100 to +100" prefixSpaceToUnits="false" default="Error">
+        <comment>Percentage from -100 to 100 percent with single percent resolution</comment>
+        <entry name="Not Fitted" value="0x7F"/>
+        <entry name="Error" value="0x7E" valid="false"/>
+    </type>
+    <type name="Percentage, Short, Fine" datatype="u8" range="0 to +200" resolution="0.5" units="%" prefixSpaceToUnits="false" safe="true" default="Error">
+        <comment>Percentage from 0 to 100 % with 0.5% resolution.</comment>
+        <entry name="Not Fitted" value="0xFF"/>
+        <entry name="Error" value="0xFE" valid="false"/>
+        <entry name="Unknown" value="0xFD" valid="false"/>
+    </type>
+    <type name="Percentage, Shortish" datatype="u10" resolution="0.1" units="%" range="0 to 1000" prefixSpaceToUnits="false" default="Error">
+        <comment>Percentage from 0 to 100 percent with 1/10th of a percent resolution</comment>
+        <entry name="Not Fitted" value="0x3FF"/>
+        <entry name="Error" value="0x3FE" valid="false"/>
+    </type>
+    <type name="Percentage, Shortishisher" datatype="u11" resolution="0.05" units="%" range="0 to 2000" prefixSpaceToUnits="false" default="Error">
+        <comment>Percentage from 0 to 100 percent with 0.05% resolution</comment>
+        <entry name="Not Fitted" value="0x7FF"/>
+        <entry name="Error" value="0x7FE" valid="false"/>
+    </type>
+    <type name="Percentage, Shortishish" datatype="u12" resolution="0.025" units="%" range="0 to 4000" prefixSpaceToUnits="false" default="Error">
+        <comment>Percentage from 0 to 100 percent with 25-milli-% (1/40th) resolution</comment>
+        <entry name="Not Fitted" value="0xFFF"/>
+        <entry name="Error" value="0xFFE" valid="false"/>
+    </type>
+    <type name="Percentage, Bipolar, Shortish" datatype="i12" range="-2000 to 2000" nominalRange="-2000 to 2000" resolution="0.05" units="%" prefixSpaceToUnits="false" default="Error">
+        <comment>Percentage from -100 to 100 percent with 0.05 percent resolution</comment>
+        <entry name="Not Fitted" value="0x7FF"/>
+        <entry name="Error" value="0x7FE" valid="false"/>
+        <entry name="Unknown" value="0x7FD" valid="false"/>
+    </type>
+    <type name="Ratio" datatype="u16" range="0 to +50000" resolution="0.00002" default="Error">
+        <comment>Ratio from 0 to 1 with 20-micro resolution</comment>
+        <entry name="Not Fitted" value="0xFFFF" />
+        <entry name="Error" value="0xFFFE"  valid="false"/>
+        <entry name="Reference Missing" value="0xFFFD" />
+        <entry name="Reference Low" value="0xFFFC" />
+        <entry name="Reference High" value="0xFFFB" />
+    </type>
+    <type name="Ratio, High, Short" datatype="u8" range="0 to +200" resolution="0.05" default="Error">
+        <comment>Ratio from 0 to 10 with 0.05 resolution</comment>
+        <entry name="Not Fitted" value="0xFF" />
+        <entry name="Error" value="0xFE"  valid="false"/>
+    </type>
+    <type name="Ratio, High" datatype="u16" range="0 to +65000" resolution="0.001" default="Error">
+        <comment>Ratio from 0 to 65.000 with 0.001 resolution</comment>
+        <entry name="Not Fitted" value="0xFFFF" />
+        <entry name="Error" value="0xFFFE"  valid="false"/>
+    </type>
+    <type name="Ratio, Very High, Bipolar, Shortish" datatype="i12" resolution="0.1" range="-2000 to +2000" default="Error">
+        <comment>Ratio from -200.0 to +200.0 with 0.1 resolution.</comment>
+        <entry name="Not Fitted" value="0x7FF"/>
+        <entry name="Error" value="0x7FE" valid="false"/>
+    </type>
+    <type name="Ratio, Ultra High, Bipolar" datatype="i16" resolution="0.1" range="-30000 to +30000" default="Error" safe="true">
+        <comment>Ratio from -3000.0 to +3000.0 with 0.1 resolution.</comment>
+        <entry name="Not Fitted" value="0x7FFF" />
+        <entry name="Error" value="0x7FFE"  valid="false"/>
+    </type>
+    <type name="Resistance" datatype="u16" range="0 to +65500" resolution="1" units="Ω" unitsASCII="Ohm" default="Error">
+        <comment>Resistance from 0 to 65500  (65.5 kΩ) with Ω resolution</comment>
+        <entry name="Not Fitted" value="0xFFFF" />
+        <entry name="Error" value="0xFFFE" valid="false"/>
+        <entry name="Futile" value="0xFFFD" valid="false"/>
+    </type>
+    <type name="Resistance, High" datatype="u16" range="0 to +65500" resolution="10" units="Ohm" default="Error">
+        <comment>Resistance from 0 to 655000 ohm (655 kilo-ohm) with deca-ohm resolution</comment>
+        <entry name="Not Fitted" value="0xFFFF" />
+        <entry name="Error" value="0xFFFE"  valid="false"/>
+    </type>
+    <type name="Resistance, Very Low" datatype="u16" range="0 to +65500" resolution="0.01" units="Ohm" default="Error">
+        <comment>Resistance from 0 to 655.00 ohm with centi-ohm resolution</comment>
+        <entry name="Not Fitted" value="0xFFFF" />
+        <entry name="Error" value="0xFFFE"  valid="false"/>
+    </type>
+    <type name="Resistance, Super Low" datatype="u16" range="0 to +65500" resolution="0.0001" units="Ohm" default="Error">
+        <comment>Resistance from 0 to 6.5500 ohm with 100-micro-ohm resolution</comment>
+        <entry name="Not Fitted" value="0xFFFF" />
+        <entry name="Error" value="0xFFFE"  valid="false"/>
+    </type>
+    <type name="Current" datatype="u16" range="0 to +65500" resolution="0.001" units="A" default="Error">
+        <comment>Current from 0 to 65.500 amp with milli-amp resolution</comment>
+        <entry name="Not Fitted" value="0xFFFF" />
+        <entry name="Error" value="0xFFFE"  valid="false"/>
+    </type>
+    <type name="Current, Ultra Low" datatype="u16" range="0 to +65500" resolution="0.000001" units="A" default="Error">
+        <comment>Current from 0 to 0.0655 amp (65.5 mA) with micro-amp (0.001 mA) resolution</comment>
+        <entry name="Not Fitted" value="0xFFFF" />
+        <entry name="Error" value="0xFFFE"  valid="false"/>
+    </type>
+    <type name="Current, Bipolar" datatype="i16" range="-32500 to +32500" resolution="0.001" units="A" default="Error">
+        <comment>Current from -32.500 to +32.500 Amp with milli-Amp resolution</comment>
+        <entry name="Not Fitted" value="0x7FFF" />
+        <entry name="Error" value="0x7FFE"  valid="false"/>
+    </type>
+    <type name="Current, Bipolar, Ultra High" datatype="i16" range="-32500 to +32500" resolution="1" units="A" safe="true" default="Error">
+        <comment>
+            Current from -32500 to +32500 Amp (+/-32.5kA) with single-Amp resolution.
+            This is designed for high power applications like Electric charging.
+        </comment>
+        <entry name="Not Fitted" value="0x7FFF" />
+        <entry name="Error" value="0x7FFE"  valid="false"/>
+    </type>
+    <!-- See the comment on Voltage Slew Rate, as the exact same principles apply here.
+         This is a currently unused prototype base type for a Current Slew Rate, intended to help explain the design and naming.
+         <type name="Current Slew Rate" datatype="u16" resolution="0.01" units="A/s" range="1 to 65500" safe="true" default="Error">
+            <comment>
+                Current Slew Rate from 0.01 to 655 A/s with deci-A resolution.
+                Designed to interoperate nicely with Current at a 100ms tick rate.
+            </comment>
+            <entry name="None" value="0" comment="Numerically, a slew rate of 0 means the value can never move at all. This needs special treatment in code, so has been assigned an OOR value."/>
+            <entry name="Not Fitted" value="0xFFFF"/>
+            <entry name="Error" value="0xFFFE" valid="false"/>
+        </type>
+    -->
+    <type name="Current Slew Rate, Ultra High, Short" datatype="u8" resolution="10" units="A/s" range="1 to 250" safe="true" default="Error">
+        <comment>
+            Current Slew Rate from 10 to 2500 A/s with 10 A/s resolution.
+            Designed to interoperate nicely with Current, Bipolar, Ultra High at a 100ms tick rate.
+        </comment>
+        <entry name="None" value="0" comment="Numerically, a slew rate of 0 means the value can never move at all. This needs special treatment in code, so has been assigned an OOR value."/>
+        <entry name="Not Fitted" value="0xFF"/>
+        <entry name="Error" value="0xFE" valid="false"/>
+    </type>
+    <type name="Gain" datatype="u16" range="+0 to +65500" resolution="0.001" default="Error">
+        <comment>Gain from 0 to 65.500 with milli resolution</comment>
+        <entry name="Not Fitted" value="0xFFFF" />
+        <entry name="Error" value="0xFFFE"  valid="false"/>
+    </type>
+    <type name="Gain, Bipolar" datatype="i16" range="-32700 to +32700" resolution="0.001" default="Error">
+        <comment>Gain from -32.700 to 32.700 with milli resolution</comment>
+        <entry name="Not Fitted" value="0x7FFF"/>
+        <entry name="Error" value="0x7FFE" valid="false"/>
+    </type>
+    <type name="Gain, Low" datatype="u16" range="+0 to +65500" resolution="0.0001" default="Error">
+        <comment>Gain from 0 to 6.5500 with 100 micro resolution</comment>
+        <entry name="Not Fitted" value="0xFFFF" />
+        <entry name="Error" value="0xFFFE"  valid="false"/>
+    </type>
+    <type name="Gain, Super High, Long" datatype="u32" range="+0 to +4200000000" resolution="0.001" default="Error">
+        <comment>Gain from 0 to 4,200,000 with milli resolution</comment>
+        <entry name="Not Fitted" value="0xFFFFFFFF" />
+        <entry name="Error" value="0xFFFFFFFE"  valid="false"/>
+    </type>
+    <type name="Gain, Tremendously High, Longer" datatype="u48" range="+0 to +280000000000000" resolution="0.001" default="Error" safe="true">
+        <comment>Gain from 0 to 280,000,000,000 with milli resolution</comment>
+        <entry name="Not Fitted" value="0xFFFFFFFFFFFF" />
+        <entry name="Error" value="0xFFFFFFFFFFFE"  valid="false"/>
+    </type>
+    <type name="Gain, Bipolar, High" datatype="i16" resolution="0.01" range="-32700 to +32700" default="Error">
+        <comment>Gain from -327.00 to 327.00 with centi resolution</comment>
+        <entry name="Not Fitted" value="0x7FFF"/>
+        <entry name="Error" value="0x7FFE" valid="false"/>
+    </type>
+    <type name="Position" datatype="i17" range="-10000 to +60000" nominalRange="0 to +50000" resolution="0.00002" default="Error">
+        <comment>Axis position from -0.2 to 1.2 with 20-micro resolution. Nominal range is 0 to 1 but PV can exceed by +/-20%</comment>
+        <entry name="Not Fitted" value="0xFFFF" />
+        <entry name="Error" value="0xFFFE" valid="false"/>
+        <entry name="Out Of Range" value="0xFFFD"  valid="false"/>
+        <entry name="Out Of Range High" value="0xFFFC" valid="false"/>
+        <entry name="Out Of Range Low" value="0xFFFB" valid="false"/>
+        <entry name="Invalid Calibration" value="0xFFFA" valid="false"/>
+    </type>
+    <!--type name="Pressure" datatype="u16" resolution="1" units="kPa" range="0 to +65000">
+        <comment>Pressure from 0 to 65000 kilo-Pascal with kilo-Pascal resolution (0 to 650.00 bar with centi-bar resolution)</comment>
+        <entry name="Not Fitted" value="0xFFFF"/>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+    </type-->
+    <type name="Pressure, Bipolar" datatype="i16" resolution="1" units="kPa" range="-32500 to +32500" default="Error">
+        <comment>Pressure from -32500 to +32500 kilo-Pascal with kilo-Pascal resolution (-325.00 to +325.00 bar with centi-bar resolution)</comment>
+        <entry name="Not Fitted" value="0x7FFF"/>
+        <entry name="Error" value="0x7FFE" valid="false"/>
+    </type>
+    <type name="Pressure, Short" datatype="u8" resolution="100" units="kPa" range="0 to +250" default="Error">
+        <comment>Pressure from 0 to 25000 kilo-Pascal with hecto-kilo-Pascal resolution (0 to 250 bar with bar resolution)</comment>
+        <entry name="Not Fitted" value="0xFF"/>
+        <entry name="Error" value="0xFE" valid="false"/>
+        <entry name="OK" value="0xFD" />
+        <entry name="Out Of Limit" value="0xFC"/>
+    </type>
+    <type name="Pressure, Bipolar, Short" datatype="i8" resolution="100" units="kPa" range="-125 to +125" default="Error">
+        <comment>Pressure from -12500 to +12500 kilo-Pascal with hecto-kilo-Pascal resolution (-125 to +125 bar with bar resolution)</comment>
+        <entry name="Not Fitted" value="0x7F"/>
+        <entry name="Error" value="0x7E" valid="false"/>
+    </type>
+    <type name="Time Interval" datatype="u16" resolution="0.001" units="s" range="0 to 65500" default="Error">
+        <comment>Time interval from 0 to 65.5 s with milli-second resolution</comment>
+        <entry name="Not Fitted" value="0xFFFF"/>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+    </type>
+    <!-- Should possibly be called "Time Interval, Short, Fine" because the SID
+         says "When modifying a format for a different Data Size, the Units should be
+         the same and the Range should stay as close as possible to the original, with
+         the Resolution changing accordingly". Following this, "Time Interval, Short" would be 0 to 62.5s with 0.25s resolution.
+         However there's also an unwritten principle that "The first one in gets the shortest name"! -->
+    <type name="Time Interval, Short" datatype="u8" resolution="0.1" units="s" range="0 to 250" default="Error">
+        <comment>Time interval from 0 to 25.0 s with deci-second resolution</comment>
+        <entry name="Not Fitted" value="0xFF"/>
+        <entry name="Error" value="0xFE" valid="false"/>
+    </type>
+    <!-- Note: actually longer in range than "Time Interval, Short" -->
+    <type name="Time Interval, Shorter" datatype="u6" resolution="1" units="s" range="0 to 60" default="Error" safe="true">
+        <comment>Time interval from 0 to 60 s with second resolution. Values higher than 60 seconds can be represented by Out of Range High</comment>
+        <entry name="Out Of Range High" value="0x3D"/>
+        <entry name="Not Fitted" value="0x3F"/>
+        <entry name="Error" value="0x3E" valid="false"/>
+    </type>
+    <type name="Time Interval, Ultra Low" datatype="u16" resolution="0.001" units="ms" range="0 to 65500" default="Error">
+        <comment>Time interval from 0 to 65.5 ms with micro-second resolution
+                 WARNING: Units are ms, unlike all the other "Time Interval" types (apart from Very Low).
+                 Use with caution!!</comment>
+        <entry name="Not Fitted" value="0xFFFF"/>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+    </type>
+    <type name="Time Interval, Very Low" datatype="u16" resolution="0.01" units="ms" range="0 to 65500" default="Error">
+        <comment>Time interval from 0 to 655 ms with 10 micro-second resolution.
+                 WARNING: Units are ms, unlike all the other "Time Interval" types (apart from Ultra Low).
+                 Use with caution!!</comment>
+        <entry name="Not Fitted" value="0xFFFF" />
+        <entry name="Error" value="0xFFFE"  valid="false"/>
+    </type>
+    <type name="Time Interval, Low, Short" datatype="u8" resolution="0.01" units="s" range="0 to 250" default="Error">
+        <comment>Time interval from 0 to 2.50 s with centi-second resolution</comment>
+        <entry name="Not Fitted" value="0xFF"/>
+        <entry name="Error" value="0xFE" valid="false"/>
+    </type>
+    <type name="Time Interval, High" datatype="u16" resolution="0.01" units="s" range="0 to 65500" default="Error" safe="true">
+        <comment>
+            Time interval from 0 to 655 s (10 minutes 55 seconds) with centi-second resolution.
+        </comment>
+        <entry name="Not Fitted" value="0xFFFF"/>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+    </type>
+    <!--<type name="Time Interval, High, Short" datatype="u8" range="0 to 250" resolution="2" units="s"default="Error">
+        <comment>Time interval from 0 to 500 s with two-second resolution.</comment>
+        <entry name="Not Fitted" value="0xFFFF"/>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+    </type>-->
+    <type name="Time Interval, High, Short, Fine" datatype="u8" range="0 to 250" resolution="1" units="s" default="Error">
+        <comment>
+            Time interval from 0 to 250 s (4 minutes, 10 seconds) with second resolution.
+        </comment>
+        <entry name="Not Fitted" value="0xFF"/>
+        <entry name="Error" value="0xFE" valid="false"/>
+    </type>
+    <type name="Time Interval, Very High" datatype="u16" resolution="0.1" units="s" range="0 to 65500" default="Error" safe="true">
+        <comment>
+            Time interval from 0 to 6550 s (1hr 49 minutes 10 seconds) with deci-second resolution.
+            Values higher than 6550 seconds can be represented by Out of Range High
+        </comment>
+        <entry name="Out Of Range High" value="0xFFFD"/>
+        <entry name="Not Fitted" value="0xFFFF"/>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+    </type>
+    <!--<type name="Time Interval, Very High, Short" datatype="u16" range="0 to 250" resolution="20" units="s" default="Error">
+        <comment>Time interval from 0 to 5,000 s with twenty-second resolution.</comment>
+        <entry name="Not Fitted" value="0xFFFF"/>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+    </type>-->
+    <type name="Time Interval, Very High, Short, Fine" datatype="u8" range="0 to 250" resolution="10" units="s" default="Error">
+        <comment>Time interval from 0 to 2,500 s (41 minutes, 40 s) with ten-second resolution.</comment>
+        <entry name="Not Fitted" value="0xFF"/>
+        <entry name="Error" value="0xFE" valid="false"/>
+    </type>
+    <type name="Time Interval, Ultra High" datatype="u16" resolution="1" units="s" range="0 to 65500" default="Error">
+        <comment>Time interval from 0 to 65500 s (18 hours 11 minutes 40 seconds) with second resolution</comment>
+        <entry name="Not Fitted" value="0xFFFF"/>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+    </type>
+    <type name="Time Interval, Super High" datatype="u16" range="0 to 65500" resolution="6" units="s" default="Error">
+        <comment>
+            Time from 0 to 393,300 s (=6,550 minutes, ~4.5 days) with 6 second (0.1 minute) resolution.
+            Values higher than this can be represented by Out of Range High
+        </comment>
+        <entry name="Out Of Range High" value="0xFFFD" />
+        <entry name="Error" value="0xFFFE" valid="false"/>
+        <entry name="Not Fitted" value="0xFFFF" />
+    </type>
+    <type name="Time Interval, Super High, Shortish" datatype="u12" range="0 to 4000" resolution="60" units="s" default="Error">
+        <comment>
+            Time from 0 to 240,000 s (=4,000 minutes, ~2.7 days) with 60 second (1 minute) resolution.
+            Values higher than this can be represented by Out of Range High
+        </comment>
+        <entry name="Out Of Range High" value="0xFFD" />
+        <entry name="Error" value="0xFFE" valid="false"/>
+        <entry name="Not Fitted" value="0xFFF" />
+    </type>
+    <type name="Time Interval, Super High, Shortisher" datatype="u11" range="0 to 2000" resolution="60" units="s" default="Error">
+        <comment>
+            Time from 0 to 120,000 s (=2,000 minutes, ~1.38 days) with 60 second (1 minute) resolution.
+            Values higher than this can be represented by Out of Range High
+        </comment>
+        <entry name="Out Of Range High" value="0x7FD" />
+        <entry name="Error" value="0x7FE" valid="false"/>
+        <entry name="Not Fitted" value="0x7FF" />
+    </type>
+    <type name="Time Interval, Tremendously High, Long" datatype="u32" resolution="1" units="s" range="0 to 4294967280" default="Error" safe="true">
+        <comment>Time interval from 0 to 4,294,967,280 s (~136 years) with second resolution</comment>
+        <entry name="Not Fitted" value="0xFFFFFFFF"/>
+        <entry name="Error" value="0xFFFFFFFE" valid="false"/>
+    </type>
+    <type name="Area Index" datatype="u3" resolution="1" range="0 to 5" default="None">
+        <comment>Area Index (maximum of 6 Areas)</comment>
+        <entry name="None" value="7" valid="false"/>
+    </type>
+    <type name="Engineering Station Index" datatype="u4" resolution="1" range="0 to 8" default="None">
+        <comment>
+            Engineering Station Index (maximum of 8 Engineering Stations per Area (and total))
+            This is one per Propulsion-Line Location, plus one for the Vessel Status, plus one for Hybrid Status
+            This may be increased to up to 14 in future if there are more specific and complementary Roles created
+            See Engineering Station Role</comment>
+        <entry name="None" value="15" valid="false"/>
+    </type>
+    <type name="Control Station Index" datatype="u3" resolution="1" range="0 to 5" default="None">
+        <comment>Control Station Index (maximum of 6 Control Stations per Area (and total))</comment>
+        <entry name="None" value="7" valid="false"/>
+    </type>
+    <type name="Operating Position Index" datatype="u3" resolution="1" range="0 to 3" default="None">
+        <comment>Operating Position Index (maximum of 4 Operating Positions per Control Station)</comment>
+        <entry name="None" value="7" valid="false"/>
+    </type>
+    <type name="Control Set Index" datatype="u3" resolution="1" range="0 to 3" default="None">
+        <comment>Control Set Index (maximum of 4 Control Sets (of any one type) per Operating Position)</comment>
+        <entry name="None" value="7" valid="false"/>
+    </type>
+    <type name="Instance" datatype="u5" resolution="1" range="0 to 30" default="None">
+        <comment>Generic Instance (maximum of 31 instances)</comment>
+        <entry name="None" value="0x1F" valid="true"/>
+    </type>
+    <type name="Instance, Longer" datatype="u7" resolution="1" range="0 to 126" default="None" safe="true">
+        <comment>Generic Instance (maximum of 127 instances)</comment>
+        <entry name="None" value="0x7F" valid="true"/>
+    </type>
+    <type name="System Instance" datatype="u3" resolution="1" range="0 to 6" default="None" safe="true">
+        <comment>System Instance (maximum of 7 Systems)</comment>
+        <entry name="None" value="0x7" valid="true"/>
+    </type>
+    <type name="Sub-System Instance" datatype="u4" resolution="1" range="0 to 14" default="None" safe="true">
+        <comment>Sub-System Instance (maximum of 15 Sub-Systems)</comment>
+        <entry name="None" value="0xF" valid="true"/>
+    </type>
+    <type name="Diagnostic Instance" datatype="u4" resolution="1" range="0 to 14" default="Not Fitted">
+        <comment>Diagnostic system instance (maximum of 15 instances).</comment>
+        <entry name="Not Fitted" value="0xF" valid="false"/>
+    </type>
+    <type name="Illumination Level" datatype="u8" range="0 to 250" default="Error">
+        <comment>Illumination level</comment>
+        <entry name="Not Fitted" value="0xFF" valid="false"/>
+        <entry name="Error" value="0xFE" valid="false"/>
+        <entry name="Dazzling" value="0xFD"/>
+    </type>
+    <type name="Angle Degrees" datatype="u16" resolution="0.01" units="°" unitsASCII=" deg" prefixSpaceToUnits="false" range="+0 to +36000" default="Error">
+        <comment>Angle from 0 to 360 degrees with centi-degree resolution</comment>
+        <entry name="Not Fitted" value="0xFFFF" />
+        <entry name="Error" value="0xFFFE"  valid="false"/>
+    </type>
+    <type name="Angle Degrees, Shortish" datatype="u12" resolution="0.1" units="°" unitsASCII=" deg" prefixSpaceToUnits="false" range="+0 to +3600" default="Error">
+        <comment>Angle from 0 to 360 degrees with deci-degree resolution</comment>
+        <entry name="Not Fitted" value="0xFFF" />
+        <entry name="Error" value="0xFFE"  valid="false"/>
+    </type>
+    <type name="Angle Degrees, Bipolar, Shortisher" datatype="i10" resolution="0.5" units="°" unitsASCII=" deg" prefixSpaceToUnits="false" range="-360 to +360" default="Error">
+        <comment>Angle from -180.00 to +180.00 degrees with half-degree (0.5) resolution</comment>
+        <entry name="Not Fitted" value="0x01FF" />
+        <entry name="Error" value="0x01FE"  valid="false"/>
+    </type>
+    <type name="Angle Degrees, Bipolar, Shortish" datatype="i13" resolution="0.05" units="°" unitsASCII=" deg" prefixSpaceToUnits="false" range="-3600 to +3600" default="Error">
+        <comment>Angle from -180.00 to +180.00 degrees with 20th degree resolution</comment>
+        <entry name="Not Fitted" value="0x0FFF" />
+        <entry name="Error" value="0x0FFE"  valid="false"/>
+    </type>
+    <type name="Angle Degrees, Bipolar" datatype="i16" resolution="0.01" units="°" unitsASCII=" deg" prefixSpaceToUnits="false" range="-18000 to +18000" default="Error">
+        <comment>Angle from -180 to 180 degrees with centi-degree resolution</comment>
+        <entry name="Not Fitted" value="0x7FFF" />
+        <entry name="Error" value="0x7FFE"  valid="false"/>
+    </type>
+    <type name="Angle Degrees, Long" datatype="u32" resolution="0.0000001" units="°" unitsASCII=" deg" prefixSpaceToUnits="false" range="0 to 3600000000" default="Error">
+        <comment>Angle from 0 to 360 degrees with extremely fine resolution.</comment>
+        <entry name="Not Fitted" value="0xFFFFFFFF" />
+        <entry name="Error" value="0xFFFFFFFE" valid="false"/>
+    </type>
+    <type name="Angle Degrees, Bipolar, Long" datatype="i32" resolution="0.0000001" units="°" unitsASCII=" deg" prefixSpaceToUnits="false" range="-1800000000 to +1800000000" default="Error">
+        <comment>
+            Angle from -180 to 180 degrees with extremely fine resolution (7 DP). Suitable for Lat/Long.
+            Google Maps works to 6 DP. E.g. -43.539036, 172.582886 is the location of my favourite table at my favourite cafe.
+            In UTM this is Easting 627885.74, Northing 5178106.32 (Zone = 59G).
+            According to https://www.gizmodo.com.au/2014/09/how-precise-is-one-degree-of-longitude-or-latitude/:
+            - The units digit (one decimal degree) gives a position up to 111 kilometers (60 nautical miles, about 69 miles).
+            It can tell us roughly what large state or country we are in.
+            - The first decimal place is worth up to 11.1 km:
+            - it can distinguish the position of one large city from a neighbouring large city.
+            - The second decimal place is worth up to 1.1 km:
+            - it can separate one village from the next.
+            - The third decimal place is worth up to 110 m:
+            - it can identify a large agricultural field or institutional campus.
+            - The fourth decimal place is worth up to 11 m:
+            - it can identify a parcel of land.
+            It is comparable to the typical accuracy of an uncorrected GPS unit with no interference.
+            - The fifth decimal place is worth up to 1.1 m:
+            - it distinguish trees from each other.
+            Accuracy to this level with commercial GPS units can only be achieved with differential correction.
+            - The sixth decimal place is worth up to 0.11 m:
+            - you can use this for laying out structures in detail, for designing landscapes, building roads.
+            It should be more than good enough for tracking movements of glaciers and rivers.
+            This can be achieved by taking painstaking measures with GPS, such as differentially corrected GPS.
+        </comment >
+        <entry name="Not Fitted" value="0x7FFFFFFF"/>
+        <entry name="Error" value="0x7FFFFFFE" valid="false" />
+    </type>
+    <type name="Angle Radians" datatype="u16" resolution="0.0001" units="rad" range="0 to 62832" default="Error">
+        <comment>Angle from 0 rad to 6.2832 rad (~360 deg) with 0.0001 rad (~0.006 deg) resolution.</comment>
+        <entry name="Not Fitted" value="0xFFFF"/>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+    </type>
+    <type name="Angle Radians, Bipolar, Shortish" datatype="i13" resolution="0.001" units="rad" range="-3141 to 3141" default="Error">
+        <comment>Angle from -3.141 rad to +3.141 rad (~180 deg) with 0.001 rad (~0.06 deg) resolution.</comment>
+        <entry name="Not Fitted" value="0x0FFF"/>
+        <entry name="Error" value="0x0FFE" valid="false"/>
+    </type>
+    <type name="Angle Radians, Bipolar" datatype="i16" resolution="0.0001" units="rad" range="-31416 to 31416" default="Error">
+        <comment>Angle from -3.1416 rad to +3.1416 rad (~180 deg) with 0.0001 rad (~0.006 deg) resolution.</comment>
+        <entry name="Not Fitted" value="0x7FFF"/>
+        <entry name="Error" value="0x7FFE" valid="false"/>
+    </type>
+    <type name="Signal" datatype="i16" range="-4000 to 24000" nominalRange="0 to 20000" resolution="0.005" units="%" prefixSpaceToUnits="false" safe="true" default="Error">
+        <comment>Signal from -20 to 120 % with 5-milli-% resolution</comment>
+        <entry name="Not Fitted" value="0x7FFF"/>
+        <entry name="Error" value="0x7FFE" valid="false"/>
+        <entry name="Out Of Range" value="0x7FFD" valid="false"/>
+        <entry name="Out Of Range High" value="0x7FFC" valid="false"/>
+        <entry name="Out Of Range Low" value="0x7FFB" valid="false"/>
+        <entry name="Invalid Calibration" value="0x7FFA" valid="false"/>
+    </type>
+    <type name="Signal, Shortishishish" datatype="i15" range="-2000 to 12000" nominalRange="0 to 10000" resolution="0.01" units="%" prefixSpaceToUnits="false" safe="true" default="Error">
+        <comment>Signal from -20 to 120 % with 10-milli-% (0.01 %) resolution</comment>
+        <entry name="Not Fitted" value="0x3FFF"/>
+        <entry name="Error" value="0x3FFE" valid="false"/>
+        <entry name="Out Of Range" value="0x3FFD" valid="false"/>
+        <entry name="Out Of Range High" value="0x3FFC" valid="false"/>
+        <entry name="Out Of Range Low" value="0x3FFB" valid="false"/>
+        <entry name="Invalid Calibration" value="0x3FFA" valid="false"/>
+    </type>
+    <type name="Signal, Shortishish" datatype="i14" range="-1000 to 6000" nominalRange="0 to 5000" resolution="0.02" units="%" prefixSpaceToUnits="false" safe="true" default="Error">
+        <comment>Signal from -20 to 120 % with 20-milli-% (0.02 %) resolution</comment>
+        <entry name="Not Fitted" value="0x1FFF"/>
+        <entry name="Error" value="0x1FFE" valid="false"/>
+        <entry name="Out Of Range" value="0x1FFD" valid="false"/>
+        <entry name="Out Of Range High" value="0x1FFC" valid="false"/>
+        <entry name="Out Of Range Low" value="0x1FFB" valid="false"/>
+        <entry name="Invalid Calibration" value="0x1FFA" valid="false"/>
+    </type>
+    <type name="Signal, Shortish" datatype="i13" range="-400 to 2400" nominalRange="0 to 2000" resolution="0.05" units="%" prefixSpaceToUnits="false" safe="true" default="Error">
+        <comment>Signal from -20 to 120 % with 50-milli-% resolution</comment>
+        <entry name="Not Fitted" value="0x0FFF"/>
+        <entry name="Error" value="0x0FFE" valid="false"/>
+        <entry name="Out Of Range" value="0x0FFD" valid="false"/>
+        <entry name="Out Of Range High" value="0x0FFC" valid="false"/>
+        <entry name="Out Of Range Low" value="0x0FFB" valid="false"/>
+        <entry name="Invalid Calibration" value="0x0FFA" valid="false"/>
+    </type>
+    <type name="Signal, Bipolar" datatype="i16" range="-24000 to 24000" nominalRange="-20000 to 20000" resolution="0.005" units="%" prefixSpaceToUnits="false" default="Error">
+        <comment>Signal from -120 to 120 % with 5-milli-% resolution. Corresponds to bA2 signal</comment>
+        <entry name="Not Fitted" value="0x7FFF"/>
+        <entry name="Error" value="0x7FFE" valid="false"/>
+        <entry name="Out Of Range" value="0x7FFD" valid="false"/>
+        <entry name="Out Of Range High" value="0x7FFC" valid="false"/>
+        <entry name="Out Of Range Low" value="0x7FFB" valid="false"/>
+        <entry name="Invalid Calibration" value="0x7FFA" valid="false"/>
+    </type>
+    <type name="Signal, Bipolar, Short" datatype="i8" range="-120 to 120" nominalRange="-100 to 100" resolution="1" units="%" prefixSpaceToUnits="false" default="Error">
+        <comment>Signal from -120 to 120 % with single-% resolution</comment>
+        <entry name="Not Fitted" value="0x7F"/>
+        <entry name="Error" value="0x7E" valid="false"/>
+        <entry name="Out Of Range" value="0x7D" valid="false"/>
+        <entry name="Out Of Range High" value="0x7C" valid="false"/>
+        <entry name="Out Of Range Low" value="0x7B" valid="false"/>
+        <entry name="Invalid Calibration" value="0x7A" valid="false"/>
+    </type>
+    <type name="Signal, Bipolar, Shortish" datatype="i14" range="-8000 to 8000" nominalRange="-2000 to 2000" resolution="0.05" units="%" prefixSpaceToUnits="false" default="Error">
+        <comment>Signal from -400 to 400 % with 50-milli-% resolution. Used for signals that can go way out of nominal range.</comment>
+        <entry name="Not Fitted" value="0x1FFF"/>
+        <entry name="Error" value="0x1FFE" valid="false"/>
+    </type>
+    <type name="Signal, Bipolar, Shortisher" datatype="i13" range="-2400 to 2400" nominalRange="-2000 to 2000" resolution="0.05" units="%" prefixSpaceToUnits="false" default="Error">
+        <comment>Signal from -120 to 120 % with 0.05 % resolution</comment>
+        <entry name="Not Fitted" value="0xFFF"/>
+        <entry name="Error" value="0xFFE" valid="false"/>
+        <entry name="Out Of Range" value="0xFFD" valid="false"/>
+        <entry name="Out Of Range High" value="0xFFC" valid="false"/>
+        <entry name="Out Of Range Low" value="0xFFB" valid="false"/>
+        <entry name="Invalid Calibration" value="0xFFA" valid="false"/>
+    </type>
+    <type name="Signal, Bipolar, Longish" datatype="i17" range="-60000 to 60000" nominalRange="-20000 to 20000" resolution="0.005" units="%" prefixSpaceToUnits="false" default="Error">
+        <comment>Signal from -300 to 300 % with 5-milli-% resolution. Used for signals that can go way out of nominal range.</comment>
+        <entry name="Not Fitted" value="0xFFFF"/>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+    </type>
+    <type name="Validated UInt4" datatype="u4" range="+0 to +13" resolution="1" default="Error">
+        <comment>
+            A 4 bit unsigned integer, slightly truncated to allow for error values.
+        </comment>
+        <entry name="Not Fitted" value="0xF"/>
+        <entry name="Error" value="0xE" valid="false"/>
+    </type>
+    <type name="Validated UInt6" datatype="u6" range="+0 to +62" resolution="1" default="Error">
+        <comment>
+            A 6 bit unsigned integer, slightly truncated to allow for error values.
+        </comment>
+        <entry name="Not Fitted" value="0x3F"/>
+        <entry name="Error" value="0x3E" valid="false"/>
+    </type>
+    <type name="Validated UInt8" datatype="u8" range="+0 to +253" resolution="1" default="Error">
+        <comment>
+            An 8 bit unsigned integer, slightly truncated to allow for error values.
+        </comment>
+        <entry name="Not Fitted" value="0xFF"/>
+        <entry name="Error" value="0xFE" valid="false"/>
+    </type>
+    <type name="Validated Int8" datatype="i8" range="-128 to +125" resolution="1" default="Error">
+        <comment>
+            An 8 bit signed integer, slightly truncated to allow for error values.
+        </comment>
+        <entry name="Not Fitted" value="0x7F"/>
+        <entry name="Error" value="0x7E" valid="false"/>
+    </type>
+    <type name="Validated UInt16" datatype="u16" range="+0 to +65533" resolution="1" default="Error" safe="true">
+        <comment>
+            A 16 bit unsigned integer, slightly truncated to allow for error values.
+        </comment>
+        <entry name="Not Fitted" value="0xFFFF"/>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+    </type>
+    <type name="Validated Int16" datatype="i16" range="-32768 to +32765" resolution="1" default="Error">
+        <comment>
+            A 16 bit signed integer, slightly truncated to allow for error values.
+        </comment>
+        <entry name="Not Fitted" value="0x7FFF"/>
+        <entry name="Error" value="0x7FFE" valid="false"/>
+    </type>
+    <type name="Validated UInt32" datatype="u32" range="0 to 4294967293" resolution="1" default="Error">
+        <comment>
+            A 32 bit unsigned integer, slightly truncated to allow for error values.
+        </comment>
+        <entry name="Not Fitted" value="0xFFFFFFFF"/>
+        <entry name="Error" value="0xFFFFFFFE" valid="false"/>
+    </type>
+    <type name="Four Digit PIN" datatype="u14" range="+0 to +9999" resolution="1" default="Error">
+        <comment>
+            A four digit PIN.
+        </comment>
+        <entry name="Not Fitted" value="0x3FFF"/>
+        <entry name="Error" value="0x3FFE" valid="false"/>
+    </type>
+    <type name="Five Digit PIN" datatype="u17" range="+0 to +99999" resolution="1" default="Error">
+        <entry name="Not Fitted" value="0x1FFFF" />
+        <entry name="Error" value="0x1FFFE"  valid="false"/>
+    </type>
+    <type name="Frequency" datatype="u16" resolution="1" units="Hz" range="0 to 65500" default="Error">
+        <comment>
+            Frequency from 0 to 65500 Hz with 1 Hz resolution.
+        </comment>
+        <entry name="Not Fitted" value="0xFFFF"/>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+    </type>
+    <type name="Frequency, High" datatype="u16" resolution="10" units="Hz" range="0 to 65500" default="Error">
+        <comment>
+            Frequency from 0 to 655000 Hz with 10 Hz resolution.
+        </comment>
+        <entry name="Not Fitted" value="0xFFFF"/>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+    </type>
+    <type name="Length" datatype="u16" range="0 to +64000" resolution="0.001" units="m" default="Error">
+        <comment>Length from 0 to 64 metres with 1 mm resolution</comment>
+        <entry name="Not Fitted" value="0xFFFF"/>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+    </type>
+    <type name="Length, High" datatype="u16" range="0 to +64000" resolution="0.01" units="m" default="Error">
+        <comment>Length from 0 to 640 metres with 10 mm (1 cm) resolution</comment>
+        <entry name="Not Fitted" value="0xFFFF"/>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+    </type>
+    <type name="Length, Low" datatype="u16" range="0 to +64000" resolution="0.0001" units="m" default="Error">
+        <comment>Length from 0 to 6.4 metres with 0.1 mm (100 um) resolution</comment>
+        <entry name="Not Fitted" value="0xFFFF"/>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+    </type>
+    <type name="Length, Bipolar" datatype="i16" range="-32000 to +32000" resolution="0.001" units="m" default="Error">
+        <comment>Length from -32 to 32 metres with milli-metre resolution</comment>
+        <entry name="Not Fitted" value="0x7FFF"/>
+        <entry name="Error" value="0x7FFE" valid="false"/>
+    </type>
+    <type name="Volume" datatype="u16" range="0 to +65500" resolution="1" units="cm^3" default="Error">
+        <comment>Volume from 0 to 65500 cm^3 (0.0655 m^3) with 1 cubic centimeter resolution. This is also the same as milli litre (ml) </comment>
+        <entry name="Not Fitted" value="0xFFFF"/>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+    </type>
+    <type name="Unity Scalar" datatype="u16" range="0 to +50000" resolution="0.00002" default="Error">
+        <comment>Unity Scalar from 0 to 1 with 20 micro resolution.</comment>
+        <entry name="Not Fitted" value="0xFFFF"/>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+    </type>
+    <type name="Unity Scalar, Shortish" datatype="u12" range="0 to +4000" resolution="0.00025" default="Error">
+        <comment>Unity Scalar from 0 to 1 with 250 micro resolution.</comment>
+        <entry name="Not Fitted" value="0x0FFF"/>
+        <entry name="Error" value="0x0FFE" valid="false"/>
+    </type>
+    <type name="Unity Scalar, Bipolar, Long" datatype="i32" range="-2000000000 to +2000000000" resolution="0.0000000005" default="Error">
+        <comment>Unity Scalar from -1 to 1 with 500 pico resolution.</comment>
+        <entry name="Not Fitted" value="0x7FFFFFFF"/>
+        <entry name="Error" value="0x7FFFFFFE" valid="false"/>
+    </type>
+    <type name="Velocity" datatype="u16" resolution="0.001" units="m/s" range="0 to 65500" default="Error">
+        <comment>Velocity from 0 to 65.500 m/s with 0.001 m/s resolution.</comment>
+        <entry name="Not Fitted" value="0xFFFF"/>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+    </type>
+    <type name="Velocity, Bipolar" datatype="i16" resolution="0.002" units="m/s" range="-32750 to 32750" default="Error">
+        <!-- PENDING - This breaks the naming rules as it changes the resolution instead of the range:
+                    "When making a unipolar format Signed (Bipolar), the Range will of
+                    course change, but the Resolution and Units of the new Parameter Format should
+                    be the same as the original format."
+                I think it should be called "Velocity, Bipolar, Coarse" -->
+        <comment>Velocity from -65.50m/s to 65.50 m/s with 0.002 m/s resolution.</comment>
+        <entry name="Not Fitted" value="0x7FFF"/>
+        <entry name="Error" value="0x7FFE" valid="false"/>
+    </type>
+    <type name="Angular Velocity, Coarse" datatype="u16" resolution="0.0001" units="rad/s" range="0 to 65500" default="Error">
+        <comment>Velocity from 0 rad/s to +6.55 rad/s (~375 deg/s) with 0.0001 rad/s (~0.006 deg/s) resolution.</comment>
+        <entry name="Not Fitted" value="0xFFFF"/>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+    </type>
+    <type name="Angular Velocity" datatype="u16" resolution="0.00005" units="rad/s" range="0 to 65500" default="Error">
+        <comment>Velocity from 0 rad/s to +3.275 rad/s (~188 deg/s) with 0.00005 rad/s (~0.003 deg/s) resolution.</comment>
+        <entry name="Not Fitted" value="0xFFFF"/>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+    </type>
+    <type name="Angular Velocity, Bipolar" datatype="i16" resolution="0.0001" units="rad/s" range="-32750 to 32750" default="Error">
+        <comment>Velocity from -3.275 rad/s to +3.275 rad/s (~188 deg/s) with 0.0001 rad/s (~0.006 deg/s) resolution.</comment>
+        <entry name="Not Fitted" value="0x7FFF"/>
+        <entry name="Error" value="0x7FFE" valid="false"/>
+    </type>
+    <type name="Acceleration, Bipolar" datatype="i16" resolution="0.002" units="m/s2" range="-32750 to 32750" default="Error">
+        <comment>Acceleration from -65.50m/s2 to 65.50 m/s2 with 0.002 m/s2 resolution.</comment>
+        <entry name="Not Fitted" value="0x7FFF"/>
+        <entry name="Error" value="0x7FFE" valid="false"/>
+    </type>
+    <!-- This is the base type for Distance - not currently used, but here for reference to create the other Distance types
+    <type name="Distance" datatype="u16" range="0 to +64000" resolution="1" units="m" default="Error">
+        <comment>Length from 0 to 64km metres with 1m resolution</comment>
+        <entry name="Not Fitted" value="0xFFFF" />
+        <entry name="Error" value="0xFFFE" valid="false"/>
+    </type>
+    -->
+    <type name="Distance, Very Low, Bipolar" datatype="i16" resolution="0.01" units="m" range="-32000 to 32000" default="Error">
+        <comment>Distance from -320.00 to 320.00 m with 0.01 m resolution.</comment>
+        <entry name="Not Fitted" value="0x7FFF"/>
+        <entry name="Error" value="0x7FFE" valid="false"/>
+    </type>
+    <type name="Distance, Low, Bipolar" datatype="i16" resolution="0.1" units="m" range="-32000 to 32000" default="Error">
+        <comment>Distance from -3200.0 to 3200.0 m with 0.1 m resolution.</comment>
+        <entry name="Not Fitted" value="0x7FFF"/>
+        <entry name="Error" value="0x7FFE" valid="false"/>
+    </type>
+    <type name="Distance, Super High, Bipolar, Long" datatype="i32" resolution="0.1" units="m" range="-2147483000 to 2147483000" default="Error">
+        <comment>Distance from -214748300.0 to 214748300.0 m with 0.1 m resolution.</comment>
+        <entry name="Not Fitted" value="0x7FFFFFFF"/>
+        <entry name="Error" value="0x7FFFFFFE" valid="false"/>
+    </type>
+    <type name="Thrust, Long" datatype="u32" resolution="0.001" units="N" range="0 to 4200000000" default="Error">
+        <comment>Thrust from 0 to 4,200,000 N with 1 mN resolution.</comment>
+        <entry name="Not Fitted" value="0xFFFFFFFF"/>
+        <entry name="Error" value="0xFFFFFFFE" valid="false"/>
+    </type>
+    <type name="Thrust, Tremendously High, Longer" datatype="u48" resolution="0.001" units="N" range="0 to 280000000000000" default="Error" safe="true">
+        <comment>Thrust from 0 to 280,000,000,000 N with 1 mN resolution.</comment>
+        <entry name="Not Fitted" value="0xFFFFFFFFFFFF"/>
+        <entry name="Error" value="0xFFFFFFFFFFFE" valid="false"/>
+    </type>
+    <type name="Density" datatype="u16" resolution="0.1" units="kg/m^3" range="0 to 65500" default="Error">
+        <comment>Density from 0 to 6550.0 kg/m^3 with 0.1 kg/m^3 resolution.</comment>
+        <entry name="Not Fitted" value="0xFFFF"/>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+    </type>
+    <type name="Volume Flow Rate" datatype="u16" resolution="0.01" units="l/min" range="0 to 65500" default="Error">
+        <comment>Volume Flow Rate from 0 to 655 l/min with 0.01 l/min ( or 10 ml/min ) resolution</comment>
+        <entry name="Not Fitted" value="0xFFFF"/>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+    </type>
+    <!-- This is the base type for Power - not currently used, but here for reference to create the other Power types
+    <type name="Power" datatype="u16" resolution="1" units="W" range="0 to 65000" default="Error">
+        <comment>Power from 0 to 65000 Watts (65 kW) with 1 W resolution.</comment>
+        <entry name="Not Fitted" value="0xFFFF"/>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+    </type>
+    -->
+    <type name="Power, Ultra High" datatype="u16" resolution="1000" units="W" range="0 to 65500" default="Error" safe="true">
+        <comment>Power from 0 to 65500000 Watts (65.5 MW) with 1000 W (1 kW) resolution.</comment>
+        <entry name="Not Fitted" value="0xFFFF"/>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+    </type>
+    <type name="Power, Ultra High, Bipolar" datatype="i16" resolution="1000" units="W" range="-32750 to 32750" default="Error" safe="true">
+        <comment>Power from -32750000 to 32750000 Watts (32.75 MW) with 1000 W (1 kW) resolution.</comment>
+        <entry name="Not Fitted" value="0x7FFF"/>
+        <entry name="Error" value="0x7FFE" valid="false"/>
+    </type>
+    <type name="Power, Tremendously High, Long" datatype="u32" resolution="10" units="W" range="0 to 4200000000" default="Error" safe="true">
+        <comment>Power from 0 to 42,000,000,000.00 Watts (42 TW) with 10 W (0.01 kW) resolution.
+            An HJ212 has an impeller rating of 1.86 kW.
+            An HT1000 has an impeller rating of 10.5 MW</comment>
+        <entry name="Not Fitted" value="0xFFFFFFFF"/>
+        <entry name="Error" value="0xFFFFFFFE" valid="false"/>
+    </type>
+    <!-- This is the base type for Count - not currently used, but here for reference to create the other Count types
+    <type name="Count" datatype="u16" resolution="1" range="0 to 65520" default="Error">
+        <comment>
+            Count base type
+        </comment>
+        <entry name="Not Fitted" value="0xFFFF" />
+        <entry name="Error" value="0xFFFE" valid="false" />
+        <entry name="Unknown" value="0xFFFD" valid="false"/>
+        <entry name="Out Of Range High" value="65521" /> <!- 65521 == 0xFFF1 ->
+    </type>
+    -->
+    <type name="Count, Shorter" datatype="u6" resolution="1" range="0 to 55" default="Error">
+        <entry name="Not Fitted" value="0x3F"/>
+        <entry name="Error" value="0x3E" valid="false"/>
+        <entry name="Unknown" value="0x3D" valid="false"/>
+        <entry name="Out Of Range High" value="56" valid="false"/> <!-- 56 == 0x38 -->
+    </type>
+    <type name="Sequence Number, Shorter" datatype="u4" resolution="1" range="0 to 14" default="None">
+        <comment>
+            Sequence number that goes 0,1, .. 13,14,0,1, ..
+            15 (0x0F) represents no sequence number
+        </comment>
+        <entry name="None" value="0x0F"/>
+    </type>
+    <type name="Displacement, Low" datatype="u16" resolution="0.1" units="t" range="0 to 65500" default="Error">
+        <comment>Displacement from 0 to 6550.0 t with 0.1 t resolution.</comment>
+        <entry name="Not Fitted" value="0xFFFF"/>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+    </type>
+    <type name="Patch Number, Short" datatype="u4" range="0 to 13" default="Not Fitted">
+        <!-- NOTE: We are working on the assumption that 13 patches should be enough for anybody for now.
+             I hope to replace this with Version messages that use 'Patch Number' before then -->
+        <entry name="Out Of Range" value="0xE" comment="The Patch Number is valid, but a greater number than this type allows."/>
+        <entry name="Not Fitted" value="0xF"/>
+    </type>
+    <type name="Patch Number" datatype="u8" range="0 to 254" default="Not Fitted">
+        <entry name="Not Fitted" value="0xFF"/>
+    </type>
+    <type name="Unix Time" datatype="u32" resolution="1" units="s" range="0 to 4294967293" default="Error">
+        <comment>
+            Point in time expressed as number of seconds since 00:00:00 Thursday, 1 January 1970,
+            Coordinated Universal Time (UTC), minus leap seconds. Also known as POSIX Time or
+            Unix Epoch time. This type can represent points in time between 1/1/1970 00:00:00 and
+            07/02/2106 06:28:13.
+        </comment>
+        <entry name="Not Fitted" value="0xFFFFFFFF"/>
+        <entry name="Error" value="0xFFFFFFFE" valid="false"/>
+    </type>
+    <type name="Centi-Seconds" datatype="u7" resolution="0.01" units="s" range="0 to 99" default="Error">
+        <comment>
+            Hundredths of a second. This type is not a time-interval because this one is restricted
+            to represent a proper fraction of a second, rather than any arbitrary time interval.
+        </comment>
+        <entry name="Not Fitted" value="0x7F"/>
+        <entry name="Error" value="0x7E" valid="false"/>
+    </type>
+    <type name="Time Source Order" datatype="u6" resolution="1" range="0 to 62" default="None">
+        <comment>
+            Relative Order of the Time Sources. The LOWER the number, the HIGHER the Order.
+        </comment>
+        <entry name="Highest" value="0" />
+        <entry name="Highest GPS" value="1" />
+        <entry name="Lowest GPS" value="4" />
+        <entry name="Highest External" value="5" />
+        <entry name="Lowest External" value="8" />
+        <entry name="Support Tool" value="9" />
+        <entry name="Highest Local" value="10" comment="Time Sources of this Order and below can synchronise to other Time Sources - they are 'Sync-able'. Time Sources above this Order only synchronise to External Sources (GPS, PC, etc)."/>
+        <entry name="Lowest Local" value="31" />
+        <entry name="Lowest" value="62" comment="Time Sources of the Lowest Order can never become Time Sources for the rest of the System."/>
+        <entry name="None" value="63" valid="false" />
+    </type>
+    <!-- PENDING: kWh is not the SI unit for energy, that is the Joule. However kWh is more
+         commonly used in the field of automotive and marine electrical propulsion -->
+    <type name="Energy" datatype="u16" resolution="0.1" units="kWh" range="0 to 65000" default="Error">
+        <comment>Energy from 0 to 6500 kWh with 0.1 kWh resolution.</comment>
+        <entry name="Not Fitted" value="0xFFFF"/>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+    </type>
+
+    <type name="File ID" datatype="u32" range="1 to 4294967294" default="None">
+        <comment>
+            Non-volatile file-system file names. This is the base type that all specific
+            systems should emulate to define their specific files.
+        </comment>
+        <entry name="None" value="0" valid="true"/>
+        <entry name="Last" value="4294967295" valid="false"/>
+    </type>
+    <type name="Internet Port" datatype="u17" range="0 to 65535" default="Error">
+        <comment>A port number is a 16-bit unsigned integer, thus ranging from 0 to 65535.
+            For TCP, port number 0 is reserved and cannot be used, while for UDP,
+            the source port is optional and a value of zero means no port.
+            Note that this is a 17 bit type only to encode special HJ Not Fitted/Error values.
+            Therefore IF (and ONLY IF) it Is In Range it can be safely cast to a uint16_t.</comment>
+        <entry name="Not Fitted" value="0x1FFFF"/>
+        <entry name="Error" value="0x1FFFE" valid="false"/>
+    </type>
+    <type name="Holding Register Address" datatype="u16" range="+0 to +65534" resolution="1" default="Not Fitted" safe="true">
+        <comment>
+            A 16 bit unsigned integer representing a MODBUS address, slightly truncated to allow for a NotFitted value.
+            No Error value is supplied.
+        </comment>
+        <entry name="Not Fitted" value="0xFFFF"/>
+    </type>
+    <type name="External Electrical System Function Index" datatype="u10" resolution="1" range="0 to 1022" default="Not Fitted" safe="true">
+        <comment>Global index for an external electrical system function</comment>
+        <entry name="Not Fitted" value="0x3FF"/>
+    </type>
+    <type name="External Electrical System Function Sub-Section" datatype="u3" resolution="1" range="0 to 7" default="Not Fitted" safe="true">
+        <comment>Index for a sub-section of an external electrical system function</comment>
+        <entry name="Not Fitted" value="0xC"/>
+    </type>
+    <type name="String Group ID" datatype="u6" range="0 to 62" resolution="1" default="NotFitted" safe="true">
+        <comment>
+            A "String Group" consists of one or more battery strings connected in parallel. Typically a String Group
+            would connect to the DC-Bus via a DC-DC Converter.
+        </comment>
+        <entry name="NotFitted" value="0x3F"/>
+    </type>
+    <type name="IPv4 Subnet Prefix" datatype="u6" range="0 to 32" default="Error" safe="true">
+        <comment>
+            A 32-bit IPv4 Address is divided into a network prefix and a host identifier.
+            This type represents the number of bits used for the network prefix, which can range from 0 to 32.
+            The remainder are used for the host identifier. Common values are multiples of 8.
+            An IPv4 Address subnet mask based on this prefix can be created via HJTypes::Convert::ToSubnetMask.
+        </comment>
+        <entry name="/0" value="0" comment="0.0.0.0"/>
+        <entry name="/1" value="1" comment="128.0.0.0"/>
+        <entry name="/2" value="2" comment="192.0.0.0"/>
+        <entry name="/3" value="3" comment="224.0.0.0"/>
+        <entry name="/4" value="4" comment="240.0.0.0"/>
+        <entry name="/5" value="5" comment="248.0.0.0"/>
+        <entry name="/6" value="6" comment="252.0.0.0"/>
+        <entry name="/7" value="7" comment="254.0.0.0"/>
+        <entry name="/8" value="8" comment="255.0.0.0"/>
+        <entry name="/9" value="9" comment="255.128.0.0"/>
+        <entry name="/10" value="10" comment="255.192.0.0"/>
+        <entry name="/11" value="11" comment="255.224.0.0"/>
+        <entry name="/12" value="12" comment="255.240.0.0"/>
+        <entry name="/13" value="13" comment="255.248.0.0"/>
+        <entry name="/14" value="14" comment="255.252.0.0"/>
+        <entry name="/15" value="15" comment="255.254.0.0"/>
+        <entry name="/16" value="16" comment="255.255.0.0"/>
+        <entry name="/17" value="17" comment="255.255.128.0"/>
+        <entry name="/18" value="18" comment="255.255.192.0"/>
+        <entry name="/19" value="19" comment="255.255.224.0"/>
+        <entry name="/20" value="20" comment="255.255.240.0"/>
+        <entry name="/21" value="21" comment="255.255.248.0"/>
+        <entry name="/22" value="22" comment="255.255.252.0"/>
+        <entry name="/23" value="23" comment="255.255.254.0"/>
+        <entry name="/24" value="24" comment="255.255.255.0"/>
+        <entry name="/25" value="25" comment="255.255.255.128"/>
+        <entry name="/26" value="26" comment="255.255.255.192"/>
+        <entry name="/27" value="27" comment="255.255.255.224"/>
+        <entry name="/28" value="28" comment="255.255.255.240"/>
+        <entry name="/29" value="29" comment="255.255.255.248"/>
+        <entry name="/30" value="30" comment="255.255.255.252"/>
+        <entry name="/31" value="31" comment="255.255.255.254"/>
+        <entry name="/32" value="32" comment="255.255.255.255"/>
+        <entry name="Not Fitted" value="0x3F"/>
+        <entry name="Error" value="0x3E" valid="false"/>
+    </type>
+
+    <!-- Structured Types -->
+    <!-- Note - Type specifiers must be given in XML terms.
+         E.g.: "Percentage, Bipolar", not "PercentageBipolar".
+    -->
+    <struct name="Steering Angle - Steering Output Pair">
+        <comment>Pairing of Steering Angle with Steering Output</comment>
+        <field name="Steering Angle" type="Angle Degrees, Bipolar" />
+        <field name="Steering Output" type="Percentage, Bipolar" />
+    </struct>
+    <struct name="Reverse Cylinder - Reverse Output Pair">
+        <comment>Pairing of Reverse Cylinder Length with Reverse Output</comment>
+        <field name="Reverse Cylinder" type="Length, Low" />
+        <field name="Reverse Output" type="Percentage, Bipolar" />
+    </struct>
+    <struct name="Shaft Speed - Throttle Demand Pair">
+        <comment>Pairing of Shaft Speed RPM with Throttle Demand</comment>
+        <field name="Shaft Speed" type="RPM" />
+        <field name="Throttle Demand" type="Percentage, Unipolar" />
+    </struct>
+    <struct name="Shaft Speed - Power Pair">
+        <comment>Pairing of Shaft Speed RPM with Throttle Demand</comment>
+        <field name="Shaft Speed" type="RPM, Bipolar" />
+        <field name="Power" type="Power, Ultra High" />
+    </struct>
+    <struct name="DEPRECATED Vessel Thrust Allocation Envelope">
+        <comment>A vessel thrust envelope</comment>
+        <field name="Surge Max" type="Thrust, Long" />
+        <field name="Sway Max" type="Thrust, Long" />
+        <field name="Yaw Max" type="Thrust, Long" />
+    </struct>
+    <struct name="Vessel Thrust Allocation Envelope">
+        <comment>A vessel thrust envelope</comment>
+        <field name="Surge Astern Max" type="Thrust, Tremendously High, Longer" />
+        <field name="Sway Max"         type="Thrust, Tremendously High, Longer" />
+        <field name="Yaw Max"          type="Torque, Tremendously High, Longer" />
+        <field name="Surge Ahead Max"  type="Thrust, Tremendously High, Longer" />
+    </struct>
+    <struct name="Vessel Axis Control Gains">
+        <comment>Gain coefficients for vessel axis control</comment>
+        <field name="Position Kp" type="Gain, Super High, Long" />
+        <field name="Rate Kp" type="Gain, Tremendously High, Longer" />
+        <field name="Rate Ki" type="Gain, Tremendously High, Longer" />
+        <field name="Rate Kaw" type="Gain, Super High, Long" />
+        <field name="Rate Kfftb" type="Ratio" />
+        <field name="Rate Kff" type="Ratio" />
+    </struct>
+    <struct name="Vessel Axis Time Intervals">
+        <comment>Time constants for vessel axis control</comment>
+        <field name="Surge" type="Time Interval" />
+        <field name="Sway" type="Time Interval" />
+        <field name="Yaw" type="Time Interval" />
+    </struct>
+    <struct name="Jet Offset">
+        <comment>The absolute Jet Offset in the X-axis (longitudinal axis from Stern to Bow) and Y-axis (transverse axis from Port to Starboard) from the origin.</comment>
+        <field name="In X" type="Length, High"/>
+        <field name="In Y" type="Length"/>
+    </struct>
+    <struct name="Sensor Ratio - Hydraulic Extension Pair">
+        <comment>The relationship between Sensor Ratio and Hydraulic Extension is not usually linear.
+            These pairs may be used in a lookup to correct this.
+        </comment>
+        <field name="Sensor Ratio" type="Ratio" />
+        <field name="Hydraulic Extension" type="Position" />
+    </struct>
+    <struct name="IPv4 Address">
+        <comment>
+            Internet Protocol v4 Address.
+            The numbering here corresponds to how an address is conventionally written, so
+            for 192.168.0.1 "Address 0" = 192 and "Address 3" = 1.
+            PENDING: This could live in a "HJInternetTypes" library but I think creating yet
+            another component to house a handful of types is of dubious value
+        </comment>
+        <field name="Address 0" type="u8"/>
+        <field name="Address 1" type="u8"/>
+        <field name="Address 2" type="u8"/>
+        <field name="Address 3" type="u8"/>
+        <entry name="Invalid" value="0, 0, 0, 0"/>
+    </struct>
+    <struct name="Input - Demand Pair">
+        <field name="Input" type="Percentage, Unipolar" />
+        <field name="Demand" type="Percentage, Unipolar" />
+    </struct>
+
+    <struct name="Propulsion Power - Genset Contribution Pair">
+        <field name="Required Propulsion Power" type="Power, Ultra High" />
+        <field name="Genset Contribution" type="Power, Ultra High" />
+    </struct>
+
+    <struct name="Modbus Source Binding">
+        <field name="Address" type="Holding Register Address" />
+        <field name="Source ID" type="u16" />
+    </struct>
+
+    <struct name="DIO Configuration">
+        <field name="Output" type="Output Function" />
+        <field name="Input" type="Input Function" />
+        <field name="Active State" type="Switch State" />
+        <field name="Pulse Time" type="Time Interval, Very High" />
+    </struct>
+    <struct name="Electrical System Interface Identifier">
+        <field name="Position" type="Electrical System Scope"/>
+        <field name="Instance" type="System Instance"/>
+    </struct>
+
+    <!-- PENDING - These should be in AVX3Types because sub-codes are an AVX3 thing,
+                   however that doesn't work at the moment because AVX3Types must be passed to AVX3Protocol
+                   gen before HJTypes so that AVX3Types is the default types namespace, but in that case HJTypes
+                   doesn't get passed when making the AVX3Types code-model so it doesn't know about the field types.
+                   This could be solved either by explicitly setting the default namespace in Protocol.xml, or by automatically
+                   figuring out the dependencies between Types dictionaries when building them and then building them in the
+                   correct order regardless of the order they are passed.
+                   -->
+    <struct name="Electrical System Sub-Code Instance Based">
+        <field name="Scope" type="Electrical System Scope"/>
+        <field name="Instance" type="Instance, Longer"/>
+    </struct>
+
+    <struct name="Electrical System Sub-Code System Based">
+        <field name="Scope" type="Electrical System Scope"/>
+        <field name="System" type="System Instance"/>
+        <field name="Sub-System" type="Sub-System Instance"/>
+    </struct>
+</dictionary>
+

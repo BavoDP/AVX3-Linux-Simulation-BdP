@@ -1,0 +1,122 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xsd:schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+            attributeFormDefault="unqualified"
+            elementFormDefault="qualified">
+
+  <xsd:element name="package">
+    <xsd:complexType>
+      <xsd:choice maxOccurs="unbounded">
+        <xsd:element name="parameterSet" type="parameterSetType" />
+      </xsd:choice>
+    </xsd:complexType>
+  </xsd:element>
+
+  <xsd:simpleType name="NotEmptyString">
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:simpleType name="scopeString">
+    <xsd:restriction base="xsd:string">
+      <xsd:enumeration value="PerNode" />
+      <xsd:enumeration value="PerPropulsionLine" />
+      <xsd:enumeration value="PerOperatingPosition" />
+      <xsd:enumeration value="PerElectricalSystemInterface" />
+      <xsd:enumeration value="PerElectricalSystem" />
+      <xsd:enumeration value="PerDPInterface" />
+      <xsd:enumeration value="PerBowThrusterInterface" />
+      <xsd:enumeration value="PerExternalControlInterface" />
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:simpleType name="SystemFunctionString">
+    <xsd:restriction base="xsd:string">
+      <xsd:enumeration value="AutopilotInterface" />
+      <xsd:enumeration value="JetInterface" />
+      <xsd:enumeration value="SteeringNozzleInterface" />
+      <xsd:enumeration value="ReverseDuctInterface" />
+      <xsd:enumeration value="BearingOilPumpInterface" />
+      <xsd:enumeration value="HydraulicOilPumpInterface" />
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <!-- These match HJTypes::ParameterInstance
+       ParameterInstance::None is specified by omitting the instance attribute,
+       so 'None' is not listed here
+  -->
+  <xsd:simpleType name="instanceString">
+    <xsd:restriction base="xsd:string">
+      <xsd:enumeration value="Steering" />
+      <xsd:enumeration value="Reverse" />
+      <!--Allocation Method combinations-->
+      <xsd:enumeration value="YawUsingSteeringSwayUsingJetOnly" />
+      <xsd:enumeration value="YawUsingDifferentialSwayUsingJetOnly" />
+      <xsd:enumeration value="YawUsingDifferentialAndSteeringSwayUsingJetOnly" />
+      <xsd:enumeration value="YawUsingSteeringSwayUsingJetAndBowThruster" />
+      <xsd:enumeration value="YawUsingDifferentialSwayUsingJetAndBowThruster" />
+      <xsd:enumeration value="YawUsingDifferentialAndSteeringSwayUsingJetAndBowThruster" />
+      <xsd:enumeration value="SteeringAndReverse" />
+      <xsd:enumeration value="Surge" />
+      <xsd:enumeration value="Sway" />
+      <xsd:enumeration value="Yaw" />
+      <xsd:enumeration value="Primary" />
+      <xsd:enumeration value="Secondary" />
+      <xsd:enumeration value="Generation" />
+      <xsd:enumeration value="All-Speed Boost" />
+      <xsd:enumeration value="High-Speed Boost" />
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <!-- These match the Common System Function libraries that currently exist in AVX.
+       The only advantage of listing them here is for validation and to prevent typos.
+       The Code-Gen just treats these naively as plain strings.
+       If no function is specified then the Parameter is exposed via the Node App's
+       Parameters.h.
+       If a function is specified then the Parameter is still implemented in the Node App's
+       Parameters.cpp, however in the <function>Parameters namespace instead.
+  -->
+  <xsd:simpleType name="functionString">
+    <xsd:restriction base="xsd:string">
+      <xsd:enumeration value="Vessel Control" />
+      <xsd:enumeration value="Propulsion Control" />
+      <xsd:enumeration value="Jet Control" />
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:complexType name="parameterSetType">
+    <xsd:choice minOccurs="0" maxOccurs="unbounded">
+      <xsd:element name="include" type="includeType" />
+      <xsd:element name="pg" type="pgType" />
+    </xsd:choice>
+    <xsd:attribute name="nodeType" type="NotEmptyString" use="required" />
+  </xsd:complexType>
+
+
+  <xsd:complexType name="includeType">
+    <xsd:attribute name="path" type="NotEmptyString" use="required" />
+  </xsd:complexType>
+
+  <xsd:complexType name="pgType">
+    <xsd:attribute name="name" type="NotEmptyString" use="required" />
+    <xsd:attribute name="scope" type="scopeString" use="optional" />
+    <xsd:attribute name="instance" type="instanceString" use="optional" />
+    <xsd:attribute name="SystemFunction" type="SystemFunctionString" use="optional" />
+    <xsd:attribute name="check" type="NotEmptyString" use="optional" />
+    <xsd:attribute name="function" type="functionString" use="optional" />
+      <!--  specifies the target package versions for which the PG is applicable.
+             The numbers are inclusive and may specify a package patch
+             e.g. FirstPackage="18" from package 18 (inclusive) to the latest
+                  FirstPackage="16" LastPackage="18" from package 16 to package 18 (inclusive)
+                  FirstPackage="16.2" means the PG is not applicable for 16.0 and 16.1,
+                  LastPackage="18" means the parameter is applicable for 18.0, 18.1, ... etc.
+             These attributes apply to _all_ the parameters in the PG. Further refinement can
+             be made with the xxxPackage attributes in the ParameterDefinition  -->
+    <xsd:attribute name="FirstPackage" type="xsd:decimal" use="optional" />
+    <xsd:attribute name="LastPackage" type="xsd:decimal" use="optional" />
+    <xsd:attribute name="ExcludedPackages" type="NotEmptyString" use="optional" />
+  </xsd:complexType>
+
+
+</xsd:schema>

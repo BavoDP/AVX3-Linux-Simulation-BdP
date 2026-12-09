@@ -1,0 +1,88 @@
+## Template for the Network Map .h file.
+##
+<% 
+    import sys
+
+    doc = params['doc']
+    nodename = doc.networkstack.codename
+%>
+## Code Layout Starts Here
+/// ${doc.networkstack.description}
+///
+/// Automagically generated - Do not edit!
+///
+/// Generator:
+///     ${params['helpers'].standardise_gen_path(sys.argv[0])}
+/// XML Model:
+///     ${params['helpers'].standardise_gen_path(params['model'].__file__)}
+/// Generator Command Line:
+///     ${' '.join(sys.argv[1:])}
+///
+
+#pragma once
+
+// Includes
+#include "HJNetworkComms/NetworkStack.h"
+
+
+// Defines & Macros
+
+namespace HamJet::Comms::Network
+{
+// Local data
+enum class BusPortID : uint32_t
+{
+% for network in doc.networkstack.networks:
+%    for port in network.ports:
+    ${port.codename},
+%    endfor
+%    for bridge in network.bridges:
+%        for port in bridge.ports:
+    ${port.codename},
+%        endfor
+%     endfor
+% endfor
+};
+
+enum class BusBridgeID : uint32_t
+{
+% for network in doc.networkstack.networks:
+%    for bridge in network.bridges:
+    ${bridge.codename},
+%    endfor
+% endfor
+};
+
+enum class NetworkPortID : uint32_t
+{
+% for network in doc.networkstack.networks:
+    ${network.idName()},
+% endfor
+};
+
+enum class FrameTunnelID : uint32_t
+{
+% for network in doc.networkstack.networks:
+%   if network.kind == "Tunnelled":
+    ${network.idName()},
+%   endif
+% endfor
+};
+
+enum class RxQueueID : uint8_t
+{
+    Primary = 0,
+% for queue in doc.networkstack.extrarxqueues:
+    ${queue.codename},
+% endfor
+};
+
+% if len( doc.networkstack.loopbacks ) > 0:
+static const uint_fast8_t LoopbackPortCapacity = ${doc.networkstack.loopbacks[0].capacity};
+
+% endif
+}
+// namespace HamJet::Comms::Network
+## Code Layout Ends Here
+## Helper Functions Start Here
+## Top Level Functions End Here

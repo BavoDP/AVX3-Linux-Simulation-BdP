@@ -1,0 +1,205 @@
+## Template for the Node Record .h file.
+##
+<%
+    import sys
+
+    doc = params['doc']
+    nodename = doc.noderecord.name
+    standardTypes = doc.types
+
+    # This must match 'OptionMetadataBitCount' in HamJet.Data.NodeRecords.AVX3.Base.BaseNodeRecord
+    optionMetadataBitCount = 1;
+%>
+## Code Layout Starts Here
+/// ${doc.noderecord.description}
+///
+/// @file ${nodename}NodeRecord.h
+/// @generated
+///
+/// Automagically generated - Do not edit!
+///
+/// Generator:
+///     ${params['helpers'].standardise_gen_path(sys.argv[0])}
+/// XML Model:
+///     ${params['helpers'].standardise_gen_path(params['model'].__file__)}
+/// Generator Command Line:
+///     ${' '.join(sys.argv[1:])}
+///
+/// @file ${nodename}NodeRecord.h
+/// @generated
+///
+
+#pragma once
+
+// Includes
+#include <stdint.h>
+#include "HJDataUtilities/IPackable.h"
+#include "HJDataUtilities/Packer.h"
+#include "HJDataUtilities/Unpacker.h"
+#include "AVX3Types/Types.h"
+#include "HJTypes/Types.h"
+% if nodename == "VDRIUExternalInterface":
+// PENDING: #6678 This is included especially for VDRIUExternalInterface.
+//          In the future we may look at scanning the types used in node record, and then dynamically includes different types.
+#include "NMEA0183Types/Types.h"
+% endif
+% if nodename == "XCIUControlInterface":
+// PENDING: This is included especially for XCIUControlInterface.
+//          In the future we may look at scanning the types used in node record, and then dynamically includes different types.
+#include "XCTypes/Types.h"
+% endif
+% if nodename == "ESIUControlInterface":
+// PENDING: This is included especially for ESIUControlInterface.
+//          In the future we may look at scanning the types used in node record, and then dynamically includes different types.
+//          Or just hook up a command line argument, the same as Protocol CodeGen.
+#include "XCTypes/Types.h"
+#include "DanfossECSTypes/Types.h"
+#include "CorvusESSTypes/Types.h"
+% endif
+
+// Defines & Macros
+
+// Types
+namespace AVX3
+{
+class ${nodename}NodeRecord : public HamJet::Data::Utilities::IPackable
+{
+    public:
+        static const uint8_t Version = ${doc.noderecord.version};
+        static const char* pInvalidContentDescription;
+
+        ${InsertPackableInterface()} \
+        ${InsertValidateInterface()} \
+    public:
+        % for section in doc.noderecord.sections:
+        ${InsertSection(section)}
+        % endfor
+    private:
+        static constexpr uint32_t _OptionMetadataBitCount = ${optionMetadataBitCount};
+};
+
+// PENDING: Remove once no longer useful
+static constexpr uint32_t ${nodename}NodeRecordSize  = sizeof( ${nodename}NodeRecord );
+}
+// namespace AVX3
+## Code Layout Ends Here
+## Helper Functions Start Here
+<%def name="InsertSectionDataInstance(data)">
+    % if data.option != "":
+    bool ${data.codename}${data.option};
+    ${data.codename}Data ${data.codename};
+    % elif data.count is not None:
+    static const uint32_t Maximum${data.codename}Count = ${data.count};
+    static const uint32_t ${data.codename}CountWidth = ${data.countWidth};
+         % if data.countWidth > 8:
+    static_assert( ${data.codename}CountWidth <= 8, "${data.codename}CountWidth exceeds type width of ${data.codename}Count" );
+        % endif
+        <% maximumCount = ( 1 << data.countWidth ) - 1; %>
+        % if data.count > maximumCount:
+    static_assert( Maximum${data.codename}Count <= ${maximumCount}, "Impossible Node Record defined, Maximum Count must fit in ${data.countWidth} bits!" );
+        % endif
+    uint8_t ${data.codename}Count;
+    ${data.codename}Data ${data.codename}[Maximum${data.codename}Count];
+    % else:
+    ${data.codename}Data ${data.codename};
+    % endif
+</%def>
+<%def name="InsertSectionDataFunctions(section)">
+    /// Packing/Unpacking functions for Data in ${section.name} Section:
+    % for data in section.datas:
+        /// ${data.name}
+        uint32_t ${data.codename}DataBitCount() const;
+        void PackData( const ${data.codename}Data& data, HamJet::Data::Utilities::Packer& packer );
+        bool UnpackData( ${data.codename}Data& data, HamJet::Data::Utilities::Unpacker& unpacker );
+    % endfor
+</%def>
+<%def name="InsertSectionData(section)">
+    /// Data for ${section.name} Section
+    % for data in section.datas:
+        struct ${data.codename}Data
+        {
+        % for field in data.fields:
+            ## enum can't have user defined constructor to set the default value. They are zero initialised and it is not always a sensible default value.
+            ## We want to initialise it to the type's default.
+            % if field.kind == "enum":
+                ${field.cppType} ${field.codename} = HamJet::Types::Default<${field.cppType}>();
+            % else:
+                ${field.cppType} ${field.codename};
+            % endif
+        % endfor
+            bool IsValid();
+        };
+        ${InsertSectionDataInstance(data)}
+    % endfor
+</%def>
+<%def name="InsertSectionInstance(section)">
+    % if section.option != "":
+    bool ${section.codename}${section.option};
+    ${section.codename}Section ${section.codename};
+    % elif section.count is not None:
+    static const uint32_t Maximum${section.codename}Count = ${section.count};
+    static const uint32_t ${section.codename}CountWidth = ${section.countWidth};
+        % if section.countWidth > 8:
+    static_assert( ${section.codename}CountWidth <= 8, "${section.codename}CountWidth exceeds type width of ${data.codename}Count" );
+        % endif
+        <% maximumCount = ( 1 << section.countWidth ) - 1; %>
+        % if section.count > maximumCount:
+    static_assert( Maximum${section.codename}Count <= ${maximumCount}, "Impossible Node Record defined, Maximum Count must fit in ${section.countWidth} bits!" );
+        % endif
+    uint8_t ${section.codename}Count;
+    ${section.codename}Section ${section.codename}[Maximum${section.codename}Count];
+    % else:
+    ${section.codename}Section ${section.codename};
+    % endif
+</%def>
+<%def name="InsertSectionFunctions(section)">
+    /// Packing/Unpacking functions for ${section.name} Section:
+    uint32_t SectionBitCount() const;
+    void PackSection( HamJet::Data::Utilities::Packer& packer );
+    bool UnpackSection( HamJet::Data::Utilities::Unpacker& unpacker );
+    bool IsValid();
+</%def>
+## Helper Functions End Here
+## Top Level Functions Start Here
+<%def name="InsertPackableInterface()">
+    /// @see IPackable::EncodedSize
+    /// Note this EncodedSize calculates the size based off the current state of the NodeRecord data.
+    /// This will differ based on sizes of arrays and optional data.
+    /// Calling this before all Count and Option fields are set will give an undefined result
+    ///
+    uint32_t EncodedSize() const override;
+
+    /// @see IPackable::PackIntoBytes
+    /// Not implemented for C++
+    ///
+    int32_t PackIntoBytes( uint8_t* pbuffer, uint32_t bufferCapacity ) const override;
+
+    /// @see IPackable::UnpackFromBytes
+    ///
+    bool UnpackFromBytes( const uint8_t* pbuffer, uint32_t bufferLength ) override;
+</%def>
+<%def name="InsertValidateInterface()">
+    /// Validate the counts and that all data fields are Valid in the NodeRecord once it is unpacked.
+    /// Checking before it is unpacked will check against whatever values are currently in memory.
+    /// All *Count values are checked against the maximum. This isn't foolproof and
+    /// will result in false negatives, but it won't cause false positives, and will
+    /// provide protection against corrupted or badly formatted data.
+    ///
+    bool IsValid();
+
+</%def>
+<%def name="InsertSection(section)" >
+    /// ${section.name} Section
+    struct ${section.codename}Section
+    {
+        ${InsertSectionData(section)}
+        ${InsertSectionDataFunctions(section)}
+    % for subsection in section.sections:
+        ${InsertSection(subsection)}
+    % endfor
+    ${InsertSectionFunctions(section)}
+    };
+    ${InsertSectionInstance(section)}
+    /// End of ${section.name} Section
+</%def>
+## Top Level Functions End Here

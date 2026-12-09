@@ -1,0 +1,14 @@
+﻿namespace HamJet.Models.SystemModels.AVX3
+{
+    // MouseBoat Unit
+    //
+    public class MBU : ThreeAxisUnit
+    {
+        ///////////////////////////////////////////////////////////////////////
+        // Constructor
+        ///////////////////////////////////////////////////////////////////////
+        public MBU()
+        {
+        }
+    }
+}

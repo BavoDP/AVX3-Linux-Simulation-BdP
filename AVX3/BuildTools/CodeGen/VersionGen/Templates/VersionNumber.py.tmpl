@@ -1,0 +1,92 @@
+## Template for the implementation of Python Version Number code.
+##
+## @file VersionNumber.py.tmpl
+## @date 15/02/2016
+##
+<% import sys %>\
+<% import os %>\
+<%
+    # Start with a pile of pre-processing to get things nicely arranged for easy use later...
+    doc = params['doc']
+    helpers = params['helpers']
+
+    defines = params['defines']
+    build = defines.get('BUILD_NUMBER', '0')
+    BuildNum = int(build, 0)
+
+    if doc.version.package is not None:
+        if doc.version.package.PatchNum is not None:
+            PackagePatchStr = '.' + str(doc.version.package.PatchNum)
+        else:
+            PackagePatchStr = ''
+%>\
+""" ${doc.version.description}.
+
+    Automagically generated - Do not edit!
+
+    For an explanation of Versioning in HJ code, see:
+    '\\hamctl\Information Libraries\Activities Library\Asset Activities\Control Systems\AVX3\Development\Design\2015-01 Source Code Organisation\Deliverables\Software Versioning.pdf'
+
+    Generator:
+        ${helpers.standardise_gen_path(sys.argv[0])}
+    XML Model:
+        ${helpers.standardise_gen_path(params['model'].__file__)}
+    Generator Command Line:
+        ${' '.join(sys.argv[1:])}
+"""
+
+#WLF:-???
+# import sys
+# sys.path.append(sys.path[0] + '/../../Platform')
+# from HamJet.Utils import HJVersion
+# % if doc.version.group is not None:
+# AppVersion = HJVersion.Version(${doc.version.group.major}, ${doc.version.group.minor}, ${build}, ${doc.version.group.patch})
+# ENDWLF:-???
+
+# PENDING:(WLF:) This should be part of HamJet::Services::Characteristics::Identity...
+class VersionStage():
+    Release = 0
+    ReleaseCandidate = 1
+    Beta = 2
+    InDevelopment = 3
+
+
+% if doc.version.group is not None:
+Major = int(${doc.version.group.major})
+Minor = int(${doc.version.group.minor})
+# '0' = 'Unpatched'; 1 is the first patch
+Patch = int(${doc.version.group.patch})
+
+% elif doc.version.package is not None:
+Set = int(${doc.version.package.set})
+    % if doc.version.package.PatchNum is not None:
+# '0' = 'Unpatched'; 1 is the first patch
+Patch = int(${doc.version.package.patch})
+    % endif
+
+% else:
+% endif
+# Version 'Build' number is always '0' on development machines - it is only
+# set properly by the Build Server.
+# See: "\\hamctl\Information Libraries\Activities Library\Asset Activities\Control Systems\AVX3\Development\Design\2015-01 Source Code Organisation\Deliverables\Software Versioning.pdf"
+Build = int(${build})
+% if doc.version.component is not None:
+
+Stage = VersionStage.${doc.version.component.stage}
+% endif
+
+% if doc.version.group is not None:
+# The File Version as a Windows-compatible string - suitable for use
+# as 'version' in py2exe files.
+# Note that 'Build' ALWAYS equals '0' for File Version.
+FileVersion = "${doc.version.group.MajorNum}.${doc.version.group.MinorNum}.0.${doc.version.group.PatchNum}"
+
+# The FULL Product Version as a Windows-compatible string - suitable
+# for use as 'product_version' in py2exe files,
+# and for presentation (in GUIs and as a response to '--version').
+    % if doc.version.component is not None:
+ProductVersion = "${doc.version.group.MajorNum}.${doc.version.group.MinorNum}.${BuildNum}.${doc.version.group.PatchNum}${doc.version.component.StageSuffix}"
+    % else:
+ProductVersion = "${doc.version.group.MajorNum}.${doc.version.group.MinorNum}.${BuildNum}.${doc.version.group.PatchNum}"
+    % endif
+% endif

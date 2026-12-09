@@ -1,0 +1,131 @@
+<!DOCTYPE CrossStudio_Project_File>
+<solution Name="VesselControlCommon-ARMv7EM" target="8" version="2">
+  <project Name="VesselControlCommon-ARMv7EM-Prebuild">
+    <configuration
+      Name="Common"
+      build_always_rebuild="Yes"
+      combine_command="HJBash -c make all -s -f VesselControlCommon-ARMv7EM-Prebuild.mk"
+      combine_output_filepath="Source/Generated/timestamp.ts"
+      project_type="Combining" />
+    <folder Name="Source Files">
+      <file file_name="Source/StateMachines.mdxml" />
+    </folder>
+    <file file_name="GenerateCode.mk" />
+  </project>
+  <project Name="VesselControlCommon-ARMv7EM">
+    <configuration
+      Name="Common"
+      Platform="ARM"
+      arm_architecture="v7EM"
+      arm_core_type="Cortex-M4"
+      arm_instruction_set="Thumb"
+      arm_library_instruction_set="Thumb"
+      c_additional_options="-Wshadow"
+      c_enforce_ansi_checking="Yes"
+      c_preprocessor_definitions="TOOLCHAIN_RCWARM_$(StudioMajorVersion)_$(StudioMinorVersion);ARCHITECTURE_ARMV7EM"
+      c_user_include_directories="Interface;Interface/Generated"
+      gcc_c_language_standard="c11"
+      gcc_cplusplus_language_standard="c++20"
+      hidden="Yes"
+      project_dependencies="VesselControlCommon-ARMv7EM-Prebuild(VesselControlCommon-ARMv7EM);HJTypes-ARMv7EM(HJTypes-ARMv7EM);SystemModelBase-ARMv7EM(SystemModelBase-ARMv7EM);Common-ARMv7EM(Common-ARMv7EM);AVX3Protocol-ARMv7EM-Prebuild(AVX3Protocol-ARMv7EM);AVX3Types-ARMv7EM-Prebuild(AVX3Types-ARMv7EM);HJTypes-ARMv7EM-Prebuild(HJTypes-ARMv7EM);ISO11783Protocol-ARMv7EM-Prebuild(ISO11783Protocol-ARMv7EM);NMEA2000Protocol-ARMv7EM-Prebuild(NMEA2000Protocol-ARMv7EM);NMEA2000Types-ARMv7EM-Prebuild(NMEA2000Types-ARMv7EM);HJProtocol-ARMv7EM-Prebuild(HJProtocol-ARMv7EM);ISO11783Types-ARMv7EM-Prebuild(ISO11783Types-ARMv7EM)"
+      project_type="Library" />
+    <folder Name="Source Files">
+      <configuration Name="Common" filter="c;cpp;cxx;cc;h;s;asm;inc" />
+      <file file_name="Source/ControlModeManager.cpp" />
+      <file file_name="Source/ControlModeSTM.cpp" />
+      <file file_name="Source/ControlSyncManager.cpp" />
+      <file file_name="Source/Transfer.cpp" />
+      <folder Name="Generated">
+        <file file_name="Source/Generated/BaseControlModeSTM.cpp" />
+        <file file_name="Source/Generated/ElectricalSystemNotificationDatabase.cpp" />
+        <file file_name="Source/Generated/ElectricalSystemErrorDecoder.cpp" />
+        <file file_name="Source/Generated/BaseParallelHybridVesselPowerModeSTM.cpp" />
+      </folder>
+      <file file_name="Source/AdvancedControlProcessor.cpp" />
+      <file file_name="Source/AutopilotController.cpp" />
+      <file file_name="Source/ControlSetProcessorData.cpp" />
+      <file file_name="Source/GearboxSTMManager.cpp" />
+      <file file_name="Source/RemoteActionMonitor.cpp" />
+      <file file_name="Source/RemoteAvailabilityManager.cpp" />
+      <file file_name="Source/RemoteDemandController.cpp" />
+      <file file_name="Source/RemoteFeedbackManager.cpp" />
+      <file file_name="Source/RemoteNotificationController.cpp" />
+      <file file_name="Source/RemoteNotificationControllerData.cpp" />
+      <file file_name="Source/RemoteSourceTracker.cpp" />
+      <file file_name="Source/StandardControlSetProcessor.cpp" />
+      <file file_name="Source/ThreeAxisControlSetProcessor.cpp" />
+      <file file_name="Source/VesselStatusReporter.cpp" />
+      <file file_name="Source/RemoteErrorControllerData.cpp" />
+      <file file_name="Source/IlluminationController.cpp" />
+      <file file_name="Source/TargetedControlSetProcessor.cpp" />
+      <file file_name="Source/SystemUnitMonitor.cpp" />
+      <file file_name="Source/UnitReplacementMonitor.cpp" />
+      <file file_name="Source/RemoteBackupController.cpp" />
+      <file file_name="Source/FiFiDemandController.cpp" />
+      <file file_name="Source/FireFightingIndex.cpp" />
+      <file file_name="Source/RemoteElectricalSystemController.cpp" />
+      <file file_name="Source/VesselPowerDirector.cpp" />
+      <file file_name="Source/SeriesHybridVesselPowerManager.cpp" />
+      <file file_name="Source/ParallelHybridVesselPowerManager.cpp" />
+      <file file_name="Source/ParallelHybridVesselPowerModeSTM.cpp" />
+      <file file_name="Source/SeriesHybridVesselPowerModeSTM.cpp" />
+      <file file_name="Source/ElectricalSystemNotificationGenerator.cpp" />
+      <file file_name="Source/RemoteNotificationDelayTimers.cpp" />
+      <file file_name="Source/ElectricalSystemOperationController.cpp" />
+    </folder>
+    <folder Name="Interface">
+      <file file_name="Interface/ControlModeManager.h" />
+      <file file_name="Interface/ControlModeSTM.h" />
+      <file file_name="Interface/ControlSyncManager.h" />
+      <file file_name="Interface/Transfer.h" />
+      <folder Name="Generated">
+        <file file_name="Interface/Generated/BaseControlModeSTM.h" />
+        <file file_name="Interface/Generated/ElectricalSystemNotificationDatabase.h" />
+        <file file_name="Interface/Generated/BaseParallelHybridVesselPowerModeSTM.h" />
+        <file file_name="Interface/ElectricalSystemNotificationGenerator.h" />
+      </folder>
+      <file file_name="Interface/AdvancedControlProcessor.h" />
+      <file file_name="Interface/AutopilotController.h" />
+      <file file_name="Interface/ControlSetProcessorData.h" />
+      <file file_name="Interface/GearboxSTMManager.h" />
+      <file file_name="Interface/RemoteActionMonitor.h" />
+      <file file_name="Interface/RemoteAvailabilityManager.h" />
+      <file file_name="Interface/RemoteDemandController.h" />
+      <file file_name="Interface/RemoteDemandTarget.h" />
+      <file file_name="Interface/RemoteFeedbackManager.h" />
+      <file file_name="Interface/RemoteNotificationController.h" />
+      <file file_name="Interface/RemoteSourceTracker.h" />
+      <file file_name="Interface/StandardControlSetProcessor.h" />
+      <file file_name="Interface/ThreeAxisControlSetProcessor.h" />
+      <file file_name="Interface/VesselControlAdjustments.h" />
+      <file file_name="Interface/VesselControlMeasurements.h" />
+      <file file_name="Interface/VesselControlParameters.h" />
+      <file file_name="Interface/VesselStatusReporter.h" />
+      <file file_name="Interface/IlluminationController.h" />
+      <file file_name="Interface/TargetedControlSetProcessor.h" />
+      <file file_name="Interface/SystemUnitMonitor.h" />
+      <file file_name="Interface/UnitReplacementMonitor.h" />
+      <file file_name="Interface/RemoteBackupController.h" />
+      <file file_name="Interface/FiFiDemandController.h" />
+      <file file_name="Interface/FireFightingIndex.h" />
+      <file file_name="Interface/RemoteElectricalSystemController.h" />
+      <file file_name="Interface/VesselPowerManager.h" />
+      <file file_name="Interface/NonHybridVesselPowerManager.h" />
+      <file file_name="Interface/ParallelHybridPowerModeSTM.h" />
+      <file file_name="Interface/ParallelHybridVesselPowerManager.h" />
+      <file file_name="Interface/SeriesHybridVesselPowerManager.h" />
+      <file file_name="Interface/VesselPowerDirector.h" />
+      <file file_name="Interface/SeriesHybridVesselPowerModeSTM.h" />
+      <file file_name="Interface/RemoteNotificationDelayTimers.h" />
+      <file file_name="Interface/ElectricalSystemOperationController.h" />
+    </folder>
+    <folder Name="Definitions">
+      <file file_name="Source/StateMachines.mdxml" />
+    </folder>
+  </project>
+  <configuration
+    Name="Project"
+    c_preprocessor_definitions="__THUMB"
+    hidden="Yes" />
+  <configuration Name="Common" gcc_cplusplus_language_standard="gnu++17" />
+</solution>

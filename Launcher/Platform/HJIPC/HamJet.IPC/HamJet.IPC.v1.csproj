@@ -1,0 +1,99 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <LangVersion>14.0</LangVersion>
+    <OutputType>Library</OutputType>
+
+    <RootNamespace>HamJet.Services.IPC</RootNamespace>
+    <AssemblyName>HamJet.IPC.v1</AssemblyName>
+
+    <!-- Match old behaviour: only compile explicitly listed files -->
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+
+    <!-- Because you have Properties\AssemblyInfo.cs -->
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+
+    <!-- Keep behaviour close to old project -->
+    <ImplicitUsings>false</ImplicitUsings>
+    <Nullable>disable</Nullable>
+	
+	<Deterministic>false</Deterministic>
+	<UseWPF>true</UseWPF>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>$(SolutionDir)\Output\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>$(SolutionDir)\Output\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+
+  <!-- Explicit compile items because default compile items are disabled -->
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Source\Generated\VersionNumber.cs" />
+    <Compile Include="Source\HelperClasses\AsyncExtensions.cs" />
+    <Compile Include="Source\HelperClasses\EventArgs.cs" />
+    <Compile Include="Source\HelperClasses\EventHandlerExtensions.cs" />
+    <Compile Include="Source\HelperClasses\FormattedMessageDecoder.cs" />
+    <Compile Include="Source\NamedPipes\Pipe.cs" />
+    <Compile Include="Source\NamedPipes\PipeClient.cs" />
+    <Compile Include="Source\NamedPipes\PipeServerStream.cs" />
+    <Compile Include="Source\NamedPipes\PipeServer.cs" />
+    <Compile Include="Source\ProgramControl\IndirectProgramRunner.cs" />
+    <Compile Include="Source\Services\CANMessageService.cs" />
+    <Compile Include="Source\UDP\IPCDirectory.cs" />
+    <Compile Include="Source\UDP\ISocket.cs" />
+    <Compile Include="Source\UDP\UDPFormattedMessageSocket.cs" />
+    <Compile Include="Source\UDP\UDPSocket.cs" />
+    <Compile Include="Source\UDP\UDPStringSocket.cs" />
+  </ItemGroup>
+
+  <!-- WindowsBase isn't automatically referenced in net10.0, keep it explicit -->
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Platform\BaseProtocol\HamJet.Protocol.Base.v1.csproj" />
+    <ProjectReference Include="..\..\..\Platform\HJDataUtilities\HamJet.Data.Utilities.v2.csproj" />
+    <ProjectReference Include="..\..\..\Platform\IPCProtocol\HamJet.Protocols.IPC.v1.csproj" />
+    <ProjectReference Include="..\..\..\Platform\ISO11783Protocol\HamJet.Protocols.ISO11783.v1.csproj" />
+    <ProjectReference Include="..\HamJet.IPC.ProgramControl\HamJet.IPC.ProgramControl.v1.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\Version-HJIPC.xml">
+      <Link>Version-HJIPC.xml</Link>
+    </Content>
+    <Content Include="HamJet.IPC-CodeGen.mk" />
+    <Content Include="Version-HamJet.IPC.xml" />
+  </ItemGroup>
+  <!-- Pre-build make step, converted from old PreBuildEvent -->
+  <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
+    <Exec Command="HJBash -c make -s -C $(ProjectDir) -f $(ProjectDir)HamJet.IPC-CodeGen.mk all" />
+  </Target>
+
+    <ItemGroup>
+        <!-- This marks VersionNumber.cs as generated so VS knows to include it *after* generating -->
+		<Compile Remove="Source\Generated\*.cs" />
+		<Compile Include="Source\Generated\VersionNumber.cs">
+			<AutoGen>true</AutoGen>
+			<DesignTime>true</DesignTime>
+		</Compile>
+	</ItemGroup>
+
+</Project>

@@ -1,0 +1,476 @@
+## Template for the definitions of packable ParameterGroups and FormattedMessages.
+##
+## @file Protocol.cpp.tmpl
+## @date 13/07/2015
+##
+<% import sys %>\
+<% import os %>\
+<% from math import ceil %>\
+/// Packing, unpacking and initialisation of structs for ${params['doc'].codemodel.name}.
+/// Protocol Version = ${params['doc'].codemodel.version}
+///
+/// Automagically generated - Do not edit!
+///
+/// Generator:
+///     ${params['helpers'].standardise_gen_path(sys.argv[0])}
+/// XML Model:
+///     ${params['helpers'].standardise_gen_path(params['model'].__file__)}
+/// Generator Command Line:
+///     ${' '.join(sys.argv[1:])}
+///
+/// $generated
+///
+<%
+    doc = params['doc']
+    allpgns = []
+    allpgns.extend(doc.codemodel.pgns)
+    # flatten the pgns and collections of pgns into allpgns(we only care about the structure for PGNumber partitioning):
+    [allpgns.extend(p) for p in [c.pgns for c in doc.codemodel.collections]]
+%>\
+<%
+    #BEGIN DOCUMENT
+%>\
+
+// Includes
+
+#include <stdint.h>
+#include <cstring>
+
+#include "HamRTime/Diagnostics/Debug.h"
+#include "HamRTime/Utilities/BitConverter.h"
+#include "HJDataUtilities/Packer.h"
+#include "HJDataUtilities/Unpacker.h"
+#include "HJDataUtilities/BitArithmetic.h"
+
+#include "${doc.codemodel.codename}/ProtocolDefinitions.h"
+#include "${doc.codemodel.codename}/Protocol.h"
+
+
+// Defines & Macros
+
+// Types
+
+// Local functions
+
+using namespace HamJet::Protocols;
+using namespace HamJet::Protocols::BaseProtocol;
+using namespace HamJet::Data::Utilities;
+
+% if len(allpgns) > 0:
+${writeIsFastPacketFunction(allpgns, doc.codemodel.codename)}\
+% endif
+
+%for pg in allpgns:
+    % if not pg.isdummy:
+${writePGInitialisation(pg)}\
+${writeProtocolPacking(pg)}\
+${writeParameterPairsClass(pg)}\
+${writeEqualityOperators(pg)}\
+    % endif
+%endfor
+
+%for msg in doc.codemodel.msgs:
+${writeMSGInitialisation(msg)}\
+${writeProtocolPacking(msg)}\
+
+${writeEqualityOperators(msg)}\
+%endfor
+
+<%
+    #END DOCUMENT
+%>\
+##
+## writeIsFastPacketFunction(pgns, codename)
+##
+<%def name="writeIsFastPacketFunction(pgns, codename)">\
+bool HamJet::Protocols::${codename}::IsFastPacketPGN( PGNumber PGN )
+{
+    // We could use a switch here but we need multiple PGNs in the PGNumber enum with the same value:
+    % for pgn in pgns:
+        %if not pgn.isdummy:
+    if (PGN == PGN${pgn.codename})
+    {
+        % if pgn.isFastPacket:
+        return true;
+        % else:
+        return false;
+        % endif
+    }
+        % endif
+    % endfor
+    // default:
+    return false;
+}
+</%def>\
+##
+## writePGInitialisation(packet)
+##
+<%def name="writePGInitialisation(packet)">\
+% if packet.description:
+//////////////////////////////////////////////////////////////////////////////
+    % for line in packet.description.splitlines():
+//  ${line.strip()}
+    % endfor
+//////////////////////////////////////////////////////////////////////////////
+% endif
+
+%if len(packet.fields) > 0:
+${doc.codemodel.codename}::${packet.codename}::${packet.codename}(${packet.fieldsString["cpp"]})
+{
+${setFields(packet)}\
+}
+% endif
+
+</%def>\
+##
+## writeMSGInitialisation(packet)
+##
+<%def name="writeMSGInitialisation(packet)">\
+% if packet.description:
+//////////////////////////////////////////////////////////////////////////////
+    % for line in packet.description.splitlines():
+//  ${line.strip()}
+    % endfor
+//////////////////////////////////////////////////////////////////////////////
+% endif
+
+${doc.codemodel.codename}::${packet.codename}::${packet.codename}(): FormattedMessage(${packet.encodedsize}, MessageFormat::${packet.fmt})
+{
+}
+
+${doc.codemodel.codename}::${packet.codename}::${packet.codename}(${packet.fieldsString["cpp"]}): FormattedMessage(${packet.encodedsize}, MessageFormat::${packet.fmt})
+{
+${setFields(packet)}\
+}
+
+</%def>\
+##
+## setFields(packet)
+##
+<%def name="setFields(packet)">\
+% if (len([f for f in packet.fields if not f.isSentNonArg and not f.isUnsentArg and f.fieldtype == "array" and f.fixedValue["cpp"] == ""]) > 0):
+    uint32_t toCopy;
+% endif
+% for field in [f for f in packet.fields if (not f.isSentNonArg) and (not f.isUnsentArg) and f.fixedValue["cpp"] == ""]:
+    % if field.fieldtype == "field":
+    ${field.codename} = ${field.instancename};
+    % elif field.fieldtype == "blob":
+    if ( ${field.instancename} != nullptr )
+    {
+        ${field.codename}.Set( ${field.instancename}->WritableData(), ${field.instancename}->Count() );
+    }
+    % elif field.fieldtype == "array":
+    toCopy = num${field.codename};
+    if (num${field.codename} > ${field.count})
+    {
+        toCopy = ${field.count};
+    }
+    for (uint32_t i = 0; i < toCopy; i++)
+    {
+        ${field.codename}[i] = ${field.instancename}[i];
+    }
+    % endif
+% endfor
+</%def>\
+##
+## writeProtocolPacking(packet)
+##
+<%def name="writeProtocolPacking(packet)">\
+/// Encode the packable struct into a buffer.
+///
+int32_t ${doc.codemodel.codename}::${packet.codename}::PackIntoBytes( uint8_t* pbuffer, uint32_t bufferCapacity ) const
+{
+    if ( bufferCapacity >= EncodedSize() )
+    {
+<% index = 0 %>\
+        Packer packer(pbuffer, bufferCapacity);
+        % for field in [f for f in packet.fields if not f.isUnsentArg or f.fieldtype == 'extension']:
+            % if field.fieldtype == "field":
+${PackStandardField(field)}\
+<% index += field.width %>\
+            % elif field.fieldtype == "array":
+${PackArray(field)}\
+<% index += ( field.width * field.count ) %>\
+            % elif field.fieldtype == "fill":
+${PackFill(field)}\
+<% index += field.width %>\
+            % elif field.fieldtype == "blob":
+${PackBlob(field)}\
+## index is not updated as Blob are always assumed to byte aligned.
+            % elif field.fieldtype == "extension":
+        //
+        // Extension. ${field.comment}
+            % else:
+        // WARNING: Unrecognised fieldtype specified for field ${field.codename}
+            % endif
+        % endfor
+        static_assert( ( ${index} % 8 ) == 0, "${packet.codename}: must be byte aligned." );
+
+        return packer.Size();
+    }
+    else
+    {
+        return 0;
+    }
+}
+
+/// Decode the fields from the bytes stored in a buffer.
+///
+bool ${doc.codemodel.codename}::${packet.codename}::UnpackFromBytes( const uint8_t* pbuffer, uint32_t bufferLength )
+{
+    % if packet.validEncodedSizes[0] != 0:
+    if ( bufferLength < ${packet.validEncodedSizes[0]} )
+    {
+        // Fail - message too small!
+        return false;
+    }
+
+    if ( pbuffer == nullptr )
+    {
+        // Fail - message has no data!
+        return false;
+    }
+    % endif
+<% validSizeIndex = 1 %>\
+    Unpacker unpacker(pbuffer, bufferLength);
+## Extension marker field is included in the for loop.
+
+    % for field in [f for f in packet.fields if not f.isUnsentArg or f.fieldtype == 'extension']:
+        % if field.fieldtype == "field":
+${UnpackStandardField(field)}\
+        % elif field.fieldtype == "array":
+${UnpackArray(field)}\
+         % elif field.fieldtype == "fill":
+${UnpackFill(field)}\
+        % elif field.fieldtype == "blob":
+${UnpackBlob(field)}\
+        % elif field.fieldtype == "extension":
+    if ( bufferLength < ${packet.validEncodedSizes[validSizeIndex]} )
+    {
+        // We're awl dun here...
+        return true;
+    }
+
+    // Extension. ${field.comment}
+    //
+<% validSizeIndex += 1 %>\
+        % else:
+    // WARNING: Unrecognised fieldtype specified for field ${field.codename}
+        % endif
+    % endfor
+    return true;
+}
+</%def>\
+##
+## writeParameterPairsClass(pg)
+##
+<%def name="writeParameterPairsClass(pg)">\
+<%
+    parampairs = []
+    if pg.hasParameterPairs:
+        parampairs.extend(f for f in pg.fields if not f.isUnsentArg and not f.isSentNonArg)
+    else:
+        parampairs.extend(f for f in pg.fields if f.isParameterPair and not f.isUnsentArg and not f.isSentNonArg)
+%>\
+% if pg.hasParameterPairs or len(parampairs) > 0:
+<% classfqn = doc.codemodel.codename + '::' + pg.codename + 'ParameterPairs' %>\
+///
+/// ParameterPairs for ${pg.codename} Complex Requests and/or Commands
+///
+% if 'blob' not in [pair.fieldtype for pair in parampairs]:
+void ${classfqn}::ApplyRelevantFieldsToParameterGroup( ${pg.codename}& parameterGroup ) const
+{
+    % for paramfield in parampairs:
+    if ( ${paramfield.codename}.IsRelevant() )
+    {
+        % if paramfield.fieldtype == 'array':
+        ${paramfield.codename}.CopyTo( parameterGroup.${paramfield.codename} );
+        % else:
+        parameterGroup.${paramfield.codename} = ${paramfield.codename}.GetValue();
+        % endif
+    }
+    % endfor
+}
+% endif
+
+void ${classfqn}::Clear()
+{
+    % for paramfield in parampairs:
+    ${paramfield.codename} = {};
+    % endfor
+}
+
+HamJet::RTE::Collections::Blob* ${classfqn}::Pack()
+{
+    _number = 0;
+    % if len(parampairs) > 0:
+    Packer packer( _data, sizeof(_data) );
+      % for paramfield in parampairs:
+    if ( ${paramfield.codename}.IsRelevant() )
+    {
+        HamJet::Types::PackUsingNativeWidth( decltype( ${paramfield.codename} )::FieldNumber, packer );
+        HamJet::Types::PackInto( ${paramfield.codename}, packer );
+        packer.SkipToBoundary();
+        _number++;
+    }
+      % endfor
+    _blob.Set( _data, packer.Size() );
+    % endif
+    return &_blob;
+}
+
+void ${classfqn}::Unpack( uint32_t numParamPairs )
+{
+    % if len(parampairs) > 0:
+    Unpacker unpacker( _blob.Data(), _blob.Count() );
+    _number = 0;
+    for (uint32_t i = 0; ( ( i < numParamPairs )  && ( unpacker.Remaining() > 0 ) ); i++)
+    {
+        const auto fieldNumber = HamJet::Types::UnpackUsingNativeWidth<uint8_t>( unpacker );
+        switch ( fieldNumber )
+        {
+        % for paramfield in parampairs:
+            case decltype( ${paramfield.codename} )::FieldNumber:
+                ${paramfield.codename} = HamJet::Types::UnpackFrom<decltype( ${paramfield.codename} )>( unpacker );
+                break;
+        % endfor
+            default:
+                // We can't correctly advance the Unpacker, as we don't know about this Field (assuming it's even valid)! We must abort.
+                i = numParamPairs;
+                break;
+        }
+        unpacker.SkipToBoundary();
+        _number++;
+    }
+    % endif
+}
+
+
+% endif
+</%def>\
+##
+## Functions for packing and unpacking different kinds of fields:
+## Note these should all be indented to:
+##      |here
+<%def name="PackStandardField(field)">\
+    % if field.kind == "native":
+        HamJet::Types::PackInto<${field.cppDatatype}, ${field.width}>( ${field.codename}, packer );
+    % else:
+        HamJet::Types::PackInto( ${field.codename}, packer );
+    % endif
+</%def>\
+##
+## UnpackStandardField(field)
+##
+<%def name="UnpackStandardField(field)">\
+    % if field.kind == "native":
+    ${field.codename} = HamJet::Types::UnpackFrom<${field.cppDatatype}, ${field.width}>( unpacker );
+    % else:
+    ${field.codename} = HamJet::Types::UnpackFrom<${field.cppDatatype}>( unpacker );
+    % endif
+</%def>\
+##
+## PackArray(field)
+##
+<%def name="PackArray(field)">\
+        for (uint32_t i = 0; i < ${field.count}; i++)
+        {
+        % if field.kind == "native":
+            HamJet::Types::PackInto<${field.cppDatatype[0:-1]}, ${field.width}>( ${field.codename}[i], packer );
+        % else:
+            HamJet::Types::PackInto( ${field.codename}[i], packer );
+        % endif
+        }
+</%def>\
+##
+## UnpackArray(field)
+##
+<%def name="UnpackArray(field)">\
+    for (uint32_t i = 0; ( ( i < ${field.count} ) && ( (unpacker.RemainingBits()) >= ${field.width} ) ); i++)
+    {
+    % if field.kind == "native":
+         ${field.codename}[i] = HamJet::Types::UnpackFrom<${field.cppDatatype[0:-1]}, ${field.width}>( unpacker );
+    % else:
+         ${field.codename}[i] = HamJet::Types::UnpackFrom<${field.cppDatatype[0:-1]}>( unpacker );
+    % endif
+    }
+</%def>\
+##
+##
+<%def name="PackFill(field)">\
+        // ${field.width} bit fill
+% if doc.codemodel.fill == 0:
+    % if field.width <= 32:
+        packer.Add${"BigEndian" if field.bigEndian else ""}( 0, ${field.width} );
+    % else:
+        packer.AddULong${"BigEndian" if field.bigEndian else ""}( 0, ${field.width} );
+    % endif
+% else:
+    % if field.width <= 32:
+        packer.Add${"BigEndian" if field.bigEndian else ""}( 0xFFFFFFFFuL, ${field.width} );
+    % else:
+        packer.AddULong${"BigEndian" if field.bigEndian else ""}( 0xFFFFFFFFFFFFFFFFuLL, ${field.width} );
+    % endif
+% endif
+</%def>\
+##
+##
+<%def name="UnpackFill(field)">\
+    // ${field.width} bit fill
+    unpacker.Skip(${field.width});
+</%def>\
+##
+##
+<%def name="PackBlob(field)">\
+        if ( !${field.codename}.IsEmpty() )
+        {
+            for ( uint32_t i = 0; i < ${field.codename}.Count(); i++ )
+            {
+                packer.Add( ${field.codename}.Byte(i), ${field.width} );
+            }
+        }
+</%def>\
+##
+##
+<%def name="UnpackBlob(field)">\
+## PENDING:(WLF:) Deal with fixed-size Blobs??? As uint8_t {field.codename}[${field.count}];???
+## PENDING:(WLF:) Deal with Blobs with 'Count' byte...
+    if ( !${field.codename}.IsEmpty() )
+    {
+        uint32_t count = 0;
+        while ( ( count < ${field.codename}.Count() ) && ( (unpacker.RemainingBits()) >= ${field.width} ) )
+        {
+            ${field.codename}.SetByte( count, static_cast<uint8_t>(unpacker.Get(${field.width})) );
+            count++;
+        }
+        ${field.codename}.Truncate( count );
+    }
+    else
+    {
+        ${field.codename}.Set( const_cast<uint8_t*>(unpacker.Peek()), unpacker.Remaining() );
+    }
+</%def>\
+
+##
+## writeEqualityOperators(packet)
+##
+<%def name="writeEqualityOperators(packet)">\
+bool ${doc.codemodel.codename}::${packet.codename}::operator==( const ${doc.codemodel.codename}::${packet.codename}& other ) const
+{
+    bool isEqual = true;
+    % for field in [ f for f in packet.fields if not f.isSentNonArg and not f.isUnsentArg]:
+        % if field.fieldtype == "field":
+    isEqual = isEqual && (this->${field.codename} == other.${field.codename});
+        % elif field.fieldtype == "array":
+    for (uint32_t i = 0; i < ${field.count} && isEqual; i++)
+    {
+        isEqual = isEqual && (this->${field.codename}[i] == other.${field.codename}[i]);
+    }
+        % elif field.fieldtype == "blob":
+    isEqual = isEqual && this->${field.codename}.Count() == other.${field.codename}.Count();
+    isEqual = isEqual && ( memcmp( this->${field.codename}.Data(), other.${field.codename}.Data(), this->${field.codename}.Count() ) == 0 );
+        % endif
+    % endfor
+    return isEqual;
+}
+</%def>\

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xsd:schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+            attributeFormDefault="unqualified"
+            elementFormDefault="qualified">
+
+    <xsd:simpleType name="NotEmptyString">
+        <xsd:restriction base="xsd:string">
+            <xsd:minLength value="1"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+
+  <xsd:element name="AVXParameterViews">
+    <xsd:complexType>
+      <xsd:choice maxOccurs="unbounded">
+        <xsd:element name="View" type="ViewType" />
+      </xsd:choice>
+    </xsd:complexType>
+  </xsd:element>
+
+  <xsd:complexType name="ViewType">
+    <xsd:choice maxOccurs="unbounded">
+      <xsd:element name="Container" type="ContainerType" />
+      <xsd:element name="Collection" type="CollectionType" />
+      <xsd:element name="CollectionByIndex" type="CollectionByIndexType" />
+      <xsd:element name="IsEnabled" type="EnableType" />
+    </xsd:choice>
+    <xsd:attribute name="ViewKey" type="NotEmptyString" use="required" />
+    <xsd:attribute name="Filter" type="NotEmptyString" use="required" />
+  </xsd:complexType>
+
+
+  <xsd:complexType name="ParameterType">
+    <xsd:attribute name="Label" type="NotEmptyString" use="optional" />
+    <xsd:attribute name="PG" type="NotEmptyString" use="optional" />
+    <xsd:attribute name="Field" type="NotEmptyString" use="required" />
+    <xsd:attribute name="Visible" type="NotEmptyString" use="optional" />
+    <xsd:attribute name="Instance" type="NotEmptyString" use="optional" />
+    <xsd:attribute name="AppendArrayIndex" type="xsd:boolean" use="optional" />
+  </xsd:complexType>
+
+
+    <!-- A Container represents a group of related Parameters, presented
+       as a set of rows under a common Label -->
+    <xsd:complexType name="ContainerType">
+        <xsd:choice minOccurs="0" maxOccurs="unbounded">
+            <xsd:element name="Container" type="ContainerType" />
+            <xsd:element name="Parameter" type="ParameterType" />
+        </xsd:choice>
+        <xsd:attribute name="Label" type="NotEmptyString" use="required" />
+        <xsd:attribute name="Instance" type="NotEmptyString" use="optional" />
+        <xsd:attribute name="UnitIndexes" type="NotEmptyString" use="optional" />
+    </xsd:complexType>
+
+    <!-- A Collection represents a group of Parameters and/or Containers that are repeated
+       for different instances of the ColumnScope. They are presented as a set of rows and columns,
+       where the columns represent different scope instances (e.g. Propulsion-Line Locations) for
+       each parameter. -->
+    <xsd:complexType name="CollectionType">
+        <xsd:choice minOccurs="0" maxOccurs="unbounded">
+            <xsd:element name="Container" type="ContainerType" />
+            <xsd:element name="Parameter" type="ParameterType" />
+            <xsd:element name="CollectionByIndex" type="CollectionByIndexType" />
+        </xsd:choice>
+        <xsd:attribute name="ColumnScope" type="NotEmptyString" use="required" />
+    </xsd:complexType>
+
+    <!-- A CollectionByIndex represents a group of parameters, which must all be array parameters with
+      the same Index, and must be the child of a Collection. It presents similarly to a Collection,
+      with one Collection per instance of the Index (e.g. if Index is "PerECS" there would be one set
+      rows for each ECS. If index is not scope, Count must be given for the number of set rows. )  -->
+    <xsd:complexType name="CollectionByIndexType">
+        <xsd:choice minOccurs="0" maxOccurs="unbounded">
+            <xsd:element name="Parameter" type="ParameterType" />
+        </xsd:choice>
+        <xsd:attribute name="Label" type="NotEmptyString" use="required" />
+        <xsd:attribute name="ContainerScope" type="NotEmptyString" use="optional" />
+        <xsd:attribute name="Count" type="xsd:integer" use="optional" />
+    </xsd:complexType>
+
+  <xsd:complexType name="EnableType">
+    <xsd:attribute name="LayoutMetric" type="NotEmptyString" use="required" />
+    <xsd:attribute name="Value" type="NotEmptyString" use="required" />
+  </xsd:complexType>
+</xsd:schema>
