@@ -7,8 +7,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED OFF)
 
 set(THREADS_PREFER_PTHREAD_FLAG ON)
 find_package(Threads REQUIRED)
-find_library(UNWIND_LIB unwind REQUIRED)
-find_library(UNWIND_X86_LIB unwind-x86_64)   # for the _Ux86_64_* symbols
+#find_library(UNWIND_LIB unwind REQUIRED)
+#find_library(UNWIND_X86_LIB unwind-x86_64)   # for the _Ux86_64_* symbols
 
 #global properties
 add_compile_definitions(
@@ -735,8 +735,6 @@ target_precompile_headers(JCUControl PRIVATE
      ../AVX3/Content/Common/Interface/PCH.h
 )
 target_link_libraries(JCUControl PRIVATE
-    ${UNWIND_LIB} 
-    ${UNWIND_X86_LIB}
     AVX3Calibration
     AVX3MemoryStructures
     AVX3NodeDataStore
