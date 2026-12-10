@@ -17,7 +17,7 @@ add_compile_definitions(
     ARCHITECTURE_BYTE_ORDER=BYTE_ORDER_LITTLE_ENDIAN
 )
 add_compile_options(-w -g
-    -fpermissive
+    
 )
 #global include directories
 include_directories(
