@@ -79,7 +79,7 @@ add_library(HamRTime STATIC
      ../../AVX3/Platform/HamRTime/Source/Diagnostics/LevelDiagnostic.cpp
      ../../AVX3/Platform/HamRTime/Source/Diagnostics/StackChecker.cpp
      ../../AVX3/Platform/HamRTime/Source/Diagnostics/Trace.cpp
-     ../../AVX3/Platform/HamRTime/Source/Extensions/BLocking/LinuxSignalHandler.cpp
+     ../../AVX3/Platform/HamRTime/Source/Extensions/Blocking/LinuxSignalHandler.cpp
      ../../AVX3/Platform/HamRTime/Source/Extensions/Comms/LinuxClientPipe.cpp
      ../../AVX3/Platform/HamRTime/Source/Extensions/Comms/LinuxPipe.cpp
    #  ../../AVX3/Platform/HamRTime/Source/Extensions/Comms/LinuxServerPipe.cpp
@@ -168,7 +168,7 @@ add_library(BaseProtocol STATIC
     ../../AVX3/Platform/BaseProtocol/Source/HemisphereGNSSCodec.cpp
     ../../AVX3/Platform/BaseProtocol/Source/HemisphereGNSSFrame.cpp
     ../../AVX3/Platform/BaseProtocol/Source/NIL.cpp
-    ../../AVX3/Platform/BaseProtocol/Source/NILCHecksum.cpp
+    ../../AVX3/Platform/BaseProtocol/Source/NILChecksum.cpp
     ../../AVX3/Platform/BaseProtocol/Source/NILEncoderDecoder.cpp
     ../../AVX3/Platform/BaseProtocol/Source/NMEA0183Codec.cpp
     ../../AVX3/Platform/BaseProtocol/Source/NMEA0183Frame.cpp
@@ -435,7 +435,7 @@ add_library(Common STATIC
      ../../AVX3/Content/Common/Source/PropulsionLineIndicationManager.cpp
      ../../AVX3/Content/Common/Source/PropulsionLineMembership.cpp
      ../../AVX3/Content/Common/Source/RateLimitedSender.cpp
-     ../../AVX3/Content/Common/Source/RatioMetricSensor.cpp
+     ../../AVX3/Content/Common/Source/RatiometricSensor.cpp
      ../../AVX3/Content/Common/Source/RecordedAddressesReporter.cpp
      ../../AVX3/Content/Common/Source/RemoteMembership.cpp
      ../../AVX3/Content/Common/Source/RPMSensor.cpp
@@ -582,14 +582,14 @@ add_library(HJHAL STATIC
     #TODO add a lot more Linux files if required
      ../../AVX3/Platform/HJHAL/Source/ADCDriver.cpp
      ../../AVX3/Platform/HJHAL/Source/HAL.cpp
-     ../../AVX3/Platform/HJHAL/Source/Extensions/LinuxADCDatahandler.cpp
+     ../../AVX3/Platform/HJHAL/Source/Extensions/LinuxADCDataHandler.cpp
      ../../AVX3/Platform/HJHAL/Source/Extensions/LinuxADCDriver.cpp
-     ../../AVX3/Platform/HJHAL/Source/Extensions/LinuxCaptureDatahandler.cpp
+     ../../AVX3/Platform/HJHAL/Source/Extensions/LinuxCaptureDataHandler.cpp
      ../../AVX3/Platform/HJHAL/Source/Extensions/LinuxCaptureDriver.cpp
-     ../../AVX3/Platform/HJHAL/Source/Extensions/LinuxConstantCurrentDatahandler.cpp
+     ../../AVX3/Platform/HJHAL/Source/Extensions/LinuxConstantCurrentDataHandler.cpp
      ../../AVX3/Platform/HJHAL/Source/Extensions/LinuxConstantCurrentDriver.cpp
      ../../AVX3/Platform/HJHAL/Source/Extensions/LinuxFormattedPipeDriver.cpp
-     ../../AVX3/Platform/HJHAL/Source/Extensions/LinuxGPIODatahandler.cpp
+     ../../AVX3/Platform/HJHAL/Source/Extensions/LinuxGPIODataHandler.cpp
      ../../AVX3/Platform/HJHAL/Source/Extensions/LinuxGPIODriver.cpp
      ../../AVX3/Platform/HJHAL/Source/Extensions/LinuxIOHWDataHandler.cpp
      ../../AVX3/Platform/HJHAL/Source/Extensions/LinuxMulticastSocketDriver.cpp
