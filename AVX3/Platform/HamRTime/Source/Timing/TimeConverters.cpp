@@ -47,7 +47,7 @@ void TimeConverters::UnixTimeToUTC(uint32_t unixTime, DateTime& utcDateTime)
 
     // Since the last 100 year cycle is slightly longer need to clamp this to 3
     // We know that these will fit into a uint32_t since hundredYearCycleSeconds < UINT32_MAX
-    uint32_t hundredYearCycle = (uint32_t)( Math::Min(secondsIntoGregorianCycle / hundredYearCycleSeconds, 3ull) );
+    uint32_t hundredYearCycle = (uint32_t)(Math::Min<uint64_t>(secondsIntoGregorianCycle / hundredYearCycleSeconds, 3ull));
     uint32_t secondsIntoHundredYearCycle = (uint32_t)( secondsIntoGregorianCycle - ( hundredYearCycle *  hundredYearCycleSeconds ) );
 
     // There are 25 4-year cycles within a hundred year cycle. The last one (i.e. the 24th) is slightly shorter
