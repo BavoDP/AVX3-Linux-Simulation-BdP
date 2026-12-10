@@ -1,0 +1,773 @@
+cmake_minimum_required(VERSION 3.16)
+project(JCU_Cpp VERSION 1.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_BUILD_TYPE)
+set(CMAKE_CXX_STANDARD_REQUIRED OFF)
+#global properties
+add_compile_definitions(
+    TOOLCHAIN_LINUX_GCC
+    ARCHITECTURE_X86
+    ARCHITECTURE_BYTE_ORDER=BYTE_ORDER_LITTLE_ENDIAN
+)
+add_compile_options(-w -g
+    -fpermissive
+)
+#global include directories
+include_directories(
+    ../../AVX3/Content/Common/Interface
+    ../../AVX3/Content/Common/Source
+    ../../AVX3/Content/JetControlCommon/Interface
+    ../../AVX3/Content/JetControlCommon/Interface/Generated
+    ../../AVX3/Platform/AVX3Calibration/Interface
+    ../../AVX3/Platform/AVX3MemoryStructures/Interface
+    ../../AVX3/Platform/AVX3NodeDataStore/Interface
+    ../../AVX3/Platform/AVX3NodeRecords/AVX3NodeRecords/Interface
+    ../../AVX3/Platform/AVX3Population/Interface
+    ../../AVX3/Platform/AVX3Protocol/Interface
+    ../../AVX3/Platform/AVX3SystemAccess/AVX3SystemTracking/Interface
+    ../../AVX3/Platform/AVX3SystemModel/Interface
+    ../../AVX3/Platform/AVX3SystemTracking/Interface
+    ../../AVX3/Platform/AVX3Types/Interface
+    ../../AVX3/Platform/BaseProtocol/Interface
+    ../../AVX3/Platform/HamRTime/Interface
+    ../../AVX3/Platform/HJConsoleApp/Interface
+    ../../AVX3/Platform/HJDataLinkComms/Interface
+    ../../AVX3/Platform/HJDataUtilities/Interface
+    ../../AVX3/Platform/HJFileSystem/Source
+    ../../AVX3/Platform/HJFileSystem/Interface
+    ../../AVX3/Platform/HJIdentity/Interface
+    ../../AVX3/Platform/HJIPC/HamJet.IPC.Directory/Interface
+    ../../AVX3/Platform/HJHAL/Interface
+    ../../AVX3/Platform/HJMemoryStructures/Interface
+    ../../AVX3/Platform/HJNetworkComms/Interface
+    ../../AVX3/Platform/HJProtocol/Interface
+    ../../AVX3/Platform/HJTypes/Interface
+    ../../AVX3/Platform/IPCProtocol/Interface
+    ../../AVX3/Platform/IPCTypes/Interface
+    ../../AVX3/Platform/ISO11783Comms/Interface
+    ../../AVX3/Platform/ISO11783Protocol/Interface
+    ../../AVX3/Platform/ISO11783Types/Interface
+    ../../AVX3/Platform/NMEA0183Protocol/Interface
+    ../../AVX3/Platform/NMEA0183Types/Interface
+    ../../AVX3/Platform/NMEA2000Comms/Interface
+    ../../AVX3/Platform/NMEA2000Protocol/Interface
+    ../../AVX3/Platform/NMEA2000Types/Interface
+    ../../AVX3/Platform/SystemModelBase/Interface
+    ../../AVX3/Platform/XCTypes/Interface
+    ../../AVX3/Content/JCUControl/Source
+    ../../AVX3/Platform/HamRTime/Source/Implementations/Threading
+)
+
+#Libraries
+
+#HamRTime
+add_library(HamRTime STATIC
+     ../../AVX3/Platform/HamRTime/Source/ErrorNo.cpp
+     ../../AVX3/Platform/HamRTime/Source/PCH.cpp
+     ../../AVX3/Platform/HamRTime/Source/Blocking/EventGroup.cpp
+     ../../AVX3/Platform/HamRTime/Source/Collections/BitArray.cpp
+     ../../AVX3/Platform/HamRTime/Source/Collections/Blob.cpp
+     ../../AVX3/Platform/HamRTime/Source/Collections/Buffer.cpp
+     ../../AVX3/Platform/HamRTime/Source/Collections/LinkedList.cpp
+     ../../AVX3/Platform/HamRTime/Source/Collections/List.cpp
+     ../../AVX3/Platform/HamRTime/Source/Collections/Queue.cpp
+     ../../AVX3/Platform/HamRTime/Source/Collections/SinglyLinkedList.cpp
+     ../../AVX3/Platform/HamRTime/Source/Collections/TwoDimensionalBitset.cpp
+     ../../AVX3/Platform/HamRTime/Source/Diagnostics/Debug.cpp
+     ../../AVX3/Platform/HamRTime/Source/Diagnostics/IntervalDiagnostic.cpp
+     ../../AVX3/Platform/HamRTime/Source/Diagnostics/LevelDiagnostic.cpp
+     ../../AVX3/Platform/HamRTime/Source/Diagnostics/StackChecker.cpp
+     ../../AVX3/Platform/HamRTime/Source/Diagnostics/Trace.cpp
+     ../../AVX3/Platform/HamRTime/Source/Extensions/BLocking/LinuxSignalHandler.cpp
+     ../../AVX3/Platform/HamRTime/Source/Extensions/Comms/LinuxClientPipe.cpp
+     ../../AVX3/Platform/HamRTime/Source/Extensions/Comms/LinuxPipe.cpp
+   #  ../../AVX3/Platform/HamRTime/Source/Extensions/Comms/LinuxServerPipe.cpp
+     ../../AVX3/Platform/HamRTime/Source/Extensions/Comms/LinuxUDPEndPoint.cpp
+     ../../AVX3/Platform/HamRTime/Source/Implementations/LinuxOSAL.cpp
+     ../../AVX3/Platform/HamRTime/Source/Implementations/Win32ProcessRunner.cpp
+     ../../AVX3/Platform/HamRTime/Source/Implementations/Blocking/STDEventGroup.cpp
+     ../../AVX3/Platform/HamRTime/Source/Implementations/Diagnostics/LinuxTrace.cpp
+     ../../AVX3/Platform/HamRTime/Source/Implementations/Diagnostics/LinuxDebugger.cpp
+     ../../AVX3/Platform/HamRTime/Source/Implementations/Memory/LinuxSystemHeap.cpp
+     ../../AVX3/Platform/HamRTime/Source/Implementations/Threading/LinuxIdleThread.cpp
+     ../../AVX3/Platform/HamRTime/Source/Implementations/Threading/LinuxThread.cpp
+     ../../AVX3/Platform/HamRTime/Source/Implementations/Threading/LinuxMutex.cpp
+     ../../AVX3/Platform/HamRTime/Source/Implementations/Timing/SystemTick.stub.cpp
+     ../../AVX3/Platform/HamRTime/Source/Implementations/Utilities/LinuxStringHelper.cpp
+     ../../AVX3/Platform/HamRTime/Source/Math/Arithmetic.cpp
+     ../../AVX3/Platform/HamRTime/Source/Math/Geometry.cpp
+     ../../AVX3/Platform/HamRTime/Source/Math/Integrator.cpp
+     ../../AVX3/Platform/HamRTime/Source/Math/Quaternion.cpp
+     ../../AVX3/Platform/HamRTime/Source/Math/Random.cpp
+     ../../AVX3/Platform/HamRTime/Source/Memory/SystemHeap.cpp
+     ../../AVX3/Platform/HamRTime/Source/Memory/Heap.cpp
+     ../../AVX3/Platform/HamRTime/Source/Monitor/ConcurrentTrap.cpp
+     ../../AVX3/Platform/HamRTime/Source/Physics/Physics.cpp
+     ../../AVX3/Platform/HamRTime/Source/Timing/DateTime.cpp
+     ../../AVX3/Platform/HamRTime/Source/Timing/DeferredActionTimer.cpp
+     ../../AVX3/Platform/HamRTime/Source/Timing/ExpiryTimer.cpp
+     ../../AVX3/Platform/HamRTime/Source/Timing/Hibernator.cpp
+     ../../AVX3/Platform/HamRTime/Source/Timing/SoftwareTick.cpp
+     ../../AVX3/Platform/HamRTime/Source/Timing/Stopwatch.cpp
+     ../../AVX3/Platform/HamRTime/Source/Timing/SynchronisingTimer.cpp
+#     ../../AVX3/Platform/HamRTime/Source/Timing/TimeConverters.cpp #errors but not (yet?) used
+     ../../AVX3/Platform/HamRTime/Source/Timing/Timer.cpp
+     ../../AVX3/Platform/HamRTime/Source/Timing/TimerManager.cpp
+     ../../AVX3/Platform/HamRTime/Source/Utilities/BitConverter.cpp
+     ../../AVX3/Platform/HamRTime/Source/Utilities/BootInstructionHelper.cpp
+     ../../AVX3/Platform/HamRTime/Source/Utilities/CRC32.cpp
+     ../../AVX3/Platform/HamRTime/Source/Utilities/CRC32STM.cpp
+     ../../AVX3/Platform/HamRTime/Source/Utilities/FirstOrderFilter.cpp
+     ../../AVX3/Platform/HamRTime/Source/Utilities/IntelHexDecoder.cpp
+     ../../AVX3/Platform/HamRTime/Source/Utilities/Jenkins96.cpp
+     ../../AVX3/Platform/HamRTime/Source/Utilities/LeakyBucket.cpp
+     ../../AVX3/Platform/HamRTime/Source/Utilities/MeanFilter.cpp
+     ../../AVX3/Platform/HamRTime/Source/Utilities/MovingAverageFilter.cpp
+     ../../AVX3/Platform/HamRTime/Source/Utilities/MovingMedianFilter.cpp
+     ../../AVX3/Platform/HamRTime/Source/Utilities/PID.cpp
+     ../../AVX3/Platform/HamRTime/Source/Utilities/StringHelper.cpp
+     ../../AVX3/Platform/HamRTime/Source/Utilities/WPA2Passkey.cpp
+#     ../../AVX3/Platform/HamRTime/Source/Utilities/WrapFilter.cpp #errors but not (yet?) used
+)
+target_precompile_headers(HamRTime PRIVATE 
+     ../../AVX3/Platform/HamRTime/Source/PCH.h
+)
+#HJTYpes
+add_library(HJTypes STATIC
+    ../../AVX3/Platform/HJTypes/Source/Convert.cpp
+    ../../AVX3/Platform/HJTypes/Source/Utilities.cpp
+    ../../AVX3/Platform/HJTypes/Source/Generated/Types.cpp
+)
+#HJDataUtilities
+add_library(HJDataUtilities STATIC
+     ../../AVX3/Platform/HJDataUtilities/Source/Packer.cpp
+     ../../AVX3/Platform/HJDataUtilities/Source/Unpacker.cpp
+)
+##AVX3Types
+add_library(AVX3Types STATIC
+    ../../AVX3/Platform/AVX3Types/Source/Convert.cpp
+    ../../AVX3/Platform/AVX3Types/Source/Utilities.cpp
+    ../../AVX3/Platform/AVX3Types/Source/Generated/Types.cpp
+)
+target_link_libraries(AVX3Types PRIVATE
+    HJTypes
+)
+#NMEA0183Types
+add_library(NMEA0183Types STATIC
+    ../../AVX3/Platform/NMEA0183Types/Source/Generated/Types.cpp
+)
+#XCTypes
+add_library(XCTypes STATIC
+    ../../AVX3/Platform/XCTypes/Source/Utilities.cpp
+    ../../AVX3/Platform/XCTypes/Source/Generated/Types.cpp
+)
+#BaseProtocol
+add_library(BaseProtocol STATIC
+    ../../AVX3/Platform/BaseProtocol/Source/EncodedFields.cpp
+    ../../AVX3/Platform/BaseProtocol/Source/HemisphereGNSSCodec.cpp
+    ../../AVX3/Platform/BaseProtocol/Source/HemisphereGNSSFrame.cpp
+    ../../AVX3/Platform/BaseProtocol/Source/NIL.cpp
+    ../../AVX3/Platform/BaseProtocol/Source/NILCHecksum.cpp
+    ../../AVX3/Platform/BaseProtocol/Source/NILEncoderDecoder.cpp
+    ../../AVX3/Platform/BaseProtocol/Source/NMEA0183Codec.cpp
+    ../../AVX3/Platform/BaseProtocol/Source/NMEA0183Frame.cpp
+)
+#AVX3Protocol
+add_library(AVX3Protocol STATIC
+    ../../AVX3/Platform/AVX3Protocol/Source/Generated/Protocol.cpp
+)
+target_link_libraries(AVX3Protocol PRIVATE
+    HJTypes
+    AVX3Types
+    NMEA0183Types
+    XCTypes
+)
+#IPCProtocol
+add_library(IPCProtocol STATIC
+    ../../AVX3/Platform/IPCProtocol/Source/Generated/Protocol.cpp
+)
+target_link_libraries(IPCProtocol PRIVATE
+    HJTypes
+    BaseProtocol
+)
+#HJProtocol
+add_library(HJProtocol STATIC
+    ../../AVX3/Platform/HJProtocol/Source/Generated/Protocol.cpp
+)
+target_link_libraries(HJProtocol PRIVATE
+    HJTypes
+)
+#ISO11783Types
+add_library(ISO11783Types STATIC
+    ../../AVX3/Platform/ISO11783Types/Source/Generated/Types.cpp
+)
+#ISO11783Protocol
+add_library(ISO11783Protocol STATIC
+    ../../AVX3/Platform/ISO11783Protocol/Source/Generated/Protocol.cpp
+)
+target_link_libraries(ISO11783Protocol PRIVATE
+    ISO11783Types
+)
+#NMEA0183Protocol
+add_library(NMEA0183Protocol STATIC
+    ../../AVX3/Platform/NMEA0183Protocol/Source/Generated/Protocol.cpp
+)
+target_link_libraries(NMEA0183Protocol PRIVATE
+    HJTypes
+    NMEA0183Types
+)
+#NMEA2000Types
+add_library(NMEA2000Types STATIC
+    ../../AVX3/Platform/NMEA2000Types/Source/Generated/Types.cpp
+)
+#NMEA2000Protocol
+add_library(NMEA2000Protocol STATIC
+    ../../AVX3/Platform/NMEA2000Protocol/Source/Generated/Protocol.cpp
+)
+target_link_libraries(NMEA2000Protocol PRIVATE
+    NMEA2000Types
+    HJDataUtilities
+)
+#NMEA2000Comms
+add_library(NMEA2000Comms STATIC
+     ../../AVX3/Platform/NMEA2000Comms/Source/Commander.cpp
+     ../../AVX3/Platform/NMEA2000Comms/Source/FastPacket.cpp
+     ../../AVX3/Platform/NMEA2000Comms/Source/FrameMaker.cpp
+     ../../AVX3/Platform/NMEA2000Comms/Source/GroupFunction.cpp
+     ../../AVX3/Platform/NMEA2000Comms/Source/GroupFunctionManager.cpp
+     ../../AVX3/Platform/NMEA2000Comms/Source/PDUForge.cpp
+     ../../AVX3/Platform/NMEA2000Comms/Source/PDUMaker.cpp
+     ../../AVX3/Platform/NMEA2000Comms/Source/Requestor.cpp
+)
+target_link_libraries(NMEA2000Comms PRIVATE
+    ISO11783Protocol
+    ISO11783Types
+    NMEA2000Protocol
+    NMEA2000Types
+)
+#AVX3SystemModel
+add_library(AVX3SystemModel STATIC
+     ../../AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Caster.cpp #split into the cpp for cmake to link correctly
+     ../../AVX3/Platform/AVX3SystemModel/Source/ElectricalSystemLookup.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/PCH.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/SystemModel.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/AdvancedController.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/AssociatedAlarmAckOrSilenceHMI.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/Autopilot.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/AutopilotController.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/DisplayController.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/ElectricalSystemController.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/ElectricalSystemErrorController.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/NotificationIndicator.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/RemoteController.cpp #this causes multiple definitions
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/RemoteDemandController.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/RemoteNetworkExtender.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/RemoteNotificationController.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/VesselIOExpander.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/Area/Area.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/Area/BackupControlSet.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/Area/ControlStation.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/Area/DualInput.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/Area/EngineerHMI.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/Area/EngineeringStation.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/Area/FireFightingControlSet.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/Area/NavigationControlSet.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/Area/OperatingPosition.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/Area/OperatorHMI.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/Area/RemoteControlSet.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/Area/SharedGearboxInput.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/Area/StandardControlSet.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/Area/TargetedControlSet.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/Area/ThreeAxisControlSet.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/Area/UserHMI.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/Checks/FireFightingControlSetCheck.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/Checks/OperatorHMICheck.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/Checks/PropulsionLineCheck.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/Checks/RemoteControlSetCheck.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/ExternalInterfaces/ElectricalSystem.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/ExternalInterfaces/ElectricalSystemInterface.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/ExternalInterfaces/EnergyStorageSystem.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/ExternalInterfaces/SupportInterface.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/PropulsionLine/BackupDemandController.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/PropulsionLine/DirectPropulsionController.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/PropulsionLine/ElectricMachineInterface/ElectricMachineInterface.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/PropulsionLine/Engine.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/PropulsionLine/ExternalHybridControlInterface.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/PropulsionLine/Gearbox.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/PropulsionLine/IOExpander.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/PropulsionLine/JetReverse.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/PropulsionLine/JetSteering.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/PropulsionLine/LocalDemandController.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/PropulsionLine/PropulsionErrorController.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/PropulsionLine/PropulsionLine.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/PropulsionLine/PropulsionOutputController.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/Source/AutoSource.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/Source/ListSourceItems.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Layout/Source/UpdatableSource.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Physical/Nodes/Node.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Physical/Units/AdvancedControlUnit.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Physical/Units/BackupInputUnit.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Physical/Units/CombinedControlUnit.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Physical/Units/DualLeverUnit.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Physical/Units/ElectricalSystemInterfaceUnit.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Physical/Units/ExternalControlInterfaceUnit.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Physical/Units/ExternalInterfaceUnit.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Physical/Units/FireFightingControlUnit.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Physical/Units/HelmJoystickUnit.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Physical/Units/HelmTillerUnit.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Physical/Units/HelmWheelUnit.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Physical/Units/JetControlUnit.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Physical/Units/LocalControlUnit.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Physical/Units/ManoeuvringJoystickUnit.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Physical/Units/MouseBoatUnit.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Physical/Units/NetworkTeeUnit.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Physical/Units/PropulsionControlExpansionUnit.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Physical/Units/PropulsionControlUnit.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Physical/Units/StationDisplayUnit.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Physical/Units/SteeringJoystickUnit.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Physical/Units/SupportToolUnit.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Physical/Units/VesselControlUnit.cpp
+     ../../AVX3/Platform/AVX3SystemModel/Source/Physical/Units/VoyageDataRecorderInterfaceUnit.cpp
+)
+target_precompile_headers(AVX3SystemModel PRIVATE 
+     ../../AVX3/Platform/AVX3SystemModel/Source/PCH.h
+)
+target_link_libraries(AVX3SystemModel PRIVATE
+    AVX3Protocol
+    AVX3Types
+    HamRTime
+    HJProtocol
+    HJTypes
+    ISO11783Protocol
+    ISO11783Types
+)
+#AVX3SystemTracking
+add_library(AVX3SystemTracking STATIC
+     ../../AVX3/Platform/AVX3SystemAccess/AVX3SystemTracking/Source/AddressBook.cpp
+     ../../AVX3/Platform/AVX3SystemAccess/AVX3SystemTracking/Source/BackupFaultCache.cpp
+     ../../AVX3/Platform/AVX3SystemAccess/AVX3SystemTracking/Source/CombinedPropulsionLineFaultCache.cpp
+     ../../AVX3/Platform/AVX3SystemAccess/AVX3SystemTracking/Source/GroupMemberNodeTracker.cpp
+     ../../AVX3/Platform/AVX3SystemAccess/AVX3SystemTracking/Source/NodeTracker.cpp
+     ../../AVX3/Platform/AVX3SystemAccess/AVX3SystemTracking/Source/PropulsionLineFaultCache.cpp
+     ../../AVX3/Platform/AVX3SystemAccess/AVX3SystemTracking/Source/RemoteFaultCache.cpp
+)
+target_link_libraries(AVX3SystemTracking PRIVATE
+    AVX3Protocol
+    AVX3SystemModel
+    AVX3Types
+    HamRTime
+    ISO11783Protocol
+)
+#HJIdentity
+add_library(HJIdentity STATIC
+     ../../AVX3/Platform/HJIdentity/Source/NodeIdentity.cpp
+     ../../AVX3/Platform/HJIdentity/Source/Revision.cpp
+     ../../AVX3/Platform/HJIdentity/Source/Version.cpp
+     ../../AVX3/Platform/HJIdentity/Source/Implementations/Win32NodeIdentity.cpp
+)
+target_link_libraries(HJIdentity PRIVATE
+    HJTypes
+)
+#Common
+add_library(Common STATIC
+     ../../AVX3/Content/Common/Source/AbsoluteSensor.cpp
+     ../../AVX3/Content/Common/Source/AbsoluteSensorBuilder.cpp
+     ../../AVX3/Content/Common/Source/AdjustmentData.cpp
+     ../../AVX3/Content/Common/Source/Adjustments.cpp
+     ../../AVX3/Content/Common/Source/AdjustmentsCache.cpp
+     ../../AVX3/Content/Common/Source/AdjustmentsBackup.cpp
+     ../../AVX3/Content/Common/Source/AdjustmentsOwner.cpp
+     ../../AVX3/Content/Common/Source/AIO.cpp
+     ../../AVX3/Content/Common/Source/AutomaticGearboxDemandSTM.cpp
+     ../../AVX3/Content/Common/Source/BackupMembership.cpp
+     ../../AVX3/Content/Common/Source/BatteryStateOfCharge.cpp
+     ../../AVX3/Content/Common/Source/BurstOnChangeSender.cpp
+     ../../AVX3/Content/Common/Source/BusStatus.cpp
+     ../../AVX3/Content/Common/Source/CANTerminator.cpp
+     ../../AVX3/Content/Common/Source/CommandTask.cpp
+     ../../AVX3/Content/Common/Source/CommonCommandHandler.cpp
+     ../../AVX3/Content/Common/Source/ControlPanel.cpp
+     ../../AVX3/Content/Common/Source/ControlSyncClient.cpp
+     ../../AVX3/Content/Common/Source/Cyclers.cpp
+     ../../AVX3/Content/Common/Source/DefaultSynchronisation.cpp
+     ../../AVX3/Content/Common/Source/DIO.cpp
+     ../../AVX3/Content/Common/Source/DiscreteDebouncer.cpp
+     ../../AVX3/Content/Common/Source/ElectricalSystemSubCode.cpp
+     ../../AVX3/Content/Common/Source/ElectionMonitor.cpp
+     ../../AVX3/Content/Common/Source/ErrorController.cpp
+     ../../AVX3/Content/Common/Source/ExtensionFrameFilters.cpp
+     ../../AVX3/Content/Common/Source/FaultMonitor.cpp
+     ../../AVX3/Content/Common/Source/GearboxDemandSTM.cpp
+     ../../AVX3/Content/Common/Source/GPIOIndicator.cpp
+     ../../AVX3/Content/Common/Source/Indicator.cpp
+     ../../AVX3/Content/Common/Source/IdleTask-Linux.cpp
+     ../../AVX3/Content/Common/Source/IncDecBuffer.cpp
+     ../../AVX3/Content/Common/Source/JetSetupController.cpp
+     ../../AVX3/Content/Common/Source/Job.cpp
+     ../../AVX3/Content/Common/Source/JobRunner.cpp
+     ../../AVX3/Content/Common/Source/LabelReporter.cpp
+     ../../AVX3/Content/Common/Source/Leadership.cpp
+     ../../AVX3/Content/Common/Source/LeadershipManager.cpp
+     ../../AVX3/Content/Common/Source/LeadershipSTM.cpp
+     ../../AVX3/Content/Common/Source/LinuxMuxManager.cpp
+     ../../AVX3/Content/Common/Source/MainTask.cpp
+     ../../AVX3/Content/Common/Source/ManualMembership.cpp
+     ../../AVX3/Content/Common/Source/MaskedErrors.cpp
+     ../../AVX3/Content/Common/Source/Measurements.cpp
+     ../../AVX3/Content/Common/Source/Membership.cpp
+     ../../AVX3/Content/Common/Source/MembershipManager.cpp
+     ../../AVX3/Content/Common/Source/MuxManager.cpp
+     ../../AVX3/Content/Common/Source/NegotiatedMultiplexer.cpp
+     ../../AVX3/Content/Common/Source/Node.cpp
+     ../../AVX3/Content/Common/Source/NodeIdentity.cpp
+     ../../AVX3/Content/Common/Source/NotificationController.cpp
+     ../../AVX3/Content/Common/Source/NotificationDataUtilities.cpp
+     ../../AVX3/Content/Common/Source/NotificationScheduler.cpp
+     ../../AVX3/Content/Common/Source/OperatingConditionManager.cpp
+     ../../AVX3/Content/Common/Source/OperatingConditionSTM.cpp
+     ../../AVX3/Content/Common/Source/Pacemaker.cpp
+     ../../AVX3/Content/Common/Source/PCH.cpp
+     ../../AVX3/Content/Common/Source/PerformanceMonitor.cpp
+     ../../AVX3/Content/Common/Source/PowerMonitor.cpp
+     ../../AVX3/Content/Common/Source/PowerSupplyManager.cpp
+     ../../AVX3/Content/Common/Source/PrivateMembership.cpp
+     ../../AVX3/Content/Common/Source/PropulsionLineIndicationManager.cpp
+     ../../AVX3/Content/Common/Source/PropulsionLineMembership.cpp
+     ../../AVX3/Content/Common/Source/RateLimitedSender.cpp
+     ../../AVX3/Content/Common/Source/RatioMetricSensor.cpp
+     ../../AVX3/Content/Common/Source/RecordedAddressesReporter.cpp
+     ../../AVX3/Content/Common/Source/RemoteMembership.cpp
+     ../../AVX3/Content/Common/Source/RPMSensor.cpp
+     ../../AVX3/Content/Common/Source/ScheduledNotification.cpp
+     ../../AVX3/Content/Common/Source/StatusLamp.cpp
+     ../../AVX3/Content/Common/Source/SummaryNotificationData.cpp
+     ../../AVX3/Content/Common/Source/SystemMembership.cpp
+     ../../AVX3/Content/Common/Source/SystemModelManager.cpp
+     ../../AVX3/Content/Common/Source/TimeServer.cpp
+     ../../AVX3/Content/Common/Source/TransferRules.cpp
+     ../../AVX3/Content/Common/Source/Utilities.cpp
+     ../../AVX3/Content/Common/Source/VesselIdentityManager.cpp
+     ../../AVX3/Content/Common/Source/VesselIdentityValidator.cpp
+     ../../AVX3/Content/Common/Source/VesselOrPropulsionLineMembership.cpp
+     ../../AVX3/Content/Common/Source/VirtualButton.cpp
+     ../../AVX3/Content/Common/Source/XCPTypeConvert.cpp
+     ../../AVX3/Content/Common/Source/Watchdog.cpp
+     ../../AVX3/Content/Common/Source/Generated/BaseAutomaticGearboxDemandSTM.cpp
+     ../../AVX3/Content/Common/Source/Generated/BaseGearboxDemandSTM.cpp
+     ../../AVX3/Content/Common/Source/Generated/BaseLeadershipSTM.cpp
+     ../../AVX3/Content/Common/Source/Generated/BaseOperatingConditionSTM.cpp
+     ../../AVX3/Content/Common/Source/Generated/NotificationDatabase.cpp
+     ../../AVX3/Content/Common/Source/Generated/SounderNotificationDatabase.cpp
+     ../../AVX3/Content/Common/Source/Generated/SummaryNotificationDatabase.cpp
+     ../../AVX3/Content/Common/Source/Implementations/Win32NodeIdentity.cpp #although this is Win32 I think it means 'Simulation'
+)
+target_precompile_headers(Common PRIVATE 
+     ../../AVX3/Content/Common/Interface/PCH.h
+)
+target_link_libraries(Common PRIVATE
+    AVX3Protocol
+    AVX3SystemModel
+    AVX3SystemTracking
+    AVX3Types
+    HJIdentity
+    HJProtocol
+    HJTypes
+    ISO11783Protocol
+    ISO11783Types
+    NMEA2000Protocol
+    NMEA2000Types
+    XCTypes
+)
+target_link_options(Common PRIVATE "-Wl,--unresolved-symbols=ignore-all")
+#HJMemoryStructures
+add_library(HJMemoryStructures STATIC
+    ../../AVX3/Platform/HJMemoryStructures/Source/EnvironmentHardwareTable.cpp
+    ../../AVX3/Platform/HJMemoryStructures/Source/Implementations/Win32EnvironmentHardwareTable.cpp
+)
+target_link_libraries(HJMemoryStructures PRIVATE
+    HJDataUtilities
+    HJTypes
+)
+#AVX3MemoryStructures
+add_library(AVX3MemoryStructures STATIC
+     ../../AVX3/Platform/AVX3MemoryStructures/Source/Generated/Win32JCUmainEnvironmentHardwareTable.cpp
+     #TODO add all the nodetypes to this
+)
+target_link_libraries(AVX3MemoryStructures PRIVATE
+    HJDataUtilities
+    HJMemoryStructures
+    HJTypes
+)
+#AVX3Calibration
+add_library(AVX3Calibration STATIC
+     ../../AVX3/Platform/AVX3Calibration/Source/JCUmainCalibration.cpp
+     #TODO add all the nodetypes to this
+)
+target_link_libraries(AVX3Calibration PRIVATE
+    AVX3MemoryStructures
+    HJTypes
+)
+#AVX3NodeDataStore
+add_library(AVX3NodeDataStore STATIC
+    ../../AVX3/Platform/AVX3NodeDataStore/Source/CumulativeRegistrationUpdateData.cpp
+    ../../AVX3/Platform/AVX3NodeDataStore/Source/IndividualNodeDataRetrievalSTM.cpp
+    ../../AVX3/Platform/AVX3NodeDataStore/Source/MemberMap.cpp
+    ../../AVX3/Platform/AVX3NodeDataStore/Source/NodeDataManager.cpp
+    ../../AVX3/Platform/AVX3NodeDataStore/Source/NodeDataRetrievalSTM.cpp
+    ../../AVX3/Platform/AVX3NodeDataStore/Source/NodeDataStorage.cpp
+    ../../AVX3/Platform/AVX3NodeDataStore/Source/NodeRecord.cpp
+    ../../AVX3/Platform/AVX3NodeDataStore/Source/RegistrationData.cpp
+    ../../AVX3/Platform/AVX3NodeDataStore/Source/Generated/BaseNodeDataRetrievalSTM.cpp
+    ../../AVX3/Platform/AVX3NodeDataStore/Source/Generated/BaseIndividualNodeDataRetrievalSTM.cpp
+)
+target_link_libraries(AVX3NodeDataStore PRIVATE
+    AVX3Protocol
+    AVX3Types
+    HJTypes
+    NMEA2000Protocol
+)
+#AVX3NodeRecords
+add_library(AVX3NodeRecords STATIC
+     ../../AVX3/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/JCUControlNodeRecord.cpp
+     #TODO add all the nodetypes to this
+)
+target_link_libraries(AVX3NodeRecords PRIVATE
+    AVX3MemoryStructures
+    HJTypes
+)
+#AVX3Population
+add_library(AVX3Population STATIC
+     ../../AVX3/Platform/AVX3Population/Source/JCUmainPopulation.cpp
+     #TODO add all the nodetypes to this
+)
+target_link_libraries(AVX3Population PRIVATE
+    AVX3MemoryStructures
+    HJTypes
+)
+#HJDatalinkComms
+add_library(HJDatalinkComms STATIC
+     ../../AVX3/Platform/HJDataLinkComms/Source/AddressRecorder.cpp
+     ../../AVX3/Platform/HJDataLinkComms/Source/BusBridge.cpp
+     ../../AVX3/Platform/HJDataLinkComms/Source/BusPort.cpp
+     ../../AVX3/Platform/HJDataLinkComms/Source/GuardedBusPort.cpp
+     ../../AVX3/Platform/HJDataLinkComms/Source/MonitoringBusBridge.cpp
+     ../../AVX3/Platform/HJDataLinkComms/Source/NodeMonitor.cpp
+)
+target_link_libraries(HJDatalinkComms PRIVATE
+    HJProtocol
+    ISO11783Protocol
+)
+#HJFileSystem
+add_library(HJFileSystem STATIC
+     ../../AVX3/Platform/HJFileSystem/Source/Bitset.cpp
+     ../../AVX3/Platform/HJFileSystem/Source/Block.cpp
+     ../../AVX3/Platform/HJFileSystem/Source/BlockHeader.cpp
+     ../../AVX3/Platform/HJFileSystem/Source/File.cpp
+     ../../AVX3/Platform/HJFileSystem/Source/FileSystemManager.cpp
+     ../../AVX3/Platform/HJFileSystem/Source/Extensions/NVFileSystem.cpp
+     ../../AVX3/Platform/HJFileSystem/Source/Extensions/NVStorage.cpp
+)
+target_link_libraries(HJFileSystem PRIVATE
+    HJProtocol
+    HJTypes
+    NMEA2000Protocol
+)
+#IPCTypes
+    #TODO if needed
+#IPCPprotocol
+    #TODO if needed
+#HJHAL
+add_library(HJHAL STATIC
+    #TODO add a lot more Linux files if required
+     ../../AVX3/Platform/HJHAL/Source/ADCDriver.cpp
+     ../../AVX3/Platform/HJHAL/Source/HAL.cpp
+     ../../AVX3/Platform/HJHAL/Source/Extensions/LinuxADCDatahandler.cpp
+     ../../AVX3/Platform/HJHAL/Source/Extensions/LinuxADCDriver.cpp
+     ../../AVX3/Platform/HJHAL/Source/Extensions/LinuxCaptureDatahandler.cpp
+     ../../AVX3/Platform/HJHAL/Source/Extensions/LinuxCaptureDriver.cpp
+     ../../AVX3/Platform/HJHAL/Source/Extensions/LinuxConstantCurrentDatahandler.cpp
+     ../../AVX3/Platform/HJHAL/Source/Extensions/LinuxConstantCurrentDriver.cpp
+     ../../AVX3/Platform/HJHAL/Source/Extensions/LinuxFormattedPipeDriver.cpp
+     ../../AVX3/Platform/HJHAL/Source/Extensions/LinuxGPIODatahandler.cpp
+     ../../AVX3/Platform/HJHAL/Source/Extensions/LinuxGPIODriver.cpp
+     ../../AVX3/Platform/HJHAL/Source/Extensions/LinuxIOHWDataHandler.cpp
+     ../../AVX3/Platform/HJHAL/Source/Extensions/LinuxMulticastSocketDriver.cpp
+     ../../AVX3/Platform/HJHAL/Source/Extensions/LinuxNVDriver.cpp
+     ../../AVX3/Platform/HJHAL/Source/Extensions/LinuxRTCDriver.cpp
+     ../../AVX3/Platform/HJHAL/Source/Extensions/LinuxSPIDataHandler.cpp
+     ../../AVX3/Platform/HJHAL/Source/Extensions/LinuxuPDriver.cpp
+     ../../AVX3/Platform/HJHAL/Source/Extensions/LinuxUSARTDataHandler.cpp
+     ../../AVX3/Platform/HJHAL/Source/Extensions/LinuxUSARTDriver.cpp
+
+)
+target_precompile_headers(HJHAL PRIVATE 
+     ../../AVX3/Platform/HJHAL/Source/PCH.h
+)
+target_link_libraries(HJHAL PRIVATE
+    HJTypes
+    #IPCProtocol
+    ISO11783Protocol
+    ISO11783Types
+    NMEA2000Protocol
+)
+#HJNetworkComms
+add_library(HJNetworkComms STATIC
+     ../../AVX3/Platform/HJNetworkComms/Source/AddressProxy.cpp
+     ../../AVX3/Platform/HJNetworkComms/Source/FrameTunnel.cpp
+     ../../AVX3/Platform/HJNetworkComms/Source/LoopbackPort.cpp
+     ../../AVX3/Platform/HJNetworkComms/Source/NetworkOverCANPort.cpp
+     ../../AVX3/Platform/HJNetworkComms/Source/NetworkOverSocketPort.cpp
+     ../../AVX3/Platform/HJNetworkComms/Source/NetworkPort.cpp
+     ../../AVX3/Platform/HJNetworkComms/Source/NetworkStack.cpp
+     ../../AVX3/Platform/HJNetworkComms/Source/NetworkService.cpp
+     ../../AVX3/Platform/HJNetworkComms/Source/TunnelledNetworkPort.cpp
+)
+target_link_libraries(HJNetworkComms PRIVATE
+    HJProtocol
+    #IPCProtocol
+    NMEA2000Protocol
+)
+#ISO11783Comms
+add_library(ISO11783Comms STATIC
+     ../../AVX3/Platform/ISO11783Comms/Source/AddressClaimSTM.cpp
+     ../../AVX3/Platform/ISO11783Comms/Source/ConnectedModeOriginatorSTM.cpp
+     ../../AVX3/Platform/ISO11783Comms/Source/ConnectedModeReceiverSTM.cpp
+     ../../AVX3/Platform/ISO11783Comms/Source/FrameMaker.cpp
+     ../../AVX3/Platform/ISO11783Comms/Source/PDU.cpp
+     ../../AVX3/Platform/ISO11783Comms/Source/PDUBuffer.cpp
+     ../../AVX3/Platform/ISO11783Comms/Source/PDUForge.cpp
+     ../../AVX3/Platform/ISO11783Comms/Source/PDUMaker.cpp
+     ../../AVX3/Platform/ISO11783Comms/Source/Generated/BaseAddressClaimSTM.cpp
+     ../../AVX3/Platform/ISO11783Comms/Source/Generated/BaseConnectedModeOriginatorSTM.cpp
+     ../../AVX3/Platform/ISO11783Comms/Source/Generated/BaseConnectedModeReceiverSTM.cpp
+)
+target_link_libraries(ISO11783Comms PRIVATE
+    ISO11783Protocol
+    ISO11783Types
+)
+#JetControlCommon
+add_library(JetControlCommon STATIC
+     ../../AVX3/Content/JetControlCommon/Source/CaptureEndStopSTM.cpp
+     ../../AVX3/Content/JetControlCommon/Source/FindEndStopSTM.cpp
+     ../../AVX3/Content/JetControlCommon/Source/FindMovementSTM.cpp
+     ../../AVX3/Content/JetControlCommon/Source/GoToPositionSTM.cpp
+     ../../AVX3/Content/JetControlCommon/Source/Interpolator.cpp
+     ../../AVX3/Content/JetControlCommon/Source/JetAxesManager.cpp
+     ../../AVX3/Content/JetControlCommon/Source/JetAxisController.cpp
+     ../../AVX3/Content/JetControlCommon/Source/JetAxisSupervisorSTM.cpp
+     ../../AVX3/Content/JetControlCommon/Source/JetControlParameters.cpp
+     ../../AVX3/Content/JetControlCommon/Source/JetLocationLamp.cpp
+     ../../AVX3/Content/JetControlCommon/Source/JetOilMonitor.cpp
+     ../../AVX3/Content/JetControlCommon/Source/JetSetupSlave.cpp
+     ../../AVX3/Content/JetControlCommon/Source/JetShaftSpeedMonitor.cpp
+     ../../AVX3/Content/JetControlCommon/Source/Generated/BaseCaptureEndStopSTM.cpp
+     ../../AVX3/Content/JetControlCommon/Source/Generated/BaseFindEndStopSTM.cpp
+     ../../AVX3/Content/JetControlCommon/Source/Generated/BaseFindMovementSTM.cpp
+     ../../AVX3/Content/JetControlCommon/Source/Generated/BaseGoToPositionSTM.cpp
+     ../../AVX3/Content/JetControlCommon/Source/Generated/BaseJetAxisSupervisorSTM.cpp
+)
+target_link_libraries(JetControlCommon PRIVATE
+    AVX3Protocol
+    AVX3Types
+    HJTypes
+    NMEA2000Protocol
+    Common
+)
+#SystemModelBase
+add_library(SystemModelBase STATIC
+     ../../AVX3/Platform/SystemModelBase/Source/ElectricalSystemScopeSpecific.cpp
+     ../../AVX3/Platform/SystemModelBase/Source/PropulsionLineMap.cpp
+     ../../AVX3/Platform/SystemModelBase/Source/SourceStatus.cpp
+#     ../../AVX3/Platform/SystemModelBase/Source/SystemModel.cpp
+)
+target_link_libraries(SystemModelBase PRIVATE
+    HJTypes
+)
+#JCUControl
+add_executable(JCUControl 
+     ../../AVX3/Content/JCUControl/Source/Context.cpp
+     ../../AVX3/Content/JCUControl/Source/JCUControl.cpp
+     ../../AVX3/Content/JCUControl/Source/JCUControlAdjustmentsCache.cpp
+     ../../AVX3/Content/JCUControl/Source/JCUControlFaultMonitor.cpp
+     ../../AVX3/Content/JCUControl/Source/JCUControlMeasurements.cpp
+     ../../AVX3/Content/JCUControl/Source/JCUControlParameters.cpp
+     ../../AVX3/Content/JCUControl/Source/JCUJetOilMonitor.cpp
+     ../../AVX3/Content/JCUControl/Source/JetControlModelManager.cpp
+     ../../AVX3/Content/JCUControl/Source/JetControlSourceManager.cpp
+     ../../AVX3/Content/JCUControl/Source/JCUmainPowerMonitor.cpp
+     ../../AVX3/Content/JCUControl/Source/MainTask.cpp
+     ../../AVX3/Content/JCUControl/Source/Generated/FunctionTriggers.cpp
+     ../../AVX3/Content/JCUControl/Source/Generated/JCUControlDiagnostics.cpp
+     ../../AVX3/Content/JCUControl/Source/Generated/NetworkPools-Win32.cpp
+     ../../AVX3/Content/JCUControl/Source/Generated/NetworkStack.cpp
+     ../../AVX3/Content/JCUControl/Source/Generated/PeriodicTriggers.cpp
+     ../../AVX3/Content/JCUControl/Source/Generated/PGCommandTriggers.cpp
+     ../../AVX3/Content/JCUControl/Source/Generated/PGComplexRequestTriggers.cpp
+     ../../AVX3/Content/JCUControl/Source/Generated/PGRequestTriggers.cpp
+     ../../AVX3/Content/JCUControl/Source/Generated/PGTriggers.cpp
+     ../../AVX3/Content/Common/Source/AppHeader.cpp
+     ../../AVX3/Content/Common/Source/ParameterManagerTemp.cpp
+     ../../AVX3/Content/Common/Source/SoftwareVersionReporter.cpp
+
+     main.cpp
+
+     ../../AVX3/Platform/HJConsoleApp/Source/LinuxCmdLineParser.cpp #created a copy as was very WIN32
+     ../../AVX3/Platform/HJConsoleApp/Source/LinuxIniParser.cpp #created a copy as was very WIN32
+     ../../AVX3/Platform/HJConsoleApp/Source/LinuxConfiguration.cpp #created a copy as was very WIN32
+
+     ../../AVX3/Content/JCUControl/Source/Generated/HAL-Linux.cpp #edited - not generated
+)
+target_precompile_headers(JCUControl PRIVATE 
+     ../../AVX3/Content/Common/Interface/PCH.h
+)
+target_link_libraries(JCUControl PRIVATE
+    AVX3Calibration
+    AVX3MemoryStructures
+    AVX3NodeDataStore
+    AVX3NodeRecords
+    AVX3Population
+    AVX3Protocol
+    AVX3SystemModel
+    AVX3SystemTracking
+    AVX3Types
+    BaseProtocol
+    Common
+    HamRTime
+    HJDatalinkComms
+    HJDataUtilities
+    HJFileSystem
+    HJHAL
+    HJIdentity
+    HJNetworkComms
+    HJProtocol
+    HJTypes
+    IPCProtocol
+    ISO11783Comms
+    ISO11783Protocol
+    JetControlCommon
+    NMEA0183Types
+    NMEA2000Comms
+    NMEA2000Protocol
+    NMEA2000Types
+    SystemModelBase
+    XCTypes
+)
+target_link_options(JCUControl PRIVATE "-Wl,--unresolved-symbols=ignore-all")
+
+#  add_executable(JCU_Cpp 
+# )
+# target_link_libraries(JCU_Cpp PRIVATE
+#     JCUControl
+# )
+# target_link_options(JCU_Cpp PRIVATE "-Wl,--unresolved-symbols=ignore-all")
+
+
+# add_library(AVX3ContentCommon STATIC
+
+#     #../../AVX3/Platform/HJIPC/HamJet.IPC.Directory/Source/IPCDirectory.cpp
+ 
+# )
+
+
+
