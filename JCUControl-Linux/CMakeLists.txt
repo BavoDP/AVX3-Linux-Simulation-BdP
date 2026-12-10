@@ -411,7 +411,7 @@ add_library(Common STATIC
      ../AVX3/Content/Common/Source/Cyclers.cpp
      ../AVX3/Content/Common/Source/DefaultSynchronisation.cpp
      ../AVX3/Content/Common/Source/DiagnosticItem.cpp
-     ../AVX3/Content/Common/Source/DiagnosticMonitor.cpp
+     ../AVX3/Content/Common/Source/DiagnosticsMonitor.cpp
      ../AVX3/Content/Common/Source/DIO.cpp
      ../AVX3/Content/Common/Source/DiscreteDebouncer.cpp
      ../AVX3/Content/Common/Source/DualPortStatusLamp.cpp
