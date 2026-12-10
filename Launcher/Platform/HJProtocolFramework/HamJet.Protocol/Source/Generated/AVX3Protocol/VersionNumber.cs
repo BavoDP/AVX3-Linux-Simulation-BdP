@@ -10,7 +10,7 @@
 /// XML Model:
 ///     BuildTools/CodeGen/VersionGen/Source/VersionModel.py
 /// Generator Command Line:
-///     -D BUILD_NUMBER=0 -t ../../BuildTools/CodeGen/VersionGen/Templates/VersionNumber.cs.tmpl -o /mnt/c/Development/AVX3Linux/Launcher/Platform/HJProtocolFramework/HamJet.Protocol//Source/Generated/AVX3Protocol/VersionNumber.cs Version-AVX3Protocol.xml
+///     -D BUILD_NUMBER=0 -t ../../BuildTools/CodeGen/VersionGen/Templates/VersionNumber.cs.tmpl -o /mnt/c/Development/AVX3-Linux-Simulation-BdP3/Launcher/Platform/HJProtocolFramework/HamJet.Protocol//Source/Generated/AVX3Protocol/VersionNumber.cs Version-AVX3Protocol.xml
 ///
 
 using System;

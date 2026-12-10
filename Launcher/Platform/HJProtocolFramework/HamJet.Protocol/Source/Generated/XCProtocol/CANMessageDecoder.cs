@@ -7,7 +7,7 @@
 /// XML Model:
 ///     BuildTools/CodeGen/ProtocolGen/Source/ProtocolCodeModel.py
 /// Generator Command Line:
-///     -t ../../Platform/BaseProtocol/Templates/CANMessageDecoder.cs.tmpl -o /mnt/c/Development/AVX3Linux/Launcher/Platform/HJProtocolFramework/HamJet.Protocol//Source/Generated/XCProtocol/CANMessageDecoder.cs -d ../../Platform/XCTypes/Definitions/Types.xml Definitions/Protocol.xml
+///     -t ../../Platform/BaseProtocol/Templates/CANMessageDecoder.cs.tmpl -o /mnt/c/Development/AVX3-Linux-Simulation-BdP3/Launcher/Platform/HJProtocolFramework/HamJet.Protocol//Source/Generated/XCProtocol/CANMessageDecoder.cs -d ../../Platform/XCTypes/Definitions/Types.xml Definitions/Protocol.xml
 ///
 /// $generated
 ///
