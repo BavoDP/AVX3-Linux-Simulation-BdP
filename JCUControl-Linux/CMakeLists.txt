@@ -382,40 +382,62 @@ target_link_libraries(HJIdentity PRIVATE
 add_library(Common STATIC
      ../AVX3/Content/Common/Source/AbsoluteSensor.cpp
      ../AVX3/Content/Common/Source/AbsoluteSensorBuilder.cpp
+     ../AVX3/Content/Common/Source/ADCAxis.cpp
+     ../AVX3/Content/Common/Source/ADCInput.cpp
      ../AVX3/Content/Common/Source/AdjustmentData.cpp
      ../AVX3/Content/Common/Source/Adjustments.cpp
-     ../AVX3/Content/Common/Source/AdjustmentsCache.cpp
      ../AVX3/Content/Common/Source/AdjustmentsBackup.cpp
+     ../AVX3/Content/Common/Source/AdjustmentsCache.cpp
      ../AVX3/Content/Common/Source/AdjustmentsOwner.cpp
+     ../AVX3/Content/Common/Source/AdvancedControlsLamp.cpp
      ../AVX3/Content/Common/Source/AIO.cpp
+     ../AVX3/Content/Common/Source/AngularOrthogonalADCAxis.cpp
+     ../AVX3/Content/Common/Source/Animator.cpp
      ../AVX3/Content/Common/Source/AutomaticGearboxDemandSTM.cpp
+     ../AVX3/Content/Common/Source/Axis.cpp
+     ../AVX3/Content/Common/Source/AxisMonitor.cpp
      ../AVX3/Content/Common/Source/BackupMembership.cpp
      ../AVX3/Content/Common/Source/BatteryStateOfCharge.cpp
      ../AVX3/Content/Common/Source/BurstOnChangeSender.cpp
      ../AVX3/Content/Common/Source/BusStatus.cpp
+     ../AVX3/Content/Common/Source/Button.cpp
+     ../AVX3/Content/Common/Source/ButtonReceiver.cpp
      ../AVX3/Content/Common/Source/CANTerminator.cpp
      ../AVX3/Content/Common/Source/CommandTask.cpp
      ../AVX3/Content/Common/Source/CommonCommandHandler.cpp
+     ../AVX3/Content/Common/Source/ControlLamp.cpp
      ../AVX3/Content/Common/Source/ControlPanel.cpp
      ../AVX3/Content/Common/Source/ControlSyncClient.cpp
      ../AVX3/Content/Common/Source/Cyclers.cpp
      ../AVX3/Content/Common/Source/DefaultSynchronisation.cpp
+     ../AVX3/Content/Common/Source/DiagnosticItem.cpp
+     ../AVX3/Content/Common/Source/DiagnosticMonitor.cpp
      ../AVX3/Content/Common/Source/DIO.cpp
      ../AVX3/Content/Common/Source/DiscreteDebouncer.cpp
+     ../AVX3/Content/Common/Source/DualPortStatusLamp.cpp
      ../AVX3/Content/Common/Source/ElectricalSystemSubCode.cpp
      ../AVX3/Content/Common/Source/ElectionMonitor.cpp
      ../AVX3/Content/Common/Source/ErrorController.cpp
      ../AVX3/Content/Common/Source/ExtensionFrameFilters.cpp
+     ../AVX3/Content/Common/Source/ExternalAxis.cpp
+     ../AVX3/Content/Common/Source/ExternalButton.cpp
      ../AVX3/Content/Common/Source/FaultMonitor.cpp
      ../AVX3/Content/Common/Source/GearboxDemandSTM.cpp
+     ../AVX3/Content/Common/Source/GearboxLamp.cpp
      ../AVX3/Content/Common/Source/GPIOIndicator.cpp
-     ../AVX3/Content/Common/Source/Indicator.cpp
+     ../AVX3/Content/Common/Source/GPIOInput.cpp
      ../AVX3/Content/Common/Source/IdleTask-Linux.cpp
+     ../AVX3/Content/Common/Source/IlluminationManager.cpp
      ../AVX3/Content/Common/Source/IncDecBuffer.cpp
+     ../AVX3/Content/Common/Source/Indicator.cpp
+     ../AVX3/Content/Common/Source/InputButton.cpp
+     ../AVX3/Content/Common/Source/InputSwitch.cpp
+     ../AVX3/Content/Common/Source/JetAxesLamp.cpp
      ../AVX3/Content/Common/Source/JetSetupController.cpp
      ../AVX3/Content/Common/Source/Job.cpp
      ../AVX3/Content/Common/Source/JobRunner.cpp
      ../AVX3/Content/Common/Source/LabelReporter.cpp
+     ../AVX3/Content/Common/Source/LampTester.cpp
      ../AVX3/Content/Common/Source/Leadership.cpp
      ../AVX3/Content/Common/Source/LeadershipManager.cpp
      ../AVX3/Content/Common/Source/LeadershipSTM.cpp
@@ -432,6 +454,7 @@ add_library(Common STATIC
      ../AVX3/Content/Common/Source/NodeIdentity.cpp
      ../AVX3/Content/Common/Source/NotificationController.cpp
      ../AVX3/Content/Common/Source/NotificationDataUtilities.cpp
+     ../AVX3/Content/Common/Source/NotificationLamp.cpp
      ../AVX3/Content/Common/Source/NotificationScheduler.cpp
      ../AVX3/Content/Common/Source/OperatingConditionManager.cpp
      ../AVX3/Content/Common/Source/OperatingConditionSTM.cpp
@@ -443,17 +466,28 @@ add_library(Common STATIC
      ../AVX3/Content/Common/Source/PrivateMembership.cpp
      ../AVX3/Content/Common/Source/PropulsionLineIndicationManager.cpp
      ../AVX3/Content/Common/Source/PropulsionLineMembership.cpp
+     ../AVX3/Content/Common/Source/PWMFlusher.cpp
+     ../AVX3/Content/Common/Source/PWMIndicator.cpp
      ../AVX3/Content/Common/Source/RateLimitedSender.cpp
+     ../AVX3/Content/Common/Source/RateOfChangeAxis.cpp
+     ../AVX3/Content/Common/Source/RatiometricADCAxis.cpp
      ../AVX3/Content/Common/Source/RatiometricSensor.cpp
      ../AVX3/Content/Common/Source/RecordedAddressesReporter.cpp
+     ../AVX3/Content/Common/Source/RemoteIlluminationManager.cpp
+     ../AVX3/Content/Common/Source/RemoteIndicationManager.cpp
      ../AVX3/Content/Common/Source/RemoteMembership.cpp
      ../AVX3/Content/Common/Source/RPMSensor.cpp
      ../AVX3/Content/Common/Source/ScheduledNotification.cpp
+     ../AVX3/Content/Common/Source/SettingsModel.cpp
+     ../AVX3/Content/Common/Source/Sounder.cpp
      ../AVX3/Content/Common/Source/StatusLamp.cpp
      ../AVX3/Content/Common/Source/SummaryNotificationData.cpp
+     ../AVX3/Content/Common/Source/Switch.cpp
+     ../AVX3/Content/Common/Source/SystemFaultTracker.cpp
      ../AVX3/Content/Common/Source/SystemMembership.cpp
      ../AVX3/Content/Common/Source/SystemModelManager.cpp
      ../AVX3/Content/Common/Source/TimeServer.cpp
+     ../AVX3/Content/Common/Source/TrackbarIndicator.cpp
      ../AVX3/Content/Common/Source/TransferRules.cpp
      ../AVX3/Content/Common/Source/Utilities.cpp
      ../AVX3/Content/Common/Source/VesselIdentityManager.cpp
