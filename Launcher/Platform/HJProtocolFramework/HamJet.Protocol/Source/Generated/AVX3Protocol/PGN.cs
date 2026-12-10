@@ -8,7 +8,7 @@
 /// XML Model:
 ///     BuildTools/CodeGen/ProtocolGen/Source/ProtocolCodeModel.py
 /// Generator Command Line:
-///     -t ../../Platform/BaseProtocol/Templates/PGN.cs.tmpl -o /mnt/c/Development/AVX3Linux/Launcher/Platform/HJProtocolFramework/HamJet.Protocol//Source/Generated/AVX3Protocol/PGN.cs -d ../../Platform/AVX3Types/Definitions/Types.xml,../../Platform/HJTypes/Definitions/Types.xml,../../Platform/XCTypes/Definitions/Types.xml,../../Platform/NMEA0183Types/Definitions/Types.xml Definitions/Protocol.xml
+///     -t ../../Platform/BaseProtocol/Templates/PGN.cs.tmpl -o /mnt/c/Development/AVX3-Linux-Simulation-BdP3/Launcher/Platform/HJProtocolFramework/HamJet.Protocol//Source/Generated/AVX3Protocol/PGN.cs -d ../../Platform/AVX3Types/Definitions/Types.xml,../../Platform/HJTypes/Definitions/Types.xml,../../Platform/XCTypes/Definitions/Types.xml,../../Platform/NMEA0183Types/Definitions/Types.xml Definitions/Protocol.xml
 ///
 
 

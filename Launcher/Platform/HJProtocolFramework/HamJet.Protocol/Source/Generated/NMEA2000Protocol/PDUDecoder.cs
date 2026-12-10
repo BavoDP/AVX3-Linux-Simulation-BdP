@@ -7,7 +7,7 @@
 /// XML Model:
 ///     BuildTools/CodeGen/ProtocolGen/Source/ProtocolCodeModel.py
 /// Generator Command Line:
-///     -t ../../Platform/BaseProtocol/Templates/PDUDecoder.cs.tmpl -o /mnt/c/Development/AVX3Linux/Launcher/Platform/HJProtocolFramework/HamJet.Protocol//Source/Generated/NMEA2000Protocol/PDUDecoder.cs -d ../../Platform/NMEA2000Types/Definitions/Types.xml Definitions/Protocol.xml
+///     -t ../../Platform/BaseProtocol/Templates/PDUDecoder.cs.tmpl -o /mnt/c/Development/AVX3-Linux-Simulation-BdP3/Launcher/Platform/HJProtocolFramework/HamJet.Protocol//Source/Generated/NMEA2000Protocol/PDUDecoder.cs -d ../../Platform/NMEA2000Types/Definitions/Types.xml Definitions/Protocol.xml
 ///
 /// $generated
 ///
