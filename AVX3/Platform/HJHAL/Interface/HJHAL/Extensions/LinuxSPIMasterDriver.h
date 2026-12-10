@@ -65,7 +65,7 @@ namespace Drivers
         bool TxRx( const uint8_t* ptxData, uint8_t* prxData, uint32_t ndata,
             HamJet::RTE::Patterns::IFunctor1<void, bool>* pcallback ) override;
 
-        void RunCallbackThread(LinuxSPIMasterDriver* pdriver);
+        void CallbackThreadLoop(LinuxSPIMasterDriver* pdriver);
 
     private:
         std::thread _callbackThread;

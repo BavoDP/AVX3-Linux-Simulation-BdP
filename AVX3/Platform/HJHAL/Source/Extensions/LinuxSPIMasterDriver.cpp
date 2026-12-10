@@ -6,7 +6,7 @@
 
 using namespace HamJet::Drivers;
 
-void LinuxSPIMasterDriver::RunCallbackThread(LinuxSPIMasterDriver* pdriver)
+void LinuxSPIMasterDriver::CallbackThreadLoop(LinuxSPIMasterDriver* pdriver)
 {
 	if (pdriver != nullptr)
 	{
