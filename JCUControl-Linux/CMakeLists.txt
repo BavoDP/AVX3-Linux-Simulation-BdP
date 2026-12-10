@@ -582,6 +582,8 @@ add_library(HJHAL STATIC
     #TODO add a lot more Linux files if required
      ../AVX3/Platform/HJHAL/Source/ADCDriver.cpp
      ../AVX3/Platform/HJHAL/Source/HAL.cpp
+     ../AVX3/Platform/HJHAL/Source/CANOverSocketDriver.cpp
+     ../AVX3/Platform/HJHAL/Source/USARTOverSocketDriver.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxADCDataHandler.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxADCDriver.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxCaptureDataHandler.cpp
@@ -596,6 +598,7 @@ add_library(HJHAL STATIC
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxNVDriver.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxRTCDriver.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxSPIDataHandler.cpp
+     ../AVX3/Platform/HJHAL/Source/Extensions/LinuxSPIMasterDriver.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxuPDriver.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxUSARTDataHandler.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxUSARTDriver.cpp
