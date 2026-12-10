@@ -10,7 +10,7 @@
 
 // Includes
 #include <stdint.h>
-#include "HamRTime\Math\Math.h"
+#include "HamRTime/Math/Math.h"
 
 
 // Defines
