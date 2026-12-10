@@ -65,7 +65,7 @@ namespace Drivers
         bool TxRx( const uint8_t* ptxData, uint8_t* prxData, uint32_t ndata,
             HamJet::RTE::Patterns::IFunctor1<void, bool>* pcallback ) override;
 
-        void RunCallbackThread(void* parg)
+        void RunCallbackThread(LinuxSPIMasterDriver* pdriver);
 
     private:
         std::thread _callbackThread;
@@ -73,7 +73,6 @@ namespace Drivers
         std::condition_variable _callCv;
         bool _callPending = false;   // guarded by _callMutex
         volatile bool _stopCallbackThread;
-        volatile bool _callbackThreadIsRunning;
 
         Config _configs;
 
