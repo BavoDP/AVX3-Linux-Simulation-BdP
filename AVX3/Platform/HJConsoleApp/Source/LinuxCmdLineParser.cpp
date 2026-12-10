@@ -69,13 +69,14 @@ bool CCmdLineParser::Parse(const char * sCmdLine) {
 
             sVal = _tcsinc(sVal);
             // "arg"
-            const char * sQuote = strpbrk(sVal, m_sQuotes), sEndQuote(NULL);
+            const char* sQuote = strpbrk(sVal, m_sQuotes);
+            const char* sEndQuote = NULL;
             if(sQuote == sVal) { // Quoted String
                 sQuote = _tcsinc(sVal);
-     //           sEndQuote = strpbrk(sQuote, m_sQuotes);
+                sEndQuote = strpbrk(sQuote, m_sQuotes);
             } else {
                 sQuote = sVal;
-      //          sEndQuote = strchr(sQuote, _T(' '));
+                sEndQuote = strchr(sQuote, _T(' '));
             }
 
             if(sEndQuote == NULL) { // No end quotes or terminating space, take rest of string
@@ -86,9 +87,9 @@ bool CCmdLineParser::Parse(const char * sCmdLine) {
                 break;
             } else { // End quote or space present
                 if(!csKey.empty()) {    // Prevent /:"val" case
-              /*      CCmdLineParser_String csVal(sQuote, sEndQuote - sQuote);
+                    CCmdLineParser_String csVal(sQuote, sEndQuote - sQuote);
                     m_ValsMap.insert(CValsMap::value_type(csKey, csVal));
-              */  }
+                }
                 sCurrent = _tcsinc(sEndQuote);
                 continue;
             }

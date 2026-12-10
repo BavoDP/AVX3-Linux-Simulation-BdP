@@ -19,7 +19,7 @@ add_compile_definitions(
 add_compile_options(-w -g
     
 )
-add_compile_options(-m32) #building in 32bit vs 64 bit as apparently the identity table is 32 bit
+add_compile_options(-m32) #building in 32bit vs 64 bit as apparently the identity table is 32 bit, this requires sudo apt install gcc-multilib g++-multilib, libunwind:i386
 add_link_options(-m32)
 
 #global include directories
