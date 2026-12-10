@@ -69,98 +69,98 @@ namespace HamJet::Models::SystemModels::AVX3
     template<typename T>
     constexpr HamJet::Types::AVX3Types::AppType TypeOfApp;
 
-    //template<> constexpr auto TypeOfApp<AdvancedControlUnit::ACUBusGuardianNode> =
-    //    HamJet::Types::AVX3Types::AppType::ACUBusGuardianNode;
+    template<> constexpr auto TypeOfApp<AdvancedControlUnit::ACUBusGuardianNode> =
+        HamJet::Types::AVX3Types::AppType::ACUBusGuardianNode;
 
-    //template<> constexpr auto TypeOfApp<AdvancedControlUnit::ACUControlNode> =
-    //    HamJet::Types::AVX3Types::AppType::ACUControlNode;
+    template<> constexpr auto TypeOfApp<AdvancedControlUnit::ACUControlNode> =
+        HamJet::Types::AVX3Types::AppType::ACUControlNode;
 
-    //template<> constexpr auto TypeOfApp<BackupInputUnit::BIUConsoleNode> =
-    //    HamJet::Types::AVX3Types::AppType::BIUConsoleNode;
+    template<> constexpr auto TypeOfApp<BackupInputUnit::BIUConsoleNode> =
+        HamJet::Types::AVX3Types::AppType::BIUConsoleNode;
 
-    //template<> constexpr auto TypeOfApp<CombinedControlUnit::CCUControlNode> =
-    //    HamJet::Types::AVX3Types::AppType::CCUControlNode;
+    template<> constexpr auto TypeOfApp<CombinedControlUnit::CCUControlNode> =
+        HamJet::Types::AVX3Types::AppType::CCUControlNode;
 
-    //template<> constexpr auto TypeOfApp<DirectPropulsionInterfaceUnit::DPIUExternalInterfaceNode> =
-    //    HamJet::Types::AVX3Types::AppType::DPIUExternalInterfaceNode;
+    template<> constexpr auto TypeOfApp<DirectPropulsionInterfaceUnit::DPIUExternalInterfaceNode> =
+        HamJet::Types::AVX3Types::AppType::DPIUExternalInterfaceNode;
 
-    //template<> constexpr auto TypeOfApp<ElectricalSystemInterfaceUnit::ESIUBusGuardianNode> =
-    //    HamJet::Types::AVX3Types::AppType::ESIUBusGuardianNode;
+    template<> constexpr auto TypeOfApp<ElectricalSystemInterfaceUnit::ESIUBusGuardianNode> =
+        HamJet::Types::AVX3Types::AppType::ESIUBusGuardianNode;
 
-    //template<> constexpr auto TypeOfApp<ElectricalSystemInterfaceUnit::ESIUControlInterfaceNode> =
-    //    HamJet::Types::AVX3Types::AppType::ESIUControlInterfaceNode;
+    template<> constexpr auto TypeOfApp<ElectricalSystemInterfaceUnit::ESIUControlInterfaceNode> =
+        HamJet::Types::AVX3Types::AppType::ESIUControlInterfaceNode;
 
-    //template<> constexpr auto TypeOfApp<FireFightingControlUnit::FFCUConsoleNode> =
-    //    HamJet::Types::AVX3Types::AppType::FFCUConsoleNode;
+    template<> constexpr auto TypeOfApp<FireFightingControlUnit::FFCUConsoleNode> =
+        HamJet::Types::AVX3Types::AppType::FFCUConsoleNode;
 
-    //template<> constexpr auto TypeOfApp<HandheldRemoteInterfaceUnit::HRIURemoteInterfaceNode> =
-    //    HamJet::Types::AVX3Types::AppType::HRIURemoteInterfaceNode;
+    template<> constexpr auto TypeOfApp<HandheldRemoteInterfaceUnit::HRIURemoteInterfaceNode> =
+        HamJet::Types::AVX3Types::AppType::HRIURemoteInterfaceNode;
 
-    //template<> constexpr auto TypeOfApp<HandheldRemoteJoystickUnit::HRJUConsoleNode> =
-    //    HamJet::Types::AVX3Types::AppType::HRJUConsoleNode;
+    template<> constexpr auto TypeOfApp<HandheldRemoteJoystickUnit::HRJUConsoleNode> =
+        HamJet::Types::AVX3Types::AppType::HRJUConsoleNode;
 
-    //template<> constexpr auto TypeOfApp<JetControlUnit::JCUControlNode> =
-    //    HamJet::Types::AVX3Types::AppType::JCUControlNode;
+    template<> constexpr auto TypeOfApp<JetControlUnit::JCUControlNode> =
+        HamJet::Types::AVX3Types::AppType::JCUControlNode;
 
-    //template<> constexpr auto TypeOfApp<LocalControlUnit::LCULocalControlNode> =
-    //    HamJet::Types::AVX3Types::AppType::LCULocalControlNode;
+    template<> constexpr auto TypeOfApp<LocalControlUnit::LCULocalControlNode> =
+        HamJet::Types::AVX3Types::AppType::LCULocalControlNode;
 
-    //template<> constexpr auto TypeOfApp<MouseBoatUnit::MBUConsoleNode> =
-    //    HamJet::Types::AVX3Types::AppType::MBUConsoleNode;
+    template<> constexpr auto TypeOfApp<MouseBoatUnit::MBUConsoleNode> =
+        HamJet::Types::AVX3Types::AppType::MBUConsoleNode;
 
-    //template<> constexpr auto TypeOfApp<NetworkTeeUnit::NTUMonitorNode> =
-    //    HamJet::Types::AVX3Types::AppType::NTUMonitorNode;
+    template<> constexpr auto TypeOfApp<NetworkTeeUnit::NTUMonitorNode> =
+        HamJet::Types::AVX3Types::AppType::NTUMonitorNode;
 
-    //template<> constexpr auto TypeOfApp<PropulsionControlExpansionUnit::PCXUInputOutputNode> =
-    //    HamJet::Types::AVX3Types::AppType::PCXUInputOutputNode;
+    template<> constexpr auto TypeOfApp<PropulsionControlExpansionUnit::PCXUInputOutputNode> =
+        HamJet::Types::AVX3Types::AppType::PCXUInputOutputNode;
 
-    //template<> constexpr auto TypeOfApp<PropulsionControlUnit::PCUBackupControlNode> =
-    //    HamJet::Types::AVX3Types::AppType::PCUBackupControlNode;
+    template<> constexpr auto TypeOfApp<PropulsionControlUnit::PCUBackupControlNode> =
+        HamJet::Types::AVX3Types::AppType::PCUBackupControlNode;
 
-    //template<> constexpr auto TypeOfApp<PropulsionControlUnit::PCUPropulsionLineNode> =
-    //    HamJet::Types::AVX3Types::AppType::PCUPropulsionLineNode;
+    template<> constexpr auto TypeOfApp<PropulsionControlUnit::PCUPropulsionLineNode> =
+        HamJet::Types::AVX3Types::AppType::PCUPropulsionLineNode;
 
-    //template<> constexpr auto TypeOfApp<StationDisplayUnit::SDUAPINode> =
-    //    HamJet::Types::AVX3Types::AppType::SDUAPINode;
+    template<> constexpr auto TypeOfApp<StationDisplayUnit::SDUAPINode> =
+        HamJet::Types::AVX3Types::AppType::SDUAPINode;
 
-    //template<> constexpr auto TypeOfApp<StationDisplayUnit::SDUConsoleNode> =
-    //    HamJet::Types::AVX3Types::AppType::SDUConsoleNode;
+    template<> constexpr auto TypeOfApp<StationDisplayUnit::SDUConsoleNode> =
+        HamJet::Types::AVX3Types::AppType::SDUConsoleNode;
 
-    //template<> constexpr auto TypeOfApp<StationDisplayUnit::SDUDisplayNode> =
-    //    HamJet::Types::AVX3Types::AppType::SDUDisplayNode;
+    template<> constexpr auto TypeOfApp<StationDisplayUnit::SDUDisplayNode> =
+        HamJet::Types::AVX3Types::AppType::SDUDisplayNode;
 
-    //template<> constexpr auto TypeOfApp<StationDisplayUnit::SDUSupportNode> =
-    //    HamJet::Types::AVX3Types::AppType::RemoteSupportNode;
+    template<> constexpr auto TypeOfApp<StationDisplayUnit::SDUSupportNode> =
+        HamJet::Types::AVX3Types::AppType::RemoteSupportNode;
 
-    //template<> constexpr auto TypeOfApp<SupportToolUnit::STUSupportNode> =
-    //    HamJet::Types::AVX3Types::AppType::ExternalSupportNode;
+    template<> constexpr auto TypeOfApp<SupportToolUnit::STUSupportNode> =
+        HamJet::Types::AVX3Types::AppType::ExternalSupportNode;
 
-    //template<> constexpr auto TypeOfApp<VesselControlUnit::VCUControlNode> =
-    //    HamJet::Types::AVX3Types::AppType::VCUControlNode;
+    template<> constexpr auto TypeOfApp<VesselControlUnit::VCUControlNode> =
+        HamJet::Types::AVX3Types::AppType::VCUControlNode;
 
-    //template<> constexpr auto TypeOfApp<VesselControlUnit::VCUGateKeeperNode> =
-    //    HamJet::Types::AVX3Types::AppType::VCUGateKeeperNode;
+    template<> constexpr auto TypeOfApp<VesselControlUnit::VCUGateKeeperNode> =
+        HamJet::Types::AVX3Types::AppType::VCUGateKeeperNode;
 
-    //template<> constexpr auto TypeOfApp<VoyageDataRecorderInterfaceUnit::VDRIUBusGuardianNode> =
-    //    HamJet::Types::AVX3Types::AppType::VDRIUBusGuardianNode;
+    template<> constexpr auto TypeOfApp<VoyageDataRecorderInterfaceUnit::VDRIUBusGuardianNode> =
+        HamJet::Types::AVX3Types::AppType::VDRIUBusGuardianNode;
 
-    //template<> constexpr auto TypeOfApp<VoyageDataRecorderInterfaceUnit::VDRIUExternalInterfaceNode> =
-    //    HamJet::Types::AVX3Types::AppType::VDRIUExternalInterfaceNode;
+    template<> constexpr auto TypeOfApp<VoyageDataRecorderInterfaceUnit::VDRIUExternalInterfaceNode> =
+        HamJet::Types::AVX3Types::AppType::VDRIUExternalInterfaceNode;
 
-    //template<> constexpr auto TypeOfApp<ExternalControlInterfaceUnit::XCIUBusGuardianNode> =
-    //    HamJet::Types::AVX3Types::AppType::XCIUBusGuardianNode;
+    template<> constexpr auto TypeOfApp<ExternalControlInterfaceUnit::XCIUBusGuardianNode> =
+        HamJet::Types::AVX3Types::AppType::XCIUBusGuardianNode;
 
-    //template<> constexpr auto TypeOfApp<ExternalControlInterfaceUnit::XCIUControlInterfaceNode> =
-    //    HamJet::Types::AVX3Types::AppType::XCIUControlInterfaceNode;
+    template<> constexpr auto TypeOfApp<ExternalControlInterfaceUnit::XCIUControlInterfaceNode> =
+        HamJet::Types::AVX3Types::AppType::XCIUControlInterfaceNode;
 
-    //template<> constexpr auto TypeOfApp<ExternalInterfaceUnit::XIUBusGuardianNode> =
-    //    HamJet::Types::AVX3Types::AppType::XIUBusGuardianNode;
+    template<> constexpr auto TypeOfApp<ExternalInterfaceUnit::XIUBusGuardianNode> =
+        HamJet::Types::AVX3Types::AppType::XIUBusGuardianNode;
 
-    //template<> constexpr auto TypeOfApp<ExternalInterfaceUnit::XIUExternalInterfaceNode> =
-    //    HamJet::Types::AVX3Types::AppType::XIUExternalInterfaceNode;
+    template<> constexpr auto TypeOfApp<ExternalInterfaceUnit::XIUExternalInterfaceNode> =
+        HamJet::Types::AVX3Types::AppType::XIUExternalInterfaceNode;
 
-    //template<> constexpr auto TypeOfApp<JoystickUnit::xJUConsoleNode> =
-    //    HamJet::Types::AVX3Types::AppType::xJUConsoleNode;
+    template<> constexpr auto TypeOfApp<JoystickUnit::xJUConsoleNode> =
+        HamJet::Types::AVX3Types::AppType::xJUConsoleNode;
 
     // IsCastableTo takes a Unit type as a template parameter
     // and checks whether it corresponds to the correct AVX3 UnitType!
@@ -355,20 +355,20 @@ namespace HamJet::Models::SystemModels::AVX3
     template<typename T>
     constexpr HamJet::Types::HJTypes::ControlSetType TypeOfControlSet;
 
-    //template<> constexpr auto TypeOfControlSet<RemoteControlSet> =
-    //    HamJet::Types::HJTypes::ControlSetType::None;
+    template<> constexpr auto TypeOfControlSet<RemoteControlSet> =
+        HamJet::Types::HJTypes::ControlSetType::None;
 
-    //template<> constexpr auto TypeOfControlSet<StandardControlSet> =
-    //    HamJet::Types::HJTypes::ControlSetType::Standard;
+    template<> constexpr auto TypeOfControlSet<StandardControlSet> =
+        HamJet::Types::HJTypes::ControlSetType::Standard;
 
-    //template<> constexpr auto TypeOfControlSet<ThreeAxisControlSet> =
-    //    HamJet::Types::HJTypes::ControlSetType::ThreeAxis;
+    template<> constexpr auto TypeOfControlSet<ThreeAxisControlSet> =
+        HamJet::Types::HJTypes::ControlSetType::ThreeAxis;
 
-    //template<> constexpr auto TypeOfControlSet<TargetedControlSet> =
-    //    HamJet::Types::HJTypes::ControlSetType::Targeted;
+    template<> constexpr auto TypeOfControlSet<TargetedControlSet> =
+        HamJet::Types::HJTypes::ControlSetType::Targeted;
 
-    //template<> constexpr auto TypeOfControlSet<NavigationControlSet> =
-    //    HamJet::Types::HJTypes::ControlSetType::Navigation;
+    template<> constexpr auto TypeOfControlSet<NavigationControlSet> =
+        HamJet::Types::HJTypes::ControlSetType::Navigation;
 
     namespace Caster
     {
