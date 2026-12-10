@@ -1,0 +1,1955 @@
+<?xml version="1.0" encoding="utf-8"?>
+<protocol xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+          xsi:schemaLocation="http://hamctl/svn/Software/Applications/BuildTools/CodeGeneration/trunk/Content/CodeGen/ProtocolGen/Schema/Protocol.xsd
+          file:..\..\..\BuildTools\CodeGen\ProtocolGen\Schema\Protocol.xsd"
+          name="XC Protocol" version="1.5" enforceFullSingleFrames="true">
+    <!-- NOTE: blueARROW XCP Version is currently 1.0! MECS XCP Version is currently 2.2 -->
+    <collection name="Control" first="65280">
+        <description>
+            PGNs that describe the state of control in the system.
+        </description>
+        <pgn name="System Status" number="65280" txers="XCI" rxers="None" rate="1 s">
+            <field name="In Control" type="Address">
+                <description>
+                    The address of the module which is currently in control of the system. The address is binding specific. The
+                    In Control address may be `Null` if no modules are in control.
+                </description>
+            </field>
+            <field name="Locked" type="bool">
+                <description>Set if the In Control module is locked. A locked module may prevent transfer.</description>
+            </field>
+            <field name="In Backup" type="bool">
+                <description>
+                    Set if any module in the system is in backup mode. Control may not be possible while in backup.
+                    This field is implementation specific: In a blueARROW installation, this field is set if any SCP is in backup;
+                    In an AVX installation, this field is set if any Propulsion-Line is in backup.
+                </description>
+            </field>
+            <field name="In Setup" type="bool">
+                <description>
+                    Set if any module in the system is in setup.
+                    This field is implementation specific: In a blueARROW installation, this field is set if any SCP is in setup;
+                    In an AVX installation, this field is set if the system or any Propulsion-Line is 'Stopped'.
+                </description>
+            </field>
+            <field name="Alarm Present" type="bool">
+                <description>Set if any module in the system has an 'Alarm' severity alarm present.</description>
+            </field>
+            <field name="Warning Present" type="bool">
+                <description>Set if any module in the system has a 'Warning' severity alarm present.</description>
+            </field>
+            <field name="Caution Present" type="bool">
+                <description>Set if any module in the system has a 'Caution' severity alarm present.</description>
+            </field>
+            <!-- PENDING:(WLF:) Filled to match XCP spec - Needs to be tested with RNLI SIMS (then remove this message) -->
+            <fill width="50" />
+        </pgn>
+        <pgn name="External Control Interface" number="65281" txers="XCI" rxers="None" rate="1 s">
+            <description>
+                This message represents the state of an External Control Interface.
+                This message is used by an external controller to detect the current control state and to help during transfer.
+            </description>
+            <field name="In Control" type="bool">
+                <description>
+                    Set if the XCI is in control. When the XCI is in control any external demands will be passed through to the control system for action.
+                </description>
+            </field>
+            <field name="Locked" type="bool">
+                <description>
+                    Set if control is locked at the XCI. The XCI must be unlocked before transferring to another station. Clear if the XCI is not in control.
+                </description>
+            </field>
+            <field name="On Autopilot" type="bool">
+                <description>
+                    Set if the XCI is currently obeying the autopilot order and ignoring the external steering control.
+                    Clear if the XCI is not in control. To disengage the autopilot, clear the `Autopilot allowed` signal.
+                </description>
+            </field>
+            <field name="Transfer OK" type="bool">
+                <description>
+                    Set if the XCI and external demands are in an appropriate state to take control. Set if the XCI is currently in control.
+                </description>
+            </field>
+            <field name="On Advanced Control" type="bool" publish="advanced">
+                <description>
+                    Set if the ACU is currently in an active Advanced Control mode.
+                </description>
+            </field>
+            <field name="On Test" type="bool">
+                <description>Set if the XCI is currently in test mode. Currently always 'false' for AVX.</description>
+            </field>
+            <field name="On Forced Local" type="bool">
+                <description>Set if the XCI is in Forced Local mode.</description>
+            </field>
+            <field name="Demand Timeout" type="bool">
+                <description>Set if the any Propulsion-Line does not have valid demands for all control surfaces.</description>
+            </field>
+            <field name="Transfer Detail" type="Transfer Detail">
+                <description>Provides further detail about the transfer state over and above the `Transfer OK` field.</description>
+            </field>
+            <field name="On DPI" type="bool">
+                <description>
+                    Set if the DPI is currently controlling the steering, reverse and throttle demands. Currently always 'false' for AVX.
+                </description>
+            </field>
+            <field name="On Override" type="bool" publish="advanced">
+                <description>Set if the XCI is currently overriding the Control inputs. Currently always 'false' for AVX.</description>
+            </field>
+            <fill width="46" />
+        </pgn>
+        <pgn name="Autopilot Status" number="65282" txers="XCI" rxers="None" rate="100 ms">
+            <description>Describes the state of the autopilot. Does not describe if the autopilot is currently in control.</description>
+            <field name="Order" type="Percentage">
+                <description>
+                    The current steering order from the autopilot. Is always valid, even if the autopilot is disengaged.
+                </description>
+            </field>
+            <field name="Engaged" type="Discrete">
+                <description>
+                    Set if the autopilot is currently attempting to control the steering.
+                    Note that the ACI or other modules may have denied autopilot control and may be ignoring the autopilot.
+                </description>
+            </field>
+            <fill width="46" />
+        </pgn>
+    </collection>
+
+    <collection name="Waterjet" first="65283">
+        <description>
+            PGNs that describe the state of the waterjet steering, reverse, and other units fitted to the waterjet.
+        </description>
+        <pgn name="Waterjet Steering Status" number="65283" priority="3" txers="Waterjet" rxers="None" rate="100 ms">
+            <field name="Position" type="Percentage">
+                <description>The current calibrated position. -100 % is hard to port, 0 % is dead ahead, and 100 % is hard to starboard.</description>
+            </field>
+            <!-- PENDING:(WLF:) Filled to match XCP spec - Needs to be tested with RNLI SIMS (then remove this message) -->
+            <fill width="48" />
+        </pgn>
+        <pgn name="Waterjet Reverse Status" number="65284" priority="3" txers="Waterjet" rxers="None" rate="100 ms">
+            <field name="Position" type="Percentage">
+                <description>The current calibrated position. -100 % is fully down, 0 % at zero speed, and 100 % is fully up.</description>
+            </field>
+            <field name="Linear Position" type="Percentage, Single Sided">
+                <description>The current absolute calibrated position ignoring the zero speed and non linear zones. 0 % is fully down and 100 % is fully up.</description>
+            </field>
+            <!-- PENDING:(WLF:) Filled to match XCP spec - Needs to be tested with RNLI SIMS (then remove this message) -->
+            <fill width="32" />
+        </pgn>
+        <pgn name="Thrust Bearing" number="65285" txers="Waterjet" rxers="None" rate="1 s">
+            <description>Represents the state of the thrust bearing on the waterjet.</description>
+            <field name="Oil Level" type="Percentage, Short">
+                <description>
+                    The absolute level of the oil in the reservoir. May be 'Not Fitted'.
+                </description>
+            </field>
+            <field name="Oil Temperature" type="Temperature">
+                <description>
+                    The temperature of the coolant oil. May be 'Not Fitted'.
+                </description>
+            </field>
+            <field name="Oil Level OK" type="Discrete">
+                <description>
+                    Set if the oil level is within the normal operating range.
+                    An alarm will be present if this is not set. May be in error or 'Not Fitted'.
+                </description>
+            </field>
+            <field name="Oil Temperature OK" type="Discrete">
+                <description>
+                    Set if the oil temperature is within the normal operating range.
+                    An alarm will be present if this is not set.
+                </description>
+            </field>
+            <field name="Flow OK" type="Discrete">
+                <description>
+                    Set if the bearing oil flow is within normal operating limits (as determined from the pressure).
+                    May be in error or 'Not Fitted'.
+                </description>
+            </field>
+            <fill width="42" />
+        </pgn>
+        <pgn name="Hydraulic Power Unit" number="65286" txers="Waterjet" rxers="None" rate="1 s">
+            <field name="Oil Level" type="Percentage, Short">
+                <description>The absolute level of the oil in the reservoir. May be not fitted.</description>
+            </field>
+            <field name="Oil Temperature" type="Temperature">
+                <description>The temperature of the coolant oil. May be not fitted.</description>
+            </field>
+            <field name="Oil Pressure" type="Pressure">
+                <description>The absolute pressure of the oil.</description>
+            </field>
+            <field name="Oil Level OK" type="Discrete">
+                <description>
+                    Set if the oil level is within the normal operating range.
+                    An alarm will be present if this is not set. May be in error or not fitted.
+                </description>
+            </field>
+            <field name="Oil Temperature OK" type="Discrete">
+                <description>
+                    Set if the oil temperature is within the normal operating range.
+                    An alarm will be present if this is not set.
+                </description>
+            </field>
+            <field name="Oil Pressure OK" type="Discrete">
+                <description>
+                    Set if the oil pressure is within normal operating limits.
+                    Is set if power is not present.
+                </description>
+            </field>
+            <field name="Power Present" type="Discrete">
+                <description>
+                    Set if the hydraulic power unit is providing power to the hydraulic controls.
+                    May be estimated based on other factors such as the shaft speed or gearbox position.
+                </description>
+            </field>
+            <!-- PENDING:(WLF:) Filled to match XCP spec - Needs to be tested with RNLI SIMS (then remove this message) -->
+            <fill width="32" />
+        </pgn>
+        <pgn name="Waterjet Controller Status" number="65287" txers="Waterjet" rxers="None" rate="1 s">
+            <description>Represents the state of the module controlling the waterjet.</description>
+            <field name="In Backup" type="bool">
+                <description>
+                    Set if this module is under backup control.
+                </description>
+            </field>
+            <field name="Jet Available" type="bool">
+                <description>
+                    Set to indicate this jet is available. For the jet to be available the following conditions need to be satisfied:
+                    Engine not missing, Engine not in backup, Engine not in shutdown, Engine not in local control, Engine not in setup, Engine following up,
+                    Gearbox feedback in drive (if gearbox is fitted), Jet not missing, Jet not in backup, Jet not in setup, Jet not stuck, Jet has hydraulic
+                    power, Steering feedback in range, Reverse feedback in range.
+                </description>
+            </field>
+            <field name="Under Local Control" type="Discrete">
+                <description>
+                    Set if this module is under local control.
+                </description>
+            </field>
+            <field name="Waterjet Has Fault" type="Discrete">
+                <description>
+                    Set if a fault has been detected with the waterjet controlled by this module.
+                    This includes faults with the steering, reverse, thrust bearing, hydraulic power unit, or any other waterjet component.
+                </description>
+            </field>
+            <fill width="58" />
+        </pgn>
+    </collection>
+
+    <collection name="Transmission" first="65288">
+        <description>
+            PGNs that describe the state of the transmission, including the transmission gear and shaft.
+        </description>
+        <pgn name="Transmission Status" number="65288" txers="Engine" rxers="None" rate="1 s">
+            <field name="Gear" type="Transmission Gear">
+                <description>
+                    The current gear the transmission is in.
+                </description>
+            </field>
+            <field name="Shift Inhibit" type="Discrete">
+                <description>
+                    Set if the transmission gear should not be changed.  Note that
+                    this is an input from the transmission to the engine controller and is a
+                    local feature.  To see if shifting is allowed from the system point of
+                    view, check `Shift OK` and `Shift Detail`.
+                </description>
+            </field>
+            <field name="Shift OK" type="bool">
+                <description>
+                    Set if the XCI and external demands are in an appropriate state to
+                    change gear. Check the `Shift Detail` field for more information.
+                </description>
+            </field>
+            <fill width="1"/>
+            <field name="Shift Detail" type="Shift Detail">
+                <description>
+                    Provides detail about the transmission interlocks currently present.
+                </description>
+            </field>
+            <!-- PENDING:(WLF:) Filled to match XCP spec - Needs to be tested with RNLI SIMS (then remove this message) -->
+            <fill width="48" />
+        </pgn>
+        <pgn name="Shaft Status" number="65289" priority="3" txers="Waterjet" rxers="None" rate="100 ms">
+            <field name="Speed" type="RPM">
+                <description>The absolute speed of rotation of the shaft.</description>
+            </field>
+            <field name="Direction" type="Shaft Direction">
+                <description>The direction of rotation of the shaft referenced to the waterjet.</description>
+            </field>
+            <field name="Shaft Brake State" type="Shaft Brake Status">
+                <description>
+                    Reports the current state of the shaft brake.
+                    Set to Active if the shaft brake is engaged.
+                    Set to Inhibited if the shaft brake cannot be engaged at this time.
+                    Set to Failed if the shaft brake is reporting an error.
+                    Set to Inactive if the shaft brake is not engaged.
+                    Set to Error if the state of the shaft brake cannot be determined, e.g., due to comms failure.
+                    Set to NotFitted if a shaft brake is not fitted on the shaft.
+                </description>
+            </field>
+            <field name="Power Limit Is Active" type="Discrete" defaultValue="Not Fitted"/>
+            <!-- PENDING:(WLF:) Filled to match XCP spec - Needs to be tested with RNLI SIMS (then remove this message) -->
+            <fill width="39" />
+        </pgn>
+    </collection>
+
+    <collection name="Engine" first="65290">
+        <description>
+            PGNs that describe the state of the engine, including the speed and any interlocks.
+        </description>
+        <pgn name="Engine Status" number="65290" priority="3" txers="Engine" rxers="None" rate="100 ms">
+            <description>Describes the state of an engine.</description>
+            <field name="Speed" type="RPM">
+                <description>
+                    The absolute speed of rotation of the engine.
+                </description>
+            </field>
+            <field name="Running" type="Discrete">
+                <description>
+                    Set if the engine is currently running. Some installations
+                    may have a shaft running signal but no measure of the RPM.
+                </description>
+            </field>
+            <field name="Warmup" type="Discrete">
+                <description>
+                    Set if the engine is currently warming up. While warming up
+                    the engine may idle higher than demanded, limit the maximum speed, be damaged
+                    if a maximum speed is exceeded, or do other engine specific actions.
+                </description>
+            </field>
+            <field name="Under Local Control" type="Discrete">
+                <description>
+                    Set if control has been taken over at the engines local
+                    control panel. Control of the engine may have been lost. Cannot be overridden.
+                </description>
+            </field>
+            <fill width="42" />
+        </pgn>
+        <pgn name="Engine Controller Status" number="65291" txers="Engine" rxers="None" rate="1 s">
+            <description>Describes the state of the module controlling the engine.</description>
+            <field name="In Shutdown" type="bool">
+                <description>
+                    Set if the engine controller has detected a fault such as
+                    loss of demand or an error in demand and has shut down engine control. The
+                    engine will be at idle. The fault must be cleared and throttle demand returned
+                    to idle before control will resume.
+                </description>
+            </field>
+            <field name="In Backup" type="bool">
+                <description>Set if this module is under backup control.</description>
+            </field>
+            <field name="Start Allowed" type="Discrete">
+                <description>
+                    Set if the engine is stopped, and throttle is idle, and the engine reports
+                    that it can be started. When this is set the engine may be started.
+                </description>
+            </field>
+            <fill width="60" />
+        </pgn>
+        <pgn name="Supply Status" number="65292" txers="Engine" rxers="None" rate="1 s">
+            <description>Describes the state of a power supply into one module.</description>
+            <field name="Voltage" type="Voltage">
+                <description>
+                    The voltage of the supply as it arrives at the module. May be less than the
+                    supply at the source due to losses in the system.
+                </description>
+            </field>
+            <field name="Source" type="Supply Source">
+                <description>The source of the supply into this module. Module referenced.</description>
+            </field>
+            <field name="Voltage OK" type="Discrete">
+                <description>Set if the supply is at an acceptable level for normal operation.</description>
+            </field>
+            <!-- PENDING:(WLF:) Filled to match XCP spec - Needs to be tested with RNLI SIMS (then remove this message) -->
+            <fill width="42" />
+        </pgn>
+    </collection>
+
+    <collection name="Alarms" first="65293">
+        <description>
+            PGNs that describe the alarms in the system including states, severities, and visible text.
+        </description>
+        <pgn name="Alarm" number="65293" priority="4" rxers="None" rate="1 s">
+            <!-- Note that this PGN has an elevated priority and a low transmission rate.
+                 Alarms are important and control related but should not interfere with the control of the system
+            -->
+            <description>
+                The alarm message represents one alarm on one module. An alarm is uniquely identified by the combination
+                of source module, code, sub-code, and origin.
+                Only one alarm with that combination may exist at any one time.
+            </description>
+            <field name="Code" type="Alarm Code">
+                <description>
+                    The globally unique alarm code.
+                </description>
+            </field>
+            <field name="Subcode" type="Alarm Subcode">
+                <description>
+                    A alarm code specific sub code. Provides detail about the fault or alarm
+                </description>
+            </field>
+            <field name="Origin" type="Alarm Origin">
+                <description>
+                    The original source of this alarm.
+                </description>
+            </field>
+            <field name="Severity" type="Alarm Severity">
+                <description>
+                    The severity of the alarm.
+                </description>
+            </field>
+            <field name="Acknowledged" type="bool">
+                <description>
+                    Set if the alarm has been acknowledged.
+                </description>
+            </field>
+            <field name="Cleared" type="bool">
+                <description>
+                    Set if the fault has been removed.
+                </description>
+            </field>
+            <field name="Silenced" type="bool">
+                <description>
+                    Set if the alarm has been silenced without being acknowledged.
+                    Reserved for future use.
+                </description>
+            </field>
+            <field name="Retriggered" type="bool">
+                <description>
+                    Set if the alarm has been acknowledged but automatically re-triggered due to a time out.
+                    Reserved for future use.
+                </description>
+            </field>
+            <fill width="16" />
+        </pgn>
+        <pgn name="Alarm Text" number="65294" rxers="None">
+            <description>
+                The text of the alarm in an appropriate form to show the operator.
+                The text may be different for a different code, sub-code, source address, or origin.
+                The module will provide text in only one language. It is the responsibility of the external
+                controller to translate this into the appropriate language for the operator.
+            </description>
+            <field name="Code" type="Alarm Code">
+                <description>
+                    The globally unique alarm code.
+                </description>
+            </field>
+            <field name="Subcode" type="Alarm Subcode">
+                <description>
+                    A alarm code specific sub code. Provides detail about the fault or alarm.
+                </description>
+            </field>
+            <field name="Origin" type="Alarm Origin">
+                <description>
+                    The original source of this alarm.
+                </description>
+            </field>
+            <blob name="Text" count="0">
+                <description>The operator visible text.</description>
+            </blob>
+        </pgn>
+    </collection>
+
+    <collection name="Demand" first="65295">
+        <pgn name="Waterjet Steering Demand" number="65295" priority="3" rxers="Waterjet" txers="None" rate="100 ms">
+            <description>Controls the steering nozzle position.</description>
+            <field name="Target" type="Address">
+                <description>
+                    The target address of the waterjet to control. A target of
+                    'Global' controls all waterjets simultaneously.
+                </description>
+            </field>
+            <field name="Position" type="Percentage">
+                <description>The target steering position.</description>
+            </field>
+            <fill width="40" />
+        </pgn>
+        <pgn name="Waterjet Reverse Demand" number="65296" priority="3" rxers="Waterjet" txers="None" rate="100 ms">
+            <description>Controls the reverse duct position.</description>
+            <field name="Target" type="Address">
+                <description>
+                    The target address of the waterjet to control. A target of 'Global' controls all waterjets simultaneously.
+                </description>
+            </field>
+            <field name="Position" type="Percentage">
+                <description>The target reverse position.</description>
+            </field>
+            <fill width="40" />
+        </pgn>
+        <pgn name="Engine Demand" number="65297" priority="3" rxers="Engine" txers="None" rate="100 ms">
+            <description>Controls the engine throttle.</description>
+            <field name="Target" type="Address">
+                <description>
+                    The target address of the engine to control. A target of
+                    'Global' controls all engines simultaneously.
+                </description>
+            </field>
+            <field name="Position" type="Percentage, Single Sided">
+                <description>
+                    The target throttle position. Note that the achieved engine
+                    speed is engine, load, boat speed, and installation dependant.
+                </description>
+            </field>
+            <fill width="40" />
+        </pgn>
+        <pgn name="Idle RPM Demand" number="65308" priority="3" rxers="Engine" txers="None" rate="1 s">
+            <description>Controls the Idle RPM for all Engines.</description>
+            <field name="Idle" type="Percentage, Single Sided">
+                <description>
+                    The Idle RPM demand. This is limited internally by a parameter 'Maximum Idle Throttle Adjustment'.
+                    If this value is exceeded it will be limited to this parameter.
+                </description>
+            </field>
+            <fill width="48" />
+        </pgn>
+        <pgn name="Vessel Thrust Demand" number="65298" priority="3" rxers="XCI" txers="None" rate="100 ms">
+            <description>
+                Controls the overall thrust on the boat by appropriately setting the
+                steering, reverse, and throttle positions on all engines and waterjets.
+
+                The vessel thrust demand is limited to the manoeuvring thrust envelope intended
+                for low speed manoeuvring of the vessel.
+
+                This thrust may be an approximation, may be non-linear, and may require
+                calibration of the vessel at commissioning time. Contact your HamiltonJet
+                representative for details on the implementation and your vessel.
+            </description>
+            <field name="Surge" type="Percentage">
+                <description>
+                    The surge (X) demand where 100 % represents ahead, 0 %
+                    represents zero speed, and -100 % represents astern.
+                </description>
+            </field>
+            <field name="Sway" type="Percentage">
+                <description>
+                    The sway (Y) demand where 100 % represents to starboard, 0
+                    % represents zero speed, and -100 % represents to port.
+                </description>
+            </field>
+            <field name="Yaw" type="Percentage">
+                <description>
+                    The yaw (theta) demand where 100 % represents to starboard,
+                    0 % represents ahead, and -100 % represents to port.
+                </description>
+            </field>
+            <fill width="16" />
+        </pgn>
+        <pgn name="Transmission Demand" number="65299" priority="3" rxers="Engine" txers="None" rate="100 ms">
+            <description>
+                Controls the gear on a transmission. The gear may not change if the interlocks are present.
+            </description>
+            <field name="Target" type="Address">
+                <description>
+                    The target address of the transmission to control. A
+                    target of 'Global' controls all transmissions simultaneously.
+                </description>
+            </field>
+            <field name="Position" type="Transmission Gear">
+                <description>The target gear.</description>
+            </field>
+            <fill width="52" />
+        </pgn>
+        <pgn name="Transfer Demand" number="65300" priority="3" rxers="XCI" txers="None" rate="1 s">
+            <description>
+                Represents the requested state of transfer and the intended control
+                location. Sent by the external controller to take control, lock, and to engage and
+                disengage the autopilot.
+
+                An interlock may stop control from transferring. The external system should monitor
+                the `Transfer detail` field in the External Control Interface message for the deny
+                reason.
+            </description>
+            <field name="Take Control" type="bool">
+                <description>
+                    Set when the external controller intends to take control. A rising edge must be seen
+                    on this bit to action the take control process.
+
+                    The external control must monitor the External Control
+                    Interface message to determine if it is actually in control and to determine
+                    why it has not taken control.
+                </description>
+            </field>
+            <field name="Lock Control" type="bool">
+                <description>
+                    Set to lock control at the external control. Any attempts to transfer to a different
+                    system shall be denied. Has no effect unless `Take Control` is also set and control
+                    is at the external system.
+                </description>
+            </field>
+            <field name="Autopilot Allowed" type="bool">
+                <description>
+                    Set to allow the autopilot to engage. Clear to forcibly disengage the autopilot.
+                    Has no effect unless `In control` is also set and control is at the external system.
+                </description>
+            </field>
+            <fill width="61" />
+        </pgn>
+    </collection>
+
+    <collection name="Other" first="65301">
+        <pgn name="Alarm Acknowledge" number="65301" txers="None">
+            <description>
+                Acknowledges an alarm. Sent by the external controller.
+                If sent to the global address, acknowledges all alarms of this code and sub code.
+            </description>
+            <field name="Target" type="Address">
+                <description>The address of the module with the alarm. May be `Global`.</description>
+            </field>
+            <field name="Code" type="Alarm Code">
+                <description>
+                    The globally unique alarm code.
+                </description>
+            </field>
+            <field name="Subcode" type="Alarm Subcode">
+                <description>The alarm sub code of the alarm to acknowledge.</description>
+            </field>
+            <field name="Origin" type="Alarm Origin">
+                <description>
+                    The original source of this alarm.
+                </description>
+            </field>
+            <fill width="16"/>
+        </pgn>
+        <pgn name="Control Set Feedback" number="65340" txers="XCI" rate="1000 ms or on change when enabled">
+            <description>
+                Represents the current state of a control set from a defined operating position.
+            </description>
+            <field name="Control Station" type="Control Station">
+                <description>
+                    Defines the control station location.
+                </description>
+            </field>
+            <field name="Operator Position" type="Operator Position">
+                <description>
+                    Defines the operator position location within the control station.
+                </description>
+            </field>
+            <field name="Control Set" type="Control Set">
+                <description>
+                    Defines the control set instance within the operator position.
+                </description>
+            </field>
+            <field name="In Control" type="bool">
+                <description>
+                    Set when the control set is in control of the vessel.
+                </description>
+            </field>
+            <field name="Locked" type="bool">
+                <description>
+                    Set when the control set is locked.
+                </description>
+            </field>
+            <field name="Three Axis" type="bool">
+                <description>
+                    Set when the control set is a three axis device.
+                </description>
+            </field>
+            <fill width="2"/>
+            <field name="Position 0" type="Percentage, Shortish">
+                <description>
+                    If the control set is a standard control set Position 0
+                    represents the helm position.
+
+                    If the control set is a three axis control set Position 0
+                    represents the yaw axis position.
+                </description>
+            </field>
+            <field name="Position 1" type="Percentage, Shortish">
+                <description>
+                    If the control set is a standard control set Position 1
+                    represents the port reverse lever position.
+
+                    If the control set is a three axis control set Position 1
+                    represents the sway axis position.
+                </description>
+            </field>
+            <field name="Position 2" type="Percentage, Shortish">
+                <description>
+                    If the control set is a standard control set Position 2
+                    represents the port throttle lever position.
+
+                    If the control set is a three axis control set Position 2
+                    represents the surge axis position.
+                </description>
+            </field>
+            <field name="Position 3" type="Percentage, Shortish">
+                <description>
+                    If the control set is a standard control set Position 3
+                    represents the starboard reverse lever position.
+
+                    If the control set is a three axis control set Position 3
+                    is set to Not Fitted.
+                </description>
+            </field>
+            <field name="Position 4" type="Percentage, Shortish">
+                <description>
+                    If the control set is a standard control set Position 4
+                    represents the starboard throttle lever position.
+
+                    If the control set is a three axis control set Position 4
+                    is set to Not Fitted.
+                </description>
+            </field>
+        </pgn>
+        <!-- NOT USED ON AVX PGN name="Enumerate System" number="65302" -->
+    </collection>
+
+    <collection name="Advanced Controls" first="65303" publish="advanced">
+        <pgn name="Advanced Control Status" number="65303" txers="XCI" rxers="None" publish="advanced" rate="1 s">
+            <description>This message describes the state of the Advanced Control.</description>
+            <field name="Advanced Control OK" type="bool">
+                <description>Set if the system is available for Advanced Control modes.</description>
+            </field>
+            <fill width="7" />
+            <field name="Advanced Control Mode" type="Advanced Control Mode">
+                <description>Provides detail on the Advanced Control mode.</description>
+            </field>
+            <field name="Sensor Status" type="Sensor Status">
+                <description>
+                    Provides detail on the Advanced Controls sensors. This is a binary word which can contain any of multiple bits.
+                </description>
+            </field>
+            <field name="Control Status" type="Control Status">
+                <description>
+                    Provides detail on the Advanced Controls control. This is a binary word which can contain any of multiple bits.
+                </description>
+            </field>
+            <field name="Advanced Control Detail" type="Advanced Control Detail">
+                <description>Provides detail on the availability of Advanced Control.</description>
+            </field>
+            <fill width="24" />
+        </pgn>
+        <pgn name="Advanced Control Errors" number="65304" txers="XCI" rxers="None" publish="advanced" rate="250 ms when in JETanchor control">
+            <description>This message outputs the errors in the internal control loop.</description>
+            <field name="Error Surge" type="Error, Distance">
+                <description>The error in the surge axis control loop measured in millimetres.</description>
+            </field>
+            <field name="Error Sway" type="Error, Distance">
+                <description>The error in the sway axis control loop measured in millimetres.</description>
+            </field>
+            <field name="Error Yaw" type="Error, Angular">
+                <description>The error in the yaw axis control loop measured in 0.1 milliradians.</description>
+            </field>
+            <fill width="16" />
+        </pgn>
+        <!-- WLF:-HandS-: Deprecate / Replace ???
+             Replace with a message with a better implementation of "Rate Of Turn" ??? -->
+        <pgn name="Advanced Control GPS Dynamics" number="65305" txers="XCI" publish="advanced" rxers="None">
+            <description>This message outputs the dynamic information from the GPS.</description>
+            <field name="GPS Velocity North" type="Velocity">
+                <description>The GPS velocity north.</description>
+            </field>
+            <field name="GPS Velocity East" type="Velocity">
+                <description>The GPS velocity east.</description>
+            </field>
+            <field name="GPS Heading" type="Heading">
+                <description>The GPS heading.</description>
+            </field>
+            <field name="GPS Rate Of Turn" type="Rate Of Turn">
+                <description>The GPS rate of turn.</description>
+            </field>
+        </pgn>
+        <!-- WLF:-HandS-: Deprecate / Replace ???
+             Replace with a message with a better implementation of Lat/Long ??? -->
+        <pgn name="Advanced Control GPS Position And Accuracy" number="65306" txers="XCI" rxers="None" publish="advanced" isMultiFrame="true">
+            <description>This message outputs the information from the GPS.</description>
+            <field name="GPS Latitude Degrees" type="Latitude Degrees">
+                <description>The GPS latitude degrees.</description>
+            </field>
+            <field name="GPS Latitude Fraction" type="Fraction Of A Degree">
+                <description>The GPS latitude fraction.</description>
+            </field>
+            <field name="GPS Longitude Degrees" type="Longitude Degrees">
+                <description>The GPS longitude degrees.</description>
+            </field>
+            <field name="GPS Longitude Fraction" type="Fraction Of A Degree">
+                <description>The GPS longitude fraction.</description>
+            </field>
+            <field name="GPS Number Of Satellites" type="Satellites">
+                <description>The GPS number of satellites.</description>
+            </field>
+            <field name="GPS HDOP" type="HDOP">
+                <description>The GPS horizontal dilution of precision.</description>
+            </field>
+            <!-- This is a multi-frame message so there is absolutely no advantage in filling to an 8-byte boundary.
+                 In fact it could be wasteful as it may force an extra frame of just 'fill' which is unnecessary. -->
+        </pgn>
+        <pgn name="Advanced Control Demand" number="65307" priority="3" rxers="XCI" txers="None" publish="advanced" rate="1 s">
+            <description>Enable Advanced Control modes.</description>
+            <field name="Enable Station Keeping" type="bool">
+                <description>Set to enable the Advanced Controls into the station keeping mode.</description>
+            </field>
+            <field name="Enable Virtual Anchor" type="bool">
+                <description>Set to enable the Advanced Controls into the virtual anchor mode.</description>
+            </field>
+            <fill width="62" />
+        </pgn>
+        <pgn name="Vessel Heading And Velocity Status" number="65317" priority="3" txers="XCI" rxers="None" publish="advanced" rate="100 ms when in Heading and Velocity control">
+            <description>This message outputs the information from the vessel controller.</description>
+            <field name="Heading" type="Heading">
+                <description>The current vessel heading.</description>
+            </field>
+            <field name="Velocity" type="Velocity">
+                <description>The current vessel velocity.</description>
+            </field>
+            <field name="Rate Of Turn" type="Rate Of Turn">
+                <description>The current vessel rate of turn.</description>
+            </field>
+            <fill width="16" />
+        </pgn>
+        <pgn name="Vessel Heading And Velocity Demand" number="65337" priority="3" rxers="XCI" txers="None" publish="advanced" rate="100 ms">
+            <description>Controls the vessel heading and velocity demand.</description>
+            <field name="Heading" type="Heading">
+                <description>The target heading demand.</description>
+            </field>
+            <field name="Velocity" type="Velocity">
+                <description>The target velocity demand.</description>
+            </field>
+            <field name="Maximum Rate Of Turn" type="Maximum Rate Of Turn">
+                <description>The maximum rate of turn limit.</description>
+            </field>
+            <field name="Maximum Surge Acceleration" type="Maximum Acceleration">
+                <description>The maximum surge acceleration.</description>
+            </field>
+            <fill width="16" />
+        </pgn>
+        <pgn name="Vessel Heading And Surge Thrust Demand" number="65338" priority="3" rxers="XCI" txers="None" publish="advanced" rate="100 ms">
+            <description>Controls the vessel heading and surge thrust demand.</description>
+            <field name="Heading" type="Heading">
+                <description>The target heading demand.</description>
+            </field>
+            <field name="Surge Thrust" type="Percentage">
+                <description>
+                    The surge thrust demand operates from the full thrust envelope. This allows
+                    for high speed manoeuvring of the vessel. Caution is recommended at high surge
+                    thrust demands given the high thrust forces available.
+
+                    This thrust may be an approximation, may be non-linear, and may require
+                    calibration of the vessel at commissioning time. Contact your HamiltonJet
+                    representative for details on the implementation and your vessel.
+
+                    The surge (X) demand where 100 % represents ahead, 0 %
+                    represents zero speed, and -100 % represents astern.
+                </description>
+            </field>
+            <field name="Maximum Rate Of Turn" type="Maximum Rate Of Turn">
+                <description>The maximum rate of turn limit.</description>
+            </field>
+            <fill width="24" />
+        </pgn>
+        <pgn name="Vessel Yaw Thrust And Velocity Demand" number="65339" priority="3" rxers="XCI" txers="None" publish="advanced" rate="100 ms">
+            <description>Controls the vessel velocity and yaw thrust demand.</description>
+            <field name="Yaw Thrust" type="Percentage">
+                <description>
+                    The yaw thrust demand operates from the full thrust envelope. This allows
+                    for high speed manoeuvring of the vessel. Caution is recommended at high yaw
+                    thrust demands given the high thrust forces available.
+
+                    This thrust may be an approximation, may be non-linear, and may require
+                    calibration of the vessel at commissioning time. Contact your HamiltonJet
+                    representative for details on the implementation and your vessel.
+
+                    The yaw (theta) demand where 100 % represents to starboard,
+                    0 % represents ahead, and -100 % represents to port.
+                </description>
+            </field>
+            <field name="Velocity" type="Velocity">
+                <description>The target velocity demand.</description>
+            </field>
+            <field name="Maximum Surge Acceleration" type="Maximum Acceleration">
+                <description>The maximum surge acceleration.</description>
+            </field>
+            <fill width="24" />
+        </pgn>
+    </collection>
+
+    <collection name="Electrical System" first="65341" publish="false">
+        <pgn name="Electric Machine Demand" number="65341" rxers="None" txers="ESI" publish="false" rate="100 ms">
+            <description>Demands for the mode and RPM specific electric machine.</description>
+            <field name="Location" type="Address"/>
+            <field name="Operating Mode" type="Electric Machine Mode"/>
+            <fill width="5"/>
+            <field name="RPM" type="RPM, Bipolar"/>
+            <fill width="32" />
+        </pgn>
+        <pgn name="Electric Machine Feedback" number="65342" rxers="ESI" txers="None" publish="false" rate="100 ms">
+            <description>Feedback for a specific electric machine.</description>
+            <field name="Location" type="Address"/>
+            <field name="Operating Mode" type="Electric Machine Mode"/>
+            <field name="Gearbox Interlock" type="bool"/>
+            <field name="Electric Mode Available" type="bool"/>
+            <field name="Generation Mode Available" type="bool"/>
+            <!-- These status flags are equivalent in functionality to the Monitored Statuses for RPM and Power, but take advantage of the pre-existing Fill.
+            Adding 4 bits for a full status for each would not fit in this PG, and is not required as there are only RPM Control Faults and
+            Power Limited Warnings. The sense is such that '1' is OK and '0' is Alarm/Warning, to maintain backwards compatibility with the fill.
+            -->
+            <field name="RPM Control Is OK" type="bool" />
+            <field name="Power Is OK" type="bool" />
+            <field name="RPM" type="RPM, Bipolar"/>
+            <field name="Power" type="Power, Bipolar"/>
+            <field name="Torque" type="Torque, Bipolar"/>
+        </pgn>
+        <pgn name="Electrical System Faults" number="65343" rxers="ESI" txers="None" publish="false" rate="1 s">
+            <field name="Location" type="Address"/>
+            <field name="Faults" type="u56"/>
+        </pgn>
+        <pgn name="Electric Propulsion Faults" number="65344" rxers="ESI" txers="None" publish="false" rate="1 s">
+            <field name="Location" type="Address"/>
+            <field name="Faults" type="u56" />
+        </pgn>
+        <pgn name="Energy Storage System Status" number="65345" rxers="ESI" txers="None" publish="false" rate="1 s">
+            <field name="Location" type="Address"/>
+            <field name="State Of Charge" type="Percentage, Short"/>
+            <field name="Discharge Power" type="Power, Bipolar"/>
+            <field name="Status" type="Energy Storage System Status"/>
+            <fill width="28" />
+        </pgn>
+        <pgn name="Electric Machine Demand Flag Based" number="65346" rxers="None" txers="ESI" publish="false" rate="100 ms">
+            <description>Demands for the mode and RPM specific electric machine.</description>
+            <field name="Location" type="Address"/>
+            <field name="PTI Mode Request" type="bool"/>
+            <field name="PTO Mode Request" type="bool"/>
+            <field name="PTI Mode Stop" type="bool"/>
+            <field name="PTO Mode Stop" type="bool"/>
+            <field name="Reset Faults Sequence" type="u2"/>
+            <fill width="2" />
+            <field name="RPM" type="RPM, Bipolar"/>
+            <fill width="32" />
+        </pgn>
+        <pgn name="Electric Machine Feedback Flag Based" number="65347" rxers="ESI" txers="None" publish="false" rate="100 ms">
+            <description>Feedback for a specific electric machine.</description>
+            <field name="Location" type="Address"/>
+            <field name="PTI Mode Active" type="bool"/>
+            <field name="PTO Mode Active" type="bool"/>
+            <field name="PTI Mode Available" type="bool"/>
+            <field name="PTO Mode Available" type="bool"/>
+            <fill width="4" />
+            <field name="RPM" type="RPM, Bipolar"/>
+            <fill width="32" />
+        </pgn>
+        <pgn name="DC-Link Status" rxers="None" txers="High Voltage Power System" publish="false" rate="1 s">
+            <description>
+                Reports the status of an electrical system's DC-Link. This is reported for each DC-Link on the vessel,
+                which can be maximum of one per electrical system.
+            </description>
+            <field name="Status" type="Operational Status">
+                <description>
+                    The overall operational status of the DC-Link.
+                    Online if the DC-Link is energised.
+                    Offline if the DC-Link is not energised.
+                    Invalid if comms have been lost.
+                </description>
+            </field>
+            <field name="Voltage" type="Monitored Voltage, Shortish"/>
+            <field name="Has Fault" type="bool">
+                <description>
+                    Set to true if any subsystem in the DC-Link has a fault.
+                    Set to false on loss of comms.
+                </description>
+            </field>
+            <field name="Insulation Fault" type="Discrete">
+                <description>
+                    Reports an insulation fault on the DC-Link.
+                    Off if there is no fault.
+                    On if an insulation fault is active.
+                    Error if unknown due to loss of comms.
+                    NotFitted if insulation monitoring is not fitted on the DC-Link, or monitoring is temporarily disabled.
+                </description>
+            </field>
+            <field name="Bus Fault" type="bool">
+                <description>
+                    Set to true if the DC-Link has a bus fault.
+                    Set to false on loss of comms.
+                </description>
+            </field>
+            <fill width="42"/>
+        </pgn>
+        <pgn name="Genset Status" rxers="None" txers="High Voltage Power System" publish="false" rate="1 s">
+            <description>
+                Reports the overall operational status of a Genset (Generator Set), output loading, and faults.
+                The Genset instance within the electrical system is specified in the "Genset" field.
+            </description>
+            <field name="Genset" type="Genset">
+                <description>
+                    The Genset instance within the electrical system.
+                </description>
+            </field>
+
+            <field name="Status" type="Genset Status">
+                <description>
+                    The overall operational status of the Genset. Represents a combination of engine, electric machine, and inverter state.
+                    Invalid if comms have been lost.
+                </description>
+            </field>
+            <field name="Has Fault" type="bool">
+                <description>
+                    Set to true if any subsystem in the Genset is in fault (engine, electrical machine, or any inverter).
+                    Set to false on loss of comms.
+                </description>
+            </field>
+            <field name="In Local" type="bool">
+                <description>Set to true if any inverter in the Genset is under local control. Set to false on loss of comms.</description>
+            </field>
+            <field name="Load Percentage" type="Monitored Percentage, Short">
+                <description>Reports the loading of the Genset relative to its maximum torque.</description>
+            </field>
+            <field name="Power" type="Monitored Power, Bipolar">
+                <description>Reports the Genset's output power feedback.</description>
+            </field>
+            <field name="Torque" type="Monitored Torque, Bipolar">
+                <description>Reports the Genset's torque feedback.</description>
+            </field>
+            <field name="Warm-Up In Progress" type="bool">
+                <description>
+                    Set to true if the Genset is running at a nominal low or zero load, for the purpose of warming up.
+                    Set to false on loss of comms.
+                </description>
+            </field>
+            <fill width="7"/>
+        </pgn>
+        <pgn name="Genset Engine Status" rxers="None" txers="High Voltage Power System" publish="false" rate="1 s">
+            <description>Reports the operational status of a Genset's engine, its speed, and faults.</description>
+            <field name="Genset" type="Genset">
+                <description>The Genset instance within the electrical system.</description>
+            </field>
+
+            <field name="Engine Status" type="Operational Status">
+                <description>
+                    Reports the operational status of the Genset's engine.
+                    Online if the engine is running.
+                    Offline if the engine is not running.
+                    PendingOnline if the engine is starting.
+                    PendingOffline if the engine stopping.
+                    Invalid if comms have been lost.
+                </description>
+            </field>
+            <field name="Has Fault" type="bool">
+                <description>Set to true if the Genset's engine is in fault. Set to false on loss of comms.</description>
+            </field>
+            <field name="In Local" type="bool">
+                <description>Set to true if the Genset's engine is under local control. Set to false on loss of comms.</description>
+            </field>
+            <field name="RPM" type="RPM">
+                <description>Reports the Genset's engine speed.</description>
+            </field>
+            <fill width="38"/>
+        </pgn>
+        <pgn name="Genset Electric Machine Status" rxers="None" txers="High Voltage Power System" publish="false" rate="1 s">
+            <description>
+                Reports the operational status of a Genset's electric machine, its fault status, and temperatures.
+            </description>
+            <field name="Genset" type="Genset">
+                <description>The Genset instance within the electrical system.</description>
+            </field>
+
+            <field name="Status" type="Operational Status">
+                <description>
+                    Reports the operational status of the Genset's inverters.
+                    Online if any attached inverter is running,
+                    else, PendingOnline if any attached inverter is starting,
+                    else, PendingOffline if any attached inverter is stopping,
+                    else, Offline if any attached inverter is visible.
+                    Invalid if comms have been lost.
+                </description>
+            </field>
+            <field name="Has Fault" type="bool">
+                <description>Set to true if the Genset's electric machine is in fault. Set to false on loss of comms.</description>
+            </field>
+            <field name="U Winding Temperature" type="Monitored Temperature" />
+            <field name="V Winding Temperature" type="Monitored Temperature" />
+            <field name="W Winding Temperature" type="Monitored Temperature" />
+            <field name="D Bearing Temperature" type="Monitored Temperature" />
+            <field name="N Bearing Temperature" type="Monitored Temperature" />
+            <fill width="5"/>
+        </pgn>
+        <pgn name="Battery System Status" rxers="None" txers="High Voltage Power System" publish="false" rate="1 s">
+            <description>
+                Reports the operational status of an electrical system's Battery System, its fault status, and state of charge.
+            </description>
+            <field name="Status" type="Operational Status">
+                <description>
+                    The Operational Status of the Battery System.
+                    Online if at least one battery string group is online.
+                    Offline if no battery string groups are online.
+                    Invalid Unknown due to loss of comms.
+                </description>
+            </field>
+            <field name="Has Fault" type="bool" >
+                <description>
+                    True if any element of the battery system has a fault.
+                    Will be set to false on loss of comms to the battery system.
+                </description>
+            </field>
+            <field name="In Local" type="bool">
+                <description>
+                    True if any element of the battery system is in local control.
+                    Will be set to false on loss of comms to the battery system.
+                </description>
+            </field>
+            <field name="State Of Charge" type="Percentage, Short">
+                <description>
+                    Reports the overall State of Charge of the battery system.
+                    This value is not the raw value reported by the battery system. It is scaled according to an
+                    algorithm defined by the implementation.
+                </description>
+            </field>
+            <field name="Charge Level" type="Battery Charge Level">
+                <description>
+                    Reports the overall State of Charge of the battery system, as a Battery Charge Level enumeration value.
+                    The charge level intervals are defined by the implementation.
+                </description>
+            </field>
+            <field name="Pack Voltage" type="Voltage">
+                <description>Reports the overall Voltage of the battery system.</description>
+            </field>
+            <field name="Current" type="Current, Bipolar, Ultra High">
+                <description>
+                    Reports the battery system total current flow.
+                    Positive values indicate current into the DC-Link, i.e., out of the battery.
+                </description>
+            </field>
+            <field name="Available Energy" type="Energy, Shortish">
+                <description>
+                    Reports the available energy for discharge in the battery system in kWh.
+                    This value is not the raw value reported by the battery system. It is scaled according to an
+                    algorithm defined by the implementation, which takes into account the configured battery charge
+                    limits and the fault status of individual battery strings.
+                </description>
+            </field>
+        </pgn>
+        <pgn name="Battery System Power Status" rxers="None" txers="High Voltage Power System" publish="false" rate="1 s">
+            <description>
+                Reports the power of a Battery System, and also its available charge and discharge powers.
+            </description>
+            <field name="Power" type="Power, Bipolar">
+                <description>
+                    Reports the battery system total power flow.
+                    Positive values indicate power into the DC-Link, i.e., out of the battery.
+                </description>
+            </field>
+            <field name="Power Percentage" type="Percentage, Short">
+                <description>
+                    Reports the battery system total power as a percentage of the available charge power when charging.
+                    Or as a percentage of the available discharge power when discharging.
+                </description>
+            </field>
+            <field name="Available Discharge Power" type="Power, Bipolar">
+                <description>Reports the battery system's available discharge power.</description>
+            </field>
+            <field name="Available Charge Power" type="Power, Bipolar">
+                <description>Reports the battery system's available charge power.</description>
+            </field>
+            <fill width="8"/>
+        </pgn>
+        <pgn name="Battery System Environment Status" rxers="None" txers="High Voltage Power System" publish="false" rate="1 s">
+            <description>Reports the temperature and humidity of a Battery System's environment, i.e., the battery space.</description>
+            <field name="Ambient Temperature" type="Monitored Temperature">
+                <description>Reports the battery space temperature.</description>
+            </field>
+            <field name="Ambient Humidity" type="Monitored Percentage, Short">
+                <description>Reports the battery space humidity.</description>
+            </field>
+            <fill width="44"/>
+        </pgn>
+        <pgn name="Battery String Group Status" rxers="None" txers="High Voltage Power System" publish="false" rate="1 s">
+            <description>
+                Reports a Battery String Group's operational status, fault status, and electrical status.
+                A Battery String Group is a collection of battery strings connected in parallel, with a DC/DC converter
+                to connect to the DC-Link.
+            </description>
+            <field name="Battery String Group" type="Battery String Group">
+                <description>The Battery String Group instance within the battery system.</description>
+            </field>
+
+            <field name="Status" type="Battery String Group Status">
+                <description>
+                    The overall operational status of the Battery String Group.
+                    Invalid if the status is unknown due to loss of comms.
+                </description>
+            </field>
+            <field name="Has Fault" type="bool" >
+                <description>
+                    True if any element of the Battery String Group has a fault.
+                    Will be set to false on loss of comms to the battery system.
+                </description>
+            </field>
+            <field name="In Local" type="bool" >
+                <description>
+                    True if any element of the Battery String Group is in local control.
+                    Will be set to false on loss of comms to the battery system.
+                </description>
+            </field>
+            <field name="Power" type="Monitored Power, Bipolar">
+                <description>
+                    Reports the Battery String Group total power.
+                    Positive values indicate power into the DC-Link, i.e., out of the battery.
+                </description>
+            </field>
+            <field name="Battery Bus Voltage" type="Monitored Voltage, Shortish">
+                <description>
+                    Reports the Voltage of the parallel-connected Battery String Group.
+                </description>
+            </field>
+            <field name="Current" type="Monitored Current, Bipolar, Very High, Shortish">
+                <description>
+                    Reports the Battery String Group total current flow.
+                    Positive values indicate current into the DC-Link, i.e., out of the battery.
+                </description>
+            </field>
+            <fill width="5"/>
+        </pgn>
+        <pgn name="Battery String Group Filter Status" rxers="None" txers="High Voltage Power System" publish="false" rate="1 s">
+            <description>
+                Reports the status of the filter attached to the Battery String Group's DC/DC converter.
+                A Battery String Group's filter typically contains 3 physical windings, named U, V, and W. These are
+                reported in the associated fields.
+                A Battery String Group is a collection of battery strings connected in parallel, with a DC/DC converter
+                to connect to the DC-Link.
+            </description>
+            <field name="Battery String Group" type="Battery String Group">
+                <description>The Battery String Group instance within the battery system.</description>
+            </field>
+
+            <field name="Has Fault" type="bool">
+                <description>Set to true if the filter is over temperature. Set to false on loss of comms.</description>
+            </field>
+            <field name="U Winding Temperature" type="Monitored Temperature"/>
+            <field name="V Winding Temperature" type="Monitored Temperature"/>
+            <field name="W Winding Temperature" type="Monitored Temperature"/>
+            <fill width="28"/>
+        </pgn>
+        <pgn name="Battery String Status" rxers="None" txers="High Voltage Power System" publish="false" rate="1 s">
+            <description>
+                Reports the status of a Battery String including: operational status, disconnector state, fault status,
+                local control status, state of charge, and cell balancing state.
+            </description>
+            <field name="Battery String" type="Battery String">
+                <description>The Battery String instance within the High Voltage Power System.</description>
+            </field>
+            <field name="Status" type="Operational Status">
+                <description>
+                    The Operational Status of the Battery String.
+                    Online if the string is electrically connected to the DC-Link.
+                    Offline if the string is electrically disconnected from the DC-Link.
+                    Invalid if unknown due to loss of comms.
+                </description>
+            </field>
+            <field name="Disconnector State" type="Discrete">
+                <description>
+                    The state of the battery disconnector.
+                    Off if disconnector is open (i.e. not connected)
+                    On if disconnector is closed (i.e. connected)
+                    Error if Unknown due to loss of comms
+                    Will generally be same as the Status field.
+                </description>
+            </field>
+            <field name="String Has Fault" type="bool">
+                <description>
+                    True if the string has a fault.
+                    Will be set to false on loss of comms to the battery system.
+                </description>
+            </field>
+            <field name="Disconnector Has Fault" type="bool">
+                <description>
+                    True if the disconnector has a fault.
+                    Will be set to false on loss of comms to the battery system.
+                </description>
+            </field>
+            <field name="In Local" type="bool">
+                <description>True if the string is under local control. Set to false on loss of comms.</description>
+            </field>
+            <field name="State Of Charge" type="Percentage, Short">
+                <description>
+                    Reports the Battery String's State of Charge.
+                    This value is not the raw value reported by the battery system. It is scaled according to an
+                    algorithm defined by the implementation.
+                </description>
+            </field>
+            <field name="Charge Level" type="Battery Charge Level">
+                <description>
+                    Reports the Battery String's State of Charge, as a Battery Charge Level enumeration value.
+                    The charge level intervals are defined by the implementation.
+                </description>
+            </field>
+            <field name="Absolute State Of Charge" type="Percentage, Short">
+                <description>
+                    Reports the Battery String's State of Charge.
+                    This value is unscaled, and represents the raw value reported by the battery system.
+                </description>
+            </field>
+            <field name="State Of Health" type="Percentage, Short">
+                <description>
+                    Reports the Battery String's State Of Health. Indicates a percentage measure of the battery's
+                    total capacity relative to its capacity at the beginning of the battery's life.
+                </description>
+            </field>
+            <fill width="19"/>
+        </pgn>
+        <pgn name="Battery String Electrical Status" rxers="None" txers="High Voltage Power System" publish="false" rate="1 s">
+            <description>
+                Reports the electrical status of a Battery String including: Voltage, Current, and Power.
+            </description>
+            <field name="Battery String" type="Battery String">
+                <description>The Battery String instance within the High Voltage Power System.</description>
+            </field>
+
+            <field name="Voltage" type="Monitored Voltage, Shortish">
+                <description>Reports the battery string's Voltage.</description>
+            </field>
+            <field name="Current" type="Current, Bipolar, Ultra High">
+                <description>
+                    Reports the Battery String's Current flow.
+                    Positive values indicate current into the DC-Link, i.e., out of the battery.
+                </description>
+            </field>
+            <field name="Power" type="Power, Bipolar">
+                <description>
+                    Reports the Battery String's Power flow.
+                    Positive values indicate power into the DC-Link, i.e., out of the battery.
+                </description>
+            </field>
+            <fill width="10"/>
+        </pgn>
+        <pgn name="Battery Cell Voltages" rxers="None" txers="High Voltage Power System" publish="false" rate="1 s">
+            <description>
+                Reports the Battery String's Cell Voltage status.
+            </description>
+            <field name="Battery String" type="Battery String">
+                <description>The Battery String instance within the High Voltage Power System.</description>
+            </field>
+
+            <field name="Minimum Cell Voltage" type="Monitored Voltage, Low">
+                <description>Reports the minimum Cell Voltage in the string.</description>
+            </field>
+            <field name="Average Cell Voltage" type="Monitored Voltage, Low">
+                <description>Reports the average Cell Voltage in the string.</description>
+            </field>
+            <field name="Maximum Cell Voltage" type="Monitored Voltage, Low">
+                <description>Reports the maximum Cell Voltage in the string.</description>
+            </field>
+            <fill width="2"/>
+        </pgn>
+        <pgn name="Battery Cell Status" rxers="None" txers="High Voltage Power System" publish="false" rate="1 s">
+            <description>
+                Reports the Battery String's Cell status.
+            </description>
+            <field name="Battery String" type="Battery String">
+                <description>The Battery String instance within the High Voltage Power System.</description>
+            </field>
+            <field name="Cell Balance Minimum" type="Percentage, Short" />
+            <field name="Cell Balance Maximum" type="Percentage, Short" />
+            <field name="Cell Balance Average" type="Percentage, Short" />
+            <field name="Cell Balancing Is Active" type="Discrete" />
+            <fill width="30"/>
+        </pgn>
+        <pgn name="House Load Status" rxers="None" txers="High Voltage Power System" publish="false" rate="1 s">
+            <description>
+                Reports the operational status of a House Load attached to an electrical system.
+                Also reports its fault status, local control status, and its input (DC-Link) Voltage.
+            </description>
+            <field name="House Load" type="House Load">
+                <description>
+                    The House Load instance within the electrical system.
+                </description>
+            </field>
+
+            <field name="Status" type="House Load Status">
+                <description>
+                    The overall operational status of the House Load.
+                    Invalid if comms lost.
+                </description>
+            </field>
+            <field name="Has Fault" type="bool">
+                <description>Set to true if the House Load has a fault. Set to false on loss of comms.</description>
+            </field>
+            <field name="In Local" type="bool">
+                <description>Set to true if the House Load is under local control. Set to false on loss of comms.</description>
+            </field>
+            <field name="DC-Link Voltage" type="Monitored Voltage, Shortish">
+                <description>Reports the House inverter's input Voltage (DC-Link Voltage).</description>
+            </field>
+            <field name="Breaker State" type="Breaker State">
+                <description>Reports circuit breaker's State between the hotel inverter and the AC-switchboard.</description>
+            </field>
+            <fill width="37"/>
+        </pgn>
+        <pgn name="House Load Feedback" rxers="None" txers="High Voltage Power System" publish="false" rate="1 s">
+            <description>
+                Reports a House Load's electrical status including: AC Voltage, Output Power, Output Current, and Frequency.
+            </description>
+            <field name="House Load" type="House Load">
+                <description>
+                    The House Load instance within the electrical system.
+                </description>
+            </field>
+
+            <field name="AC Voltage" type="Monitored Voltage, Shortish">
+                <description>Reports the output AC Voltage (RMS) of the House inverter.</description>
+            </field>
+            <field name="Power" type="Monitored Power, Bipolar">
+                <description>
+                    Reports the output Power of the House inverter.
+                    Positive values indicate power into the DC-Link, i.e., out of house system.
+                </description>
+            </field>
+            <field name="Current" type="Monitored Current, Bipolar, Very High, Shortish">
+                <description>Reports the output (AC) current of the House inverter.</description>
+            </field>
+            <field name="Frequency" type="Monitored Frequency, Short">
+                <description>Reports the AC output frequency.</description>
+            </field>
+            <fill width="2"/>
+        </pgn>
+        <pgn name="House Load Transformer Status" rxers="None" txers="High Voltage Power System" publish="false" rate="1 s">
+            <description>
+                Reports the status of a House Load's transformer and filter, including: fault status, winding temperatures, and filter temperature.
+                A House transformer typically has 3 windings, named U, V, and W.
+            </description>
+
+            <field name="House Load" type="House Load">
+                <description>
+                    The House Load instance within the electrical system.
+                </description>
+            </field>
+            <field name="Filter Has Fault" type="bool" >
+                <description>Set to true if the filter is over temperature. Set to false on loss of comms.</description>
+            </field>
+            <field name="Transformer Has Fault" type="bool">
+                <description>Set to true if any transformer winding is over temperature. Set to false on loss of comms.</description>
+            </field>
+            <field name="U Winding Temperature" type="Monitored Temperature"/>
+            <field name="V Winding Temperature" type="Monitored Temperature"/>
+            <field name="W Winding Temperature" type="Monitored Temperature"/>
+            <field name="Filter Temperature" type="Monitored Temperature"/>
+            <fill width="18"/>
+        </pgn>
+        <pgn name="Shore Charging System Status" rxers="None" txers="High Voltage Power System" publish="false" rate="100 ms">
+            <description>
+                Reports the overall status of all Shore Charging systems within the electrical system.
+            </description>
+            <field name="Status" type="Operational Status">
+                <description>
+                    Online if a charging plug is connected to any Charging Inlet in the electrical system.
+                    Offline otherwise.
+                </description>
+            </field>
+            <field name="Target State Of Charge" type="Percentage, Short">
+                <description>
+                    When charging is in progress, reports the target State of Charge at which charging will stop.
+                    Set to NotFitted when not charging.
+                </description>
+            </field>
+            <field name="Charge Time Remaining" type="Time Interval, Coarse">
+                <description>
+                    Reports the estimated time remaining until charging will stop.
+                    Set to OutOfRangeHigh if vessel is not charging from the shore.
+                </description>
+            </field>
+            <field name="Has Fault" type="bool">
+                <description>Set to true if any Charging Inlet in the electrical system has a fault. Set to false on loss of comms.</description>
+            </field>
+            <field name="Charge Permission Is Granted" type="bool">
+                <description>
+                    Set to true when permission to charge has been granted.
+                    Set to false when charging is Stopped or Completed for this System,
+                    awaiting the next rising edge of the vessel-wide Charge Permission.
+                </description>
+            </field>
+            <fill width="34"/>
+        </pgn>
+        <pgn name="Shore Charging Inlet Status" rxers="None" txers="High Voltage Power System" publish="false" rate="100 ms">
+            <description>
+                Reports the status of a Shore Charging Inlet within an electrical system. Includes the plug state,
+                charge state, disconnector state, and fuse state.
+            </description>
+            <field name="Inlet" type="Shore Charging Inlet">
+                <description>The Inlet instance within the electrical system.</description>
+            </field>
+
+            <field name="Plug State" type="Shore Charging Plug State">
+                <description>
+                    Reports the Plug State of the Inlet, i.e., whether it is physically inserted,
+                    and whether the lock is engaged.
+            </description>
+            </field>
+            <field name="Charge State" type="Shore Charging Charge State">
+                <description>Reports the charging state of the Inlet.</description>
+            </field>
+            <field name="Faults" type="u4">
+                <description>
+                    Reports the fault state of the Shore Charging Inlet.
+                    These faults are encoded as bitfields, with position of each field given by the values of the
+                    "Shore Charging Faults Flag ID" enum.
+                </description>
+            </field>
+            <field name="High Side Disconnector State" type="Discrete">
+                <description>
+                    On if the disconnector is closed.
+                    Off if the disconnector is open.
+                    NotFitted if the disconnector is not installed on the inlet.
+                    Error if comms lost.
+                </description>
+            </field>
+            <field name="Low Side Disconnector State" type="Discrete">
+                <description>
+                    On if the disconnector is closed.
+                    Off if the disconnector is open.
+                    NotFitted if the disconnector is not installed on the inlet.
+                    Error if comms lost.
+                </description>
+            </field>
+            <field name="High Side Fuse State" type="Discrete">
+                <description>
+                    Reports the state of the Inlet's high-side fuse.
+                    On if the fuse has not tripped or blown.
+                    Off if the fuse has tripped or blown.
+                    NotFitted if the fuse is not installed on the high-side conductor, or fuse monitoring is temporarily unavailable.
+                    Error if comms lost.
+                </description>
+            </field>
+            <field name="Low Side Fuse State" type="Discrete">
+                <description>
+                    Reports the state of the Inlet's low-side fuse.
+                    On if the fuse has not tripped or blown.
+                    Off if the fuse has tripped or blown.
+                    NotFitted if the fuse is not installed on the low-side conductor, or fuse monitoring is temporarily unavailable.
+                    Error if comms lost.
+                </description>
+            </field>
+            <fill width="41"/>
+        </pgn>
+        <pgn name="Shore Charging Inlet Electrical Status" rxers="None" txers="High Voltage Power System" publish="false" rate="1 s">
+            <description>
+                Reports the electrical state of a Shore Charging Inlet within an electrical system.
+            </description>
+            <field name="Inlet" type="Shore Charging Inlet">
+                <description>The Inlet instance within the electrical system.</description>
+            </field>
+
+            <field name="Voltage" type="Voltage">
+                <description>Reports the Voltage of the Inlet, measured at the Vessel side.</description>
+            </field>
+            <field name="Current" type="Current, Bipolar, Ultra High">
+                <description>
+                    Reports the Current through the Inlet.
+                    Positive values indicate current into the DC-Link, from the shore supply system.
+                </description>
+            </field>
+            <field name="Power" type="Power, Bipolar">
+                <description>
+                    Reports the Power through the Inlet.
+                    Positive values indicate power into the DC-Link, from the shore supply system.
+                </description>
+            </field>
+            <fill width="12"/>
+        </pgn>
+        <pgn name="Shore Charging Inlet Temperature Status" rxers="None" txers="High Voltage Power System" publish="false" rate="1 s">
+            <description>
+                Reports the temperature state of a Shore Charging Inlet within an electrical system.
+            </description>
+            <field name="Inlet" type="Shore Charging Inlet">
+                <description>The Inlet instance within the electrical system.</description>
+            </field>
+
+            <field name="High Side Inlet Temperature" type="Temperature">
+                <description>Reports the temperature measured at the high-side conductor of the Inlet.</description>
+            </field>
+            <field name="Low Side Inlet Temperature" type="Temperature">
+                <description>Reports the temperature measured at the low-side conductor of the Inlet.</description>
+            </field>
+            <fill width="44"/>
+        </pgn>
+        <pgn name="Electric Converter Status" rxers="None" txers="High Voltage Power System, Electric Powertrain" publish="false" rate="1 s">
+            <description>
+                Reports the operational status of an Electric Converter within an electrical system.
+                An Electric Converter generically refers to a variety of devices.
+                The specific function is identified in the Function field.
+            </description>
+            <field name="Function" type="Electric Converter Function">
+                <description>
+                    The specific type of converter described by this parameter group, can be one of:
+                    Propulsion: A propulsion inverter,
+                    Battery: A DC/DC battery converter,
+                    Genset: An genset inverter,
+                    House: A house load inverter.
+                </description>
+            </field>
+            <field name="Function Instance" type="u4">
+                <description>
+                    The type of this field depends on the value of the Function field.
+                    If Function = Propulsion, the Function Instance field is not used, and the function instance is determined from the sender address.
+                    If Function = Battery, the Function Instance field is not used.
+                    If Function = Genset, the Function Instance field contains a value of type XCTypes::Genset.
+                    If Function = House, the Function Instance field contains a value of type XCTypes::House Load.
+                </description>
+            </field>
+            <field name="Converter" type="Electric Converter">
+                <description>
+                    The Converter instance within its subsystem.
+                    Note that the converter function and subsystem location is described in the Function and Function Instance fields.
+                </description>
+            </field>
+
+            <field name="Status" type="Operational Status">
+                <description>
+                    Online if the Converter is running.
+                    Offline if the Converter is not running.
+                    PendingOnline if the Converter is starting.
+                    PendingOffline if the Converter is stopping.
+                    Invalid if comms have been lost.
+                </description>
+            </field>
+            <field name="Has Fault" type="bool">
+                <description>Set to true if the converter has a fault. Set to false on loss of comms.</description>
+            </field>
+            <field name="In Local" type="bool">
+                <description>Set to true if the converter is under local control. Set to false on loss of comms.</description>
+            </field>
+            <field name="Disconnector State" type="Discrete">
+                <description>
+                    On if the disconnector is closed.
+                    Off if the disconnector is open.
+                    NotFitted if the disconnector is not installed on the inlet.
+                    Error if comms lost.
+                </description>
+            </field>
+            <field name="Fuse State" type="Discrete">
+                <description>
+                    On if the fuse has not tripped or blown.
+                    Off if the fuse has tripped or blown.
+                    NotFitted if the fuse is not installed on the Converter, or fuse monitoring is temporarily unavailable.
+                    Error if comms lost.
+                </description>
+            </field>
+            <field name="Junction Temperature" type="Monitored Temperature">
+                <description>Reports the temperature of the Converter's transistor junction.</description>
+            </field>
+            <field name="Baseplate Temperature" type="Monitored Temperature">
+                <description>Reports the temperature of the Converter's Baseplate.</description>
+            </field>
+            <fill width="22"/>
+        </pgn>
+        <pgn name="High Voltage Power System Status" rxers="None" txers="High Voltage Power System" publish="false" rate="1 s">
+            <description>
+                Reports the overall status of the Electrical System.
+            </description>
+            <field name="Start/Stop Status" type="Electrical System Start/Stop Status" defaultValue="Not Fitted"/>
+            <field name="Power Mode" type="Electrical System Power Mode"/>
+            <field name="Reset Is Required" type="bool">
+                <description>
+                    Set to true if a system reset is required for the electrical control system. A fault is present that
+                    we expect will be cleared by a system reset.
+                </description>
+            </field>
+            <fill width="55"/>
+        </pgn>
+        <pgn name="Hybrid Powertrain Demand" rxers="None" txers="Electric Powertrain" publish="false" rate="100 ms">
+            <description>
+                Reports the Demand (control set point) values provided to the powertrain's control system.
+            </description>
+            <field name="Propulsion Line RPM" type="RPM">
+                <description>Reports the propulsion line's set point RPM.</description>
+            </field>
+            <fill width="48"/>
+        </pgn>
+        <pgn name="Hybrid Powertrain Status" rxers="None" txers="Electric Powertrain" publish="false" rate="100 ms">
+            <description>
+                Reports the state of a Hybrid Powertrain.
+            </description>
+            <field name="Electric Propulsion Status" type="Electric Propulsion Status">
+                <description>
+                    The overall operational status of the Electric Propulsion subsystem.
+                    Invalid if comms lost.
+                </description>
+            </field>
+            <field name="Electric Propulsion Has Fault" type="bool">
+                <description>Set to true if any subsystem in the electric powertrain has a fault. Set to false on loss of comms.</description>
+            </field>
+            <field name="Electric Propulsion In Local" type="bool">
+                <description>Set to true if any subsystem in the electric powertrain is under local control. Set to false on loss of comms.</description>
+            </field>
+            <field name="Propulsion Line RPM" type="RPM, Bipolar">
+                <description>Reports the Propulsion-Line's RPM feedback.</description>
+            </field>
+            <field name="Power Mode" type="Propulsion-Line Power Mode">
+                <description>Reports the Propulsion-Line's Power Mode. Specific mode availability is vessel dependent.</description>
+            </field>
+            <field name="Shaft Engagement" type="Transmission Gear">
+                <description>
+                    Reports the engagement state of the Jet Shaft.
+                    This is a generalisation of Transmission Gear state which indicates when any prime mover, i.e., Electric Machine
+                    or Internal Combustion Engine is engaged to drive the shaft in the specified direction.
+                </description>
+            </field>
+            <field name="Zero Thrust Electric Stop Status" type="Discrete">
+                <description>
+                    Zero Thrust Electric Stop (ZTES), when engaged, stops the electric machine when at idle throttle
+                    and the jet is in the zero-thrust position. Possible values are: On, Off, NotFitted.
+                </description>
+            </field>
+            <field name="Zero Thrust Electric Stop Timeout" type="Time Interval, Short">
+                <description>
+                    Reports a countdown time interval until the Zero Thrust Electric Stop will engage.
+                    Set to NotFitted if ZTES will not engage.
+                </description>
+            </field>
+            <field name="Engine Stop Timeout" type="Time Interval, Short">
+                <description>
+                    Reports a countdown time interval until the internal combustion engine (ICE) will automatically stop.
+                    Set to NotFitted if the feature is not enabled or ICE engine it not fitted.
+                </description>
+            </field>
+            <fill width="16"/>
+        </pgn>
+        <pgn name="Hybrid Powertrain Mode Limits" rxers="None" txers="Electric Powertrain" publish="false" rate="100ms">
+            <description>
+                Reports the maximum available RPM value for each Propulsion-Line mode.
+                Modes that are not available will be set to NotFitted.
+            </description>
+
+            <field name="Maximum Electric RPM" type="RPM" />
+            <field name="Maximum Diesel RPM" type="RPM" />
+            <field name="Maximum Generation RPM" type="RPM" />
+            <field name="Maximum Boost RPM" type="RPM" />
+            <!--No fill-->
+        </pgn>
+        <pgn name="Hybrid Powertrain Limits" rxers="None" txers="Electric Powertrain" publish="false" rate="1 s">
+            <description>
+                Reports the overall RPM limits of the Propulsion-Line.
+            </description>
+            <field name="Idle RPM" type="RPM">
+                <description>Reports the Propulsion-Line's RPM when the throttle is set at idle. This will depend on the current hybrid mode.</description>
+            </field>
+            <field name="Maximum RPM" type="RPM">
+                <description>Reports the Propulsion-Line's overall maximum RPM.</description>
+            </field>
+            <field name="Maximum Generation Power Point" type="RPM">
+                <description>For Parallel-Hybrid vessels that support generation, reports the RPM at which maximum generation occurs.</description>
+            </field>
+            <fill width="16"/>
+        </pgn>
+        <pgn name="Electric Machine Status" rxers="None" txers="Electric Powertrain" publish="false" rate="1 s">
+            <description>
+                Reports the operational status of a Propulsion-Line's Electric Machine. Also reports its fault status and load percentage.
+            </description>
+            <field name="Status" type="Operational Status">
+                <description>
+                    Online if the electric machine is running.
+                    Offline if the electric machine is not running.
+                    Invalid if comms lost.
+                </description>
+            </field>
+            <field name="Has Fault" type="bool">
+                <description>Set to true if the electric machine has a fault. Set to false on loss of comms.</description>
+            </field>
+            <field name="Load Percentage" type="Monitored Percentage, Short">
+                <description>Returns the load on the machine, as a percentage of the maximum torque.</description>
+            </field>
+            <fill width="49"/>
+        </pgn>
+        <pgn name="Electric Machine Temperatures" rxers="None" txers="Electric Powertrain" publish="false" rate="1 s">
+            <description>
+                Reports the temperature of a Propulsion-Line's Electric Machine. Includes winding and bearing temperatures.
+                An Electric Machine typically contains 3 physical windings, named U, V, and W. And it typically
+                has two bearings, named D (drive) and N (neutral).
+            </description>
+            <field name="U Winding Temperature" type="Monitored Temperature" />
+            <field name="V Winding Temperature" type="Monitored Temperature" />
+            <field name="W Winding Temperature" type="Monitored Temperature" />
+            <field name="D Bearing Temperature" type="Monitored Temperature" />
+            <field name="N Bearing Temperature" type="Monitored Temperature" />
+            <fill width="14"/>
+        </pgn>
+        <pgn name="Electric Range Feedback" rxers="None" txers="XCI" publish="false" rate="1 s">
+            <description>
+                Reports the vessel's estimated remaining range in distance and time.
+            </description>
+            <field name="Distance Remaining" type="Range, Distance">
+                <description>Reports the estimated remaining distance of travel at the current speed and rate of battery discharge.</description>
+            </field>
+            <field name="Time Remaining" type="Range, Time">
+                <description>
+                    Reports the estimated remaining time at the current rate of battery discharge.
+                    Aggregated over multiple battery systems by taking the worst-case (i.e., lowest) value, of those which are discharging.
+                    If one battery system is discharging, and the other is charging, both Time Remaining and Time To Full Charge will be reported simultaneously.
+                    Set to NotFitted if no battery system is discharging.
+                    Set to OutOfRangeHigh if the Time Remaining exceeds the maximum value that can be reported.
+                </description>
+            </field>
+            <field name="Time To Full Charge" type="Range, Time">
+                <description>
+                    Reports the estimated time at the current rate of battery charge, from any source.
+                    Aggregated over multiple battery systems by taking the worst-case (i.e., highest) value, of those which are charging.
+                    If one battery system is discharging, and the other is charging, both Time Remaining and Time To Full Charge will be reported simultaneously.
+                    Set to NotFitted if no battery system is charging.
+                    Set to OutOfRangeHigh if the Time To Full Charge exceeds the maximum value that can be reported.
+                </description>
+            </field>
+            <fill width="16"/>
+        </pgn>
+        <pgn name="Electric And Hybrid Vessel Status" priority="3" rxers="None" txers="XCI" rate="1 s">
+            <description>Vessel power mode and mode availability information for Electric and Hybrid vessels.</description>
+            <field name="Vessel Power Mode" type="Vessel Power Mode"/>
+            <field name="Hybrid Automatic Is Available" type="bool"/>
+            <field name="Hybrid Electric Is Available" type="bool"/>
+            <field name="Hybrid Boost Is Available" type="bool"/>
+            <field name="Hybrid Diesel Is Available" type="bool"/>
+            <field name="Hybrid Generation Is Available" type="bool"/>
+            <field name="Shore Charging Start Is Available" type="bool" />
+            <field name="Shore Charging Stop Is Available" type="bool" />
+            <array name="Electrical System Stop Is Available" type="bool" count="2"/>
+            <array name="Electrical System Switchboard Start Is Available" type="bool" count="2"/>
+            <array name="Electrical System Genset Start Is Available" type="bool" count="2"/>
+            <array name="Begin Genset Warm-Up Is Available" type="bool" count="2"/>
+            <array name="Cancel Genset Warm-Up Is Available" type="bool" count="2"/>
+            <fill width="43"/>
+        </pgn>
+        <pgn name="Electric And Hybrid Button Input" priority="3" rxers="XCI" txers="None" rate="1 s">
+            <description>
+                Electric and hybrid-specific button input for associated input to an Operator Position.
+            </description>
+            <field name="Hybrid Automatic" type="Discrete"/>
+            <field name="Hybrid Electric" type="Discrete"/>
+            <field name="Hybrid Diesel" type="Discrete"/>
+            <field name="Hybrid Generation" type="Discrete"/>
+            <field name="Hybrid Boost" type="Discrete"/>
+            <array name="Clear Electrical System Faults" type="Discrete" count="2"/>
+            <field name="Shore Charging Start" type="Discrete"/>
+            <field name="Shore Charging Stop" type="Discrete"/>
+            <field name="Hybrid Genset Nominal" type="Discrete"/>
+            <field name="Hybrid Genset Maximum" type="Discrete"/>
+            <array name="Electrical System Stop" type="Discrete" count="2"/>
+            <array name="Electrical System Switchboard Start" type="Discrete" count="2"/>
+            <array name="Electrical System Genset Start" type="Discrete" count="2"/>
+            <array name="Begin Genset Warm-Up" type="Discrete" count="2"/>
+            <array name="Cancel Genset Warm-Up" type="Discrete" count="2"/>
+            <fill width="22"/>
+        </pgn>
+        <pgn name="Operator Position Button Input" priority="3" rxers="XCI" txers="None" rate="1 s">
+            <description>Button input for associated input to an Operator Position.</description>
+            <field name="Alarm Ack Or Silence" type="Discrete"/>
+            <fill width="62"/>
+        </pgn>
+        <pgn name="Operator Position Status" priority="3" rxers="None" txers="XCI" rate="1 s">
+            <description>Operator Position Alarm Status</description>
+            <field name="Control Station" type="Control Station">
+                <description>
+                    Defines the control station location.
+                </description>
+            </field>
+            <field name="Operator Position" type="Operator Position">
+                <description>
+                    Defines the operator position location within the control station.
+                </description>
+            </field>
+            <field name="Indicated Alarm Code" type="Alarm Code">
+                <description>
+                    The globally unique alarm code for the notification being displayed at the control station.
+                    For AVX, this is the notification being displayed on the SDU at the first operating position of the control station.
+                </description>
+            </field>
+            <field name="Indicated Alarm Source" type="Address">
+                <description>
+                    The source address for the alarm.
+                </description>
+            </field>
+            <field name="Indicated Alarm Subcode" type="Alarm Subcode">
+                <description>
+                    The alarm code specific sub code for the notification being displayed at the control station.
+                    For AVX, this is the notification being displayed on the SDU at the first operating position of the control station.
+                </description>
+            </field>
+            <field name="Indicated Alarm Origin" type="Alarm Origin">
+                <description>
+                    The original source of the notification being displayed at the control station.
+                    For AVX, this is the notification being displayed on the SDU at the first operating position of the control station.
+                </description>
+            </field>
+            <field name="In Control" type="bool">
+                <description>
+                    Set to true when any control set within this operator position is in control of the vessel.
+                </description>
+            </field>
+            <fill width="9"/>
+        </pgn>
+        <pgn name="Sub-System Reset" rxers="XCI" txers="None">
+            <description>
+                Attempt to reset the sub-system related to an alarm.
+                Not supported on all systems, and may not be supported for all alarm codes.
+            </description>
+            <field name="Target" type="Address">
+                <description>The address of the module with the alarm. May be `Global`.</description>
+            </field>
+            <field name="Code" type="Alarm Code">
+                <description>
+                    The globally unique alarm code.
+                </description>
+            </field>
+            <field name="Subcode" type="Alarm Subcode">
+                <description>The alarm sub code of the alarm to acknowledge.</description>
+            </field>
+            <field name="Origin" type="Alarm Origin">
+                <description>
+                    The original source of this alarm.
+                </description>
+            </field>
+            <fill width="16"/>
+        </pgn>
+        <pgn name="Battery Stack Status" rxers="None" txers="High Voltage Power System" publish="false" rate="1 s">
+            <description>
+                Reports the fault status and coolant temperature values of a stack of battery modules.
+            </description>
+            <field name="Stack" type="Battery Stack">
+                <description>The stack instance within the battery system.</description>
+            </field>
+            <field name="Inlet Coolant Temperature" type="Monitored Temperature">
+                <description>Reports the temperature of the coolant into the stack.</description>
+            </field>
+            <field name="Outlet Coolant Temperature" type="Monitored Temperature">
+                <description>Reports the temperature of the coolant out from the stack.</description>
+            </field>
+            <field name="Minimum Required Coolant Flow" type="Percentage, Short">
+                <description>Reports the rate of coolant flow as a percentage.</description>
+            </field>
+            <field name="Has Fault" type="bool">
+                <description>Set to true if the stack is reporting a coolant fault or over-temperature condition.</description>
+            </field>
+            <fill width="27"/>
+        </pgn>
+        <pgn name="Battery Cell Temperatures" rxers="None" txers="High Voltage Power System" publish="false" rate="1 s">
+            <description>
+                Reports the Battery String's Cell Temperature status.
+            </description>
+            <field name="Battery String" type="Battery String">
+                <description>The Battery String instance within the High Voltage Power System.</description>
+            </field>
+            <field name="Minimum Cell Temperature" type="Monitored Temperature, Fine">
+                <description>Reports the minimum Cell Temperature in the string.</description>
+            </field>
+            <field name="Average Cell Temperature" type="Monitored Temperature, Fine">
+                <description>Reports the average Cell Temperature in the string.</description>
+            </field>
+            <field name="Maximum Cell Temperature" type="Monitored Temperature, Fine">
+                <description>Reports the maximum Cell Temperature in the string.</description>
+            </field>
+            <fill width="2"/>
+        </pgn>
+    </collection>
+
+    <collection name="Alarms Extended" first="65390" publish="false">
+        <pgn name="Error Page" rxers="None" rate="25 ms">
+            <!-- PENDING: We have not specified txers on this PG, which means PGNUsage.h populates all possible Tx addresses with this PG.-->
+            <description>
+                An Error Page contains up to two (Error Code, Error Subcode) pairs. Each error is uniquely identified
+                by the combination of Error Code, Error Subcode, and sending address. The sending address identifies
+                the origin. Multiple Error Pages are sent to comprise an error list of active errors. Each unique error
+                only occurs once in the error list.
+                The encoding of the Error Code and Error Subcode depends on the sending address.
+                The encoding is implementation specific, and not documented here.
+            </description>
+            <array name="Error Codes" type="Error Code" count="2"/>
+            <array name="Error Subcodes" type="Error Subcode" count="2"/>
+        </pgn>
+    </collection>
+
+    <!-- PENDING: Bring in the rest of the PGNs from bA2 'XCP.xml' and CTL 'XCP J1939.xml' and MECS 'XCP J1939.xml' -->
+
+</protocol>

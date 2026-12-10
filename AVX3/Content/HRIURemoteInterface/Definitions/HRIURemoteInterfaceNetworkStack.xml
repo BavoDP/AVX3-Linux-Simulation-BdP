@@ -1,0 +1,57 @@
+<networkstack name="HRIURemoteInterface" version="1" description="The Network Stack for an HRIURemoteInterface" deviceclass="Propulsion">
+    <diagram>
+<![CDATA[
++------------------------------------------+  +------------------------------------------------------------+
+| Tunnelled Network Port (System Network ) |  | Tunnelled Network Port (Private [Handheld Remote] Network) |
++------------------------------------------+  +------------------------------------------------------------+
+| Bus Port                                 |  | Bus Port                                                   |
++------------------------------------------+  +------------------------------------------------------------+
+| Physical CAN Driver                      |  | Physical CAN Driver                                        |
++------------------------------------------+  +------------------------------------------------------------+
+| <CROSS BUS>                              |  | <HandheldRemote BUS to HRJU>                               |
++------------------------------------------+  +------------------------------------------------------------+
+]]>
+    </diagram>
+    <include path="Generated/HWMap.h" />
+    <include path="Generated/NetworkMap.h" />
+    <include path="AVX3Protocol/Protocol.h" />
+    <include path="HJProtocol/Protocol.h" />
+    <include path="AVX3SystemModel/SystemConstraints.h" />
+
+    <!-- Use a separate Address Claim NAME for the HRJU Proxy so that no-one mistakes these claims for the actual HRIURemoteInterface Node -->
+    <namedata name="HRJUProxy" function="HamJet::Types::AVX3Types::AppType::HRJUConsoleNode"
+                               functioninstance="0"
+                               mode="Switching" />
+    <!-- Use a separate Address Claim NAME for the SDU + Support Tool Proxies so that the HRJU doesn't mistake these claims for the actual
+         HRIURemoteInterface Node (i.e. its Leader) -->
+    <namedata name="SupportProxy" function="HamJet::Types::AVX3Types::AppType::RemoteSupportNode"
+                                  functioninstance="1"
+                                  mode="Switching" />
+
+    <!-- System Network only needs 1 Proxy - the one for the connected HRJUConsole Node -->
+    <network name="SystemNetwork" scope="Internal" kind="Tunnelled"
+             maxproxies="1" proxynamedata="HRJUProxy" >
+        <port name="Cross" can="Cross" />
+        <tunnel network="PrivateNetwork" />
+        <tunnelledpgn name="HamJet::Protocols::HJProtocol::PGNBootMessage" />
+    </network>
+    <!-- Hand-held Remote Network needs enough Proxies for as many SDUDisplay Nodes as we might see, + 1 for a single AVX3Interact Support Node
+         This allows Diagnostics to work with AVX3Interact -->
+    <network name="PrivateNetwork" alias="HandheldRemoteNetwork" address="AddressLast" scope="Internal" kind="Tunnelled"
+             maxproxies="HamJet::Models::SystemModels::AVX3::SystemConstraints::MaximumSDUs + 1" proxynamedata="SupportProxy" >
+        <port name="HandheldRemote" can="HandheldRemote" />
+        <tunnel network="SystemNetwork" />
+        <tunnelledpgn name="HamJet::Protocols::AVX3Protocol::PGNHeartbeat" />
+        <tunnelledpgn name="HamJet::Protocols::AVX3Protocol::PGNSystemCredentials" />
+        <tunnelledpgn name="HamJet::Protocols::AVX3Protocol::PGNNodeFaults" />
+        <tunnelledpgn name="HamJet::Protocols::HJProtocol::PGNBootMessage" />
+    </network>
+    <!-- The rationalisation of these numbers is:
+         MaxClaimed in normal operation + extras for Fast-Packet rounded up to the next multiple of 5 (add 5 if it's already a multiple of 5).
+         Extras for Fast-Packet = 6 RX (2 nodes sending at NMEA2000::FrameMaker::MaxFastPacketFramesPerCycle), 3 TX (MaxFastPacketFramesPerCycle) -->
+    <pool kind="RXCANFramePool" capacity="1 + 6 + 3" />
+    <pool kind="TXCANFramePool" capacity="3 + 3 + 4" />
+    <pool kind="PDUPool" capacity="7 + 6 + 3 + 4" />
+    <pool kind="FastPacketDatablockPool" />
+    <pool kind="ConnectedModeDatablockPool" />
+</networkstack>

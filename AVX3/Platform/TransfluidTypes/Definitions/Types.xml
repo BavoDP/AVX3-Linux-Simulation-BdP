@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<dictionary xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+            xsi:schemaLocation="http://hamctl/svn/Software/Applications/BuildTools/CodeGeneration/trunk/Content/CodeGen/TypesGen/Schema/Types.xsd
+                                file:..\..\..\BuildTools\CodeGen\TypesGen\Schema\Types.xsd"
+            name="TransfluidTypes" version="1" >
+
+    <!-- Enumerated Types -->
+    <enum name="Diagnostic Code" datatype="u16" default="Invalid">
+        <comment>
+            Diagnostic Code - Identifies a diagnostic entry. Analogous to SPN (Suspect Parameter Number) in SAE-J1939.
+            Specific to Transfluid Hybrid Systems BUT MUST NOT OVERLAP with AVX3 or HJ or anything else used with Transfluid System Support.
+        </comment>
+        <entry name="None" value="0"/>
+        <!-- Transfluid Hybrid System Specific Section (0xB100 - 0xB1FF) !-->
+        <entry name="Command Station Is Enabled" value="0xB100"/>
+        <entry name="Command Station Is Requesting Command"/>
+        <entry name="Command Station Is In Command"/>
+        <entry name="Command Station Is In Throttle Warm-Up"/>
+        <entry name="Gearbox Demand"/>
+        <entry name="Throttle Demand"/>
+        <entry name="Drive Mode"/>
+        <!-- NOTE: Only Boost is a 'Demand' State - other Mode changes are essentially 'Activate' Events (and successive
+             'Generate' events toggle the Mode On/Off). -->
+        <entry name="Is Demanding Boost Mode"/>
+        <entry name="Toggle Generation Mode"/>
+        <entry name="Activate Diesel Mode"/>
+        <entry name="Activate Electric Mode"/>
+        <!-- PENDING:(WLF:) Do as 'Mode Availability Flags' ??? Like Danfoss ECS 'AllowedPropulsionLineModeFlags' -->
+        <entry name="Diesel Mode Available"/>
+        <entry name="Electric Mode Available"/>
+        <entry name="Boost Mode Available"/>
+        <entry name="Generation Mode Available"/>
+        <entry name="RPM Output"/>
+        <entry name="Throttle Attenuation"/>
+
+        <entry name="Invalid" value="0xFFFF" valid="false"/>
+    </enum>
+
+    <enum name="Node ID" datatype="u7" default="0">
+        <comment>
+            CANopen Node ID as used in Transfluid Lever-controlled Hybrid System.
+            NOTE that this is a pretty loose usage of Node ID - treat with a healthy suspicion. As such we don't actually use it in the Protocol,
+            this is only here for reference really.
+        </comment>
+        <entry name="Broadcast" value="0"/>
+        <entry name="Transfluid Station" value="1"/>
+        <entry name="HJ Station" value="2"/>
+        <entry name="Port Throttle Attenuation" value="3"/>
+        <entry name="Starboard Throttle Attenuation" value="4"/>
+        <entry name="Port Control Feedback" value="7"/>
+        <entry name="Starboard Control Feedback" value="8"/>
+    </enum>
+
+    <enum name="Gear State" datatype="u8" default="0">
+        <entry name="Neutral" value="0"/>
+        <entry name="Forward" value="0xFF"/>
+    </enum>
+
+    <enum name="Heartbeat Status" datatype="u8" default="Bootup">
+        <entry name="Bootup" value="0x00"/>
+        <entry name="Stopped" value="0x04"/>
+        <entry name="Operational" value="0x05"/>
+        <entry name="Preoperational" value="0x7F"/>
+    </enum>
+
+    <!-- The AVX equivalent of "Drive Mode" is called "Power Mode" (not to be confused with the Power Mode of Electric Machines).
+         We perform the translation in the XCIU (see TransfluidControlInterface.cpp) -->
+    <enum name="Drive Mode" datatype="u8" default="No Control">
+        <entry name="No Control"/>
+        <entry name="Diesel Mode"/>
+        <entry name="Electric Mode"/>
+        <entry name="Boost Mode"/>
+        <entry name="Generation Mode"/>
+        <entry name="Transition Mode"/>
+    </enum>
+
+    <type name="Percent" datatype="u8" range="0 to 100" resolution="1" units="%" default="0" />
+
+    <type name="RPM" datatype="u16" range="0 to 65535" resolution="1" units="RPM" default="0" />
+
+</dictionary>

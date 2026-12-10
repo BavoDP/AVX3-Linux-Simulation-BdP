@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Refer to the 'Software Version Matrix' in \\hamctl\Information Libraries\Resources Library\Knowledge\Technology\SoftwareKnowledgeBase.xlsx
+     For releases (especially releases off devbranches) it is important to get the node record versions numbers right,
+     and to update the spreadsheet.
+     For trunk/devbranches it is sufficient to ensure the branch doesn't reuse one of the release versions -->
+<noderecord name="xJUConsole" description="Node Record for an xJUConsole (SJUConsole/(S)MJUConsole but NOT HRJUConsole) Node" version="4">
+    <section name="Vessel">
+        <data name="Identity" >
+            <field name="Vessel Key" type="HJTypes::Key32" />
+        </data>
+    </section>
+    <section name="Binding">
+        <data name="Remote Controller" count="2" >
+            <field name="Unit Design Reference" type="AVX3Types::Design Reference" />
+        </data>
+    </section>
+    <section name="Configuration">
+        <data name="Local">
+            <field name="Virtual Anchor Mode Input Is Fitted" type="bool" />
+            <field name="Station Keeping ModeInput Is Fitted" type="bool" />
+            <field name="Surge Input Is Inverted" type="bool" >
+                <description>
+                    Indicates if the Control Input for the Surge Axis should be of the opposite sign.
+                    This could be because the xJU is mounted in the inverse orientation,
+                    or is at an aft-facing station.
+                </description>
+            </field>
+            <field name="Sway Input Is Inverted" type="bool" >
+                <description>
+                    Indicates if the Control Input for the Sway Axis should be of the opposite sign.
+                    This could be because the xJU is mounted in the inverse orientation,
+                    or is at an aft-facing station.
+                </description>
+            </field>
+            <field name="Yaw Input Is Inverted" type="bool" >
+                <description>
+                    Indicates if the Control Input for the Yaw Axis should be of the opposite sign.
+                    This could be because the xJU is mounted in the inverse orientation
+                    (but only where the yaw axis is a translational rather than rotational input).
+                </description>
+            </field>
+        </data>
+    </section>
+    <section name="Context">
+        <data name="Local">
+            <!--As xJUs are each their own Control Set, they cannot be shared and so do not need the distinction between Primary/Secondary Control Set Indices -->
+            <field name="Area Index" type="HJTypes::Area Index" />
+            <field name="Control Station Index" type="HJTypes::Control Station Index" />
+            <field name="Operating Position Index" type="HJTypes::Operating Position Index" />
+            <!--Note that depending on the Control Set Type, this may refer to a Standard Control Set Index or a Three Axis Control Set Index-->
+            <field name="Control Set Index" type="HJTypes::Control Set Index" />
+            <field name="Control Set Type" type="HJTypes::Control Set Type" />
+        </data>
+    </section>
+</noderecord>

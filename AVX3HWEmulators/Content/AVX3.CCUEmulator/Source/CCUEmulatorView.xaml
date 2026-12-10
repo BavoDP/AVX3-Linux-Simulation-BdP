@@ -1,0 +1,436 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:hjvm="clr-namespace:HamJet.HWEmulation.ViewModel;assembly=HamJet.HWEmulation.v1"
+                    xmlns:avxvm="clr-namespace:AVX3.HWEmulators.ViewModel;assembly=AVX3.HWEmulators"
+                    >
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/HamJet.MVVM.v1;component/Source/ViewResources/UtilityViews.xaml"/>
+        <ResourceDictionary Source="/HamJet.MVVM.v1;component/Source/ViewResources/Converters/Converters.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <DataTemplate x:Key="PowerSupplyView">
+        <StackPanel Orientation="Horizontal">
+            <TextBlock Text="Power Enable: " />
+            <TextBlock Text="{Binding Path=PowerEnable.Level}" />
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="EmergencyDisengageInterfaceView">
+        <StackPanel Orientation="Horizontal">
+            <TextBlock Text="Engine Disengage: " />
+            <CheckBox IsChecked="{Binding Path=EngineDisengageSignal.PinState, Converter={StaticResource GPIOPinStateToBoolConverter}, Mode=TwoWay}" />
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="ThrottleInterfaceView" DataType="{x:Type avxvm:ThrottleInterfaceViewModel}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="160" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Grid.ColumnSpan="2" Orientation="Horizontal">
+                <TextBlock FontWeight="Bold" Text="{Binding Path=DisplayName}" />
+                <TextBlock Text=": " />
+                <TextBlock Text="{Binding Path=Throttle.AnalogueOutputLabel}" />
+            </StackPanel>
+            <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal">
+                <TextBlock Text="DAC1 Value: " />
+                <TextBlock Text="{Binding Path=Throttle.DAC1Value}" />
+            </StackPanel>
+            <ProgressBar Grid.Row="1" Grid.Column="1" Margin="10,5,10,5" Height="10" Width="100" Minimum="0" Maximum="65535" Value="{Binding Path=Throttle.DAC1Value, Mode=OneWay}" />
+            <StackPanel Grid.Row="2" Grid.Column="0" Orientation="Horizontal">
+                <TextBlock Text="DAC2 Value: " />
+                <TextBlock Text="{Binding Path=Throttle.DAC2Value}" />
+            </StackPanel>
+            <ProgressBar Grid.Row="2" Grid.Column="1" Margin="10,5,10,5" Height="10" Width="100" Minimum="0" Maximum="65535" Value="{Binding Path=Throttle.DAC2Value, Mode=OneWay}" />
+
+            <StackPanel Grid.Row="3" Grid.Column="0" Orientation="Horizontal">
+                <TextBlock Text="Push-Pull PWM Duty: " />
+                <TextBlock Text="{Binding Path=Throttle.DACSwitchPWMDuty}" />
+            </StackPanel>
+            <ProgressBar Grid.Row="3" Grid.Column="1" Margin="10,5,10,5" Height="10" Width="100" Minimum="0" Maximum="10000" Value="{Binding Path=Throttle.DACSwitchPWMDuty, Mode=OneWay}" />
+
+            <StackPanel Grid.Row="4" Grid.Column="0" Orientation="Horizontal">
+                <TextBlock Text="Push-Pull Frequency: " />
+                <TextBlock Text="{Binding Path=Throttle.DACSwitchFrequency}" />
+            </StackPanel>
+            <ProgressBar Grid.Row="4" Grid.Column="1" Margin="10,5,10,5" Height="10" Width="100" Minimum="0" Maximum="1000" Value="{Binding Path=Throttle.DACSwitchFrequency, Mode=OneWay}" />
+
+            <StackPanel Grid.Row="5" Grid.ColumnSpan="2" Orientation="Horizontal">
+                <TextBlock Text="Short Circuit Monitor: " />
+                <CheckBox IsChecked="{Binding Path=Throttle.ShortCircuitMonitorToGround, Mode=TwoWay}" />
+            </StackPanel>
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="DualBiasPotentiometerView" DataType="{x:Type hjvm:DualBiasPotentiometerViewModel}">
+        <StackPanel Orientation="Vertical">
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock Text="Primary Throttle Bias Value: " />
+                <TextBlock Text="{Binding Path=PrimaryBiasValue}" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <ProgressBar Margin="0,2,10,10" Width="140" Height="13" Minimum="0" Maximum="65535" Value="{Binding Path=PrimaryBiasValue, Mode=OneWay}" />
+                <TextBlock Text="On: " />
+                <CheckBox IsChecked="{Binding Path=PrimaryBiasOn.PinState, Converter={StaticResource GPIOPinStateToBoolConverter} }" IsEnabled="False" />
+            </StackPanel>
+
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock Text="Secondary Throttle Bias Value: " />
+                <TextBlock Text="{Binding Path=SecondaryBiasValue}" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <ProgressBar Margin="0,2,10,10" Width="140" Height="13" Minimum="0" Maximum="65535" Value="{Binding Path=SecondaryBiasValue, Mode=OneWay}" />
+                <TextBlock Text="On: " />
+                <CheckBox IsChecked="{Binding Path=SecondaryBiasOn.PinState, Converter={StaticResource GPIOPinStateToBoolConverter} }" IsEnabled="False"/>
+            </StackPanel>
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="ThrottlesInterfaceView">
+        <StackPanel Orientation="Horizontal">
+            <ContentControl Margin="0,5,15,5" Content="{Binding Path=PrimaryThrottle}" ContentTemplate="{StaticResource ThrottleInterfaceView}"/>
+            <ContentControl Margin="0,5,15,5" Content="{Binding Path=SecondaryThrottle}" ContentTemplate="{StaticResource ThrottleInterfaceView}"/>
+            <ContentControl Margin="5" Content="{Binding Path=BiasPotentiometers}" ContentTemplate="{StaticResource DualBiasPotentiometerView}"/>
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="EngineInterfaceView" DataType="{x:Type avxvm:EngineInterfaceViewModel}">
+        <StackPanel Orientation="Vertical">
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock Text="Engine Start Enabled: " />
+                <TextBlock Text="{Binding Path=EngineStartInterlock.Level}" />
+            </StackPanel>
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock Text="Throttle Increment: " />
+                <CheckBox IsChecked="{Binding Path=IncThrottle.State, Converter={StaticResource GPIOPinStateToBoolConverter}, Mode=OneWay}" IsEnabled="False" />
+                <TextBlock Text=" Throttle Decrement: " />
+                <CheckBox IsChecked="{Binding Path=DecThrottle.State, Converter={StaticResource GPIOPinStateToBoolConverter}, Mode=OneWay}" IsEnabled="False" />
+            </StackPanel>
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock Text="Engine Running: " />
+                <CheckBox IsChecked="{Binding Path=EngineRunning.PinState, Converter={StaticResource GPIOPinStateToBoolConverter}, Mode=TwoWay}" />
+                <TextBlock Text="Engine In Local: " />
+                <CheckBox IsChecked="{Binding Path=EngineInLocal.PinState, Converter={StaticResource GPIOPinStateToBoolConverter}, Mode=TwoWay}" />
+                <TextBlock Text="Shift Inhibit: " />
+                <CheckBox IsChecked="{Binding Path=EngineShiftInhibitOrDisengage.PinState, Converter={StaticResource GPIOPinStateToBoolConverter}, Mode=TwoWay}" />
+            </StackPanel>
+            <StackPanel Margin="0,0,0,5" Grid.Row="0" Grid.Column="0" Orientation="Horizontal">
+                <TextBlock Text="Engine Shaft RPM: " />
+                <Slider Width="160" Orientation="Horizontal"
+                    Minimum="0" Maximum="3000" Value="{Binding Path=Engine.RPM}" IsEnabled="True" />
+                <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Path=Engine.RPM}" IsReadOnly="True" Width="50" Margin="5,0,5,0"/>
+            </StackPanel>
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="JetSensorsView">
+        <StackPanel Orientation="Horizontal">
+            <ContentControl Margin="2"
+                            Content="{Binding Path=FILT_A }"
+                            ContentTemplate="{StaticResource ShorterVerticalVariableInput}"
+                            HorizontalAlignment="Center" VerticalAlignment="Stretch" />
+            <ContentControl Margin="2"
+                            Content="{Binding Path=PWR_A }"
+                            ContentTemplate="{StaticResource ShorterVerticalVariableInput}"
+                            HorizontalAlignment="Center" VerticalAlignment="Stretch" />
+            <ContentControl Margin="2"
+                            Content="{Binding Path=FILT_B }"
+                            ContentTemplate="{StaticResource ShorterVerticalVariableInput}"
+                            HorizontalAlignment="Center" VerticalAlignment="Stretch" />
+            <ContentControl Margin="2"
+                            Content="{Binding Path=PWR_B }"
+                            ContentTemplate="{StaticResource ShorterVerticalVariableInput}"
+                            HorizontalAlignment="Center" VerticalAlignment="Stretch" />
+            <ContentControl Margin="2"
+                            Content="{Binding Path=FILT_C }"
+                            ContentTemplate="{StaticResource ShorterVerticalVariableInput}"
+                            HorizontalAlignment="Center" VerticalAlignment="Stretch" />
+            <ContentControl Margin="2"
+                            Content="{Binding Path=PWR_C }"
+                            ContentTemplate="{StaticResource ShorterVerticalVariableInput}"
+                            HorizontalAlignment="Center" VerticalAlignment="Stretch" />
+            <ContentControl Margin="2"
+                            Content="{Binding Path=FILT_D }"
+                            ContentTemplate="{StaticResource ShorterVerticalVariableInput}"
+                            HorizontalAlignment="Center" VerticalAlignment="Stretch" />
+            <ContentControl Margin="2"
+                            Content="{Binding Path=PWR_D }"
+                            ContentTemplate="{StaticResource ShorterVerticalVariableInput}"
+                            HorizontalAlignment="Center" VerticalAlignment="Stretch" />
+            <ContentControl Margin="2"
+                            Content="{Binding Path=PT100_A }"
+                            ContentTemplate="{StaticResource ShorterVerticalVariableInput}"
+                            HorizontalAlignment="Center" VerticalAlignment="Stretch" />
+            <ContentControl Margin="2"
+                            Content="{Binding Path=PT100_B }"
+                            ContentTemplate="{StaticResource ShorterVerticalVariableInput}"
+                            HorizontalAlignment="Center" VerticalAlignment="Stretch" />
+        </StackPanel>
+    </DataTemplate>
+
+    <!-- ////////////////////////////////////////////////////////////////////////////////// -->
+    <DataTemplate x:Key="CCUEmulatorView">
+        <Grid Background="DimGray">
+            <TabControl TabStripPlacement="Bottom" >
+                <TabItem Header="Interfaces">
+                    <Border Margin="1" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <ContentControl
+                                Margin="5" Width="250"
+                                Content="{Binding Path=SinkMultiplexer}"
+                                ContentTemplate="{StaticResource SinkMultiplexerView}"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch" />
+                                <Grid Width="100">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="30"/>
+                                        <RowDefinition Height="30"/>
+                                        <RowDefinition Height="30"/>
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Grid.Row="0" Text="Location" FontWeight="Bold" FontSize="15" HorizontalAlignment="Left" Margin="5" />
+                                    <Grid Grid.Row="1">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="20" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <ContentControl Grid.Column="0"
+                                            Content="{Binding Path=BlueInnerLocationLED}"
+                                            ContentTemplate="{StaticResource LEDView}"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            Visibility="{Binding Path=BlueInnerLocationLED.State, Converter={StaticResource LEDStateToVisibilityConverter}}" />
+                                        <ContentControl Grid.Column="0"
+                                            Content="{Binding Path=WhiteInnerLocationLED}"
+                                            ContentTemplate="{StaticResource LEDView}"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            Visibility="{Binding Path=WhiteInnerLocationLED.State, Converter={StaticResource LEDStateToVisibilityConverter}}" />
+                                        <TextBlock Grid.Column="1" Text="INNER" FontWeight="Bold" FontSize="15" Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center"  />
+                                    </Grid>
+                                    <Grid Grid.Row="2">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="20" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <ContentControl Grid.Column="0"
+                                            Content="{Binding Path=BlueOuterLocationLED}"
+                                            ContentTemplate="{StaticResource LEDView}"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            Visibility="{Binding Path=BlueOuterLocationLED.State, Converter={StaticResource LEDStateToVisibilityConverter}}" />
+                                        <ContentControl Grid.Column="0"
+                                            Content="{Binding Path=WhiteOuterLocationLED}"
+                                            ContentTemplate="{StaticResource LEDView}"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            Visibility="{Binding Path=WhiteOuterLocationLED.State, Converter={StaticResource LEDStateToVisibilityConverter}}" />
+                                        <TextBlock Grid.Column="1" Text="OUTER" FontWeight="Bold" FontSize="15" Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center"  />
+                                    </Grid>
+                                </Grid>
+                                <Grid Margin="10,10,40,10">
+                                    <ListBox SelectedIndex="{Binding Path=JetLocationSwitch.Value, Mode=TwoWay}">
+                                        <ListBoxItem>Single</ListBoxItem>
+                                        <ListBoxItem>None</ListBoxItem>
+                                        <ListBoxItem>Stbd Outer</ListBoxItem>
+                                        <ListBoxItem>Stbd Inner</ListBoxItem>
+                                        <ListBoxItem>Centre</ListBoxItem>
+                                        <ListBoxItem>Port Inner</ListBoxItem>
+                                        <ListBoxItem>Port Outer</ListBoxItem>
+                                    </ListBox>
+                                </Grid>
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="30" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="*" />
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Grid.Row="0" Text="Jet Positions" FontWeight="Bold" FontSize="15" HorizontalAlignment="Left" Margin="5"  />
+                                    <StackPanel Grid.Row="1" Orientation="Horizontal">
+                                        <TextBlock Text="Steering: " Width="50" Margin="5" />
+                                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="5" >
+                                            <ProgressBar Height="10" Width="100" Margin="2" Minimum="0" Maximum="65535"
+                                                         Value="{Binding Path=SteeringNozzleAxis.Axis.SensorA.SensorValue, Mode=OneWay}" />
+                                            <ProgressBar Height="10" Width="100" Margin="2" Minimum="0" Maximum="65535"
+                                                         Value="{Binding Path=SteeringNozzleAxis.Axis.SensorB.SensorValue, Mode=OneWay}" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Grid.Row="2" Orientation="Horizontal">
+                                        <TextBlock Text="Reverse: " Width="50" Margin="5" />
+                                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="5">
+                                            <ProgressBar Height="10" Width="100" Margin="2" Minimum="0" Maximum="65535"
+                                                         Value="{Binding Path=ReverseDuctAxis.Axis.SensorA.SensorValue, Mode=OneWay}" />
+                                            <ProgressBar Height="10" Width="100" Margin="2" Minimum="0" Maximum="65535"
+                                                         Value="{Binding Path=ReverseDuctAxis.Axis.SensorB.SensorValue, Mode=OneWay}" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </TabItem>
+                <TabItem Header="Jet">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Grid Grid.Row="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Column="0"  Margin="1" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                                <StackPanel Orientation="Vertical">
+                                    <Label FontWeight="Bold" FontSize="12" Content="Steering"/>
+                                    <ContentControl Margin="3"
+                                                    Content="{Binding Path=SteeringNozzleAxis }"
+                                                    ContentTemplate="{StaticResource HydraulicAxisView}"
+                                                    HorizontalAlignment="Left"
+                                                    VerticalAlignment="Top" />
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="1" Margin="1" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                                <StackPanel Orientation="Vertical">
+                                    <Label FontWeight="Bold" FontSize="12" Content="Reverse"/>
+                                    <ContentControl Margin="3"
+                                                    Content="{Binding Path=ReverseDuctAxis }"
+                                                    ContentTemplate="{StaticResource HydraulicAxisView}"
+                                                    HorizontalAlignment="Left"
+                                                    VerticalAlignment="Top" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                        <Border Grid.Row="1" Margin="1" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+                                <StackPanel Grid.Row="0" Margin="2" Orientation="Horizontal">
+                                    <ContentControl Margin="10,5,0,0"
+                                            Content="{Binding Path=Shaft }"
+                                            ContentTemplate="{StaticResource ShaftRPMView}" />
+                                </StackPanel>
+                                <ContentControl Grid.Row="1" Margin="3"
+                                                Content="{Binding Path=JetSensors }"
+                                                ContentTemplate="{StaticResource JetSensorsView}"
+                                                VerticalAlignment="Stretch" />
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </TabItem>
+                <TabItem Header="Engine">
+                    <Border Margin="1" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Border Grid.Row="0" BorderBrush="Black" Margin="1" BorderThickness="1"
+                                HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <StackPanel Margin="5,5,0,0" Orientation="Vertical">
+                                            <ContentControl
+                                            Width="290"
+                                            Content="{Binding Path=GearboxActuator}"
+                                            ContentTemplate="{StaticResource V2GearboxActuatorView}"
+                                            HorizontalAlignment="Stretch"
+                                            VerticalAlignment="Stretch" />
+                                            <ContentControl
+                                            Width="290"
+                                            Content="{Binding Path=GearboxInterface}"
+                                            ContentTemplate="{StaticResource GearboxInterfaceView}"
+                                            HorizontalAlignment="Stretch"
+                                            VerticalAlignment="Stretch" />
+                                        </StackPanel>
+                                        <StackPanel Margin="5,5,0,0" Width="290" Orientation="Horizontal">
+                                            <TextBlock Text="Throttle Select: " />
+                                            <TextBlock Text="{Binding Path=EngineInterface.ThrottleSelect.State}" />
+                                        </StackPanel>
+                                        <StackPanel Margin="5,5,0,0" Orientation="Horizontal">
+                                            <TextBlock Text="Idle Switch (NO): " />
+                                            <TextBlock Text="{Binding Path=EngineInterface.PrimaryThrottle.IdleSwitchNO.State}" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <ContentControl
+                                    Margin="5"
+                                    Content="{Binding Path=EngineInterface}"
+                                    ContentTemplate="{StaticResource ThrottlesInterfaceView}"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch" />
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Row="1" BorderBrush="Black" Margin="1" BorderThickness="1"
+                                HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <ContentControl
+                                        Margin="5"
+                                        Content="{Binding Path=KeySwitchInterface}"
+                                        ContentTemplate="{StaticResource KeySwitchInterfaceView}"
+                                        HorizontalAlignment="Stretch"
+                                        VerticalAlignment="Stretch" />
+                                        <ContentControl
+                                        Margin="5"
+                                        Content="{Binding Path=PowerSupply}"
+                                        ContentTemplate="{StaticResource PowerSupplyView}"
+                                        HorizontalAlignment="Stretch"
+                                        VerticalAlignment="Stretch" />
+                                    </StackPanel>
+                                    <ContentControl
+                                    Margin="5"
+                                    Content="{Binding Path=EmergencyDisengageInterface}"
+                                    ContentTemplate="{StaticResource EmergencyDisengageInterfaceView}"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch" />
+                                    <ContentControl
+                                    Margin="5"
+                                    Content="{Binding Path=EngineInterface}"
+                                    ContentTemplate="{StaticResource EngineInterfaceView}"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </TabItem>
+                <TabItem Header="Micros">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Border Grid.Row="0" Margin="1" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                            <ContentControl Margin="4"
+                                        Content="{Binding Path=MainAMicroAndInterfaces}"
+                                        ContentTemplate="{StaticResource MicroAndInterfacesView}"
+                                        HorizontalAlignment="Stretch"
+                                        VerticalAlignment="Stretch" />
+                        </Border>
+                        <Border Grid.Row="1" Margin="1" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                            <ContentControl Margin="4"
+                                    Content="{Binding Path=MainBMicroAndInterfaces}"
+                                    ContentTemplate="{StaticResource MicroAndInterfacesView}"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch" />
+                        </Border>
+                    </Grid>
+                </TabItem>
+            </TabControl>
+        </Grid>
+    </DataTemplate>
+
+</ResourceDictionary>

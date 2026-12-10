@@ -1,0 +1,156 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\Platform\HJHAL\UnitTests\Dummies\MockHAL.mock.cpp" />
+    <ClCompile Include="Source\AutopilotFeedbackActuatorCurrent.cpp" />
+    <ClCompile Include="Source\AutopilotFeedbackActuatorFrequency.cpp" />
+    <ClCompile Include="Source\AutopilotFeedbackActuatorPWM.cpp" />
+    <ClCompile Include="Source\AutopilotFeedbackActuatorVoltage.cpp" />
+    <ClCompile Include="Source\AutopilotInputSensorAnalog.cpp" />
+    <ClCompile Include="Source\AutopilotInputSensorBangBang.cpp" />
+    <ClCompile Include="Source\AutopilotTransducerBuilder.cpp" />
+    <ClCompile Include="UnitTests\TestAutopilotFeedbackActuatorCurrent.cpp" />
+    <ClCompile Include="UnitTests\TestAutopilotFeedbackActuatorFrequency.cpp" />
+    <ClCompile Include="UnitTests\TestAutopilotFeedbackActuatorVoltage.cpp" />
+    <ClCompile Include="UnitTests\TestAutopilotFreedbackActuatorPWM.cpp" />
+    <ClCompile Include="UnitTests\TestAutopilotInputSensorAnalog.cpp" />
+    <ClCompile Include="UnitTests\TestAutopilotInputSensorBangBang.cpp" />
+    <ClCompile Include="UnitTests\TestAutopilotTransducerBuilder.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\Platform\HJHAL\Interface\HJHAL\Dummies\MockHAL.mock.h" />
+    <ClInclude Include="Source\AutopilotFeedbackActuator.h" />
+    <ClInclude Include="Source\AutopilotFeedbackActuatorCurrent.h" />
+    <ClInclude Include="Source\AutopilotFeedbackActuatorFrequency.h" />
+    <ClInclude Include="Source\AutopilotFeedbackActuatorPWM.h" />
+    <ClInclude Include="Source\AutopilotFeedbackActuatorVoltage.h" />
+    <ClInclude Include="Source\AutopilotInputSensor.h" />
+    <ClInclude Include="Source\AutopilotInputSensorAnalog.h" />
+    <ClInclude Include="Source\AutopilotInputSensorBangBang.h" />
+    <ClInclude Include="Source\AutopilotTransducerBuilder.h" />
+    <ClInclude Include="Source\Generated\HWMap.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Platform\HamRTime\HamRTime-Win32.vcxproj">
+      <Project>{6e702205-3923-46ff-a7c8-c4b12738424a}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\HJDataUtilities\HJDataUtilities-Win32.vcxproj">
+      <Project>{2406ad09-b627-467c-8ccd-366ca61c53af}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\HJTypes\HJTypes-Win32.vcxproj">
+      <Project>{bdf5f811-03e6-4015-b8d2-a8560c45d362}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\Common\Common-Win32.vcxproj">
+      <Project>{8f0da0c3-0978-4a32-beec-2317452bf3eb}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>15.0</VCProjectVersion>
+    <ProjectGuid>{8DB7CCF1-BCFF-4B26-87A1-8A4C88070258}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>SDUAPIUnitTest</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="..\..\Platform\GoogleTestFramework\Project-UnitTest-Debug.props" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="..\..\Platform\GoogleTestFramework\Project-UnitTest-Release.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <EnableClangTidyCodeAnalysis>true</EnableClangTidyCodeAnalysis>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <EnableClangTidyCodeAnalysis>true</EnableClangTidyCodeAnalysis>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile />
+      <PrecompiledHeaderOutputFile />
+      <AdditionalIncludeDirectories>..\Common\Interface;$(SolutionDir)Platform\HamRTime\Interface;$(SolutionDir)Platform\HJDataUtilities\Interface;$(SolutionDir)Platform\HJHAL\Interface;$(SolutionDir)Platform\HJTypes\Interface;$(SolutionDir)Platform\BaseProtocol\Interface;$(SolutionDir)Platform\AVX3Types\Interface;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalOptions>/w14062 /w15038 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+    </PostBuildEvent>
+    <PreBuildEvent>
+      <Command>
+      </Command>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PrecompiledHeaderFile />
+      <PrecompiledHeaderOutputFile />
+      <AdditionalIncludeDirectories>..\Common\Interface;$(SolutionDir)Platform\HamRTime\Interface;$(SolutionDir)Platform\HJDataUtilities\Interface;$(SolutionDir)Platform\HJHAL\Interface;$(SolutionDir)Platform\HJTypes\Interface;$(SolutionDir)Platform\BaseProtocol\Interface;$(SolutionDir)Platform\AVX3Types\Interface;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalOptions>/w14062 /w15038 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+    </Link>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+    </PostBuildEvent>
+    <PreBuildEvent>
+      <Command>
+      </Command>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

@@ -1,0 +1,965 @@
+<?xml version="1.0" encoding="utf-8"?>
+<dictionary xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+            xsi:schemaLocation="http://hamctl/svn/Software/Applications/BuildTools/CodeGeneration/trunk/Content/CodeGen/TypesGen/Schema/Types.xsd
+                                file:..\..\..\BuildTools\CodeGen\TypesGen\Schema\Types.xsd"
+            name="XCTypes" version="1" >
+    <!-- Enumerated Types -->
+    <enum name="Discrete" datatype="u2" default="Error">
+        <comment>
+            A discrete value. Discrete values are used to represent parameters that may
+            be in error or may not be installed, and to represent commands that may be omitted.
+        </comment>
+        <entry name="Off" comment="Disabled/Off/Passive"/>
+        <entry name="On" comment="Enabled/On/Active"/>
+        <entry name="Error" comment="Error indicator" valid="false"/>
+        <entry name="Not Fitted" comment="Not available or not installed" inrange="false"/>
+    </enum>
+
+    <enum name="Monitored Status" datatype="u2" default="OK">
+        <!-- Reserve Value 0b00 for future use, as 0b11 could be the result of a 1-fill.
+             Instead, use 0b11 to represent both OK and Not Fitted.
+             Take care to explicitly initialise to OK rather than {} in C++ or new() in C#,
+             as those will initialise to 0. -->
+        <entry name="Warning" value="1"/>
+        <entry name="Alarm" value="2" />
+        <entry name="OK" value="3" comment="May also represent Not Fitted"/>
+    </enum>
+
+    <enum name="Operational Status" datatype="u4" default="Invalid">
+        <entry name="Offline" value="0" />
+        <entry name="Pending Online" />
+        <entry name="Online" />
+        <entry name="Pending Offline" />
+        <entry name="Not Fitted" value="0xF" />
+        <entry name="Invalid" value="0xE" valid="false"/>
+    </enum>
+
+    <enum name="Genset Status" datatype="u4" default="Invalid">
+        <entry name="Offline" value="0" />
+        <entry name="Starting Diesel" />
+        <entry name="Online" />
+        <entry name="Stopping Diesel" />
+        <entry name="Ready To Start" />
+        <entry name="Tripped" />
+        <entry name="Ramping Down Diesel" />
+        <entry name="Starting Inverter" />
+        <entry name="Stopping Inverter" />
+        <entry name="Not Fitted" value="0xF" />
+        <entry name="Invalid" value="0xE" valid="false"/>
+    </enum>
+
+    <enum name="Electric Propulsion Status" datatype="u4" default="Invalid">
+        <entry name="Offline" value="0" />
+        <entry name="Pending Online" />
+        <entry name="Running" />
+        <entry name="Pending Offline" />
+        <entry name="Ready To Start" />
+        <entry name="Tripped" />
+        <entry name="Not Fitted" value="0xF" />
+        <entry name="Invalid" value="0xE" valid="false"/>
+    </enum>
+
+    <enum name="House Load Status" datatype="u4" default="Invalid">
+        <entry name="Offline" value="0" />
+        <entry name="Starting In Grid Mode" />
+        <entry name="Online In Grid Mode" />
+        <entry name="Stopping In Grid Mode" />
+        <entry name="Ready To Start" />
+        <entry name="Tripped" />
+        <entry name="Starting In Shore Mode" />
+        <entry name="Online In Shore Mode" />
+        <entry name="Stopping In Shore Mode" />
+        <entry name="Not Fitted" value="0xF" />
+        <entry name="Invalid" value="0xE" valid="false"/>
+    </enum>
+
+    <enum name="Battery String Group Status" datatype="u4" default="Invalid">
+        <entry name="Offline" value="0" />
+        <entry name="Converter Starting" />
+        <entry name="Online" />
+        <entry name="Converter Stopping" />
+        <entry name="Ready To Start" />
+        <entry name="Tripped" />
+        <entry name="ESS Starting" />
+        <entry name="ESS Stopping" />
+        <entry name="Ramping Down Current" />
+        <entry name="Standby" />
+        <entry name="Not Fitted" value="0xF" />
+        <entry name="Invalid" value="0xE" valid="false"/>
+    </enum>
+
+    <enum name="Function" datatype="u8" default="Invalid">
+        <comment>Function used in ISO11783 Names</comment>
+        <entry name="Station" value="200" comment="Non-XCI station" />
+        <entry name="Waterjet Controller" comment="Module controlling a waterjet" />
+        <entry name="Engine Controller" comment="Module controlling an engine" />
+        <entry name="External Control Interface" comment="External control interface" />
+        <entry name="JETanchor" comment="JETanchor control module" />
+        <entry name="Advanced Control Interface" comment="MECS ACI module" />
+        <entry name="Electrical System Interface" comment="Electrical system interface" />
+        <entry name="Electric Powertrain" comment="System controlling Electric Machines, Inverters, AC-Isolators and other Electric Propulsion functions" />
+        <entry name="High Voltage Power System" comment="System containing DC-Link and attached modules, such as Batteries, Shore Charging, etc"/>
+        <entry name="Electrical System Alarm Controller" comment="Reports and controls alarms relating to the Electrical System "/>
+        <entry name="Invalid" value="255" comment="Invalid value used internally by software" valid="false"/>
+    </enum>
+
+    <enum name="Transmission Gear" datatype="u4" default="Error">
+        <comment>
+            Represents the demanded gear and the current gear the transmission is
+            in.
+        </comment>
+        <entry name="Unknown" comment="The gear is temporarily unknown." inrange="false"/>
+        <entry name="Reverse" comment="The first or main reverse gear."/>
+        <entry name="Reverse 2" comment="The second reverse gear, if any."/>
+        <entry name="Neutral" comment="Transmission disengaged."/>
+        <entry name="Drive" comment="The first or main drive gear."/>
+        <entry name="Drive 2" comment="The second drive gear, if any."/>
+        <entry name="Error" comment="The transmission gear is invalid or inconsistent." valid="false"/>
+        <entry name="Not Fitted" comment="No transmission gearbox is fitted."  inrange="false"/>
+    </enum>
+    <enum name="Shift Detail" datatype="u8" default="Unknown">
+        <comment>Provides detail about the transmission interlocks currently present.</comment>
+        <entry name="Shifted" value="0" comment="The transmission is in the currently demanded position."/>
+        <entry name="OK" value="1" comment="The requested shift is OK. The transmission is currently shifting."/>
+        <entry name="No Gearbox" value="32" comment="The system has no transmission."/>
+        <entry name="Unknown Position" comment="The current transmission position is unknown."/>
+        <entry name="Inhibited" comment="The transmission has denied the change."/>
+        <entry name="Local Control" comment="The engine is currently under local control and does not allow transmission changes."/>
+        <entry name="Invalid Demands" comment="The current throttle demands are unknown and cannot be checked."/>
+        <entry name="Invalid Transition" comment="An invalid transition such as from drive to reverse has been requested."/>
+        <entry name="Throttle High" comment="The throttle demand is too high."/>
+        <entry name="Invalid Gear" comment="The requested gear is invalid."/>
+        <entry name="Not In Control" comment="The external controller is not in control and cannot change the gearbox."/>
+        <entry name="Not Zero" comment="The current reverse demand is not zero - not implemented in AVX."/>
+        <entry name="Local" comment="The XCI is in local control and does not allow transmission changes - not implemented in AVX."/>
+        <entry name="Forced Local" comment="The XCI is in local control and does not allow transmission changes - not implemented in AVX."/>
+        <entry name="Test" comment="The XCI is in test mode and does not allow transmission changes - not implemented in AVX."/>
+        <entry name="On DPI" comment="The waterjet is under DPI control and does not allow transmission changes."/>
+        <entry name="On ACP" comment="The waterjet is under ACP override control and does not allow transmission changes - not implemented in AVX."/>
+        <entry name="In Backup" comment="The waterjet is in backup mode and does not accept transmission changes from the remote system."/>
+        <entry name="Denied" value="63" comment="Shifting is not allowed for some other reason."/>
+        <entry name="Unknown" value="64" comment="The current reason is unknown."/>
+    </enum>
+    <enum name="Shaft Direction" datatype="u4" default="Error">
+        <comment>
+            Represents the direction of a shaft referenced to the waterjet. Coupled
+            with a shaft speed.
+        </comment>
+        <entry name="Unknown" comment="The sensor is not designed to detect shaft direction."/>
+        <entry name="Reverse" comment="The shaft is spinning in reverse. The waterjet is not developing thrust."/>
+        <entry name="Stopped" comment="The shaft is currently stopped. The corresponding shaft speed will be zero."/>
+        <entry name="Forward" comment="The shaft is spinning in the forward direction. The waterjet may be developing thrust."/>
+        <entry name="Error" comment="Reserved" valid="false"/>
+        <entry name="Not Fitted" comment="No sensor is fitted to this shaft." inrange="false"/>
+    </enum>
+    <enum name="Supply Source" datatype="u4" default="Unknown">
+        <comment>Represents the source of a power supply.</comment>
+        <entry name="Unknown" comment="The power source is unknown."/>
+        <entry name="A" comment="The source is the A or primary input to this module."/>
+        <entry name="B" comment="The source is the B or secondary input to this module."/>
+        <entry name="Feed" comment="The source is from an internal feed derived from A and/or B."/>
+        <entry name="Reserved 1" comment="Reserved for future use."/>
+        <entry name="Reserved 2" comment="Reserved for future use."/>
+    </enum>
+    <enum name="Transfer Detail" datatype="u8" default="Unknown">
+        <comment>
+            Provides further detail about the transfer state over and above
+            the `Transfer OK` field.
+        </comment>
+        <entry name="In Control" comment="The gateway is currently in control" />
+        <entry name="Matched" value="16" comment="The external controller demands match those of the currently in control module. The external controller may take control." />
+        <entry name="At Zero Speed" comment="The external controller demands are for zero speed. The external controller may take control." />
+        <entry name="Matched Heading And Velocity" comment="The external controller demands for heading and velocity match those of the vessel. The external controller may take control." />
+        <entry name="Prohibited" value="32" comment="The external controller is not allowed to take control under any circumstances. External control may be configured off." />
+        <entry name="Currently Changing" comment="Control is currently changing from one module to another. Try again in 1 s." />
+        <entry name="Currently In Conflict" comment="More than one module claims to be in control. Wait 1 s for the problem to correct." />
+        <entry name="Invalid Demands" comment="Transfer cannot occur because one or more of the external demands is missing, in error, or otherwise invalid" />
+        <entry name="In Backup" comment="The system is in backup. Exit backup before taking control" />
+        <entry name="Other Is Locked" comment="The in control module is currently locked. Unlock it before transferring" />
+        <entry name="Incorrect Demands" comment="The current demands are not at zero speed, do not match the in control station, or are in some other way inappropriate for transfer." />
+        <entry name="Reverse Non-Zero" comment="The reverse demand is not at zero speed." />
+        <entry name="Throttle High" comment="The throttle demand is too high for transfer." />
+        <entry name="Alarm Present" comment="There is an alarm present blocking transfer." />
+        <entry name="Denied" value="63" comment="Transfer is not allowed for some other reason" />
+        <entry name="Unknown" value="64" comment="The current transfer state is unknown. Wait 1 s." />
+    </enum>
+
+    <enum name="Alarm Severity" datatype="u4" default="0">
+        <comment>The severity of an alarm.</comment>
+        <!-- PENDING: NCF: these descriptions are implementation specific, they should be describing what the difference is between the alarm levels -->
+        <entry name="Excursion" value="2" comment="Internal alarm. Represents an early warning of a condition that may later be promoted to a audible alarm." />
+        <entry name="Caution" value="5" comment="Shown but not sounded" />
+        <entry name="Warning" value="8" comment="Shown and sounds for a short time" />
+        <entry name="Alarm" value="11" comment="Shows and keeps sounding" />
+    </enum>
+
+    <enum name="Advanced Control Mode" datatype="u8" default="Unknown">
+        <comment>
+            Provides detail on the Advanced Control mode.
+        </comment>
+        <entry name="Not In Control" value="1" comment="The Advanced Controls are not in control." />
+        <entry name="Velocity Mode" value="2" comment="The Advanced Controls are controlling in velocity mode." />
+        <entry name="Station Keeping" value="4" comment="The Advanced Controls are controlling in station keeping mode." />
+        <entry name="Virtual Anchor" value="5" comment="The Advanced Controls are controlling in virtual anchor mode." />
+        <entry name="Vessel Heading And Velocity" value="14" comment="The Advanced Controls are controlling in vessel heading and velocity mode." />
+        <entry name="Vessel Thrust Limbo" value="17" comment="The Advanced Controls are controlling in a zero thrust mode due to a limbo state on controller." />
+        <entry name="Unknown" value="255" comment="The Advanced Controls mode is unknown." inrange="false"/>
+    </enum>
+    <enum name="Sensor Status" datatype="u8" default="None">
+        <comment>
+            Provides detail on the Advanced Control sensors. This is a binary word which can contain any of the following bits.
+        </comment>
+        <entry name="None" value="0" comment="No flags set." />
+        <entry name="Sensor Fault" value="1" comment="The Advanced Control has a sensor fault. It is not possible to control the vessel with JETanchor if a sensor fault has occurred. See the User Guide for the Control System for a full list of possible causes for the sensor fault." />
+        <entry name="Sensor Degraded" value="2" comment="The Advanced Control sensor(s) have been degraded. JETanchor is available, but the system's performance is degraded due to low quality or erratic GPS or IMU data. See the User Guide for the Control System for a full list of causes for the sensor degraded." />
+        <entry name="Sensor Acquiring Lock" value="4" comment="The Advanced Control sensor(s) are still trying to acquire lock." />
+    </enum>
+    <enum name="Control Status" datatype="u8" default="None">
+        <comment>
+            Provides detail on the Advanced Control. This is a binary word which can contain any of the following bits.
+        </comment>
+        <entry name="None" value="0" comment="No flags set." />
+        <entry name="Can't Hold Warning" value="1" comment="JETanchor is having difficulty holding the vessel within the alarm radius (heading, position or too much effort). See the User Guide for the Control System for a full explanation." />
+        <entry name="Can't Hold Alarm" value="2" comment="JETanchor cannot hold the vessel within the alarm radius (heading, position or too much effort). See the User Guide for the Control System for a full explanation. Interrogate the alarm system for more information on the axis that cannot hold." />
+        <entry name="Control Fault" value="8" comment="The Advanced Control has a control fault. The possible causes are: Missing module; System in backup; OR System in shutdown." />
+    </enum>
+    <enum name="Advanced Control Detail" datatype="u8" default="Unknown">
+        <comment>
+            Provides further detail about the Advanced Control availability
+            over above the `Advanced Control OK` field.
+        </comment>
+        <entry name="Advanced Control OK" value="0" comment="The system is available for Advanced Control." />
+        <entry name="Insufficient Propulsion-Lines Available" value="1" comment="A minimum of two operational Propulsion-Lines are required for Advanced Control." />
+        <entry name="Control Fault" value="2" comment="The system is in a state that prevents Advanced Control." />
+        <entry name="Sensor Fault" value="3" comment="The sensor data is incomplete or faulted." />
+        <entry name="DPI Active" value="4" comment="The system is already under DPI control." />
+        <entry name="API Active" value="5" comment="The system is already under autopilot control." />
+        <entry name="Denied" value="254" comment="Advanced Control is not allowed for some other reason" />
+        <entry name="Unknown" value="255" comment="The Advanced Control Detail is unknown." inrange="false"/>
+    </enum>
+    <enum name="Electric Machine Mode" datatype="u3" default="Unknown">
+        <comment>
+            Electric Machine operating mode.
+        </comment>
+        <entry name="Unknown" comment="The electric machine operating mode is unknown"/>
+        <entry name="Off" comment="The electric machine is off"/>
+        <entry name="RPM" comment="The electric machine is in RPM (PTI) mode"/>
+        <entry name="Power" comment="The electric machine is in Power (PTO) mode"/>
+        <entry name="Not Fitted" value="7" comment="An electric machine is not installed"/>
+    </enum>
+    <enum name="Electrical System Fault Flag ID" datatype="u6" default="Count">
+        <comment>
+            Indicates what faults are currently present in the electrical system.
+        </comment>
+        <entry name="Electric Control System Fault"/>
+        <entry name="Battery Converter Fault"/>
+        <entry name="Battery Converter Communications"/>
+        <entry name="Battery Converter Emergency Stop"/>
+        <entry name="Battery Converter Local Control"/>
+        <entry name="Battery Converter High Current"/>
+        <entry name="Battery Converter High Voltage"/>
+        <entry name="Battery Converter High Temperature Warning"/>
+        <entry name="Battery Converter High Temperature"/>
+        <entry name="Battery Converter Cooling"/>
+        <entry name="Battery Fault"/>
+        <entry name="Battery Control System Fault"/>
+        <entry name="Battery Communication"/>
+        <entry name="Battery Local Control"/>
+        <entry name="Battery Emergency Stop"/>
+        <entry name="Battery Interlocked"/>
+        <entry name="Battery High Current Warning"/>
+        <entry name="Battery High Current"/>
+        <entry name="Battery Low Voltage"/>
+        <entry name="Battery High Voltage"/>
+        <entry name="Battery High Temperature Warning"/>
+        <entry name="Battery High Temperature"/>
+        <entry name="Battery Low Temperature"/>
+        <entry name="Battery Cooling"/>
+        <entry name="Battery Fire Detection Fault"/>
+        <entry name="Battery Fire Detected"/>
+        <entry name="Battery Gas Detection Fault"/>
+        <entry name="Battery Gas Detected"/>
+        <entry name="Battery Room Door Open"/>
+        <entry name="Battery Low State Of Charge"/>
+        <entry name="Bus Fault"/>
+        <entry name="Bus High Voltage"/>
+        <entry name="Bus Low Voltage"/>
+        <entry name="Count" valid="false"/>
+    </enum>
+    <enum name="Electric Propulsion Fault Flag ID" datatype="u6" default="Count">
+        <comment>
+            Indicates what faults are currently present in an electric propulsion-line (electric machine and propulsion inverter).
+        </comment>
+        <entry name="Electric Propulsion Cooling"/>
+        <entry name="Propulsion Inverter Fault"/>
+        <entry name="Propulsion Inverter Communications"/>
+        <entry name="Propulsion Inverter Emergency Stop"/>
+        <entry name="Propulsion Inverter Local Control"/>
+        <entry name="Propulsion Inverter High Current"/>
+        <entry name="Propulsion Inverter High Voltage"/>
+        <entry name="Propulsion Inverter Low Input Voltage"/>
+        <entry name="Propulsion Inverter Power Limit"/>
+        <entry name="Propulsion Inverter High Temperature Warning"/>
+        <entry name="Propulsion Inverter High Temperature"/>
+        <entry name="Electric Machine Fault"/>
+        <entry name="Electric Machine Temperature Warning"/>
+        <entry name="Electric Machine Temperature"/>
+        <entry name="Electric Machine AC Isolator Open"/>
+        <entry name="Count" valid="false"/>
+    </enum>
+    <enum name="Energy Storage System Status" datatype="u4" default="Unknown">
+        <comment>
+            Charge / discharge status for an energy storage or battery system.
+        </comment>
+        <entry name="Unknown" comment="The energy storage system status is unknown" valid="false"/>
+        <entry name="Disconnected" comment="The energy storage system is not connected to the system"/>
+        <entry name="Discharging" comment="The energy storage system is discharging"/>
+        <entry name="Vessel Charging" comment="The energy storage system is charging from a vessel based power supply"/>
+        <entry name="Shore Charging" comment="The energy storage system is charging from a shore based power supply"/>
+        <entry name="Not Fitted" value="0xF" comment="An energy storage system is not installed"/>
+    </enum>
+    <enum name="Vessel Power Mode" datatype="u4" default="Invalid">
+        <comment>
+            The vessel's overall power mode. This is intended to cover modes for all vessel types: Parallel, Series,
+            Electric-only, and ICE-only.
+        </comment>
+        <entry name="Diesel" />
+        <entry name="Electric" />
+        <entry name="Generation" />
+        <entry name="Boost" />
+        <entry name="Automatic" />
+        <entry name="Hybrid Genset Nominal" />
+        <entry name="Hybrid Genset Maximum" />
+        <entry name="Failsafe" value="0xE" />
+        <entry name="Invalid" value="0xF" valid="false" />
+    </enum>
+    <enum name="Propulsion-Line Power Mode" datatype="u4" default="Error">
+        <comment>
+            The power mode of an individual propulsion line. Engaging modes indicate a transition is in progress.
+        </comment>
+        <entry name="Diesel" />
+        <entry name="Electric" />
+        <entry name="Generation" />
+        <entry name="Boost" />
+        <entry name="Engaging Diesel" />
+        <entry name="Engaging Electric" />
+        <entry name="Engaging Generation" />
+        <entry name="Engaging Boost" />
+        <entry name="Engaging Failsafe" value="0xD" />
+        <entry name="Failsafe" value="0xE" />
+        <entry name="Error" value="0xF" />
+    </enum>
+    <enum name="Shore Charging Plug State" datatype="u3" default="Invalid">
+        <comment>
+            The plug state of a shore charging inlet, also includes the plug's lock state.
+        </comment>
+        <entry name="Plug Not Connected" />
+        <entry name="Plug Connected" />
+        <entry name="Plug Connected And Lock In Progress" >
+            <description>
+                Set whenever the plug is connected and lock movement is detected, or it is unclear
+                whether the lock is moving or not. This could be either locking or unlocking.
+            </description>
+        </entry>
+        <entry name="Plug Connected And Locked" />
+        <entry name="Invalid" value="0x7" valid="false" />
+    </enum>
+    <enum name="Shore Charging Faults Flag ID" datatype="u4" default="Count">
+        <comment>
+            Indicates the fault state of a shore charging inlet.
+        </comment>
+        <entry name="Plug Fault"/>
+        <entry name="Lock Fault"/>
+        <entry name="EVSE Fault"/>
+        <entry name="Count" valid="false"/>
+    </enum>
+    <enum name="Shore Charging Charge State" datatype="u4" default="Invalid">
+        <comment>
+            The charging state of a shore charging inlet.
+        </comment>
+        <entry name="Idle">
+            <description>
+                Either Vessel is not ready to connect plug and there is no fault or
+                the plug is removed and there is no fault.
+            </description>
+        </entry>
+        <entry name="Signal To Connect Plug">
+            <description>
+                The permission to charge is given, but the the plug is not yet connected.
+            </description>
+        </entry>
+        <entry name="Connected With Permission To Charge">
+            <description>
+                Plug is connected and permission to charge is given. Initiating charging sequence.
+                The plug is in the process of locking.
+            </description>
+        </entry>
+        <entry name="Connected Awaiting Permission To Charge" >
+            <description>
+                Plug is connected, unlocked, and permission to charge has not been given.
+                Charging has not occurred since the plug was connected.
+            </description>
+        </entry>
+        <entry name="Locked And Start Charging">
+            <description>
+               Plug is locked and Charging sequence begins.
+            </description>
+        </entry>
+        <entry name="Locked And Charging" />
+        <entry name="Locked And Charging Complete" >
+            <description>
+                Charging has completed as the battery is full.
+                The charge stop sequence is in progress.
+                The plug will either be locked or in the process of unlocking.
+            </description>
+        </entry>
+        <entry name="Locked And Stop Charging">
+            <description>
+                Charging has stopped because of a fault or charging permission was revoked.
+                The charge stop sequence is in progress.
+                The plug will either be locked or in the process of unlocking.
+            </description>
+        </entry>
+        <entry name="Signal To Remove Plug And Charging Complete">
+            <description>
+                Plug is connected and unlocked. Charging has completed.
+            </description>
+        </entry>
+        <entry name="Signal To Remove Plug And Charging Stopped">
+            <description>
+                Plug is connected and unlocked. Charging has stopped due to permission being revoked or a fault.
+            </description>
+        </entry>
+        <entry name="Charging Fault" />
+        <entry name="Invalid" value="0xF" valid="false" />
+    </enum>
+    <enum name="Electric Converter Function" datatype="u4" default="Error">
+        <comment>
+            Indicates the subsystem that the battery converter is attached to. As multiple subsystems can be
+            attached to each high voltage power system, the Subsystem field on the Electric Converter Parameter Group
+            should be used to identify the subsystem instance.
+        </comment>
+        <entry name="Propulsion" />
+        <entry name="Battery" />
+        <entry name="Genset" />
+        <entry name="House" />
+        <entry name="Error" value="0xF" valid="false"/>
+    </enum>
+    <enum name="Battery Charge Level" datatype="u4" default="Invalid" >
+        <comment>
+            Discrete battery charge levels, each correspond to a battery State of Charge range.
+        </comment>
+        <entry name="High" />
+        <entry name="Medium" />
+        <entry name="Low" />
+        <entry name="Invalid" value="0xF" />
+    </enum>
+    <enum name="Shaft Brake Status" datatype="u3" default="Not Fitted">
+        <comment>
+            Indicates the status of a propulsion-line's shaft brake.
+        </comment>
+        <entry name="Active" />
+        <entry name="Inhibited" />
+        <entry name="Failed" />
+        <entry name="Inactive" />
+        <entry name="Error" value="0x6" />
+        <entry name="Not Fitted" value="0x7" />
+    </enum>
+
+    <enum name="Electrical System Start/Stop Status" datatype="u4" default="Not Fitted">
+        <!-- Note: Values match an equivalent enum in AVX3Types -->
+        <entry name="None" value="0"/>
+        <entry name="Switchboard Start: Initiated"/>
+        <entry name="Genset Start: Initiated"/>
+        <entry name="Genset Start: Genset Warming Up"/>
+        <entry name="Genset Start: Genset Ready To Load"/>
+        <entry name="Genset Start: Genset Online"/>
+        <entry name="Genset Start: Hotel Starting"/>
+        <entry name="Genset Start: Hotel Online"/>
+        <entry name="Stop In Progress"/>
+        <entry name="Switchboard Start: Batteries Online"/>
+        <entry name="Switchboard Start: Hotel Starting"/>
+        <entry name="Switchboard Start: Hotel Online"/>
+        <entry name="Error" value="0xE" valid="false" />
+        <entry name="Not Fitted" value="0xF"/>
+    </enum>
+
+    <enum name="Electrical System Power Mode" datatype="u4" default="Invalid">
+        <comment>
+            Indicates the power source currently providing energy to an electrical system. Also indicates the mode that
+            the source is operating in, e.g, an electrical system sourced by gensets can be in "Nominal" or "Maximum"
+            mode, which determines the amount of power provided by the gensets.
+        </comment>
+        <entry name="Off"/>
+        <entry name="Electric"/>
+        <entry name="Genset Nominal"/>
+        <entry name="Genset Maximum"/>
+        <entry name="Diesel Electric"/>
+        <entry name="Engaging Off"/>
+        <entry name="Engaging Electric"/>
+        <entry name="Engaging Genset Nominal"/>
+        <entry name="Engaging Genset Maximum"/>
+        <entry name="Engaging Diesel Electric"/>
+        <entry name="Invalid" value="0xE" valid="false"/>
+        <entry name="Not Fitted" value="0xF"/>
+    </enum>
+
+    <enum name="Breaker State" datatype="u3" default="Not Fitted">
+        <comment>
+            Indicates the state of circuit breaker.
+        </comment>
+        <entry name="Open" value="0"/>
+        <entry name="Closed"/>
+        <entry name="Tripped"/>
+        <entry name="Error" value="0x6" valid="false"/>
+        <entry name="Not Fitted" value="0x7"/>
+    </enum>
+
+    <!-- Numeric Types -->
+
+    <type name="Address" datatype="u8" range="0 to 247" resolution="1" default="Null">
+        <!-- Addresses have been chosen to not clash too much with (but not necessarily follow) ISOBUS:
+             https://www.isobus.net/isobus/sourceAddress/index (Industry Group: Marine) -->
+        <entry name="First" value="0"/>
+        <!-- 208..=227 are reserved for future assignment by SAE, here used for our own preassigned addresses -->
+        <entry name="XCI 1" value="208"/>
+        <entry name="XCI 2" value="209"/>
+        <entry name="Station 1" value="210"/>
+        <entry name="Station 2" value="211"/>
+        <entry name="Waterjet 1" value="212"/>
+        <entry name="Waterjet 2" value="213"/>
+        <entry name="Engine 1" value="214"/>
+        <entry name="Engine 2" value="215"/>
+        <entry name="Advanced Controller 1" value="217"/>
+        <entry name="Station 3" value="220"/>
+        <entry name="Station 4" value="221"/>
+        <entry name="Station 5" value="222"/>
+        <entry name="Station 6" value="223"/>
+        <entry name="Waterjet 3" value="224"/>
+        <entry name="Waterjet 4" value="225"/>
+        <entry name="Waterjet 5" value="226"/>
+        <entry name="Waterjet 6" value="227"/>
+        <!-- 228 onwards are defined by ISOBUS but we clobber those, with the exception of Engine as we know
+             that at least one system has an XCIU on the same bus as Engines.
+             Do note that our Engines below are NOT mapped to the ISOBUS Engines:-->
+        <entry name="Engine 3" value="228"/>
+        <entry name="Engine 4" value="229"/>
+        <entry name="Engine 5" value="230"/>
+        <entry name="Engine 6" value="231"/>
+        <entry name="Electrical System Interface 1" value="232"/>
+        <entry name="Electrical System Interface 2" value="233"/>
+        <entry name="Electric Powertrain 1" value="234"/>
+        <entry name="Electric Powertrain 2" value="235"/>
+        <entry name="High Voltage Power System 1" value="236"/>
+        <!-- A gap has been left for 237: ISOBUS Engine Display System.
+             Future work may clobber this but we have (just) avoided needing to do that this time around.
+             Note that 236: ISOBUS Engine Protection System _has_ been clobbered. -->
+        <entry name="Electrical System Alarm Controller" value="238"/>
+        <!-- A gap has been left for 239.. =241: ISOBUS Engine 3/4/5 -->
+        <entry name="Electric Powertrain 3" value="242"/>
+        <entry name="Electric Powertrain 4" value="243"/>
+        <entry name="Electric Powertrain 5" value="244"/>
+        <entry name="Electric Powertrain 6" value="245"/>
+        <entry name="High Voltage Power System 2" value="246"/>
+        <entry name="Last Assigned" value="247"/>
+        <entry name="Reserved" value="248"/>
+        <entry name="Off Board Diagnostic Tool 1" value="249"/>
+        <entry name="Off Board Diagnostic Tool 2" value="250"/>
+        <entry name="Off Board Data Logger" value="251"/>
+        <entry name="Experimental" value="252"/>
+        <entry name="OEM" value="253"/>
+        <entry name="Null" value="254" comment="May be used by modules that have not yet acquired an address."/>
+        <entry name="Global" value="255" comment="The global broadcast address."/>
+    </type>
+    <type name="Percentage" datatype="u16" resolution="0.004" units="%" range="0 to +50000" offset="-100.0" default="Error" >
+        <comment>Represents the percentage of an attribute.</comment>
+        <entry name="Not Fitted" value="0xFFFF"/>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+    </type>
+    <type name="Percentage, Shortish" datatype="u10" resolution="0.2" units="%" range="0 to 1000" offset="-100.0" default="Error">
+        <comment>Represents the percentage (10 bit) of an attribute.</comment>
+        <entry name="Not Fitted" value="0x3FF"/>
+        <entry name="Error" value="0x3FE" valid="false"/>
+    </type>
+    <type name="Percentage, Single Sided" datatype="u16" range="0 to 50000" resolution="0.002" units="%" default="Error">
+        <comment>Represents the percentage (single sided) of an attribute.</comment>
+        <entry name="Not Fitted" value="0xFFFF"/>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+    </type>
+    <type name="Percentage, Short" datatype="u8" range="0 to 250" resolution="1" units="%" default="Error">
+        <entry name="Not Fitted" value="0xFF"/>
+        <entry name="Error" value="0xFE" valid="false"/>
+    </type>
+    <type name="Temperature" datatype="u8" range="0 to 250" resolution="1" units="C" offset="-40.0" default="Error">
+        <comment>Temperature with range -40 to 210</comment>
+        <entry name="Error" value="0xFE" valid="false"/>
+        <entry name="Not Fitted" value="0xFF"/>
+    </type>
+    <type name="Temperature, Fine" datatype="u16" range="0 to 25000" resolution="0.01" units="C" offset="-40.00" default="Error">
+        <comment>High resolution temperature with range -40.00 to 210.00°C</comment>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+        <entry name="Not Fitted" value="0xFFFF"/>
+    </type>
+    <type name="Pressure" datatype="u8" range="0 to 250" resolution="100" units="kPa" default="Error">
+        <comment>An absolute pressure.</comment>
+        <entry name="Error" value="0xFE" valid="false"/>
+        <entry name="Not Fitted" value="0xFF"/>
+    </type>
+    <type name="RPM" datatype="u16" range="0 to 64255" resolution="0.125" units="RPM" default="Error">
+        <comment>Rotational velocity in revolutions per minute. Ranges from 0 to 8031.875</comment>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+        <entry name="Not Fitted" value="0xFFFF"/>
+    </type>
+    <type name="RPM, Bipolar" datatype="u16" range="0 to 64256" resolution="0.25" units="RPM" offset="-8032" default="Error">
+        <comment>Rotational velocity in revolutions per minute. Ranges from -8032 to 8032</comment>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+        <entry name="Not Fitted" value="0xFFFF"/>
+    </type>
+    <type name="Voltage" datatype="u16" range="0 to 64255" resolution="0.05" units="V" default="Error">
+        <comment>DC voltage. Ranges from 0 to 3212.75 V with 50 mV resolution.</comment>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+        <entry name="Not Fitted" value="0xFFFF"/>
+    </type>
+    <type name="Voltage, Low" datatype="u16" range="0 to 64255" resolution="0.005" units="V" default="Error">
+        <comment>DC voltage. Ranges from 0 to 321.275 V with 5 mV resolution.</comment>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+        <entry name="Not Fitted" value="0xFFFF"/>
+    </type>
+    <type name="Voltage, Shortish" datatype="u12" range="0 to 4090" resolution="1" units="V" safe="true" default="Error">
+        <comment>DC voltage. Ranges from 0 to 4090 V with 1V resolution.</comment>
+        <entry name="Error" value="0xFFE" valid="false"/>
+        <entry name="Not Fitted" value="0xFFF"/>
+    </type>
+    <type name="Current, Bipolar" datatype="i16" range="-32500 to 32500" resolution="0.001" units="A" safe="true" default="Error">
+        <comment>Current from -32.5 A to 32.5 A with 1 mA resolution.</comment>
+        <entry name="Error" value="0x7FFE"  valid="false"/>
+        <entry name="Not Fitted" value="0x7FFF" />
+    </type>
+    <type name="Current, Bipolar, Ultra High" datatype="i16" range="-32500 to +32500" resolution="1" units="A" safe="true" default="Error">
+        <comment>
+            Current from -32500 to +32500 Amp (+/-32.5kA) with single-Amp resolution.
+            This is designed for high power applications like Electric charging.
+        </comment>
+        <entry name="Error" value="0x7FFE"  valid="false"/>
+        <entry name="Not Fitted" value="0x7FFF" />
+    </type>
+    <type name="Current, Bipolar, Very High, Shortish" datatype="i14" range="-8184 to +8184" resolution="1" units="A" safe="true" default="Error">
+        <comment>
+            Current from -8184 to +8184 Amp (+/-8.184kA) with single-Amp resolution.
+            This is designed for high power applications like Electric charging.
+        </comment>
+        <entry name="Error" value="0x1FFE"  valid="false"/>
+        <entry name="Not Fitted" value="0x1FFF" />
+    </type>
+    <type name="Frequency, Short" datatype="u8" range="0 to 250" resolution="1" units="Hz" safe="true" default="Error">
+        <entry name="Error" value="0xFE" valid="false"/>
+        <entry name="Not Fitted" value="0xFF" />
+    </type>
+    <type name="Velocity" datatype="u16" resolution="1" units="mm/second" range="0 to 65534" offset="-32767" default="Error">
+        <comment>Velocity. The number is signed and if value is unknown then the value will be set to 32768.</comment>
+        <entry name="Unknown" value="65535" valid="false"/>
+        <entry name="Error" value="65535" valid="false" comment="Not used - only here for alignment with standard HJ and AVX Types." />
+    </type>
+    <type name="Heading" datatype="u16" resolution="0.01" units="degrees" range="0 to 35999" offset="0" default="Error">
+        <comment>Heading.</comment>
+        <entry name="Unknown" value="65535" valid="false"/>
+        <entry name="Error" value="65535" valid="false" comment="Not used - only here for alignment with standard HJ and AVX Types." />
+    </type>
+    <type name="Rate Of Turn" datatype="u16" resolution="0.00190985" units="deg/s" range="0 to 65534" offset="-62.58005" default="Error">
+        <!-- See: "\\hamtech\Tech_Common\Engineering Changes and Tasks\Task03288 bA Advanced Controls\DOCUMENTS\JACM XCI integration (version 0.6).pdf"
+             Section 2.5.15 Rate of Turn (520295) : Resolution = "0.00190985" with offset="-62.58005" -->
+        <comment>
+            Rate of turn in degrees per second.
+            The number is signed and if the rate of turn exceeds full scale then the value will saturate to +/-62.58005.
+        </comment>
+        <entry name="Unknown" value="65535" valid="false"/>
+        <entry name="Error" value="65535" valid="false" comment="Not used - only here for alignment with standard HJ and AVX Types." />
+    </type>
+    <type name="Maximum Rate Of Turn" datatype="u8" resolution="0.25" units="deg/s" range="1 to 254" offset="0" default="Error">
+        <comment>
+            Maximum Rate Of Turn in degrees per second.
+            The Maximum Rate Of Turn is limited between 0.25 deg/s and 63.5 deg/s. To have a Maximum Rate of Turn outside these limits use the value Unlimited.
+        </comment>
+        <entry name="Unlimited" value="0" comment="No maximum rate of turn will be applied. The rate of turn will be unlimited" />
+        <entry name="Error" value="255" valid="false" comment="No maximum rate of turn will be applied. The rate of turn will be unlimited" />
+    </type>
+    <type name="Maximum Acceleration" datatype="u8" resolution="0.05" units="m/s2" range="5 to 250" offset="0" default="Error">
+        <comment>
+            Maximum Acceleration in m/s2. The Maximum Acceleration applies to both acceleration and deceleration of the vessel.
+            The Maximum Acceleration is limited between 0.25 m/s2 and 12.5 m/s2. To have a Maximum Acceleration outside these limits use the value Unlimited.
+            12.5 m/s2 gives a 0-100 kph time of 2.22 s. A Bugatti Veyron does this in 2.5 s.
+        </comment>
+        <entry name="Unlimited" value="0" comment="No maximum acceleration will be applied. The acceleration will be unlimited" />
+        <entry name="Error" value="255" valid="false" comment="No maximum acceleration will be applied. The acceleration will be unlimited" />
+    </type>
+    <type name="Latitude Degrees" datatype="u8" resolution="1" units="degrees" range="0 to 180" offset="-90" default="Error">
+        <comment>Latitude degrees.</comment>
+        <entry name="Unknown" value="255" valid="false"/>
+        <entry name="Error" value="255" valid="false" comment="Not used - only here for alignment with standard HJ and AVX Types." />
+    </type>
+    <type name="Longitude Degrees" datatype="u16" resolution="1" units="degrees" range="0 to 360" offset="-180" default="Error">
+        <comment>Longitude degrees.</comment>
+        <entry name="Unknown" value="65535" valid="false"/>
+        <entry name="Error" value="65535" valid="false" comment="Not used - only here for alignment with standard HJ and AVX Types." />
+    </type>
+    <type name="Fraction Of A Degree" datatype="u32" resolution="1/2147483645" units="degrees" range="0 to 4294967290" offset="-1.0" default="Error">
+        <!-- See: "\\hamtech\Tech_Common\Engineering Changes and Tasks\Task03288 bA Advanced Controls\DOCUMENTS\JACM XCI integration (version 0.6).pdf"
+             Section 2.5.18 Fraction of a Degree (520298) : Resolution = ( 1 / 2'147'483'645 ) => "0.000000000465661288" with offset="-1.0"
+             Actually the doc says offset="0" - but that doesn't fit with the rest of the document OR with the actual blueARROW implementation.
+             For this equation to work:
+                Latitude = (Latitude degrees) + (Latitude Fraction / 2147483645)
+             "Latitude Fraction" MUST be a bipolar type - or else -ve Latitude values would be really hard to get right... -->
+        <comment>Fraction term for both latitude and longitude.</comment>
+        <entry name="Error" value="0xFFFFFFFF" valid="false" comment="Not used - only here for alignment with standard HJ and AVX Types." />
+    </type>
+    <!-- PENDING:(WLF): Use these instead of "Latitude/Longitude Degrees" + "Fraction Of A Degree" ??? -->
+    <type name="Latitude" datatype="u32" resolution="0.0000001" units="degrees" range="0 to 4211008122" offset="-210.0" default="Error">
+        <comment>Latitude in standard J1939 format. From -210.0 deg (SOUTH) to 211.1008122 deg (NORTH).</comment>
+        <entry name="Unknown" value="0xFFFFFFFF" valid="false"/>
+        <entry name="Error" value="0xFFFFFFFF" valid="false" comment="Not used - only here for alignment with standard HJ and AVX Types." />
+    </type>
+    <type name="Longitude" datatype="u32" resolution="0.0000001" units="degrees" range="0 to 4211008122" offset="-210.0" default="Error">
+        <comment>Longitude in standard J1939 format. From -210.0 deg (WEST) to 211.1008122 deg (EAST).</comment>
+        <entry name="Unknown" value="0xFFFFFFFF" valid="false"/>
+        <entry name="Error" value="0xFFFFFFFF" valid="false" comment="Not used - only here for alignment with standard HJ and AVX Types." />
+    </type>
+    <type name="Satellites" datatype="u8" resolution="1" units="satellites" range="0 to 250" offset="0"  default="Error">
+        <comment>Number of satellites.</comment>
+        <entry name="Unknown" value="255" valid="false"/>
+        <entry name="Error" value="255" valid="false" comment="Not used - only here for alignment with standard HJ and AVX Types." />
+    </type>
+    <type name="HDOP" datatype="u8" resolution="0.1" units="Scalar" range="0 to 250" offset="0" default="Error">
+        <comment>Horizontal dilution of precision.</comment>
+        <entry name="Unknown" value="255" valid="false"/>
+        <entry name="Error" value="255" valid="false" comment="Not used - only here for alignment with standard HJ and AVX Types." />
+    </type>
+
+    <type name="Error, Distance" datatype="u16" range="0 to 65534" resolution="1" units="mm" offset="-32767" default="Error">
+        <comment>Represents the Advanced Control loop controller error for Surge and Sway (in mm): -32.767 - +32.767 m.
+                 NOTE: Known as 'Error' in bA / MECS - renamed in AVX to avoid a name clash.</comment>
+        <entry name="Unknown" value="65535" valid="false"/>
+        <entry name="Error" value="65535" valid="false" comment="Not used - only here for alignment with standard HJ and AVX Types." />
+        <entry name="Not Fitted" value="65535" valid="false" comment="Not used - only here for alignment with standard HJ and AVX Types." />
+    </type>
+    <type name="Error, Angular" datatype="u16" range="0 to 65534" resolution="0.1" units="mrad" offset="-3276.7" default="Error">
+        <comment>Represents the Advanced Control loop controller error for Yaw (in 0.1 mrad): -3.2767 - +3.2767 rad.
+                 NOTE: Known as 'Error' in bA / MECS - renamed in AVX to avoid a name clash.</comment>
+        <entry name="Unknown" value="65535" valid="false"/>
+        <entry name="Error" value="65535" valid="false" comment="Not used - only here for alignment with standard HJ and AVX Types." />
+        <entry name="Not Fitted" value="65535" valid="false" comment="Not used - only here for alignment with standard HJ and AVX Types." />
+    </type>
+
+    <type name="Alarm Code" datatype="u16" resolution="1" range="0 to 64255" default="0">
+        <comment>The unique code of an alarm.
+            This code is globally unique. Any module that sends an alarm of this code has the same type of internal fault.
+        </comment>
+    </type>
+    <type name="Alarm Subcode" datatype="u16" resolution="1" range="0 to 64255" units="None" default="0">
+        <comment>The alarm code specific sub code. Provides detail about the fault or alarm.</comment>
+    </type>
+    <type name="Alarm Origin" datatype="u8" range="0 to 251" default="Not Applicable">
+        <comment>The original source of this alarm.
+            In some situations a module may report a fault that originates from a different module. The alarm generating module may use this
+            field to distinguish between multiple original modules.
+            Note that this field may not correspond to a J1939 address.
+        </comment>
+        <entry name="Not Applicable" value="255" comment="May be used to indicate that this alarm originates from the source module" />
+    </type>
+
+    <type name="Error Code" datatype="u16" resolution="1" range="0 to 65535" default="0">
+        <comment>
+            The unique code of the error; identifies the error or fault reason.
+            The encoding of the Error Code is defined by the implementation.
+        </comment>
+    </type>
+    <type name="Error Subcode" datatype="u16" resolution="1" range="0 to 65535" default="0">
+        <comment>
+            The Error Subcode identifies the location, i.e., the specific component instance to which the error pertains.
+            The encoding of the Error Subcode is defined by the implementation.
+        </comment>
+    </type>
+
+    <type name="Power, Bipolar" datatype="u16" resolution="1000" units="W" range="0 to 65500" offset="-32750000" default="Error">
+        <comment>Power from -32750000 to 32750000 Watts (32.75 MW) with 1000 W (1 kW) resolution.</comment>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+        <entry name="Not Fitted" value="0xFFFF"/>
+    </type>
+    <type name="Energy" datatype="u16" resolution="1" units="kWh" range="0 to 65000" default="Error">
+        <comment>Energy from 0 to 65000 kWh with 1 kWh resolution.</comment>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+        <entry name="Not Fitted" value="0xFFFF"/>
+    </type>
+    <type name="Energy, Shortish" datatype="u14" resolution="0.5" units="kWh" range="0 to 16000" default="Error">
+        <comment>Energy from 0 to 8000 kWh with 0.5 kWh resolution.</comment>
+        <entry name="Error" value="0x3FFE" valid="false"/>
+        <entry name="Not Fitted" value="0x3FFF"/>
+    </type>
+
+    <type name="Control Station" datatype="u3" range="1 to 6" resolution="1" default="Error">
+        <comment>The control station location.</comment>
+        <entry name="Unknown" value="0"/>
+        <entry name="Error" value="7" valid="false"/>
+    </type>
+    <type name="Operator Position" datatype="u3" range="1 to 4" resolution="1" default="Error">
+        <comment>The operator position location within the control station.</comment>
+        <entry name="Unknown" value="0"/>
+        <entry name="Error" value="7" valid="false"/>
+    </type>
+    <type name="Control Set" datatype="u3" range="1 to 4" resolution="1" default="Error">
+        <comment>The control set instance within the operator position.</comment>
+        <entry name="Unknown" value="0"/>
+        <entry name="Error" value="7" valid="false"/>
+    </type>
+
+    <type name="Propulsion Inverter" datatype="u4" range="1 to 14" resolution="1" default="Error">
+        <comment>The propulsion inverter instance within the electric propulsion line.</comment>
+        <entry name="Unknown" value="0"/>
+        <entry name="Error" value="0xF" valid="false"/>
+    </type>
+
+    <type name="Genset" datatype="u4" range="1 to 14" resolution="1" default="Error">
+        <comment>The genset instance within the high voltage power system.</comment>
+        <entry name="Unknown" value="0"/>
+        <entry name="Error" value="0xF" valid="false"/>
+    </type>
+
+    <type name="Battery String Group" datatype="u5" range="1 to 30" resolution="1" default="Error">
+        <comment>
+            The battery string group instance within the high voltage electrical system. A string group consists
+            of a DC/DC converter, plus one or more battery strings.
+        </comment>
+        <entry name="Unknown" value="0"/>
+        <entry name="Error" value="0x1F" valid="false"/>
+    </type>
+
+    <type name="Battery String" datatype="u8" range="1 to 254" resolution="1" default="Error">
+        <comment>The battery string instance within the high voltage electrical system.</comment>
+        <entry name="Unknown" value="0"/>
+        <entry name="Error" value="0xFF" valid="false"/>
+    </type>
+
+    <type name="Battery Stack" datatype="u8" range="1 to 254" resolution="1" default="Error">
+        <comment>
+            The battery stack instance within the battery system. A battery stack consists of one
+            or more modules physically stacked together.
+        </comment>
+        <entry name="Unknown" value="0" />
+        <entry name="Error" value="0xFF" valid="false" />
+    </type>
+
+    <type name="Electric Converter" datatype="u4" range="1 to 14" resolution="1" default="Error">
+        <comment>
+            Each converter instance is identified by the combination of the Function + Subsystem + Converter fields.
+            Each converter instance within a subsystem is enumerated from 1 to N.
+        </comment>
+        <entry name="Unknown" value="0"/>
+        <entry name="Error" value="0xF" valid="false"/>
+    </type>
+    <type name="Shore Charging Inlet" datatype="u4" range="1 to 14" resolution="1" default="Error">
+        <comment>The shore charging inlet instance within the high voltage electrical system.</comment>
+        <entry name="Unknown" value="0"/>
+        <entry name="Error" value="0xF" valid="false"/>
+    </type>
+    <type name="House Load" datatype="u4" range="1 to 14" resolution="1" default="Error">
+        <comment>The house load instance within the high voltage electrical system.</comment>
+        <entry name="Unknown" value="0"/>
+        <entry name="Error" value="0xF" valid="false"/>
+    </type>
+
+    <type name="Count" datatype="u8" range="0 to 254" resolution="1" default="Error">
+        <comment>Generic count</comment>
+        <entry name="Error" value="255" valid="false"/>
+    </type>
+
+    <type name="Range, Distance" datatype="u16" range="0 to 65500" resolution="100" units="m" default="Error">
+        <comment>Distance from 0 to 6,550km with 100m resolution.</comment>
+        <entry name="Unlimited" value="0xFFFD" />
+        <entry name="Error" value="0xFFFE" valid="false"/>
+        <entry name="Not Fitted" value="0xFFFF" />
+    </type>
+
+    <type name="Range, Time" datatype="u16" range="0 to 65500" resolution="6" units="s" default="Error">
+        <comment>Time from 0 to 6,550 minutes (~4.5 days) with 6 second (0.1 minute) resolution.</comment>
+        <entry name="Unlimited" value="0xFFFD" />
+        <entry name="Error" value="0xFFFE" valid="false"/>
+        <entry name="Not Fitted" value="0xFFFF" />
+    </type>
+
+    <type name="Torque, Bipolar" datatype="i16" resolution="1" units="N m" range="-32500 to 32500" default="Error">
+        <comment>
+            Power from -32500 to 32500 Newton-metres (+/-32.5kN m) with 1N m resolution.
+        </comment>
+        <entry name="Not Fitted" value="0x7FFF"/>
+        <entry name="Error" value="0x7FFE" valid="false"/>
+    </type>
+
+    <type name="Time Interval, Short" datatype="u8" range="0 to 250" resolution="1" units="s" default="Error" safe="true">
+        <comment>Time interval from 0 to 250 s with second resolution. Values higher than 250 seconds can be represented by Out of Range High</comment>
+        <entry name="Out Of Range High" value="0xFD"/>
+        <entry name="Error" value="0xFE" valid="false"/>
+        <entry name="Not Fitted" value="0xFF"/>
+    </type>
+    <type name="Time Interval, Coarse" datatype="u16"  range="0 to 65500" resolution="10" units="s" default="Error">
+        <comment>Time interval from 0 to 7.5 days with 10 second resolution</comment>
+        <entry name="Out Of Range High" value="0xFFFD"/>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+        <entry name="Not Fitted" value="0xFFFF"/>
+    </type>
+
+    <!-- PENDING: Bring in the rest of the Types from bA2 'XCP.xml' and CTL 'XCP J1939.xml' and MECS 'XCP J1939.xml' -->
+
+    <!-- "Monitored" Types contain an underlying Value (of an identical named Type), in addition to a Status -->
+    <struct name="Monitored Temperature">
+        <field name="Value" type="Temperature"/>
+        <field name="Status" type="Monitored Status" />
+        <entry name="NotFitted" value="Temperature::Values::NotFitted, MonitoredStatus::OK"/>
+    </struct>
+
+    <struct name="Monitored Temperature, Fine">
+        <field name="Value" type="Temperature, Fine"/>
+        <field name="Status" type="Monitored Status" />
+        <entry name="NotFitted" value="TemperatureFine::Values::NotFitted, MonitoredStatus::OK"/>
+    </struct>
+
+    <struct name="Monitored Percentage, Short">
+        <field name="Value" type="Percentage, Short"/>
+        <field name="Status" type="Monitored Status" />
+        <entry name="NotFitted" value="PercentageShort::Values::NotFitted, MonitoredStatus::OK"/>
+    </struct>
+
+    <struct name="Monitored Voltage, Shortish">
+        <field name="Value" type="Voltage, Shortish" />
+        <field name="Status" type="Monitored Status" />
+        <entry name="NotFitted" value="VoltageShortish::Values::NotFitted, MonitoredStatus::OK"/>
+    </struct>
+
+    <struct name="Monitored Voltage, Low">
+        <field name="Value" type="Voltage, Low" />
+        <field name="Status" type="Monitored Status" />
+        <entry name="NotFitted" value="VoltageLow::Values::NotFitted, MonitoredStatus::OK"/>
+    </struct>
+
+    <struct name="Monitored Current, Bipolar, Very High, Shortish">
+        <field name="Value" type="Current, Bipolar, Very High, Shortish" />
+        <field name="Status" type="Monitored Status" />
+        <entry name="NotFitted" value="CurrentBipolarVeryHighShortish::Values::NotFitted, MonitoredStatus::OK"/>
+    </struct>
+
+    <struct name="Monitored Power, Bipolar">
+        <field name="Value" type="Power, Bipolar" />
+        <field name="Status" type="Monitored Status" />
+        <entry name="NotFitted" value="PowerBipolar::Values::NotFitted, MonitoredStatus::OK"/>
+    </struct>
+
+    <struct name="Monitored Frequency, Short">
+        <field name="Value" type="Frequency, Short" />
+        <field name="Status" type="Monitored Status" />
+        <entry name="NotFitted" value="FrequencyShort::Values::NotFitted, MonitoredStatus::OK"/>
+    </struct>
+
+    <struct name="Monitored Torque, Bipolar">
+        <field name="Value" type="Torque, Bipolar" />
+        <field name="Status" type="Monitored Status" />
+        <entry name="NotFitted" value="TorqueBipolar::Values::NotFitted, MonitoredStatus::OK"/>
+    </struct>
+</dictionary>

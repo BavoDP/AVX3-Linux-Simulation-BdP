@@ -1,0 +1,40 @@
+<networkstack name="SDUConsole" version="1" description="The Network Stack for an SDUConsole" deviceclass="Propulsion">
+    <diagram>
+<![CDATA[
++------------------------------------------------------------------------+
+| Network Port (System Network)                                          |
++------------------------------------------------------------------------+
+| Bus Bridge                                                             |
++-------------------------+------------------------+---------------------+
+| Guarded Bus Port        | Guarded Bus Port       | Bus Port            |
++-------------------------+------------------------+---------------------+
+| CAN over NIL Driver     | CAN over NIL Driver    | Physical CAN Driver |
++-------------------------+------------------------+                     |
+| NIL over USART Driver   | NIL over USART Driver  |                     |
++-------------------------+------------------------+                     |
+| USART Driver            | USART Driver           |                     |
++-------------------------+------------------------+---------------------+
+| <USART LINK TO SDU COM> | <USART LINK TO SDUAPI> | <CROSS BUS>         |
++-------------------------+------------------------+---------------------+
+]]>
+    </diagram>
+    <include path="Generated/HWMap.h" />
+    <include path="Generated/NetworkMap.h" />
+    <network name="SystemNetwork" scope="Internal" >
+        <bridge name="System" >
+            <port name="Cross" can="Cross"/>
+            <port name="APIMicro" can="APIMicroLink" kind="Guarded" rate="50"
+                  comment="This is guarded to protect the cross bus from 'bad' traffic from the SDU API link"/>
+            <port name="COMMicro" can="COMMicroLink" kind="Guarded" rate="50"
+                  comment="This is guarded to protect the cross bus from 'bad' traffic from the SDU COM link"/>
+        </bridge>
+    </network>
+    <!-- The rationalisation of these numbers is:
+         MaxClaimed in normal operation + extras for Fast-Packet rounded up to the next multiple of 5 (add 5 if it's already a multiple of 5).
+         Extras for Fast-Packet = 6 RX (2 nodes sending at NMEA2000::FrameMaker::MaxFastPacketFramesPerCycle), 3 TX (MaxFastPacketFramesPerCycle) -->
+    <pool kind="RXCANFramePool" capacity="4 + 6 + 5" />
+    <pool kind="TXCANFramePool" capacity="3 + 3 + 4" />
+    <pool kind="PDUPool" capacity="15 + 6 + 3 + 1" />
+    <pool kind="FastPacketDatablockPool" />
+    <pool kind="ConnectedModeDatablockPool" />
+</networkstack>

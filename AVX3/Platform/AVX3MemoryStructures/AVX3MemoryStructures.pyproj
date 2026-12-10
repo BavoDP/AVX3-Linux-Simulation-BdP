@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" DefaultTargets="Build">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{942ca8e3-f798-4ab4-b9d1-8463b4613db3}</ProjectGuid>
+    <ProjectHome />
+    <StartupFile>__init__.py</StartupFile>
+    <SearchPath>..\..\Platform;.</SearchPath>
+    <WorkingDirectory>Source</WorkingDirectory>
+    <OutputPath>.</OutputPath>
+    <ProjectTypeGuids>{888888a0-9f3d-457c-b088-3a5042f75d52}</ProjectTypeGuids>
+    <LaunchProvider>Standard Python launcher</LaunchProvider>
+    <InterpreterId />
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'" />
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'" />
+  <PropertyGroup>
+    <VisualStudioVersion Condition=" '$(VisualStudioVersion)' == '' ">10.0</VisualStudioVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Folder Include="Source" />
+    <Folder Include="Source\Generated\" />
+    <Folder Include="Source\Generated\AVX3MemoryStructures\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="GenerateCode.mk" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Source\AVX3HardwareTableStructure.py">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Source\AVX3MemoryStructures.py">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Source\Generated\AVX3MemoryStructures\ACUacEnvironmentHardwareTable.py" />
+    <Compile Include="Source\Generated\AVX3MemoryStructures\ACUmainEnvironmentHardwareTable.py" />
+    <Compile Include="Source\Generated\AVX3MemoryStructures\BIUmainEnvironmentHardwareTable.py" />
+    <Compile Include="Source\Generated\AVX3MemoryStructures\CCUmainEnvironmentHardwareTable.py" />
+    <Compile Include="Source\Generated\AVX3MemoryStructures\CIUmainEnvironmentHardwareTable.py" />
+    <Compile Include="Source\Generated\AVX3MemoryStructures\EIUethEnvironmentHardwareTable.py" />
+    <Compile Include="Source\Generated\AVX3MemoryStructures\EIUmainEnvironmentHardwareTable.py" />
+    <Compile Include="Source\Generated\AVX3MemoryStructures\GPIUmainEnvironmentHardwareTable.py" />
+    <Compile Include="Source\Generated\AVX3MemoryStructures\HRIUmainEnvironmentHardwareTable.py" />
+    <Compile Include="Source\Generated\AVX3MemoryStructures\JCUmainEnvironmentHardwareTable.py" />
+    <Compile Include="Source\Generated\AVX3MemoryStructures\LCUmainEnvironmentHardwareTable.py" />
+    <Compile Include="Source\Generated\AVX3MemoryStructures\MBUmainEnvironmentHardwareTable.py" />
+    <Compile Include="Source\Generated\AVX3MemoryStructures\NTUmainEnvironmentHardwareTable.py" />
+    <Compile Include="Source\Generated\AVX3MemoryStructures\PCUbackupEnvironmentHardwareTable.py" />
+    <Compile Include="Source\Generated\AVX3MemoryStructures\PCUbackupV2EnvironmentHardwareTable.py" />
+    <Compile Include="Source\Generated\AVX3MemoryStructures\PCUmainEnvironmentHardwareTable.py" />
+    <Compile Include="Source\Generated\AVX3MemoryStructures\PCUmainV2EnvironmentHardwareTable.py" />
+    <Compile Include="Source\Generated\AVX3MemoryStructures\SDUapiEnvironmentHardwareTable.py" />
+    <Compile Include="Source\Generated\AVX3MemoryStructures\SDUmainEnvironmentHardwareTable.py" />
+    <Compile Include="Source\Generated\AVX3MemoryStructures\VCUgateEnvironmentHardwareTable.py" />
+    <Compile Include="Source\Generated\AVX3MemoryStructures\VCUmainEnvironmentHardwareTable.py" />
+    <Compile Include="Source\Generated\AVX3MemoryStructures\XIUmainEnvironmentHardwareTable.py" />
+    <Compile Include="Source\Generated\AVX3MemoryStructures\XIUxiEnvironmentHardwareTable.py" />
+    <Compile Include="Source\Generated\AVX3MemoryStructures\xJUmainEnvironmentHardwareTable.py" />
+  </ItemGroup>
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\Python Tools\Microsoft.PythonTools.targets" />
+</Project>

@@ -1,0 +1,133 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <LangVersion>14.0</LangVersion>
+
+    <RootNamespace>HamJet.SystemAccess.AVX3.SDU</RootNamespace>
+    <AssemblyName>HamJet.SystemAccess.AVX3.SDU.v1</AssemblyName>
+
+    <!-- Keep legacy behaviour -->
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <ImplicitUsings>false</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <Deterministic>false</Deterministic>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <!-- Debug / Release configs with original output paths and x86 target -->
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\..\Output\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\..\..\Output\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+
+  <!-- Framework/assembly references (kept as in legacy project) -->
+
+  <!-- Source files -->
+  <ItemGroup>
+    <Compile Include="Source\AccessAdminService\AccessAdminService.cs" />
+    <Compile Include="Source\AccessPointService\AccessNotifications.cs" />
+    <Compile Include="Source\AccessPointService\AccessNotificationDispatcher.cs" />
+    <Compile Include="Source\AccessPointService\AccessPointConnection.cs" />
+    <Compile Include="Source\AccessPointService\CollectionOfAccessPointConnection.cs" />
+    <Compile Include="Source\AccessPointService\CollectionOfAccessPointIdentifier.cs" />
+    <Compile Include="Source\AccessPointService\Enums\BluetoothEvent.cs" />
+    <Compile Include="Source\AccessPointService\Enums\ConnectionEvent.cs" />
+    <Compile Include="Source\AccessPointService\Enums\AdminEvent.cs" />
+    <Compile Include="Source\AccessPointService\AccessPointService.cs" />
+    <Compile Include="Source\AccessPointService\AccessPointEventArgs.cs" />
+    <Compile Include="Source\AccessPointService\Enums\TunnelEvent.cs" />
+    <Compile Include="Source\CANTunnelerAdminService\CANTunnelCounters.cs" />
+    <Compile Include="Source\CANTunnelerAdminService\CANTunnelerAdminService.cs" />
+    <Compile Include="Source\Enums\SystemAccessMode.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Source\Generated\VersionNumber.cs" />
+    <Compile Include="Source\WCF\AccessStatusService\AccessStatusData.cs" />
+    <Compile Include="Source\WCF\AccessStatusService\AccessStatusService.cs" />
+    <Compile Include="Source\WCF\AccessStatusService\IAccessStatusService.cs" />
+    <Compile Include="Source\WCF\SDUClientService\HelperClasses\ProgressUpdateEventArgs.cs" />
+    <Compile Include="Source\WCF\SDUClientService\HTTP\Enums\ContentEncoding.cs" />
+    <Compile Include="Source\WCF\SDUClientService\HTTP\Enums\ContentType.cs" />
+    <Compile Include="Source\WCF\SDUClientService\HTTP\Enums\HTTPRequestType.cs" />
+    <Compile Include="Source\WCF\SDUClientService\HTTP\HelperClasses\ProgressSignaller.cs" />
+    <Compile Include="Source\WCF\SDUClientService\HTTP\HTTPClient.cs" />
+    <Compile Include="Source\WCF\SDUClientService\HTTP\HTTPContentStream.cs" />
+    <Compile Include="Source\WCF\SDUClientService\HTTP\HTTPHeader.cs" />
+    <Compile Include="Source\WCF\SDUClientService\HTTP\HTTPRequest.cs" />
+    <Compile Include="Source\WCF\SDUClientService\HTTP\HTTPResponse.cs" />
+    <Compile Include="Source\WCF\SDUClientService\ISDUClientService.cs" />
+    <Compile Include="Source\SDUAccessService\SDUAccessData.cs" />
+    <Compile Include="Source\SDUAccessService\SDUAccessService.cs" />
+    <Compile Include="Source\WCF\SDUClientService\SDUClient.cs" />
+    <Compile Include="Source\WCF\SDUClientService\SDUClientData.cs" />
+    <Compile Include="Source\WCF\SDUClientService\SDUClientService.cs" />
+    <Compile Include="Source\WCF\SDUClientService\SDUClientSessionCallbackClient.cs" />
+    <Compile Include="Source\WCF\WCFServiceHost.cs" />
+  </ItemGroup>
+  
+  <!-- Project references (GUIDs are not needed in SDK style) -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Platform\HJAppDiagnostics\HamJet.Diagnostics.App\HamJet.Diagnostics.App.v1.csproj" />
+    <ProjectReference Include="..\..\..\Platform\HJDataUtilities\HamJet.Data.Utilities.v2.csproj" />
+  </ItemGroup>
+
+  <!-- NuGet packages (trimmed to what’s typically needed on net8) -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" />
+    <PackageReference Include="SharpZipLib" />
+    <!-- System.Memory/System.Buffers/System.Text.Encodings.Web/System.Text.Json and DiagnosticSource
+         are inbox in net8; you generally do NOT need to reference them explicitly.
+         Keep ONLY if you have a specific version binding reason. -->
+    <!-- Example: remove the following unless you must pin versions -->
+    <!--
+    <PackageReference Include="System.Buffers" />
+    <PackageReference Include="System.Diagnostics.DiagnosticSource" />
+    <PackageReference Include="System.Memory" />
+    <PackageReference Include="System.Text.Encodings.Web" />
+    <PackageReference Include="System.Text.Json" />
+    -->
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" />
+  </ItemGroup>
+
+  <!-- COM reference: Shell32 (tlbimp-based) -->
+  <ItemGroup>
+    <COMReference Include="Shell32">
+      <Guid>{50A7E9B0-70EF-11D1-B75A-00A0C90564FE}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+  </ItemGroup>
+
+  <!-- Code-gen makefile: include as None (or Content if you want it copied) -->
+  <ItemGroup>
+    <None Include="HamJet.SystemAccess.AVX3.SDU-CodeGen.mk" />
+  </ItemGroup>
+
+  <!-- Prebuild code generation (replaces PreBuildEvent) -->
+  <Target Name="RunCodeGen" BeforeTargets="BeforeBuild">
+    <Exec Command="HJBash -c make -s -C $(ProjectDir) -f $(ProjectDir)HamJet.SystemAccess.AVX3.SDU-CodeGen.mk all" />
+  </Target>
+
+</Project>

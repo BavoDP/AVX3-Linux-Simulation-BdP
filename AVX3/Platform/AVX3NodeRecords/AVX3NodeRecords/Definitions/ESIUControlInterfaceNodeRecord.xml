@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Refer to the 'Software Version Matrix' in \\hamctl\Information Libraries\Resources Library\Knowledge\Technology\SoftwareKnowledgeBase.xlsx
+     For releases (especially releases off devbranches) it is important to get the node record versions numbers right,
+     and to update the spreadsheet.
+     For trunk/devbranches it is sufficient to ensure the branch doesn't reuse one of the release versions -->
+<noderecord name="ESIUControlInterface" description="Node Record for a ESIUControlInterface Node" version="5">
+    <section name="Vessel">
+        <data name="Identity" >
+            <field name="Vessel Key" type="HJTypes::Key32" />
+        </data>
+    </section>
+    <section name="Binding">
+        <section name="AVX3">
+            <data name="Propulsion-Line" count="4" >
+                <field name="Unit Design Reference" type="AVX3Types::Design Reference" />
+                <field name="Location" type="HJTypes::Propulsion-Line Location" />
+                <field name="Jet Role" type="HJTypes::Jet Role" />
+                <field name="Shaft Engagement Control Is Fitted" type="bool" />
+                <field name="Inverter Count" type="HJTypes::Count, Shorter" />
+            </data>
+            <data name="Remote Controller" count="2" >
+                <field name="Unit Design Reference" type="AVX3Types::Design Reference" />
+            </data>
+            <section name="Area" count="6" >
+                <!-- This section intentionally left blank -->
+            </section>
+        </section>
+        <section name="XCP Electrical System" option="IsFitted">
+            <data name="Context">
+                <field name="Scope" type="HJTypes::Electrical System Scope"/>
+            </data>
+            <data name="Electrical System Controller">
+                <field name="Alarm Indication Is Fitted" type="bool"/>
+            </data>
+            <data name="Electric Propulsion-Line" count="4" >
+                <field name="Location" type="HJTypes::Propulsion-Line Location" />
+                <field name="Alarm Indication Is Fitted" type="bool"/>
+                <field name="Gearbox Interlock Is Fitted" type="bool"/>
+            </data>
+            <data name="Energy Storage System" option="IsFitted" >
+                <!-- This section intentionally left blank -->
+            </data>
+        </section>
+        <section name="Danfoss ECS" option="IsFitted">
+            <data name="Context">
+                <field name="Scope" type="HJTypes::Electrical System Scope"/>
+            </data>
+            <data name="Configuration">
+                <field name="UseHoldingRegistersForReadOnly" type="bool"/>
+            </data>
+            <data name="V1 Battery String Group" option="IsFitted">
+                <field name="Layout" type="DanfossECSTypes::V1 Battery String Group Layout Binding" />
+            </data>
+            <data name="V2 Battery String Group" option="IsFitted">
+                <field name="Layout" type="DanfossECSTypes::V2 Battery String Group Layout Binding" />
+            </data>
+            <data name="V1 DC-DC Converter" option="IsFitted">
+                <field name="Layout" type="DanfossECSTypes::V1 DC-DC Converter Layout Binding" />
+            </data>
+            <data name="V2 DC-DC Converter" option="IsFitted">
+                <field name="Layout" type="DanfossECSTypes::V2 DC-DC Converter Layout Binding" />
+            </data>
+            <data name="V1 Inverter" option="IsFitted">
+                <field name="Layout" type="DanfossECSTypes::V1 Inverter Layout Binding" />
+            </data>
+            <data name="V2 Inverter" option="IsFitted">
+                <field name="Layout1" type="DanfossECSTypes::V2 Inverter Layout 1 Binding" />
+                <field name="Layout2" type="DanfossECSTypes::V2 Inverter Layout 2 Binding" />
+            </data>
+            <data name="V2 House Inverter" option="IsFitted">
+                <field name="Layout1" type="DanfossECSTypes::V2 Inverter Layout 1 Binding" />
+                <field name="Layout2" type="DanfossECSTypes::V2 Inverter Layout 2 Binding" />
+            </data>
+            <data name="Editron Control System" count="1">
+                <field name="Binding" type="DanfossECSTypes::Editron Control System Binding 2" />
+            </data>
+            <section name="Electric Propulsion Line" count="4">
+                <data name="Binding">
+                    <field name="Location" type="HJTypes::Propulsion-Line Location" />
+                    <field name="Electric Propulsion Line" type="DanfossECSTypes::Electric Propulsion Line Binding 2" />
+                    <field name="Electric Machine" type="DanfossECSTypes::Electric Machine Binding" />
+                </data>
+                <data name="Inverter" count="4">
+                    <field name="Binding" type="DanfossECSTypes::Propulsion Inverter Binding" />
+                    <field name="Inverter Binding" type="DanfossECSTypes::Inverter Binding" />
+                </data>
+            </section>
+            <section name="Energy Storage System" option="IsFitted">
+                <data name="Binding">
+                    <field name="Energy Storage System" type="DanfossECSTypes::Energy Storage System Binding" />
+                </data>
+                <data name="Battery String Group" count="12">
+                    <field name="Binding" type="DanfossECSTypes::Battery String Group Binding 2" />
+                    <field name="DC-DC Converter" type="DanfossECSTypes::DC-DC Converter Binding" />
+                </data>
+            </section>
+            <section name="AC House Load" count="1">
+                <data name="Binding">
+                    <field name="AC House Load" type="DanfossECSTypes::AC House Load Binding 2" />
+                </data>
+                <data name="Inverter" count="1">
+                    <field name="Binding" type="DanfossECSTypes::House Inverter Binding" />
+                    <field name="Inverter Binding" type="DanfossECSTypes::Inverter Binding" />
+                </data>
+            </section>
+            <section name="Genset" option="IsFitted">
+                <data name="Binding">
+                    <field name="Genset" type="DanfossECSTypes::Genset Binding 2" />
+                    <field name="Electric Machine" type="DanfossECSTypes::Electric Machine Binding" />
+                </data>
+                <data name="Inverter" count="4">
+                    <field name="Binding" type="DanfossECSTypes::Genset Inverter Binding" />
+                    <field name="Inverter Binding" type="DanfossECSTypes::Inverter Binding" />
+                </data>
+            </section>
+            <section name="DC Link" option="IsFitted">
+                <data name="Binding">
+                    <field name="DC Link" type="DanfossECSTypes::DC-Link Monitor Binding" />
+                </data>
+            </section>
+            <section name="SystemControl" option="IsFitted">
+                <data name="Binding">
+                    <field name="System Control" type="DanfossECSTypes::System Controller Binding 2" />
+                </data>
+            </section>
+        </section>
+        <section name="Corvus ESS" option="IsFitted">
+            <data name="Context">
+                <field name="Scope" type="HJTypes::Electrical System Scope"/>
+                <field name="Modbus Interface Version" type="CorvusESSTypes::Modbus Interface Version"/>
+            </data>
+            <data name="Gen1 Battery System Controller" option="IsFitted">
+                <field name="Layout" type="CorvusESSTypes::Gen1 Battery System Controller Layout Binding" />
+            </data>
+            <data name="Gen4 Battery System Controller" option="IsFitted">
+                <field name="Layout" type="CorvusESSTypes::Gen4 Battery System Controller Layout Binding" />
+                <field name="Faults Layout" type="CorvusESSTypes::Gen4 Battery System Controller Faults Layout Binding" />
+            </data>
+            <section name="Battery System Controllers" count="12">
+                <data name="Binding">
+                    <field name="Battery System Controller" type="CorvusESSTypes::Battery System Controller Binding" />
+                </data>
+                <!-- PENDING: In future each Battery System Controller could provide information on multiple Stacks.
+                     This would happen if a BSC is responsible for Strings physically arranged into multiple Stacks.
+                     We could also see multiple Battery System Controllers responsible for Strings that are co-located in the same Stack,
+                     resulting in duplicate sources of the same information, which we don't currently support.
+                     The Gen4 Corvus Modbus specification specifies up to 192 Stacks worth of registers for a single BSC. If we needed to support that many,
+                     we would probably want to automatically generate the Binding from a count because the Start addresses are predictable.
+                     However for now, only 0 or 1 Stack per BSC, and we expect the Binding to be unique (1 BSC per Stack).
+                -->
+                <data name="Battery Stack" option="IsFitted">
+                    <field name="Binding" type="CorvusESSTypes::Battery Stack Binding" />
+                </data>
+            </section>
+            <data name="Gen1 Battery String" option="IsFitted">
+                <field name="Layout" type="CorvusESSTypes::Gen1 Battery String Layout Binding" />
+            </data>
+            <data name="Gen4 Battery String" option="IsFitted">
+                <field name="Layout" type="CorvusESSTypes::Gen4 Battery String Layout Binding" />
+                <field name="FaultsLayout" type="CorvusESSTypes::Gen4 Battery String Faults Layout Binding" />
+            </data>
+            <data name="Gen4 Battery Stack" option="IsFitted">
+                <field name="Layout" type="CorvusESSTypes::Gen4 Battery Stack Layout Binding" />
+            </data>
+            <section name="Battery Strings" count="12">
+                <data name="Binding">
+                    <field name="Battery String" type="CorvusESSTypes::Battery String Binding" />
+                </data>
+            </section>
+            <data name="Battery String Configuration">
+                <field name="Capacity" type="HJTypes::Energy" />
+            </data>
+        </section>
+        <!-- PENDING: The company renamed to 'chargebyte' but everything we've done so far is called InTech -->
+        <section name="InTech CLL">
+            <!-- PENDING: The InTech system Model, XC Protocol, and Error/Alarm subcodes have been designed in
+                 anticipation of supporting multiple Charge Controllers per Electrical System.
+                 However the current maximum supported by the AVX3 Protocol is 1, so we limit the Node Record
+                 to that.
+            -->
+            <section name="Charge Controller" count="1">
+                <data name="Controller Configuration">
+                    <field name="Address" type="XCTypes::Address" />
+                    <field name="Check CRC On Safe Plug States" type="bool" />
+                </data>
+                <data name="Controller ID" option="IsFitted">
+                    <field name="Electric Vessel Communication Controller ID" type ="u64" />
+                </data>
+            </section>
+        </section>
+    </section>
+    <section name="Configuration">
+        <section name="Electrical Control System">
+            <data name="Interface">
+                <field name="Type" type="HJTypes::Electrical System Interface Type"/>
+            </data>
+            <data name="Control">
+                <field name="Strategy" type="Electrical System Control Strategy"/>
+                <field name="Switchboard Start Is Fitted" type="bool" />
+                <field name="Genset Start Is Fitted" type="bool" />
+                <field name="Stop Is Fitted" type="bool" />
+                <field name="Genset Warm-Up Is Fitted" type="bool" />
+            </data>
+        </section>
+        <section name="Energy Storage System">
+            <data name="Interface">
+                <field name="Type" type="HJTypes::Energy Storage System Interface Type"/>
+            </data>
+        </section>
+        <data name="EHDU Interface" option="IsFitted">
+            <!-- Placeholder for future configuration of the EHDU interface. -->
+        </data>
+    </section>
+    <section name="Parameters">
+        <data name="Internet Protocol">
+            <field name="IP Address" type="HJTypes::IPv4 Address" pg="Ethernet Interface" field="IP Address" />
+            <field name="Network Mask Length" type="HJTypes::Validated UInt6" pg="Ethernet Interface" field="Network Mask Length" />
+            <field name="Gateway" type="HJTypes::IPv4 Address" pg="Ethernet Interface" field="Gateway" />
+        </data>
+        <section name="Electrical Control System">
+            <data name="ECS Modbus TCP Configuration">
+                <field name="Maximum Request Gap" type="HJTypes::Validated UInt16" pg="Electrical Control System" field="Modbus TCP Maximum Request Gap" />
+                <field name="Target Cycle Time" type="HJTypes::Time Interval" pg="Electrical Control System" field="Modbus TCP Target Cycle Time" />
+            </data>
+            <data name="ECS Modbus TCP Socket" count="2">
+                <field name="IP Address" type="HJTypes::IPv4 Address" pg="Electrical Control System" field="IP Address" />
+                <field name="Port" type="HJTypes::Internet Port" pg="Electrical Control System" field="Modbus TCP Port"/>
+            </data>
+            <data name="BSC Modbus TCP Configuration">
+                <field name="Maximum Request Gap" type="HJTypes::Validated UInt16" pg="Battery System Controller" field="Modbus TCP Maximum Request Gap" />
+                <field name="Target Cycle Time" type="HJTypes::Time Interval" pg="Battery System Controller" field="Modbus TCP Target Cycle Time" />
+            </data>
+            <data name="BSC Modbus TCP Socket Sequence">
+                <field name="Base IP Address" type="HJTypes::IPv4 Address" pg="Battery System Controller" field="Base IP Address" />
+                <field name="Base Port" type="HJTypes::Internet Port" pg="Battery System Controller" field="Base Modbus TCP Port"/>
+                <field name="Increment IP Address" type="HJTypes::IPv4 Address" pg="Battery System Controller" field="Increment IP Address" />
+                <field name="Increment Port" type="HJTypes::Internet Port" pg="Battery System Controller" field="Increment Modbus TCP Port"/>
+                <field name="Secondary Base IP Address" type="HJTypes::IPv4 Address" pg="Battery System Controller" field="Secondary Base IP Address" />
+                <field name="Secondary Base Port" type="HJTypes::Internet Port" pg="Battery System Controller" field="Secondary Base Modbus TCP Port"/>
+            </data>
+            <data name="Redundant Peer">
+                <field name="IP Address" type="HJTypes::IPv4 Address" pg="Electrical System Interface" field="Redundant Peer IP Address" />
+                <field name="Negotiation UDP Port" type="HJTypes::Internet Port" pg="Electrical System Interface" field="Redundant Peer Negotiation UDP Port"/>
+            </data>
+        </section>
+        <section name="J1939 Interface" >
+            <data name="Gateway">
+                <field name="Preferred Address" type="XCTypes::Address" pg="External Electric Control Addressing" field="Gateway Preferred Address"/>
+                <!-- PENDING:-PARAMETER CONVERSION: Rename 'J1939 CAN Termination' -> 'CAN1 Termination' -->
+                <field name="CAN1 Termination" type="HJTypes::Discrete" pg="External Electric Control Addressing" field="J1939 CAN Termination"/>
+                <field name="CAN2 Termination" type="HJTypes::Discrete" pg="External Electric Control Addressing"/>
+            </data>
+        </section>
+        <data name="Battery">
+            <field name="SOC Full Limit" type="HJTypes::Percentage, Bipolar" pg="Electrical Control System" field="SOC Full Limit"/>
+            <field name="SOC Low Limit" type="HJTypes::Percentage, Bipolar" pg="Electrical Control System" field="SOC Low Limit"/>
+            <field name="SOC Low Low Limit" type="HJTypes::Percentage, Bipolar" pg="Electrical Control System" field="SOC Low Low Limit"/>
+            <field name="Battery Connection Mode" type="HJTypes::Battery Connection Mode" pg="Electrical Control System" field="Battery Connection Mode"/>
+            <field name="Auto-Disconnect Time" type="HJTypes::Time Interval, Ultra High" pg="Electrical Control System" field="Auto-Disconnect Time"/>
+            <field name="Auto-Connect Is Fitted" type="bool" pg="Electrical Control System"/>
+            <field name="Total Charge Power Limit" type="HJTypes::Power, Ultra High" pg="Electrical Control System"/>
+        </data>
+        <data name="DC-Link">
+            <field name="Low Voltage Warning Limit" type="HJTypes::Voltage, Very High" pg="DC-Link" field="Low Voltage Warning Limit"/>
+            <field name="Low Voltage Limit" type="HJTypes::Voltage, Very High" pg="DC-Link" field="Low Voltage Limit"/>
+            <field name="High Voltage Warning Limit" type="HJTypes::Voltage, Very High" pg="DC-Link" field="High Voltage Warning Limit"/>
+            <field name="High Voltage Limit" type="HJTypes::Voltage, Very High" pg="DC-Link" field="High Voltage Limit"/>
+            <field name="Rise Time" type="HJTypes::Time Interval, Ultra High" pg="DC-Link" field="Rise Time"/>
+        </data>
+        <data name="Electric Machine">
+            <field name="Mode Change Wait Time" type="HJTypes::Time Interval, Ultra High" pg="Electrical System Interface" field="Electric Machine Mode Change Wait Time"/>
+            <field name="RPM Follow Up Wait Time" type="HJTypes::Time Interval, Ultra High" pg="Electrical System Interface" field="Electric Machine RPM Follow Up Wait Time"/>
+            <field name="Invert Rotation Sense" type="bool" pg="Electrical System Interface" field="Electric Machine Invert Rotation Sense"/>
+        </data>
+        <data name="Electrical System">
+            <field name="Mode Command Acknowledge Wait Time" type="HJTypes::Time Interval, High, Short, Fine" pg="Electrical Control System" field="Electrical System Mode Command Acknowledge Wait Time"/>
+            <field name="Mode Command Completion Wait Time" type="HJTypes::Time Interval, Very High, Short, Fine" pg="Electrical Control System" field="Electrical System Mode Command Completion Wait Time"/>
+            <field name="Mode Command Allowed Timeout" type="HJTypes::Time Interval, Very High, Short, Fine" pg="Electrical Control System" field="Electrical System Mode Command Allowed Timeout"/>
+            <field name="House Load Startup Wait Time" type="HJTypes::Time Interval, High, Short, Fine" pg="Electrical Control System" field="House Load Startup Wait Time"/>
+        </data>
+
+        <!-- Gearbox ratios per propulsion-line. Indexing must match that in
+             the Propulsion-Line binding section. Hopefully CAP will make this less fragile
+         -->
+        <data name="Gearbox Ratios" count="4">
+            <field name="Drive Ratio" type="HJTypes::Ratio, High" pg="Gearbox Ratios" field="Drive Ratio"/>
+            <field name="Backflush Ratio" type="HJTypes::Ratio, High" pg="Gearbox Ratios" field="Backflush Ratio" />
+        </data>
+        <data name="Shore Charging Interface">
+            <field name="Source Address" type="XCTypes::Address" pg="Shore Charging Interface" />
+            <field name="Voltage Limit" type="HJTypes::Voltage, Very High" pg="Shore Charging Interface" />
+            <field name="Current Limit" type="HJTypes::Current, Bipolar, Ultra High" pg="Shore Charging Interface" />
+            <field name="Power Limit" type="HJTypes::Power, Ultra High" pg="Shore Charging Interface" />
+            <field name="Voltage Target" type="HJTypes::Voltage, Very High" pg="Shore Charging Interface" />
+            <field name="Voltage Slew Rate Limit" type="HJTypes::Voltage Slew Rate, Very High, Short" pg="Shore Charging Interface" />
+            <field name="Current Slew Rate Limit" type="HJTypes::Current Slew Rate, Ultra High, Short" pg="Shore Charging Interface" />
+            <field name="Initial Current" type="HJTypes::Current, Bipolar, Ultra High" pg="Shore Charging Interface" />
+            <field name="Maximum Underconnected Current" type="HJTypes::Percentage, Shorter" pg="Shore Charging Interface" />
+            <field name="Battery Charge Power Control Margin" type="HJTypes::Power, Ultra High" pg="Shore Charging Interface" />
+            <field name="Plug Lock Delay Time" type="HJTypes::Time Interval, Shorter" pg="Shore Charging Interface" />
+        </data>
+
+        <!-- Battery Charge Levels for scaling the SoC for the EHDU interface.-->
+        <data name="Battery Charge Levels">
+            <field name="Dead Flat If Below Reported SOC" type="HJTypes::Percentage, Shortish" pg="Battery Charge Level" field="Dead Flat If Below Reported SOC"/>
+            <field name="Flat If Below Reported SOC" type="HJTypes::Percentage, Shortish" pg="Battery Charge Level" field="Flat If Below Reported SOC"/>
+            <field name="Full If Below Reported SOC" type="HJTypes::Percentage, Shortish" pg="Battery Charge Level" field="Full If Below Reported SOC"/>
+            <field name="Low If Below User SOC" type="HJTypes::Percentage, Shortish" pg="Battery Charge Level" field="Low If Below User SOC"/>
+            <field name="Medium If Below User SOC" type="HJTypes::Percentage, Shortish" pg="Battery Charge Level" field="Medium If Below User SOC"/>
+        </data>
+
+        <data name="Energy Storage System Monitoring">
+            <!-- Cell Voltage Thresholds: -->
+            <field name="Cell High Voltage Alarm Threshold" type="HJTypes::Voltage, Low, Shortish" pg="Energy Storage System Monitoring" />
+            <field name="Cell High Voltage Warning Threshold" type="HJTypes::Voltage, Low, Shortish" pg="Energy Storage System Monitoring" />
+            <field name="Cell Low Voltage Warning Threshold" type="HJTypes::Voltage, Low, Shortish" pg="Energy Storage System Monitoring" />
+            <field name="Cell Low Voltage Alarm Threshold" type="HJTypes::Voltage, Low, Shortish" pg="Energy Storage System Monitoring" />
+            <!-- Cell Temperature Thresholds: -->
+            <field name="Cell High Temperature Alarm Threshold" type="HJTypes::Temperature, Bipolar, Shortish" pg="Energy Storage System Monitoring" />
+            <field name="Cell High Temperature Warning Threshold" type="HJTypes::Temperature, Bipolar, Shortish" pg="Energy Storage System Monitoring" />
+            <field name="Cell Low Temperature Warning Threshold" type="HJTypes::Temperature, Bipolar, Shortish" pg="Energy Storage System Monitoring" />
+            <field name="Cell Low Temperature Alarm Threshold" type="HJTypes::Temperature, Bipolar, Shortish" pg="Energy Storage System Monitoring" />
+        </data>
+
+        <section name="Series Hybrid" >
+            <data name="Genset Control">
+                <field name="Hybrid Mode Genset Start Delay On Entry" type="HJTypes::Time Interval, High, Short, Fine" pg="Genset Control" />
+                <field name="Hybrid Mode Genset Start Delay On Power Change" type="HJTypes::Time Interval, High, Short, Fine" pg="Genset Control" />
+                <field name="Hybrid Mode Genset Stop Delay On Power Change" type="HJTypes::Time Interval, High, Short, Fine" pg="Genset Control" />
+                <field name="Hybrid Mode Genset Hysteresis" type="HJTypes::Power, Ultra High" pg="Genset Control" />
+                <field name="Genset Minimum Power" type="HJTypes::Power, Ultra High" pg="Genset Control" />
+                <field name="Genset Start Power" type="HJTypes::Power, Ultra High" pg="Genset Control" />
+                <field name="Genset Warm-Up Power" type="HJTypes::Power, Ultra High" pg="Genset Control" />
+                <field name="Genset Warm-Up Time Limit" type="HJTypes::Time Interval, Very High, Short, Fine" pg="Genset Control" />
+            </data>
+            <section name="Genset Contribution Strategy 0">
+                <data name="Power Curve Point" count="8">
+                    <field name="Pair" type="HJTypes::Propulsion Power - Genset Contribution Pair" pg="Genset Control" field="Power Curve 0"/>
+                </data>
+            </section>
+            <section name="Genset Contribution Strategy 1">
+                <data name="Power Curve Point" count="8">
+                    <field name="Pair" type="HJTypes::Propulsion Power - Genset Contribution Pair" pg="Genset Control" field="Power Curve 1"/>
+                </data>
+            </section>
+            <!-- PENDING: One Power Curve per Genset Contribution Strategy, add more when more are needed. -->
+        </section>
+        <!-- PENDING: EHDU Addressing has been FirstPackage'd out due to NodeRecord space constraints.
+             It can be re-introduced either with CAP2, or if a way to fit them in the NodeRecord is determined.-->
+        <!--<section name="EHDU Addresses">
+            <data name="HV Power System" count="4">
+                <field name="Address" type="XCTypes::Address" pg="EHDU Addressing" field="HV Power System Address"/>
+            </data>
+            <data name="Electric Propulsion" count="4">
+                <field name="Address" type="XCTypes::Address" pg="EHDU Addressing" field="Electric Powertrain Address"/>
+            </data>
+        </section>-->
+        <section name="External Interface">
+            <data name="Range Feedback">
+                <field name="Time Constant" type="HJTypes::Time Interval, Shorter" pg="Electrical Control System" field="Range Feedback Time Constant">
+                    <description>
+                        The time constant of the filter used to perform averaging on the electric range (time remaining) feedback.
+                    </description>
+                </field>
+            </data>
+        </section>
+    </section>
+    <section name="Context">
+        <data name="Local">
+            <field name="XCI Instance" type="HJTypes::Instance">
+                <description>Note that XCI Instance is 1-based (All Function Instances are 1-based for XCP).</description>
+            </field>
+            <!-- An identifier for the ESIU. This encodes position and instance.
+                 The position is of type ElectricalSystemScope but may be different from the scope of
+                 Electrical Systems that the ESIU interfaces, e.g. on vessels with a crossover the Identifier could be
+                 { PortInner, 0 }, but the Electrical System Starboard -->
+            <field name="Electrical System Interface Identifier" type="HJTypes::Electrical System Interface Identifier" />
+            <field name="Group" type="AVX3Types::Group"/>
+        </data>
+    </section>
+</noderecord>

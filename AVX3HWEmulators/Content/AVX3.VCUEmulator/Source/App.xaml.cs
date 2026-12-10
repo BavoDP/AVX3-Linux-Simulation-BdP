@@ -1,0 +1,84 @@
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Data;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows;
+
+using AVX3.VCUEmulator.ViewModel;
+
+namespace AVX3.VCUEmulator
+{
+    /// <summary>
+    /// Interaction logic for App.xaml
+    /// </summary>
+    public partial class App : Application
+    {
+        private static MainWindow _mainWindow;
+        private static VCUEmulatorViewModel _VCUEmulatorApp;
+
+        protected override void OnStartup( StartupEventArgs e )
+        {
+            base.OnStartup( e );
+
+            UInt32 unitInstance = 0;
+            string simIdentifier = "";
+            string appIdentifier = String.Format( "VCU0" );
+            bool resetPosition = false;
+
+            for ( uint i = 0; i < e.Args.Length; i++ )
+            {
+                string[] argItems = ( e.Args[i] ).Split( '=' );
+
+                if ( argItems.Length == 2 )
+                {
+                    if ( argItems[0].ToLowerInvariant() == "-simidentifier" )
+                    {
+                        simIdentifier = argItems[1];
+                    }
+                    else if ( argItems[0].ToLowerInvariant() == "-appidentifier" )
+                    {
+                        appIdentifier = argItems[1];
+                    }
+                    else if ( argItems[0].ToLowerInvariant() == "-unitinstance" )
+                    {
+                        unitInstance = Convert.ToUInt32( argItems[1] );
+                    }
+                    else
+                    {
+                        // Unrecognised - Ignore
+                    }
+                }
+                else if ( argItems.Length == 1 )
+                {
+                    if ( argItems[0].ToLowerInvariant() == "-resetPosition" )
+                    {
+                        resetPosition = true;
+                    }
+                }
+                else
+                {
+                    // Not supported - Ignore
+                }
+            }
+
+            try
+            {
+                _VCUEmulatorApp = new VCUEmulatorViewModel(unitInstance);
+                _mainWindow = new MainWindow( simIdentifier, appIdentifier, resetPosition );
+                _mainWindow.DataContext = _VCUEmulatorApp;
+                _mainWindow.Show();
+            }
+            catch ( Exception )
+            {
+                throw;
+            }
+        }
+
+        protected override void OnExit( ExitEventArgs e )
+        {
+            base.OnExit( e );
+        }
+    }
+}

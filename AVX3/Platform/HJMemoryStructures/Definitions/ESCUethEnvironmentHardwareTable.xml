@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<memorystructure name="ESCUeth Environment Hardware Table" version="1" namespace="HJMemoryStructures" header="EnvironmentHardwareTable" linkersymbol="__environment_hardware_table_start__">
+    <comment>
+        Environment Hardware Table Memory Structure for the ESCUeth (EIU PCB 117908).
+        This structure contains calibration and population data.
+    </comment>
+    <warning>
+        This structure is controlled as it is used in Manufacturing.
+        Changes to this structure CAN lead to Engineering Change Notices (ECNs) which affect part numbering.
+        PENDING: Simulation values could depend on PCBA schematic revision - These values are from 117908-A0
+    </warning>
+
+    <field name="MON5VE R High" type="Resistance, High" description="MON5VE High resistor value" simdefault="15000" />
+    <field name="MON5VE R Low" type="Resistance, High" description="MON5VE Low resistor value" simdefault="15000" />
+
+    <field name="Internal ADC VREF" type="Voltage" description="Reference voltage for internal ADCs" simdefault="3.3" />
+
+    <field name="MAC Address High" type="uint16_t" description="Top 16 bits of the MAC address" simdefault="0x0200" configuration="HW,MACAddressHigh">
+        <simcomment>
+            Least significant bit of first octet = 0 (unicast address);
+            2nd least significant bit of first octet = 1 (locally administered address);
+            Otherwise all zeroes to be recognisable as default - Node apps should set a unique MAC address via command line parameters
+        </simcomment>
+    </field>
+    <field name="MAC Address Low" type="uint32_t" description="Bottom 32 bits of the MAC address" configuration="HW,MACAddressLow">
+        <simcomment>All zeroes to be recognisable as default - Node apps should set a unique MAC address via command line parameters"</simcomment>
+    </field>
+
+</memorystructure>

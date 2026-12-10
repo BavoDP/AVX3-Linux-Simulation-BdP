@@ -1,0 +1,10 @@
+<HAL>
+    <!-- Create SystemRingBus OverRing, and mask separate CAN1, CAN2 -->
+    <CAN name="SystemRing" port="CAN1,CAN2" type="OverRing" bitrate="250000" sendorder="Priority" queuedepth="24"/>
+    <CAN name="SystemRingB" port="CAN1" mask="true" description="Schematic name BUS_S2_B"/>
+    <CAN name="SystemRingA" port="CAN2" mask="true" description="Schematic name BUS_S2_A"/>
+
+    <!-- Add in CANOverNIL drivers -->
+    <CAN name="MainMicroLink" port="MainMicroLink" type="OverNIL"/>
+    <NIL name="MainMicroLink" port="MainMicroLink" type="OverUSART"/>
+</HAL>

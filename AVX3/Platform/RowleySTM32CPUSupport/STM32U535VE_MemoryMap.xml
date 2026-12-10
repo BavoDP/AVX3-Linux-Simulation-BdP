@@ -1,0 +1,35 @@
+<!DOCTYPE Board_Memory_Definition_File>
+<Root name="STM32U535VE">
+  <MemorySegment name="PPB" size="0x100000" start="0xE0000000" />
+  <MemorySegment access="ReadOnly" name="$(OCTOSPI_FLASH_NAME:OCTOSPI_FLASH)" size="$(OCTOSPI_FLASH_SIZE:0)" start="0x90000000">
+    <ProgramSection alignment="4" load="Yes" name="$(OCTOSPI_SECTION_NAME:.qspi)" />
+  </MemorySegment>
+  <MemorySegment access="ReadOnly" name="$(NAND_NAME:NAND)" size="$(NAND_SIZE:0)" start="0x80000000" />
+  <MemorySegment access="$(NOR_PSRAM1_ACCESS:Read/Write)" name="$(NOR_PSRAM1_NAME:NOR_PSRAM1)" size="$(NOR_PSRAM1_SIZE:0)" start="0x60000000" />
+  <MemorySegment name="AHB3_NSC" size="0x6000" start="0x56020000" />
+  <MemorySegment name="APB3_NSC" size="0x7C00" start="0x56000400" />
+  <MemorySegment name="AHB2_NSC" size="0xB2800" start="0x52020000" />
+  <MemorySegment name="AHB1_NSC" size="0x16C00" start="0x50020000" />
+  <MemorySegment name="ABP2_NSC" size="0x3000" start="0x50012C00" />
+  <MemorySegment name="ABP1_NSC" size="0xE000" start="0x50000000" />
+  <MemorySegment name="AHB3" size="0x6000" start="0x46020000" />
+  <MemorySegment name="APB3" size="0x7C00" start="0x46000400" />
+  <MemorySegment name="AHB2" size="0xB2800" start="0x42020000" />
+  <MemorySegment name="AHB1" size="0x16C00" start="0x40020000" />
+  <MemorySegment name="ABP2" size="0x3000" start="0x40012C00" />
+  <MemorySegment name="ABP1" size="0xE000" start="0x40000000" />
+  <MemorySegment name="S_SRAM" size="0x28000" start="0x30000000" />
+  <MemorySegment name="NS_SRAM" size="0x80000" start="0x20040000" />
+  <MemorySegment name="SRAM4" size="0x4000" start="0x28000000" />
+  <MemorySegment name="SRAM2" size="0x10000" start="0x20030000" />
+  <MemorySegment name="SRAM1" size="0x30000" start="0x20000000" />
+  <MemorySegment name="RAM" size="0x30000" start="0x20000000" />
+  <MemorySegment name="OTP" size="0x200" start="0x0BFA0000" />
+  <MemorySegment name="SYSTEM" size="0x8000" start="0x0BF90000" />
+  <MemorySegment access="ReadOnly" name="FLASH_NSC" size="0x2000" start="0x0C000000+0x80000/2-0x2000">
+    <ProgramSection alignment="32" load="Yes" name=".gnu.sgstubs" />
+  </MemorySegment>
+  <MemorySegment access="ReadOnly" name="S_FLASH" size="0x80000/2-0x2000" start="0x0C000000" />
+  <MemorySegment access="ReadOnly" name="NS_FLASH" size="0x80000/2" start="0x08000000+0x80000/2" />
+  <MemorySegment access="ReadOnly" name="FLASH" size="0x80000" start="0x08000000" />
+</Root>

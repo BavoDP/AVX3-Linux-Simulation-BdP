@@ -1,0 +1,572 @@
+﻿<ResourceDictionary x:Class="HamJet.HWEmulation.Source.View.CommonViews"
+                    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+                    xmlns:vm="clr-namespace:HamJet.HWEmulation.ViewModel"
+                    xmlns:behaviors="clr-namespace:HamJet.MVVM.ViewResources.Behaviors;assembly=HamJet.MVVM.v1"
+                    xmlns:r="clr-namespace:HamJet.MVVM.ViewResources;assembly=HamJet.MVVM.v1">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Converters.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <Style x:Key="NormalButton" TargetType="RepeatButton">
+        <Setter Property="Padding" Value="5,5" />
+        <Setter Property="IsEnabled" Value="{Binding Path=BTN.PressCommand.IsEnabled, Mode=TwoWay}" />
+    </Style>
+
+    <Style x:Key="UnilluminatedButton" TargetType="RepeatButton">
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="IsEnabled" Value="{Binding Path=PressCommand.IsEnabled, Mode=TwoWay}" />
+    </Style>
+
+    <DataTemplate x:Key="UnilluminatedButtonView">
+        <RepeatButton Style="{StaticResource UnilluminatedButton}"
+                      Command="{Binding Path=PressCommand.Command}"
+                      Interval="10"
+                      Delay="0">
+            <RepeatButton.Content>
+                <Viewbox Stretch="Uniform">
+                    <TextBlock Text="{Binding Path=PressCommand.DisplayName}"
+                           Foreground="Gray"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Center">
+                    </TextBlock>
+                </Viewbox>
+            </RepeatButton.Content>
+        </RepeatButton>
+    </DataTemplate>
+
+    <DataTemplate x:Key="ButtonView">
+        <RepeatButton Style="{StaticResource NormalButton}"
+                      Command="{Binding Path=BTN.PressCommand.Command}"
+                      Interval="10"
+                      Delay="0">
+            <RepeatButton.Content>
+                <TextBlock Text="{Binding Path=BTN.PressCommand.DisplayName}" FontSize="20">
+                    <TextBlock.Foreground>
+                        <MultiBinding Converter="{StaticResource LEDToBrushConverter}">
+                            <Binding Path="LED.LED1.State" />
+                            <Binding Path="LED.LED1.Colour" />
+                        </MultiBinding>
+                    </TextBlock.Foreground>
+                </TextBlock>
+            </RepeatButton.Content>
+        </RepeatButton>
+    </DataTemplate>
+
+    <DataTemplate x:Key="SingleLEDButtonView">
+        <RepeatButton Style="{StaticResource NormalButton}"
+                      Command="{Binding Path=BTN.PressCommand.Command}"
+                      Interval="10"
+                      Delay="0">
+            <RepeatButton.Content>
+                <TextBlock Text="{Binding Path=BTN.PressCommand.DisplayName}" FontSize="20">
+                    <TextBlock.Foreground>
+                        <MultiBinding Converter="{StaticResource LEDToBrushConverter}">
+                            <Binding Path="LED.State" />
+                            <Binding Path="LED.Colour" />
+                        </MultiBinding>
+                    </TextBlock.Foreground>
+                </TextBlock>
+            </RepeatButton.Content>
+        </RepeatButton>
+    </DataTemplate>
+
+    <DataTemplate x:Key="TakeScreenshotButtonView">
+        <RepeatButton Command="{Binding Path=TakeScreenshotCommand.Command}"
+                      Interval="10"
+                      Delay="0">
+            <RepeatButton.Content>
+                <TextBlock Text="&#x1F4F7;" FontSize="20">
+                </TextBlock>
+            </RepeatButton.Content>
+        </RepeatButton>
+    </DataTemplate>
+
+    <DataTemplate x:Key="LEDView">
+        <Grid>
+            <!-- Provide a colour coded "border" to the LED so that in the off state it is still visible -->
+            <Rectangle Fill="Transparent"
+                       Stroke="{Binding Path=Colour, Converter={StaticResource LEDColourToBrushConverter}}" StrokeThickness="2"
+                       Opacity="0.2"
+                       Height="8" Width="8"
+                       HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+            <Rectangle Fill="{Binding Path=Colour, Converter={StaticResource LEDColourToBrushConverter}}"
+                       Opacity="{Binding Path=State, Converter={StaticResource LEDStateToOpacityConverter}}"
+                       MinHeight="20" MinWidth="20"
+                       HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="PWMLEDView">
+        <Grid>
+            <!-- Provide a colour coded "border" to the LED so that in the off state it is still visible -->
+            <Rectangle Fill="Transparent"
+                       Stroke="{Binding Path=Colour, Converter={StaticResource LEDColourToBrushConverter}}" StrokeThickness="2"
+                       Opacity="0.2"
+                       Height="8" Width="8"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            <Rectangle Fill="{Binding Path=Colour, Converter={StaticResource LEDColourToBrushConverter}}"
+                       Visibility="{Binding Path=State, Converter={StaticResource LEDStateToVisibilityConverter}}"
+                       Opacity="{Binding Path=Luminosity, Converter={StaticResource LEDLevelToOpacityConverter}}"
+                       MinHeight="20" MinWidth="20"
+                       HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="DoublePWMLEDView">
+        <Grid Margin="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <ContentControl Grid.Column="0"
+                            Margin="1"
+                            Content="{Binding Path=LED1}"
+                            ContentTemplate="{StaticResource PWMLEDView}"/>
+            <ContentControl Grid.Column="1"
+                            Margin="1"
+                            Content="{Binding Path=LED2}"
+                            ContentTemplate="{StaticResource PWMLEDView}"/>
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="TriplePWMLEDView">
+        <Grid Margin="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <ContentControl Grid.Column="0"
+                            Margin="1"
+                            Content="{Binding Path=LED1}"
+                            ContentTemplate="{StaticResource PWMLEDView}"/>
+            <ContentControl Grid.Column="1"
+                            Margin="1"
+                            Content="{Binding Path=LED2}"
+                            ContentTemplate="{StaticResource PWMLEDView}"/>
+            <ContentControl Grid.Column="2"
+                            Margin="1"
+                            Content="{Binding Path=LED3}"
+                            ContentTemplate="{StaticResource PWMLEDView}"/>
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="HMIButtonView">
+        <Grid>
+            <ContentControl Content="{Binding Path=LED.LED1}" ContentTemplate="{StaticResource PWMLEDView}" />
+            <ContentControl Content="{Binding Path=.}" ContentTemplate="{StaticResource ButtonView}" Margin="5, 5, 5, 5"/>
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="SingleLEDHMIButtonView">
+        <Grid>
+            <ContentControl Content="{Binding Path=LED}" ContentTemplate="{StaticResource PWMLEDView}" />
+            <ContentControl Content="{Binding Path=.}" ContentTemplate="{StaticResource SingleLEDButtonView}" Margin="5, 5, 5, 5"/>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="DualLEDHMIButtonView">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <ContentControl Grid.Row="0" Content="{Binding Path=LED.LED1}" ContentTemplate="{StaticResource PWMLEDView}" />
+            <ContentControl Grid.Row="1"  Content="{Binding Path=LED.LED2}" ContentTemplate="{StaticResource PWMLEDView}" />
+            <ContentControl Grid.RowSpan="2" Content="{Binding Path=.}" ContentTemplate="{StaticResource ButtonView}" Margin="5, 5, 5, 5"/>
+        </Grid>
+    </DataTemplate>
+
+
+    <DataTemplate x:Key="VoltageInputView">
+        <ItemsControl ItemsSource="{Binding }">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel Orientation="Horizontal"/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="70" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Label Content="{Binding Path=DisplayName}" Grid.Column="0"/>
+                        <Slider Grid.Column="1"
+                                Height="20" Width="70" Orientation="Horizontal" Background="Gray"
+                                TickFrequency="1" IsSnapToTickEnabled="True"
+                                Minimum="0" Maximum="{Binding Path=MaximumADCValue}"
+                                SmallChange="1" LargeChange="10"
+                                Value="{Binding Path=ADCValue}" />
+                        <Label Content="{Binding Path=Voltage}" ContentStringFormat="{}{0:0.00} V" Grid.Column="2"/>
+                    </Grid>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </DataTemplate>
+
+    <DataTemplate x:Key="StretchableVerticalVariableInput">
+        <Grid VerticalAlignment="Stretch">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Label Content="{Binding Path=DisplayName}" Grid.Row="0" FontSize="14"
+                   HorizontalAlignment="Center"  VerticalAlignment="Center" />
+
+            <Grid Grid.Row="1" VerticalAlignment="Stretch" Name="ParentGrid">
+                <Slider Width="20" Height="{Binding Path=ActualHeight, ElementName=ParentGrid}"
+                        Orientation="Vertical"
+                        Foreground="Black"
+                        AutoToolTipPlacement="BottomRight" AutoToolTipPrecision="1"
+                        Minimum="{Binding Path=MinimumInput}" Maximum="{Binding Path=MaximumInput}" Value="{Binding Path=Input}">
+
+                    <i:Interaction.Behaviors>
+                        <behaviors:SliderDragStartedBehavior SliderDragStartedCommand="{Binding Path=SliderStarted}" />
+                        <behaviors:SliderDragStoppedBehavior SliderDragStoppedCommand="{Binding Path=SliderStopped}" />
+                    </i:Interaction.Behaviors>
+
+                </Slider>
+            </Grid>
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="StretchableJoinedDualVerticalVariableInput">
+        <Grid HorizontalAlignment="Stretch">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Label Content="{Binding Path=DisplayName}" Grid.Row="0" FontSize="14"
+                   HorizontalAlignment="Center"  VerticalAlignment="Center" />
+
+            <Grid Grid.Row="1" VerticalAlignment="Stretch" Name="ParentGrid">
+                <Slider Width="20" Height="{Binding Path=ActualHeight, ElementName=ParentGrid}"
+                        Orientation="Vertical"
+                        Foreground="Black"
+                        AutoToolTipPlacement="BottomRight" AutoToolTipPrecision="1"
+                        Minimum="{Binding Path=ControllingAxis.MinimumInput}" Maximum="{Binding Path=ControllingAxis.MaximumInput}" Value="{Binding Path=Input}">
+
+                    <i:Interaction.Behaviors>
+                        <behaviors:SliderDragStartedBehavior SliderDragStartedCommand="{Binding Path=SliderStarted}" />
+                        <behaviors:SliderDragStoppedBehavior SliderDragStoppedCommand="{Binding Path=SliderStopped}" />
+                    </i:Interaction.Behaviors>
+                </Slider>
+            </Grid>
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="StretchableHorizontalVariableInputUnlabelled">
+        <Slider Width="{Binding Path=ActualWidth, ElementName=ParentGrid}"
+                Orientation="Horizontal"
+                AutoToolTipPlacement="BottomRight" AutoToolTipPrecision="1"
+                Minimum="{Binding Path=MinimumInput}" Maximum="{Binding Path=MaximumInput}" Value="{Binding Path=Input}">
+
+            <i:Interaction.Behaviors>
+                <behaviors:SliderDragStartedBehavior SliderDragStartedCommand="{Binding Path=SliderStarted}" />
+                <behaviors:SliderDragStoppedBehavior SliderDragStoppedCommand="{Binding Path=SliderStopped}" />
+            </i:Interaction.Behaviors>
+        </Slider>
+    </DataTemplate>
+
+    <DataTemplate x:Key="StretchableHorizontalVariableInput">
+        <Grid HorizontalAlignment="Stretch" Name="ParentGrid">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Label Content="{Binding Path=DisplayName}" Grid.Row="0" FontWeight="Bold" FontSize="14"
+                               HorizontalAlignment="Center"  VerticalAlignment="Center" />
+            <ContentControl Grid.Row="1" Content="{Binding}" ContentTemplate="{StaticResource StretchableHorizontalVariableInputUnlabelled}"
+                    Width="{Binding Path=ActualWidth, ElementName=ParentGrid}"/>
+        </Grid>
+    </DataTemplate>
+
+
+    <DataTemplate x:Key="VerticalVariableInput">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <StackPanel>
+                <Label Content="{Binding Path=DisplayName}" Grid.Row="0" FontSize="14"
+                               HorizontalAlignment="Center"  VerticalAlignment="Center" />
+                <Slider Height="150" Width="20"
+                        Orientation="Vertical"
+                        Foreground="Black"
+                        AutoToolTipPlacement="BottomRight" AutoToolTipPrecision="1"
+                        Minimum="{Binding Path=MinimumInput}" Maximum="{Binding Path=MaximumInput}" Value="{Binding Path=Input}">
+
+                    <i:Interaction.Behaviors>
+                        <behaviors:SliderDragStartedBehavior SliderDragStartedCommand="{Binding Path=SliderStarted}" />
+                        <behaviors:SliderDragStoppedBehavior SliderDragStoppedCommand="{Binding Path=SliderStopped}" />
+                    </i:Interaction.Behaviors>
+
+                </Slider>
+            </StackPanel>
+        </Grid>
+    </DataTemplate>
+
+    <!-- NOTE: Not currently used - superseded by StretchableJoinedDualVerticalVariableInput -->
+    <DataTemplate x:Key="JoinedDualVerticalVariableInput">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <StackPanel>
+                <Label Content="{Binding Path=DisplayName}" Grid.Row="0" FontSize="14"
+                               HorizontalAlignment="Center"  VerticalAlignment="Center" />
+                <Slider Height="150" Width="20"
+                        Orientation="Vertical"
+                        Foreground="Black"
+                        AutoToolTipPlacement="BottomRight" AutoToolTipPrecision="1"
+                        Minimum="{Binding Path=ControllingAxis.MinimumInput}" Maximum="{Binding Path=ControllingAxis.MaximumInput}" Value="{Binding Path=Input}">
+
+                    <i:Interaction.Behaviors>
+                        <behaviors:SliderDragStartedBehavior SliderDragStartedCommand="{Binding Path=SliderStarted}" />
+                        <behaviors:SliderDragStoppedBehavior SliderDragStoppedCommand="{Binding Path=SliderStopped}" />
+                    </i:Interaction.Behaviors>
+
+                </Slider>
+            </StackPanel>
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="ShorterVerticalVariableInput">
+        <Grid VerticalAlignment="Stretch">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Label Content="{Binding Path=DisplayName}" Grid.Row="0" FontSize="14"
+                            HorizontalAlignment="Center" VerticalAlignment="Center" />
+            <Grid Grid.Row="1" VerticalAlignment="Stretch" Name="ParentGrid">
+                <Slider Width="20" Height="{Binding Path=ActualHeight, ElementName=ParentGrid}"
+                        Orientation="Vertical"
+                        Foreground="Black"
+                        AutoToolTipPlacement="BottomRight" AutoToolTipPrecision="0"
+                        Minimum="{Binding Path=MinimumInput}" Maximum="{Binding Path=MaximumInput}"
+                        SmallChange="{Binding Path=ArrowKeyDelta}" LargeChange="{Binding Path=PageKeyDelta}"
+                        Value="{Binding Path=Input, Mode=TwoWay}">
+
+                    <i:Interaction.Behaviors>
+                        <behaviors:SliderDragStartedBehavior SliderDragStartedCommand="{Binding Path=SliderStarted}" />
+                        <behaviors:SliderDragStoppedBehavior SliderDragStoppedCommand="{Binding Path=SliderStopped}" />
+                    </i:Interaction.Behaviors>
+                </Slider>
+            </Grid>
+            <TextBlock Grid.Row="2" Margin="0,0,0,10" HorizontalAlignment="Center" Text="{Binding Path=Input}" />
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="HorizontalVariableInput">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Label Content="{Binding Path=DisplayName}" Grid.Row="0" FontWeight="Bold" FontSize="14"
+                               HorizontalAlignment="Center"  VerticalAlignment="Center" />
+            <Slider Grid.Row="1"
+                    Width="150"
+                    Orientation="Horizontal"
+                    AutoToolTipPlacement="BottomRight" AutoToolTipPrecision="1"
+                    Minimum="{Binding Path=MinimumInput}" Maximum="{Binding Path=MaximumInput}"
+                    Value="{Binding Path=Input}">
+
+                    <i:Interaction.Behaviors>
+                        <behaviors:SliderDragStartedBehavior SliderDragStartedCommand="{Binding Path=SliderStarted}" />
+                        <behaviors:SliderDragStoppedBehavior SliderDragStoppedCommand="{Binding Path=SliderStopped}" />
+                    </i:Interaction.Behaviors>
+            </Slider>
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="BridgingCounter">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <TextBlock Text="{Binding Path=Ports, StringFormat='USART Link&#x0A;{0}'}" FontWeight="Bold"
+                       Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="2"/>
+            <Label Content="From A:" Grid.Column="0" Grid.Row="1"/>
+            <TextBox Text="{Binding Path=BytesBridgedFromA}" IsReadOnly="True" Height="20" Grid.Column="0" Grid.Row="2"/>
+            <Label Content="From B:" Grid.Column="1" Margin="1" Grid.Row="1"/>
+            <TextBox Text="{Binding Path=BytesBridgedFromB}" IsReadOnly="True" Height="20" Grid.Column="1" Grid.Row="2"/>
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="COMLink">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <TextBlock Text="{Binding Path=Ports, StringFormat='USART Link&#x0A;{0}'}" FontWeight="Bold"
+                       Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="2"/>
+            <Label Content="From USART:" Grid.Column="0" Grid.Row="1"/>
+            <TextBox Text="{Binding Path=BytesBridgedFromUSART}" IsReadOnly="True" Height="20" Grid.Column="0" Grid.Row="2"/>
+            <Label Content="From COM/Pipe:" Grid.Column="1" Margin="1" Grid.Row="1"/>
+            <TextBox Text="{Binding Path=BytesBridgedFromCOMOrPIPE}" IsReadOnly="True" Height="20" Grid.Column="1" Grid.Row="2"/>
+            <Label Content="Port:" Grid.Column="0" Margin="1" Grid.Row="3"/>
+            <ComboBox Grid.Row="3" Grid.Column="1"
+                      ItemsSource="{Binding Path=AvailablePorts}"
+                      SelectedValue="{Binding Path=ConnectedPort, Mode=TwoWay}"
+                      DropDownOpened="DoPortSelectorUpdate"/>
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="StatusLampView">
+        <ItemsControl ItemsSource="{Binding }">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel Orientation="Horizontal"/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Grid HorizontalAlignment="Center" VerticalAlignment="Center" Margin="4">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="20" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="20" />
+                            <ColumnDefinition Width="20" />
+                        </Grid.ColumnDefinitions>
+                        <ContentControl Grid.Column="0"
+                                Content="{Binding Path=GreenLED}"
+                                ContentTemplate="{StaticResource LEDView}" />
+                        <ContentControl Grid.Column="1"
+                                Content="{Binding Path=RedLED}"
+                                ContentTemplate="{StaticResource LEDView}" />
+                    </Grid>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </DataTemplate>
+
+    <DataTemplate x:Key="DualLampView">
+        <Grid>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="10" />
+                    <RowDefinition Height="10" />
+                </Grid.RowDefinitions>
+                <ContentControl Grid.Row="0"
+                                Content="{Binding Path=LED1}"
+                                ContentTemplate="{StaticResource PWMLEDView}"/>
+                <ContentControl Grid.Row="1"
+                                Content="{Binding Path=LED2}"
+                                ContentTemplate="{StaticResource PWMLEDView}"/>
+            </Grid>
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="SinkMultiplexerView">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="Sink Multiplexer" FontWeight="Bold" FontSize="15" HorizontalAlignment="Left" />
+
+            <StackPanel Grid.Row="1" Orientation="Horizontal">
+                <TextBlock Text="Multiplexer Request A: " />
+                <TextBlock Text="{Binding Path=RequestingControlALevel}" />
+            </StackPanel>
+            <StackPanel Grid.Row="2" Orientation="Horizontal">
+                <TextBlock Text="Multiplexer Request B: " />
+                <TextBlock Text="{Binding Path=RequestingControlBLevel}" />
+            </StackPanel>
+            <StackPanel Grid.Row="3" Orientation="Horizontal">
+                <TextBlock Text="Multiplexer Status: " />
+                <TextBlock Text="{Binding Path=MUXValueALevel}" />
+            </StackPanel>
+            <StackPanel Grid.Row="4" Orientation="Horizontal">
+                <TextBlock Text="Request Status: " />
+                <TextBlock Text="{Binding Path=RequestALevel}" />
+            </StackPanel>
+            <StackPanel Grid.Row="5" Orientation="Horizontal">
+                <TextBlock Text="NodeInControl: " />
+                <TextBlock Text="{Binding Path=NodeInControl}" />
+            </StackPanel>
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="ByteBufferTextBox">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Label Content="{Binding Path=Description, Mode=OneWay}"  Grid.Column="0"/>
+                <ComboBox ItemsSource="{Binding Path=ModeNames}" SelectedItem="{Binding Path=ScreenBufferMode}" Grid.Column="1"/>
+            </Grid>
+            <TextBox Name="ByteBufferTextBox_TextBox" Text="{Binding Path=ScreenBufferText, Mode=OneWay}" IsReadOnly="True"
+                     TextWrapping="Wrap" Grid.Row="1" ScrollViewer.VerticalScrollBarVisibility="Auto"
+                     ScrollViewer.CanContentScroll="True" TextChanged="ByteBufferTextBox_TextBox_TextChanged"
+                     IsUndoEnabled="False">
+                <i:Interaction.Behaviors>
+                    <r:TextInputWithArgsBehavior
+                    TextInputCommand="{Binding Path=NewInputCommand.Command}" />
+                    <behaviors:KeyDownWithArgsBehaviour
+                    KeyDownCommand="{Binding Path=SpecialInputCommand.Command}" />
+                </i:Interaction.Behaviors>
+            </TextBox>
+        </Grid>
+    </DataTemplate>
+
+
+    <DataTemplate x:Key="MicroAndInterfacesView">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Label Grid.Row="0" Grid.Column="0" Content="{Binding Path=Micro.InstanceName, Mode=OneWay}" FontWeight="Bold" FontSize="16" />
+
+            <ContentControl Grid.Row="0" Grid.Column="1"
+                            Content="{Binding Path=LEDGroups}"
+                            ContentTemplate="{StaticResource StatusLampView}" />
+
+            <ContentControl Grid.Row="1" Grid.ColumnSpan="2"
+                            Content="{Binding Path=VoltageInputs}"
+                            VerticalAlignment="Center"
+                            ContentTemplate="{StaticResource VoltageInputView}" />
+        </Grid>
+    </DataTemplate>
+</ResourceDictionary>

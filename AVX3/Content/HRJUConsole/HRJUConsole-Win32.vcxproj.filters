@@ -1,0 +1,120 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Source Files\Common">
+      <UniqueIdentifier>{8e3c8b89-a03c-4728-9052-d14431de3c97}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Generated">
+      <UniqueIdentifier>{3e5d8024-e5d2-4d8f-b33c-7c21452ec984}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\HRJUConsole">
+      <UniqueIdentifier>{3aa795fb-8eeb-4659-9350-1b8f9c10571d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Common">
+      <UniqueIdentifier>{a4dea00e-0b55-4e11-a226-99303ccc681c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Generated">
+      <UniqueIdentifier>{5f7b7650-d567-46ba-86d9-b1a723535524}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\HRJUConsole">
+      <UniqueIdentifier>{7180a747-f935-4906-8a0b-2a07ecbe2011}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Definitions">
+      <UniqueIdentifier>{a1148878-8aee-4cda-9afa-1a8f87fabc00}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <Xml Include="..\Version-AVX3.xml" />
+    <Xml Include="Version-HRJUConsole.xml" />
+    <Xml Include="..\..\Platform\AVX3DiagnosticsDefinition\HRJUConsoleDiagnostics.xml">
+      <Filter>Definitions</Filter>
+    </Xml>
+    <Xml Include="..\..\Platform\AVX3DiagnosticsDefinition\CommonDiagnostics.xml">
+      <Filter>Definitions</Filter>
+    </Xml>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\Common\Source\AppHeader.cpp">
+      <Filter>Source Files\Common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Common\Source\SoftwareVersionReporter.cpp">
+      <Filter>Source Files\Common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Common\Source\Startup.cpp">
+      <Filter>Source Files\Common</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\HRJUConsole.cpp">
+      <Filter>Source Files\HRJUConsole</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\MainTask.cpp">
+      <Filter>Source Files\HRJUConsole</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Generated\FunctionTriggers.cpp">
+      <Filter>Source Files\Generated</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Generated\PeriodicTriggers.cpp">
+      <Filter>Source Files\Generated</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Generated\PGCommandTriggers.cpp">
+      <Filter>Source Files\Generated</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Generated\PGComplexRequestTriggers.cpp">
+      <Filter>Source Files\Generated</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Generated\PGRequestTriggers.cpp">
+      <Filter>Source Files\Generated</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Generated\PGTriggers.cpp">
+      <Filter>Source Files\Generated</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Generated\HRJUConsoleDiagnostics.cpp">
+      <Filter>Source Files\Generated</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Resources\HRJURemoteInterface-Win32.rc">
+      <Filter>Resource Files</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Resources\resource.h">
+      <Filter>Resource Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Common\Interface\SoftwareVersionReporter.h">
+      <Filter>Header Files\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\AppInfo.h">
+      <Filter>Header Files\HRJUConsole</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Generated\VersionNumber.h">
+      <Filter>Header Files\Generated</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\HRJUConsole.h">
+      <Filter>Header Files\HRJUConsole</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\HRJUConsoleUnitHeap.h">
+      <Filter>Header Files\HRJUConsole</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Generated\HRJUConsoleDiagnostics.h">
+      <Filter>Header Files\Generated</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="Doxyfile" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="GenerateCode.mk" />
+  </ItemGroup>
+</Project>

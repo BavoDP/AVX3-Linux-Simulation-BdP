@@ -1,0 +1,288 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
+                    xmlns:vm="clr-namespace:AVX3.HWEmulators.ViewModel;assembly=AVX3.HWEmulators"
+                    xmlns:r="clr-namespace:HamJet.MVVM.ViewResources;assembly=HamJet.MVVM.v1">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/HamJet.MVVM.v1;component/Source/ViewResources/UtilityViews.xaml"/>
+        <ResourceDictionary Source="/HamJet.MVVM.v1;component/Source/ViewResources/Converters/Converters.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <DataTemplate x:Key="IndicatorsView">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="20" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <ContentControl Grid.Column="0"
+                            Content="{Binding Path=UpperGreenLEDD}"
+                            ContentTemplate="{StaticResource LEDView}"
+                            HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <ContentControl Grid.Column="0"
+                            Content="{Binding Path=UpperRedLEDD}"
+                            ContentTemplate="{StaticResource LEDView}"
+                            HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" Text="INNER" FontWeight="Bold" FontSize="15" Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center"  />
+            </Grid>
+
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="20" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <ContentControl Grid.Column="0"
+                            Content="{Binding Path=LowerGreenLEDC}"
+                            ContentTemplate="{StaticResource LEDView}"
+                            HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <ContentControl Grid.Column="0"
+                            Content="{Binding Path=LowerRedLEDC}"
+                            ContentTemplate="{StaticResource LEDView}"
+                            HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" Text="OUTER" FontWeight="Bold" FontSize="15" Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center"  />
+            </Grid>
+
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="20" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <ContentControl Grid.Column="0"
+                            Content="{Binding Path=MainAGreenStatusLED}"
+                            ContentTemplate="{StaticResource LEDView}"
+                            HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <ContentControl Grid.Column="0"
+                            Content="{Binding Path=MainARedStatusLED}"
+                            ContentTemplate="{StaticResource LEDView}"
+                            HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" Text="STATUS A" FontWeight="Bold" FontSize="15" Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center"  />
+            </Grid>
+
+            <Grid Grid.Row="3">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="20" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <ContentControl Grid.Column="0"
+                            Content="{Binding Path=MainBGreenStatusLED}"
+                            ContentTemplate="{StaticResource LEDView}"
+                            HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <ContentControl Grid.Column="0"
+                            Content="{Binding Path=MainBRedStatusLED}"
+                            ContentTemplate="{StaticResource LEDView}"
+                            HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" Text="STATUS B" FontWeight="Bold" FontSize="15" Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center"  />
+            </Grid>
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="DigitalIOView">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="20" />
+                <RowDefinition Height="20" />
+                <RowDefinition Height="20" />
+            </Grid.RowDefinitions>
+            <Label Content="{Binding Path=DisplayName}" Grid.Row="0" FontSize="14"
+                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+            <StackPanel Grid.Row="1" Orientation="Horizontal">
+                <TextBlock Text="In: " Width="25" />
+                <!-- NOTE: This needs to be 'TwoWay' as the View value can be overridden depending on the Out & Dir values! -->
+                <CheckBox IsChecked="{Binding Path=InputState, Converter={StaticResource GPIOPinStateToBoolConverter}, Mode=TwoWay}" />
+            </StackPanel>
+            <StackPanel Grid.Row="2" Orientation="Horizontal">
+                <TextBlock Text="Dir: " Width="25" />
+                <CheckBox IsChecked="{Binding Path=InputDisableState, Converter={StaticResource GPIOPinStateToBoolConverter}, Mode=OneWay}"
+                          IsHitTestVisible="False" Focusable="False"/>
+            </StackPanel>
+            <StackPanel Grid.Row="3" Orientation="Horizontal">
+                <TextBlock Text="Out: " Width="25" />
+                <CheckBox IsChecked="{Binding Path=OutputState, Converter={StaticResource GPIOPinStateToBoolConverter}, Mode=OneWay}"
+                          IsHitTestVisible="False" Focusable="False"/>
+            </StackPanel>
+        </Grid>
+    </DataTemplate>
+
+
+    <DataTemplate x:Key="PCXUEmulatorView">
+        <Grid Background="DimGray">
+            <TabControl TabStripPlacement="Bottom" >
+                <TabItem Header="HMI">
+                    <Border Margin="1" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                        <ContentControl Margin="4"
+                                Content="{Binding}"
+                                ContentTemplate="{StaticResource IndicatorsView}"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch" />
+                    </Border>
+                </TabItem>
+                <TabItem Header="Interfaces">
+                    <Border Margin="1" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                        <ContentControl Margin="3"
+                                    Content="{Binding Path=SinkMultiplexer}"
+                                    ContentTemplate="{StaticResource SinkMultiplexerView}"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch" />
+                    </Border>
+                </TabItem>
+                <TabItem Header="Micros">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <!-- Main A Micro -->
+                        <Border Grid.Row="0" Margin="1" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                            <ContentControl Margin="4"
+                                    Content="{Binding Path=MainAMicroAndInterfaces}"
+                                    ContentTemplate="{StaticResource MicroAndInterfacesView}"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch" />
+                        </Border>
+                        <!-- Main B Micro -->
+                        <Border Grid.Row="1" Margin="1" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                            <ContentControl Margin="4"
+                                    Content="{Binding Path=MainBMicroAndInterfaces}"
+                                    ContentTemplate="{StaticResource MicroAndInterfacesView}"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch" />
+                        </Border>
+                    </Grid>
+                </TabItem>
+                <TabItem Header="Analogue IO">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Margin="2" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                            <StackPanel Orientation="Horizontal" >
+                                <ContentControl Margin="2"
+                                        Content="{Binding Path=AnalogueIn1 }"
+                                        ContentTemplate="{StaticResource ShorterVerticalVariableInput}"
+                                        HorizontalAlignment="Center" VerticalAlignment="Stretch" />
+                                <ContentControl Margin="2"
+                                        Content="{Binding Path=AnalogueIn2 }"
+                                        ContentTemplate="{StaticResource ShorterVerticalVariableInput}"
+                                        HorizontalAlignment="Center" VerticalAlignment="Stretch" />
+                                <ContentControl Margin="2"
+                                        Content="{Binding Path=AnalogueIn3 }"
+                                        ContentTemplate="{StaticResource ShorterVerticalVariableInput}"
+                                        HorizontalAlignment="Center" VerticalAlignment="Stretch" />
+                                <ContentControl Margin="2"
+                                        Content="{Binding Path=AnalogueIn4 }"
+                                        ContentTemplate="{StaticResource ShorterVerticalVariableInput}"
+                                        HorizontalAlignment="Center" VerticalAlignment="Stretch" />
+                            </StackPanel>
+                        </Border>
+                        <Grid Grid.Column="1" Margin="2">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="120"/>
+                                <RowDefinition Height="120"/>
+                            </Grid.RowDefinitions>
+                            <Border Grid.Row="0" Margin="1" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                                <ContentControl Margin="10,5,0,0"
+                                        Content="{Binding Path=AnalogueOut1 }"
+                                        ContentTemplate="{StaticResource AnalogueOutputView}" />
+                            </Border>
+                            <Border Grid.Row="1" Margin="1" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                                <ContentControl Margin="10,5,0,0"
+                                        Content="{Binding Path=AnalogueOut2 }"
+                                        ContentTemplate="{StaticResource AnalogueOutputView}" />
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </TabItem>
+                <TabItem Header="Digital IO">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Grid Grid.Row="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Column="0" Margin="1" Background="DarkGray" BorderBrush="LightGray" BorderThickness="1" CornerRadius="5">
+                                <ContentControl Margin="2" Content="{Binding Path=DigitalIO1 }"
+                                                ContentTemplate="{StaticResource DigitalIOView}" />
+                            </Border>
+                            <Border Grid.Column="1" Margin="1" Background="DarkGray" BorderBrush="LightGray" BorderThickness="1" CornerRadius="5">
+                                <ContentControl Margin="2" Content="{Binding Path=DigitalIO2 }"
+                                                ContentTemplate="{StaticResource DigitalIOView}" />
+                            </Border>
+                            <Border Grid.Column="2" Margin="1" Background="DarkGray" BorderBrush="LightGray" BorderThickness="1" CornerRadius="5">
+                                <ContentControl Margin="2" Content="{Binding Path=DigitalIO3 }"
+                                                ContentTemplate="{StaticResource DigitalIOView}" />
+                            </Border>
+                            <Border Grid.Column="3" Margin="1" Background="DarkGray" BorderBrush="LightGray" BorderThickness="1" CornerRadius="5">
+                                <ContentControl Margin="2" Content="{Binding Path=DigitalIO4 }"
+                                                ContentTemplate="{StaticResource DigitalIOView}" />
+                            </Border>
+                            <Border Grid.Column="4" Margin="1" Background="DarkGray" BorderBrush="LightGray" BorderThickness="1" CornerRadius="5">
+                                <ContentControl Margin="2" Content="{Binding Path=DigitalIO5 }"
+                                                ContentTemplate="{StaticResource DigitalIOView}" />
+                            </Border>
+                            <Border Grid.Column="5" Margin="1" Background="DarkGray" BorderBrush="LightGray" BorderThickness="1" CornerRadius="5">
+                                <ContentControl Margin="2" Content="{Binding Path=DigitalIO6 }"
+                                                ContentTemplate="{StaticResource DigitalIOView}" />
+                            </Border>
+                            <Border Grid.Column="6" Margin="1" Background="DarkGray" BorderBrush="LightGray" BorderThickness="1" CornerRadius="5">
+                                <ContentControl Margin="2" Content="{Binding Path=DigitalIO7 }"
+                                                ContentTemplate="{StaticResource DigitalIOView}" />
+                            </Border>
+                            <Border Grid.Column="7" Margin="1" Background="DarkGray" BorderBrush="LightGray" BorderThickness="1" CornerRadius="5">
+                                <ContentControl Margin="2" Content="{Binding Path=DigitalIO8 }"
+                                                ContentTemplate="{StaticResource DigitalIOView}" />
+                            </Border>
+                            <Border Grid.Column="8" Margin="1" Background="DarkGray" BorderBrush="LightGray" BorderThickness="1" CornerRadius="5">
+                                <ContentControl Margin="2" Content="{Binding Path=DigitalIO9 }"
+                                                ContentTemplate="{StaticResource DigitalIOView}" />
+                            </Border>
+                            <Border Grid.Column="9" Margin="1" Background="DarkGray" BorderBrush="LightGray" BorderThickness="1" CornerRadius="5">
+                                <ContentControl Margin="2" Content="{Binding Path=DigitalIO10 }"
+                                                ContentTemplate="{StaticResource DigitalIOView}" />
+                            </Border>
+                        </Grid>
+                        <Border Grid.Row="1" Margin="1" Background="DarkGray" BorderBrush="LightGray" BorderThickness="1" CornerRadius="5">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="200"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                                    <TextBlock Margin="0,10,5,0" Text="Relay 1 State: " />
+                                    <TextBlock Margin="0,10,0,0" Text="{Binding Path=Relay1.State.State}" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                    <TextBlock Margin="0,10,5,0" Text="Relay 2 State: " />
+                                    <TextBlock Margin="0,10,0,0" Text="{Binding Path=Relay2.State.State}" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </TabItem>
+            </TabControl>
+        </Grid>
+    </DataTemplate>
+
+</ResourceDictionary>

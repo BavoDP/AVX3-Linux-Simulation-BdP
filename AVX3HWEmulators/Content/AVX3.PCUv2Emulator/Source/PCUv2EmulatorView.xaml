@@ -1,0 +1,766 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vm="clr-namespace:AVX3.HWEmulators.ViewModel;assembly=AVX3.HWEmulators"
+                    xmlns:pcuevm="clr-namespace:AVX3.PCUEmulator.ViewModel;assembly=AVX3.PCUEmulator.ViewModel"
+                    >
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/HamJet.MVVM.v1;component/Source/ViewResources/UtilityViews.xaml"/>
+        <ResourceDictionary Source="/HamJet.MVVM.v1;component/Source/ViewResources/Converters/Converters.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <DataTemplate x:Key="RelayParametersView">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="Relay and Switch States" FontWeight="Bold" FontSize="15" HorizontalAlignment="Left" />
+
+            <StackPanel Grid.Row="1" Orientation="Horizontal">
+                <TextBlock Margin="0,10,5,0" Text="Auxiliary Relay 1 State: " />
+                <TextBlock Margin="0,10,0,0" Text="{Binding Path=AuxiliaryRelay1.State}" />
+            </StackPanel>
+            <StackPanel Grid.Row="2" Orientation="Horizontal">
+                <TextBlock Margin="0,0,5,0" Text="Auxiliary Relay 2 State: " />
+                <TextBlock Margin="0,0,0,0" Text="{Binding Path=AuxiliaryRelay2.State}" />
+            </StackPanel>
+            <StackPanel Grid.Row="3" Orientation="Horizontal">
+                <TextBlock Margin="0,0,5,0" Text="Idle Switch 1 State (N.O): " />
+                <TextBlock Text="{Binding Path=IdleSwitch1NO.State}" />
+            </StackPanel>
+            <StackPanel Grid.Row="4" Orientation="Horizontal">
+                <TextBlock Margin="0,0,5,0" Text="Idle Switch 2 State (N.O): " />
+                <TextBlock Text="{Binding Path=IdleSwitch2NO.State}" />
+            </StackPanel>
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="PowerSupplyView">
+        <StackPanel Orientation="Horizontal">
+            <TextBlock Margin="5,0,5,0" Text="Power Enable: " />
+            <TextBlock Text="{Binding Path=PowerEnable.Level}" />
+            <TextBlock Margin="5,0,5,0" Text="Sys Power On: " />
+            <TextBlock Text="{Binding Path=SysPowerOn.Level}" />
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="EmergencyDisengageInterfaceView">
+        <StackPanel Orientation="Vertical">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Rollover: " />
+                <CheckBox IsChecked="{Binding Path=RolloverSignal.PinLevel, Converter={StaticResource GPIOPinLevelToBoolConverter}, Mode=TwoWay}" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Engine Disengage: " />
+                <CheckBox IsChecked="{Binding Path=EngineDisengageSignal.PinLevel, Converter={StaticResource GPIOPinLevelToBoolConverter}, Mode=TwoWay}" />
+            </StackPanel>
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="ThrottleInterfaceView" DataType="{x:Type vm:ThrottleInterfaceViewModel}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="160" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Grid.ColumnSpan="2" Orientation="Horizontal">
+                <TextBlock FontWeight="Bold" Text="{Binding Path=DisplayName}" />
+                <TextBlock Text=": " />
+                <TextBlock Text="{Binding Path=Throttle.AnalogueOutputLabel}" />
+            </StackPanel>
+
+            <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal">
+                <TextBlock Text="DAC1 Value: " />
+                <TextBlock Text="{Binding Path=Throttle.DAC1Value}" />
+            </StackPanel>
+            <ProgressBar Grid.Row="1" Grid.Column="1" Margin="10,5,10,5" Height="10" Width="100" Minimum="0" Maximum="65535" Value="{Binding Path=Throttle.DAC1Value, Mode=OneWay}" />
+
+            <StackPanel Grid.Row="2" Grid.Column="0" Orientation="Horizontal">
+                <TextBlock Text="DAC2 Value: " />
+                <TextBlock Text="{Binding Path=Throttle.DAC2Value}" />
+            </StackPanel>
+            <ProgressBar Grid.Row="2" Grid.Column="1" Margin="10,5,10,5" Height="10" Width="100" Minimum="0" Maximum="65535" Value="{Binding Path=Throttle.DAC2Value, Mode=OneWay}" />
+
+            <StackPanel Grid.Row="3" Grid.Column="0" Orientation="Horizontal">
+                <TextBlock Text="Push-Pull PWM Duty: " />
+                <TextBlock Text="{Binding Path=Throttle.DACSwitchPWMDuty}" />
+            </StackPanel>
+            <ProgressBar Grid.Row="3" Grid.Column="1" Margin="10,5,10,5" Height="10" Width="100" Minimum="0" Maximum="10000" Value="{Binding Path=Throttle.DACSwitchPWMDuty, Mode=OneWay}" />
+
+            <StackPanel Grid.Row="4" Grid.Column="0" Orientation="Horizontal">
+                <TextBlock Text="Push-Pull Frequency: " />
+                <TextBlock Text="{Binding Path=Throttle.DACSwitchFrequency}" />
+            </StackPanel>
+            <ProgressBar Grid.Row="4" Grid.Column="1" Margin="10,5,10,5" Height="10" Width="100" Minimum="0" Maximum="1000" Value="{Binding Path=Throttle.DACSwitchFrequency, Mode=OneWay}" />
+
+            <StackPanel Grid.Row="5" Grid.Column="0" Orientation="Horizontal">
+                <TextBlock Text="Open-Drain PWM Duty: " />
+                <TextBlock Text="{Binding Path=Throttle.OpenDrainPWMDuty}" />
+            </StackPanel>
+            <ProgressBar Grid.Row="5" Grid.Column="1" Margin="10,5,10,5" Height="10" Width="100" Minimum="0" Maximum="10000" Value="{Binding Path=Throttle.OpenDrainPWMDuty, Mode=OneWay}" />
+
+            <StackPanel Grid.Row="6" Grid.Column="0" Orientation="Horizontal">
+                <TextBlock Text="Open-Drain Frequency: " />
+                <TextBlock Text="{Binding Path=Throttle.OpenDrainFrequency}" />
+            </StackPanel>
+            <ProgressBar Grid.Row="6" Grid.Column="1" Margin="10,5,10,5" Height="10" Width="100" Minimum="0" Maximum="1000" Value="{Binding Path=Throttle.OpenDrainFrequency, Mode=OneWay}" />
+
+            <StackPanel Grid.Row="7" Grid.ColumnSpan="2" Orientation="Horizontal">
+                <TextBlock Text="Short Circuit Monitor: " />
+                <CheckBox IsChecked="{Binding Path=Throttle.ShortCircuitMonitorToGround, Mode=TwoWay}" />
+            </StackPanel>
+
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="ThrottlesInterfaceView">
+        <StackPanel Orientation="Vertical">
+            <StackPanel Orientation="Horizontal">
+                <ContentControl Margin="0,5,15,5" Content="{Binding Path=PrimaryThrottle}" ContentTemplate="{StaticResource ThrottleInterfaceView}"/>
+                <ContentControl Margin="0,5,15,5" Content="{Binding Path=SecondaryThrottle}" ContentTemplate="{StaticResource ThrottleInterfaceView}"/>
+            </StackPanel>
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="DualBiasPotentiometerView">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal">
+                <TextBlock Text="Primary Throttle Bias Value: " />
+                <TextBlock Text="{Binding Path=PrimaryBiasValue}" />
+            </StackPanel>
+            <ProgressBar Grid.Row="0" Grid.Column="1" Margin="10,5,10,5" Height="10" Width="100" Minimum="0" Maximum="65535" Value="{Binding Path=PrimaryBiasValue, Mode=OneWay}" />
+
+            <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal">
+                <TextBlock Text="Secondary Throttle Bias Value: " />
+                <TextBlock Text="{Binding Path=SecondaryBiasValue}" />
+            </StackPanel>
+            <ProgressBar Grid.Row="1" Grid.Column="1" Margin="10,5,10,5" Height="10" Width="100" Minimum="0" Maximum="65535" Value="{Binding Path=SecondaryBiasValue, Mode=OneWay}" />
+        </Grid>
+    </DataTemplate>
+
+
+    <DataTemplate x:Key="EngineInterfaceView">
+        <StackPanel Orientation="Vertical">
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock Text="Engine Start Enabled: " />
+                <TextBlock Text="{Binding Path=EngineStartInterlock.Level}" />
+            </StackPanel>
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock Text="Throttle Increment: " />
+                <CheckBox IsChecked="{Binding Path=IncThrottle.State, Converter={StaticResource GPIOPinStateToBoolConverter}, Mode=OneWay}" IsEnabled="False" />
+                <TextBlock Text=" Throttle Decrement: " />
+                <CheckBox IsChecked="{Binding Path=DecThrottle.State, Converter={StaticResource GPIOPinStateToBoolConverter}, Mode=OneWay}" IsEnabled="False" />
+            </StackPanel>
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock Text="Engine Running: " />
+                <TextBlock Text="{Binding Path=EngineRunning.PinLevel}" />
+                <TextBlock Text="Engine In Local: " />
+                <CheckBox IsChecked="{Binding Path=EngineInLocal.PinLevel, Converter={StaticResource GPIOPinLevelToBoolConverter}, Mode=TwoWay}" />
+            </StackPanel>
+            <StackPanel Margin="0,0,0,5" Grid.Row="0" Grid.Column="0" Orientation="Horizontal">
+                <TextBlock Text="Engine RPM: " />
+                <ProgressBar Height="10" Width="180" Minimum="0" Maximum="8000" Value="{Binding Path=Engine.RPM, Mode=OneWay}" />
+                <TextBlock Text="{Binding Path=Engine.RPM, Mode=OneWay}" Width="50" Margin="5,0,5,0"/>
+            </StackPanel>
+            <ContentControl Margin="0,5,15,5" Content="{Binding Path=BiasPotentiometers}" ContentTemplate="{StaticResource DualBiasPotentiometerView}"/>
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="PCUv2EmulatorView" DataType="{x:Type pcuevm:PCUv2EmulatorViewModel}">
+        <Grid Background="DimGray">
+            <TabControl TabStripPlacement="Bottom" >
+                <TabItem Header="Interfaces">
+                    <Border Margin="1" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Border Grid.Row="0" BorderBrush="Black" Margin="1" BorderThickness="1"
+                                HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                                <ContentControl
+                                Margin="5"
+                                Content="{Binding Path=SinkMultiplexer}"
+                                ContentTemplate="{StaticResource SinkMultiplexerView}"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch" />
+                            </Border>
+                            <Border Grid.Row="1" BorderBrush="Black" Margin="1" BorderThickness="1"
+                                HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                                <StackPanel  Margin="5,5,0,5" >
+                                    <!-- Gearbox -->
+                                    <TextBlock FontWeight="Bold" Margin="0,0,0,3">Gearbox Interface</TextBlock>
+                                    <ContentControl
+                                            Content="{Binding Path=GearboxActuator}"
+                                            ContentTemplate="{StaticResource V2GearboxActuatorView}"
+                                            HorizontalAlignment="Stretch"
+                                            VerticalAlignment="Stretch" />
+                                    <ContentControl
+                                            Content="{Binding Path=GearboxInterface}"
+                                            ContentTemplate="{StaticResource GearboxInterfaceView}"
+                                            HorizontalAlignment="Stretch"
+                                            VerticalAlignment="Stretch" />
+                                    <!-- Throttle Switching -->
+                                    <TextBlock FontWeight="Bold" Margin="0,5,0,3">Throttle Select</TextBlock>
+                                    <StackPanel Orientation="Horizontal" >
+                                        <StackPanel Orientation="Horizontal" Width="290">
+                                            <TextBlock Text="Primary Enable Alternate: " />
+                                            <TextBlock Text="{Binding Path=EngineInterface.PrimaryEnableAlternate.Level}" />
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" Width="290">
+                                            <TextBlock Text="Secondary Enable Alternate: " />
+                                            <TextBlock Text="{Binding Path=EngineInterface.SecondaryEnableAlternate.Level}" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Throttle Select: " />
+                                        <TextBlock Text="{Binding Path=EngineInterface.ThrottleSelect.State}" />
+                                    </StackPanel>
+                                    <ContentControl
+                                    Content="{Binding Path=EngineInterface}"
+                                    ContentTemplate="{StaticResource ThrottlesInterfaceView}"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch" />
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Row="2" BorderBrush="Black" Margin="1" BorderThickness="1"
+                                HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <ContentControl
+                                        Margin="5"
+                                        Content="{Binding Path=KeySwitchInterface}"
+                                        ContentTemplate="{StaticResource KeySwitchInterfaceView}"
+                                        HorizontalAlignment="Stretch"
+                                        VerticalAlignment="Stretch" />
+                                        <ContentControl
+                                        Margin="5"
+                                        Content="{Binding Path=PowerSupply}"
+                                        ContentTemplate="{StaticResource PowerSupplyView}"
+                                        HorizontalAlignment="Stretch"
+                                        VerticalAlignment="Stretch" />
+                                    </StackPanel>
+                                    <ContentControl
+                                        Margin="5"
+                                        Content="{Binding Path=EmergencyDisengageInterface}"
+                                        ContentTemplate="{StaticResource EmergencyDisengageInterfaceView}"
+                                        HorizontalAlignment="Stretch"
+                                        VerticalAlignment="Stretch" />
+                                    <ContentControl
+                                        Margin="5"
+                                        Content="{Binding Path=EngineInterface}"
+                                        ContentTemplate="{StaticResource EngineInterfaceView}"
+                                        HorizontalAlignment="Stretch"
+                                        VerticalAlignment="Stretch" />
+
+                                    <!--Bind to the ScreenEmulatorGUI on this tab so the application starts on Emulator startup-->
+                                    <!--Starting the ScreenEmulatorGUI on tab switching is much less reliable? The GUI crashes sometimes.-->
+                                    <ContentControl
+                                        Content="{Binding Path=LCULocalControl.ScreenEmulatorGUI}"
+                                        Visibility="Hidden"
+                                        Height="0"
+                                        />
+
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Row="3" BorderBrush="Black" Margin="1" BorderThickness="1"
+                                HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                                <ContentControl
+                                    Margin="5"
+                                    Content="{Binding Path=RelayAndSwitchInterface}"
+                                    ContentTemplate="{StaticResource RelayParametersView}"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch" />
+                            </Border>
+                            <Border Grid.Row="4" BorderBrush="Black" Margin="1" BorderThickness="1"
+                                HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <StackPanel Orientation="Vertical">
+                                            <TextBlock Text="Battery Int A " />
+                                            <CheckBox  IsChecked="{Binding Path=BatteryInterruptA.PinState, Converter={StaticResource GPIOPinStateToBoolConverter}, Mode=TwoWay}" />
+                                        </StackPanel>
+                                        <StackPanel Orientation="Vertical">
+                                            <TextBlock Text="Battery Int B " />
+                                            <CheckBox  IsChecked="{Binding Path=BatteryInterruptB.PinState, Converter={StaticResource GPIOPinStateToBoolConverter}, Mode=TwoWay}" />
+                                        </StackPanel>
+                                        <StackPanel Orientation="Vertical">
+                                            <TextBlock Text="Battery selected " />
+                                            <CheckBox  IsChecked="{Binding Path=BatteryInput.BatterySelected.PinState, Converter={StaticResource GPIOPinStateToBoolConverter}, Mode=TwoWay}" />
+                                        </StackPanel>
+                                        <StackPanel Orientation="Vertical">
+                                            <TextBlock Text="Battery Overide " />
+                                            <TextBlock Text="{Binding Path=BatteryInput.BatteryOveride.Level}" />
+                                        </StackPanel>
+                                        <StackPanel Orientation="Vertical">
+                                            <TextBlock Text="Battery Overide selected " />
+                                            <TextBlock Text="{Binding Path=BatteryInput.BatteryOverideSelect.Level}" />
+                                        </StackPanel>
+                                    </StackPanel>
+
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </TabItem>
+                <TabItem Header="Micros">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <!-- MainA Micro -->
+                        <Border Grid.Row="0" Margin="1" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                            <ContentControl Margin="4"
+                            Content="{Binding Path=MainAMicroAndInterfaces}"
+                            ContentTemplate="{StaticResource MicroAndInterfacesView}"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            />
+                        </Border>
+                        <!-- MainB Micro -->
+                        <Border Grid.Row="1" Margin="1" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                            <ContentControl Margin="4"
+                            Content="{Binding Path=MainBMicroAndInterfaces}"
+                            ContentTemplate="{StaticResource MicroAndInterfacesView}"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            />
+                        </Border>
+                        <!-- Backup Micro -->
+                        <Border Grid.Row="2" Margin="1" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                            <ContentControl Margin="4"
+                            Content="{Binding Path=BackupMicroAndInterfaces}"
+                            ContentTemplate="{StaticResource MicroAndInterfacesView}"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            />
+                        </Border>
+                        <!-- LCUMain Micro -->
+                        <Border Grid.Row="3" Margin="1" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                            <ContentControl Margin="4"
+                            Content="{Binding Path=LCULocalControl.MainMicroAndInterfaces}"
+                            ContentTemplate="{StaticResource MicroAndInterfacesView}"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            />
+                        </Border>
+                    </Grid>
+                </TabItem>
+                <TabItem Header="LocalControl">
+                    <Border Margin="1" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                        <Grid Margin="5">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid Grid.Column="0" Margin="5">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid Grid.Row="0" Grid.Column="0">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <Grid Grid.Row="0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid Grid.Column="0">
+                                            <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                                <StackPanel.Resources>
+                                                    <Style TargetType="{x:Type ContentControl}">
+                                                        <Setter Property="Margin" Value="5,10,5,10"/>
+                                                    </Style>
+                                                </StackPanel.Resources>
+                                                <ContentControl Content="{Binding Path=LCULocalControl.NavUpButton}"
+                                                ContentTemplate="{StaticResource UnilluminatedButtonView}" Height ="60" Width="60" HorizontalAlignment="Center"/>
+                                                <ContentControl Content="{Binding Path=LCULocalControl.NavDownButton}"
+                                                ContentTemplate="{StaticResource UnilluminatedButtonView}" Height ="60" Width="60" HorizontalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Grid>
+                                        <Grid Grid.Column="1">
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                <ContentControl Content="{Binding Path=LCULocalControl.LCDBacklight1}"
+                                                    ContentTemplate="{StaticResource PWMLEDView}" Height ="240" Width="20" Margin="5,5,0,5" VerticalAlignment="Center"/>
+                                                <ContentPresenter Height="240" Width="320"
+                                                    Content="{Binding LCULocalControl.ScreenEmulatorGUI}" Margin="5"/>
+                                                <ContentControl Content="{Binding Path=LCULocalControl.LCDBacklight2}"
+                                                    ContentTemplate="{StaticResource PWMLEDView}" Height ="240" Width="20" Margin="0,5,5,5" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Grid>
+                                        <Grid Grid.Column="2">
+                                            <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                                <StackPanel.Resources>
+                                                    <Style TargetType="{x:Type ContentControl}">
+                                                        <Setter Property="Margin" Value="5,10,5,10"/>
+                                                    </Style>
+                                                </StackPanel.Resources>
+                                                <ContentControl Content="{Binding Path=LCULocalControl.NavEscButton}"
+                                                ContentTemplate="{StaticResource UnilluminatedButtonView}" Height ="60" Width="70" HorizontalAlignment="Center"/>
+                                                <ContentControl Content="{Binding Path=LCULocalControl.NavEnterButton}"
+                                                ContentTemplate="{StaticResource UnilluminatedButtonView}" Height ="60" Width="70" HorizontalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Grid>
+                                    <Grid Grid.Row="1" Margin="15">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid Grid.Column="0">
+                                            <!--POWER and INTERLOCKS switches are mounted on the LCU panel but are wired up straight to the PCU-->
+                                            <StackPanel Orientation="Vertical">
+                                                <TextBlock Text="Power Override: " />
+                                                <CheckBox IsChecked="{Binding Path=LocalPowerOverride.PinState, Converter={StaticResource GPIOPinStateToBoolConverter}, Mode=TwoWay}" />
+                                                <TextBlock Text="INTERLOCKS OVERRIDE: " />
+                                                <CheckBox  IsChecked="{Binding Path=InterlocksOverride.PinState, Converter={StaticResource GPIOPinStateToBoolConverter}, Mode=TwoWay}" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </Grid>
+                                </Grid>
+                                <Grid Grid.Column="1" Margin="10, 0, 0, 0" >
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="40" />
+                                    </Grid.RowDefinitions>
+                                    <Grid Grid.Row="0" Margin="0, 260, 0, 0">
+                                        <ContentControl HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                Content="{Binding Path=LCULocalControl.AlarmLED}"
+                                                ContentTemplate="{StaticResource PWMLEDView}" />
+                                        <TextBlock Text="ALARM"
+                                                FontWeight="Bold"
+                                                Foreground="PaleVioletRed"
+                                                HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Grid>
+                                    <Grid Grid.Row="1">
+                                        <ContentControl Content="{Binding Path=LCULocalControl.AlarmAcknowledgeButton}"
+                                                ContentTemplate="{StaticResource UnilluminatedButtonView}" Height ="60" Width="60" HorizontalAlignment="Center"/>
+                                    </Grid>
+                                    <ContentControl Grid.Row="2"
+                                            Content="{Binding Path=LCULocalControl.AlarmSounder}"
+                                            ContentTemplate="{StaticResource PWMLEDView}" />
+                                    <TextBlock Grid.Row="2"
+                                                Text="SOUNDER"
+                                            FontWeight="Bold"
+                                            Foreground="Gray"
+                                            HorizontalAlignment="Center" VerticalAlignment="Bottom" />
+                                </Grid>
+                            </Grid>
+                            <Grid Grid.Column="1">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <Grid Grid.Row="0">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="100" />
+                                        <ColumnDefinition Width="20" />
+                                        <ColumnDefinition Width="100" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid Grid.Row="0" Grid.Column="0">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+                                        <Grid Grid.Row="0">
+                                            <ContentControl HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                Content="{Binding Path=LCULocalControl.LocalActiveLED}"
+                                                ContentTemplate="{StaticResource PWMLEDView}" />
+                                            <TextBlock
+                                                Text="ACTIVE"
+                                                FontWeight="Bold"
+                                                Foreground="Gray"
+                                                HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        </Grid>
+                                        <Grid Grid.Row="1">
+                                            <ContentControl Content="{Binding Path=LCULocalControl.LocalOnOffButton}"
+                                                ContentTemplate="{StaticResource UnilluminatedButtonView}" Height ="85" Width="45" HorizontalAlignment="Center"/>
+                                        </Grid>
+                                    </Grid>
+                                    <Grid Grid.Row="0" Grid.Column="1">
+                                        <StackPanel Orientation="Vertical" VerticalAlignment="Bottom">
+                                            <StackPanel.Resources>
+                                                <Style TargetType="{x:Type ContentControl}">
+                                                    <Setter Property="Margin" Value="3,3,3,3"/>
+                                                </Style>
+                                            </StackPanel.Resources>
+                                            <ContentControl Content="{Binding Path=LCULocalControl.FeedbackTrackbar.YPs[0]}"
+                                                ContentTemplate="{StaticResource PWMLEDView}"
+                                                Width="10" Height="20"/>
+                                            <ContentControl Content="{Binding Path=LCULocalControl.FeedbackTrackbar.YPs[1]}"
+                                                ContentTemplate="{StaticResource PWMLEDView}"
+                                                Width="10" Height="20"/>
+                                            <ContentControl Content="{Binding Path=LCULocalControl.FeedbackTrackbar.YPs[2]}"
+                                                ContentTemplate="{StaticResource PWMLEDView}"
+                                                Width="10" Height="20"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <Grid Grid.Row="0" Grid.Column="2">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+                                        <Grid Grid.Row="0">
+                                            <ContentControl Content="{Binding Path=LCULocalControl.IncrementRPMButton}"
+                                                ContentTemplate="{StaticResource UnilluminatedButtonView}" Height="50" Width="50" Margin="0, 0, 0, 5"/>
+                                        </Grid>
+                                        <TextBlock Grid.Row="1" Grid.Column="0" Text="RPM" FontWeight="Bold" Foreground="Gray"
+                                                   HorizontalAlignment="Center" />
+                                        <Grid Grid.Row="2">
+                                            <ContentControl Content="{Binding Path=LCULocalControl.DecrementRPMButton}"
+                                                ContentTemplate="{StaticResource UnilluminatedButtonView}" Height="50" Width="50"/>
+                                        </Grid>
+                                    </Grid>
+
+                                    <Grid Grid.Row="1" Grid.Column="0">
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                            <StackPanel.Resources>
+                                                <Style TargetType="{x:Type ContentControl}">
+                                                    <Setter Property="Margin" Value="3,3,3,3"/>
+                                                </Style>
+                                            </StackPanel.Resources>
+                                            <ContentControl Content="{Binding Path=LCULocalControl.FeedbackTrackbar.XNs[0]}"
+                                            ContentTemplate="{StaticResource PWMLEDView}"
+                                            Width="20" Height="10"/>
+                                            <ContentControl Content="{Binding Path=LCULocalControl.FeedbackTrackbar.XNs[1]}"
+                                            ContentTemplate="{StaticResource PWMLEDView}"
+                                            Width="20" Height="10"/>
+                                            <ContentControl Content="{Binding Path=LCULocalControl.FeedbackTrackbar.XNs[2]}"
+                                            ContentTemplate="{StaticResource PWMLEDView}"
+                                            Width="20" Height="10"/>
+                                            <ContentControl Content="{Binding Path=LCULocalControl.FeedbackTrackbar.XNs[3]}"
+                                            ContentTemplate="{StaticResource PWMLEDView}"
+                                            Width="20" Height="10"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <Grid Grid.Row="1" Grid.Column="1">
+                                        <ContentControl Content="{Binding Path=LCULocalControl.FeedbackTrackbar.Center}"
+                                            ContentTemplate="{StaticResource PWMLEDView}"
+                                            Width="10" Height="10"/>
+                                    </Grid>
+
+                                    <Grid Grid.Row="1" Grid.Column="2">
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                            <StackPanel.Resources>
+                                                <Style TargetType="{x:Type ContentControl}">
+                                                    <Setter Property="Margin" Value="3,3,3,3"/>
+                                                </Style>
+                                            </StackPanel.Resources>
+                                            <ContentControl Content="{Binding Path=LCULocalControl.FeedbackTrackbar.XPs[3]}"
+                                                    ContentTemplate="{StaticResource PWMLEDView}"
+                                                    Width="20" Height="10"/>
+                                            <ContentControl Content="{Binding Path=LCULocalControl.FeedbackTrackbar.XPs[2]}"
+                                                    ContentTemplate="{StaticResource PWMLEDView}"
+                                                    Width="20" Height="10"/>
+                                            <ContentControl Content="{Binding Path=LCULocalControl.FeedbackTrackbar.XPs[1]}"
+                                                    ContentTemplate="{StaticResource PWMLEDView}"
+                                                    Width="20" Height="10"/>
+                                            <ContentControl Content="{Binding Path=LCULocalControl.FeedbackTrackbar.XPs[0]}"
+                                                    ContentTemplate="{StaticResource PWMLEDView}"
+                                                    Width="20" Height="10"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <Grid Grid.Row="2" Grid.Column="1">
+                                        <StackPanel Orientation="Vertical" VerticalAlignment="Top">
+                                            <StackPanel.Resources>
+                                                <Style TargetType="{x:Type ContentControl}">
+                                                    <Setter Property="Margin" Value="3,5,3,5"/>
+                                                </Style>
+                                            </StackPanel.Resources>
+                                            <ContentControl Content="{Binding Path=LCULocalControl.FeedbackTrackbar.YNs[2]}"
+                                                    ContentTemplate="{StaticResource PWMLEDView}"
+                                                    Width="10" Height="20"/>
+                                            <ContentControl Content="{Binding Path=LCULocalControl.FeedbackTrackbar.YNs[1]}"
+                                                    ContentTemplate="{StaticResource PWMLEDView}"
+                                                    Width="10" Height="20"/>
+                                            <ContentControl Content="{Binding Path=LCULocalControl.FeedbackTrackbar.YNs[0]}"
+                                                    ContentTemplate="{StaticResource PWMLEDView}"
+                                                    Width="10" Height="20"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                </Grid>
+
+                                <Grid Grid.Row="1">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="25" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Grid Grid.Row="0" Grid.Column="2">
+                                        <ContentControl Content="{Binding Path=LCULocalControl.IncrementReverseButton}"
+                                            ContentTemplate="{StaticResource UnilluminatedButtonView}" Height="50" Width="50" Margin="3"/>
+                                    </Grid>
+                                    <Grid Grid.Row="0" Grid.Column="3">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <ContentControl Grid.Row="0" Grid.Column="0"
+                                            Content="{Binding Path=LCULocalControl.DriveLED}"
+                                            ContentTemplate="{StaticResource PWMLEDView}"
+                                            Width="20" Height="20"/>
+                                        <TextBlock Grid.Row="0" Grid.Column="0" Text="D" />
+                                        <ContentControl Grid.Row="1" Grid.Column="1"
+                                            Content="{Binding Path=LCULocalControl.NeutralLED}"
+                                            ContentTemplate="{StaticResource PWMLEDView}"
+                                            Width="20" Height="20" />
+                                        <TextBlock Grid.Row="1" Grid.Column="1" Text="N" />
+                                        <ContentControl Grid.Row="2" Grid.Column="2"
+                                            Content="{Binding Path=LCULocalControl.BackflushLED}"
+                                            ContentTemplate="{StaticResource PWMLEDView}"
+                                            Width="20" Height="20"/>
+                                        <TextBlock Grid.Row="2" Grid.Column="2" Text="B" />
+                                    </Grid>
+
+                                    <Grid Grid.Row="1" Grid.Column="1">
+                                        <ContentControl Content="{Binding Path=LCULocalControl.PortSteeringButton}"
+                                            ContentTemplate="{StaticResource UnilluminatedButtonView}" Height="50" Width="50" Margin="3"/>
+                                    </Grid>
+
+                                    <Grid Grid.Row="1" Grid.Column="2">
+                                        <ContentControl Content="{Binding Path=LCULocalControl.ChangeGearboxStateButton}"
+                                            ContentTemplate="{StaticResource UnilluminatedButtonView}" Height="50" Width="50" Margin="3"/>
+                                    </Grid>
+
+                                    <Grid Grid.Row="1" Grid.Column="3">
+                                        <ContentControl Content="{Binding Path=LCULocalControl.StarboardSteeringButton}"
+                                            ContentTemplate="{StaticResource UnilluminatedButtonView}" Height="50" Width="50" Margin="3"/>
+                                    </Grid>
+
+                                    <Grid Grid.Row="2" Grid.Column="2">
+                                        <ContentControl Content="{Binding Path=LCULocalControl.DecrementReverseButton}"
+                                            ContentTemplate="{StaticResource UnilluminatedButtonView}" Height="50" Width="50" Margin="3"/>
+                                    </Grid>
+                                </Grid>
+                            </Grid>
+                        </Grid>
+                    </Border>
+                </TabItem>
+                <TabItem Header="Links">
+                    <Border Margin="1" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <!-- Main A <-> Main B USART Link Counters -->
+                            <Border Grid.Row="0" BorderBrush="Black" Margin="1" BorderThickness="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                                <ContentControl Margin="3"
+                                Content="{Binding Path=MainAMainBUSARTLink }"
+                                ContentTemplate="{StaticResource BridgingCounter}"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Top"
+                                />
+                            </Border>
+                            <!-- Main A <-> Backup USART Link Counters -->
+                            <Border Grid.Row="1" Grid.RowSpan="2" BorderBrush="Black" Margin="1" BorderThickness="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                                <ContentControl Margin="3"
+                                Content="{Binding Path=BackupMainAUSARTLink }"
+                                ContentTemplate="{StaticResource BridgingCounter}"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Top"
+                                />
+                            </Border>
+                            <!-- Main B <-> Backup USART Link Counters -->
+                            <Border Grid.Row="2" BorderBrush="Black" Margin="1" BorderThickness="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                                <ContentControl Margin="3"
+                                Content="{Binding Path=BackupMainBUSARTLink }"
+                                ContentTemplate="{StaticResource BridgingCounter}"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Top"
+                                />
+                            </Border>
+                            <!-- Main A <-> LCULocalControl USART Link Counters -->
+                            <Border Grid.Row="3" BorderBrush="Black" Margin="1" BorderThickness="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                                <ContentControl Margin="3"
+                                Content="{Binding Path=LCULocalControl.LCUMainPCUMainAUSARTLink }"
+                                ContentTemplate="{StaticResource BridgingCounter}"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Top"
+                                />
+                            </Border>
+                            <!-- Main B <-> LCULocalControl USART Link Counters -->
+                            <Border Grid.Row="4" BorderBrush="Black" Margin="1" BorderThickness="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                                <ContentControl Margin="3"
+                                Content="{Binding Path=LCULocalControl.LCUMainPCUMainBUSARTLink }"
+                                ContentTemplate="{StaticResource BridgingCounter}"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Top"
+                                />
+                            </Border>
+                        </Grid>
+                    </Border>
+                </TabItem>
+            </TabControl>
+        </Grid>
+    </DataTemplate>
+
+</ResourceDictionary>

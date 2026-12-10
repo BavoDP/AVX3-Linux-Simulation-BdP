@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" DefaultTargets="Build">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{D9E16B4D-F252-408D-9232-CC1112D0BB41}</ProjectGuid>
+    <ProjectHome />
+    <StartupFile>Utils\HJVersion.py</StartupFile>
+    <SearchPath />
+    <WorkingDirectory>.</WorkingDirectory>
+    <OutputPath>.</OutputPath>
+    <ProjectTypeGuids>{888888a0-9f3d-457c-b088-3a5042f75d52}</ProjectTypeGuids>
+    <LaunchProvider>Standard Python launcher</LaunchProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'" />
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'" />
+  <PropertyGroup>
+    <VisualStudioVersion Condition=" '$(VisualStudioVersion)' == '' ">10.0</VisualStudioVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="boot_custom.py" />
+    <Compile Include="IdentityTypes.py" />
+    <Compile Include="Memory\Layouts.py" />
+    <Compile Include="Memory\Structures.py" />
+    <Compile Include="Repository\database.py" />
+    <Compile Include="Repository\externals.py" />
+    <Compile Include="Repository\svn.py" />
+    <Compile Include="Repository\tortoisesvn.py" />
+    <Compile Include="Utils\argsFromFile.py" />
+    <Compile Include="Utils\binary.py" />
+    <Compile Include="Utils\CRC16.py" />
+    <Compile Include="Utils\CRC32.py" />
+    <Compile Include="Utils\HJRevision.py" />
+    <Compile Include="Utils\HJVersion.py" />
+    <Compile Include="Utils\ihex.py" />
+    <Compile Include="Utils\IsExe.py" />
+    <Compile Include="Utils\log.py" />
+    <Compile Include="Utils\PortableExecutableInfo.py" />
+    <Compile Include="Utils\Timeout.py" />
+    <Compile Include="Utils\versionXML.py" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Memory" />
+    <Folder Include="Repository" />
+    <Folder Include="Utils" />
+  </ItemGroup>
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\Python Tools\Microsoft.PythonTools.targets" />
+</Project>

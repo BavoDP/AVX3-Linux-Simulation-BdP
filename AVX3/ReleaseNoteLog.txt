@@ -1,0 +1,78 @@
+﻿================================================================================================
+= AVX3 Release Note Log ========================================================================
+================================================================================================
+NOTE: This should be written for the intended audience of Vessel Operators and Commissioning
+        Engineers. Avoid detailed discussion of technical details that only live under-the-hood.
+        Focus on what an end-User would notice.
+
+Insert new Items at the bottom.
+
+If you are changing this Log as the same time as your new feature or bugfix, enter [THIS!] for
+the Commit number. The SVN Log will then indicate the implementing changeset.
+
+When branching for Release - zero the Log on the Trunk after branching.
+
+------------------------------------------------------------------------------------------------
+ Id:       Commit(s):   Description:
+                        Parameters: +/-
+------------------------------------------------------------------------------------------------
+Examples:
+
+ SWA-01-02  [12345]     Added support for ABC Unit - This adds the ability to control a vessel
+            [12347]     with your mind by focusing your concentration on various citrus fruits.
+                        Parameters: +VCUControl.Apples Vs Oranges - Whether apples or oranges
+                                        cause steering to Port or Starboard.
+            [THIS!]     Added coffee-making support.
+------------------------------------------------------------------------------------------------
+ #1234      [12456]     Fixed the bug that was causing Reverse to go bananas (it's not citrus)
+------------------------------------------------------------------------------------------------
+================================================================================================
+= Log Started: 05 Jul 2022 : [28030] ===========================================================
+================================================================================================
+
+ AVX-050    [30647]     Added Night Vision Mode (NVIS) functionality.
+
+ AVX-049-XX [28030]     Transfluid devbranch creation
+
+ FP-SEHXII  [DIO  ]     Added the ability to reconfigure the following Outputs, in addition to
+                        the existing Auxiliary Relays and Idle Switches:
+                        Gearbox Drive/Neutral/Backflush Solenoid Drivers
+                        Throttle Inc/Dec/Select Switches
+                        Engine Start Interlock
+                        Note that on PCUs with an Interlock Override switch fitted,
+                        the Engine Start Interlock should only be configured to
+                        Functions where it is intended for the Override switch to
+                        force the switch state to Closed. The Override switch is hard-wired to
+                        do so, and is not reconfigurable. Other functions could exhibit
+                        unintuitive behaviour. On PCUs with no Override switch fitted, and on
+                        CCUs, this limitation does not apply.
+                        Despite any reconfiguration, Diagnostics and Monitoring remains
+                        attached to the named Output. For example, the Gearbox Drive Output
+                        Monitor will always correspond to the Drive Solenoid, even if it is
+                        reconfigured for a different Function. Output Monitoring may not be
+                        available for all configurations.
+                        Added the ability to reconfigure the following Inputs:
+                        Drive/Neutral/Backflush Feedback (PCU)
+                        Feedback 1/2 (CCU)
+                        Shift Inhibit 1/2
+                        A single Output Function may be assigned to multiple Outputs, however
+                        it is not valid to specify two Inputs with the same Function.
+                        All of these reconfigurable Inputs/Outputs can be configured with a
+                        Function (which in the Output case is an extension of the existing
+                        Auxiliary Relay Functions) and an Active State (to handle inversion).
+
+AVX-049-XX [29094 -
+            29112]      Added support for an External Hybrid Output Controller. This external controller is interfaced
+                        thru the XCIU CAN port and uses CANOpen (11-bit Identifier). At present the controller is mainly designed
+                        to integrate an external hybrid control lever supplied by Transfluid.
+
+                        In more details, the HamiltonJet AVX control system will interface with an external,
+                        third-party “Electrical Control System” (third-party ECS) which controls the electric
+                        machines, energy storage/supply system (e.g. batteries or a genset; ESS), and associated
+                        power electronics. There is one ECS per propulsion-line. The third-party ECS is not
+                        HamiltonJet supply and must be provided by the vessel integrator or other third party.
+                        The ECS is responsible for controlling and monitoring the electric machines and battery
+                        or genset, based on throttle demand and mode requests from HamiltonJet AVX, and for
+                        reporting electric machine RPM and feedback and mode availability, to HamiltonJet AVX.
+
+

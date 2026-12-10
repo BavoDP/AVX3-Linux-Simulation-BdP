@@ -1,0 +1,28 @@
+<networkstack name="CIUConsole" version="1" description="The Network Stack for a CIUConsole" deviceclass="Propulsion">
+    <diagram>
+<![CDATA[
++-------------------------------+
+| Network Port (System Network) |
++-------------------------------+
+| Bus Port                      |
++-------------------------------+
+| Physical CAN Driver           |
++-------------------------------+
+| <CROSS BUS>                   |
++-------------------------------+
+]]>
+    </diagram>
+    <include path="Generated/HWMap.h" />
+    <include path="Generated/NetworkMap.h" />
+    <network name="SystemNetwork" scope="Internal" >
+        <port name="Cross" can="Cross" />
+    </network>
+    <!-- The rationalisation of these numbers is:
+         MaxClaimed in normal operation + extras for Fast-Packet rounded up to the next multiple of 5 (add 5 if it's already a multiple of 5).
+         Extras for Fast-Packet = 6 RX (2 nodes sending at NMEA2000::FrameMaker::MaxFastPacketFramesPerCycle), 3 TX (MaxFastPacketFramesPerCycle) -->
+    <pool kind="RXCANFramePool" capacity="1 + 6 + 3" />
+    <pool kind="TXCANFramePool" capacity="4 + 3 + 3" />
+    <pool kind="PDUPool" capacity="20 + 6 + 3 + 1" />
+    <pool kind="FastPacketDatablockPool" />
+    <pool kind="ConnectedModeDatablockPool" />
+</networkstack>

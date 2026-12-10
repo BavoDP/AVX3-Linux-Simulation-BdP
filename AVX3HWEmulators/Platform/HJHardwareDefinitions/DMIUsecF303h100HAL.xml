@@ -1,0 +1,125 @@
+<?xml version='1.0' encoding='utf-8'?>
+<HAL unit="DMIU" micro="sec">
+
+    <uPClock mode="ExternalOsc" clk="24000000" sysclk="72000000">
+        <clock name="hclk" freq="72000000"/>
+        <clock name="pclk1" freq="36000000"/>
+        <clock name="pclk2" freq="72000000"/>
+        <clock name="adc12clk" freq="72000000"/>
+        <!-- We don't use this for DMIUsec, but we still need to set up the Clock -->
+        <clock name="adc34clk" freq="72000000"/>
+    </uPClock>
+
+    <uP>
+        <timer port="TIM2"/>
+    </uP>
+
+    <!-- NOTE: FRAMDriver requires non-Blocking SPI (DMAed or Asynchronous) -->
+    <NV port="MEM2" name="FRAM" type="MB85RSxxx" capacity="131072" select="MEM2_CS" protect="MEM2_WP"/>
+
+    <CAN name="CAN_C" port="CAN" bitrate="250000" form="RxOnly" queuedepth="24"/>
+
+    <ADC port="ADC1" sampletime="8528" description="Sampling time: 72 MHz, 614 prescale: 614/72000000 = 0.000008528">
+        <channel name="1_VTS" id="16" simdefault="0"/>
+        <channel name="1_VREFINT" id="18" simdefault="32768"/>
+    </ADC>
+
+    <GPIO port="GPIOA">
+        <channel scope="Anonymous" id="0" type="Input" pull="Down"/>
+        <channel scope="Anonymous" id="1" type="Input" pull="Down"/>
+        <channel name="MICRO2_TX" id="2" type="Alternate" alternateid="7" mode="PushPull" speed="Low"/>
+        <channel name="MICRO_TX" id="3" type="Alternate" alternateid="7"/>
+        <channel scope="Anonymous" id="4" type="Input" pull="Down"/>
+        <channel scope="Anonymous" id="5" type="Input" pull="Down"/>
+        <channel scope="Anonymous" id="6" type="Input" pull="Down"/>
+        <channel scope="Anonymous" id="7" type="Input" pull="Down"/>
+        <channel scope="Anonymous" id="8" type="Input" pull="Down"/>
+        <channel name="CAN_PWR_EN_C" id="9" type="Output" mode="PushPull" speed="Low"/><!-- initial="Active" ??? AVX Precedent says No... -->
+        <channel name="CAN_PWR_FLT_C" id="10" type="Input" sense="Inverted"/>
+        <channel name="CAN_RX_C" id="11" type="Alternate" alternateid="9" pull="None"/>
+        <!-- This is the CAN TX - Left as Anonymous Input -->
+        <channel scope="Anonymous" id="12" type="Input" pull="Down"/>
+        <channel scope="Private" name="JTAG_TMS" id="13" type="Alternate" alternateid="0" pull="Up" mode="PushPull" speed="High"/>
+        <channel scope="Private" name="JTAG_TCK" id="14" type="Alternate" alternateid="0" pull="Down"/>
+        <channel scope="Private" name="JTAG_TDI" id="15" type="Alternate" alternateid="0" pull="Up"/>
+    </GPIO>
+    <GPIO port="GPIOB">
+        <channel scope="Anonymous" id="0" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="1" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="2" type="Input" pull="Up"/>
+        <channel scope="Private" name="JTAG_TDO" id="3" type="Alternate" alternateid="0" pull="None" mode="PushPull" speed="High"/>
+        <channel scope="Private" name="JTAG_TRST" id="4" type="Alternate" alternateid="0" pull="Up" sense="Inverted"/>
+        <channel name="DBG_GPIO" id="5" type="Output" mode="PushPull" speed="Low" initial="Active"/>
+        <channel name="DBG_TX" id="6" type="Alternate" alternateid="7" mode="PushPull" speed="Low"/>
+        <channel name="DBG_RX" id="7" type="Alternate" alternateid="7" pull="Up"/>
+        <channel scope="Anonymous" id="8" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="9" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="10" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="11" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="12" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="13" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="14" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="15" type="Input" pull="Up"/>
+    </GPIO>
+    <GPIO port="GPIOC">
+        <channel scope="Anonymous" id="0" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="1" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="2" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="3" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="4" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="5" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="6" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="7" type="Input" pull="Up"/>
+        <channel name="MEM2_HOLD" id="8" type="Output" mode="PushPull" sense="Inverted" speed="Low"/>
+        <channel name="MEM2_WP" id="9" type="Output" mode="PushPull" sense="Inverted" initial="Active" speed="Low"/>
+        <channel name="MEM2_SCK" id="10" type="Alternate" alternateid="6" mode="PushPull" speed="Low"/>
+        <channel name="MEM2_SDO" id="11" type="Alternate" alternateid="6" pull="Up"/>
+        <channel name="MEM2_SDI" id="12" type="Alternate" alternateid="6" mode="PushPull" speed="Low"/>
+        <channel name="BNOTA" id="13" type="Input"/>
+        <channel name="LED_GREEN" id="14" type="Output" mode="PushPull" speed="Low" sense="Inverted" />
+        <channel name="LED_RED" id="15" type="Output" mode="OpenDrain" speed="Low" initial="Active"/>
+    </GPIO>
+    <GPIO port="GPIOD">
+        <channel scope="Anonymous" id="0" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="1" type="Input" pull="Up"/>
+        <channel name="MEM2_CS" id="2" type="Output" mode="PushPull" sense="Inverted" speed="Low"/>
+        <channel scope="Anonymous" id="3" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="4" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="5" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="6" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="7" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="8" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="9" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="10" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="11" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="12" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="13" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="14" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="15" type="Input" pull="Up"/>
+    </GPIO>
+    <GPIO port="GPIOF">
+        <channel scope="Private" name="OSC_IN" id="0" type="Input"/>
+        <channel scope="Anonymous" id="1" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="2" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="3" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="4" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="5" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="6" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="7" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="8" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="9" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="10" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="11" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="12" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="13" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="14" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="15" type="Input" pull="Up"/>
+    </GPIO>
+
+    <SPI name="MEM2" method="DMAed" port="SPI3" form="Master" transfermode="FullDuplex" bitrate="18000000" datalength="8" clockmode="0"/>
+
+    <!-- Note: USART3 cannot be DMA, as USART3 and SPI3 share the same DMA Tx channel (3), and SPI3 must be DMA for MEM -->
+    <USART name="Debug" port="USART3" mode="Asynchronous" transfermode="FullDuplex" baud="460800"/>
+    <USART name="MICRO" port="USART2" mode="Asynchronous" transfermode="FullDuplex" baud="1000000"/>
+
+</HAL>

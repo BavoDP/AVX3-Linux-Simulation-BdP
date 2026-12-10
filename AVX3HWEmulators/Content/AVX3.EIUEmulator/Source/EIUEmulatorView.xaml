@@ -1,0 +1,85 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
+                    xmlns:r="clr-namespace:HamJet.MVVM.ViewResources;assembly=HamJet.MVVM.v1">
+
+    <DataTemplate x:Key="EIUEmulatorView">
+            <Grid Background="DimGray">
+            <TabControl TabStripPlacement="Bottom" >
+                <TabItem Header="EIUmain A">
+                    <!-- MainA Micro -->
+                    <Border Margin="1" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                        <ContentControl Margin="4"
+                                Content="{Binding Path=MainAMicroAndInterfaces}"
+                                ContentTemplate="{StaticResource MicroAndInterfacesView}"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                />
+                    </Border>
+                </TabItem>
+                <TabItem Header="EIUmain B">
+                    <!-- MainB Micro -->
+                    <Border Margin="1" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                        <ContentControl Margin="4"
+                                Content="{Binding Path=MainBMicroAndInterfaces}"
+                                ContentTemplate="{StaticResource MicroAndInterfacesView}"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                />
+                    </Border>
+                </TabItem>
+                <TabItem Header="EIUeth">
+                    <!-- Eth Micro -->
+                    <Border Margin="1" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                        <ContentControl Margin="4"
+                                Content="{Binding Path=EthMicroAndInterfaces}"
+                                ContentTemplate="{StaticResource MicroAndInterfacesView}"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                />
+                    </Border>
+                </TabItem>
+                <TabItem Header="Links">
+                    <Border Margin="1" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <!-- Main A <-> Main B USART Link Counters -->
+                            <Border Grid.Row="0" BorderBrush="Black" Margin="1" BorderThickness="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                                <ContentControl Margin="3"
+                                Content="{Binding Path=MainAMainBUSARTLink }"
+                                ContentTemplate="{StaticResource BridgingCounter}"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Top"
+                                />
+                            </Border>
+                            <!-- Main A <-> Eth USART Link Counters -->
+                            <Border Grid.Row="1" BorderBrush="Black" Margin="1" BorderThickness="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                                <ContentControl Margin="3"
+                                Content="{Binding Path=EthMainAUSARTLink }"
+                                ContentTemplate="{StaticResource BridgingCounter}"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Top"
+                                />
+                            </Border>
+                            <!-- Main B <-> Eth USART Link Counters -->
+                            <Border Grid.Row="2" BorderBrush="Black" Margin="1" BorderThickness="1" 
+                                HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                                <ContentControl Margin="3"
+                                Content="{Binding Path=EthMainBUSARTLink }"
+                                ContentTemplate="{StaticResource BridgingCounter}"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Top"
+                                />
+                            </Border>
+                        </Grid>
+                    </Border>
+                </TabItem>
+            </TabControl>
+        </Grid>
+    </DataTemplate>
+
+</ResourceDictionary>

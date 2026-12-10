@@ -1,0 +1,239 @@
+<!DOCTYPE CrossStudio_Project_File>
+<solution Name="PropulsionControlCommon-ARMv7EM" target="8" version="2">
+  <project Name="PropulsionControlCommon-ARMv7EM-Prebuild">
+    <configuration
+      Name="Common"
+      build_always_rebuild="Yes"
+      combine_command="HJBash -c make all -s -f PropulsionControlCommon-ARMv7EM-Prebuild.mk"
+      combine_output_filepath="Source/Generated/timestamp.ts"
+      project_type="Combining" />
+    <folder Name="Source Files">
+      <file file_name="Source/GearboxSTM.mdxml" />
+      <file file_name="Source/MeasureEndStopsSTM.mdxml" />
+      <file file_name="Source/MeasureIDeadbandSTM.mdxml" />
+      <file file_name="Source/PropulsionLineModeSTM.mdxml" />
+      <file file_name="Source/ParallelHybridPowerModeSTM.mdxml" />
+      <file file_name="Source/ExternalHybridPowerModeSTM.mdxml" />
+      <file file_name="Source/FFSInterfaceSTM.mdxml" />
+    </folder>
+    <file file_name="GenerateCode.mk" />
+  </project>
+  <project Name="PropulsionControlCommon-ARMv7EM">
+    <configuration
+      Name="Common"
+      Platform="ARM"
+      arm_architecture="v7EM"
+      arm_core_type="Cortex-M4"
+      arm_instruction_set="Thumb"
+      arm_library_instruction_set="Thumb"
+      c_additional_options="-Wshadow"
+      c_enforce_ansi_checking="Yes"
+      c_preprocessor_definitions="TOOLCHAIN_RCWARM_$(StudioMajorVersion)_$(StudioMinorVersion);ARCHITECTURE_ARMV7EM"
+      c_user_include_directories="Interface;Interface/Generated"
+      gcc_c_language_standard="c11"
+      gcc_cplusplus_language_standard="c++20"
+      hidden="Yes"
+      project_dependencies="PropulsionControlCommon-ARMv7EM-Prebuild(PropulsionControlCommon-ARMv7EM);HJTypes-ARMv7EM(HJTypes-ARMv7EM);HJThrustModels-STM32F4xx(HJThrustModels-STM32F4xx);SystemModelBase-ARMv7EM(SystemModelBase-ARMv7EM);AVX3Protocol-ARMv7EM-Prebuild(AVX3Protocol-ARMv7EM);AVX3Types-ARMv7EM-Prebuild(AVX3Types-ARMv7EM);HJTypes-ARMv7EM-Prebuild(HJTypes-ARMv7EM);ISO11783Protocol-ARMv7EM-Prebuild(ISO11783Protocol-ARMv7EM);NMEA2000Protocol-ARMv7EM-Prebuild(NMEA2000Protocol-ARMv7EM);HJProtocol-ARMv7EM-Prebuild(HJProtocol-ARMv7EM);ISO11783Types-ARMv7EM-Prebuild(ISO11783Types-ARMv7EM);NMEA2000Types-ARMv7EM-Prebuild(NMEA2000Types-ARMv7EM)"
+      project_type="Library" />
+    <folder Name="Source Files">
+      <configuration Name="Common" filter="c;cpp;cxx;cc;h;s;asm;inc" />
+      <folder Name="Generated">
+        <file file_name="Source/Generated/BaseMeasureEndStopsSTM.cpp" />
+        <file file_name="Source/Generated/BaseMeasureIDeadbandSTM.cpp" />
+        <file file_name="Source/Generated/BasePropulsionLineModeSTM.cpp" />
+        <file file_name="Source/Generated/BaseGearboxSTM.cpp" />
+        <file file_name="Source/Generated/BaseParallelHybridPowerModeSTM.cpp" />
+        <file file_name="Source/Generated/BaseExternalHybridPowerModeSTM.cpp" />
+        <file file_name="Source/Generated/BaseShaftBrakeSTM.cpp" />
+        <file file_name="Source/Generated/BaseFFSInterfaceSTM.cpp" />
+      </folder>
+      <file file_name="Source/FeedbackManager.cpp" />
+      <file file_name="Source/PropulsionLineSourceTracker.cpp" />
+      <file file_name="Source/PropulsionControlParameters.cpp" />
+      <folder Name="Gearbox">
+        <file file_name="Source/GearboxManager.cpp" />
+        <file file_name="Source/GearboxSTM.cpp" />
+        <file file_name="Source/MutuallyExclusiveGearboxOutputHardware.cpp" />
+      </folder>
+      <folder Name="JetSetup">
+        <file file_name="Source/JetSetupMaster.cpp" />
+        <file file_name="Source/MeasureEndStopsSTM.cpp" />
+        <file file_name="Source/MeasureIDeadbandSTM.cpp" />
+        <file file_name="Source/JetSetupShaftEngagementManager.cpp" />
+      </folder>
+      <folder Name="InputOutput">
+        <file file_name="Source/AuxiliaryRelayManager.cpp" />
+        <file file_name="Source/EmergencyDisengageMonitor.cpp" />
+        <file file_name="Source/InterlockOverrideMonitor.cpp" />
+        <file file_name="Source/OutputMonitor.cpp" />
+        <file file_name="Source/OutputMonitorManager.cpp" />
+        <file file_name="Source/PropulsionLineIOExpander.cpp" />
+      </folder>
+      <folder Name="PowerSupply">
+        <file file_name="Source/BatteryInputManager.cpp" />
+        <file file_name="Source/SystemPowerManager.cpp" />
+      </folder>
+      <folder Name="Engine">
+        <file file_name="Source/EngineStateManager.cpp" />
+        <folder Name="ThrottleActuator">
+          <file file_name="Source/ThrottleActuator.cpp" />
+          <file file_name="Source/ThrottleActuatorAmplitude.cpp" />
+          <file file_name="Source/ThrottleActuatorBuilder.cpp" />
+          <file file_name="Source/ThrottleActuatorCurrent.cpp" />
+          <file file_name="Source/ThrottleActuatorPulse.cpp" />
+          <file file_name="Source/ThrottleActuatorVoltage.cpp" />
+          <file file_name="Source/ThrottleBiasActuator.cpp" />
+          <file file_name="Source/ThrottleBiasManager.cpp" />
+          <file file_name="Source/ThrottleManager.cpp" />
+        </folder>
+      </folder>
+      <folder Name="Jet">
+        <file file_name="Source/JetModelManager.cpp" />
+        <file file_name="Source/HydraulicPowerManager.cpp" />
+      </folder>
+      <folder Name="PropulsionControl">
+        <file file_name="Source/HybridModeTransitions.cpp" />
+        <file file_name="Source/PowertrainOutput.cpp" />
+        <file file_name="Source/ParallelHybridOutputController.cpp" />
+        <file file_name="Source/ParallelHybridPowerModeSTM.cpp" />
+        <file file_name="Source/ZeroThrustElectricStop.cpp" />
+        <file file_name="Source/JetMechanics.cpp" />
+        <file file_name="Source/PropulsionLineModeSTM.cpp" />
+        <file file_name="Source/PropulsionOutputController.cpp" />
+        <file file_name="Source/ExternalHybridOutputController.cpp" />
+        <file file_name="Source/ExternalHybridPowerModeSTM.cpp" />
+        <file file_name="Source/OutputController.cpp" />
+        <file file_name="Source/Clutch.cpp" />
+        <file file_name="Source/GearboxMechanics.cpp" />
+        <file file_name="Source/InternalCombustionPowertrain.cpp" />
+        <file file_name="Source/ParallelHybridPowertrain.cpp" />
+        <file file_name="Source/AuxiliaryElectricTransmission.cpp" />
+        <file file_name="Source/ElectricOnlyTransmission.cpp" />
+        <file file_name="Source/ElectricOnlyPowertrain.cpp" />
+        <file file_name="Source/ElectricOnlyOutputController.cpp" />
+        <file file_name="Source/EmulatedGearbox.cpp" />
+        <file file_name="Source/DieselOnlyOutputController.cpp" />
+        <file file_name="Source/ShaftBrakeSTM.cpp" />
+        <file file_name="Source/ShaftBrakeManager.cpp" />
+        <file file_name="Source/DPInterface.cpp" />
+      </folder>
+      <folder Name="JETfighter">
+        <file file_name="Source/FFSController.cpp" />
+        <file file_name="Source/FFSInterfaceSTM.cpp" />
+      </folder>
+      <file file_name="Source/PropulsionLineCounters.cpp" />
+    </folder>
+    <folder Name="Interface">
+      <folder Name="Generated">
+        <file file_name="Source/Generated/BaseMeasureEndStopsSTM.h" />
+        <file file_name="Source/Generated/BaseMeasureIDeadbandSTM.h" />
+        <file file_name="Interface/Generated/BasePropulsionLineModeSTM.h" />
+        <file file_name="Interface/Generated/BaseGearboxSTM.h" />
+        <file file_name="Interface/Generated/BaseParallelHybridPowerModeSTM.h" />
+        <file file_name="Interface/Generated/BaseExternalHybridPowerModeSTM.h" />
+        <file file_name="Interface/Generated/BaseShaftBrakeSTM.h" />
+        <file file_name="Interface/Generated/BaseFFSInterfaceSTM.h" />
+      </folder>
+      <file file_name="Interface/PropulsionControlParameters.h" />
+      <file file_name="Interface/FeedbackManager.h" />
+      <file file_name="Interface/PropulsionControlMeasurements.h" />
+      <file file_name="Interface/PropulsionLineSourceTracker.h" />
+      <file file_name="Interface/PropulsionControlAdjustments.h" />
+      <folder Name="Gearbox">
+        <file file_name="Interface/GearboxActuator.h" />
+        <file file_name="Interface/GearboxManager.h" />
+        <file file_name="Interface/GearboxSTM.h" />
+        <file file_name="Interface/MutuallyExclusiveGearboxOutputHardware.h" />
+      </folder>
+      <folder Name="InputOutput">
+        <file file_name="Interface/AuxiliaryRelayManager.h" />
+        <file file_name="Interface/EmergencyDisengageMonitor.h" />
+        <file file_name="Interface/InterlockOverrideMonitor.h" />
+        <file file_name="Interface/OutputMonitor.h" />
+        <file file_name="Interface/OutputMonitorManager.h" />
+        <file file_name="Interface/PropulsionLineIOExpander.h" />
+      </folder>
+      <folder Name="JetSetup">
+        <file file_name="Source/JetSetupMaster.h" />
+        <file file_name="Source/MeasureEndStopsSTM.h" />
+        <file file_name="Source/MeasureIDeadbandSTM.h" />
+        <file file_name="Interface/JetSetupShaftEngagementManager.h" />
+      </folder>
+      <folder Name="PowerSupply">
+        <file file_name="Interface/BatteryInputManager.h" />
+        <file file_name="Interface/SystemPowerManager.h" />
+      </folder>
+      <folder Name="Engine">
+        <file file_name="Interface/EngineStateManager.h" />
+        <folder Name="ThrottleActuator">
+          <file file_name="Interface/ThrottleActuator.h" />
+          <file file_name="Interface/ThrottleActuatorAmplitude.h" />
+          <file file_name="Interface/ThrottleActuatorBuilder.h" />
+          <file file_name="Interface/ThrottleActuatorCurrent.h" />
+          <file file_name="Interface/ThrottleActuatorDiagnostics.h" />
+          <file file_name="Interface/ThrottleActuatorPulse.h" />
+          <file file_name="Interface/ThrottleActuatorVoltage.h" />
+          <file file_name="Interface/ThrottleBiasActuator.h" />
+          <file file_name="Interface/ThrottleBiasManager.h" />
+          <file file_name="Interface/ThrottleManager.h" />
+        </folder>
+      </folder>
+      <folder Name="Jet">
+        <file file_name="Interface/HydraulicPowerManager.h" />
+        <file file_name="Interface/JetModelManager.h" />
+      </folder>
+      <folder Name="PropulsionControl">
+        <file file_name="Interface/ZeroThrustElectricStop.h" />
+        <file file_name="Interface/HybridModeTransitions.h" />
+        <file file_name="Interface/PowertrainOutput.h" />
+        <file file_name="Interface/OutputController.h" />
+        <file file_name="Interface/ParallelHybridOutputController.h" />
+        <file file_name="Interface/ParallelHybridPowerModeSTM.h" />
+        <file file_name="Interface/JetMechanics.h" />
+        <file file_name="Interface/PropulsionControl.h" />
+        <file file_name="Interface/PropulsionLineModeSTM.h" />
+        <file file_name="Interface/PropulsionOutputController.h" />
+        <file file_name="Interface/ExternalHybridOutputController.h" />
+        <file file_name="Interface/ExternalHybridPowerModeSTM.h" />
+        <file file_name="Interface/ParallelHybridOutput.h" />
+        <file file_name="Interface/AuxiliaryClutch.h" />
+        <file file_name="Interface/Clutch.h" />
+        <file file_name="Interface/ElectricMachine.h" />
+        <file file_name="Interface/GearboxMechanics.h" />
+        <file file_name="Interface/InternalCombustionPowertrain.h" />
+        <file file_name="Interface/ParallelHybridPowertrain.h" />
+        <file file_name="Interface/RampedOutput.h" />
+        <file file_name="Interface/SlewRateLimited.h" />
+        <file file_name="Interface/Transmission.h" />
+        <file file_name="Interface/Bounds.h" />
+        <file file_name="Interface/AuxiliaryElectricTransmission.h" />
+        <file file_name="Interface/ElectricOnlyOutputController.h" />
+        <file file_name="Interface/ElectricOnlyPowertrain.h" />
+        <file file_name="Interface/ElectricOnlyTransmission.h" />
+        <file file_name="Interface/DieselOnlyOutputController.h" />
+        <file file_name="Interface/ElectricOnlyPowerModeSTM.h" />
+        <file file_name="Interface/ShaftBrakeManager.h" />
+        <file file_name="Interface/ShaftBrakeSTM.h" />
+        <file file_name="Interface/DPInterface.h" />
+      </folder>
+      <folder Name="JETfighter">
+        <file file_name="Interface/FFSController.h" />
+        <file file_name="Interface/FFSInterfaceSTM.h" />
+      </folder>
+      <file file_name="Interface/PropulsionLineCounters.h" />
+    </folder>
+    <folder Name="Definitions">
+      <file file_name="Source/GearboxSTM.mdxml" />
+      <file file_name="Source/MeasureEndStopsSTM.mdxml" />
+      <file file_name="Source/MeasureIDeadbandSTM.mdxml" />
+      <file file_name="Source/PropulsionLineModeSTM.mdxml" />
+      <file file_name="Source/ParallelHybridPowerModeSTM.mdxml" />
+      <file file_name="Source/ExternalHybridPowerModeSTM.mdxml" />
+      <file file_name="Source/ShaftBrakeSTM.mdxml" />
+    </folder>
+  </project>
+  <configuration
+    Name="Project"
+    c_preprocessor_definitions="__THUMB"
+    hidden="Yes" />
+</solution>

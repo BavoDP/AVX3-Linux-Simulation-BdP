@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Refer to the 'Software Version Matrix' in \\hamctl\Information Libraries\Resources Library\Knowledge\Technology\SoftwareKnowledgeBase.xlsx
+     For releases (especially releases off devbranches) it is important to get the node record versions numbers right,
+     and to update the spreadsheet.
+     For trunk/devbranches it is sufficient to ensure the branch doesn't reuse one of the release versions -->
+<noderecord name="XCIUControlInterface" description="Node Record for a XCIUControlInterface Node" version="10">
+    <section name="Vessel">
+        <data name="Identity" >
+            <field name="Vessel Key" type="HJTypes::Key32" />
+        </data>
+    </section>
+    <section name="Binding">
+        <data name="Propulsion Line" count="6" >
+            <field name="Unit Design Reference" type="AVX3Types::Design Reference" />
+            <field name="Location" type="HJTypes::Propulsion-Line Location" />
+            <field name="Jet Role" type="HJTypes::Jet Role" />
+            <field name="Gearbox Is Fitted" type="bool" />
+            <field name="Shaft Engagement Control Is Fitted" type="bool" />
+            <field name="Reverse Jet Control Unit Design Reference" type="AVX3Types::Design Reference" />
+            <field name="Steering Jet Control Unit Design Reference" type="AVX3Types::Design Reference" />
+        </data>
+        <data name="Advanced Controller" count="2">
+            <field name="Unit Design Reference" type="AVX3Types::Design Reference" />
+        </data>
+        <data name="Autopilot Interface" option="IsFitted">
+            <field name="Unit Design Reference" type="AVX3Types::Design Reference" />
+        </data>
+        <data name="Remote Controller" count="2" >
+            <field name="Unit Design Reference" type="AVX3Types::Design Reference" />
+            <field name="Aggregated Energy Storage System Is Fitted" type="bool" />
+        </data>
+        <section name="Area" count="6" >
+            <!-- This section intentionally left blank -->
+        </section>
+        <section name="Control Station" count="6" >
+            <data name="Context" >
+                <field name="Area Index" type="HJTypes::Area Index" />
+            </data>
+            <data name="Configuration">
+                <field name="Name" type="HJTypes::Control Station Name" />
+            </data>
+        </section>
+        <section name="Operating Position" count="15" >
+            <data name="Context" >
+                <field name="Area Index" type="HJTypes::Area Index" />
+                <field name="Control Station Index" type="HJTypes::Control Station Index" />
+            </data>
+            <data name="Configuration">
+                <field name="Associated Operator HMI Is Fitted" type="bool" />
+            </data>
+            <!-- There can be 2 * SDU per Operating Position to support 6 Jets (or for Hybrid SDUs), but XCIU only cares about the first... -->
+            <section name="Operator HMI">
+                <data name="Provider">
+                    <field name="Unit Design Reference" type="AVX3Types::Design Reference" />
+                </data>
+            </section>
+        </section>
+        <section name="Standard Control Set" count="15" >
+            <data name="Context" >
+                <field name="Area Index" type="HJTypes::Area Index" />
+                <field name="Control Station Index" type="HJTypes::Control Station Index" />
+                <field name="Operating Position Index" type="HJTypes::Operating Position Index" />
+            </data>
+            <data name="Helm" >
+                <field name="Unit Design Reference" type="AVX3Types::Design Reference" />
+            </data>
+            <section name="Targeted Inputs" count="2">
+                <data name="Provider">
+                    <field name="Unit Design Reference" type="AVX3Types::Design Reference" />
+                </data>
+                <data name="Input" count="2" >
+                    <field name="Surface" type="HJTypes::Control Surface" />
+                    <field name="Target" type="HJTypes::Input Target" />
+                </data>
+            </section>
+            <data name="Configuration" >
+                <field name="Is JETsense Control Point" type="bool" />
+            </data>
+        </section>
+        <section name="Three Axis Control Set" count="14" >
+            <data name="Context" >
+                <field name="Area Index" type="HJTypes::Area Index" />
+                <field name="Control Station Index" type="HJTypes::Control Station Index" />
+                <field name="Operating Position Index" type="HJTypes::Operating Position Index" />
+            </data>
+            <data name="Provider">
+                <field name="Unit Design Reference" type="AVX3Types::Design Reference" />
+            </data>
+        </section>
+        <section name="Electrical System Interface" count="4">
+            <data name="Provider">
+                <field name="Unit Design Reference" type="AVX3Types::Design Reference" />
+            </data>
+            <section name="Electrical System">
+                <data name="Context">
+                    <field name="Scope" type="HJTypes::Electrical System Scope" />
+                </data>
+            </section>
+        </section>
+    </section>
+    <section name="Configuration">
+        <data name="Vessel">
+            <field name="Propulsion Type" type="HJTypes::Vessel Propulsion Type" />
+        </data>
+        <data name="External Control Station" option="IsFitted">
+            <!-- This is in Configuration rather than Context as it is configuration for the external control station
+                 that the XCIU provides a station for - not the context of the XCIU itself
+                 See HLDM#860 -->
+            <field name="Area Index" type="HJTypes::Area Index" />
+            <field name="Control Station Index" type="HJTypes::Control Station Index" />
+            <field name="Name" type="HJTypes::Control Station Name" />
+        </data>
+    </section>
+    <section name="Parameters">
+        <section name="J1939 Interface" >
+            <data name="Gateway">
+                <field name="Arbitrary Address Capable" type="bool" pg="External Control Addressing" field="Gateway Arbitrary Address Capable"/>
+                <field name="Lowest Arbitrary Address" type="XCTypes::Address" pg="External Control Addressing" field="Gateway Lowest Arbitrary Address"/>
+                <field name="Highest Arbitrary Address" type="XCTypes::Address" pg="External Control Addressing" field="Gateway Highest Arbitrary Address"/>
+                <field name="Preferred Address" type="XCTypes::Address" pg="External Control Addressing" field="Gateway Preferred Address"/>
+                <!-- PENDING:-PARAMETER CONVERSION: Rename 'J1939 CAN Termination' -> 'CAN1 Termination' -->
+                <field name="CAN1 Termination" type="HJTypes::Discrete" pg="External Control Addressing" field="J1939 CAN Termination"/>
+            </data>
+            <data name="Stations" count="6">
+                <description>Indexing matches the XCP Station Number - 1 (Function Instances are 1-based for XCP).</description>
+                <field name="Preferred Address" type="XCTypes::Address" pg="External Control Addressing" field="Stations Preferred Address"/>
+            </data>
+            <data name="Waterjets" count="6">
+                <!-- PENDING: CAP: NOTE that in future the Waterjet and Engine Address Indexing WILL be changing!!!
+                     For now they are expected to be in "Left-to-Right across the Back-of-the-Boat" order (which matches XCP-Function-Instance Order!).
+                     In the CAP future they will switch to being in `PropulsionLineMap::Index` order (aka "Sparsely-Populated" Order)...
+                     THIS IS CURRENTLY VERY FRAGILE!!! The only reason these get put in the correct (Back-of-Boat) Order is 'cos that is the
+                     Project Designer convention for ordering P-Lines in the Layout - THERE IS NOTHING ELSE ENFORCING THIS!!!
+                     Although there *used* to be something enforcing this for the Gearbox Interface Limits in the old (pre-CAP) Node Record Generator 15.0.
+                     Switching to `PropulsionLineMap::Index` order will be an improvement and will add less fragility... -->
+                <description>
+                    Indexing matches the XCP Function-Instance Order - which is the blueArrow Jet Number - 1 (Function Instances are 1-based for XCP).
+                    This is the "Left-to-Right across the Back-of-the-Boat" order.
+                </description>
+                <field name="Preferred Address" type="XCTypes::Address" pg="External Control Addressing" field="Waterjets Preferred Address"/>
+            </data>
+            <data name="Engines" count="6">
+                <!-- PENDING: CAP: NOTE that in future the Waterjet and Engine Address Indexing WILL be changing!!!
+                     For now they are expected to be in "Left-to-Right across the Back-of-the-Boat" order (which matches XCP-Function-Instance Order!).
+                     In the CAP future they will switch to being in `PropulsionLineMap::Index` order (aka "Sparsely-Populated" Order)...
+                     THIS IS CURRENTLY VERY FRAGILE!!! The only reason these get put in the correct (Back-of-Boat) Order is 'cos that is the
+                     Project Designer convention for ordering P-Lines in the Layout - THERE IS NOTHING ELSE ENFORCING THIS!!!
+                     Although there *used* to be something enforcing this for the Gearbox Interface Limits in the old (pre-CAP) Node Record Generator 15.0.
+                     Switching to `PropulsionLineMap::Index` order will be an improvement and will add less fragility... -->
+                <description>
+                    Indexing matches the XCP Function-Instance Order - which is the blueArrow Jet Number - 1 (Function Instances are 1-based for XCP).
+                    This is the "Left-to-Right across the Back-of-the-Boat" order.
+                </description>
+                <field name="Preferred Address" type="XCTypes::Address" pg="External Control Addressing" field="Engines Preferred Address"/>
+            </data>
+            <data name="Electrical System Alarm Controller">
+                <field name="Preferred Address" type="XCTypes::Address" pg="External Control Addressing" field="Electrical System Alarm Controller Preferred Address"/>
+            </data>
+            <data name="Associated HMIs" count="15">
+                <description>
+                    Indexing matches the PerOperatingPosition layout ordering in AVX3FieldSupport, i.e., by enumerating all OperatingPositions by Area Index,
+                    then Control Station Index, then Operating Position Index. Sized to match the maximum supported Operating Position count.
+                </description>
+                <field name="Source Address" type="XCTypes::Address" pg="External Control Addressing" field="Associated HMIs Source Address"/>
+            </data>
+        </section>
+        <section name="CAN2 Interface" >
+            <data name="Gateway">
+                <field name="CAN2 Termination" type="HJTypes::Discrete" pg="External Control Addressing" field="CAN2 Termination"/>
+            </data>
+        </section>
+        <section name="Gearbox Interface" >
+            <!-- PENDING: CAP: NOTE that in future the Gearbox Interface Throttle Limits Indexing WILL be changing!!!
+                 For now they are expected to be in "Left-to-Right across the Back-of-the-Boat" order (which matches XCP-Function-Instance Order!).
+                 In the CAP future they will switch to being in `PropulsionLineMap::Index` order (aka "Sparsely-Populated" Order)...
+                 There *used* to be something enforcing this for the Gearbox Interface Limits in the old (pre-CAP) Node Record Generator 15.0.
+                 It was marked with a big "***** THIS IS IMPORTANT!!! *****" comment - but that has now been lost.
+                 Switching to `PropulsionLineMap::Index` order will be an improvement and will add less fragility... -->
+            <description>
+                Indexing matches the XCP Function-Instance Order - which is the blueArrow Jet Number - 1 (Function Instances are 1-based for XCP).
+                This is the "Left-to-Right across the Back-of-the-Boat" order.
+            </description>
+            <data name="Limits" count="6">
+                <field name="Throttle Output Engage Limit" type="HJTypes::Percentage, Unipolar" pg="Gearbox Interlocks" field="Throttle Output Engage Limit"/>
+                <field name="Throttle Output Disengage Limit" type="HJTypes::Percentage, Unipolar" pg="Gearbox Interlocks" field="Throttle Output Disengage Limit"/>
+            </data>
+        </section>
+        <section name="Control Interface" >
+            <data name="Three Axis Control">
+                <field name="Zero Input Deadband" type="HJTypes::Signal, Bipolar" isSigned="true" pg="Three Axis Input" field="Zero Input Deadband">
+                    <description>
+                        The dead-band around zero for a three axis control input.
+                        In absolute terms, the input will be considered to be at zero while less than this value.
+                    </description>
+                </field>
+            </data>
+        </section>
+        <section name="External Interface">
+            <data name="Range Feedback">
+                <field name="Vessel Speed Threshold" type="HJTypes::Velocity" pg="External Interface" field="Vessel Speed Threshold">
+                    <description>
+                        The vessel speed threshold. When the vessel speed is above this, the battery range (distance) estimate is reported.
+                    </description>
+                </field>
+            </data>
+        </section>
+    </section>
+</noderecord>

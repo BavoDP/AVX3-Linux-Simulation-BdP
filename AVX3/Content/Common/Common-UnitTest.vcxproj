@@ -1,0 +1,196 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>15.0</VCProjectVersion>
+    <ProjectGuid>{3776AF81-7B98-4D28-ABCD-4169BB16D767}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>CommonUnitTest</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="..\..\Platform\GoogleTestFramework\Project-UnitTest-Debug.props" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="..\..\Platform\GoogleTestFramework\Project-UnitTest-Release.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+    <EnableClangTidyCodeAnalysis>true</EnableClangTidyCodeAnalysis>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+    <EnableClangTidyCodeAnalysis>true</EnableClangTidyCodeAnalysis>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(SolutionDir)Platform/SystemModelBase/Interface;$(SolutionDir)/Platform/AVX3SystemModel/Interface;$(SolutionDir)/Platform/AVX3SystemModel/UnitTests;$(SolutionDir)/Platform/BaseProtocol/Interface;$(SolutionDir)/Platform/HJDataUtilities/Interface;$(SolutionDir)/Platform/HamRTime/Interface;$(SolutionDir)/Platform/HJHAL/Interface;$(SolutionDir)/Platform/HJTypes/Interface;$(SolutionDir)/Platform/AVX3Types/Interface;$(SolutionDir)/Platform/HJNetworkComms/Interface;$(SolutionDir)/Platform/HJDataLinkComms/Interface;$(SolutionDir)/Platform/ISO11783Comms/Interface;$(SolutionDir)/Platform/NMEA2000Comms/Interface;$(SolutionDir)/Platform/NMEA2000Protocol/Interface;$(SolutionDir)/Platform/NMEA2000Types/Interface;$(SolutionDir)/Platform/HJProtocol/Interface;$(SolutionDir)/Platform/AVX3Protocol/Interface;$(SolutionDir)/Platform/ISO11783Protocol/Interface;$(SolutionDir)/Platform/ISO11783Types/Interface;$(SolutionDir)/Platform/HJFileSystem/Interface;$(SolutionDir)/Platform/XCTypes/Interface;$(SolutionDir)/Platform/NMEA0183Types/Interface;$(SolutionDir)Platform\AVX3SystemAccess\AVX3SystemTracking\Interface;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalOptions>/w14062 /w15038 %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeaderFile>PCHTest.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles>PCHTest.h</ForcedIncludeFiles>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>DebugFull</GenerateDebugInformation>
+    </Link>
+    <PreBuildEvent>
+      <Command>HJBash -c make -s -f GenerateCode.mk all</Command>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(SolutionDir)Platform/SystemModelBase/Interface;$(SolutionDir)/Platform/AVX3SystemModel/Interface;$(SolutionDir)/Platform/AVX3SystemModel/UnitTests;$(SolutionDir)/Platform/BaseProtocol/Interface;$(SolutionDir)/Platform/HJDataUtilities/Interface;$(SolutionDir)/Platform/HamRTime/Interface;$(SolutionDir)/Platform/HJHAL/Interface;$(SolutionDir)/Platform/HJTypes/Interface;$(SolutionDir)/Platform/AVX3Types/Interface;$(SolutionDir)/Platform/HJNetworkComms/Interface;$(SolutionDir)/Platform/HJDataLinkComms/Interface;$(SolutionDir)/Platform/ISO11783Comms/Interface;$(SolutionDir)/Platform/NMEA2000Comms/Interface;$(SolutionDir)/Platform/NMEA2000Protocol/Interface;$(SolutionDir)/Platform/NMEA2000Types/Interface;$(SolutionDir)/Platform/HJProtocol/Interface;$(SolutionDir)/Platform/AVX3Protocol/Interface;$(SolutionDir)/Platform/ISO11783Protocol/Interface;$(SolutionDir)/Platform/ISO11783Types/Interface;$(SolutionDir)/Platform/HJFileSystem/Interface;$(SolutionDir)/Platform/XCTypes/Interface;$(SolutionDir)/Platform/NMEA0183Types/Interface;$(SolutionDir)Platform\AVX3SystemAccess\AVX3SystemTracking\Interface;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalOptions>/w14062 /w15038 %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeaderFile>PCHTest.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles>PCHTest.h</ForcedIncludeFiles>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>DebugFull</GenerateDebugInformation>
+    </Link>
+    <PreBuildEvent>
+      <Command>HJBash -c make -s -f GenerateCode.mk all</Command>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\Platform\AVX3SystemModel\UnitTests\Dummies\MockSystemModels.cpp" />
+    <ClCompile Include="..\..\Platform\AVX3SystemModel\UnitTests\Dummies\SystemModelFunctionTriggerStubs.cpp" />
+    <ClCompile Include="..\..\Platform\HamRTime\UnitTests\Dummies\MockSystemTick.mock.cpp" />
+    <ClCompile Include="..\..\Platform\HJHAL\UnitTests\Dummies\MockHAL.mock.cpp" />
+    <ClCompile Include="..\..\Platform\HJHAL\UnitTests\Dummies\MockRTCDriver.mock.cpp" />
+    <ClCompile Include="Source\PCHTest.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="UnitTests\Dummies\CommonFunctionTriggers.mock.cpp" />
+    <ClCompile Include="UnitTests\Dummies\MockNetworkService.mock.cpp" />
+    <ClCompile Include="UnitTests\Dummies\MockNetworkStack.mock.cpp" />
+    <ClCompile Include="UnitTests\Dummies\MockNotificationDatabase.mock.cpp" />
+    <ClCompile Include="UnitTests\Dummies\MockOperatingConditionManager.mock.cpp" />
+    <ClCompile Include="UnitTests\TestAbsoluteSensor.cpp" />
+    <ClCompile Include="UnitTests\TestADCAxis.cpp" />
+    <ClCompile Include="UnitTests\TestControlSyncClient.cpp" />
+    <ClCompile Include="UnitTests\TestIndicator.cpp" />
+    <ClCompile Include="UnitTests\TestPowerMonitor.cpp" />
+    <ClCompile Include="UnitTests\TestRateOfChangeAxis.cpp" />
+    <ClCompile Include="UnitTests\TestBatteryStateOfCharge.cpp" />
+    <ClCompile Include="UnitTests\TestBusStatus.cpp" />
+    <ClCompile Include="UnitTests\TestControlPanel.cpp" />
+    <ClCompile Include="UnitTests\TestCyclers.cpp" />
+    <ClCompile Include="UnitTests\TestDiscreteDebouncer.cpp" />
+    <ClCompile Include="UnitTests\TestElectionMonitor.cpp" />
+    <ClCompile Include="UnitTests\TestElectricalSystemSubCode.cpp" />
+    <ClCompile Include="UnitTests\TestMaskedErrors.cpp" />
+    <ClCompile Include="UnitTests\TestFaultDebouncer.cpp" />
+    <ClCompile Include="UnitTests\TestIncDecBuffer.cpp" />
+    <ClCompile Include="UnitTests\TestMonitoredReading.cpp" />
+    <ClCompile Include="UnitTests\TestNegotiatedMultiplexer.cpp" />
+    <ClCompile Include="UnitTests\TestNotificationController.cpp" />
+    <ClCompile Include="UnitTests\TestNotificationScheduler.cpp" />
+    <ClCompile Include="UnitTests\TestAngularOrthogonalADCAxis.cpp" />
+    <ClCompile Include="UnitTests\TestPulsedOutput.cpp" />
+    <ClCompile Include="UnitTests\TestRatiometricSensor.cpp" />
+    <ClCompile Include="UnitTests\TestRPMSensor.cpp" />
+    <ClCompile Include="UnitTests\TestSummaryNotificationData.cpp" />
+    <ClCompile Include="UnitTests\TestTimeServer.cpp" />
+    <ClCompile Include="UnitTests\TestTransferRules.cpp" />
+    <ClCompile Include="UnitTests\TestUtilities.cpp" />
+    <ClCompile Include="UnitTests\TestVesselIdentityManager.cpp" />
+    <ClCompile Include="UnitTests\TestXCPTypeConvert.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\Platform\AVX3SystemModel\UnitTests\Dummies\MockSystemModels.h" />
+    <ClInclude Include="..\..\Platform\HamRTime\Interface\HamRTime\Dummies\Timing\MockSystemTick.h" />
+    <ClInclude Include="..\..\Platform\HJHAL\Interface\HJHAL\Dummies\MockHAL.mock.h" />
+    <ClInclude Include="..\..\Platform\HJHAL\Interface\HJHAL\Dummies\MockRTCDriver.h" />
+    <ClInclude Include="Interface\PCHTest.h" />
+    <ClInclude Include="UnitTests\Dummies\MockNetworkMap.mock.h" />
+    <ClInclude Include="UnitTests\Dummies\MockNetworkService.mock.h" />
+    <ClInclude Include="UnitTests\Dummies\MockNotificationDatabase.mock.h" />
+    <ClInclude Include="UnitTests\Dummies\MockSystemModelManagers.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Platform\AVX3Protocol\AVX3Protocol-Win32.vcxproj">
+      <Project>{683eb65d-0750-4f01-815e-f533d34d9bca}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\AVX3SystemModel\AVX3SystemModel-Win32.vcxproj">
+      <Project>{918b96ee-a09b-4b9c-a6b1-938589016590}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\AVX3Types\AVX3Types-Win32.vcxproj">
+      <Project>{9d2a02cd-0fea-44e7-9bbe-769b2ab78d5d}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\HamRTime\HamRTime-Win32.vcxproj">
+      <Project>{6e702205-3923-46ff-a7c8-c4b12738424a}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\HJDataUtilities\HJDataUtilities-Win32.vcxproj">
+      <Project>{2406ad09-b627-467c-8ccd-366ca61c53af}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\HJFileSystem\HJFileSystem-Win32.vcxproj">
+      <Project>{e276c55d-094b-45e9-9f72-56d8e672d964}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\HJTypes\HJTypes-Win32.vcxproj">
+      <Project>{bdf5f811-03e6-4015-b8d2-a8560c45d362}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\SystemModelBase\SystemModelBase-Win32.vcxproj">
+      <Project>{4a85f40e-5389-43a6-8c8d-32d5adc8a2d8}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\XCTypes\XCTypes-Win32.vcxproj">
+      <Project>{f279233f-de87-42e5-bf4c-badf10f0f7d1}</Project>
+    </ProjectReference>
+    <ProjectReference Include="Common-Win32.vcxproj">
+      <Project>{8f0da0c3-0978-4a32-beec-2317452bf3eb}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

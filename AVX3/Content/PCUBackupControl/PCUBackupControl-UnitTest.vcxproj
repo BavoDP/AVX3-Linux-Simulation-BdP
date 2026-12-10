@@ -1,0 +1,150 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Source\BackupAvailabilityManager.h" />
+    <ClInclude Include="Source\BackupAvailabilitySTM.h" />
+    <ClInclude Include="Source\Generated\BaseBackupAvailabilitySTM.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\Platform\AVX3SystemModel\UnitTests\Dummies\SystemModelFunctionTriggerStubs.cpp" />
+    <ClCompile Include="..\..\Platform\HamRTime\UnitTests\Dummies\MockSystemTick.mock.cpp" />
+    <ClCompile Include="..\Common\UnitTests\Dummies\MockLeadershipManager.mock.cpp" />
+    <ClCompile Include="..\Common\UnitTests\Dummies\MockOperatingConditionManager.mock.cpp" />
+    <ClCompile Include="Source\BackupAvailabilityManager.cpp" />
+    <ClCompile Include="Source\BackupAvailabilitySTM.cpp" />
+    <ClCompile Include="Source\BackupIndex.cpp" />
+    <ClCompile Include="Source\Generated\BaseBackupAvailabilitySTM.cpp" />
+    <ClCompile Include="UnitTests\Dummies\MockContext.cpp" />
+    <ClCompile Include="UnitTests\Dummies\MockFunctionTriggers.mock.cpp" />
+    <ClCompile Include="UnitTests\TestBackupAvailabilitySTM.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Platform\AVX3Protocol\AVX3Protocol-Win32.vcxproj">
+      <Project>{683eb65d-0750-4f01-815e-f533d34d9bca}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\AVX3SystemModel\AVX3SystemModel-Win32.vcxproj">
+      <Project>{918b96ee-a09b-4b9c-a6b1-938589016590}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\AVX3Types\AVX3Types-Win32.vcxproj">
+      <Project>{9d2a02cd-0fea-44e7-9bbe-769b2ab78d5d}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\HamRTime\HamRTime-Win32.vcxproj">
+      <Project>{6e702205-3923-46ff-a7c8-c4b12738424a}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\HJDataUtilities\HJDataUtilities-Win32.vcxproj">
+      <Project>{2406ad09-b627-467c-8ccd-366ca61c53af}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\SystemModelBase\SystemModelBase-Win32.vcxproj">
+      <Project>{4a85f40e-5389-43a6-8c8d-32d5adc8a2d8}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\Common\Common-Win32.vcxproj">
+      <Project>{8f0da0c3-0978-4a32-beec-2317452bf3eb}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>15.0</VCProjectVersion>
+    <ProjectGuid>{2DD36FBE-DA3E-4474-874F-C89E05E5E8D9}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>PCUBackupControlUnitTest</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="..\..\Platform\GoogleTestFramework\Project-UnitTest-Debug.props" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="..\..\Platform\GoogleTestFramework\Project-UnitTest-Release.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+    <EnableClangTidyCodeAnalysis>true</EnableClangTidyCodeAnalysis>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+    <EnableClangTidyCodeAnalysis>true</EnableClangTidyCodeAnalysis>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeaderFile />
+      <PrecompiledHeaderOutputFile />
+      <AdditionalIncludeDirectories>Source;$(SolutionDir)Content\Common\Interface;$(SolutionDir)Platform\HamRTime\Interface;$(SolutionDir)Platform\AVX3NodeRecords\AVX3NodeRecords\Interface;$(SolutionDir)Platform\AVX3Protocol\Interface;$(SolutionDir)Platform\AVX3Types\Interface;$(SolutionDir)Platform\AVX3SystemAccess\AVX3SystemTracking\Interface;$(SolutionDir)Platform\SystemModelBase\Interface;$(SolutionDir)Platform\AVX3SystemModel\Interface;$(SolutionDir)Platform\HJTypes\Interface;$(SolutionDir)Platform\HJProtocol\Interface;$(SolutionDir)Platform\HJNetworkComms\Interface;$(SolutionDir)Platform\HJHAL\Interface;$(SolutionDir)Platform\NMEA2000Comms\Interface;$(SolutionDir)Platform\NMEA2000Types\Interface;$(SolutionDir)Platform\NMEA2000Protocol\Interface;$(SolutionDir)Platform\HJDataLinkComms\Interface;$(SolutionDir)Platform\ISO11783Types\Interface;$(SolutionDir)Platform\ISO11783Protocol\Interface;$(SolutionDir)Platform\BaseProtocol\Interface;$(SolutionDir)Platform\ISO11783Comms\Interface;$(SolutionDir)Platform\HJFileSystem\Interface;$(SolutionDir)Platform\HJDataUtilities\Interface;$(SolutionDir)Platform\XCTypes\Interface;$(SolutionDir)Platform\NMEA0183Types\Interface;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalOptions>/w14062 /w15038 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>DebugFull</GenerateDebugInformation>
+    </Link>
+    <PreBuildEvent>
+      <Command>
+      </Command>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeaderFile />
+      <PrecompiledHeaderOutputFile />
+      <AdditionalIncludeDirectories>Source;$(SolutionDir)Content\Common\Interface;$(SolutionDir)Platform\HamRTime\Interface;$(SolutionDir)Platform\AVX3NodeRecords\AVX3NodeRecords\Interface;$(SolutionDir)Platform\AVX3Protocol\Interface;$(SolutionDir)Platform\AVX3Types\Interface;$(SolutionDir)Platform\AVX3SystemAccess\AVX3SystemTracking\Interface;$(SolutionDir)Platform\SystemModelBase\Interface;$(SolutionDir)Platform\AVX3SystemModel\Interface;$(SolutionDir)Platform\HJTypes\Interface;$(SolutionDir)Platform\HJProtocol\Interface;$(SolutionDir)Platform\HJNetworkComms\Interface;$(SolutionDir)Platform\HJHAL\Interface;$(SolutionDir)Platform\NMEA2000Comms\Interface;$(SolutionDir)Platform\NMEA2000Types\Interface;$(SolutionDir)Platform\NMEA2000Protocol\Interface;$(SolutionDir)Platform\HJDataLinkComms\Interface;$(SolutionDir)Platform\ISO11783Types\Interface;$(SolutionDir)Platform\ISO11783Protocol\Interface;$(SolutionDir)Platform\BaseProtocol\Interface;$(SolutionDir)Platform\ISO11783Comms\Interface;$(SolutionDir)Platform\HJFileSystem\Interface;$(SolutionDir)Platform\HJDataUtilities\Interface;$(SolutionDir)Platform\XCTypes\Interface;$(SolutionDir)Platform\NMEA0183Types\Interface;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalOptions>/w14062 /w15038 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>DebugFull</GenerateDebugInformation>
+    </Link>
+    <PreBuildEvent>
+      <Command>
+      </Command>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

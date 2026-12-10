@@ -1,0 +1,73 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <LangVersion>14.0</LangVersion>
+    <OutputType>Library</OutputType>
+
+    <RootNamespace>HamJet.Services.MVVM.UnitTest</RootNamespace>
+    <AssemblyName>HamJet.MVVM.UnitTest</AssemblyName>
+
+    <!-- WPF types used in tests -->
+    <UseWPF>true</UseWPF>
+
+    <!-- Match old behaviour: only compile explicitly listed files -->
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+
+    <!-- Because you have Properties\AssemblyInfo.cs -->
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+
+    <!-- Keep behaviour close to old project -->
+    <ImplicitUsings>false</ImplicitUsings>
+    <Nullable>disable</Nullable>
+
+	<Deterministic>false</Deterministic>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>$(SolutionDir)\Output\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>$(SolutionDir)\Output\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+
+  <!-- WPF/Windows-specific refs: most come from UseWPF, keep WindowsBase explicit if desired -->
+
+  <!-- Explicit compile items because default compile items are disabled -->
+  <ItemGroup>
+    <Compile Include="Converters\TestBoolToVisibilityConverter.cs" />
+    <Compile Include="Converters\TestSizeInBytesToStringConverter.cs" />
+    <Compile Include="HelperClasses\TestCommandViewModel.cs" />
+    <Compile Include="HelperClasses\TestMakeAutoID.cs" />
+    <Compile Include="HelperClasses\TestPaginatorVM.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="HelperClasses\TestExceptionViewModel.cs" />
+    <Compile Include="Converters\TestInvertedBoolToVisibilityConverter.cs" />
+    <Compile Include="HelperClasses\TestPipeNameSelectorViewModel.cs" />
+    <Compile Include="HelperClasses\TestRelayCommand.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\HamJet.MVVM\HamJet.MVVM.v1.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MSTest" />
+  </ItemGroup>
+
+</Project>

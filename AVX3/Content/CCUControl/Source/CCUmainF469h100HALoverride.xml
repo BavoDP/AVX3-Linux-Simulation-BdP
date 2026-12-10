@@ -1,0 +1,13 @@
+<HAL>
+    <!-- Create CrossBus and mask separate CAN1, CAN2 -->
+    <CAN name="CrossBus" port="CAN1,CAN2" type="OverBridgedRing" bitrate="250000" sendorder="Priority" queuedepth="24"
+         description="Bridged Cross Bus. Schematic names are BUS_SS and BUS_SA"/>
+    <CAN name="Cross_A" port="CAN1" mask="true" description="Schematic name BUS_SS"/>
+    <CAN name="Cross_B" port="CAN2" mask="true" description="Schematic name BUS_SA"/>
+
+    <!-- Add in CANOverNIL drivers -->
+    <CAN name="PeerMicroLinkTunnelA" port="PeerMicroLink" type="OverNIL" tunnel="TunnelA"/>
+    <CAN name="PeerMicroLinkTunnelB" port="PeerMicroLink" type="OverNIL" tunnel="TunnelB"/>
+
+    <NIL name="PeerMicroLink" port="MicroLink" type="OverUSART"/>
+</HAL>

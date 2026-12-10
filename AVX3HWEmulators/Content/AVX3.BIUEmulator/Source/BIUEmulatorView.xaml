@@ -1,0 +1,264 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
+                    xmlns:r="clr-namespace:HamJet.MVVM.ViewResources;assembly=HamJet.MVVM.v1">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/HamJet.MVVM.v1;component/Source/ViewResources/UtilityViews.xaml"/>
+        <ResourceDictionary Source="/HamJet.MVVM.v1;component/Source/ViewResources/Converters/Converters.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <DataTemplate x:Key="BIUEmulatorView">
+        <TabControl TabStripPlacement="Bottom" >
+            <TabItem Header="HMI">
+                <Border Margin="1" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid Grid.Row="0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="100" />
+                                <ColumnDefinition Width="20" />
+                                <ColumnDefinition Width="100" />
+                            </Grid.ColumnDefinitions>
+                            <Grid Grid.Row="0" Grid.Column="0">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid Grid.Row="0">
+                                    <ContentControl HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center" 
+                                            Content="{Binding Path=BackupActiveLamp}"
+                                            ContentTemplate="{StaticResource DualLampView}" />
+                                    <TextBlock
+                                            Text="ACTIVE"
+                                            FontWeight="Bold"
+                                            Foreground="Gray"
+                                            HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Grid>
+                                <Grid Grid.Row="1">
+                                    <ContentControl Content="{Binding Path=BackupOnOffButton}"
+                                            ContentTemplate="{StaticResource DualLEDHMIButtonView}" Height ="75" Width="60" HorizontalAlignment="Center"/>
+                                </Grid>
+                            </Grid>
+                            <Grid Grid.Row="0" Grid.Column="1">
+                                <StackPanel Orientation="Vertical" VerticalAlignment="Bottom">
+                                    <StackPanel.Resources>
+                                        <Style TargetType="{x:Type ContentControl}">
+                                            <Setter Property="Margin" Value="3,3,3,3"/>
+                                        </Style>
+                                    </StackPanel.Resources>
+                                    <ContentControl Content="{Binding Path=FeedbackTrackbar.YPs[2]}"
+                                            ContentTemplate="{StaticResource PWMLEDView}" 
+                                            Width="10" Height="20"/>
+                                    <ContentControl Content="{Binding Path=FeedbackTrackbar.YPs[1]}"
+                                            ContentTemplate="{StaticResource PWMLEDView}"
+                                            Width="10" Height="20"/>
+                                    <ContentControl Content="{Binding Path=FeedbackTrackbar.YPs[0]}"
+                                            ContentTemplate="{StaticResource PWMLEDView}"
+                                            Width="10" Height="20"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <Grid Grid.Row="0" Grid.Column="2">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid Grid.Row="0">
+                                    <ContentControl Content="{Binding Path=IncrementRPMButton}"
+                                            ContentTemplate="{StaticResource DualLEDHMIButtonView}" Height="50" Width="50" Margin="0, 0, 0, 5"/>
+                                </Grid>
+                                <Grid Grid.Row="1">
+                                    <ContentControl Content="{Binding Path=DecrementRPMButton}"
+                                            ContentTemplate="{StaticResource DualLEDHMIButtonView}" Height="50" Width="50"/>
+                                </Grid>
+                            </Grid>
+
+                            <Grid Grid.Row="1" Grid.Column="0">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <StackPanel.Resources>
+                                        <Style TargetType="{x:Type ContentControl}">
+                                            <Setter Property="Margin" Value="3,3,3,3"/>
+                                        </Style>
+                                    </StackPanel.Resources>
+                                    <ContentControl Content="{Binding Path=FeedbackTrackbar.XNs[3]}"
+                                        ContentTemplate="{StaticResource PWMLEDView}"
+                                        Width="20" Height="10"/>
+                                    <ContentControl Content="{Binding Path=FeedbackTrackbar.XNs[2]}"
+                                        ContentTemplate="{StaticResource PWMLEDView}" 
+                                        Width="20" Height="10"/>
+                                    <ContentControl Content="{Binding Path=FeedbackTrackbar.XNs[1]}"
+                                        ContentTemplate="{StaticResource PWMLEDView}" 
+                                        Width="20" Height="10"/>
+                                    <ContentControl Content="{Binding Path=FeedbackTrackbar.XNs[0]}"
+                                        ContentTemplate="{StaticResource PWMLEDView}" 
+                                        Width="20" Height="10"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <Grid Grid.Row="1" Grid.Column="1">
+                                <ContentControl Content="{Binding Path=FeedbackTrackbar.Center}"
+                                        ContentTemplate="{StaticResource PWMLEDView}" 
+                                        Width="10" Height="10"/>
+                            </Grid>
+
+                            <Grid Grid.Row="1" Grid.Column="2">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                    <StackPanel.Resources>
+                                        <Style TargetType="{x:Type ContentControl}">
+                                            <Setter Property="Margin" Value="3,3,3,3"/>
+                                        </Style>
+                                    </StackPanel.Resources>
+                                    <ContentControl Content="{Binding Path=FeedbackTrackbar.XPs[0]}"
+                                                ContentTemplate="{StaticResource PWMLEDView}"
+                                                Width="20" Height="10"/>
+                                    <ContentControl Content="{Binding Path=FeedbackTrackbar.XPs[1]}"
+                                                ContentTemplate="{StaticResource PWMLEDView}"
+                                                Width="20" Height="10"/>
+                                    <ContentControl Content="{Binding Path=FeedbackTrackbar.XPs[2]}"
+                                                ContentTemplate="{StaticResource PWMLEDView}"
+                                                Width="20" Height="10"/>
+                                    <ContentControl Content="{Binding Path=FeedbackTrackbar.XPs[3]}"
+                                                ContentTemplate="{StaticResource PWMLEDView}"
+                                                Width="20" Height="10"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <Grid Grid.Row="2" Grid.Column="0">
+                                <ContentControl HorizontalAlignment="Center" 
+                                        VerticalAlignment="Center" 
+                                        Content="{Binding Path=FaultLamp}"
+                                        ContentTemplate="{StaticResource DualLampView}"/>
+                                <TextBlock
+                                        Text="FAULT"
+                                        FontWeight="Bold"
+                                        Foreground="Gray"
+                                        HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Grid>
+
+                            <Grid Grid.Row="2" Grid.Column="1">
+                                <StackPanel Orientation="Vertical" VerticalAlignment="Top">
+                                    <StackPanel.Resources>
+                                        <Style TargetType="{x:Type ContentControl}">
+                                            <Setter Property="Margin" Value="3,5,3,5"/>
+                                        </Style>
+                                    </StackPanel.Resources>
+                                    <ContentControl Content="{Binding Path=FeedbackTrackbar.YNs[0]}"
+                                                ContentTemplate="{StaticResource PWMLEDView}"
+                                                Width="10" Height="20"/>
+                                    <ContentControl Content="{Binding Path=FeedbackTrackbar.YNs[1]}"
+                                                ContentTemplate="{StaticResource PWMLEDView}"
+                                                Width="10" Height="20"/>
+                                    <ContentControl Content="{Binding Path=FeedbackTrackbar.YNs[2]}"
+                                                ContentTemplate="{StaticResource PWMLEDView}"
+                                                Width="10" Height="20"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <Grid Grid.Row="2" Grid.Column="2">
+                                <ContentControl HorizontalAlignment="Center" 
+                                        VerticalAlignment="Center" 
+                                        Content="{Binding Path=InLocalLamp}"
+                                        ContentTemplate="{StaticResource DualLampView}"/>
+                                <TextBlock
+                                        Text="LOCAL"
+                                        FontWeight="Bold"
+                                        Foreground="Gray"
+                                        HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Grid>
+
+                        </Grid>
+
+                        <Grid Grid.Row="1">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="25" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <Grid Grid.Row="0" Grid.Column="2">
+                                <ContentControl Content="{Binding Path=IncrementReverseButton}"
+                                        ContentTemplate="{StaticResource DualLEDHMIButtonView}" Height="50" Width="50" Margin="3"/>
+                            </Grid>
+                            <Grid Grid.Row="0" Grid.Column="3">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <ContentControl Grid.Row="0" Grid.Column="0"  
+                                        Content="{Binding Path=DriveLED}"
+                                        ContentTemplate="{StaticResource PWMLEDView}"
+                                        Width="20" Height="20"/>
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="D" />
+                                <ContentControl Grid.Row="1" Grid.Column="1" 
+                                        Content="{Binding Path=NeutralLED}"
+                                        ContentTemplate="{StaticResource PWMLEDView}" 
+                                        Width="20" Height="20" />
+                                <TextBlock Grid.Row="1" Grid.Column="1" Text="N" />
+                                <ContentControl Grid.Row="2" Grid.Column="2" 
+                                        Content="{Binding Path=BackflushLED}"
+                                        ContentTemplate="{StaticResource PWMLEDView}"
+                                        Width="20" Height="20"/>
+                                <TextBlock Grid.Row="2" Grid.Column="2" Text="B" />
+                            </Grid>
+
+                            <Grid Grid.Row="1" Grid.Column="1">
+                                <ContentControl Content="{Binding Path=DecrementSteeringButton}"
+                                        ContentTemplate="{StaticResource DualLEDHMIButtonView}" Height="50" Width="50" Margin="3"/>
+                            </Grid>
+
+                            <Grid Grid.Row="1" Grid.Column="2">
+                                <ContentControl Content="{Binding Path=ChangeGearboxStateButton}"
+                                        ContentTemplate="{StaticResource DualLEDHMIButtonView}" Height="50" Width="50" Margin="3"/>
+                            </Grid>
+
+                            <Grid Grid.Row="1" Grid.Column="3">
+                                <ContentControl Content="{Binding Path=IncrementSteeringButton}"
+                                        ContentTemplate="{StaticResource DualLEDHMIButtonView}" Height="50" Width="50" Margin="3"/>
+                            </Grid>
+
+                            <Grid Grid.Row="2" Grid.Column="2">
+                                <ContentControl Content="{Binding Path=DecrementReverseButton}"
+                                        ContentTemplate="{StaticResource DualLEDHMIButtonView}" Height="50" Width="50" Margin="3"/>
+                            </Grid>
+                        </Grid>
+                    </Grid>
+                </Border>
+            </TabItem>
+            <TabItem Header="BIUmain">
+                <Border Margin="1" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                    <!-- Main Micro -->
+                    <ContentControl Grid.RowSpan="2" Margin="4"
+                            Content="{Binding Path=MainMicroAndInterfaces}"
+                            ContentTemplate="{StaticResource MicroAndInterfacesView}"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch" />
+                </Border>
+            </TabItem>
+        </TabControl>
+    </DataTemplate>
+
+</ResourceDictionary>

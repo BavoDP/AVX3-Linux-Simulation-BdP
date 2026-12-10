@@ -1,0 +1,136 @@
+<!DOCTYPE CrossStudio_Project_File>
+<solution Name="AVX3NodeRecords-ARMv7EM" target="8" version="2">
+  <project Name="AVX3NodeRecords-ARMv7EM-Prebuild">
+    <configuration
+      Name="Common"
+      build_always_rebuild="Yes"
+      combine_command="HJBash -c make all -s -f AVX3NodeRecords-ARMv7EM-Prebuild.mk"
+      combine_output_filepath="Source/Generated/timestamp.ts"
+      project_type="Combining" />
+    <folder Name="Source Files">
+      <folder Name="Makefiles">
+        <file file_name="GenerateCode.mk" />
+      </folder>
+    </folder>
+  </project>
+  <project Name="AVX3NodeRecords-ARMv7EM">
+    <configuration
+      Name="Common"
+      Platform="ARM"
+      arm_architecture="v7EM"
+      arm_core_type="Cortex-M4"
+      arm_instruction_set="Thumb"
+      arm_library_instruction_set="Thumb"
+      build_intermediate_directory="../../../Output/$(Configuration)/$(ProjectName)-RCWARMGCC"
+      build_output_directory="../../../Output/$(Configuration)"
+      c_enforce_ansi_checking="Yes"
+      c_additional_options="-Wshadow"
+      c_preprocessor_definitions="TOOLCHAIN_RCWARM_$(StudioMajorVersion)_$(StudioMinorVersion);ARCHITECTURE_ARMV7EM"
+      c_user_include_directories="Interface;../../../Platform/HamRTime/Interface;../../../Platform/HJDataUtilities/Interface;../../../Platform/HJTypes/Interface;../../../Platform/AVX3Types/Interface;../../../Platform/NMEA0183Types/Interface;../../../Platform/XCTypes/Interface;../../../Platform/CorvusESSTypes/Interface;../../../Platform/DanfossECSTypes/Interface"
+      gcc_c_language_standard="c11"
+      gcc_cplusplus_language_standard="c++20"
+      hidden="Yes"
+      project_dependencies="AVX3NodeRecords-ARMv7EM-Prebuild(AVX3NodeRecords-ARMv7EM);AVX3Types-ARMv7EM-Prebuild(AVX3Types-ARMv7EM);CorvusESSTypes-ARMv7EM-Prebuild(CorvusESSTypes-ARMv7EM);DanfossECSTypes-ARMv7EM-Prebuild(DanfossECSTypes-ARMv7EM);HJTypes-ARMv7EM-Prebuild(HJTypes-ARMv7EM);NMEA0183Types-ARMv7EM-Prebuild(NMEA0183Types-ARMv7EM);XCTypes-ARMv7EM-Prebuild(XCTypes-ARMv7EM)"
+      project_type="Library" />
+    <folder Name="Source Files">
+      <configuration Name="Common" filter="c;cpp;cxx;cc;h;s;asm;inc" />
+      <folder Name="Generated">
+        <file file_name="Source/Generated/ACUBusGuardianNodeRecord.cpp" />
+        <file file_name="Source/Generated/ACUControlNodeRecord.cpp" />
+        <file file_name="Source/Generated/BIUConsoleNodeRecord.cpp" />
+        <file file_name="Source/Generated/CCUControlNodeRecord.cpp" />
+        <file file_name="Source/Generated/CIUConsoleNodeRecord.cpp" />
+        <file file_name="Source/Generated/HRIURemoteInterfaceNodeRecord.cpp" />
+        <file file_name="Source/Generated/JCUControlNodeRecord.cpp" />
+        <file file_name="Source/Generated/LCULocalControlNodeRecord.cpp" />
+        <file file_name="Source/Generated/MBUConsoleNodeRecord.cpp" />
+        <file file_name="Source/Generated/NTUMonitorNodeRecord.cpp" />
+        <file file_name="Source/Generated/PCUBackupControlNodeRecord.cpp" />
+        <file file_name="Source/Generated/PCUPropulsionLineNodeRecord.cpp" />
+        <file file_name="Source/Generated/SDUAPINodeRecord.cpp" />
+        <file file_name="Source/Generated/SDUConsoleNodeRecord.cpp" />
+        <file file_name="Source/Generated/SDUDisplayNodeRecord.cpp" />
+        <file file_name="Source/Generated/VCUControlNodeRecord.cpp" />
+        <file file_name="Source/Generated/VCUGateKeeperNodeRecord.cpp" />
+        <file file_name="Source/Generated/XCIUBusGuardianNodeRecord.cpp" />
+        <file file_name="Source/Generated/XCIUControlInterfaceNodeRecord.cpp" />
+        <file file_name="Source/Generated/XIUBusGuardianNodeRecord.cpp" />
+        <file file_name="Source/Generated/XIUExternalInterfaceNodeRecord.cpp" />
+        <file file_name="Source/Generated/VDRIUBusGuardianNodeRecord.cpp" />
+        <file file_name="Source/Generated/VDRIUExternalInterfaceNodeRecord.cpp" />
+        <file file_name="Source/Generated/xJUConsoleNodeRecord.cpp" />
+        <file file_name="Source/Generated/ESIUBusGuardianNodeRecord.cpp" />
+        <file file_name="Source/Generated/ESIUControlInterfaceNodeRecord.cpp" />
+        <file file_name="Source/Generated/FFCUConsoleNodeRecord.cpp" />
+        <file file_name="Source/Generated/PCXUInputOutputNodeRecord.cpp" />
+        <file file_name="Source/Generated/DPIUExternalInterfaceNodeRecord.cpp" />
+      </folder>
+    </folder>
+    <folder Name="Interface">
+      <file file_name="Interface/AVX3NodeRecords/ACUBusGuardianNodeRecord.h" />
+      <file file_name="Interface/AVX3NodeRecords/ACUControlNodeRecord.h" />
+      <file file_name="Interface/AVX3NodeRecords/BIUConsoleNodeRecord.h" />
+      <file file_name="Interface/AVX3NodeRecords/CCUControlNodeRecord.h" />
+      <file file_name="Interface/AVX3NodeRecords/CIUConsoleNodeRecord.h" />
+      <file file_name="Interface/AVX3NodeRecords/HRIURemoteInterfaceNodeRecord.h" />
+      <file file_name="Interface/AVX3NodeRecords/JCUControlNodeRecord.h" />
+      <file file_name="Interface/AVX3NodeRecords/LCULocalControlNodeRecord.h" />
+      <file file_name="Interface/AVX3NodeRecords/MBUConsoleNodeRecord.h" />
+      <file file_name="Interface/AVX3NodeRecords/NTUMonitorNodeRecord.h" />
+      <file file_name="Interface/AVX3NodeRecords/PCUBackupControlNodeRecord.h" />
+      <file file_name="Interface/AVX3NodeRecords/PCUPropulsionLineNodeRecord.h" />
+      <file file_name="Interface/AVX3NodeRecords/SDUAPINodeRecord.h" />
+      <file file_name="Interface/AVX3NodeRecords/SDUConsoleNodeRecord.h" />
+      <file file_name="Interface/AVX3NodeRecords/SDUDisplayNodeRecord.h" />
+      <file file_name="Interface/AVX3NodeRecords/VCUControlNodeRecord.h" />
+      <file file_name="Interface/AVX3NodeRecords/VCUGateKeeperNodeRecord.h" />
+      <file file_name="Interface/AVX3NodeRecords/XCIUBusGuardianNodeRecord.h" />
+      <file file_name="Interface/AVX3NodeRecords/XCIUControlInterfaceNodeRecord.h" />
+      <file file_name="Interface/AVX3NodeRecords/XIUBusGuardianNodeRecord.h" />
+      <file file_name="Interface/AVX3NodeRecords/XIUExternalInterfaceNodeRecord.h" />
+      <file file_name="Interface/AVX3NodeRecords/VDRIUBusGuardianNodeRecord.h" />
+      <file file_name="Interface/AVX3NodeRecords/VDRIUExternalInterfaceNodeRecord.h" />
+      <file file_name="Interface/AVX3NodeRecords/ESIUBusGuardianNodeRecord.h" />
+      <file file_name="Interface/AVX3NodeRecords/ESIUControlInterfaceNodeRecord.h" />
+      <file file_name="Interface/AVX3NodeRecords/xJUConsoleNodeRecord.h" />
+      <file file_name="Interface/AVX3NodeRecords/FFCUConsoleNodeRecord.h" />
+      <file file_name="Interface/AVX3NodeRecords/PCXUInputOutputNodeRecord.h" />
+      <file file_name="Interface/AVX3NodeRecords/DPIUExternalInterfaceNodeRecord.h" />
+    </folder>
+    <folder Name="Definitions">
+      <file file_name="Definitions/ACUBusGuardianNodeRecord.xml" />
+      <file file_name="Definitions/ACUControlNodeRecord.xml" />
+      <file file_name="Definitions/BIUConsoleNodeRecord.xml" />
+      <file file_name="Definitions/CCUControlNodeRecord.xml" />
+      <file file_name="Definitions/CIUConsoleNodeRecord.xml" />
+      <file file_name="Definitions/HRIURemoteInterfaceNodeRecord.xml" />
+      <file file_name="Definitions/JCUControlNodeRecord.xml" />
+      <file file_name="Definitions/LCULocalControlNodeRecord.xml" />
+      <file file_name="Definitions/MBUConsoleNodeRecord.xml" />
+      <file file_name="Definitions/NTUMonitorNodeRecord.xml" />
+      <file file_name="Definitions/PCUBackupControlNodeRecord.xml" />
+      <file file_name="Definitions/PCUPropulsionLineNodeRecord.xml" />
+      <file file_name="Definitions/SDUAPINodeRecord.xml" />
+      <file file_name="Definitions/SDUConsoleNodeRecord.xml" />
+      <file file_name="Definitions/SDUDisplayNodeRecord.xml" />
+      <file file_name="Definitions/VCUControlNodeRecord.xml" />
+      <file file_name="Definitions/VCUGateKeeperNodeRecord.xml" />
+      <file file_name="Definitions/XCIUBusGuardianNodeRecord.xml" />
+      <file file_name="Definitions/XCIUControlInterfaceNodeRecord.xml" />
+      <file file_name="Definitions/XIUBusGuardianNodeRecord.xml" />
+      <file file_name="Definitions/XIUExternalInterfaceNodeRecord.xml" />
+      <file file_name="Definitions/VDRIUBusGuardianNodeRecord.xml" />
+      <file file_name="Definitions/VDRIUExternalInterfaceNodeRecord.xml" />
+      <file file_name="Definitions/xJUConsoleNodeRecord.xml" />
+      <file file_name="Definitions/FFCUConsoleNodeRecord.xml" />
+      <file file_name="Definitions/ESIUBusGuardianNodeRecord.xml" />
+      <file file_name="Definitions/ESIUControlInterfaceNodeRecord.xml" />
+      <file file_name="Definitions/PCXUInputOutputNodeRecord.xml" />
+      <file file_name="Definitions/DPIUExternalInterfaceNodeRecord.xml" />
+    </folder>
+  </project>
+  <configuration
+    Name="Project"
+    c_preprocessor_definitions="__THUMB;CTL_TASKING"
+    hidden="Yes" />
+</solution>

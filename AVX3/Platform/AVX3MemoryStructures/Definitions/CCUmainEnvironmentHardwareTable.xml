@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<memorystructure name="CCUmain Environment Hardware Table" version="1" namespace="AVX3MemoryStructures" header="EnvironmentHardwareTable" linkersymbol="__environment_hardware_table_start__">
+    <comment>
+        Environment Hardware Table Memory Structure for the CCUmain.
+        This structure contains calibration and population data.
+    </comment>
+    <warning>
+        This structure is controlled as it is used in Manufacturing.
+        Changes to this structure CAN lead to Engineering Change Notices (ECNs) which affect part numbering.
+        PENDING: Simulation values could depend on PCBA schematic revision - These values are from 117904-A0 (unless otherwise noted)
+    </warning>
+
+    <field name="Internal ADC VREF" type="Voltage" description="Reference voltage for internal ADCs" simdefault="3.3" />
+    <field name="MON24V R High" type="Resistance, High" description="MON24V High resistor value" simdefault="47000" />
+    <field name="MON24V R Low" type="Resistance, High" description="MON24V Low resistor value" simdefault="2400" />
+    <field name="MON13V2J R High" type="Resistance, High" description="MON13V2J High resistor value" simdefault="15000" />
+    <field name="MON13V2J R Low" type="Resistance, High" description="MON13V2J Low resistor value" simdefault="2400" />
+    <field name="MON5V R High" type="Resistance, High" description="MON5V High resistor value" simdefault="15000" />
+    <field name="MON5V R Low" type="Resistance, High" description="MON5V Low resistor value" simdefault="15000" />
+    <field name="MON5VJ R High" type="Resistance, High" description="MON5VJ High resistor value" simdefault="15000" />
+    <field name="MON5VJ R Low" type="Resistance, High" description="MON5VJ Low resistor value" simdefault="15000" />
+    <field name="MON3V3EG R High" type="Resistance, High" description="MON3V3EG High resistor value" simdefault="15000" />
+    <field name="MON3V3EG R Low" type="Resistance, High" description="MON3V3EG Low resistor value" simdefault="15000" />
+    <field name="MON3V3J R High" type="Resistance, High" description="MON3V3J High resistor value" simdefault="15000" />
+    <field name="MON3V3J R Low" type="Resistance, High" description="MON3V3J Low resistor value" simdefault="15000" />
+    <field name="MONPOSPWR R High" type="Resistance, High" description="MONPOSPWR High resistor value" simdefault="12000" />
+    <field name="MONPOSPWR R Low" type="Resistance, High" description="MONPOSPWR Low resistor value" simdefault="2400" />
+    <field name="MON9VSTR R High" type="Resistance, High" description="MON9VSTR High resistor value" simdefault="15000" />
+    <field name="MON9VSTR R Low" type="Resistance, High" description="MON9VSTR Low resistor value" simdefault="2400" />
+    <field name="MON9VREV R High" type="Resistance, High" description="MON9VREV High resistor value" simdefault="15000" />
+    <field name="MON9VREV R Low" type="Resistance, High" description="MON9VREV Low resistor value" simdefault="2400" />
+
+    <field name="STR R High" type="Resistance, High" description="STR High resistor value" simdefault="12000" />
+    <field name="STR R Low" type="Resistance, High" description="STR Low resistor value" simdefault="12000" />
+    <field name="REV R High" type="Resistance, High" description="REV High resistor value" simdefault="12000" />
+    <field name="REV R Low" type="Resistance, High" description="REV Low resistor value" simdefault="12000" />
+
+    <field name="SNSPWRMON R High" type="Resistance, High" description="SNSPWRMON High resistor value" simdefault="12000" />
+    <field name="SNSPWRMON R Low" type="Resistance, High" description="SNSPWRMON Low resistor value" simdefault="2400" />
+
+    <field name="SNS R High" type="Resistance, High" description="SNS High resistor value" simdefault="12000" />
+    <field name="SNS R Low" type="Resistance, High" description="SNS Low resistor value" simdefault="12000" />
+
+    <field name="SNS4TO20MA R High" type="Resistance, High" description="SNS4TO20MA High resistor value" simdefault="0" />
+    <field name="SNS4TO20MA R Low" type="Resistance, High" description="SNS4TO20MA Low resistor value" simdefault="655000" />
+    <field name="SNS4TO20MA R Sense" type="Resistance, Very Low" description="SNS4TO20MA Sense resistor value" simdefault="100" />
+
+    <field name="SNSPT100 R High" type="Resistance, High" description="SNSPT100 High resistor value" simdefault="0" />
+    <field name="SNSPT100 R Low" type="Resistance, High" description="SNSPT100 Low resistor value" simdefault="655000" />
+
+    <field name="TTL Switch On Threshold" type="Voltage" description="ON Threshold for TTL-based Switch Sensor Inputs" simdefault="2.8" />
+    <field name="TTL Switch Off Threshold" type="Voltage" description="OFF Threshold for TTL-based Switch Sensor Inputs" simdefault="1.975" />
+
+    <field name="Simple Switch Off Threshold" type="Voltage" description="'OFF' Threshold voltages for Simple (Open/Closed) Switch Absolute Sensors" simdefault="0.100">
+        <comment>( V &lt; Threshold = OFF, V &gt;= Threshold: On )</comment>
+        <simcomment>Off / unplugged voltage is 24 mV, so set threshold at 100 mV</simcomment>
+    </field>
+
+    <field name="SNS Voltage To Resistance Coefficient M" type="Gain" description="SNS V to R transfer function 'M' parameter" simdefault="6.4903">
+        <comment>The transfer is assumed to be of the form: Resistance = M * Voltage +/- C.\n Units are centi-Ohms per milli-Volt</comment>
+    </field>
+    <field name="SNS Voltage To Resistance Coefficient C" type="Resistance, Very Low" description="SNS V to R transfer function 'C' parameter" simdefault="3.7592">
+        <comment>The transfer is assumed to be of the form: Resistance = M * Voltage +/- C</comment>
+    </field>
+    <field name="SNS Voltage To Resistance Coefficient C Is Positive" type="Discrete" description="SNS V to R transfer function offset sign" simdefault="Discrete::Off" default="Error" />
+
+    <field name="SNS Unplugged Threshold Low" type="Voltage" description="SNS Unplugged threshold - May legitimately be NotFitted" simdefault="0.3">
+        <comment>( V &lt;= Threshold-Low: Unplugged )</comment>
+    </field>
+    <field name="SNS Unplugged Threshold High" type="Voltage" description="SNS Unplugged threshold - May legitimately be NotFitted" simdefault="Voltage::NotFitted">
+        <comment>( V &gt;= Threshold-High: Unplugged )</comment>
+    </field>
+    <field name="PT100 Unplugged Threshold Low" type="Voltage" description="PT100 Unplugged threshold - May legitimately be NotFitted" simdefault="Voltage::NotFitted">
+        <comment>( V &lt;= Threshold-Low: Unplugged )</comment>
+    </field>
+    <field name="PT100 Unplugged Threshold High" type="Voltage" description="PT100 Unplugged threshold - May legitimately be NotFitted" simdefault="3.22">
+        <comment>( V &gt;= Threshold-High: Unplugged )</comment>
+    </field>
+
+    <field name="GBDRIVE R Shunt" type="Resistance, Super Low" description="GBDRIVE Shunt resistor value" simdefault="0.022" />
+    <field name="GBDRIVE3V8GI R High" type="Resistance, High" description="GBDRIVE3V8GI High resistor value" simdefault="15000" />
+    <field name="GBDRIVE3V8GI R Low" type="Resistance, High" description="GBDRIVE3V8GI Low resistor value" simdefault="15000" />
+    <field name="GBNEUTRAL R Shunt" type="Resistance, Super Low" description="GBNEUTRAL Shunt resistor value" simdefault="0.022" />
+    <field name="GBNEUTRAL3V8GI R High" type="Resistance, High" description="GBNEUTRAL3V8GI High resistor value" simdefault="15000" />
+    <field name="GBNEUTRAL3V8GI R Low" type="Resistance, High" description="GBNEUTRAL3V8GI Low resistor value" simdefault="15000" />
+    <field name="GBBACKFLUSH R Shunt" type="Resistance, Super Low" description="GBBACKFLUSH Shunt resistor value" simdefault="0.022" />
+    <field name="GBBACKFLUSH3V8GI R High" type="Resistance, High" description="GBBACKFLUSH3V8GI High resistor value" simdefault="15000" />
+    <field name="GBBACKFLUSH3V8GI R Low" type="Resistance, High" description="GBBACKFLUSH3V8GI Low resistor value" simdefault="15000" />
+
+    <field name="Bias VREF" type="Voltage" description="Reference voltage for Bias potentiometer" simdefault="4.56" />
+    <field name="Bias Pot Inversion" type="Discrete" description="Is the Bias Potentiometer Inverted?" simdefault="Discrete::On" default="Error">
+      <comment>(U7_A/B in schematic 117904B0)</comment>
+    </field>
+    <field name="Bias Ref R High" type="Resistance" description="Bias reference High resistor value" simdefault="12000">
+        <comment>(R181_A/B in schematic 117904B0)</comment>
+    </field>
+    <field name="Bias Pot R" type="Resistance" description="Total resistance of Bias Digital Pot" simdefault="10000">
+      <comment>(Total resistance in Pot 1 of AD5142B in schematic 117904B0)</comment>
+    </field>
+    <field name="Throttle Monitor R Shunt" type="Resistance, Very Low" description="Current Throttle Monitoring Shunt resistor value" simdefault="100">
+      <comment>(R166_A/B in schematic 117904B0)</comment>
+    </field>
+
+    <extension version="1">
+        <comment>Values for the hardware-controlled Throttle Output Mode.</comment>
+        <field name="Throttle Actuator Voltage Mode Pot Value" type="uint16_t" description="Value for Throttle MODE Digital Pot to select Voltage-driven Mode" simdefault="0">
+            <comment>Zero - Wiper is at point B</comment>
+        </field>
+        <field name="Throttle Actuator Current Mode Pot Value" type="uint16_t" description="Value for Throttle MODE Digital Pot to select Current-driven Mode" simdefault="65535">
+            <comment>Max - Wiper is at point A</comment>
+        </field>
+        <field name="Throttle Voltage Mode Max" type="Voltage" description="Maximum Voltage available when Voltage-driven Mode is selected (0V minimum is assumed)" simdefault="10.0">
+            <comment>Voltage Mode is fixed to the 0-10 V range</comment>
+        </field>
+        <field name="Throttle Current Mode Min" type="Current, Ultra Low" description="Minimum Current available when Current-driven Mode is selected" simdefault="0.0">
+            <comment>Current Mode is fixed to the 0-24 mA range</comment>
+        </field>
+        <field name="Throttle Current Mode Max" type="Current, Ultra Low" description="Maximum Current available when Current-driven Mode is selected" simdefault="0.024">
+            <comment>Current Mode is fixed to the 0-24 mA range</comment>
+        </field>
+        <field name="Throttle Actuator VREF" type="Voltage" description="Reference voltage for throttle actuator" simdefault="4.096">
+            <comment>(VREF of U72_A/B in schematic 117904B0)</comment>
+        </field>
+    </extension>
+
+</memorystructure>

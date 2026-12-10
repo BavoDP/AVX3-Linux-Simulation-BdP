@@ -1,0 +1,41 @@
+//////////////////////////////////////////////////////////////////////////////////////////////
+///
+/// System Access - CAN Tunnel
+///
+/// This file defines the routines that allow data to be sent and received over a CAN tunnel.
+///
+/// @file   CANTunnel.h
+///
+
+#ifndef __CANTUNNEL_H__
+#define __CANTUNNEL_H__
+
+//////////////////////////////////////////////////////////////////////////////////////////////
+//  Header dependencies
+//////////////////////////////////////////////////////////////////////////////////////////////
+
+//////////////////////////////////////////////////////////////////////////////////////////////
+//  CAN Tunnel Routines
+//////////////////////////////////////////////////////////////////////////////////////////////
+
+/// CANTunnelInitialise
+///
+void CANTunnelInitialise( void );
+
+/// CANTunnelSend
+///
+int CANTunnelSend( int             instance,
+                   unsigned char * dataBuffer,
+                   int             dataLength );
+
+/// CANTunnelReceive
+///
+int CANTunnelReceive( int             instance,
+                      unsigned char * dataBuffer,
+                      int             bufferCapacity );
+
+/// ResetCANTunnels
+///
+void ResetCANTunnels( void );
+
+#endif /* __CANTUNNEL_H__ */

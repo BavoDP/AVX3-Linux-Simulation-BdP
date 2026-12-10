@@ -1,0 +1,50 @@
+<!DOCTYPE CrossStudio_Project_File>
+<solution Name="HJNetworkComms-ARMv7EM" target="8" version="2">
+  <project Name="HJNetworkComms-ARMv7EM">
+    <configuration
+      Name="Common"
+      Platform="ARM"
+      arm_architecture="v7EM"
+      arm_core_type="Cortex-M4"
+      arm_instruction_set="Thumb"
+      arm_library_instruction_set="Thumb"
+      c_enforce_ansi_checking="Yes"
+      c_additional_options="-Wshadow"
+      c_preprocessor_definitions="TOOLCHAIN_RCWARM_$(StudioMajorVersion)_$(StudioMinorVersion)"
+      c_user_include_directories="Interface"
+      gcc_c_language_standard="c11"
+      gcc_cplusplus_language_standard="c++20"
+      hidden="Yes"
+      project_dependencies="HJProtocol-ARMv7EM-Prebuild(HJProtocol-ARMv7EM);NMEA2000Protocol-ARMv7EM-Prebuild(NMEA2000Protocol-ARMv7EM)"
+      project_type="Library" />
+    <folder Name="Source Files">
+      <configuration Name="Common" filter="c;cpp;cxx;cc;h;s;asm;inc" />
+      <folder Name="Generated" />
+      <file file_name="Source/NetworkPort.cpp" />
+      <file file_name="Source/NetworkService.cpp" />
+      <file file_name="Source/AddressProxy.cpp" />
+      <file file_name="Source/FrameTunnel.cpp" />
+      <file file_name="Source/NetworkStack.cpp" />
+      <file file_name="Source/TunnelledNetworkPort.cpp" />
+      <file file_name="Source/LoopbackPort.cpp" />
+      <file file_name="Source/NetworkOverCANPort.cpp" />
+    </folder>
+    <folder Name="Interface">
+      <file file_name="Interface/HJNetworkComms/NetworkPort.h" />
+      <file file_name="Interface/HJNetworkComms/NetworkService.h" />
+      <folder Name="Generated">
+        <file file_name="Source/Generated/NetworkStateMachine.h" />
+      </folder>
+      <file file_name="Interface/HJNetworkComms/AddressProxy.h" />
+      <file file_name="Interface/HJNetworkComms/FrameTunnel.h" />
+      <file file_name="Interface/HJNetworkComms/NetworkStack.h" />
+      <file file_name="Interface/HJNetworkComms/TunnelledNetworkPort.h" />
+      <file file_name="Interface/HJNetworkComms/LoopbackPort.h" />
+      <file file_name="Interface/HJNetworkComms/NetworkOverCANPort.h" />
+    </folder>
+  </project>
+  <configuration
+    Name="Project"
+    c_preprocessor_definitions="__THUMB"
+    hidden="Yes" />
+</solution>

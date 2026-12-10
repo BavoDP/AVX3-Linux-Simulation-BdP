@@ -1,0 +1,92 @@
+<!DOCTYPE CrossStudio_Project_File>
+<solution Name="lwIP-ARMv7EM-HamRTime" target="8" version="2">
+  <project Name="lwIP-ARMv7EM-HamRTime">
+    <configuration
+      Name="Common"
+      Platform="ARM"
+      arm_architecture="v7EM"
+      arm_core_type="Cortex-M4"
+      arm_instruction_set="Thumb"
+      arm_library_instruction_set="Thumb"
+      c_additional_options=""
+      c_enforce_ansi_checking="Yes"
+      c_preprocessor_definitions="TOOLCHAIN_RCWARM_$(StudioMajorVersion)_$(StudioMinorVersion);ARCHITECTURE_ARMV7EM"
+      c_user_include_directories=".;src/include;ports/ARMv7EM-HamRTime"
+      gcc_c_language_standard="c17"
+      hidden="Yes"
+      project_dependencies=""
+      project_type="Library" />
+    <folder Name="Source Files">
+      <configuration Name="Common" filter="c;cpp;cxx;cc;h;s;asm;inc" />
+      <folder Name="lwIP">
+        <folder Name="api">
+          <file file_name="src/api/api_lib.c" />
+          <file file_name="src/api/api_msg.c" />
+          <file file_name="src/api/err.c" />
+          <file file_name="src/api/netbuf.c" />
+          <file file_name="src/api/netifapi.c" />
+          <file file_name="src/api/sockets.c" />
+          <file file_name="src/api/tcpip.c" />
+        </folder>
+        <folder Name="core">
+          <file file_name="src/core/ip.c" />
+          <folder Name="ipv4">
+            <file file_name="src/core/ipv4/ip4.c" />
+            <file file_name="src/core/ipv4/ip4_frag.c" />
+            <file file_name="src/core/ipv4/ip4_addr.c" />
+            <file file_name="src/core/ipv4/igmp.c" />
+            <file file_name="src/core/ipv4/icmp.c" />
+            <file file_name="src/core/ipv4/autoip.c" />
+            <file file_name="src/core/ipv4/dhcp.c" />
+            <file file_name="src/core/ipv4/etharp.c" />
+          </folder>
+          <file file_name="src/core/mem.c" />
+          <file file_name="src/core/inet_chksum.c" />
+          <file file_name="src/core/init.c" />
+          <file file_name="src/core/memp.c" />
+          <file file_name="src/core/netif.c" />
+          <file file_name="src/core/stats.c" />
+          <file file_name="src/core/pbuf.c" />
+          <file file_name="src/core/raw.c" />
+          <file file_name="src/core/tcp.c" />
+          <file file_name="src/core/sys.c" />
+          <file file_name="src/core/tcp_out.c" />
+          <file file_name="src/core/udp.c" />
+          <file file_name="src/core/timeouts.c" />
+          <file file_name="src/core/tcp_in.c" />
+          <file file_name="src/core/def.c" />
+          <file file_name="src/core/dns.c" />
+        </folder>
+        <folder Name="netif">
+          <file file_name="src/netif/ethernet.c" />
+        </folder>
+        <folder Name="apps">
+          <folder Name="lwiperf">
+            <file file_name="src/apps/lwiperf/lwiperf.c" />
+          </folder>
+        </folder>
+      </folder>
+    </folder>
+    <folder Name="Interface">
+      <folder Name="lwIP">
+        <file file_name="src/include/lwip/init.h" />
+        <folder Name="apps">
+          <file file_name="src/include/lwip/apps/lwiperf.h" />
+        </folder>
+      </folder>
+      <folder Name="ports">
+        <folder Name="ARMv7EM-HamRTime">
+          <file file_name="ports/ARMv7EM-HamRTime/lwipopts.h" />
+          <folder Name="arch">
+            <file file_name="ports/ARMv7EM-HamRTime/arch/cc.h" />
+          </folder>
+        </folder>
+      </folder>
+    </folder>
+  </project>
+  <configuration
+    Name="Project"
+    c_preprocessor_definitions="__THUMB"
+    hidden="Yes" />
+  <configuration Name="Common" gcc_c_language_standard="c17" />
+</solution>

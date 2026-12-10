@@ -1,0 +1,447 @@
+﻿<ResourceDictionary x:Class="HamJet.MVVM.ViewResources.UserFeedbackView"
+                    x:ClassModifier="public"
+                    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:templateSelectors="clr-namespace:HamJet.MVVM.ViewResources.TemplateSelectors"
+                    xmlns:custom="clr-namespace:HamJet.MVVM.ViewResources.CustomControls;assembly=HamJet.MVVM.v1"
+                    xmlns:hjmvvm="clr-namespace:HamJet.MVVM.ViewModel">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/HamJet.MVVM.v1;component/Source/ViewResources/Converters/Converters.xaml"/>
+        <ResourceDictionary Source="../Converters/Converters.xaml" />
+        <ResourceDictionary Source="../Styles.xaml" />
+        <ResourceDictionary Source="../FieldSupportApp/CommonViews/FieldSupportAppUtilityViews.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <DataTemplate x:Key="AlertFeedbackView">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="auto" />
+                <ColumnDefinition Width="25" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0"
+                       Text="{Binding Path=Level, Converter={StaticResource TaskLevelToIndentConverter}}"
+                       Style="{StaticResource FieldSupportAppNormalWhiteTextStyle}" />
+
+            <Label Grid.Column="1">
+                <Label.Content>
+                    <Image RenderOptions.BitmapScalingMode="HighQuality"
+                           Source="{Binding Path=Type, Converter={StaticResource AlertFeedbackTypeToImagePathConverter}}" />
+                </Label.Content>
+            </Label>
+
+            <TextBlock Grid.Column="2" Margin="1,2,1,2" Padding="1,1,1,1"
+                       Text="{Binding Path=Text}"
+                       TextWrapping="Wrap" HorizontalAlignment="Left"
+                       Style="{StaticResource FieldSupportAppNormalWhiteTextStyle}" />
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="NetworkAlertFeedbackView">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="auto" />
+                <ColumnDefinition Width="25" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0"
+                       Text="{Binding Path=Level, Converter={StaticResource TaskLevelToIndentConverter}}"
+                       Style="{StaticResource FieldSupportAppNormalWhiteTextStyle}" />
+
+            <Label Grid.Column="1">
+                <Label.Content>
+                    <Image RenderOptions.BitmapScalingMode="HighQuality"
+                           Source="{Binding Path=Type, Converter={StaticResource AlertFeedbackTypeToImagePathConverter}}" />
+                </Label.Content>
+            </Label>
+
+            <TextBlock Grid.Column="2" Margin="1,2,1,2" Padding="1,1,1,1" FontWeight="Bold" Width="240"
+                       Text="{Binding Path=Text}"
+                       TextWrapping="Wrap"
+                       Style="{StaticResource FieldSupportAppNormalWhiteTextStyle}" />
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="ProgressAnimationView">
+        <Image Height="16" Width="16" Source="{Binding Path=Status, Converter={StaticResource TaskStatusToAnimationPathConverter}}"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center"
+                          RenderOptions.BitmapScalingMode="HighQuality">
+            <Image.RenderTransform>
+                <RotateTransform x:Name="MyAnimatedTransform" Angle="0" CenterX="8" CenterY="8" />
+            </Image.RenderTransform>
+            <Image.Triggers>
+                <EventTrigger RoutedEvent="Loaded">
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="MyAnimatedTransform"
+                                                           Storyboard.TargetProperty="(RotateTransform.Angle)"
+                                                          From="0.0" To="360" Duration="0:0:1.66" RepeatBehavior="Forever" />
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+            </Image.Triggers>
+        </Image>
+    </DataTemplate>
+
+    <DataTemplate x:Key="TaskFeedbackView">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="auto" />
+                <ColumnDefinition Width="25" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0"
+                       Text="{Binding Path=Level, Converter={StaticResource TaskLevelToIndentConverter}}"
+                       Style="{StaticResource FieldSupportAppNormalWhiteTextStyle}" />
+
+            <Label Grid.Column="1">
+                <Label.Content>
+                    <Image RenderOptions.BitmapScalingMode="HighQuality"
+                           Source="{Binding Path=Status, Converter={StaticResource TaskStatusToImagePathConverter}}" />
+                </Label.Content>
+            </Label>
+
+            <Label Grid.Column="1"
+                   Visibility="{Binding Path=Status, Converter={StaticResource TaskStatusToAnimationVisibilityConverter}}">
+                <Label.Content>
+                    <ContentControl Content="{Binding}"
+                                    ContentTemplate="{StaticResource ProgressAnimationView}" />
+                </Label.Content>
+            </Label>
+
+
+            <TextBlock Grid.Column="2" Margin="1,2,2,2" Padding="1,1,1,1"
+                       FontWeight="Bold"
+                       Text="{Binding Path=Text}"
+                       TextWrapping="Wrap" HorizontalAlignment="Left"
+                       Style="{StaticResource FieldSupportAppNormalWhiteTextStyle}"/>
+
+            <StackPanel Grid.Column="3" Orientation="Horizontal" >
+            <ProgressBar Width="200" Height="13"
+                         Value="{Binding Path=PercentageComplete}"
+                         Margin="4,0,4,0" BorderThickness="0"
+                         Foreground="{StaticResource FieldSupportAppUserFeedbackProgressBarColourBrush}"
+                         Visibility="{Binding Path=PercentageCompleteIsVisible, Converter={StaticResource BoolToVisibilityConverter}}" />
+
+            <TextBlock Margin="1,2,2,2" Padding="1,1,1,1" Width="46"
+                       Text="{Binding Path=PercentageComplete, Converter={StaticResource PercentageToStringConverter}}"
+                       TextWrapping="Wrap" HorizontalAlignment="Left"
+                       Visibility="{Binding Path=PercentageCompleteIsVisible, Converter={StaticResource BoolToVisibilityConverter}}"
+                       Style="{StaticResource FieldSupportAppNormalWhiteTextStyle}"/>
+            </StackPanel>
+
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="NetworkTaskFeedbackView">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="auto" />
+                <ColumnDefinition Width="25" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0"
+                       Text="{Binding Path=Level, Converter={StaticResource TaskLevelToIndentConverter}}"
+                       TextWrapping="Wrap"
+                       Style="{StaticResource FieldSupportAppNormalWhiteTextStyle}"/>
+
+            <Label Grid.Column="1">
+                <Label.Content>
+                    <Image RenderOptions.BitmapScalingMode="HighQuality"
+                           Source="{Binding Path=Status, Converter={StaticResource TaskStatusToImagePathConverter}}" />
+                </Label.Content>
+            </Label>
+
+            <Label Grid.Column="1"
+                   Visibility="{Binding Path=Status, Converter={StaticResource TaskStatusToAnimationVisibilityConverter}}">
+                <Label.Content>
+                   <ContentControl Content="{Binding}"
+                                   ContentTemplate="{StaticResource ProgressAnimationView}" />
+                </Label.Content>
+            </Label>
+
+
+            <TextBlock Grid.Column="2" Margin="1,2,1,2" Padding="1,1,1,1"
+                       Text="{Binding Path=Network, Converter={StaticResource NetworkToStringConverter}}"
+                       TextWrapping="Wrap"
+                       Style="{StaticResource FieldSupportAppNormalWhiteTextStyle}" />
+
+            <TextBlock Grid.Column="3" Margin="1,2,1,2" Padding="1,1,1,1" Width="240"
+                       Text="{Binding Path=Text}"
+                       TextWrapping="Wrap"
+                       Style="{StaticResource FieldSupportAppNormalWhiteTextStyle}" />
+
+            <TextBlock Grid.Column="4" Margin="1,2,1,2" Padding="1,1,1,1"
+                       Text="{Binding Path=PercentageComplete}"
+                       TextWrapping="Wrap" Width="46"
+                       Style="{StaticResource FieldSupportAppNormalWhiteTextStyle}"
+                       Visibility="{Binding Path=PercentageCompleteIsVisible, Converter={StaticResource BoolToVisibilityConverter}}"/>
+        </Grid>
+    </DataTemplate>
+
+    <templateSelectors:FeedbackItemTemplateSelector x:Key="NetworkFeedbackItemTemplateSelector"
+                                                    TaskFeedbackView="{StaticResource NetworkTaskFeedbackView}"
+                                                    AlertFeedbackView="{StaticResource NetworkAlertFeedbackView}" />
+
+    <DataTemplate x:Key="NetworkFeedbackSetView">
+        <ItemsControl ItemsSource="{Binding Path=FeedbackItemList.Items}"
+                      ItemTemplateSelector="{StaticResource NetworkFeedbackItemTemplateSelector}"
+                      ItemsPanel="{StaticResource FieldSupportAppVerticalTopPanelView}" />
+    </DataTemplate>
+
+    <DataTemplate x:Key="NetworkFeedbackSetSummaryView">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <ContentControl Grid.Column="0"
+                            Content="{Binding Path=LatestLevel0FeedbackItem}"
+                            ContentTemplateSelector="{StaticResource NetworkFeedbackItemTemplateSelector}"/>
+            <ContentControl Grid.Column="1"
+                            Content="{Binding Path=LatestLevel1FeedbackItem}"
+                            ContentTemplateSelector="{StaticResource NetworkFeedbackItemTemplateSelector}" />
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="NetworkFeedbackView" DataType="{x:Type hjmvvm:ColumnatedFeedbackViewModel}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <ContentControl Grid.Column="0"
+                            Content="{Binding Path=Column0FeedbackSet}"
+                            ContentTemplate="{StaticResource NetworkFeedbackSetView}"
+                            VerticalAlignment="Top" />
+
+            <ContentControl Grid.Column="1"
+                            Content="{Binding Path=Column1FeedbackSet}"
+                            ContentTemplate="{StaticResource NetworkFeedbackSetView}"
+                            VerticalAlignment="Top" />
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="NetworkFeedbackSummaryView" DataType="{x:Type hjmvvm:ColumnatedFeedbackViewModel}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <ContentControl Grid.Column="0"
+                            Content="{Binding Path=Column0FeedbackSet}"
+                            ContentTemplate="{StaticResource NetworkFeedbackSetSummaryView}" />
+            <ContentControl Grid.Column="1"
+                            Content="{Binding Path=Column1FeedbackSet}"
+                            ContentTemplate="{StaticResource NetworkFeedbackSetSummaryView}" />
+        </Grid>
+    </DataTemplate>
+
+    <templateSelectors:FeedbackItemTemplateSelector x:Key="FeedbackItemTemplateSelector"
+                                                    TaskFeedbackView="{StaticResource TaskFeedbackView}"
+                                                    AlertFeedbackView="{StaticResource AlertFeedbackView}"
+                                                    NetworkFeedbackView="{StaticResource NetworkFeedbackView}" />
+
+    <templateSelectors:FeedbackItemTemplateSelector x:Key="FeedbackItemSummaryTemplateSelector"
+                                                    TaskFeedbackView="{StaticResource TaskFeedbackView}"
+                                                    AlertFeedbackView="{StaticResource AlertFeedbackView}"
+                                                    NetworkFeedbackView="{StaticResource NetworkFeedbackSummaryView}" />
+
+    <DataTemplate x:Key="FeedbackSetView">
+        <ScrollViewer PanningMode="VerticalOnly" VerticalScrollBarVisibility="Auto">
+            <ItemsControl ItemsSource="{Binding Path=FeedbackItemList.Items}"
+                          ItemTemplateSelector="{StaticResource FeedbackItemTemplateSelector}"
+                          ItemsPanel="{StaticResource FieldSupportAppVerticalTopPanelView}" />
+        </ScrollViewer>
+    </DataTemplate>
+
+    <DataTemplate x:Key="FeedbackSetSummaryView">
+        <Grid Background="Transparent">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="10" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="10" />
+            </Grid.ColumnDefinitions>
+
+            <Grid.Resources>
+                <Style TargetType="{x:Type Grid}">
+                    <EventSetter Event="MouseUp" Handler="FeedbackSummaryMouseUp" />
+                </Style>
+            </Grid.Resources>
+
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <ContentControl Grid.Row="0"
+                                Content="{Binding Path=LatestLevel0FeedbackItem}"
+                                ContentTemplateSelector="{StaticResource FeedbackItemSummaryTemplateSelector}"
+                                Margin="0,5,0,0"/>
+                <ContentControl Grid.Row="1"
+                                Content="{Binding Path=LatestLevel1FeedbackItem}"
+                                ContentTemplateSelector="{StaticResource FeedbackItemSummaryTemplateSelector}" />
+
+            </Grid>
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="UserFeedbackHistoryView">
+        <Border CornerRadius="6,6,6,6" BorderBrush="Transparent">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="25" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="2*" MinWidth="480" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="1" BorderThickness="0"  CornerRadius="6,6,0,0" Background="{StaticResource FieldSupportAppUserFeedbackBackgroundColourBrush}" />
+
+                    <Border Grid.Column="1" HorizontalAlignment="Left"  Width="26" CornerRadius="6,0,0,0"
+                        BorderThickness="0" Background="{StaticResource FieldSupportAppUserFeedbackBackgroundColourBrush}">
+                        <ContentControl Content="{Binding Path=GoBackCommand}"
+                                        ContentTemplate="{StaticResource FieldSupportAppPreviousButtonView}"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"/>
+                    </Border>
+
+                    <Border Grid.Column="1" CornerRadius="0,6,0,0" HorizontalAlignment="Right" Width="26"
+                        BorderThickness="0" Background="{StaticResource FieldSupportAppUserFeedbackBackgroundColourBrush}">
+                        <ContentControl Content="{Binding Path=GoForwardCommand}"
+                                        ContentTemplate="{StaticResource FieldSupportAppNextButtonView}"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"/>
+                    </Border>
+                </Grid>
+
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="2*" MinWidth="480" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="1" BorderThickness="0"
+                            CornerRadius="0,0,6,6" Margin="0,0,0,6"
+                            ForceCursor="True"
+                            Cursor="Hand"
+                        Background="{StaticResource FieldSupportAppUserFeedbackBackgroundColourBrush}">
+                        <Grid Background="Transparent">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="10" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="10" />
+                            </Grid.ColumnDefinitions>
+
+                            <Grid.Resources>
+                                <Style TargetType="{x:Type Grid}">
+                                    <EventSetter Event="MouseUp" Handler="FeedbackHistoryMouseUp" />
+                                </Style>
+                            </Grid.Resources>
+
+                            <ContentControl Grid.Column="1"
+                                            Content="{Binding Path=FeedbackHistory.CurrentFeedbackSet}"
+                                            ContentTemplate="{StaticResource FeedbackSetView}"
+                                            VerticalAlignment="Top" />
+                        </Grid>
+
+                    </Border>
+                </Grid>
+            </Grid>
+
+            <Border.Effect>
+                <DropShadowEffect Direction="320" BlurRadius="2" Opacity="0.5" ShadowDepth="3" />
+            </Border.Effect>
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="UserFeedbackSummaryView">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="2*" MinWidth="480" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="68" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0" Background="Transparent">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="1"
+                            BorderThickness="0"
+                            CornerRadius="6"
+                            Background="{StaticResource FieldSupportAppUserFeedbackBackgroundColourBrush}">
+
+                        <ContentControl ForceCursor="True"
+                                        Cursor="Hand"
+                                        Content="{Binding Path=CurrentFeedbackSet}" Margin="0,10,0,0"
+                                        ContentTemplate="{StaticResource FeedbackSetSummaryView}" />
+                    </Border>
+                </Grid>
+            </Grid>
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="UserFeedbackView" DataType="{x:Type hjmvvm:UserFeedbackViewModel}">
+        <Grid Name="UserFeedbackGrid" Margin="0,6,0,0">
+
+            <!-- NOTE: Column config matches UserFeedbackSummaryView -->
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="2*" MinWidth="480" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <ContentControl Content="{Binding}" Grid.ColumnSpan="3"
+                            ContentTemplate="{StaticResource UserFeedbackHistoryView}"
+                            Visibility="{Binding Path=HistoryIsOpen, Converter={StaticResource BoolToVisibilityConverter}}" />
+
+            <ContentControl Content="{Binding}" Grid.ColumnSpan="3"
+                            ContentTemplate="{StaticResource UserFeedbackSummaryView}"
+                            Visibility="{Binding Path=SummaryIsOpen, Converter={StaticResource BoolToVisibilityConverter}}" />
+
+            <ContentControl Width="125" Grid.Column="1" Height="14" VerticalAlignment="Top" HorizontalAlignment="Center"
+                            Content="{Binding Path=ToggleIsOpenCommand}"
+                            ContentTemplate="{StaticResource FieldSupportAppToggleBarUpButtonView}"
+                            Visibility="{Binding Path=IsOpen, Converter={StaticResource BoolToVisibilityConverter}}"/>
+
+            <ContentControl Width="125" Grid.Column="1" Height="14" VerticalAlignment="Top" HorizontalAlignment="Center"
+                                Content="{Binding Path=ToggleIsOpenCommand}"
+                                ContentTemplate="{StaticResource FieldSupportAppToggleBarDownButtonView}"
+                                Visibility="{Binding Path=IsOpen, Converter={StaticResource InvertedBoolToVisibilityConverter}}"/>
+
+            <!-- NOTE: Margin designed to leave a gap for the UserFeedbackHistoryView.GoForwardCommand - which is currently 26 pixels -->
+            <ContentControl Grid.Column="2"
+                            Content="{Binding Path=ToggleIsPinnedCommand}" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="-52,0,0,0"
+                            Visibility="{Binding Path=ToggleIsPinnedCommand.IsVisible, Converter={StaticResource BoolToVisibilityConverter}}"
+                            ContentTemplate="{StaticResource SmallSquareToggleIconButtonView}"/>
+        </Grid>
+    </DataTemplate>
+
+</ResourceDictionary>

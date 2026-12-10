@@ -1,0 +1,39 @@
+<networkstack name="LCULocalControl" version="1" description="The Network Stack for a LCULocalControl" deviceclass="Propulsion">
+    <diagram>
+<![CDATA[
++-----------------------------------+  +-----------------------------------+
+| Network Port (System 0 Network)   |  | Network Port (System 1 Network)   |
++-----------------------------------+  +-----------------------------------+
+| Bus Port                          |  | Bus Port                          |
++-----------------------------------+  +-----------------------------------+
+| CAN over NIL Driver               |  | CAN over NIL Driver               |
++-----------------------------------+  +-----------------------------------+
+| NIL over USART Driver             |  | NIL over USART Driver             |
++-----------------------------------+  +-----------------------------------+
+| USART Driver                      |  | USART Driver                      |
++-----------------------------------+  +-----------------------------------+
+| <USART LINK TO PCUPropulsionLine> |  | <USART LINK TO PCUPropulsionLine> |
++-----------------------------------+  +-----------------------------------+
+]]>
+    </diagram>
+    <include path="Generated/HWMap.h" />
+    <include path="Generated/NetworkMap.h" />
+    <include path="AVX3SystemModel/SystemConstraints.h" />
+    <network name="SystemNetwork0" scope="Internal" >
+        <port name="PCUMainAMicro" can="PCUMainAMicroLink" />
+    </network>
+    <network name="SystemNetwork1" scope="Internal" >
+        <port name="PCUMainBMicro" can="PCUMainBMicroLink" />
+    </network>
+
+    <!-- The rationalisation of these numbers is:
+         MaxClaimed in normal operation + extras for Fast-Packet rounded up to the next multiple of 5 (add 5 if it's already a multiple of 5).
+         Extras for Fast-Packet = 6 RX (2 nodes sending at NMEA2000::FrameMaker::MaxFastPacketFramesPerCycle), 3 TX (MaxFastPacketFramesPerCycle) -->
+
+    <!--PENDING - BK: These values are guesses for now. -->
+    <pool kind="RXCANFramePool" capacity="2 + 6 + 2" />
+    <pool kind="TXCANFramePool" capacity="6 + 3 + 1" />
+    <pool kind="PDUPool" capacity="8 + 6 + 3 + 3" />
+    <pool kind="FastPacketDatablockPool" />
+    <pool kind="ConnectedModeDatablockPool" />
+</networkstack>

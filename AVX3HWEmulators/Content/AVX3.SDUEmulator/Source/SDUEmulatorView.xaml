@@ -1,0 +1,333 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
+                    xmlns:r="clr-namespace:HamJet.MVVM.ViewResources;assembly=HamJet.MVVM.v1">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/HamJet.MVVM.v1;component/Source/ViewResources/UtilityViews.xaml"/>
+        <ResourceDictionary Source="/HamJet.MVVM.v1;component/Source/ViewResources/Converters/Converters.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <DataTemplate x:Key="AutopilotInterfaceView">
+        <StackPanel Orientation="Vertical">
+            <TextBlock Text="Autopilot Interface" FontWeight="Bold" FontSize="15" HorizontalAlignment="Left" />
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Autopilot On: " />
+                <CheckBox IsChecked="{Binding Path=AutopilotOn.PinLevel, Converter={StaticResource GPIOPinLevelToBoolConverter}, Mode=TwoWay}" />
+                <TextBlock Text="Autopilot Engaged:" Margin="5, 0, 0, 0"/>
+                <ContentControl Content="{Binding Path=AutopilotEngagedLED}"
+                                ContentTemplate="{StaticResource LEDView}"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Margin="5, 0, 0, 0"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <StackPanel Orientation="Vertical">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Steer PORT:" Margin="0, 10, 15, 0" />
+                        <CheckBox IsChecked="{Binding Path=SteerPortInput.PinLevel, Converter={StaticResource GPIOPinLevelToBoolConverter}, Mode=TwoWay}" Margin="5, 10, 0, 0"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Steer STBD:" Margin="0, 0, 15, 10"/>
+                        <CheckBox IsChecked="{Binding Path=SteerStbdInput.PinLevel, Converter={StaticResource GPIOPinLevelToBoolConverter}, Mode=TwoWay}"  Margin="5, 0, 0, 10"/>
+                    </StackPanel>
+                </StackPanel>
+                <ContentControl Margin="20, 0, 0, 10"
+                                Content="{Binding Path=RUDDER_IN }"
+                                ContentTemplate="{StaticResource HorizontalVariableInput}"
+                                VerticalAlignment="Center" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="DAC Value: " Margin="0,5,5,0" />
+                <TextBlock Text="{Binding Path=Feedback.DACValue, Mode=OneWay}" Width="50" Margin="0,5,5,0" />
+                <ProgressBar Margin="20,5,5,0" Height="10" Width="100" Minimum="0" Maximum="65535" Value="{Binding Path=Feedback.DACValue, Mode=OneWay}" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Feedback: "  Margin="0,5,5,0" />
+                <TextBlock Text="{Binding Path=Feedback.OutputLabel}" Margin="0,5,15,0" Width="100"/>
+                <CheckBox IsChecked="{Binding Path=LinkVoltageOutputToRudderOut, Mode=TwoWay}" Margin="0,5,5,0" />
+                <TextBlock Text="Link To RUDDEROUT"  Margin="0,5,25,0" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="DAC Switch: " Width="70" Margin="0,5,5,0" />
+                <CheckBox IsChecked="{Binding Path=Feedback.DACSwitchEnabled, Mode=OneWay}" IsEnabled="False" Margin="0,5,5,0" />
+                <TextBlock Text="Frequency: " Margin="10,5,5,0" />
+                <TextBlock Text="{Binding Path=Feedback.DACSwitchFrequency, StringFormat={}{0} Hz}" Width="45" Margin="0,5,5,0" TextAlignment="Right" />
+                <TextBlock Text="Duty:" Margin="20,5,5,0" />
+                <TextBlock Text="{Binding Path=Feedback.DACSwitchPWMDuty, StringFormat={}{0:0.00} %}" Width="45" Margin="0,5,5,0" TextAlignment="Right" />
+                <ProgressBar Margin="20,5,5,0" Height="10" Width="100" Minimum="0" Maximum="10000" Value="{Binding Path=Feedback.DACSwitchPWMDuty, Mode=OneWay}" />
+            </StackPanel>
+            <StackPanel  Orientation="Horizontal">
+                <TextBlock Text="Open-Drain: " Width="70" Margin="0,5,5,0" />
+                <CheckBox IsChecked="{Binding Path=Feedback.OpenDrainSwitchEnabled, Mode=OneWay}" IsEnabled="False" Margin="0,5,5,0" />
+                <TextBlock Text="Frequency: " Margin="10,5,5,0" />
+                <TextBlock Text="{Binding Path=Feedback.OpenDrainSwitchFrequency, StringFormat={}{0} Hz}" Width="45" Margin="0,5,5,0" TextAlignment="Right" />
+                <TextBlock Text="Duty:" Margin="20,5,5,0" />
+                <TextBlock Text="{Binding Path=Feedback.OpenDrainSwitchPWMDuty, StringFormat={}{0:0.00} %}" Width="45" Margin="0,5,5,0" TextAlignment="Right" />
+                <ProgressBar Margin="20,5,5,0" Height="10" Width="100" Minimum="0" Maximum="10000" Value="{Binding Path=Feedback.OpenDrainPWMDuty, Mode=OneWay}" />
+            </StackPanel>
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="SDUEmulatorView">
+        <Grid Background="DimGray">
+            <TabControl TabStripPlacement="Bottom" >
+                <TabItem Header="HMI">
+                    <Border Margin="1" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                        <Grid>
+                            <!-- HMI grid: contains 3 columns, one for screen and soft buttons, one for vertical nav buttons,
+                                 and one for the screenshot button.
+                                 Contains 2 rows, one for screen and nav, the other for soft buttons and alert
+                            -->
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="80" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="100" />
+                                <ColumnDefinition Width="100" />
+                            </Grid.ColumnDefinitions>
+                            <ContentPresenter Grid.Column="0" Grid.Row="0" Content="{Binding GUI}" Margin="10, 10, 5, 5"
+                                              Width="Auto" Height="Auto"/>
+                            <Grid Grid.Column="0" Grid.Row="1">
+                                <!--Soft Buttons-->
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <ContentControl  Grid.Column="0"
+                                Content="{Binding Path=SoftButton1}"
+                                ContentTemplate="{StaticResource HMIButtonView}"
+                                HorizontalAlignment="Center"  VerticalAlignment="Center" Height="50" Width="50"/>
+
+                                <ContentControl  Grid.Column="1" Grid.Row="0"
+                                Content="{Binding Path=SoftButton2}"
+                                ContentTemplate="{StaticResource HMIButtonView}"
+                                HorizontalAlignment="Center"  VerticalAlignment="Center" Height="50" Width="50"/>
+
+                                <ContentControl  Grid.Column="2" Grid.Row="0"
+                                Content="{Binding Path=SoftButton3}"
+                                ContentTemplate="{StaticResource HMIButtonView}"
+                                HorizontalAlignment="Center"  VerticalAlignment="Center" Height="50" Width="50"/>
+
+                                <ContentControl  Grid.Column="3" Grid.Row="0"
+                                Content="{Binding Path=SoftButton4}"
+                                ContentTemplate="{StaticResource HMIButtonView}"
+                                HorizontalAlignment="Center"  VerticalAlignment="Center" Height="50" Width="50"/>
+
+                                <ContentControl  Grid.Column="4" Grid.Row="0"
+                                Content="{Binding Path=SoftButton5}"
+                                ContentTemplate="{StaticResource HMIButtonView}"
+                                HorizontalAlignment="Center"  VerticalAlignment="Center" Height="50" Width="50"/>
+
+                            </Grid>
+                            <Grid Grid.Column="1" Grid.Row="0">
+                                <!-- Nav button grid and alarm LED/Sounder -->
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="40" />
+                                    <RowDefinition Height="70" />
+                                    <RowDefinition Height="70" />
+                                    <RowDefinition Height="75" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+
+                                <ContentControl Grid.Row="0"
+                                Content="{Binding Path=AlarmSounder}"
+                                ContentTemplate="{StaticResource PWMLEDView}" />
+                                <TextBlock Grid.Row="0"
+                                Text="SOUNDER"
+                                FontWeight="Bold"
+                                Foreground="Gray"
+                                HorizontalAlignment="Center" VerticalAlignment="Bottom" />
+
+                                <ContentControl Grid.Row="1"
+                                Content="{Binding Path=NavUpButton}"
+                                ContentTemplate="{StaticResource HMIButtonView}"
+                                HorizontalAlignment="Center"  VerticalAlignment="Center" Height="50" Width="50"/>
+
+                                <ContentControl Grid.Row="2"
+                                Content="{Binding Path=NavSelectButton}"
+                                ContentTemplate="{StaticResource HMIButtonView}"
+                                HorizontalAlignment="Center" VerticalAlignment="Center" Height="50" Width="50"/>
+
+                                <ContentControl Grid.Row="3"
+                                Content="{Binding Path=NavDownButton}"
+                                ContentTemplate="{StaticResource HMIButtonView}"
+                                HorizontalAlignment="Center" VerticalAlignment="Center" Height="50" Width="50"/>
+
+                                <ContentControl Grid.Row="4"
+                                Content="{Binding Path=AlarmLED}"
+                                ContentTemplate="{StaticResource PWMLEDView}" />
+                                <TextBlock Grid.Row="4"
+                                Text="ALARM"
+                                FontWeight="Bold"
+                                Foreground="Gray"
+                                HorizontalAlignment="Center" VerticalAlignment="Center" />
+
+                            </Grid>
+                            <Grid Grid.Column="1" Grid.Row="1" >
+                                <!--Alarm button grid-->
+                                <ContentControl
+                                    Content="{Binding Path=AlarmButton}"
+                                    ContentTemplate="{StaticResource HMIButtonView}"
+                                    HorizontalAlignment="Center" VerticalAlignment="Center" Height="50" Width="50"/>
+
+                            </Grid>
+                            <Grid Grid.Column="2" Grid.Row="0" >
+                                <!--Screenshot button grid-->
+                                <ContentControl
+                                    Content="{Binding Path=GUI}"
+                                    ContentTemplate="{StaticResource TakeScreenshotButtonView}"
+                                    HorizontalAlignment="Center" VerticalAlignment="Center" Height="50" Width="50"/>
+                            </Grid>
+                        </Grid>
+                    </Border>
+                </TabItem>
+                <TabItem Header="Interfaces">
+                    <Border Margin="1" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Border Grid.Row="0" BorderBrush="Black" Margin="1" BorderThickness="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                                <ContentControl
+                                    Margin="5"
+                                    Content="{Binding Path=SinkMultiplexer}"
+                                    ContentTemplate="{StaticResource SinkMultiplexerView}"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch" />
+                            </Border>
+                            <Border Grid.Row="1" BorderBrush="Black" Margin="1" BorderThickness="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                                <ContentControl
+                                    Margin="5"
+                                    Content="{Binding Path=AutopilotInterface}"
+                                    ContentTemplate="{StaticResource AutopilotInterfaceView}"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch" />
+                            </Border>
+                        </Grid>
+                    </Border>
+                </TabItem>
+                <TabItem Header="SDUmain A">
+                    <Border Margin="1" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                        <!-- MainA Micro -->
+                        <ContentControl Margin="4"
+                                Content="{Binding Path=MainAMicroAndInterfaces}"
+                                ContentTemplate="{StaticResource MicroAndInterfacesView}"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                />
+                    </Border>
+                </TabItem>
+                <TabItem Header="SDUmain B">
+                    <Border Margin="1" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                        <!-- MainB Micro -->
+                        <ContentControl Margin="4"
+                                Content="{Binding Path=MainBMicroAndInterfaces}"
+                                ContentTemplate="{StaticResource MicroAndInterfacesView}"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                />
+                    </Border>
+                </TabItem>
+                <TabItem Header="SDUAPI">
+                    <Border Margin="1" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                        <!-- API Micro -->
+                        <ContentControl Margin="4"
+                                Content="{Binding Path=APIMicroAndInterfaces}"
+                                ContentTemplate="{StaticResource MicroAndInterfacesView}"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                />
+                    </Border>
+                </TabItem>
+                <TabItem Header="SDUCOM">
+                    <Border Margin="1" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                        <!-- COM Micro -->
+                        <ContentControl Margin="4"
+                                Content="{Binding Path=COMMicroAndInterfaces}"
+                                ContentTemplate="{StaticResource MicroAndInterfacesView}"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                />
+                    </Border>
+                </TabItem>
+                <TabItem Header="Links">
+                    <Border Margin="1" Background="DarkGray" CornerRadius="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                        <Grid>
+                            <!-- Counter grid: contains 2 columns, 3 rows -->
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <!-- Main A <-> Main B USART Link Counters -->
+                            <Border Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="2" BorderBrush="Black" Margin="1" BorderThickness="1"
+                                HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                                <ContentControl Margin="3"
+                                Content="{Binding Path=MainAMainBUSARTLink }"
+                                ContentTemplate="{StaticResource BridgingCounter}"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Top"
+                                />
+                            </Border>
+
+                            <!-- Main A <-> API USART Link Counters -->
+                            <Border Grid.Column="0" Grid.Row="1" Grid.RowSpan="2" BorderBrush="Black" Margin="1" BorderThickness="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                                <ContentControl Margin="3"
+                                Content="{Binding Path=APIMainAUSARTLink }"
+                                ContentTemplate="{StaticResource BridgingCounter}"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Top"
+                                />
+                            </Border>
+
+                            <!-- Main B <-> API USART Link Counters -->
+                            <Border Grid.Column="1" Grid.Row="1" BorderBrush="Black" Margin="1" BorderThickness="1"
+                                HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                                <ContentControl Margin="3"
+                                Content="{Binding Path=APIMainBUSARTLink }"
+                                ContentTemplate="{StaticResource BridgingCounter}"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Top"
+                                />
+                            </Border>
+
+                            <!-- Main A <-> COM USART Link Counters -->
+                            <Border Grid.Column="0" Grid.Row="2" Grid.RowSpan="2" BorderBrush="Black" Margin="1" BorderThickness="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                                <ContentControl Margin="3"
+                                Content="{Binding Path=COMMainAUSARTLink }"
+                                ContentTemplate="{StaticResource BridgingCounter}"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Top"
+                                />
+                            </Border>
+
+                            <!-- Main B <-> COM USART Link Counters -->
+                            <Border Grid.Column="1" Grid.Row="2" BorderBrush="Black" Margin="1" BorderThickness="1"
+                                HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                                <ContentControl Margin="3"
+                                Content="{Binding Path=COMMainBUSARTLink }"
+                                ContentTemplate="{StaticResource BridgingCounter}"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Top"
+                                />
+                            </Border>
+                        </Grid>
+                    </Border>
+                </TabItem>
+            </TabControl>
+        </Grid>
+    </DataTemplate>
+
+</ResourceDictionary>

@@ -1,0 +1,92 @@
+<!DOCTYPE Linker_Placement_File>
+<!-- NOTE that this is largely written and maintained by CWF Hamilton, even though it is based on
+    CrossWorks Cortex-M 'flash_placement.xml'. This original source is distributed with Rowley
+    Associates CrossStudio and can be found in your CrossStudio installation directory under
+    '[CrossStudio Install Dir]/targets/Cortex_M'.
+    All comments are written and maintained by CWF Hamilton. -->
+<Root name="FLASH Section Placement">
+  <MemorySegment name="$(FLASH_NAME:FLASH)">
+    <!-- NOTE that we don't use the $(FLASH_START:) 'Section Placement Macro' Linker Option. It's
+        not needed for us and just confuses things -->
+    <!-- CWFH-specific Sections for Boot-Block -->
+    <!-- First 6 KB reserved for Boot vectors, Boot Code-Block Header, and Bootloader code
+        For STM32F3xx devices this is Page 0-2 (2 KByte pages).
+    !-->
+    <ProgramSection load="Yes" name=".boot_vectors" address_symbol="__boot_code_start__" start="0x08000000" size="0x20"/>
+    <ProgramSection alignment="4" load="Yes" inputsections="KEEP (*(.boot_header))" name=".boot_header"/>
+    <ProgramSection alignment="4" load="No" name=".boot_code"/>
+    <ProgramSection alignment="4" load="Yes" inputsections="KEEP (*(.boot_version_extended_data))" name=".boot_version_extended_data"/>
+    <!-- CWFH-specific Sections for Build-Block -->
+    <!-- 2 KB reserved for Environment Identity Table and H/W Info Table structure.
+        For STM32F3xx devices this is Page 3 (2 KByte pages).
+        Note that Environment Identity Table and H/W Info Table are in the same page - therefore cannot be
+        individually erased!
+    !-->
+    <ProgramSection load="No" name=".environment_identity_table" start="0x08001800" size="0x400"/>
+    <ProgramSection load="No" name=".environment_hardware_table" size="0x400"/>
+    <!-- CWFH-specific Section for App-Block -->
+    <!-- First 512 bytes reserved for Application Code-Block Header structure and
+        App Compatibility Table (needs to be 512 bytes because STM32 vectors have
+        to be aligned on a 512-byte boundary).
+        For STM32F3xx devices this is Page 3 (2K Byte pages).
+    <!-->
+    <ProgramSection load="Yes" inputsections="KEEP (*(.app_header))" name=".app_header" start="0x08002000"/>
+    <!--===== Normal CrossWorks Cortex-M 'FLASH' flash_placement continues from here =====-->
+    <ProgramSection alignment="0x200" load="Yes" name=".vectors" address_symbol="__app_code_start__"/>
+    <ProgramSection alignment="4" load="Yes" name=".init"/>
+    <ProgramSection alignment="4" load="Yes" name=".text"/>
+    <!-- CWFH-Added explicit input sections for dtors and ctors to include SORTED fini/init_array.
+        This is much preferred to relying on a hidden piece of magic somewhere in the CrossWorks
+        linker script generation. -->
+    <ProgramSection alignment="4" load="Yes" inputsections="KEEP (*(SORT(.dtors.*))) KEEP (*(.dtors)) KEEP (*(SORT(.fini_array.*))) KEEP (*(.fini_array .fini_array.*))" name=".dtors"/>
+    <ProgramSection alignment="4" load="Yes" inputsections="KEEP (*(SORT(.ctors.*))) KEEP (*(.ctors)) KEEP (*(SORT(.init_array.*))) KEEP (*(.init_array .init_array.*))" name=".ctors"/>
+    <ProgramSection alignment="4" load="Yes" name=".rodata"/>
+    <ProgramSection alignment="4" load="Yes" name=".ARM.exidx" address_symbol="__exidx_start" end_symbol="__exidx_end"/>
+    <ProgramSection alignment="4" load="Yes" runin=".fast_run" name=".fast"/>
+    <ProgramSection alignment="4" load="Yes" runin=".data_run" name=".data"/>
+    <ProgramSection alignment="4" load="Yes" runin=".tdata_run" name=".tdata"/>
+    <ProgramSection alignment="4" load="Yes" name=".rodata2"/>
+    <ProgramSection alignment="4" load="Yes" runin=".data2_run" name=".data2"/>
+    <ProgramSection alignment="4" load="Yes" name=".text2"/>
+    <!-- This CWFH-specific section locates the end address for the Application Header CRC, and also some of the Version info -->
+    <ProgramSection alignment="4" load="Yes" inputsections="KEEP (*(.app_version_extended_data))" name=".app_version_extended_data" address_symbol="__app_code_end__" />
+    <!-- This CWFH-specific section is simply to locate the Package Record.
+         It is aligned to the next free page of Flash, and is filled in later by a post-build
+         Packaging script. -->
+    <ProgramSection alignment="0x800" load="Yes" inputsections="KEEP (*(.package_record))" name=".package_record"/>
+  </MemorySegment>
+
+  <MemorySegment name="$(RAM_NAME:RAM);SRAM">
+    <!-- Replaced '.vectors_ram' section (NEVER used by us) with a reserved section available for
+        communication between the Main Application and the Boot-Loader -->
+    <!-- OLD:= ProgramSection alignment="0x100" load="No" name=".vectors_ram" start="$(RAM_START:$(SRAM_START:))"/-->
+    <ProgramSection alignment="4" load="No" name=".warm_reset_safe" start="$(RAM_START:$(SRAM_START:))" size="16"/>
+    <!-- Reserved section for instructions from App => Boot-Loader -->
+    <ProgramSection alignment="4" name=".boot_scratch" size="48"/>
+    <!-- NOTE: We have moved '.non_init' section so it is definitely in the Boot-Loader '.boot_scratch' section,
+        and will therefore survive Boot-Loader normal start-and-jump-to-application.
+        Note that it WILL NOT survive any Boot-Loader operation (the '.boot_scratch' section is the area used
+        for downloading code and parameters to the Boot-Loader).
+        Variables meant to persist over 'Warm' Resets live in this section. -->
+    <ProgramSection alignment="4" load="No" inputsections="*(.non_init .non_init.*)" name=".non_init"/>
+    <!--===== Normal CrossWorks Cortex-M 'RAM' flash_placement continues from here =====-->
+    <ProgramSection alignment="4" load="No" name=".fast_run"/>
+    <ProgramSection alignment="4" load="No" name=".data_run"/>
+    <ProgramSection alignment="4" load="No" name=".tdata_run"/>
+    <ProgramSection alignment="4" load="No" name=".bss"/>
+    <ProgramSection alignment="4" load="No" name=".tbss"/>
+    <ProgramSection alignment="4" size="__HEAPSIZE__" load="No" name=".heap"/>
+    <ProgramSection alignment="4" size="__STACKSIZE__" load="No" name=".stack"/>
+    <ProgramSection alignment="4" size="__STACKSIZE_PROCESS__" load="No" name=".stack_process"/>
+  </MemorySegment>
+  <!-- CWFH: These Sections have been relocated to the main Flash so we can support using data2 (& bss2) in the CCM -->
+  <!-- MemorySegment name="$(FLASH2_NAME:FLASH2)" >
+    <ProgramSection alignment="4" load="Yes" name=".text2" />
+    <ProgramSection alignment="4" load="Yes" name=".rodata2" />
+    <ProgramSection alignment="4" load="Yes" runin=".data2_run" name=".data2" />
+  </MemorySegment -->
+  <MemorySegment name="$(CCMRAM_NAME:CCM_RAM)" >
+    <ProgramSection alignment="4" load="No" name=".data2_run" />
+    <ProgramSection alignment="4" load="No" name=".bss2" />
+  </MemorySegment>
+</Root>

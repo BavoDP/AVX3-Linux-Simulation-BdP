@@ -1,0 +1,194 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <LangVersion>14.0</LangVersion>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>HamJet.HWEmulation.v1</AssemblyName>
+    <RootNamespace>HamJet.HWEmulation</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <Deterministic>false</Deterministic>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\..\Output\Debug</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|AnyCPU'">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\..\..\Output\Release</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" />
+    <PackageReference Include="System.IO.Ports" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\BaseProtocol\HamJet.Protocol.Base.v1.csproj">
+      <Project>{ad0dcafa-5bb5-4972-96c3-de9f4891235d}</Project>
+      <Name>HamJet.Protocol.Base.v1</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\HJDataUtilities\HamJet.Data.Utilities.v2.csproj">
+      <Project>{9F2002B2-0FE2-4497-A7EA-D9ACC0EA1514}</Project>
+      <Name>HamJet.Data.Utilities.v2</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\HJIPC\HamJet.IPC\HamJet.IPC.v1.csproj">
+      <Project>{bbcd64c4-f7ea-4244-b1f4-4d09f2aceb93}</Project>
+      <Name>HamJet.IPC.v1</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\HJMVVM\HamJet.MVVM\HamJet.MVVM.v1.csproj">
+      <Project>{f2905c1a-2def-42c4-ba0a-82f1c7cab1d9}</Project>
+      <Name>HamJet.MVVM.v1</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\HJTypes\HamJet.Types.HJ.v1.csproj">
+      <Project>{299eebbb-97b5-4658-a399-1772e055fe26}</Project>
+      <Name>HamJet.Types.HJ.v1</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\IPCProtocol\HamJet.Protocols.IPC.v1.csproj">
+      <Project>{5912b393-e653-4379-9784-3fcca1941e6b}</Project>
+      <Name>HamJet.Protocols.IPC.v1</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\XInputDotNetPure\XInputDotNetPure.csproj">
+      <Project>{952700cd-a384-43a4-ac4b-52256f83836e}</Project>
+      <Name>XInputDotNetPure</Name>
+    </ProjectReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Source\Model\AAC.cs" />
+    <Compile Include="Source\Model\AACChannel.cs" />
+    <Compile Include="Source\Model\AbstractClasses\CommsPort.cs" />
+    <Compile Include="Source\Model\AbstractClasses\HALChannel.cs" />
+    <Compile Include="Source\Model\AbstractClasses\HALItem.cs" />
+    <Compile Include="Source\Model\AbstractClasses\HALPort.cs" />
+    <Compile Include="Source\Model\AbstractClasses\ObservableModelItem.cs" />
+    <Compile Include="Source\Model\ADC.cs" />
+    <Compile Include="Source\Model\ADCChannel.cs" />
+    <Compile Include="Source\Model\CAN.cs" />
+    <Compile Include="Source\Model\Capture.cs" />
+    <Compile Include="Source\Model\ConstantCurrent.cs" />
+    <Compile Include="Source\Model\CaptureChannel.cs" />
+    <Compile Include="Source\Model\ConstantCurrentChannel.cs" />
+    <Compile Include="Source\Model\DAC.cs" />
+    <Compile Include="Source\Model\DACChannel.cs" />
+    <Compile Include="Source\Model\Enums\PotentiometerType.cs" />
+    <Compile Include="Source\Model\Enums\SwitchState.cs" />
+    <Compile Include="Source\Model\Enums\VRUType.cs" />
+    <Compile Include="Source\Model\HelperClass\ChangeDetector.cs" />
+    <Compile Include="Source\Model\Potentiometer.cs" />
+    <Compile Include="Source\Model\PotentiometerChannel.cs" />
+    <Compile Include="Source\Model\Enums\AACMode.cs" />
+    <Compile Include="Source\Model\Enums\AACState.cs" />
+    <Compile Include="Source\Model\Enums\ADCForm.cs" />
+    <Compile Include="Source\Model\Enums\ADCType.cs" />
+    <Compile Include="Source\Model\Enums\BusForm.cs" />
+    <Compile Include="Source\Model\Enums\CommsEndianness.cs" />
+    <Compile Include="Source\Model\Enums\CommsMethod.cs" />
+    <Compile Include="Source\Model\Enums\CommsTransferMode.cs" />
+    <Compile Include="Source\Model\Enums\DACType.cs" />
+    <Compile Include="Source\Model\Enums\GPIOPinLevel.cs" />
+    <Compile Include="Source\Model\Enums\GPIOPinMode.cs" />
+    <Compile Include="Source\Model\Enums\GPIOPinPull.cs" />
+    <Compile Include="Source\Model\Enums\GPIOPinSense.cs" />
+    <Compile Include="Source\Model\Enums\GPIOPinState.cs" />
+    <Compile Include="Source\Model\Enums\GPIOPinType.cs" />
+    <Compile Include="Source\Model\Enums\GPIOType.cs" />
+    <Compile Include="Source\Model\Enums\HALScope.cs" />
+    <Compile Include="Source\Model\Enums\LEDColour.cs" />
+    <Compile Include="Source\Model\Enums\LEDState.cs" />
+    <Compile Include="Source\Model\Enums\SPICRCMode.cs" />
+    <Compile Include="Source\Model\Enums\SPIMethod.cs" />
+    <Compile Include="Source\Model\Enums\SPIType.cs" />
+    <Compile Include="Source\Model\Enums\USARTClockLastBit.cs" />
+    <Compile Include="Source\Model\Enums\USARTMode.cs" />
+    <Compile Include="Source\Model\Enums\USARTParity.cs" />
+    <Compile Include="Source\Model\Enums\USARTType.cs" />
+    <Compile Include="Source\Model\GPIO.cs" />
+    <Compile Include="Source\Model\GPIOChannel.cs" />
+    <Compile Include="Source\Model\HAL.cs" />
+    <Compile Include="Source\Model\I2C.cs" />
+    <Compile Include="Source\Model\PulseIn.cs" />
+    <Compile Include="Source\Model\PulseInChannel.cs" />
+    <Compile Include="Source\Model\PulseOut.cs" />
+    <Compile Include="Source\Model\PWM.cs" />
+    <Compile Include="Source\Model\PWMChannel.cs" />
+    <Compile Include="Source\Model\SPI.cs" />
+    <Compile Include="Source\Model\uPClock.cs" />
+    <Compile Include="Source\Model\uPClockSource.cs" />
+    <Compile Include="Source\Model\USART.cs" />
+    <Compile Include="Source\Model\VectorVxxxGPS.cs" />
+    <Compile Include="Source\Model\VRU.cs" />
+    <Compile Include="Source\ViewModel\AbstractClasses\BaseButtonViewModel.cs" />
+    <Compile Include="Source\ViewModel\AbstractClasses\BaseAxisViewModel.cs" />
+    <Compile Include="Source\ViewModel\AbstractClasses\HWEmulatorViewModel.cs" />
+    <Compile Include="Source\ViewModel\AnalogueInputViewModel.cs" />
+    <Compile Include="Source\ViewModel\AnalogueSinkViewModel.cs" />
+    <Compile Include="Source\ViewModel\DigitalIOViewModel.cs" />
+    <Compile Include="Source\ViewModel\GPIOButtonViewModel.cs" />
+    <Compile Include="Source\ViewModel\GPIOSinkViewModel.cs" />
+    <Compile Include="Source\ViewModel\HelperClasses\IPCInputManager.cs" />
+    <Compile Include="Source\ViewModel\HelperClasses\LoomWires.cs" />
+    <Compile Include="Source\ViewModel\LoomViewModel.cs" />
+    <Compile Include="Source\ViewModel\PulseSinkViewModel.cs" />
+    <Compile Include="Source\ViewModel\RelayOutputViewModel.cs" />
+    <Compile Include="Source\ViewModel\SharedADCInputViewModel.cs" />
+    <Compile Include="Source\ViewModel\SingleLEDLampViewModel.cs" />
+    <Compile Include="Source\ViewModel\Converters\GPIOPinLevelToBoolConverter.cs" />
+    <Compile Include="Source\ViewModel\Converters\GPIOPinStateToBoolConverter.cs" />
+    <Compile Include="Source\ViewModel\Converters\LEDStateToBooleanConverter.cs" />
+    <Compile Include="Source\ViewModel\Converters\LEDStateToOpacityConverter.cs" />
+    <Compile Include="Source\ViewModel\Converters\LEDToBrushConverter.cs" />
+    <Compile Include="Source\ViewModel\SharedSingleLEDIlluminatedButtonViewModel.cs" />
+    <Compile Include="Source\ViewModel\DualBiasPotentiometerViewModel.cs" />
+    <Compile Include="Source\ViewModel\DualConstantCurrentSinkViewModel.cs" />
+    <Compile Include="Source\ViewModel\DualGPIOSwitchSinkViewModel.cs" />
+    <Compile Include="Source\ViewModel\DualLEDSinkViewModel.cs" />
+    <Compile Include="Source\ViewModel\GamepadViewModel.cs" />
+    <Compile Include="Source\ViewModel\GPIOInputViewModel.cs" />
+    <Compile Include="Source\ViewModel\HMISymbolDatabase.cs" />
+    <Compile Include="Source\ViewModel\MonitoredDualAnalogueSinkViewModel.cs" />
+    <Compile Include="Source\ViewModel\RatiometricSensorViewModel.cs" />
+    <Compile Include="Source\ViewModel\SharedDoubleLEDIlluminatedButtonViewModel.cs" />
+    <Compile Include="Source\ViewModel\SharedGPIOButtonViewModel.cs" />
+    <Compile Include="Source\ViewModel\SensorViewModel.cs" />
+    <Compile Include="Source\ViewModel\ShaftViewModel.cs" />
+    <Compile Include="Source\ViewModel\ButtonViewModel.cs" />
+    <Compile Include="Source\ViewModel\Converters\LEDLevelToOpacityConverter.cs" />
+    <Compile Include="Source\ViewModel\DualAnalogueSinkViewModel.cs" />
+    <Compile Include="Source\ViewModel\SharedGPIOInputViewModel.cs" />
+    <Compile Include="Source\ViewModel\DoubleLEDLampViewModel.cs" />
+    <Compile Include="Source\ViewModel\DualGPIOSinkViewModel.cs" />
+    <Compile Include="Source\ViewModel\StatusLampViewModel.cs" />
+    <Compile Include="Source\ViewModel\Converters\LEDColourToBrushConverter.cs" />
+    <Compile Include="Source\ViewModel\Converters\LEDStateToVisibilityConverter.cs" />
+    <Compile Include="Source\ViewModel\SharedButtonViewModel.cs" />
+    <Compile Include="Source\ViewModel\LEDViewModel.cs" />
+    <Compile Include="Source\ViewModel\MicroAndInterfacesViewModel.cs" />
+    <Compile Include="Source\ViewModel\MicroViewModel.cs" />
+    <Compile Include="Source\ViewModel\PWMLEDViewModel.cs" />
+    <Compile Include="Source\ViewModel\SinkMultiplexerViewModel.cs" />
+    <Compile Include="Source\ViewModel\TripleLEDLampViewModel.cs" />
+    <Compile Include="Source\ViewModel\USARTCOMLinkViewModel.cs" />
+    <Compile Include="Source\ViewModel\USARTInterfaceViewModel.cs" />
+    <Compile Include="Source\ViewModel\USARTLinkViewModel.cs" />
+    <Compile Include="Source\ViewModel\VoltageInputViewModel.cs" />
+    <Compile Include="Source\View\CommonViews.xaml.cs">
+      <DependentUpon>CommonViews.xaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+</Project>

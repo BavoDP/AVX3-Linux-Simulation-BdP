@@ -1,0 +1,28 @@
+﻿<Window x:Class="AVX3.EIUEmulator.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MainWindow" Height="170" Width="200"
+        MinHeight="180" MinWidth="230">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/HamJet.MVVM.v1;component/Source/ViewResources/UtilityViews.xaml"/>
+                <ResourceDictionary Source="/HamJet.MVVM.v1;component/Source/ViewResources/Converters/Converters.xaml"/>
+                <ResourceDictionary Source="EIUEmulatorView.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Border Background="LightGray">
+        <Grid>
+            <ContentControl Content="{Binding Path=Exception}"
+                            ContentTemplate="{StaticResource ExceptionView}"
+                            Visibility="{Binding Path=Exception.IsActive, Converter={StaticResource BoolToVisibilityConverter}}" />
+
+            <ContentControl Content="{Binding}"
+                            ContentTemplate="{StaticResource EIUEmulatorView}"
+                            Visibility="{Binding Path=Exception.IsActive, Converter={StaticResource InvertedBoolToVisibilityConverter}}" />
+        </Grid>
+    </Border>
+    
+</Window>

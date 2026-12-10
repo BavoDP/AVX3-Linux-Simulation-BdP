@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<memorystructure name="CIUmain Environment Hardware Table" version="1" namespace="AVX3MemoryStructures" header="EnvironmentHardwareTable" linkersymbol="__environment_hardware_table_start__">
+    <comment>
+        Environment Hardware Table Memory Structure for the CIUmain.
+        This structure contains calibration and population data.
+    </comment>
+    <warning>
+        This structure is controlled as it is used in Manufacturing.
+        Changes to this structure CAN lead to Engineering Change Notices (ECNs) which affect part numbering.
+        PENDING: Simulation values could depend on PCBA schematic revision - These values are from 117001C and 117006C (unless otherwise noted)
+    </warning>
+
+    <field name="MLX1 Fitted" type="bool" description="Does the device have MLX1 fitted?" simdefault="true" />
+    <field name="Axis1 Range Low" type="Angle Degrees" description="Angular range of Axis 1 from the midpoint to the low end" configuration="HW,Axis1RangeLow" simdefault="150" >
+        <simcomment>Taken from AVX3_R1_MISC_007 v0.18 or HTU Drawing 'CTHLM17000_HELM_TILLER_UNIT_(HTU)_AVX3'</simcomment>
+        <unitconfig unittype="HJU" simdefault="30" />
+        <unitconfig unittype="HTU" simdefault="50" />
+        <unitconfig unittype="DLU" simdefault="65" />
+    </field>
+    <field name="Axis1 Range High" type="Angle Degrees" description="Angular range of Axis 1 from the midpoint to the high end" configuration="HW,Axis1RangeHigh" simdefault="150" >
+        <simcomment>Taken from AVX3_R1_MISC_007 v0.18 or HTU Drawing 'CTHLM17000_HELM_TILLER_UNIT_(HTU)_AVX3'</simcomment>
+        <unitconfig unittype="HJU" simdefault="30" />
+        <unitconfig unittype="HTU" simdefault="50" />
+        <unitconfig unittype="DLU" simdefault="65" />
+    </field>
+    <field name="MLX1 Low" type="Field Value" description="Field value at the low calibration point on MLX1" configuration="HW,MLX1Low" simdefault="(FieldValue::Maximum / 2) - ((FieldValue::Maximum * 150) / 360)" >
+        <unitconfig unittype="HJU" simdefault="(FieldValue::Maximum / 2) - ((FieldValue::Maximum * 30) / 360)" />
+        <unitconfig unittype="HTU" simdefault="(FieldValue::Maximum / 2) - ((FieldValue::Maximum * 50) / 360)" />
+        <unitconfig unittype="DLU" simdefault="(FieldValue::Maximum / 2) - ((FieldValue::Maximum * 65) / 360)" />
+    </field>
+    <field name="Axis1 Low" type="Signal, Bipolar" description="Axis position at the low calibration point on MLX1" configuration="HW,Axis1Low" simdefault="-102" />
+    <field name="MLX1 Mid" type="Field Value" description="Field value at the mid calibration point on MLX1" configuration="HW,MLX1Mid" simdefault="(FieldValue::Maximum / 2)" />
+    <field name="Axis1 Mid" type="Signal, Bipolar" description="Axis position at the mid calibration point on MLX1" configuration="HW,Axis1Mid" />
+    <field name="MLX1 High" type="Field Value" description="Field value at the high calibration point on MLX1" configuration="HW,MLX1High" simdefault="(FieldValue::Maximum / 2) + ((FieldValue::Maximum * 150) / 360)" >
+        <unitconfig unittype="HJU" simdefault="(FieldValue::Maximum / 2) + ((FieldValue::Maximum * 30) / 360)" />
+        <unitconfig unittype="HTU" simdefault="(FieldValue::Maximum / 2) + ((FieldValue::Maximum * 50) / 360)" />
+        <unitconfig unittype="DLU" simdefault="(FieldValue::Maximum / 2) + ((FieldValue::Maximum * 65) / 360)" />
+    </field>
+    <field name="Axis1 High" type="Signal, Bipolar" description="Axis position at the high calibration point on MLX1" configuration="HW,Axis1High" simdefault="102" />
+
+    <field name="MLX2 Fitted" type="bool" description="Does the device have MLX2 fitted?" configuration="HW,MLX2Fitted" simdefault="false" >
+        <unitconfig unittype="DLU" simdefault="true" />
+    </field>
+    <field name="Axis2 Range Low" type="Angle Degrees" description="Angular range of Axis 2 from the midpoint to the low end" configuration="HW,Axis2RangeLow" simdefault="AngleDegrees::NotFitted" >
+        <unitconfig unittype="DLU" simdefault="65" />
+    </field>
+    <field name="Axis2 Range High" type="Angle Degrees" description="Angular range of Axis 2 from the midpoint to the high end" configuration="HW,Axis2RangeHigh" simdefault="AngleDegrees::NotFitted" >
+        <unitconfig unittype="DLU" simdefault="65" />
+    </field>
+    <field name="MLX2 Low" type="Field Value" description="Field value at the low calibration point on MLX2" configuration="HW,MLX2Low" simdefault="FieldValue::Minimum" >
+        <unitconfig unittype="DLU" simdefault="(FieldValue::Maximum / 2) - ((FieldValue::Maximum * 65) / 360)" />
+    </field>
+    <field name="Axis2 Low" type="Signal, Bipolar" description="Axis position at the low calibration point on MLX2" configuration="HW,Axis2Low" simdefault="-102" />
+    <field name="MLX2 Mid" type="Field Value" description="Field value at the mid calibration point on MLX2" configuration="HW,MLX2Mid" simdefault="(FieldValue::Maximum / 2)" />
+    <field name="Axis2 Mid" type="Signal, Bipolar" description="Axis position at the mid calibration point on MLX2" configuration="HW,Axis2Mid" />
+    <field name="MLX2 High" type="Field Value" description="Field value at the high calibration point on MLX2" configuration="HW,MLX2High" simdefault="FieldValue::Maximum" >
+        <unitconfig unittype="DLU" simdefault="(FieldValue::Maximum / 2) + ((FieldValue::Maximum * 65) / 360)" />
+    </field>
+    <field name="Axis2 High" type="Signal, Bipolar" description="Axis position at the high calibration point on MLX2" configuration="HW,Axis2High" simdefault="102" />
+
+    <field name="BTN1 Fitted" type="bool" description="Does the device have BTN1 fitted?" simdefault="false" />
+    <field name="BTN2 Fitted" type="bool" description="Does the device have BTN2 fitted?" simdefault="false" />
+    <field name="BTN3 Fitted" type="bool" description="Does the device have BTN3 fitted?" simdefault="true" >
+        <unitconfig unittype="DLU" simdefault="false" />
+    </field>
+
+    <field name="MON48V R High" type="Resistance, High" description="MON48V High resistor value" simdefault="47000" />
+    <field name="MON48V R Low" type="Resistance, High" description="MON48V Low resistor value" simdefault="2400" />
+    <field name="MON5V R High" type="Resistance, High" description="MON5V High resistor value" simdefault="10000" />
+    <field name="MON5V R Low" type="Resistance, High" description="MON5V Low resistor value" simdefault="10000" />
+    <field name="MON5VS R High" type="Resistance, High" description="MON5VS High resistor value" simdefault="10000" />
+    <field name="MON5VS R Low" type="Resistance, High" description="MON5VS Low resistor value" simdefault="10000" />
+
+    <field name="Internal ADC VREF" type="Voltage" description="Reference voltage for internal ADCs" simdefault="3.3" />
+
+    <field name="LED Driver Fitted" type="bool" description="Is the LED Driver fitted to this unit?" configuration="HW,LEDDriverFitted" simdefault="true" >
+        <unitconfig unittype="DLU" simdefault="false" />
+    </field>
+
+    <field name="BTN3 Not Pressed Threshold" type="Voltage" description="BTN3 not pressed threshold voltage" configuration="HW,BTN3NotPressedThreshold" simdefault="1.1" >
+        <unitconfig unittype="DLU" simdefault="Voltage::NotFitted" />
+    </field>
+    <field name="BTN3 Pressed Threshold" type="Voltage" description="BTN3 pressed threshold voltage" configuration="HW,BTN3PressedThreshold" simdefault="0.5" >
+        <unitconfig unittype="DLU" simdefault="Voltage::NotFitted" />
+    </field>
+
+    <extension version="1">
+        <comment>Illumination balancing values</comment>
+        <field name="BTN Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="BTN Balanced Illumination Min" type="uint16_t" />
+        <field name="CTRL Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="CTRL Balanced Illumination Min" type="uint16_t" />
+        <field name="LOCK Balanced Illumination Max" type="uint16_t" default="0xFFFF" simdefault="UINT16_MAX" />
+        <field name="LOCK Balanced Illumination Min" type="uint16_t" />
+    </extension>
+
+</memorystructure>

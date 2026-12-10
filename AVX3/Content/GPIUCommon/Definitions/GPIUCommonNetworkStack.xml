@@ -1,0 +1,30 @@
+<networkstack name="GPIUCommon" version="1" description="The Network Stack for a GPIUCommon" deviceclass="Propulsion">
+    <diagram>
+<![CDATA[
++-------------------------------+
+| Network Port (System Network) |
++-------------------------------+
+| Bus Port                      |
++-------------------------------+
+| Physical CAN Driver           |
++-------------------------------+
+| <PROPULSIONLINE BUS>          |
++-------------------------------+
+]]>
+    </diagram>
+    <include path="GPIUCommon/Generated/HWMap.h" />
+    <include path="GPIUCommon/Generated/NetworkMap.h" />
+    <network name="SystemNetwork" scope="Internal">
+        <!-- Yes, it's called 'Cross' Bus in HAL even tho' for PCXUInputOutput/DPIUExternalInterface it's a Propulsion-Line Bus.
+             Such is the consequences of the decisions we've made... -->
+        <port name="Propulsion-Line" can="Cross" />
+    </network>
+    <!-- The rationalisation of these numbers is:
+         MaxClaimed in normal operation + extras for Fast-Packet rounded up to the next multiple of 5 (add 5 if it's already a multiple of 5).
+         Extras for Fast-Packet = 6 RX (2 nodes sending at NMEA2000::FrameMaker::MaxFastPacketFramesPerCycle), 3 TX (MaxFastPacketFramesPerCycle) -->
+    <pool kind="RXCANFramePool" capacity="1 + 6 + 3" />
+    <pool kind="TXCANFramePool" capacity="4 + 3 + 3" />
+    <pool kind="PDUPool" capacity="20 + 6 + 3 + 1" />
+    <pool kind="FastPacketDatablockPool" />
+    <pool kind="ConnectedModeDatablockPool" />
+</networkstack>

@@ -1,0 +1,1156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<dictionary xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+            xsi:schemaLocation="http://hamctl/svn/Software/Applications/BuildTools/CodeGeneration/trunk/Content/CodeGen/TypesGen/Schema/Types.xsd
+                                file:..\..\..\BuildTools\CodeGen\TypesGen\Schema\Types.xsd"
+            name="DanfossECSTypes" version="1" >
+    <!-- Note that the types in this component are defined by Danfoss, and the naming follows
+         the naming used in the Danfoss specification so does Not follow the normal HJ conventions.
+         Definitions taken from "\\hamfile2\FutureProducts\Hybrid\F2195 Aria\Danfoss\SharepointMirror\100 Design\603742.F2195.102 whiteMorph_Signal_Interface_RevA1.xlsx" -->
+
+    <!-- PENDING For all of the "Flag ID" enums in this Types dictionary it is important that the
+         datatype is kept at uint16_t (or whatever type the actual flag is represented as) because
+         the Danfoss ECS Source Diagnostic code casts to the FlagID type. This is a bit ugly but all
+         the easy solutions are very hacky. The best solution would be to add a new "Flag" type, which could
+         look like:
+
+         <flag name="My Flag" datatype="u64" flagiddatatype="u8">
+            <entry name="Offline" value="0"/>
+            <entry name="Initialisation Fault"/>
+         </flag>
+
+         which would generate something like
+
+         using MyFlag = uint64_t;
+
+         enum class MyFlagID : uint8_t
+         {
+            Offline,
+            InitialisionFault
+         };
+
+        We could then remove hidden magic from the C# diagnostics gen
+         -->
+
+    <!-- Enumerated Types -->
+    <enum name="V1 Converter Status Flag ID" datatype="u16" default="0">
+        <entry name="Running" value="0"/>
+        <entry name="Tripped"/>
+        <entry name="Local Control"/>
+        <entry name="CAN Failure"/>
+    </enum>
+
+    <enum name="V1 Module State" datatype="u16" default="Initializing">
+        <!-- This isn't a flag ID - the actual values indicate the state -->
+        <entry name="Initializing" value="0"/>
+        <entry name="Offline"/>
+        <entry name="Pending Online"/>
+        <entry name="Online"/>
+        <entry name="Pending Offline"/>
+        <entry name="Tripped"/>
+        <entry name="App Error"/>
+    </enum>
+
+    <enum name="Inverter Fault 1 Flag ID" datatype="u16" default="0">
+        <entry name="Inverter Fault" value="0"/>
+        <entry name="Sub-System Initialization Fault" value="2"/>
+        <entry name="Sub-System Go To Online Timeout Fault" value="3"/>
+        <entry name="Inverter Start Timeout Fault" value="4"/>
+        <entry name="Motor D-End Bearing Over-Temperature Fault" value="6"/>
+        <entry name="Motor N-End Bearing Over-Temperature Fault" value="7"/>
+    </enum>
+
+    <enum name="Inverter Fault 2 Flag ID" datatype="u16" default="0">
+        <entry name="Inverter Over-Current Fault HW" value="0"/>
+        <entry name="Inverter Over-Voltage Fault HW" value="1"/>
+        <entry name="Inverter Short Circuit Fault" value="2"/>
+        <entry name="Inverter IGBT Fault" value="3"/>
+        <entry name="Inverter Over-Temperature Fault" value="4"/>
+        <entry name="Inverter Over-Current Fault SW" value="5"/>
+        <entry name="Inverter Over-Voltage Fault SW" value="6"/>
+        <entry name="Inverter Over-Speed Fault" value="7"/>
+        <entry name="Inverter Over-Frequency Fault" value="8"/>
+        <entry name="Inverter Emergency Stop" value="9"/>
+        <entry name="Inverter Software Fault" value="10"/>
+        <entry name="Motor Winding Over-Temperature Fault" value="11"/>
+        <entry name="Inverter DC-Link Under-Voltage Fault" value="12"/>
+    </enum>
+
+    <enum name="V1 Inverter Warning Flag ID" datatype="u16" default="0">
+        <entry name="Motor Winding Over-Temperature Warning" value="0"/>
+        <entry name="Inverter Over-Temperature Warning" value="1"/>
+        <entry name="Motor D-End Bearing Over-Temperature Warning" value="3"/>
+        <entry name="Motor N-End Bearing Over-Temperature Warning" value="4"/>
+        <entry name="Inverter CAN Communication Timeout Warning" value="7"/>
+        <entry name="Inverter Power Limited Warning" value="8"/>
+    </enum>
+
+    <enum name="Energy Storage System Fault Flag ID" datatype="u16" default="0">
+        <entry name="Battery Converter Fault" value="0"/>
+        <entry name="Battery Fault" value="1"/>
+        <entry name="Battery Subsystem Initialization Fault" value="3"/>
+        <entry name="Battery Go To Online Timeout Fault" value="6"/>
+    </enum>
+
+    <enum name="Energy Storage System Warning Flag ID" datatype="u16" default="0">
+        <entry name="Battery Communication Timeout Warning" value="0"/>
+        <entry name="Battery Converter CAN Communication Timeout Warning" value="1"/>
+        <entry name="Battery Filter Coil Pack Over-Temperature Warning" value="3"/>
+        <entry name="Battery Converter Over-Temperature Warning" value="4"/>
+        <entry name="Battery Temperature Warning" value="7"/>
+        <entry name="Battery Over-Current Warning" value="8"/>
+        <entry name="Battery Over-Voltage Warning" value="10"/>
+    </enum>
+
+    <!-- Definitions came from \\hamsvrg1\Drawings_PDF\EHX\Projects\F2569\EHX-F2569-EPS-02_a 604293.F2569.102 SW Signal Interface.xlsx -->
+    <enum name="DC-Link Status Flag ID" datatype="u16" default="0">
+        <entry name="DC-Link Up" value="4"/>
+    </enum>
+
+    <enum name="DC-Link Warning Flag ID" datatype="u16" default="0">
+        <!-- PENDING from Danfoss-->
+        <entry name="Warning" value="0"/>
+        <entry name="Insulation Fault"/>
+    </enum>
+
+    <enum name="Mode Status Flag ID" datatype="u16" default="0">
+        <entry name="Off" value="0"/>
+        <entry name="Diesel-Electric"/>
+        <entry name="Hybrid"/>
+        <entry name="Electric"/>
+        <!-- PENDING  - To be removed?-->
+        <entry name="Shore-Charging"/>
+    </enum>
+
+    <!-- Definitions came from \\hamsvrg1\Drawings_PDF\EHX\Projects\F2569\EHX-F2569-EPS-02_a 604293.F2569.102 SW Signal Interface.xlsx -->
+    <enum name="Vessel Status 1 Flag ID" datatype="u16" default="0">
+        <entry name="Mode Timeout" value="4"/>
+    </enum>
+
+    <!-- This is pretty much identical to "Inverter Fault Word 2" with
+         just a few minor differences such as "Motor Winding Over-Temp" vs "Coil Pack Over-Temp".
+         Could be merged if this was helpful in the code -->
+    <enum name="V1Converter Fault Flag ID" datatype="u16" default="0">
+        <entry name="Converter Over-Current Fault HW" value="0"/>
+        <entry name="Converter Over-Voltage Fault HW" value="1"/>
+        <entry name="Converter Short Circuit Fault" value="2"/>
+        <entry name="Converter IGBT Fault" value="3"/>
+        <entry name="Converter Over-Temperature Fault" value="4"/>
+        <entry name="Converter Over-Current Fault SW" value="5"/>
+        <entry name="Converter Over-Voltage Fault SW" value="6"/>
+        <entry name="Converter Emergency Stop" value="9"/>
+        <entry name="Converter Software Fault" value="10"/>
+        <entry name="Filter Coil Pack Over-Temperature Fault" value="11"/>
+    </enum>
+
+    <enum name="Propulsion Mode" datatype="u16" default="Unknown">
+        <entry name="Unknown" value="0"/>
+        <entry name="Prop Off"/>
+        <entry name="Prop PTI"/>
+        <entry name="Prop PTO"/>
+        <entry name="Prop PTI Boost"/>
+    </enum>
+
+    <enum name="Allowed Propulsion Modes Flag ID" datatype="u16" default="0">
+        <entry name="Prop Off" value="0"/>
+        <entry name="Prop PTI"/>
+        <entry name="Prop PTO"/>
+        <entry name="Prop PTI Boost"/>
+    </enum>
+
+    <enum name="Vessel Requirements Flag ID" datatype="u16" default="0">
+        <entry name="Cooling Flow Not OK" value="0"/>
+        <entry name="Reference Not At Zero"/>
+        <entry name="AC Isolators Open"/>
+        <entry name="Fuses Not OK"/>
+    </enum>
+
+    <enum name="Propulsion State Flag ID" datatype="u16" default="0">
+        <!-- Thsi one really is a flag ID, even though it looks like it shouldn't be -->
+        <entry name="Propulsion Off" value="0"/>
+        <entry name="Propulsion Running"/>
+        <entry name="Propulsion Transitioning"/>
+        <entry name="Propulsion Failed"/>
+    </enum>
+
+    <enum name="Battery Connection Mode" datatype="u16" default="Unknown">
+        <entry name="Unknown" value="0"/>
+        <entry name="Discharge"/>
+        <entry name="Charge"/>
+    </enum>
+
+    <enum name="Powerplant Notification Flag ID" datatype="u16" default="0">
+        <entry name="Automatic Generator Start Deactivated" value="0"/>
+        <entry name="Automatic Generator Start Because Battery Is Not Available"/>
+        <entry name="Automatic Generator Start Because Low Battery SOC"/>
+    </enum>
+
+    <enum name="Manual Enable Flag ID" datatype="u16" default="0">
+        <entry name="Enable Powerplant" value="0"/>
+    </enum>
+
+    <enum name="Manual Disable Flag ID" datatype="u16" default="0">
+        <entry name="Disable Powerplant" value="0"/>
+    </enum>
+
+    <enum name="Fuse Status Flag ID" datatype="u16" default="0">
+        <entry name="SB Prop Inverter Fuse Status" value="0"/>
+        <entry name="PS Prop Inverter Fuse Status"/>
+        <entry name="Cooler Fuse Status"/>
+        <entry name="Battery Fuse Status"/>
+    </enum>
+
+    <enum name="Fuse Warnings Flag ID" datatype="u16" default="0">
+        <entry name="SB Outer Prop Inverter Fuse Not OK" value="0"/>
+        <entry name="PS Outer Prop Inverter Fuse Not OK" value="1"/>
+        <entry name="Cooler Fuse Not OK" value="2"/>
+        <entry name="Battery Fuse Not OK" value="4"/>
+    </enum>
+
+    <!-- Definitions came from \\hamsvrg1\Drawings_PDF\EHX\Projects\F2569\EHX-F2569-EPS-02_a 604293.F2569.102 SW Signal Interface.xlsx -->
+    <enum name="Alarm Status Flag ID" datatype="u16" default="0">
+        <entry name="Fault Active" value="0"/>
+        <entry name="New Fault Pulse"/>
+        <entry name="Warning Active"/>
+        <entry name="New Warning Pulse"/>
+    </enum>
+
+    <!-- Definitions came from 3021603-3021611.F2569-F2895.102 SW Signal Interface RevA3.xlsx -->
+    <enum name="IO Warning Word 1 Flag ID" datatype="u16" default="0">
+        <entry name="IO Terminal Error" value="0"/>
+        <entry name="Bus Bar Voltage Signal Invalid" value="1"/>
+        <entry name="Generator Engine RPM Feedback Signal Invalid" value="2"/>
+        <!-- Note: As a part of Danfoss Types, these indices follow the Danfoss label numbering conventions (e.g 201=>0, 203=>1, 204=>2...).
+             Depending on the convention used on the vessel, these may need inversion to be mapped to the AVX Aft->Fore Battery System convention.
+         -->
+        <entry name="Energy Storage 0 Voltage Signal Invalid" value="3"/>
+        <entry name="Energy Storage 1 Voltage Signal Invalid" value="4"/>
+        <entry name="Energy Storage 2 Voltage Signal Invalid" value="5"/>
+        <entry name="Energy Storage 3 Voltage Signal Invalid" value="6"/>
+        <entry name="Energy Storage 4 Voltage Signal Invalid" value="7"/>
+        <entry name="Energy Storage 5 Voltage Signal Invalid" value="8"/>
+        <entry name="Energy Storage 6 Voltage Signal Invalid" value="9"/>
+        <entry name="Energy Storage 7 Voltage Signal Invalid" value="10"/>
+        <entry name="Energy Storage 8 Voltage Signal Invalid" value="11"/>
+        <entry name="Energy Storage 9 Voltage Signal Invalid" value="12"/>
+        <entry name="Energy Storage 10 Voltage Signal Invalid" value="13"/>
+        <entry name="Energy Storage 11 Voltage Signal Invalid" value="14"/>
+        <entry name="Diode 0 Cooling Module Signal Invalid" value="15"
+               comment="Further Diode Cooling Module flags are in Word 2"/>
+    </enum>
+
+    <!-- Definitions came from 3021603-3021611.F2569-F2895.102 SW Signal Interface RevA3.xlsx -->
+    <enum name="IO Warning Word 2 Flag ID" datatype="u16" default="0">
+        <entry name="Diode 1 Cooling Module Signal Invalid" value="0"/>
+        <entry name="Diode 2 Cooling Module Signal Invalid" value="1"/>
+        <entry name="Diode 3 Cooling Module Signal Invalid" value="2"/>
+        <entry name="Generator DC Current Signal Invalid" value="3"/>
+    </enum>
+
+    <!-- Definitions came from \\hamsvrg1\Drawings_PDF\EHX\Projects\F2569\EHX-F2569-EPS-02_a 604293.F2569.102 SW Signal Interface.xlsx -->
+    <enum name="Connection Lost Warning Word Flag ID" datatype="u16" default="0">
+        <entry name="Connection To Other ECS Lost Warning" value="0"/>
+    </enum>
+
+    <!-- Definitions came from 3021603-3021611.F2569-F2895.102 SW Signal Interface RevA3.xlsx -->
+    <enum name="ECS Status Flag ID" datatype="u16" default="0">
+        <entry name="ECS Redundant Power Supply OK" value="0"/>
+        <entry name="Ethernet Ring OK" value="1"/>
+        <entry name="House Inverter Breaker Closed" value="2"/>
+        <entry name="Corvus Control AC Present" value="3"/>
+        <entry name="DC-Link Bender Deactivated" value="4"/>
+        <!-- This entry was added during Waitemata 2 commissioning, to indicate power limits
+             when in Diesel-Electric mode, and is based on a Teams message from Hiruni Kothalawala -->
+        <entry name="Propulsion Power Limit Active" value="5"/>
+    </enum>
+
+    <!-- Definitions came from 3021603-3021611.F2569-F2895.102 SW Signal Interface RevA6.xlsx -->
+    <enum name="ECS Warning Word 1 Flag ID" datatype="u16" default="0">
+        <entry name="ECS Redundant Power Supply Failure" value="0"/>
+        <entry name="ECS Ethernet Ring Failure" value="1"/>
+        <entry name="ECS Shore Charging Redundant Power Supply Failure" value="2"/>
+        <entry name="DC-Link Redundant Power Supply Failure" value="3"/>
+        <entry name="Generator Inverter Redundant Power Supply Failure" value="4"/>
+        <!-- Note: As a part of Danfoss Types, these indices follow the Danfoss label numbering conventions (e.g 201=>0, 203=>1, 204=>2...).
+             Depending on the convention used on the vessel, these may need inversion to be mapped to the AVX Aft->Fore Battery System convention.
+         -->
+        <entry name="Battery Converter Group 0 Redundant Power Supply Failure" value="5"/>
+        <entry name="Battery Converter Group 1 Redundant Power Supply Failure" value="6"/>
+        <entry name="Hotel Inverter Redundant Power Supply Failure" value="7"/>
+        <entry name="Propulsion 0 Inverter Redundant Power Supply Failure" value="8"
+               comment="May be Port Outer or Port Inner based on which ECS"/>
+        <entry name="Propulsion 1 Inverter Redundant Power Supply Failure" value="9"
+               comment="May be Starboard Inner or Starboard Outer based on which ECS" />
+        <entry name="DC-Link Insulation Monitor Alarm" value="10"/>
+        <entry name="DC-Link Capacitor Pressure Alarm" value="11"/>
+        <entry name="DC-Link Temperature High" value="12"/>
+        <entry name="DC-Link Temperature High High" value="13"/>
+        <entry name="ECS 24V Breaker Tripped" value="14"/>
+        <entry name="Diode Over-Temperature" value="15"/>
+    </enum>
+
+    <!-- Definitions came from 3021603-3021611.F2569-F2895.102 SW Signal Interface RevA6.xlsx -->
+    <enum name="ECS Warning Word 2 Flag ID" datatype="u16" default="0">
+        <entry name="Propulsion 0 Inverter Local Control Emergency Stop Line Fault" value="0"/>
+        <entry name="Propulsion 1 Inverter Local Control Emergency Stop Line Fault" value="1"/>
+        <entry name="AVX Live Counter 0 Timeout" value="2"/>
+        <entry name="AVX Live Counter 1 Timeout" value="3"/>
+    </enum>
+
+    <!-- Definitions came from 3021603-3021611.F2569-F2895.102 SW Signal Interface RevA3.xlsx -->
+    <enum name="ECS Fault Flag ID" datatype="u16" default="0">
+        <entry name="Battery Space Gas Detected" value="0"/>
+        <entry name="Diode Over-Temperature" value="1" comment="diode cooling module temperature trip or forced stop - awaiting clarification on meaning of forced stop"/>
+    </enum>
+
+    <enum name="Vessel Warnings Flag ID" datatype="u16" default="0">
+        <entry name="ECS SB Outer Motor D-Bearing Temp Invalid" value="0"/>
+        <entry name="ECS SB Outer Motor N-Bearing Temp Invalid"/>
+        <entry name="ECS PS Outer Motor D-Bearing Temp Invalid"/>
+        <entry name="ECS PS Outer Motor N-Bearing Temp Invalid"/>
+        <entry name="ECS 24V Supply Redundancy Failure"/>
+        <entry name="DC-Link 24V Supply Redundancy Failure"/>
+        <entry name="SB Outer Prop Inverter 24V Supply Redundancy Failure"/>
+        <entry name="PS Outer Prop Inverter 24V Supply Redundancy Failure"/>
+        <entry name="Battery Converter 24V Supply Redundancy Failure"/>
+        <entry name="DC-Link Insulation Alarm"/>
+        <entry name="DC-Link Capacitor Over-Pressure Alarm"/>
+        <entry name="ECS DC Voltage Measurement Invalid"/>
+        <entry name="ECS Battery Voltage Measurement Invalid"/>
+        <entry name="ECS SB Outer Propulsion Cooling Not OK"/>
+        <entry name="ECS PS Outer Propulsion Cooling Not OK"/>
+        <entry name="ECS Battery Cooling Not OK"/>
+    </enum>
+
+    <enum name="AC Isolator Status Flag ID" datatype="u16" default="0">
+        <entry name="ECS SB Outer Prop AC Isolator Closed" value="0"/>
+        <entry name="ECS PS Outer Prop AC Isolator Closed"/>
+    </enum>
+
+    <enum name="Remote Control Status" datatype="u16" default="0">
+        <entry name="Remote Control Active" value="0"/>
+        <entry name="Local Control Active"/>
+        <entry name="Waiting For Remote Control"/>
+        <entry name="Invalid" value="0xFFFF" comment="Not specified by Danfoss"/>
+    </enum>
+
+    <!-- Definitions came from \\hamsvrg1\Drawings_PDF\EHX\Projects\F2569\EHX-F2569-EPS-02_a 604293.F2569.102 SW Signal Interface.xlsx -->
+    <enum name="RCS Control Station Status Flag ID" datatype="u16" default="0">
+        <entry name="Control Station Is In Control" value="0"/>
+        <entry name="Control Station Is Requesting Control"/>
+    </enum>
+
+    <!-- Definitions came from \\hamsvrg1\Drawings_PDF\EHX\Projects\F2569\EHX-F2569-EPS-02_a 604293.F2569.102 SW Signal Interface.xlsx -->
+    <enum name="Start Interlocked Notification Flag ID" datatype="u16" default="0">
+        <entry name="RCS Not At Zero" value="0"/>
+        <entry name="Manager Does Not Allow Start"/>
+        <entry name="Subsystem Is Not Ready"/>
+        <entry name="Subsystem Is Tripped"/>
+        <entry name="Subsystem Is In Local Control"/>
+    </enum>
+
+    <!-- Definitions came from \\hamsvrg1\Drawings_PDF\EHX\Projects\F2569\EHX-F2569-EPS-02_a 604293.F2569.102 SW Signal Interface.xlsx -->
+    <enum name="RCS Control Station Notification Flag ID" datatype="u16" default="0">
+        <entry name="Control Station Recovering From Invalid Reference" value="0"/>
+        <entry name="Control Station Control Change Failed"/>
+    </enum>
+
+    <enum name="Series Mode" datatype="u16" default="0">
+        <entry name="Off" value="0"/>
+        <entry name="Diesel-Electric"/>
+        <entry name="Hybrid"/>
+        <entry name="Electric"/>
+        <!-- PENDING - To be removed-->
+        <entry name="Shore-Charging"/>
+    </enum>
+
+    <!-- Definitions came from \\hamsvrg1\Drawings_PDF\EHX\Projects\F2569\EHX-F2569-EPS-02_a 604293.F2569.102 SW Signal Interface.xlsx -->
+    <enum name="Module Manual Status Flag ID" datatype="u16" default="0">
+        <entry name="Manual Control" value="0"/>
+    </enum>
+
+    <!-- Definitions came from \\hamsvrg1\Drawings_PDF\EHX\Projects\F2569\EHX-F2569-EPS-02_a 604293.F2569.102 SW Signal Interface.xlsx -->
+    <enum name="Genset Module State" datatype="u16" default="0">
+        <entry name="Offline" value="0"/>
+        <entry name="ReadyToStart" value="1"/>
+        <entry name="StartingDiesel" value="2"/>
+        <entry name="StartingInverter" value="3"/>
+        <entry name="Online" value="4"/>
+        <entry name="RampingDownDiesel" value="5"/>
+        <entry name="StoppingInverter" value="6"/>
+        <entry name="StoppingDiesel" value="7"/>
+        <entry name="Tripped" value="8"/>
+        <entry name="Unknown" value="65535"/>
+    </enum>
+
+    <!-- Definitions came from \\hamsvrg1\Drawings_PDF\EHX\Projects\F2569\EHX-F2569-EPS-02_a 604293.F2569.102 SW Signal Interface.xlsx -->
+    <enum name="Propulsion Inverter Status Flag ID" datatype="u16" default="0">
+        <entry name="Running" value="0"/>
+        <entry name="Tripped" value="2"/>
+        <entry name="DC Under Voltage Limit Active" value="5"/>
+        <entry name="Communication OK" value="6"/>
+        <entry name="Local Control" value="7"/>
+        <entry name="Fuse OK" value="8"/>
+        <entry name="Motor Standby Heater On" value="11"/>
+        <entry name="Thermal Current Limit Active" value="12"/>
+        <entry name="Remote Control" value="13"/>
+    </enum>
+
+    <!-- Definitions came from \\hamsvrg1\Drawings_PDF\EHX\Projects\F2569\EHX-F2569-EPS-02_a 604293.F2569.102 SW Signal Interface.xlsx -->
+    <enum name="Genset Inverter Status Flag ID" datatype="u16" default="0">
+        <entry name="Running" value="0"/>
+        <entry name="Tripped" value="2"/>
+        <entry name="Communication OK" value="5"/>
+        <entry name="Local Control" value="6"/>
+        <entry name="Fuse OK" value="7"/>
+        <entry name="Generator Standby Heater On" value="10"/>
+        <entry name="Thermal Current Limit Active" value="11"/>
+    </enum>
+
+    <!-- Definitions came from \\hamsvrg1\Drawings_PDF\EHX\Projects\F2569\EHX-F2569-EPS-02_a 604293.F2569.102 SW Signal Interface.xlsx -->
+    <enum name="House Inverter Status Flag ID" datatype="u16" default="0">
+        <entry name="Running" value="0"/>
+        <entry name="Tripped" value="2"/>
+        <entry name="Communication OK" value="3"/>
+        <entry name="Local Control" value="4"/>
+        <entry name="Fuse OK" value="5"/>
+        <entry name="Transformer Standby Heater On" value="7"/>
+        <entry name="DC Voltage At Ref" value="8"/>
+    </enum>
+
+    <!-- Definitions came from \\hamsvrg1\Drawings_PDF\EHX\Projects\F2569\EHX-F2569-EPS-02_a 604293.F2569.102 SW Signal Interface.xlsx -->
+    <enum name="V2 Inverter Status 1 Flag ID" datatype="u16" default="0">
+        <entry name="Local Panel Communication OK" value="0"/>
+    </enum>
+
+    <!-- Definitions came from \\hamsvrg1\Drawings_PDF\EHX\Projects\F2569\EHX-F2569-EPS-02_a 604293.F2569.102 SW Signal Interface.xlsx -->
+    <enum name="V2 Electric Machine Inverter Fault Flag ID" datatype="u16" default="0">
+        <entry name="AC Over Current" value="0"/>
+        <entry name="DC Over Voltage" value="1"/>
+        <entry name="DC Under Voltage" value="2"/>
+        <entry name="Over Temperature" value="3"/>
+        <entry name="Emergency Stop" value="4"/>
+        <entry name="Over Speed" value="5"/>
+        <entry name="Over Frequency" value="6"/>
+        <entry name="Short Circuit" value="7"/>
+        <entry name="Hardware Fault" value="8"/>
+        <entry name="Firmware Fault" value="9"/>
+        <entry name="Resolver Error" value="10"/>
+        <entry name="Earth Fault" value="11"/>
+        <entry name="Phase Loss" value="12"/>
+        <entry name="Start Timeout" value="13"/>
+        <entry name="Fuse Not OK" value="14"/>
+    </enum>
+
+    <!-- Definitions came from \\hamsvrg1\Drawings_PDF\EHX\Projects\F2569\EHX-F2569-EPS-02_a 604293.F2569.102 SW Signal Interface.xlsx -->
+    <enum name="V2 House Load Inverter Fault 1 Flag ID" datatype="u16" default="0">
+        <entry name="AC Over Current" value="0"/>
+        <entry name="DC Over Voltage" value="1"/>
+        <entry name="DC Under Voltage" value="2"/>
+        <entry name="Over Temperature" value="3"/>
+        <entry name="Emergency Stop" value="4"/>
+        <entry name="Under Frequency" value="5"/>
+        <entry name="Over Frequency" value="6"/>
+        <entry name="Short Circuit" value="7"/>
+        <entry name="Hardware Fault" value="8"/>
+        <entry name="Firmware Fault" value="9"/>
+        <entry name="IGBT Fault" value="10"/>
+        <entry name="Start Timeout" value="12"/>
+        <entry name="Fuse Not OK" value="13"/>
+    </enum>
+
+    <!-- Definitions came from \\hamsvrg1\Drawings_PDF\EHX\Projects\F2569\EHX-F2569-EPS-02_a 604293.F2569.102 SW Signal Interface.xlsx -->
+    <enum name="V2 House Load Inverter Fault 2 Flag ID" datatype="u16" default="0">
+        <entry name="Switch To uGrid Control Failed" value="0"/>
+    </enum>
+
+    <!-- Definitions came from \\hamsvrg1\Drawings_PDF\EHX\Projects\F2569\EHX-F2569-EPS-02_a 604293.F2569.102 SW Signal Interface.xlsx -->
+    <enum name="V2 Inverter Warning 1 Flag ID" datatype="u16" default="0">
+        <entry name="Communication Timeout" value="0"/>
+        <entry name="Junction Over Temperature" value="1"/>
+        <entry name="Base Plate Over Temperature" value="2"/>
+        <entry name="Derating" value="3"/>
+    </enum>
+
+    <!-- Definitions came from \\hamsvrg1\Drawings_PDF\EHX\Projects\F2569\EHX-F2569-EPS-02_a 604293.F2569.102 SW Signal Interface.xlsx -->
+    <enum name="V2 Inverter Warning 2 Flag ID" datatype="u16" default="0">
+        <entry name="Local Panel Communication Timeout" value="0"/>
+    </enum>
+
+    <!-- Definitions came from \\hamsvrg1\Drawings_PDF\EHX\Projects\F2569\EHX-F2569-EPS-02_a 604293.F2569.102 SW Signal Interface.xlsx -->
+    <enum name="Engine Status Flag ID" datatype="u16" default="0">
+        <entry name="Ready To Load" value="0"/>
+        <entry name="Remote Control" value="1"/>
+        <entry name="Emergency Stop" value="2"/>
+    </enum>
+
+    <!-- Definitions came from \\hamsvrg1\Drawings_PDF\EHX\Projects\F2569\EHX-F2569-EPS-02_a 604293.F2569.102 SW Signal Interface.xlsx -->
+    <enum name="Engine Fault Flag ID" datatype="u16" default="0">
+        <entry name="ECU Tripped" value="0"/>
+        <entry name="Ready To Load Lost" value="1">
+            <description>
+                "Lost" means that the genset was loaded, and Ready to Load has been de-asserted for long enough to trip.
+            </description>
+        </entry>
+        <entry name="Start Timeout" value="2"/>
+        <entry name="Emergency Stop" value="3"/>
+        <entry name="Not Following Reference" value="4"/>
+    </enum>
+
+    <!-- Definitions came from \\hamsvrg1\Drawings_PDF\EHX\Projects\F2569\EHX-F2569-EPS-02_a 604293.F2569.102 SW Signal Interface.xlsx -->
+    <enum name="Engine Warning Flag ID" datatype="u16" default="0">
+        <entry name="Not Following Reference" value="0"/>
+        <entry name="Ready To Load Dropped" value="2">
+            <description>
+                "Dropped" means that the genset was loaded, and Ready to Load has been de-asserted, but not for long enough to trip.
+            </description>
+        </entry>
+    </enum>
+
+    <!-- Definitions came from \\hamsvrg1\Drawings_PDF\EHX\Projects\F2569\EHX-F2569-EPS-02_a 604293.F2569.102 SW Signal Interface.xlsx -->
+    <enum name="Genset Fault Flag ID" datatype="u16" default="0">
+        <entry name="U Winding Over Temperature Fault" value="2"/>
+        <entry name="V Winding Over Temperature Fault" value="3"/>
+        <entry name="W Winding Over Temperature Fault" value="4"/>
+    </enum>
+
+    <!-- Definitions came from \\hamsvrg1\Drawings_PDF\EHX\Projects\F2569\EHX-F2569-EPS-02_a 604293.F2569.102 SW Signal Interface.xlsx -->
+    <enum name="Motor Fault Flag ID" datatype="u16" default="0">
+        <entry name="D-End Bearing Over Temperature Fault" value="0"/>
+        <entry name="N-End Bearing Over Temperature Fault" value="1"/>
+        <entry name="U Winding Over Temperature Fault" value="2"/>
+        <entry name="V Winding Over Temperature Fault" value="3"/>
+        <entry name="W Winding Over Temperature Fault" value="4"/>
+    </enum>
+
+    <!-- Definitions came from \\hamsvrg1\Drawings_PDF\EHX\Projects\F2569\EHX-F2569-EPS-02_a 604293.F2569.102 SW Signal Interface.xlsx -->
+    <enum name="Transformer Fault Flag ID" datatype="u16" default="0">
+        <entry name="Filter Over Temperature Fault" value="0"/>
+        <entry name="U Winding Over Temperature Fault" value="2"/>
+        <entry name="V Winding Over Temperature Fault" value="3"/>
+        <entry name="W Winding Over Temperature Fault" value="4"/>
+    </enum>
+
+    <!-- Definitions came from \\hamsvrg1\Drawings_PDF\EHX\Projects\F2569\EHX-F2569-EPS-02_a 604293.F2569.102 SW Signal Interface.xlsx -->
+    <enum name="Motor Warning Flag ID" datatype="u16" default="0">
+        <entry name="D-End Bearing Over Temperature Warning" value="0"/>
+        <entry name="N-End Bearing Over Temperature Warning" value="1"/>
+        <entry name="U Winding Over Temperature Warning" value="2"/>
+        <entry name="V Winding Over Temperature Warning" value="3"/>
+        <entry name="W Winding Over Temperature Warning" value="4"/>
+        <entry name="D-End Bearing Pt100 Invalid" value="5"/>
+        <entry name="N-End Bearing Pt100 Invalid" value="6"/>
+        <entry name="U Winding Pt100 Invalid" value="7"/>
+        <entry name="V Winding Pt100 Invalid" value="8"/>
+        <entry name="W Winding Pt100 Invalid" value="9"/>
+    </enum>
+
+    <!-- Definitions came from \\hamsvrg1\Drawings_PDF\EHX\Projects\F2569\EHX-F2569-EPS-02_a 604293.F2569.102 SW Signal Interface.xlsx -->
+    <enum name="Genset Warning Flag ID" datatype="u16" default="0">
+        <entry name="U Winding Over Temperature Warning" value="2"/>
+        <entry name="V Winding Over Temperature Warning" value="3"/>
+        <entry name="W Winding Over Temperature Warning" value="4"/>
+        <entry name="U Winding Pt100 Invalid" value="7"/>
+        <entry name="V Winding Pt100 Invalid" value="8"/>
+        <entry name="W Winding Pt100 Invalid" value="9"/>
+    </enum>
+
+    <!-- Definitions came from \\hamsvrg1\Drawings_PDF\EHX\Projects\F2569\EHX-F2569-EPS-02_a 604293.F2569.102 SW Signal Interface.xlsx -->
+    <enum name="Transformer Warning Flag ID" datatype="u16" default="0">
+        <entry name="Filter Over Temperature Warning" value="0"/>
+        <entry name="U Winding Over Temperature Warning" value="2"/>
+        <entry name="V Winding Over Temperature Warning" value="3"/>
+        <entry name="W Winding Over Temperature Warning" value="4"/>
+        <entry name="Filter Pt100 Invalid" value="5"/>
+        <entry name="U Winding Pt100 Invalid" value="7"/>
+        <entry name="V Winding Pt100 Invalid" value="8"/>
+        <entry name="W Winding Pt100 Invalid" value="9"/>
+    </enum>
+
+    <!-- Definitions came from \\hamsvrg1\Drawings_PDF\EHX\Projects\F2569\EHX-F2569-EPS-02_a 604293.F2569.102 SW Signal Interface.xlsx -->
+    <enum name="V2 Converter State" datatype="u16" default="0">
+        <entry name="Not Running" value="0"/>
+        <entry name="Running" value="1"/>
+        <entry name="Tripped" value="2"/>
+        <entry name="Communication Loss" value="3"/>
+        <entry name="Communication Initializing" value="4"/>
+        <entry name="Communication Error" value="5"/>
+    </enum>
+
+    <!-- Definitions came from \\hamsvrg1\Drawings_PDF\EHX\Projects\F2569\EHX-F2569-EPS-02_a 604293.F2569.102 SW Signal Interface.xlsx -->
+    <enum name="V2 Store Module State" datatype="u16" default="0">
+        <entry name="Converter Starting" value="0"/>
+        <entry name="Converter Stopping" value="1"/>
+        <entry name="ESS Starting" value="2"/>
+        <entry name="ESS Stopping" value="3"/>
+        <entry name="Offline" value="4"/>
+        <entry name="Ready To Start" value="5"/>
+        <entry name="Online" value="6"/>
+        <entry name="Limit Ramp Down Wait" value="7"/>
+        <entry name="Tripped" value="8"/>
+        <entry name="Standby" value="9"/>
+        <entry name="Limit Ramp Down Wait For Standby" value="10"/>
+        <entry name="Converter Stopping For Standby" value="11"/>
+        <entry name="Converter Starting From Standby" value="12"/>
+        <entry name="Unknown" value="65535"/>
+    </enum>
+
+    <enum name="V2 DC-DC Converter Status Flag ID" datatype="u16" default="0">
+        <entry name="Running" value="0"/>
+        <entry name="Ready To Run" value="1"/>
+        <entry name="Tripped" value="2"/>
+        <entry name="Communication OK" value="5"/>
+        <entry name="Fuse OK" value="7"/>
+    </enum>
+
+    <!-- Definitions came from \\hamsvrg1\Drawings_PDF\EHX\Projects\F2569\EHX-F2569-EPS-02_a 604293.F2569.102 SW Signal Interface.xlsx -->
+    <enum name="V2 DC-DC Converter Fault Flag ID" datatype="u16" default="0">
+        <entry name="AC Overcurrent" value="0"/>
+        <entry name="DC Overvoltage" value="1"/>
+        <entry name="DC Undervoltage" value="2"/>
+        <entry name="Over Temperature" value="3"/>
+        <entry name="Emergency Stop" value="4"/>
+        <entry name="Short Circuit" value="7"/>
+        <entry name="Hardware Fault" value="8"/>
+        <entry name="Firmware Fault" value="9"/>
+        <entry name="Inductor U Temperature Fault" value="10"/>
+        <entry name="Inductor V Temperature Fault" value="11"/>
+        <entry name="Inductor W Temperature Fault" value="12"/>
+        <entry name="Converter Unexpected Stop" value="13"/>
+        <entry name="Fuse Not OK" value="14"/>
+        <entry name="Tripped" value="15"/>
+    </enum>
+
+    <!-- Definitions came from \\hamsvrg1\Drawings_PDF\EHX\Projects\F2569\EHX-F2569-EPS-02_a 604293.F2569.102 SW Signal Interface.xlsx -->
+    <enum name="V2 DC-DC Converter Warning Flag ID" datatype="u16" default="0">
+        <entry name="Baseplate Temperature Warning" value="0"/>
+        <entry name="Communication Timeout" value="1"/>
+        <entry name="Inductor U Over Temperature" value="2"/>
+        <entry name="Inductor V Over Temperature" value="3"/>
+        <entry name="Inductor W Over Temperature" value="4"/>
+        <entry name="Inductor U Pt100 Invalid" value="5"/>
+        <entry name="Inductor V Pt100 Invalid" value="6"/>
+        <entry name="Inductor W Pt100 Invalid" value="7"/>
+        <entry name="Junction Temperature Warning" value="8"/>
+    </enum>
+
+    <!-- Definitions came from \\hamsvrg1\Drawings_PDF\EHX\Projects\F2569\EHX-F2569-EPS-02_a 604293.F2569.102 SW Signal Interface.xlsx -->
+    <enum name="Battery String Group Status Flag ID" datatype="u16" default="0">
+        <entry name="Battery Fuse OK" value="0"/>
+        <entry name="Circuit Breaker Closed" value="1"/>
+    </enum>
+
+    <enum name="Battery String Group Warning Flag ID" datatype="u16" default="2">
+        <entry name="Communication Timeout" value="2"/>
+        <entry name="SOC Low" value="3"/>
+        <entry name="SOC Low Low" value="4"/>
+    </enum>
+
+    <enum name="Battery String Group Fault Flag ID" datatype="u16" default="0">
+        <entry name="Battery Fuse Not OK" value="0"/>
+        <entry name="Tripped" value="1"/>
+        <entry name="Unexpected Stop" value="2"/>
+        <entry name="Emergency Stop" value="3"/>
+        <entry name="Connection Box Circuit Breaker Tripped" value="4"/>
+        <entry name="Circuit Breaker Unexpectedly Opened While Running" value="5"/>
+    </enum>
+
+    <!-- Definitions came from \\hamsvrg1\Drawings_PDF\EHX\Projects\F2569\EHX-F2569-EPS-02_a 604293.F2569.102 SW Signal Interface.xlsx -->
+    <enum name="Hotel Module State" datatype="u16" default="0">
+        <entry name="Offline" value="0"/>
+        <entry name="Ready To Start" value="1"/>
+        <entry name="Starting In Grid Mode" value="2"/>
+        <entry name="Starting In Shore Mode" value="3"/>
+        <entry name="Online In Grid Mode" value="4"/>
+        <entry name="Online In Shore Mode" value="5"/>
+        <entry name="Stopping In Shore Mode" value="6"/>
+        <entry name="Stopping In Grid Mode" value="7"/>
+        <entry name="Tripped" value="8"/>
+        <entry name="Unknown" value="65535"/>
+    </enum>
+
+    <!-- Definitions came from \\hamsvrg1\Drawings_PDF\EHX\Projects\F2569\EHX-F2569-EPS-02_a 604293.F2569.102 SW Signal Interface.xlsx -->
+    <enum name="Propulsion Module State" datatype="u16" default="0">
+        <entry name="Offline" value="0"/>
+        <entry name="Ready To Start" value="1"/>
+        <entry name="Running" value="2"/>
+        <entry name="Tripped" value="3"/>
+        <entry name="Unknown" value="65535"/>
+    </enum>
+
+    <!-- Definitions came from \\hamsvrg1\Drawings_PDF\EHX\Projects\F2569\EHX-F2569-EPS-02_a 604293.F2569.102 SW Signal Interface.xlsx -->
+    <!-- Note - the individual component resets use a bit flag where bit 0 means reset-->
+    <enum name="Module Reset Command Flag ID" datatype="u16" default="0">
+        <entry name="Reset" value="0"/>
+    </enum>
+
+    <!-- ...but the vessel Mode Reset is defined as an enum with values 0 and 1.. but amounts to the same thing -->
+    <enum name="Mode Reset Command" datatype="u16" default="0">
+        <entry name="No Action" value="0"/>
+        <entry name="Mode Reset" value="1"/>
+    </enum>
+
+    <enum name="Module Manual Command Flag ID" datatype="u16" default="0">
+        <entry name="Manual Control" value="0"/>
+        <entry name="Start" value="1"/>
+        <entry name="Stop" value="2"/>
+    </enum>
+
+    <enum name="Genset Inverter Sub-Sections" datatype="u16" default="0">
+        <entry name="Binding" value="0"/>
+        <entry name="Inverter Layout 1"/>
+        <entry name="Inverter Layout 2"/>
+    </enum>
+
+    <enum name="Propulsion Inverter Sub-Sections" datatype="u16" default="0">
+        <entry name="Binding" value="0"/>
+        <entry name="Inverter Layout 1"/>
+        <entry name="Inverter Layout 2"/>
+    </enum>
+
+    <enum name="House Inverter Sub-Sections" datatype="u16" default="0">
+        <entry name="Binding" value="0"/>
+        <entry name="Inverter Layout 1"/>
+        <entry name="Inverter Layout 2"/>
+    </enum>
+
+    <enum name="Filter Sub-Sections" datatype="u16" default="0">
+        <entry name="Binding" value="0"/>
+        <entry name="Layout"/>
+    </enum>
+
+    <enum name="DC-DC Converter Sub-Sections" datatype="u16" default="0">
+        <entry name="Binding" value="0"/>
+        <entry name="Layout"/>
+    </enum>
+
+    <enum name="Battery String Group Sub-Sections" datatype="u16" default="0">
+        <entry name="Binding" value="0"/>
+        <entry name="Layout"/>
+    </enum>
+
+    <!-- Numeric Types -->
+    <!-- Note that the spreadsheet defines this as with a resolution of 1 and a unit of kW
+         Instead define it as resolution 1000 with units of W to be consistent with HJ types
+         and make conversion easier and less error prone. This doesn't change the on the wire value! -->
+    <type name="Power" datatype="i16" range="-32768 to +32766" resolution="1000" units="W" default="0" safe="true">
+        <entry name="Invalid" value="32767" valid="false"/>
+    </type>
+
+    <type name="Torque" datatype="i16" range="-32768 to +32766" resolution="1" units="Nm" default="0" safe="true">
+        <entry name="Invalid" value="32767" valid="false"/>
+    </type>
+
+    <type name="RPM" datatype="i16" range="-32768 to +32766" resolution="1" units="RPM" default="0" safe="true">
+        <entry name="Invalid" value="32767" valid="false"/>
+    </type>
+
+    <type name="Temperature" datatype="i16" range="-32768 to +32766" resolution="1" units="degC" default="0" safe="true">
+        <entry name="Invalid" value="32767" valid="false"/>
+    </type>
+
+    <type name="Percentage" datatype="i16" range="-32768 to +32766" resolution="1" units="%" default="0" safe="true">
+        <entry name="Invalid" value="32767" valid="false"/>
+    </type>
+
+    <type name="Voltage" datatype="i16" range="-32768 to +32766" resolution="1" units="V" default="0" safe="true">
+        <entry name="Invalid" value="32767" valid="false"/>
+    </type>
+
+    <type name="Current" datatype="i16" range="-32768 to +32766" resolution="1" units="A" default="0" safe="true">
+        <entry name="Invalid" value="32767" valid="false"/>
+    </type>
+
+    <type name="Time"  datatype="u16" range="0 to 65534" resolution="60" units="s" default="Invalid" safe="true">
+        <entry name="Invalid" value="65535" valid="false"/>
+    </type>
+    <type name="Frequency" datatype="i16" resolution="0.1" units="Hz" range="-32750 to 32750" default="Invalid" safe="true">
+        <entry name="Invalid" value="32767" valid="false"/>
+    </type>
+
+    <!-- PENDING: It is not possible to have a struct depend on a Type from another library. Therefore, these must be duplicated: -->
+
+    <!-- Structured Types -->
+
+    <!-- Definitions came from \\hamsvrg1\Drawings_PDF\EHX\Projects\F2569\EHX-F2569-EPS-02_a 604293.F2569.102 SW Signal Interface.xlsx -->
+    <struct name="V1 Inverter Layout Binding" reflection="true">
+        <field name="Status Offset" type="HJTypes::Holding Register Address" />
+        <field name="Highest Temperature Offset" type="HJTypes::Holding Register Address" />
+        <field name="Faults1 Offset" type="HJTypes::Holding Register Address" />
+        <field name="Faults2 Offset" type="HJTypes::Holding Register Address" />
+        <field name="Warning Offset" type="HJTypes::Holding Register Address" />
+    </struct>
+
+    <!-- Definitions came from \\hamsvrg1\Drawings_PDF\EHX\Projects\F2569\EHX-F2569-EPS-02_a 604293.F2569.102 SW Signal Interface.xlsx -->
+
+    <struct name="V2 Inverter Layout 1 Binding" reflection="true">
+        <field name="Status Offset" type="HJTypes::Holding Register Address" />
+        <field name="Faults Offset" type="HJTypes::Holding Register Address" />
+        <field name="Warning 1 Offset" type="HJTypes::Holding Register Address" />
+        <field name="Junction Temperature Offset" type="HJTypes::Holding Register Address" />
+        <field name="Base Plate Temperature Offset" type="HJTypes::Holding Register Address" />
+    </struct>
+
+    <struct name="V2 Inverter Layout 2 Binding" reflection="true">
+        <field name="State Offset" type="HJTypes::Holding Register Address" />
+        <field name="Warning 2 Offset" type="HJTypes::Holding Register Address" />
+    </struct>
+
+    <!-- Inverter Binding - this is generic across V1 and V2-->
+    <struct name="Inverter Binding">
+        <field name="Base Address 1" type="HJTypes::Holding Register Address" />
+        <field name="Base Address 2" type="HJTypes::Holding Register Address" />
+    </struct>
+
+    <struct name="Propulsion Inverter Binding" reflection="true">
+        <field name="Global Index" type="HJTypes::External Electrical System Function Index" />
+        <field name="Status" type="HJTypes::Holding Register Address" />
+        <field name="Faults" type="HJTypes::Holding Register Address" />
+    </struct>
+
+    <struct name="Genset Inverter Binding" reflection="true">
+        <field name="Global Index" type="HJTypes::External Electrical System Function Index" />
+        <field name="Status" type="HJTypes::Holding Register Address" />
+        <field name="Faults" type="HJTypes::Holding Register Address" />
+    </struct>
+
+    <struct name="House Inverter Binding" reflection="true">
+        <field name="Global Index" type="HJTypes::External Electrical System Function Index" />
+        <field name="Status" type="HJTypes::Holding Register Address" />
+        <field name="Faults1" type="HJTypes::Holding Register Address" />
+        <field name="Faults2" type="HJTypes::Holding Register Address" />
+    </struct>
+
+    <struct name="Editron Control System Binding" reflection="true">
+        <field name="Global Index" type="HJTypes::External Electrical System Function Index" />
+        <field name="LiveCounter" type="HJTypes::Holding Register Address" />
+        <field name="VersionMajor" type="HJTypes::Holding Register Address" />
+        <field name="VersionMinor" type="HJTypes::Holding Register Address" />
+        <field name="VersionInternal" type="HJTypes::Holding Register Address" />
+        <field name="IOWarningWord1" type="HJTypes::Holding Register Address" />
+        <field name="ConnectionToOtherECSOK" type="HJTypes::Holding Register Address" />
+        <field name="ConnectionLostWarningWord1" type="HJTypes::Holding Register Address" />
+        <field name="ConnectionLostWarningWord2" type="HJTypes::Holding Register Address" />
+        <field name="ECSStatusWord" type="HJTypes::Holding Register Address" />
+        <field name="ECSWarningWord" type="HJTypes::Holding Register Address" />
+        <field name="ECSFaultWord" type="HJTypes::Holding Register Address" />
+    </struct>
+
+    <!-- System Controller Binding 2 added in 2022-EHXGlassBridge post-Waiaruhe with extra Warnings, and removed Version and ConnectionToOtherECS related registers. -->
+    <struct name="Editron Control System Binding 2" reflection="true">
+        <field name="Global Index" type="HJTypes::External Electrical System Function Index" />
+        <field name="LiveCounter" type="HJTypes::Holding Register Address" />
+        <field name="IOWarningWord1" type="HJTypes::Holding Register Address" />
+        <field name="IOWarningWord2" type="HJTypes::Holding Register Address" />
+        <field name="ECSStatusWord" type="HJTypes::Holding Register Address" />
+        <field name="ECSWarningWord1" type="HJTypes::Holding Register Address" />
+        <field name="ECSWarningWord2" type="HJTypes::Holding Register Address" />
+        <field name="ECSFaultWord" type="HJTypes::Holding Register Address" />
+    </struct>
+
+    <struct name="Electric Propulsion Line Binding" reflection="true">
+        <field name="Global Index" type="HJTypes::External Electrical System Function Index" />
+        <field name="Module State" type="HJTypes::Holding Register Address" />
+        <field name="Propulsion Mode" type="HJTypes::Holding Register Address" />
+        <field name="Allowed Propulsion Modes" type="HJTypes::Holding Register Address" />
+        <field name="Vessel Requirements" type="HJTypes::Holding Register Address" />
+        <field name="Propulsion State" type="HJTypes::Holding Register Address" />
+        <field name="Remote Control Status" type="HJTypes::Holding Register Address" />
+        <field name="RCS Propulsion Ready" type="HJTypes::Holding Register Address" />
+        <field name="RCS Propulsion Running" type="HJTypes::Holding Register Address" />
+        <field name="RCS Is In Control" type="HJTypes::Holding Register Address" />
+        <field name="RCS Reference Out" type="HJTypes::Holding Register Address" />
+        <field name="RCS Reference In" type="HJTypes::Holding Register Address" />
+        <field name="RCS Control Station Status" type="HJTypes::Holding Register Address" />
+        <field name="RCS Control Station Notification" type="HJTypes::Holding Register Address" />
+        <field name="Power Feedback" type="HJTypes::Holding Register Address" />
+        <field name="Torque Feedback" type="HJTypes::Holding Register Address" />
+        <field name="RPM Feedback" type="HJTypes::Holding Register Address" />
+        <field name="Drive Reference" type="HJTypes::Holding Register Address" />
+        <field name="Torque Percent" type="HJTypes::Holding Register Address" />
+        <field name="Motor Fault" type="HJTypes::Holding Register Address" />
+        <field name="Motor Warning" type="HJTypes::Holding Register Address" />
+        <field name="Notification" type="HJTypes::Holding Register Address" />
+        <field name="Module Manual Status" type="HJTypes::Holding Register Address" />
+        <field name="Propulsion Module State" type="HJTypes::Holding Register Address" />
+        <field name="Remote Control Request" type="HJTypes::Holding Register Address" />
+        <field name="RCS Request Control" type="HJTypes::Holding Register Address" />
+        <field name="Propulsion Mode Command" type="HJTypes::Holding Register Address" />
+        <field name="RCS Start" type="HJTypes::Holding Register Address" />
+        <field name="RCS Stop" type="HJTypes::Holding Register Address" />
+        <field name="Power Reference" type="HJTypes::Holding Register Address" />
+        <field name="Torque Reference" type="HJTypes::Holding Register Address" />
+        <field name="RPM Reference" type="HJTypes::Holding Register Address" />
+        <field name="Live Counter" type="HJTypes::Holding Register Address" />
+        <field name="Reset Command" type="HJTypes::Holding Register Address" />
+    </struct>
+
+    <struct name="Electric Propulsion Line Binding 2" reflection="true">
+        <field name="Global Index" type="HJTypes::External Electrical System Function Index" />
+        <field name="Module State" type="HJTypes::Holding Register Address" />
+        <field name="Propulsion Mode" type="HJTypes::Holding Register Address" />
+        <field name="Allowed Propulsion Modes" type="HJTypes::Holding Register Address" />
+        <field name="Vessel Requirements" type="HJTypes::Holding Register Address" />
+        <field name="Propulsion State" type="HJTypes::Holding Register Address" />
+        <field name="Remote Control Status" type="HJTypes::Holding Register Address" />
+        <field name="RCS Propulsion Ready" type="HJTypes::Holding Register Address" />
+        <field name="RCS Propulsion Running" type="HJTypes::Holding Register Address" />
+        <field name="RCS Is In Control" type="HJTypes::Holding Register Address" />
+        <field name="RCS Reference Out" type="HJTypes::Holding Register Address" />
+        <field name="RCS Reference In" type="HJTypes::Holding Register Address" />
+        <field name="RCS Control Station Status" type="HJTypes::Holding Register Address" />
+        <field name="RCS Control Station Notification" type="HJTypes::Holding Register Address" />
+        <field name="Power Feedback" type="HJTypes::Holding Register Address" />
+        <field name="Torque Feedback" type="HJTypes::Holding Register Address" />
+        <field name="RPM Feedback" type="HJTypes::Holding Register Address" />
+        <field name="Drive Reference" type="HJTypes::Holding Register Address" />
+        <field name="Torque Percent" type="HJTypes::Holding Register Address" />
+        <field name="Motor Fault" type="HJTypes::Holding Register Address" />
+        <field name="Motor Warning" type="HJTypes::Holding Register Address" />
+        <field name="Notification" type="HJTypes::Holding Register Address" />
+        <field name="Module Manual Status" type="HJTypes::Holding Register Address" />
+        <field name="Propulsion Module State" type="HJTypes::Holding Register Address" />
+        <field name="Remote Control Request" type="HJTypes::Holding Register Address" />
+        <field name="RCS Request Control" type="HJTypes::Holding Register Address" />
+        <field name="Propulsion Mode Command" type="HJTypes::Holding Register Address" />
+        <field name="RCS Start" type="HJTypes::Holding Register Address" />
+        <field name="RCS Stop" type="HJTypes::Holding Register Address" />
+        <field name="Power Reference" type="HJTypes::Holding Register Address" />
+        <field name="Torque Reference" type="HJTypes::Holding Register Address" />
+        <field name="RPM Reference" type="HJTypes::Holding Register Address" />
+        <field name="Live Counter" type="HJTypes::Holding Register Address" />
+        <field name="Module Reset Command" type="HJTypes::Holding Register Address" />
+        <field name="Module Manual Command" type="HJTypes::Holding Register Address" />
+    </struct>
+
+    <struct name="Electric Machine Binding" reflection="true">
+        <field name="Global Index" type="HJTypes::External Electrical System Function Index" />
+        <field name="D-End Bearing Temperature" type="HJTypes::Holding Register Address" />
+        <field name="N-End Bearing Temperature" type="HJTypes::Holding Register Address" />
+        <field name="Winding Temperature" type="HJTypes::Holding Register Address" />
+        <field name="U Winding Temperature" type="HJTypes::Holding Register Address" />
+        <field name="V Winding Temperature" type="HJTypes::Holding Register Address" />
+        <field name="W Winding Temperature" type="HJTypes::Holding Register Address" />
+    </struct>
+
+    <struct name="Energy Storage System Binding" reflection="true">
+        <field name="Global Index" type="HJTypes::External Electrical System Function Index" />
+    </struct>
+
+    <struct name="V1 Battery String Group Layout Binding" reflection="true">
+        <field name="Module State Offset" type="HJTypes::Holding Register Address" />
+        <field name="Warnings Offset" type="HJTypes::Holding Register Address" />
+        <field name="Faults Offset" type="HJTypes::Holding Register Address" />
+        <field name="Power Offset" type="HJTypes::Holding Register Address" />
+        <field name="Voltage Offset" type="HJTypes::Holding Register Address" />
+        <field name="Coil-Pack Temperature Offset" type="HJTypes::Holding Register Address" />
+        <field name="Connected String Count Offset" type="HJTypes::Holding Register Address" />
+        <field name="State Of Charge Offset" type="HJTypes::Holding Register Address" />
+    </struct>
+
+    <struct name="V2 Battery String Group Layout Binding" reflection="true">
+        <field name="Status Offset" type="HJTypes::Holding Register Address" />
+        <field name="Module State Offset" type="HJTypes::Holding Register Address" />
+        <field name="Module Manual Status Offset" type="HJTypes::Holding Register Address" />
+        <field name="Warnings Offset" type="HJTypes::Holding Register Address" />
+        <field name="Faults Offset" type="HJTypes::Holding Register Address" />
+        <field name="Power Offset" type="HJTypes::Holding Register Address" />
+        <field name="Voltage Offset" type="HJTypes::Holding Register Address" />
+        <field name="Battery Bus Voltage Offset" type="HJTypes::Holding Register Address" />
+        <field name="Inductor U Temperature Offset" type="HJTypes::Holding Register Address" />
+        <field name="Inductor V Temperature Offset" type="HJTypes::Holding Register Address" />
+        <field name="Inductor W Temperature Offset" type="HJTypes::Holding Register Address" />
+        <field name="Connected String Count Offset" type="HJTypes::Holding Register Address" />
+        <field name="State Of Charge Offset" type="HJTypes::Holding Register Address" />
+        <field name="Estimated Remaining Battery Time Offset" type="HJTypes::Holding Register Address" />
+    </struct>
+
+    <struct name="Battery String Group Binding" reflection="true">
+        <field name="Global Index" type="HJTypes::External Electrical System Function Index" />
+        <field name="Base Address" type="HJTypes::Holding Register Address" />
+        <field name="Reset Command" type="HJTypes::Holding Register Address" />
+    </struct>
+
+    <struct name="Battery String Group Binding 2" reflection="true">
+        <field name="Global Index" type="HJTypes::External Electrical System Function Index" />
+        <field name="Base Address" type="HJTypes::Holding Register Address" />
+        <field name="Module Reset Command" type="HJTypes::Holding Register Address" />
+        <field name="Module Manual Command" type="HJTypes::Holding Register Address" />
+    </struct>
+
+    <struct name="V1 DC-DC Converter Layout Binding" reflection="true">
+        <field name="Status Offset" type="HJTypes::Holding Register Address" />
+        <field name="Faults Offset" type="HJTypes::Holding Register Address" />
+        <field name="Highest Temperature Offset" type="HJTypes::Holding Register Address" />
+    </struct>
+
+    <!-- Definitions came from \\hamsvrg1\Drawings_PDF\EHX\Projects\F2569\EHX-F2569-EPS-02_a 604293.F2569.102 SW Signal Interface.xlsx -->
+    <struct name="V2 DC-DC Converter Layout Binding" reflection="true">
+        <field name="Status Offset" type="HJTypes::Holding Register Address" />
+        <field name="State Offset" type="HJTypes::Holding Register Address" />
+        <field name="Warnings Offset" type="HJTypes::Holding Register Address" />
+        <field name="Faults Offset" type="HJTypes::Holding Register Address" />
+        <field name="Junction Temperature Offset" type="HJTypes::Holding Register Address" />
+        <field name="Base Plate Temperature Offset" type="HJTypes::Holding Register Address" />
+    </struct>
+
+    <!-- DC-DC Converter Binding - this is generic across V1 and V2-->
+    <struct name="DC-DC Converter Binding" reflection="true">
+        <field name="Global Index" type="HJTypes::External Electrical System Function Index" />
+        <field name="Base Address" type="HJTypes::Holding Register Address" />
+    </struct>
+
+    <struct name="Genset Binding" reflection="true">
+        <field name="Global Index" type="HJTypes::External Electrical System Function Index" />
+        <field name="Power Feedback" type="HJTypes::Holding Register Address" />
+        <field name="Module Manual Status" type="HJTypes::Holding Register Address" />
+        <field name="Module State" type="HJTypes::Holding Register Address" />
+        <field name="Torque" type="HJTypes::Holding Register Address" />
+        <field name="Torque Percent" type="HJTypes::Holding Register Address" />
+        <field name="Engine Status" type="HJTypes::Holding Register Address" />
+        <field name="Engine Faults" type="HJTypes::Holding Register Address" />
+        <field name="Engine Warnings" type="HJTypes::Holding Register Address" />
+        <field name="Engine Speed" type="HJTypes::Holding Register Address" />
+        <field name="Generator Faults" type="HJTypes::Holding Register Address" />
+        <field name="Generator Warnings" type="HJTypes::Holding Register Address" />
+        <field name="Reset Command" type="HJTypes::Holding Register Address" />
+    </struct>
+
+    <struct name="Genset Binding 2" reflection="true">
+        <field name="Global Index" type="HJTypes::External Electrical System Function Index" />
+        <field name="Power Feedback" type="HJTypes::Holding Register Address" />
+        <field name="Module Manual Status" type="HJTypes::Holding Register Address" />
+        <field name="Module State" type="HJTypes::Holding Register Address" />
+        <field name="Torque" type="HJTypes::Holding Register Address" />
+        <field name="Torque Percent" type="HJTypes::Holding Register Address" />
+        <field name="Engine Status" type="HJTypes::Holding Register Address" />
+        <field name="Engine Faults" type="HJTypes::Holding Register Address" />
+        <field name="Engine Warnings" type="HJTypes::Holding Register Address" />
+        <field name="Engine Speed" type="HJTypes::Holding Register Address" />
+        <field name="Generator Faults" type="HJTypes::Holding Register Address" />
+        <field name="Generator Warnings" type="HJTypes::Holding Register Address" />
+        <field name="Module Reset Command" type="HJTypes::Holding Register Address" />
+        <field name="Module Manual Command" type="HJTypes::Holding Register Address" />
+    </struct>
+
+    <struct name="DC-Link Monitor Binding" reflection="true">
+        <field name="Global Index" type="HJTypes::External Electrical System Function Index" />
+        <field name="Voltage" type="HJTypes::Holding Register Address" />
+        <field name="Status" type="HJTypes::Holding Register Address" />
+        <field name="Warnings" type="HJTypes::Holding Register Address" />
+    </struct>
+
+    <!-- Used in Package 25 Waiaruhe, but superseded by "System Controller Binding 2" for newer systems.
+         This needs to remain in place for Package 25 support - do not modify! -->
+    <struct name="System Controller Binding" reflection="true">
+        <field name="Global Index" type="HJTypes::External Electrical System Function Index" />
+        <field name="SOCHighLimit" type="HJTypes::Holding Register Address" />
+        <field name="SOCLowLimit" type="HJTypes::Holding Register Address" />
+        <field name="SOCLowLowLimit" type="HJTypes::Holding Register Address" />
+        <field name="BatteryConnectionMode" type="HJTypes::Holding Register Address" />
+        <field name="Current Vessel Mode" type="HJTypes::Holding Register Address" />
+        <field name="Vessel Mode Change Not Completed" type="HJTypes::Holding Register Address" />
+        <field name="ManualEnableStatus" type="HJTypes::Holding Register Address" />
+        <field name="ManualDisableStatus" type="HJTypes::Holding Register Address" />
+        <field name="ModuleManualEnableRequest" type="HJTypes::Holding Register Address" />
+        <field name="ModuleManualDisableRequest" type="HJTypes::Holding Register Address" />
+        <field name="Allowed Vessel Modes" type="HJTypes::Holding Register Address" />
+        <field name="Fallback Mode" type="HJTypes::Holding Register Address" />
+        <field name="Vessel Status Word1" type="HJTypes::Holding Register Address" />
+        <field name="SOCHighLimitCommand" type="HJTypes::Holding Register Address" />
+        <field name="SOCLowLimitCommand" type="HJTypes::Holding Register Address" />
+        <field name="SOCLowLowLimitCommand" type="HJTypes::Holding Register Address" />
+        <field name="BatteryConnectionModeCommand" type="HJTypes::Holding Register Address" />
+        <field name="IASLiveCounter" type="HJTypes::Holding Register Address" />
+        <field name="SeriesModeCommand" type="HJTypes::Holding Register Address" />
+        <field name="Genset Power Limit For Constant Load Mode" type="HJTypes::Holding Register Address" />
+        <field name="AlarmStatusWord" type="HJTypes::Holding Register Address" />
+        <field name="FuseStatus" type="HJTypes::Holding Register Address" />
+        <field name="ACIsolatorStatus" type="HJTypes::Holding Register Address" />
+        <field name="VesselWarnings" type="HJTypes::Holding Register Address" />
+        <field name="FuseWarnings" type="HJTypes::Holding Register Address" />
+        <field name="IASStatusWord" type="HJTypes::Holding Register Address" />
+        <field name="VesselResetFaultsRequest" type="HJTypes::Holding Register Address" />
+        <field name="ShoreModeRequest" type="HJTypes::Holding Register Address" />
+        <field name="ShoreModeStatus" type="HJTypes::Holding Register Address" />
+        <field name="StoreBMSCurrentLimitCharge" type="HJTypes::Holding Register Address" />
+        <field name="StoreDCCurrentLimitBuck" type="HJTypes::Holding Register Address" />
+    </struct>
+
+    <!-- System Controller Binding 2 added in 2022-EHXGlassBridge post-Waiaruhe with extra fields -->
+    <struct name="System Controller Binding 2" reflection="true">
+        <field name="Global Index" type="HJTypes::External Electrical System Function Index" />
+        <field name="SOC High Limit" type="HJTypes::Holding Register Address" />
+        <field name="SOC Low Limit" type="HJTypes::Holding Register Address" />
+        <field name="SOC Low Low Limit" type="HJTypes::Holding Register Address" />
+        <field name="Battery Connection Mode" type="HJTypes::Holding Register Address" />
+        <field name="Current Vessel Mode" type="HJTypes::Holding Register Address" />
+        <field name="Vessel Mode Change Not Completed" type="HJTypes::Holding Register Address" />
+        <field name="Manual Enable Status" type="HJTypes::Holding Register Address" />
+        <field name="Manual Disable Status" type="HJTypes::Holding Register Address" />
+        <field name="Module Manual Enable Request" type="HJTypes::Holding Register Address" />
+        <field name="Module Manual Disable Request" type="HJTypes::Holding Register Address" />
+        <field name="Allowed Vessel Modes" type="HJTypes::Holding Register Address" />
+        <field name="Fallback Mode" type="HJTypes::Holding Register Address" />
+        <field name="Vessel Status Word 1" type="HJTypes::Holding Register Address" />
+        <field name="SOC High Limit Command" type="HJTypes::Holding Register Address" />
+        <field name="SOC Low Limit Command" type="HJTypes::Holding Register Address" />
+        <field name="SOC Low Low Limit Command" type="HJTypes::Holding Register Address" />
+        <field name="Battery Connection Mode Command" type="HJTypes::Holding Register Address" />
+        <field name="IAS Live Counter" type="HJTypes::Holding Register Address" />
+        <field name="Series Mode Command" type="HJTypes::Holding Register Address" />
+        <field name="Genset Power Limit For Constant Load Mode" type="HJTypes::Holding Register Address" />
+        <field name="Alarm Status Word" type="HJTypes::Holding Register Address" />
+        <field name="Fuse Status" type="HJTypes::Holding Register Address" />
+        <field name="AC Isolator Status" type="HJTypes::Holding Register Address" />
+        <field name="Vessel Warnings" type="HJTypes::Holding Register Address" />
+        <field name="Fuse Warnings" type="HJTypes::Holding Register Address" />
+        <field name="IAS Status Word" type="HJTypes::Holding Register Address" />
+        <field name="Vessel Reset Faults Request" type="HJTypes::Holding Register Address" />
+        <field name="Shore Mode Request" type="HJTypes::Holding Register Address" />
+        <field name="Shore Mode Status" type="HJTypes::Holding Register Address" />
+        <field name="Store BMS Current Limit Charge" type="HJTypes::Holding Register Address" />
+        <field name="Store DC Current Limit Buck" type="HJTypes::Holding Register Address" />
+        <field name="Vessel Mode Feedback" type="HJTypes::Holding Register Address" />
+        <field name="Mode Reset" type="HJTypes::Holding Register Address" />
+        <field name="Mode Reset Feedback" type="HJTypes::Holding Register Address" />
+        <field name="Minimum Number Of Gensets Command" type="HJTypes::Holding Register Address" />
+        <field name="Total ESS Charge Power Limit" type="HJTypes::Holding Register Address" />
+    </struct>
+
+    <struct name="AC House Load Binding" reflection="true">
+        <field name="Global Index" type="HJTypes::External Electrical System Function Index" />
+        <field name="Module State" type="HJTypes::Holding Register Address" />
+        <field name="Module Manual Status" type="HJTypes::Holding Register Address" />
+        <field name="Transformer Warnings" type="HJTypes::Holding Register Address" />
+        <field name="Transformer Faults" type="HJTypes::Holding Register Address" />
+        <field name="Frequency" type="HJTypes::Holding Register Address" />
+        <field name="AC Voltage" type="HJTypes::Holding Register Address" />
+        <field name="DC Voltage" type="HJTypes::Holding Register Address" />
+        <field name="Current" type="HJTypes::Holding Register Address" />
+        <field name="Power" type="HJTypes::Holding Register Address" />
+        <field name="Transformer U Winding Temperature" type="HJTypes::Holding Register Address" />
+        <field name="Transformer V Winding Temperature" type="HJTypes::Holding Register Address" />
+        <field name="Transformer W Winding Temperature" type="HJTypes::Holding Register Address" />
+        <field name="Filter Temperature" type="HJTypes::Holding Register Address" />
+        <field name="Reset Command" type="HJTypes::Holding Register Address" />
+    </struct>
+
+    <struct name="AC House Load Binding 2" reflection="true">
+        <field name="Global Index" type="HJTypes::External Electrical System Function Index" />
+        <field name="Module State" type="HJTypes::Holding Register Address" />
+        <field name="Module Manual Status" type="HJTypes::Holding Register Address" />
+        <field name="Transformer Warnings" type="HJTypes::Holding Register Address" />
+        <field name="Transformer Faults" type="HJTypes::Holding Register Address" />
+        <field name="Frequency" type="HJTypes::Holding Register Address" />
+        <field name="AC Voltage" type="HJTypes::Holding Register Address" />
+        <field name="DC Voltage" type="HJTypes::Holding Register Address" />
+        <field name="Current" type="HJTypes::Holding Register Address" />
+        <field name="Power" type="HJTypes::Holding Register Address" />
+        <field name="Transformer U Winding Temperature" type="HJTypes::Holding Register Address" />
+        <field name="Transformer V Winding Temperature" type="HJTypes::Holding Register Address" />
+        <field name="Transformer W Winding Temperature" type="HJTypes::Holding Register Address" />
+        <field name="Filter Temperature" type="HJTypes::Holding Register Address" />
+        <field name="Module Reset Command" type="HJTypes::Holding Register Address" />
+        <field name="Module Manual Command" type="HJTypes::Holding Register Address" />
+    </struct>
+</dictionary>

@@ -1,0 +1,26 @@
+﻿<local:BaseGraphControl  xmlns:local="clr-namespace:HamJet.MVVM.ViewResources.CustomControls"
+                         x:Class="HamJet.MVVM.ViewResources.CustomControls.CartesianGraphControl"
+                         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                         xmlns:zed="clr-namespace:ZedGraph;assembly=ZedGraph"
+                         mc:Ignorable="d"
+                         >
+    <local:BaseGraphControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/HamJet.MVVM.v1;component/Source/ViewResources/Converters/Converters.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </local:BaseGraphControl.Resources>
+
+    <Grid x:Name="LayoutRoot" Visibility="{Binding Path=Graph.IsVisible, Converter={StaticResource BoolToVisibilityConverter}}">
+        <WindowsFormsHost>
+            <zed:ZedGraphControl x:Name="ZGraphControl"
+                                 BorderStyle="None"
+                                 />
+        </WindowsFormsHost>
+    </Grid>
+</local:BaseGraphControl>
+

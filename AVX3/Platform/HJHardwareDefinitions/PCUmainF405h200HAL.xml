@@ -1,0 +1,353 @@
+<?xml version='1.0' encoding='utf-8'?>
+<HAL unit="PCU" micro="main">
+
+    <uPClock mode="ExternalOsc" clk="24000000" sysclk="144000000">
+        <clock name="hclk" freq="144000000"/>
+        <clock name="pclk1" freq="36000000"/>
+        <clock name="pclk2" freq="72000000"/>
+        <clock name="adcclk" freq="36000000"/>
+    </uPClock>
+
+    <uP internaladcvref="3.3" >
+        <timer port="TIM2"/>
+    </uP>
+
+    <AAC type="AD575x" name="T_P_OUT" port="T_P" select="T_P_OUT_SYNC" address="0">
+        <channel scope="Public" name="T_P_xOUT_DRIVE" id="0" mode="0to5V" initial="Inactive"/>
+    </AAC>
+
+    <AAC type="AD575x" name="T_S_OUT" port="T_S" select="T_S_OUT_SYNC" address="0">
+        <channel scope="Public" name="T_S_xOUT_DRIVE" id="0" mode="0to5V" initial="Inactive"/>
+    </AAC>
+
+    <ADC port="ADC1" sampletime="13667" description="Sampling time: 36 MHz, 492 cycles: 492/36000000 = 0.000013667">
+        <channel name="MON_3V3_T_C" id="15" simdefault="32768"/>
+        <channel name="MON_5V" id="12" simdefault="49648"/>
+        <channel name="1_VTS" id="16" simdefault="15093"/><!-- ~25°C for STM32F4 -->
+        <channel name="1_VREFINT" id="17" simdefault="32768"/>
+    </ADC>
+    <ADC port="G" name="GBMonitorDrive" type="ISL28023" select="Drive">
+        <channel name="GB_DRIVE_VBUS" simdefault="12000" id="0"/>
+        <channel name="GB_DRIVE_VSENSE" simdefault="4400" id="1"/>
+        <channel name="GB_DRIVE_VBUS_3V8_GI" simdefault="1900" id="2"/>
+        <channel name="GB_DRIVE_TEMP" simdefault="234" id="4"/>
+    </ADC>
+    <ADC port="G" name="GBMonitorNeutral" type="ISL28023" select="Neutral">
+        <channel name="GB_NEUTRAL_VBUS" simdefault="12000" id="0"/>
+        <channel name="GB_NEUTRAL_VSENSE" simdefault="4400" id="1"/>
+        <channel name="GB_NEUTRAL_VBUS_3V8_GI" simdefault="1900" id="2"/>
+        <channel name="GB_NEUTRAL_TEMP" simdefault="234" id="4"/>
+    </ADC>
+    <ADC port="G" name="GBMonitorBackflush" type="ISL28023" select="Backflush">
+        <channel name="GB_BACKFLUSH_VBUS" simdefault="12000" id="0"/>
+        <channel name="GB_BACKFLUSH_VSENSE" simdefault="4400" id="1"/>
+        <channel name="GB_BACKFLUSH_VBUS_3V8_GI" simdefault="1900" id="2"/>
+        <channel name="GB_BACKFLUSH_TEMP" simdefault="234" id="4"/>
+    </ADC>
+    <!-- NOTE: On the Schematic, the select for this is called "GBPower", but we call it "Power" for
+         consistency with the PCU v1 -->
+    <ADC port="G" name="GBMonitorPower" type="ISL28023" select="Power">
+        <channel name="GB_POWER_VBUS_24V_G_INT" simdefault="24000" id="0"/>
+        <channel name="GB_POWER_VSENSE_24V_G_INT" simdefault="4400" id="1"/>
+        <channel name="GB_POWER_VBUS_24V_G_E" simdefault="1165" id="2"/>
+        <channel name="GB_POWER_TEMP" simdefault="234" id="4"/>
+    </ADC>
+    <ADC port="G" name="GBMonitorControl" type="ADS1015" select="PwrMonG" sampletime="303030" fullscalevoltage="4.096">
+        <channel name="MON_5V_G" id="0" simdefault="39999"/>
+        <channel name="MON_3V3_G" id="2" simdefault="26399"/>
+    </ADC>
+
+    <ADC port="PWR" name="JetBusAMonitor" type="ISL28023" select="JetBusA">
+        <channel name="JET_BUS_A_VBUS_48V_J2" simdefault="48000" id="0"/>
+        <channel name="JET_BUS_A_VSENSE_48V_J3" simdefault="4400" id="1"/>
+        <channel name="JET_BUS_A_VBUS_24V_S" simdefault="1143" id="2"/>
+        <channel name="JET_BUS_A_VSENSE_5V_J" simdefault="49504" id="3"/>
+        <channel name="JET_BUS_A_TEMP" simdefault="234" id="4"/>
+    </ADC>
+    <ADC port="PWR" name="JetBusBMonitor" type="ISL28023" select="JetBusB">
+        <channel name="JET_BUS_B_VBUS_48V_J2" simdefault="48000" id="0"/>
+        <channel name="JET_BUS_B_VSENSE_48V_J3" simdefault="4400" id="1"/>
+        <channel name="JET_BUS_B_VBUS_24V_S" simdefault="1143" id="2"/>
+        <channel name="JET_BUS_B_VSENSE_5V_J" simdefault="49504" id="3"/>
+        <channel name="JET_BUS_B_TEMP" simdefault="234" id="4"/>
+    </ADC>
+    <ADC port="PWR" name="VesselBusMonitor" type="ISL28023" select="VesselBus">
+        <channel name="VESSEL_BUS_VBUS_48V_V2" simdefault="48000" id="0"/>
+        <channel name="VESSEL_BUS_VSENSE_48V_V3" simdefault="4400" id="1"/>
+        <channel name="VESSEL_BUS_VBUS_24V_S" simdefault="1143" id="2"/>
+        <channel name="VESSEL_BUS_TEMP" simdefault="234" id="4"/>
+    </ADC>
+    <ADC port="PWR" name="PwrInAMonitor" type="ISL28023" select="PwrInA">
+        <channel name="PWR_IN_A_VBUS_24V_S2" simdefault="24000" id="0"/>
+        <channel name="PWR_IN_A_VSENSE_24V_S3" simdefault="600" id="1"/>
+        <channel name="PWR_IN_A_VBUS_24V_S4" simdefault="562" id="2"/>
+        <channel name="PWR_IN_A_VSENSE_3V8_PWR" simdefault="37623" id="3"/>
+        <channel name="PWR_IN_A_TEMP" simdefault="234" id="4"/>
+        <alert id="2" sense="Inverted" mode="PushPull" type="UnderVoltage" uvpassthrough="True"/>
+        <alertthreshold vbusrange="24" undervthresholdpercent="75" undervoltagefiltertime="8"/>
+    </ADC>
+    <ADC port="PWR" name="PwrInBMonitor" type="ISL28023" select="PwrInB">
+        <channel name="PWR_IN_B_VBUS_24V_S2" simdefault="24000" id="0"/>
+        <channel name="PWR_IN_B_VSENSE_24V_S3" simdefault="600" id="1"/>
+        <channel name="PWR_IN_B_VBUS_24V_S4" simdefault="562" id="2"/>
+        <channel name="PWR_IN_B_VSENSE_3V8_PWR" simdefault="37623" id="3"/>
+        <channel name="PWR_IN_B_TEMP" simdefault="234" id="4"/>
+        <alert id="2" sense="Inverted" mode="PushPull" type="UnderVoltage" uvpassthrough="True"/>
+        <alertthreshold vbusrange="24" undervthresholdpercent="75" undervoltagefiltertime="8"/>
+    </ADC>
+    <ADC port="PWR" name="MicroPowerMonitor" type="ADS1015" select="PwrMon" sampletime="303030" fullscalevoltage="4.096">
+        <channel name="MON_3V3_M" id="0" simdefault="26399"/>
+        <channel name="MON_5V_M" id="1" simdefault="39999"/>
+        <channel name="MON_5V_I_B" id="2" simdefault="39999"/>
+        <channel name="MON_5V_I_A" id="3" simdefault="39999"/>
+    </ADC>
+
+    <ADC port="T_P" name="T_P_ADC" type="AD7327" select="T_P_ADC_CS" fullscalevoltage="10.0">
+        <channel name="T_P_MON_REF" id="0" simdefault="13421"/>
+        <channel name="T_P_MON_OUT_L" id="1" simdefault="0"/>
+        <channel name="T_P_MON_3V4" id="2" simdefault="11140"/>
+        <channel name="T_P_MON_BREF" id="3" simdefault="0"/>
+        <channel name="T_P_MON_14V7" id="4" simdefault="28900"/>
+        <channel name="T_P_MON_4V5" id="5" simdefault="14745"/>
+        <channel name="T_P_MON_BIAS" id="6" simdefault="0"/>
+        <channel name="T_P_MON_OUT_H" id="7" simdefault="0"/>
+    </ADC>
+
+    <ADC port="T_S" name="T_S_ADC" type="AD7327" select="T_S_ADC_CS" fullscalevoltage="10.0">
+        <channel name="T_S_MON_REF" id="0" simdefault="13421"/>
+        <channel name="T_S_MON_OUT_L" id="1" simdefault="0"/>
+        <channel name="T_S_MON_3V4" id="2" simdefault="11140"/>
+        <channel name="T_S_MON_BREF" id="3" simdefault="0"/>
+        <channel name="T_S_MON_14V7" id="4" simdefault="28900"/>
+        <channel name="T_S_MON_4V5" id="5" simdefault="14745"/>
+        <channel name="T_S_MON_BIAS" id="6" simdefault="0"/>
+        <channel name="T_S_MON_OUT_H" id="7" simdefault="0"/>
+    </ADC>
+
+    <CAN name="PropulsionLine" port="CAN1" bitrate="250000" sendorder="Chronological" queuedepth="24" description="Schematic name BUS_JET"/>
+    <CAN name="SystemRing" port="CAN2" bitrate="250000" sendorder="Chronological" queuedepth="24" description="Schematic name BUS_SYS"/>
+
+    <Capture port="TIM4" name="Engine">
+        <channel name="ENG_RUNNING" id="2"/>
+    </Capture>
+
+    <DAC type="AD5623R" name="T_P_DAC" port="T_P" select="T_P_DAC_SYNC" reference="External">
+        <channel name="T_P_DAC1" id="0"/>
+        <channel name="T_P_DAC2" id="1"/>
+    </DAC>
+
+    <DAC type="AD5623R" name="T_S_DAC" port="T_S" select="T_S_DAC_SYNC" reference="External">
+        <channel name="T_S_DAC1" id="0"/>
+        <channel name="T_S_DAC2" id="1"/>
+    </DAC>
+
+    <ExternalInterrupt type="Internal">
+      <channel name="PWR_INT_A" id="11" port="GPIOD" edge="Falling"/>
+      <channel name="PWR_INT_B" id="12" port="GPIOD" edge="Falling"/>
+    </ExternalInterrupt>
+
+    <GPIO port="GPIOA">
+        <channel name="OVERRIDE" id="0" type="Input"/>
+        <channel name="MUX_MON" id="1" type="Input"/>
+        <channel name="MEM_HOLD" id="2" type="Output" mode="PushPull" speed="Low" sense="Inverted"/>
+        <channel name="MEM_WP" id="3" type="Output" mode="PushPull" speed="Low" sense="Inverted" initial="Active"/>
+        <channel name="MEM_CS" id="4" type="Output" mode="PushPull" speed="Low" sense="Inverted"/>
+        <channel name="MEM_SCK" id="5" type="Alternate" alternateid="5" mode="PushPull" speed="Medium"/>
+        <channel name="MEM_SDO" id="6" type="Alternate" alternateid="5"/>
+        <channel name="MEM_SDI" id="7" type="Alternate" alternateid="5" mode="PushPull" speed="Medium"/>
+        <channel name="PWR_SCL" id="8" type="Alternate" alternateid="4" mode="OpenDrain" speed="Low"/>
+        <channel name="UP_BACKUP_TX" id="9" type="Alternate" alternateid="7" mode="PushPull" speed="Low"/>
+        <channel name="UP_BACKUP_RX" id="10" type="Alternate" alternateid="7"/>
+        <channel name="BUS_JET_RX" id="11" type="Alternate" alternateid="9"/>
+        <channel name="BUS_JET_TX" id="12" type="Alternate" alternateid="9" mode="PushPull" speed="Low" />
+        <channel scope="Private" name="JTAG_TMS" id="13" type="Alternate" alternateid="0" pull="Up" mode="PushPull" speed="High"/>
+        <channel scope="Private" name="JTAG_TCK" id="14" type="Alternate" alternateid="0" pull="Down"/>
+        <channel scope="Private" name="JTAG_TDI" id="15" type="Alternate" alternateid="0" pull="Up"/>
+    </GPIO>
+    <GPIO port="GPIOB">
+        <channel name="T_S_MON_FREQ" id="0" type="Alternate" alternateid="2" />
+        <channel name="T_P_MON_FREQ" id="1" type="Alternate" alternateid="2" />
+        <!-- BOOT1 - This is grounded -->
+        <channel scope="Anonymous" id="2" type="Input"/>
+        <channel scope="Private" name="JTAG_TDO" id="3" type="Alternate" alternateid="0" pull="None" mode="PushPull" speed="High"/>
+        <channel scope="Private" name="JTAG_TRST" id="4" type="Alternate" alternateid="0" pull="Up" sense="Inverted"/>
+        <channel name="BUS_SYS_RX" id="5" type="Alternate" alternateid="9"/>
+        <channel name="BUS_SYS_TX" id="6" type="Alternate" alternateid="9" mode="PushPull" speed="Low"/>
+        <channel name="DBG_GPIO" id="7" type="Output" mode="PushPull" speed="Low"/>
+        <channel name="T_SCL" id="8" type="Alternate" alternateid="4" mode="OpenDrain" speed="Low"/>
+        <channel name="T_SDA" id="9" type="Alternate" alternateid="4" mode="OpenDrain" speed="Low"/>
+        <channel name="G_SCL" id="10" type="Alternate" alternateid="4" mode="OpenDrain" speed="Low"/>
+        <channel name="G_SDA" id="11" type="Alternate" alternateid="4" mode="OpenDrain" speed="Low"/>
+        <channel name="T_P_BIAS_SYNC" id="12" type="Output" mode="PushPull" speed="Low" sense="Inverted"/>
+        <channel name="T_P_SCLK" id="13" type="Alternate" alternateid="5" mode="PushPull" speed="Low"/>
+        <channel name="T_P_MISO" id="14" type="Alternate" alternateid="5"/>
+        <channel name="T_P_MOSI" id="15" type="Alternate" alternateid="5" mode="PushPull" speed="Low"/>
+    </GPIO>
+    <GPIO port="GPIOC">
+        <channel name="BUS_PWR_FLT" id="0" type="Input" sense="Inverted" />
+        <channel name="BUS_PWR_EN" id="1" type="Output" mode="PushPull" speed="Low" initial="Active" />
+        <channel name="MON_5V" id="2" type="Analog"/>
+        <channel scope="Anonymous" id="3" type="Input" pull="Up" />
+        <channel scope="Anonymous" id="4" type="Input" pull="Up" />
+        <channel name="MON_3V3_T_C" id="5" type="Analog" />
+        <channel name="UP_LOCAL_TX" id="6" type="Alternate" alternateid="8" mode="PushPull" speed="Low"/>
+        <channel name="UP_LOCAL_RX" id="7" type="Alternate" alternateid="8"/>
+        <channel name="PWR_EN" id="8" type="Output" mode="PushPull" speed="Low"/>
+        <channel name="PWR_SDA" id="9" type="Alternate" alternateid="4" mode="OpenDrain" speed="Low"/>
+        <channel name="T_S_SCLK" id="10" type="Alternate" alternateid="6" mode="PushPull" speed="Low"/>
+        <channel name="T_S_MISO" id="11" type="Alternate" alternateid="6"/>
+        <channel name="T_S_MOSI" id="12" type="Alternate" alternateid="6" mode="PushPull" speed="Low"/>
+        <channel name="BNOTA" id="13" type="Input"/>
+        <channel name="LED_GRN" id="14" type="Output" mode="PushPull" speed="Low" sense="Inverted"/>
+        <channel name="LED_RED" id="15" type="Output" mode="OpenDrain" speed="Low" initial="Active"/>
+    </GPIO>
+    <GPIO port="GPIOD">
+        <channel name="T_P_PWR_EN" id="0" type="Output" mode="PushPull" speed="Low" sense="Inverted" initial="Active"/>
+        <channel name="T_S_PWR_EN" id="1" type="Output" mode="PushPull" speed="Low" sense="Inverted" initial="Active"/>
+        <channel name="T_S_BIAS_SYNC" id="2" type="Output" mode="PushPull" speed="Low" sense="Inverted"/>
+        <channel name="T_S_OUT_SYNC" id="3" type="Output" mode="PushPull" speed="Low" sense="Inverted"/>
+        <channel name="T_S_DAC_SYNC" id="4" type="Output" mode="PushPull" speed="Low" sense="Inverted"/>
+        <channel name="DBG_TX" id="5" type="Alternate" alternateid="7" mode="PushPull" speed="Low"/>
+        <channel name="DBG_RX" id="6" type="Alternate" alternateid="7"/>
+        <channel name="MUX_IS_REQD" id="7" type="Input"/>
+        <channel name="UP_MAIN_TX" id="8" type="Alternate" alternateid="7" mode="PushPull" speed="Low"/>
+        <channel name="UP_MAIN_RX" id="9" type="Alternate" alternateid="7"/>
+        <channel scope="Anonymous" id="10" type="Input" pull="Up"/>
+        <channel name="PWR_INT_A" id="11" type="Input" sense="Inverted"/>
+        <channel name="PWR_INT_B" id="12" type="Input" sense="Inverted"/>
+        <channel name="ENG_RUNNING" id="13" type="Alternate" alternateid="2"/>
+        <!-- SYS_PWR_ON set to open drain to ensure compatability with EP1 (A0) boards where PD15 was an input
+             (with the input being driven by pull-up + opto) - so having this as OpenDrain means we won't blow
+             the output should this end up on EP1 boards
+             PENDING: set back to mode="PushPull", (with no pull=) once EP1 boards are all dead?! -->
+        <channel name="SYS_PWR_ON" id="14" type="Output" mode="OpenDrain" pull="Up" speed="Low" sense="Inverted"/>
+        <channel name="MUX_REQ" id="15" type="Output" mode="PushPull" speed="Low" initial="Inactive" />
+    </GPIO>
+    <GPIO port="GPIOE">
+        <channel name="T_S_OUT_EN" id="0" type="Output" mode="PushPull" speed="Low" initial="Inactive"/>
+        <channel name="T_S_BIAS_RST" id="1" type="Output" mode="PushPull" speed="Low" sense="Inverted"/>
+        <channel name="T_S_IDLE_SW" id="2" type="Output" mode="PushPull" speed="Low" sense="Inverted"/>
+        <channel name="T_S_ALT_EN" id="3" type="Output" mode="PushPull" speed="Low" initial="Inactive"/>
+        <channel name="T_S_ADC_CS" id="4" type="Output" mode="PushPull" speed="Low" sense="Inverted"/>
+        <channel name="T_S_DAC_SW" id="5" type="Alternate" alternateid="3" mode="PushPull" speed="Low"/>
+        <channel name="T_S_OPEN_D" id="6" type="Alternate" alternateid="3" mode="PushPull" speed="Low"/>
+        <channel name="T_P_BIAS_RST" id="7" type="Output" mode="PushPull" speed="Low" sense="Inverted"/>
+        <channel name="T_P_ALT_EN" id="8" type="Output" mode="PushPull" speed="Low" initial="Inactive"/>
+        <channel name="T_P_DAC_SW" id="9" type="Alternate" alternateid="1" mode="PushPull" speed="Low"/>
+        <channel name="T_P_IDLE_SW" id="10" type="Output" mode="PushPull" speed="Low" sense="Inverted"/>
+        <channel name="T_P_OUT_EN" id="11" type="Output" mode="PushPull" speed="Low"/>
+        <channel name="T_P_ADC_CS" id="12" type="Output" mode="PushPull" speed="Low" sense="Inverted"/>
+        <channel name="T_P_DAC_SYNC" id="13" type="Output" mode="PushPull" speed="Low" sense="Inverted"/>
+        <channel name="T_P_OPEN_D" id="14" type="Alternate" alternateid="1" mode="PushPull" speed="Low"/>
+        <channel name="T_P_OUT_SYNC" id="15" type="Output" mode="PushPull" speed="Low" sense="Inverted"/>
+    </GPIO>
+    <GPIO name="GPIOGB" type="PCA9655E" port="G" select="IO" >
+        <channel name="GB_NEUT" id="0" type="Output" initial="Active"/>
+        <channel name="GB_DRV" id="1" type="Output" sense="Inverted" initial="Inactive"/>
+        <channel name="GB_BACK" id="2" type="Output" sense="Inverted" initial="Inactive"/>
+        <channel scope="Anonymous" id="3" type="Input" pull="Up"/>
+        <channel name="RELAY1_ISON" id="4" type="Input" pull="Up" sense="Inverted"/>
+        <channel name="RELAY2_ISON" id="5" type="Input" pull="Up" sense="Inverted"/>
+        <channel name="RELAY1_ON" id="6" type="Output" sense="Inverted"/>
+        <channel name="RELAY2_ON" id="7" type="Output" sense="Inverted"/>
+        <channel name="GB_BACK_FB" id="8" type="Input" pull="Up"/>
+        <channel name="GB_NEUT_FB" id="9" type="Input" pull="Up"/>
+        <channel name="GB_DRV_FB" id="10" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="11" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="12" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="13" type="Input" pull="Up"/>
+        <channel name="SHIFT_INHIBIT2" id="14" type="Input" pull="Up"/>
+        <channel name="SHIFT_INHIBIT1" id="15" type="Input" pull="Up"/>
+    </GPIO>
+    <GPIO name="GPIOTH" type="PCA9655E" port="T" select="ENG">
+        <channel name="TH_SELECT" id="0" type="Output" sense="Inverted"/>
+        <channel name="T_DEC_SW" id="1" type="Output" sense="Inverted"/>
+        <channel name="T_INC_SW" id="2" type="Output" sense="Inverted"/>
+        <channel scope="Anonymous" id="3" type="Input" pull="Up"/>
+        <channel name="ENG_START_EN" id="4" type="Output" sense="Inverted" />
+        <channel name="ENG_START_FB" id="5" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="6" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="7" type="Input" pull="Up"/>
+        <channel name="ENG_LOCAL" id="8" type="Input" pull="Up"/>
+        <channel name="ENG_RUN" id="9" type="Input" pull="Up"/>
+        <channel name="ENG_DISENGAGE" id="10" type="Input" pull="Up"/>
+        <channel name="ROLLOVER" id="11" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="12" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="13" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="14" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="15" type="Input" pull="Up"/>
+    </GPIO>
+    <GPIO name="GPIOPWR" type="PCA9655E" port="PWR" select="PWR">
+        <channel name="PWR_SHDN_GB" id="0" type="Output" sense="Inverted"/>
+        <channel name="PWR_SHDN_LC" id="1" type="Output" sense="Inverted"/>
+        <channel scope="Anonymous" id="2" type="Input" pull="Up"/>
+        <channel name="PWR_SW_MON" id="3" type="Input" pull="Up"/>
+        <channel name="LC_CABLE_ON" id="4" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="5" type="Input" pull="Up"/>
+        <channel name="PWR_SW_TO_B" id="6" type="Output" initial="Inactive"/>
+        <channel name="PWR_SW_OVRD" id="7" type="Output" initial="Inactive"/>
+        <channel name="KEY_SW_ON" id="8" type="Input" pull="Up" sense="Inverted" simdefault="Hi"/>
+        <channel name="LC_PWR_OVRD" id="9" type="Input" pull="Up" sense="Inverted" simdefault="Hi"/>
+        <channel name="PWR_SHDN_B" id="10" type="Output" sense="Inverted"/>
+        <channel name="PWR_SHDN_A" id="11" type="Output" sense="Inverted"/>
+        <channel scope="Anonymous" id="12" type="Input" pull="Up"/>
+        <channel name="PWR_SHDN_VSL" id="13" type="Output" sense="Inverted"/>
+        <channel name="PWR_SHDN_JET_A" id="14" type="Output" sense="Inverted"/>
+        <channel name="PWR_SHDN_JET_B" id="15" type="Output" sense="Inverted"/>
+    </GPIO>
+
+    <I2C name="T" port="I2C1" form="Master" mode="Normal" bitrate="100000">
+        <channel name="ENG" address="0x20" addressing="7-bit"/>
+    </I2C>
+    <I2C name="G" port="I2C2" form="Master" mode="SMBus" bitrate="100000">
+        <channel name="IO" address="0x20" addressing="7-bit"/>
+        <channel name="Drive" address="0x41" addressing="7-bit"/>
+        <channel name="Neutral" address="0x44" addressing="7-bit"/>
+        <channel name="Backflush" address="0x50" addressing="7-bit"/>
+        <channel name="PwrMonG" address="0x48" addressing="7-bit"/>
+        <!-- this is called GBPower in the schematic but we have stuck with Power here, for compatibility with PCUv1 -->
+        <channel name="Power" address="0x55" addressing="7-bit"/>
+    </I2C>
+    <I2C name="PWR" port="I2C3" form="Master" mode="SMBus" bitrate="100000">
+        <channel name="PWR" address="0x20" addressing="7-bit"/>
+        <channel name="JetBusA" address="0x41" addressing="7-bit"/>
+        <channel name="JetBusB" address="0x44" addressing="7-bit"/>
+        <channel name="PwrMon" address="0x48" addressing="7-bit"/>
+        <channel name="VesselBus" address="0x50" addressing="7-bit"/>
+        <channel name="PwrInA" address="0x54" addressing="7-bit"/>
+        <channel name="PwrInB" address="0x55" addressing="7-bit"/>
+    </I2C>
+
+    <NV port="Mem" name="FRAM" type="MB85RSxxx" capacity="131072" select="MEM_CS" protect="MEM_WP"/>
+
+    <PWM port="TIM1" name="T_P_PWM">
+        <channel name="T_P_DAC_SW" id="1"/>
+        <channel name="T_P_OPEN_D" id="4"/>
+    </PWM>
+    <PWM port="TIM9" name="T_S_PWM">
+        <channel name="T_S_DAC_SW" id="1"/>
+        <channel name="T_S_OPEN_D" id="2"/>
+    </PWM>
+    <PulseIn port="TIM3" name="ThrottleMonitor">
+        <channel name="T_S_MON_FREQ" id="3"/>
+        <channel name="T_P_MON_FREQ" id="4"/>
+    </PulseIn>
+
+    <Potentiometer type="AD5141" name="T_P_BIAS" port="T_P" select="T_P_BIAS_SYNC" description="Primary Throttle Bias" >
+        <channel scope="Public" name="T_P_BIAS_OUT" id="0" />
+    </Potentiometer>
+
+    <Potentiometer type="AD5141" name="T_S_BIAS" port="T_S" select="T_S_BIAS_SYNC" description="Secondary Throttle Bias" >
+        <channel scope="Public" name="T_S_BIAS_OUT" id="0" />
+    </Potentiometer>
+
+    <SPI method="DMAed" name="Mem" port="SPI1" form="Master" transfermode="FullDuplex" bitrate="18000000" clockmode="0"/>
+    <SPI method="Blocking" name="T_P" port="SPI2" form="Master" transfermode="FullDuplex" bitrate="4500000" clockmode="2"/>
+    <SPI method="Blocking" name="T_S" port="SPI3" form="Master" transfermode="FullDuplex" bitrate="4500000" clockmode="2"/>
+
+    <USART name="Debug" port="USART2" mode="Asynchronous" transfermode="FullDuplex" baud="460800"/>
+    <USART name="PeerMicroLink" description="Schematic name UP_MAIN" port="USART3" type="DMAedRx" mode="Asynchronous" transfermode="FullDuplex" baud="1000000"/>
+    <USART name="BackupMicroLink" description="Schematic name UP_BACKUP" port="USART1" type="DMAedRx" mode="Asynchronous" transfermode="FullDuplex" baud="1000000"/>
+    <USART name="LocalMicroLink" description="Schematic name UP_LOCAL" port="USART6" type="DMAedRx" mode="Asynchronous" transfermode="FullDuplex" baud="1000000"/>
+
+</HAL>

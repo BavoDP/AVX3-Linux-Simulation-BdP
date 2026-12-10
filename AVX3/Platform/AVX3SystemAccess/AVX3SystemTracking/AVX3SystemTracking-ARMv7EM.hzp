@@ -1,0 +1,49 @@
+<!DOCTYPE CrossStudio_Project_File>
+<solution Name="AVX3SystemTracking-ARMv7EM" target="8" version="2">
+  <project Name="AVX3SystemTracking-ARMv7EM">
+    <configuration
+      Name="Common"
+      Platform="ARM"
+      arm_architecture="v7EM"
+      arm_core_type="Cortex-M4"
+      arm_instruction_set="Thumb"
+      arm_library_instruction_set="Thumb"
+      build_intermediate_directory="../../../Output/$(Configuration)/$(ProjectName)-RCWARMGCC"
+      build_output_directory="../../../Output/$(Configuration)"
+      c_enforce_ansi_checking="Yes"
+      c_additional_options="-Wshadow"
+      c_preprocessor_definitions="TOOLCHAIN_RCWARM_$(StudioMajorVersion)_$(StudioMinorVersion);ARCHITECTURE_ARMV7EM"
+      c_user_include_directories="./Interface;./Source;../../../Platform/BaseProtocol/Interface;../../../Platform/AVX3Protocol/Interface;../../../Platform/HJDataUtilities/Interface/;../../../Platform/HamRTime/Interface;../../../Platform/ISO11783Protocol/Interface;../../../Platform/HJDataLinkComms/Interface;../../../Platform/HJHAL/Interface;../../../Platform/HJNetworkComms/Interface;../../../Platform/AVX3Types/Interface;../../../Platform/ISO11783Types/Interface;../../../Platform/NMEA2000Comms/Interface;../../../Platform/ISO11783Comms/Interface;../../../Platform/HJTypes/Interface;../../../Platform/AVX3SystemModel/Interface;../../../Platform/SystemModelBase/Interface;../../../Platform/RowleyCTL/include;../../../Platform/RowleyCMSIS/Include/;../../../Platform/RowleySTM32CPUSupport/Include/;../../../Platform/HJProtocol/Interface;../../../Platform/NMEA0183Protocol/Interface;../../../Platform/HemisphereGNSSProtocol/Interface;../../../Platform/XCTypes/Interface;../../../Platform/NMEA0183Types/Interface;../../../Platform/HJIdentity/Interface"
+      gcc_c_language_standard="c11"
+      gcc_cplusplus_language_standard="c++20"
+      hidden="Yes"
+      project_dependencies="AVX3Protocol-ARMv7EM-Prebuild(AVX3Protocol-ARMv7EM);ISO11783Protocol-ARMv7EM-Prebuild(ISO11783Protocol-ARMv7EM);AVX3Types-ARMv7EM-Prebuild(AVX3Types-ARMv7EM)"
+      project_type="Library" />
+    <folder Name="Source Files">
+      <configuration Name="Common" filter="c;cpp;cxx;cc;h;s;asm;inc" />
+      <file file_name="Source/NodeTracker.cpp" />
+      <file file_name="Source/GroupMemberNodeTracker.cpp" />
+      <file file_name="Source/AddressBook.cpp" />
+      <file file_name="Source/BackupFaultCache.cpp" />
+      <file file_name="Source/PropulsionLineFaultCache.cpp" />
+      <file file_name="Source/RemoteFaultCache.cpp" />
+      <file file_name="Source/CombinedPropulsionLineFaultCache.cpp" />
+    </folder>
+    <folder Name="Interface">
+      <folder Name="AVX3SystemTracking">
+        <file file_name="Interface/AVX3SystemTracking/NodeTracker.h" />
+        <file file_name="Interface/AVX3SystemTracking/GroupMemberNodeTracker.h" />
+        <file file_name="Interface/AVX3SystemTracking/AddressBook.h" />
+        <file file_name="Interface/AVX3SystemTracking/BackupFaultCache.h" />
+        <file file_name="Interface/AVX3SystemTracking/FaultCache.h" />
+        <file file_name="Interface/AVX3SystemTracking/PropulsionLineFaultCache.h" />
+        <file file_name="Interface/AVX3SystemTracking/RemoteFaultCache.h" />
+        <file file_name="Interface/AVX3SystemTracking/CombinedPropulsionLineFaultCache.h" />
+      </folder>
+    </folder>
+  </project>
+  <configuration
+    Name="Project"
+    c_preprocessor_definitions="__THUMB"
+    hidden="Yes" />
+</solution>

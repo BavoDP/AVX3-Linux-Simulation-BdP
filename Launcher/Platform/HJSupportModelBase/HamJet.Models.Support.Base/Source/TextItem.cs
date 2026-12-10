@@ -1,0 +1,25 @@
+﻿using System;
+
+namespace HamJet.Models.Support
+{
+    public class TextItem : ModelItem
+    {
+        ///////////////////////////////////////////////////////////////////////
+        // Constructors
+        ///////////////////////////////////////////////////////////////////////
+        public TextItem()
+        {
+            this.Text = String.Empty;
+        }
+
+        public TextItem( string text )
+        {
+            this.Text = text;
+        }
+
+        ///////////////////////////////////////////////////////////////////////
+        // Exposed Data
+        ///////////////////////////////////////////////////////////////////////
+        public string Text { get; set; }
+    }
+}

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<diagnostics name="HRIURemoteInterface" description="Diagnostic definitions for a HRIURemoteInterface Node">
+
+    <include path="MainTask.h" />
+    <include path="CommandTask.h" />
+    <include path="HJHAL/uPDriver.h" />
+    <include path="HamRTime/Diagnostics/Trace.h" />
+    <include path="HamRTime/Memory/SystemHeap.h" />
+    <include path="HJDataLinkComms/CANFramePool.h" />
+    <include path="HJDataLinkComms/DatablockPool.h" />
+    <include path="ISO11783Comms/PDUPool.h" />
+    <include path="Generated/HWMap.h" />
+    <include path="Generated/NetworkMap.h" />
+    <include path="HJFileSystem/FileSystemManager.h" />
+    <include path="HRIUmainPowerMonitor.h" />
+    <include path="PerformanceMonitor.h"/>
+
+    <collection name="Power">
+        <item code="Power Input 48V" kind="level" type="HJTypes::Voltage" doBackgroundRetrieval="true" priority="1">
+            <location>AVX3::HRIUmainPowerMonitor::Power48VDiagnostic()</location>
+        </item>
+        <item code="Power Internal 5V" kind="level" type="HJTypes::Voltage" doBackgroundRetrieval="true" priority="1">
+            <location>AVX3::HRIUmainPowerMonitor::Power5VDiagnostic()</location>
+        </item>
+        <item code="Power Internal 3V3" kind="level" type="HJTypes::Voltage" doBackgroundRetrieval="true" priority="1">
+            <location>AVX3::HRIUmainPowerMonitor::Power3V3Diagnostic()</location>
+        </item>
+    </collection>
+
+    <collection name="Comms">
+        <collection name="System Network">
+            <content template="Network">
+                <locationPrefix>HamJet::Comms::Network::NetworkStack::NetworkPortDiagnostics(HamJet::Comms::Network::NetworkPortID::SystemNetwork).</locationPrefix>
+            </content>
+        </collection>
+        <collection name="Handheld Remote Network">
+            <content template="Network">
+                <locationPrefix>HamJet::Comms::Network::NetworkStack::NetworkPortDiagnostics(HamJet::Comms::Network::NetworkPortID::HandheldRemoteNetwork).</locationPrefix>
+            </content>
+        </collection>
+        <collection name="Cross Bus">
+            <content template="CAN Frame Buffer Port">
+                <locationPrefix>HamJet::Comms::Network::NetworkStack::CANFrameBufferPortDiagnostics(HamJet::Comms::Network::BusPortID::Cross).</locationPrefix>
+            </content>
+            <content template="Bus">
+                <locationPrefix>HamJet::Comms::Network::NetworkStack::BusPortDiagnostics(HamJet::Comms::Network::BusPortID::Cross).</locationPrefix>
+            </content>
+        </collection>
+        <collection name="Cross CAN">
+            <content template="CAN">
+                <locationPrefix>HamJet::Drivers::HAL::CANPortDiagnostics(HamJet::Drivers::HWMap::CANPort::Cross).</locationPrefix>
+            </content>
+        </collection>
+        <collection name="Handheld Remote Bus">
+            <content template="CAN Frame Buffer Port">
+                <locationPrefix>HamJet::Comms::Network::NetworkStack::CANFrameBufferPortDiagnostics(HamJet::Comms::Network::BusPortID::HandheldRemote).</locationPrefix>
+            </content>
+            <content template="Bus">
+                <locationPrefix>HamJet::Comms::Network::NetworkStack::BusPortDiagnostics(HamJet::Comms::Network::BusPortID::HandheldRemote).</locationPrefix>
+            </content>
+        </collection>
+    </collection>
+
+    <collection name="ADC Port">
+        <content template="ADC Port" codePrefix="ADC1" labelPrefix="ADC1 ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCPortDiagnostics(HamJet::Drivers::HWMap::ADCPort::ADC1).</locationPrefix>
+        </content>
+        <content template="ADC Port" codePrefix="ADC2" labelPrefix="ADC2 ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCPortDiagnostics(HamJet::Drivers::HWMap::ADCPort::ADC2).</locationPrefix>
+        </content>
+    </collection>
+
+    <collection name="ADC Channel">
+        <content template="ADC Channel" codePrefix="ADC1_VTS" labelPrefix="1_VTS ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCChannelDiagnostics(HamJet::Drivers::HWMap::ADCChannel::ADC1_VTS).</locationPrefix>
+        </content>
+        <content template="ADC Channel" codePrefix="ADC1_VREFINT" labelPrefix="1_VREFINT ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCChannelDiagnostics(HamJet::Drivers::HWMap::ADCChannel::ADC1_VREFINT).</locationPrefix>
+        </content>
+                <content template="ADC Channel" codePrefix="ADCMON_48V" labelPrefix="MON_48V ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCChannelDiagnostics(HamJet::Drivers::HWMap::ADCChannel::ADCMON_48V).</locationPrefix>
+        </content>
+        <content template="ADC Channel" codePrefix="ADCMON_5V" labelPrefix="MON_5V ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCChannelDiagnostics(HamJet::Drivers::HWMap::ADCChannel::ADCMON_5V).</locationPrefix>
+        </content>
+        <content template="ADC Channel" codePrefix="ADCMON_VOUT" labelPrefix="ADCMON_VOUT ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCChannelDiagnostics(HamJet::Drivers::HWMap::ADCChannel::ADCMON_VOUT).</locationPrefix>
+        </content>
+    </collection>
+
+
+
+</diagnostics>
