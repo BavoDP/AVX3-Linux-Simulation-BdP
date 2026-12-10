@@ -5,7 +5,7 @@
 
 // Includes
 #include <stdint.h>
-#include <windows.h>
+//#include <windows.h>
 
 #include "HJHAL/uPDriver.h"
 

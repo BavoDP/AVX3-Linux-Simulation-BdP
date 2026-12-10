@@ -6,12 +6,15 @@
 
 #include "HJConsoleApp/Configuration.h"
 
+#include "HamRTime/Diagnostics/Trace.h"
+
 #include <stdio.h>
 #include <string.h>
 
 using namespace HamJet::Characteristics::Identity;
 using namespace HamJet::Types;
 
+using namespace HamJet::RTE::Diagnostics;
 
 // Defines & Macros
 
@@ -47,6 +50,7 @@ uint8_t __environment_identity_table_end__;
 void NodeIdentity::TargetInit( HamJet::Types::HJTypes::UnitType defaultUnitType,
                                HamJet::Types::HJTypes::AppType defaultProductionAppType )
 {
+    //Trace::WriteLine("%s", "HJIdentity - Win32NodeIdentity - TargetInit");
     // This will default to '0' if "deviceid" is not specified
     // Note that Configuration::GetUInt will call new (for a std::string) so do this here and store it as a local variable.
     // Otherwise we may end up hitting the SystemHeap assert if we try to get the NodeNumber after it's locked.
@@ -117,6 +121,7 @@ void NodeIdentity::TargetInit( HamJet::Types::HJTypes::UnitType defaultUnitType,
         (uint8_t)unitMaturity,
     };
 
+   // Trace::WriteLine("%s: %s", "Win32NodeIdentity - TargetInit - appHeader", appHeader);
     // Use the compiled structures
     _penvironmentIdentityTable = &win32EnvironmentIdentityTable;
     _pappHeader = &appHeader;

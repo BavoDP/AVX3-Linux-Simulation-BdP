@@ -38,6 +38,7 @@ void NodeIdentity::Init( GUID28 defaultGUID,
                          HJTypes::UnitType defaultUnitType, /*=UnitType::Unknown*/
                          HJTypes::AppType defaultProductionAppType /*=AppType::Unknown*/ )
 {
+    //Trace::WriteLine("%s: %s", "NodeIdentity.cpp - Init - defaultGuid", defaultGUID.ToString);
     _defaultGUID = defaultGUID;
 
     // Do target specific initialisation
@@ -57,6 +58,7 @@ void NodeIdentity::Init( GUID28 defaultGUID,
     {
         if ( IsValid( _pappVersionExtendedData ) )
         {
+            //Trace::WriteLine("%s", "NodeIdentity.cpp - Init - VersionExtendedData is valid");
             _appVersion = {
                             _pappHeader->Version.Major, _pappHeader->Version.Minor, _pappVersionExtendedData->VersionBuild,
                             _pappHeader->Version.Patch, (VersionStage)_pappVersionExtendedData->VersionStage
@@ -64,6 +66,7 @@ void NodeIdentity::Init( GUID28 defaultGUID,
         }
         else
         {
+            //Trace::WriteLine("%s", "NodeIdentity.cpp - Init - VersionExtendedData is not valid");
             _appVersion = {
                             _pappHeader->Version.Major, _pappHeader->Version.Minor, _appVersion.Build,
                             _pappHeader->Version.Patch, _appVersion.Stage
@@ -195,8 +198,12 @@ ProductFamily NodeIdentity::ProductFamily()
     // So the use of a single '=' is by design - it is meant to be an assignment and not a comparison.
     if ( _appHeaderIsValid || (_appHeaderIsValid = IsValid( _pappHeader )) )
     {
+        //Trace::WriteLine("%s:", "NodeIdentity.cpp - AppHeader Is Valid");
+
         return static_cast<HJTypes::ProductFamily>( _pappHeader->ProductFamily );
     }
+    //Trace::WriteLine("%s:", "NodeIdentity.cpp - AppHeader Is NOT Valid!");
+
     return HJTypes::ProductFamily::Unknown;
 }
 
@@ -376,6 +383,7 @@ bool NodeIdentity::IsValid(const CodeBlockHeader* pheader)
 {
     if (pheader == nullptr)
     {
+        Trace::WriteLine("%s:", "NodeIdentity.cpp - IsValid - pheader == nullptr");
         return false;
     }
     // This check is here because of build configuration in Unit Tests.

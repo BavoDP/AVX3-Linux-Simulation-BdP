@@ -60,6 +60,7 @@ static void clear_signals()
 
 static void crash_signal_handler(int sig)
 {
+    HamJet::RTE::Diagnostics::Trace::WriteLine("%s", "LinuxOSAL.cpp - crash_signal_handler");
     clear_signals();
     HamJet::RTE::Diagnostics::Trace::WriteLine("Signal %s",signame(sig));
     _TRACE_ASSERT_(false);

@@ -10,14 +10,21 @@
 
 #include "HJConsoleApp/Configuration.h"
 
+#include "HamRTime/Diagnostics/Trace.h"
+
 using namespace AVX3;
 using namespace HamJet::Types;
 using namespace HamJet::Characteristics;
 
+using namespace HamJet::RTE::Diagnostics;
+
 void NodeIdentity::Init( HJTypes::GUID28 defaultGUID )
 {
+    //Trace::WriteLine("%s", "Common - Win32NodeIdentity - Init");
     // Try to determine UnitType and AppType...
+    //Trace::WriteLine("%s: %s", "Common - Win32NodeIdentity - Init - appHeader", Identity::appHeader);
     const char* defaultUnitType = AVX3Types::ToString( AVX3Types::Convert::ToUnitType( ( AVX3Types::AppType )Identity::appHeader.AppType ) );
+    //Trace::WriteLine("%s: %s", "Common - Win32NodeIdentity - Init - UnitType", defaultUnitType);
     const char* pcommandLineValue = Configuration::Get( "HW", "unittype", 0, defaultUnitType );
     AVX3Types::UnitType unitType = AVX3Types::StringTo( (char*)pcommandLineValue, AVX3Types::UnitType::Unknown );
 

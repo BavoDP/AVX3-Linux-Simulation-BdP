@@ -3,7 +3,7 @@
 // Exclude rarely-used stuff from Windows headers
 #define WIN32_LEAN_AND_MEAN
 
-#include <windows.h>
+//#include <windows.h>
 
 // IPC Directory is a cross-process service that maps channel names to UDP port numbers.
 // It is implemented as a shared in-memory file, which means that many processes can load the dll
