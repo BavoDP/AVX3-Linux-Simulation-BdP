@@ -66,6 +66,7 @@ namespace Drivers
             HamJet::RTE::Patterns::IFunctor1<void, bool>* pcallback ) override;
 
         void CallbackThreadLoop(LinuxSPIMasterDriver* pdriver);
+        bool Signal();
 
     private:
         std::thread _callbackThread;
