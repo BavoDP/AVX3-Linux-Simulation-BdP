@@ -4,6 +4,9 @@
 
 // Includes
 #include <stdint.h>
+#include <thread>
+#include <mutex>
+#include <condition_variable>
 
 #include "HJHAL/SPIMasterDriver.h"
 #include "LinuxSPIDataHandler.h"
@@ -62,9 +65,13 @@ namespace Drivers
         bool TxRx( const uint8_t* ptxData, uint8_t* prxData, uint32_t ndata,
             HamJet::RTE::Patterns::IFunctor1<void, bool>* pcallback ) override;
 
+        void RunCallbackThread(void* parg)
+
     private:
-        void* _callbackThread;
-        void* _callCallbackEvent;
+        std::thread _callbackThread;
+        std::mutex _callMutex;
+        std::condition_variable _callCv;
+        bool _callPending = false;   // guarded by _callMutex
         volatile bool _stopCallbackThread;
         volatile bool _callbackThreadIsRunning;
 
