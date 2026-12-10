@@ -111,7 +111,7 @@ add_library(HamRTime STATIC
      ../AVX3/Platform/HamRTime/Source/Timing/SoftwareTick.cpp
      ../AVX3/Platform/HamRTime/Source/Timing/Stopwatch.cpp
      ../AVX3/Platform/HamRTime/Source/Timing/SynchronisingTimer.cpp
-#     ../AVX3/Platform/HamRTime/Source/Timing/TimeConverters.cpp #errors but not (yet?) used
+     ../AVX3/Platform/HamRTime/Source/Timing/TimeConverters.cpp 
      ../AVX3/Platform/HamRTime/Source/Timing/Timer.cpp
      ../AVX3/Platform/HamRTime/Source/Timing/TimerManager.cpp
      ../AVX3/Platform/HamRTime/Source/Utilities/BitConverter.cpp
@@ -128,7 +128,7 @@ add_library(HamRTime STATIC
      ../AVX3/Platform/HamRTime/Source/Utilities/PID.cpp
      ../AVX3/Platform/HamRTime/Source/Utilities/StringHelper.cpp
      ../AVX3/Platform/HamRTime/Source/Utilities/WPA2Passkey.cpp
-#     ../AVX3/Platform/HamRTime/Source/Utilities/WrapFilter.cpp #errors but not (yet?) used
+     ../AVX3/Platform/HamRTime/Source/Utilities/WrapFilter.cpp 
 )
 target_precompile_headers(HamRTime PRIVATE 
      ../AVX3/Platform/HamRTime/Source/PCH.h
@@ -479,7 +479,7 @@ target_link_libraries(Common PRIVATE
     NMEA2000Types
     XCTypes
 )
-target_link_options(Common PRIVATE "-Wl,--unresolved-symbols=ignore-all")
+#target_link_options(Common PRIVATE "-Wl,--unresolved-symbols=ignore-all")
 #HJMemoryStructures
 add_library(HJMemoryStructures STATIC
     ../AVX3/Platform/HJMemoryStructures/Source/EnvironmentHardwareTable.cpp
@@ -753,21 +753,7 @@ target_link_libraries(JCUControl PRIVATE
     SystemModelBase
     XCTypes
 )
-target_link_options(JCUControl PRIVATE "-Wl,--unresolved-symbols=ignore-all")
-
-#  add_executable(JCU_Cpp 
-# )
-# target_link_libraries(JCU_Cpp PRIVATE
-#     JCUControl
-# )
-# target_link_options(JCU_Cpp PRIVATE "-Wl,--unresolved-symbols=ignore-all")
-
-
-# add_library(AVX3ContentCommon STATIC
-
-#     #../AVX3/Platform/HJIPC/HamJet.IPC.Directory/Source/IPCDirectory.cpp
- 
-# )
+#target_link_options(JCUControl PRIVATE "-Wl,--unresolved-symbols=ignore-all")
 
 
 
