@@ -1,0 +1,1474 @@
+
+<!-- DOCUMENT INFO: TECH-02-0022 HamiltonJet XCP - Advanced External Control Protocol Definition - Version 1.5-->
+<!DOCTYPE html
+    PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+    <head>
+    <title>TECH-02-0022 HamiltonJet XCP - Advanced External Control Protocol Definition</title>
+        <link rel="stylesheet" href="http://hamctl/trac/chrome/common/css/trac.css" type="text/css" />
+    </head>
+    <body>
+        <div id="main">
+            <div id="content" class="wiki">
+                <div class="wikipage">
+                    <h1>HamiltonJet XCP - Advanced External Control Protocol Definition</h1>
+                    <h3>CONFIDENTIAL CWF HAMILTON LTD 2021</h3>
+                    <p>This document is proprietary. Further distribution only with permission from HamiltonJet Global</p>
+                    <table class="wiki" border=2 cellspacing=0 cellpadding=0>
+                        <tr><td width=750 valign=top align=center>
+                        <p><b>CONFIDENTIAL CWF HAMILTON & Co Limited 2021 <span>&#169;</span></b><br>
+                        This document is confidential and covered under NDA.<br>
+                        Distribution is limited to CUSTOMER_NAME ONLY.<br>
+                        Further distribution only with permission from CWF Hamilton & Co. Limited.</p>
+                        </td></tr>
+                    </table>
+
+                    <h2>Document Control</h2>
+                    <p>TECH-02-0022 HamiltonJet XCP - Advanced External Control Protocol Definition - Version 1.5</p>
+
+                                                            <h2>Document Navigation</h2>
+                    <p>Quick links:
+                    <ul>
+                        <li><a href="#pgngroups">1  PGN groups</a></li>
+                        <ul>
+                            <li><a href="#collectionJ1939">1.1  J1939</a></li>
+                                                        <li><a href="#collectionNMEA2000">1.2  NMEA 2000</a></li>
+                                                            <li><a href="#collectionAdvanced Controls">1.3  Advanced Controls</a></li>
+                                                                <li><a href="#collectionAlarms">1.4  Alarms</a></li>
+                                                                <li><a href="#collectionControl">1.5  Control</a></li>
+                                                                <li><a href="#collectionDemand">1.6  Demand</a></li>
+                                                                <li><a href="#collectionEngine">1.7  Engine</a></li>
+                                                                <li><a href="#collectionOther">1.8  Other</a></li>
+                                                                <li><a href="#collectionTransmission">1.9  Transmission</a></li>
+                                                                <li><a href="#collectionWaterjet">1.10  Waterjet</a></li>
+                                                        </ul>
+
+                                                                        <li><a href="#pgndetails">2  PGN details</a></li>
+
+                                                                        <li><a href="#pgnindex">3  PGN index</a></li>
+                    </ul>
+                    </p>
+
+                    <hr>
+
+                                                            <a name="pgngroups"></a><h2>1  PGN Groups</h2>
+                    <p>Below is a summary of all of the PGNs defined in this binding.</p>
+
+                    <a name="collectionJ1939"></a><h3>1.1  J1939 Group</h3>
+                    <p>PGNs from SAE J1939-71. </p>
+                    <table class="wiki">
+                    <tr><th width="55 em">PGN</th><th width="180 em">Label</th><th colspan="9">Fields</th></tr>
+                    <tr><td><a href="#pgn59392">59392</a></td><td>Acknowledgement Message</td>
+                        <td width="80 em" style="text-align:center">Control Byte</td>
+                        <td width="80 em" style="text-align:center">Group Function Value</td>
+                        <td width="80 em" style="text-align:center">Parameter Group Number</td>
+                        <td colspan="6"></td>
+                    </tr>
+                    <tr><td><a href="#pgn59904">59904</a></td><td>Request</td>
+                        <td width="80 em" style="text-align:center">Parameter Group Number</td>
+                        <td colspan="8"></td>
+                    </tr>
+                    <tr><td><a href="#pgn60160">60160</a></td><td>Data Transfer</td>
+                        <td width="80 em" style="text-align:center">Sequence Number</td>
+                        <td width="80 em" style="text-align:center">Data</td>
+                        <td colspan="7"></td>
+                    </tr>
+                    <tr><td><a href="#pgn60416">60416</a></td><td>Connection Mgmt</td>
+                        <td width="80 em" style="text-align:center">Control Byte</td>
+                        <td width="80 em" style="text-align:center">Total Message Size</td>
+                        <td width="80 em" style="text-align:center">Total Number of Packets</td>
+                        <td width="80 em" style="text-align:center">Inner PGN</td>
+                        <td colspan="5"></td>
+                    </tr>
+                    <tr><td><a href="#pgn60928">60928</a></td><td>Address Claimed</td>
+                        <td width="80 em" style="text-align:center">Manufacturer and Identity</td>
+                        <td width="80 em" style="text-align:center">ECU Instance</td>
+                        <td width="80 em" style="text-align:center">Function Instance</td>
+                        <td width="80 em" style="text-align:center">Function</td>
+                        <td width="80 em" style="text-align:center">Vehicle System</td>
+                        <td width="80 em" style="text-align:center">Vehicle System Instance</td>
+                        <td width="80 em" style="text-align:center">Industry Group</td>
+                        <td width="80 em" style="text-align:center">Arbitrary Address Capable</td>
+                    </tr>
+                    <tr><td><a href="#pgn65242">65242</a></td><td>Software Identification</td>
+                        <td width="80 em" style="text-align:center">Number of Fields</td>
+                        <td width="80 em" style="text-align:center">Identification</td>
+                        <td colspan="7"></td>
+                    </tr>
+                    <tr><td><a href="#pgn65259">65259</a></td><td>Component Identification</td>
+                        <td width="80 em" style="text-align:center">Identification</td>
+                        <td colspan="8"></td>
+                    </tr>
+                    </table>
+                    
+                    <a name="collectionNMEA2000"></a><h3>1.2  NMEA 2000 Group</h3>
+                    <p>PGNs from NMEA 2000 1.200 and above.</p>
+                    <table class="wiki">
+                    <tr><th width="55 em">PGN</th><th width="180 em">Label</th><th colspan="2">Fields</th></tr>
+                    <tr><td><a href="#pgn126464">126464</a></td><td>PGN List</td>
+                        <td width="80 em" style="text-align:center">Group Function</td>
+                        <td width="80 em" style="text-align:center">Parameter Group Numbers</td>
+                    </tr>
+                    </table>
+                    
+                    <a name="collectionAdvanced Controls"></a><h3>1.3  Advanced Controls Group</h3>
+                    <p></p>
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
+                    <table class="wiki">
+                    <tr><th width="55 em">PGN</th><th width="180 em">Label</th><th colspan="6">Fields</th></tr>
+                                                <tr><td><a href="#pgn65303">65303</a></td><td>Advanced Control Status</td>
+                                <td width="80 em" style="text-align:center">Advanced Control OK</td>
+                                                                <td width="80 em" style="text-align:center">Advanced Control Mode</td>
+                                                                <td width="80 em" style="text-align:center">Sensor Status</td>
+                                                                <td width="80 em" style="text-align:center">Control Status</td>
+                                                                <td width="80 em" style="text-align:center">Advanced Control Detail</td>
+                                                            <td colspan="1"></td>
+                        </tr>
+                                                <tr><td><a href="#pgn65304">65304</a></td><td>Advanced Control Errors</td>
+                                <td width="80 em" style="text-align:center">Error Surge</td>
+                                                                <td width="80 em" style="text-align:center">Error Sway</td>
+                                                                <td width="80 em" style="text-align:center">Error Yaw</td>
+                                                            <td colspan="3"></td>
+                        </tr>
+                                                <tr><td><a href="#pgn65305">65305</a></td><td>Advanced Control GPS Dynamics</td>
+                                <td width="80 em" style="text-align:center">GPS Velocity North</td>
+                                                                <td width="80 em" style="text-align:center">GPS Velocity East</td>
+                                                                <td width="80 em" style="text-align:center">GPS Heading</td>
+                                                                <td width="80 em" style="text-align:center">GPS Rate Of Turn</td>
+                                                            <td colspan="2"></td>
+                        </tr>
+                                                <tr><td><a href="#pgn65306">65306</a></td><td>Advanced Control GPS Position And Accuracy</td>
+                                <td width="80 em" style="text-align:center">GPS Latitude Degrees</td>
+                                                                <td width="80 em" style="text-align:center">GPS Latitude Fraction</td>
+                                                                <td width="80 em" style="text-align:center">GPS Longitude Degrees</td>
+                                                                <td width="80 em" style="text-align:center">GPS Longitude Fraction</td>
+                                                                <td width="80 em" style="text-align:center">GPS Number Of Satellites</td>
+                                                                <td width="80 em" style="text-align:center">GPS HDOP</td>
+                                                        </tr>
+                                                <tr><td><a href="#pgn65307">65307</a></td><td>Advanced Control Demand</td>
+                                <td width="80 em" style="text-align:center">Enable Station Keeping</td>
+                                                                <td width="80 em" style="text-align:center">Enable Virtual Anchor</td>
+                                                            <td colspan="4"></td>
+                        </tr>
+                                                <tr><td><a href="#pgn65317">65317</a></td><td>Vessel Heading And Velocity Status</td>
+                                <td width="80 em" style="text-align:center">Heading</td>
+                                                                <td width="80 em" style="text-align:center">Velocity</td>
+                                                                <td width="80 em" style="text-align:center">Rate Of Turn</td>
+                                                            <td colspan="3"></td>
+                        </tr>
+                                                <tr><td><a href="#pgn65337">65337</a></td><td>Vessel Heading And Velocity Demand</td>
+                                <td width="80 em" style="text-align:center">Heading</td>
+                                                                <td width="80 em" style="text-align:center">Velocity</td>
+                                                                <td width="80 em" style="text-align:center">Maximum Rate Of Turn</td>
+                                                                <td width="80 em" style="text-align:center">Maximum Surge Acceleration</td>
+                                                            <td colspan="2"></td>
+                        </tr>
+                                                <tr><td><a href="#pgn65338">65338</a></td><td>Vessel Heading And Surge Thrust Demand</td>
+                                <td width="80 em" style="text-align:center">Heading</td>
+                                                                <td width="80 em" style="text-align:center">Surge Thrust</td>
+                                                                <td width="80 em" style="text-align:center">Maximum Rate Of Turn</td>
+                                                            <td colspan="3"></td>
+                        </tr>
+                                                <tr><td><a href="#pgn65339">65339</a></td><td>Vessel Yaw Thrust And Velocity Demand</td>
+                                <td width="80 em" style="text-align:center">Yaw Thrust</td>
+                                                                <td width="80 em" style="text-align:center">Velocity</td>
+                                                                <td width="80 em" style="text-align:center">Maximum Surge Acceleration</td>
+                                                            <td colspan="3"></td>
+                        </tr>
+                    </table>
+
+                                        <a name="collectionAlarms"></a><h3>1.4  Alarms Group</h3>
+                    <p>PGNs that describe the alarms in the system including states, severities, and visible text.</p>
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
+                    <table class="wiki">
+                    <tr><th width="55 em">PGN</th><th width="180 em">Label</th><th colspan="8">Fields</th></tr>
+                                                <tr><td><a href="#pgn65293">65293</a></td><td>Alarm</td>
+                                <td width="80 em" style="text-align:center">Code</td>
+                                                                <td width="80 em" style="text-align:center">Subcode</td>
+                                                                <td width="80 em" style="text-align:center">Origin</td>
+                                                                <td width="80 em" style="text-align:center">Severity</td>
+                                                                <td width="80 em" style="text-align:center">Acknowledged</td>
+                                                                <td width="80 em" style="text-align:center">Cleared</td>
+                                                                <td width="80 em" style="text-align:center">Silenced</td>
+                                                                <td width="80 em" style="text-align:center">Retriggered</td>
+                                                        </tr>
+                                                <tr><td><a href="#pgn65294">65294</a></td><td>Alarm Text</td>
+                                <td width="80 em" style="text-align:center">Code</td>
+                                                                <td width="80 em" style="text-align:center">Subcode</td>
+                                                                <td width="80 em" style="text-align:center">Origin</td>
+                                                                <td width="80 em" style="text-align:center">Text</td>
+                                                            <td colspan="4"></td>
+                        </tr>
+                    </table>
+
+                                        <a name="collectionControl"></a><h3>1.5  Control Group</h3>
+                    <p>PGNs that describe the state of control in the system.</p>
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+                    <table class="wiki">
+                    <tr><th width="55 em">PGN</th><th width="180 em">Label</th><th colspan="11">Fields</th></tr>
+                                                <tr><td><a href="#pgn65280">65280</a></td><td>System Status</td>
+                                <td width="80 em" style="text-align:center">In Control</td>
+                                                                <td width="80 em" style="text-align:center">Locked</td>
+                                                                <td width="80 em" style="text-align:center">In Backup</td>
+                                                                <td width="80 em" style="text-align:center">In Setup</td>
+                                                                <td width="80 em" style="text-align:center">Alarm Present</td>
+                                                                <td width="80 em" style="text-align:center">Warning Present</td>
+                                                                <td width="80 em" style="text-align:center">Caution Present</td>
+                                                            <td colspan="4"></td>
+                        </tr>
+                                                <tr><td><a href="#pgn65281">65281</a></td><td>External Control Interface</td>
+                                <td width="80 em" style="text-align:center">In Control</td>
+                                                                <td width="80 em" style="text-align:center">Locked</td>
+                                                                <td width="80 em" style="text-align:center">On Autopilot</td>
+                                                                <td width="80 em" style="text-align:center">Transfer OK</td>
+                                                                <td width="80 em" style="text-align:center">On Advanced Control</td>
+                                                                <td width="80 em" style="text-align:center">On Test</td>
+                                                                <td width="80 em" style="text-align:center">On Forced Local</td>
+                                                                <td width="80 em" style="text-align:center">Demand Timeout</td>
+                                                                <td width="80 em" style="text-align:center">Transfer Detail</td>
+                                                                <td width="80 em" style="text-align:center">On DPI</td>
+                                                                <td width="80 em" style="text-align:center">On Override</td>
+                                                        </tr>
+                                                <tr><td><a href="#pgn65282">65282</a></td><td>Autopilot Status</td>
+                                <td width="80 em" style="text-align:center">Order</td>
+                                                                <td width="80 em" style="text-align:center">Engaged</td>
+                                                            <td colspan="9"></td>
+                        </tr>
+                    </table>
+
+                                        <a name="collectionDemand"></a><h3>1.6  Demand Group</h3>
+                    <p></p>
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
+                    <table class="wiki">
+                    <tr><th width="55 em">PGN</th><th width="180 em">Label</th><th colspan="3">Fields</th></tr>
+                                                <tr><td><a href="#pgn65295">65295</a></td><td>Waterjet Steering Demand</td>
+                                <td width="80 em" style="text-align:center">Target</td>
+                                                                <td width="80 em" style="text-align:center">Position</td>
+                                                            <td colspan="1"></td>
+                        </tr>
+                                                <tr><td><a href="#pgn65296">65296</a></td><td>Waterjet Reverse Demand</td>
+                                <td width="80 em" style="text-align:center">Target</td>
+                                                                <td width="80 em" style="text-align:center">Position</td>
+                                                            <td colspan="1"></td>
+                        </tr>
+                                                <tr><td><a href="#pgn65297">65297</a></td><td>Engine Demand</td>
+                                <td width="80 em" style="text-align:center">Target</td>
+                                                                <td width="80 em" style="text-align:center">Position</td>
+                                                            <td colspan="1"></td>
+                        </tr>
+                                                <tr><td><a href="#pgn65308">65308</a></td><td>Idle RPM Demand</td>
+                                <td width="80 em" style="text-align:center">Idle</td>
+                                                            <td colspan="2"></td>
+                        </tr>
+                                                <tr><td><a href="#pgn65298">65298</a></td><td>Vessel Thrust Demand</td>
+                                <td width="80 em" style="text-align:center">Surge</td>
+                                                                <td width="80 em" style="text-align:center">Sway</td>
+                                                                <td width="80 em" style="text-align:center">Yaw</td>
+                                                        </tr>
+                                                <tr><td><a href="#pgn65299">65299</a></td><td>Transmission Demand</td>
+                                <td width="80 em" style="text-align:center">Target</td>
+                                                                <td width="80 em" style="text-align:center">Position</td>
+                                                            <td colspan="1"></td>
+                        </tr>
+                                                <tr><td><a href="#pgn65300">65300</a></td><td>Transfer Demand</td>
+                                <td width="80 em" style="text-align:center">Take Control</td>
+                                                                <td width="80 em" style="text-align:center">Lock Control</td>
+                                                                <td width="80 em" style="text-align:center">Autopilot Allowed</td>
+                                                        </tr>
+                    </table>
+
+                                        <a name="collectionEngine"></a><h3>1.7  Engine Group</h3>
+                    <p>PGNs that describe the state of the engine, including the speed and any interlocks.</p>
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
+                    <table class="wiki">
+                    <tr><th width="55 em">PGN</th><th width="180 em">Label</th><th colspan="4">Fields</th></tr>
+                                                <tr><td><a href="#pgn65290">65290</a></td><td>Engine Status</td>
+                                <td width="80 em" style="text-align:center">Speed</td>
+                                                                <td width="80 em" style="text-align:center">Running</td>
+                                                                <td width="80 em" style="text-align:center">Warmup</td>
+                                                                <td width="80 em" style="text-align:center">Under Local Control</td>
+                                                        </tr>
+                                                <tr><td><a href="#pgn65291">65291</a></td><td>Engine Controller Status</td>
+                                <td width="80 em" style="text-align:center">In Shutdown</td>
+                                                                <td width="80 em" style="text-align:center">In Backup</td>
+                                                                <td width="80 em" style="text-align:center">Start Allowed</td>
+                                                            <td colspan="1"></td>
+                        </tr>
+                                                <tr><td><a href="#pgn65292">65292</a></td><td>Supply Status</td>
+                                <td width="80 em" style="text-align:center">Voltage</td>
+                                                                <td width="80 em" style="text-align:center">Source</td>
+                                                                <td width="80 em" style="text-align:center">Voltage OK</td>
+                                                            <td colspan="1"></td>
+                        </tr>
+                    </table>
+
+                                        <a name="collectionOther"></a><h3>1.8  Other Group</h3>
+                    <p></p>
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+                    <table class="wiki">
+                    <tr><th width="55 em">PGN</th><th width="180 em">Label</th><th colspan="11">Fields</th></tr>
+                                                <tr><td><a href="#pgn65301">65301</a></td><td>Alarm Acknowledge</td>
+                                <td width="80 em" style="text-align:center">Target</td>
+                                                                <td width="80 em" style="text-align:center">Code</td>
+                                                                <td width="80 em" style="text-align:center">Subcode</td>
+                                                                <td width="80 em" style="text-align:center">Origin</td>
+                                                            <td colspan="7"></td>
+                        </tr>
+                                                <tr><td><a href="#pgn65340">65340</a></td><td>Control Set Feedback</td>
+                                <td width="80 em" style="text-align:center">Control Station</td>
+                                                                <td width="80 em" style="text-align:center">Operator Position</td>
+                                                                <td width="80 em" style="text-align:center">Control Set</td>
+                                                                <td width="80 em" style="text-align:center">In Control</td>
+                                                                <td width="80 em" style="text-align:center">Locked</td>
+                                                                <td width="80 em" style="text-align:center">Three Axis</td>
+                                                                <td width="80 em" style="text-align:center">Position 0</td>
+                                                                <td width="80 em" style="text-align:center">Position 1</td>
+                                                                <td width="80 em" style="text-align:center">Position 2</td>
+                                                                <td width="80 em" style="text-align:center">Position 3</td>
+                                                                <td width="80 em" style="text-align:center">Position 4</td>
+                                                        </tr>
+                    </table>
+
+                                        <a name="collectionTransmission"></a><h3>1.9  Transmission Group</h3>
+                    <p>PGNs that describe the state of the transmission, including the transmission gear and shaft.</p>
+
+                                                                                                                                                                                                                                                                                                                                                                                                            
+                    <table class="wiki">
+                    <tr><th width="55 em">PGN</th><th width="180 em">Label</th><th colspan="4">Fields</th></tr>
+                                                <tr><td><a href="#pgn65288">65288</a></td><td>Transmission Status</td>
+                                <td width="80 em" style="text-align:center">Gear</td>
+                                                                <td width="80 em" style="text-align:center">Shift Inhibit</td>
+                                                                <td width="80 em" style="text-align:center">Shift OK</td>
+                                                                <td width="80 em" style="text-align:center">Shift Detail</td>
+                                                        </tr>
+                                                <tr><td><a href="#pgn65289">65289</a></td><td>Shaft Status</td>
+                                <td width="80 em" style="text-align:center">Speed</td>
+                                                                <td width="80 em" style="text-align:center">Direction</td>
+                                                                <td width="80 em" style="text-align:center">Shaft Brake State</td>
+                                                                <td width="80 em" style="text-align:center">Power Limit Is Active</td>
+                                                        </tr>
+                    </table>
+
+                                        <a name="collectionWaterjet"></a><h3>1.10  Waterjet Group</h3>
+                    <p>PGNs that describe the state of the waterjet steering, reverse, and other units fitted to the waterjet.</p>
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
+                    <table class="wiki">
+                    <tr><th width="55 em">PGN</th><th width="180 em">Label</th><th colspan="7">Fields</th></tr>
+                                                <tr><td><a href="#pgn65283">65283</a></td><td>Waterjet Steering Status</td>
+                                <td width="80 em" style="text-align:center">Position</td>
+                                                            <td colspan="6"></td>
+                        </tr>
+                                                <tr><td><a href="#pgn65284">65284</a></td><td>Waterjet Reverse Status</td>
+                                <td width="80 em" style="text-align:center">Position</td>
+                                                                <td width="80 em" style="text-align:center">Linear Position</td>
+                                                            <td colspan="5"></td>
+                        </tr>
+                                                <tr><td><a href="#pgn65285">65285</a></td><td>Thrust Bearing</td>
+                                <td width="80 em" style="text-align:center">Oil Level</td>
+                                                                <td width="80 em" style="text-align:center">Oil Temperature</td>
+                                                                <td width="80 em" style="text-align:center">Oil Level OK</td>
+                                                                <td width="80 em" style="text-align:center">Oil Temperature OK</td>
+                                                                <td width="80 em" style="text-align:center">Flow OK</td>
+                                                            <td colspan="2"></td>
+                        </tr>
+                                                <tr><td><a href="#pgn65286">65286</a></td><td>Hydraulic Power Unit</td>
+                                <td width="80 em" style="text-align:center">Oil Level</td>
+                                                                <td width="80 em" style="text-align:center">Oil Temperature</td>
+                                                                <td width="80 em" style="text-align:center">Oil Pressure</td>
+                                                                <td width="80 em" style="text-align:center">Oil Level OK</td>
+                                                                <td width="80 em" style="text-align:center">Oil Temperature OK</td>
+                                                                <td width="80 em" style="text-align:center">Oil Pressure OK</td>
+                                                                <td width="80 em" style="text-align:center">Power Present</td>
+                                                        </tr>
+                                                <tr><td><a href="#pgn65287">65287</a></td><td>Waterjet Controller Status</td>
+                                <td width="80 em" style="text-align:center">In Backup</td>
+                                                                <td width="80 em" style="text-align:center">Jet Available</td>
+                                                                <td width="80 em" style="text-align:center">Under Local Control</td>
+                                                                <td width="80 em" style="text-align:center">Waterjet Has Fault</td>
+                                                            <td colspan="3"></td>
+                        </tr>
+                    </table>
+
+                    
+                    <hr>
+
+                                                            <a name="pgndetails"></a><h2>2  PGN Details</h2>
+
+                    <a name="pgn59392"></a><h3>2.1  PGN 59392 Acknowledgement Message</h3>
+                    <p>Used to provide a handshaking mechanism between transmitting and receiving devices.
+                      <ul>
+                        <li>Transmission rate: On request only</li>
+                        <li>Length:  64 bits</li>
+                        <li>Priority: 6</li>
+                        <li>Direction: Sent to the external controller</li>
+                        <li>Sent by: Any module</li>
+                      </ul>
+                    </p>
+
+                    <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                        <tr><td>Control Byte</td><td style="text-align:center">uint8<td style="text-align:center">0</td>
+                            <td style="text-align:center">8</td><td>Type of acknowledgement.</td></tr>
+                        <tr><td>Group Function Value</td><td style="text-align:center">uint8</td><td style="text-align:center">8</td>
+                            <td style="text-align:center">8</td><td>Group Function Value (if applicable).</td></tr>
+                        <tr><td>Parameter Group Number</td><td style="text-align:center">PGNumber</td><td style="text-align:center">40</td>
+                            <td style="text-align:center">24</td><td>Parameter Group Number of requested information.</td></tr>
+                    </table>
+                    
+                    <a name="pgn59904"></a><h3>2.2  PGN 59904 Request</h3>
+                    <p>Sent to a module to request a PGN from that module.
+                        <ul>
+                            <li>Transmission rate: On request only</li>
+                            <li>Length:  24 bits</li>
+                            <li>Priority: 6</li>
+                            <li>Direction: Received from the external controller</li>
+                            <li>Sent to: Any module</li>
+                        </ul>
+                    </p>
+
+                    <table class="wiki">
+                      <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                      <tr><td>Parameter Group Number</td><td style="text-align:center">PGNumber</td><td style="text-align:center">0</td>
+                        <td style="text-align:center">24</td><td>The number of the requested PGN.</td></tr>
+                    </table>
+                    
+                    <a name="pgn60160"></a><h3>2.3  PGN 60160 Data Transfer</h3>
+                    <p>Transport Protocol Data Transfer
+                        <ul>
+                            <li>Transmission rate: On request only</li>
+                            <li>Length: At least 8 bits</li>
+                            <li>Priority: 7</li>
+                            <li>Direction: Sent to the external controller</li>
+                            <li>Sent by: Any module</li>
+                        </ul>
+                    </p>
+
+                    <table class="wiki">
+                      <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                      <tr><td>Sequence Number</td><td style="text-align:center">uint8</td><td style="text-align:center">0</td>
+                          <td style="text-align:center">8</td><td>Sequence number of this frame.</td></tr>
+                      <tr><td>Data</td><td style="text-align:center">ByteArray</td><td style="text-align:center">8</td>
+                          <td style="text-align:center">Variable</td><td>The data in this packet.</td></tr>
+                    </table>
+                    
+                    <a name="pgn60416"></a><h3>2.4  PGN 60416 Connection Mgmt</h3>
+                    <p>Transport Protocol Connection Management
+                      <ul>
+                        <li>Transmission rate: On request only</li>
+                        <li>Length:  64 bits</li>
+                        <li>Priority: 7</li>
+                        <li>Direction: Sent to the external controller</li>
+                        <li>Sent by: Any module</li>
+                      </ul>
+                    </p>
+
+                    <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                        <tr><td>Control Byte</td><td style="text-align:center">uint8</td><td style="text-align:center">0</td>
+                            <td style="text-align:center">8</td><td>Group function code.</td></tr>
+                        <tr><td>Total Message Size</td><td style="text-align:center">uint16</td><td style="text-align:center">8</td>
+                            <td style="text-align:center">16</td><td>Total message size in bytes.</td></tr>
+                        <tr><td>Total Number of Packets</td><td style="text-align:center">uint24</td><td style="text-align:center">24</td>
+                            <td style="text-align:center">8</td><td>Total number of packets.</td></tr>
+                        <tr><td>Inner PGN</td><td style="text-align:center">PGNumber</td><td style="text-align:center">40</td>
+                            <td style="text-align:center">24</td><td>The number of the transmitted PGN.</td></tr>
+                    </table>
+                    
+                    <a name="pgn60928"></a><h3>2.5  PGN 60928 Address Claimed</h3>
+                    <p>Notifies the other nodes which NAME has claimed an address.  See SAE J1939/81. <p>
+                        <ul>
+                            <li>Transmission rate: On request only</li>
+                            <li>Length:  64 bits</li>
+                            <li>Priority: 6</li>
+                            <li>Direction: Sent to the external controller</li>
+                            <li>Sent by: Any module</li>
+                        </ul>
+                    </p>
+
+                    <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                        <tr><td>Manufacturer and Identity</td><td style="text-align:center">uint32</td><td style="text-align:center">0</td>
+                            <td style="text-align:center">32</td><td>The Manufacturer Code and Identity Number.</td></tr>
+                        <tr><td>ECU Instance</td><td style="text-align:center">ECUInstance</td><td style="text-align:center">32</td>
+                            <td style="text-align:center">3</td><td>ECU Instance.</td></tr>
+                        <tr><td>Function Instance</td><td style="text-align:center">FunctionInstance</td><td style="text-align:center">35</td>
+                            <td style="text-align:center">5</td><td>Function Instance </td></tr>
+                        <tr><td>Function</td><td style="text-align:center">Function</td><td style="text-align:center">40</td>
+                            <td style="text-align:center">8</td><td>Function.</td></tr>
+                        <tr><td>Vehicle System</td><td style="text-align:center">VehicleSystem<td style="text-align:center">49</td>
+                            <td style="text-align:center">7</td><td>Vehicle System.</td></tr>
+                        <tr><td>Vehicle System Instance</td><td style="text-align:center">VehicleSystemInstance</td><td style="text-align:center">56</td>
+                            <td style="text-align:center">4</td><td>Vehicle System Instance.</td></tr>
+                        <tr><td>Industry Group</td><td style="text-align:center">IndustryGroup</td><td style="text-align:center">60</td>
+                            <td style="text-align:center">3</td><td>Part of the NAME field.</td></tr>
+                        <tr><td>Arbitrary Address Capable</td><td style="text-align:center">bool</td><td style="text-align:center">63</td>
+                            <td style="text-align:center">1</td><td>Arbitrary Address Capable.</td></tr>
+                    </table>
+                    
+                    <a name="pgn65242"></a><h3>2.6  PGN 65242 Software Identification</h3>
+                    <p>Software Identification formatted as <tt>software-version**protocol-version*</tt>. The protocol version is optional but required for any gateways. <p>An example identification for an ACI is <tt>5.4.0*2.0*</tt>. ACI software v5.4.0 with XCP protocol version 2.0.
+                        <ul>
+                            <li>Transmission rate: On request only</li>
+                            <li>Length: At least 8 bits</li>
+                            <li>Priority: 6</li>
+                            <li>Direction: Sent to the external controller</li>
+                            <li>Sent by: Any module</li>
+                        </ul>
+                    </p>
+
+                    <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                        <tr><td>Number of Fields</td><td style="text-align:center">uint8</td><td style="text-align:center">0</td>
+                            <td style="text-align:center">8</td><td>Number of software identification designators represented in the software identification parameter group.</td></tr>
+                        <tr><td>Identification</td><td style="text-align:center">ByteArray</td><td style="text-align:center">8</td>
+                            <td style="text-align:center">Variable</td><td>The multi-part software identification of an electronic module.</td></tr>
+                    </table>
+                    
+                    <a name="pgn65259"></a><h3>2.7  PGN 65259 Component Identification</h3>
+                    <p>Identification of the component split into make, model, serial number, and unit number components separated by '<tt>*</tt>'.<p>
+                        <ul>
+                            <li>Transmission rate: On request only</li>
+                            <li>Length: At least 0 bits</li>
+                            <li>Priority: 6</li>
+                            <li>Direction: Sent to the external controller</li>
+                            <li>Sent by: Any module</li>
+                        </ul>
+                    </p>
+
+                    <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                        <tr><td>Identification</td><td style="text-align:center">ByteArray</td><td style="text-align:center">0</td>
+                            <td style="text-align:center">Variable</td><td>The multi-part component identification. </td></tr>
+                    </table>
+                    
+                        <a name="pgn65280"></a><h3>2.8  PGN 65280 System Status</h3>
+                        <p>
+                            <ul>
+                            <li>Transmission rate: Every 1 s</li>
+                            <li>Priority: 6</li>
+                            <li>Direction: Sent to the external controller</li>
+                            <li>Sent by: XCI</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>In Control</td><td style="text-align:center">Address</td><td style="text-align:center">0</td><td style="text-align:center">8</td><td>The address of the module which is currently in control of the system. The address is binding specific. The
+                    In Control address may be `Null` if no modules are in control.</td></tr>
+                                                                <tr><td>Locked</td><td style="text-align:center">bool</td><td style="text-align:center">8</td><td style="text-align:center">1</td><td>Set if the In Control module is locked. A locked module may prevent transfer.</td></tr>
+                                                                <tr><td>In Backup</td><td style="text-align:center">bool</td><td style="text-align:center">9</td><td style="text-align:center">1</td><td>Set if any module in the system is in backup mode. Control may not be possible while in backup.
+                    This field is implementation specific: In a blueARROW installation, this field is set if any SCP is in backup;
+                    In an AVX installation, this field is set if any Propulsion-Line is in backup.</td></tr>
+                                                                <tr><td>In Setup</td><td style="text-align:center">bool</td><td style="text-align:center">10</td><td style="text-align:center">1</td><td>Set if any module in the system is in setup.
+                    This field is implementation specific: In a blueARROW installation, this field is set if any SCP is in setup;
+                    In an AVX installation, this field is set if the system or any Propulsion-Line is 'Stopped'.</td></tr>
+                                                                <tr><td>Alarm Present</td><td style="text-align:center">bool</td><td style="text-align:center">11</td><td style="text-align:center">1</td><td>Set if any module in the system has an 'Alarm' severity alarm present.</td></tr>
+                                                                <tr><td>Warning Present</td><td style="text-align:center">bool</td><td style="text-align:center">12</td><td style="text-align:center">1</td><td>Set if any module in the system has a 'Warning' severity alarm present.</td></tr>
+                                                                <tr><td>Caution Present</td><td style="text-align:center">bool</td><td style="text-align:center">13</td><td style="text-align:center">1</td><td>Set if any module in the system has a 'Caution' severity alarm present.</td></tr>
+                                                                                </table>
+                        
+                        <a name="pgn65281"></a><h3>2.9  PGN 65281 External Control Interface</h3>
+                        <p>This message represents the state of an External Control Interface.
+                This message is used by an external controller to detect the current control state and to help during transfer.
+                            <ul>
+                            <li>Transmission rate: Every 1 s</li>
+                            <li>Priority: 6</li>
+                            <li>Direction: Sent to the external controller</li>
+                            <li>Sent by: XCI</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>In Control</td><td style="text-align:center">bool</td><td style="text-align:center">0</td><td style="text-align:center">1</td><td>Set if the XCI is in control. When the XCI is in control any external demands will be passed through to the control system for action.</td></tr>
+                                                                <tr><td>Locked</td><td style="text-align:center">bool</td><td style="text-align:center">1</td><td style="text-align:center">1</td><td>Set if control is locked at the XCI. The XCI must be unlocked before transferring to another station. Clear if the XCI is not in control.</td></tr>
+                                                                <tr><td>On Autopilot</td><td style="text-align:center">bool</td><td style="text-align:center">2</td><td style="text-align:center">1</td><td>Set if the XCI is currently obeying the autopilot order and ignoring the external steering control.
+                    Clear if the XCI is not in control. To disengage the autopilot, clear the `Autopilot allowed` signal.</td></tr>
+                                                                <tr><td>Transfer OK</td><td style="text-align:center">bool</td><td style="text-align:center">3</td><td style="text-align:center">1</td><td>Set if the XCI and external demands are in an appropriate state to take control. Set if the XCI is currently in control.</td></tr>
+                                                                <tr><td>On Advanced Control</td><td style="text-align:center">bool</td><td style="text-align:center">4</td><td style="text-align:center">1</td><td>Set if the ACU is currently in an active Advanced Control mode.</td></tr>
+                                                                <tr><td>On Test</td><td style="text-align:center">bool</td><td style="text-align:center">5</td><td style="text-align:center">1</td><td>Set if the XCI is currently in test mode. Currently always 'false' for AVX.</td></tr>
+                                                                <tr><td>On Forced Local</td><td style="text-align:center">bool</td><td style="text-align:center">6</td><td style="text-align:center">1</td><td>Set if the XCI is in Forced Local mode.</td></tr>
+                                                                <tr><td>Demand Timeout</td><td style="text-align:center">bool</td><td style="text-align:center">7</td><td style="text-align:center">1</td><td>Set if the any Propulsion-Line does not have valid demands for all control surfaces.</td></tr>
+                                                                <tr><td>Transfer Detail</td><td style="text-align:center">TransferDetail</td><td style="text-align:center">8</td><td style="text-align:center">8</td><td>Provides further detail about the transfer state over and above the `Transfer OK` field.</td></tr>
+                                                                <tr><td>On DPI</td><td style="text-align:center">bool</td><td style="text-align:center">16</td><td style="text-align:center">1</td><td>Set if the DPI is currently controlling the steering, reverse and throttle demands. Currently always 'false' for AVX.</td></tr>
+                                                                <tr><td>On Override</td><td style="text-align:center">bool</td><td style="text-align:center">17</td><td style="text-align:center">1</td><td>Set if the XCI is currently overriding the Control inputs. Currently always 'false' for AVX.</td></tr>
+                                                                                </table>
+                        
+                        <a name="pgn65282"></a><h3>2.10  PGN 65282 Autopilot Status</h3>
+                        <p>Describes the state of the autopilot. Does not describe if the autopilot is currently in control.
+                            <ul>
+                            <li>Transmission rate: Every 100 ms</li>
+                            <li>Priority: 6</li>
+                            <li>Direction: Sent to the external controller</li>
+                            <li>Sent by: XCI</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>Order</td><td style="text-align:center">Percentage</td><td style="text-align:center">0</td><td style="text-align:center">16</td><td>The current steering order from the autopilot. Is always valid, even if the autopilot is disengaged.</td></tr>
+                                                                <tr><td>Engaged</td><td style="text-align:center">Discrete</td><td style="text-align:center">16</td><td style="text-align:center">2</td><td>Set if the autopilot is currently attempting to control the steering.
+                    Note that the ACI or other modules may have denied autopilot control and may be ignoring the autopilot.</td></tr>
+                                                                                </table>
+                        
+                        <a name="pgn65283"></a><h3>2.11  PGN 65283 Waterjet Steering Status</h3>
+                        <p>
+                            <ul>
+                            <li>Transmission rate: Every 100 ms</li>
+                            <li>Priority: 3</li>
+                            <li>Direction: Sent to the external controller</li>
+                            <li>Sent by: JCU Module</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>Position</td><td style="text-align:center">Percentage</td><td style="text-align:center">0</td><td style="text-align:center">16</td><td>The current calibrated position. -100 % is hard to port, 0 % is dead ahead, and 100 % is hard to starboard.</td></tr>
+                                                                                </table>
+                        
+                        <a name="pgn65284"></a><h3>2.12  PGN 65284 Waterjet Reverse Status</h3>
+                        <p>
+                            <ul>
+                            <li>Transmission rate: Every 100 ms</li>
+                            <li>Priority: 3</li>
+                            <li>Direction: Sent to the external controller</li>
+                            <li>Sent by: JCU Module</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>Position</td><td style="text-align:center">Percentage</td><td style="text-align:center">0</td><td style="text-align:center">16</td><td>The current calibrated position. -100 % is fully down, 0 % at zero speed, and 100 % is fully up.</td></tr>
+                                                                <tr><td>Linear Position</td><td style="text-align:center">PercentageSingleSided</td><td style="text-align:center">16</td><td style="text-align:center">16</td><td>The current absolute calibrated position ignoring the zero speed and non linear zones. 0 % is fully down and 100 % is fully up.</td></tr>
+                                                                                </table>
+                        
+                        <a name="pgn65285"></a><h3>2.13  PGN 65285 Thrust Bearing</h3>
+                        <p>Represents the state of the thrust bearing on the waterjet.
+                            <ul>
+                            <li>Transmission rate: Every 1 s</li>
+                            <li>Priority: 6</li>
+                            <li>Direction: Sent to the external controller</li>
+                            <li>Sent by: JCU Module</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>Oil Level</td><td style="text-align:center">PercentageShort</td><td style="text-align:center">0</td><td style="text-align:center">8</td><td>The absolute level of the oil in the reservoir. May be 'Not Fitted'.</td></tr>
+                                                                <tr><td>Oil Temperature</td><td style="text-align:center">Temperature</td><td style="text-align:center">8</td><td style="text-align:center">8</td><td>The temperature of the coolant oil. May be 'Not Fitted'.</td></tr>
+                                                                <tr><td>Oil Level OK</td><td style="text-align:center">Discrete</td><td style="text-align:center">16</td><td style="text-align:center">2</td><td>Set if the oil level is within the normal operating range.
+                    An alarm will be present if this is not set. May be in error or 'Not Fitted'.</td></tr>
+                                                                <tr><td>Oil Temperature OK</td><td style="text-align:center">Discrete</td><td style="text-align:center">18</td><td style="text-align:center">2</td><td>Set if the oil temperature is within the normal operating range.
+                    An alarm will be present if this is not set.</td></tr>
+                                                                <tr><td>Flow OK</td><td style="text-align:center">Discrete</td><td style="text-align:center">20</td><td style="text-align:center">2</td><td>Set if the bearing oil flow is within normal operating limits (as determined from the pressure).
+                    May be in error or 'Not Fitted'.</td></tr>
+                                                                                </table>
+                        
+                        <a name="pgn65286"></a><h3>2.14  PGN 65286 Hydraulic Power Unit</h3>
+                        <p>
+                            <ul>
+                            <li>Transmission rate: Every 1 s</li>
+                            <li>Priority: 6</li>
+                            <li>Direction: Sent to the external controller</li>
+                            <li>Sent by: JCU Module</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>Oil Level</td><td style="text-align:center">PercentageShort</td><td style="text-align:center">0</td><td style="text-align:center">8</td><td>The absolute level of the oil in the reservoir. May be not fitted.</td></tr>
+                                                                <tr><td>Oil Temperature</td><td style="text-align:center">Temperature</td><td style="text-align:center">8</td><td style="text-align:center">8</td><td>The temperature of the coolant oil. May be not fitted.</td></tr>
+                                                                <tr><td>Oil Pressure</td><td style="text-align:center">Pressure</td><td style="text-align:center">16</td><td style="text-align:center">8</td><td>The absolute pressure of the oil.</td></tr>
+                                                                <tr><td>Oil Level OK</td><td style="text-align:center">Discrete</td><td style="text-align:center">24</td><td style="text-align:center">2</td><td>Set if the oil level is within the normal operating range.
+                    An alarm will be present if this is not set. May be in error or not fitted.</td></tr>
+                                                                <tr><td>Oil Temperature OK</td><td style="text-align:center">Discrete</td><td style="text-align:center">26</td><td style="text-align:center">2</td><td>Set if the oil temperature is within the normal operating range.
+                    An alarm will be present if this is not set.</td></tr>
+                                                                <tr><td>Oil Pressure OK</td><td style="text-align:center">Discrete</td><td style="text-align:center">28</td><td style="text-align:center">2</td><td>Set if the oil pressure is within normal operating limits.
+                    Is set if power is not present.</td></tr>
+                                                                <tr><td>Power Present</td><td style="text-align:center">Discrete</td><td style="text-align:center">30</td><td style="text-align:center">2</td><td>Set if the hydraulic power unit is providing power to the hydraulic controls.
+                    May be estimated based on other factors such as the shaft speed or gearbox position.</td></tr>
+                                                                                </table>
+                        
+                        <a name="pgn65287"></a><h3>2.15  PGN 65287 Waterjet Controller Status</h3>
+                        <p>Represents the state of the module controlling the waterjet.
+                            <ul>
+                            <li>Transmission rate: Every 1 s</li>
+                            <li>Priority: 6</li>
+                            <li>Direction: Sent to the external controller</li>
+                            <li>Sent by: JCU Module</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>In Backup</td><td style="text-align:center">bool</td><td style="text-align:center">0</td><td style="text-align:center">1</td><td>Set if this module is under backup control.</td></tr>
+                                                                <tr><td>Jet Available</td><td style="text-align:center">bool</td><td style="text-align:center">1</td><td style="text-align:center">1</td><td>Set to indicate this jet is available. For the jet to be available the following conditions need to be satisfied:
+                    Engine not missing, Engine not in backup, Engine not in shutdown, Engine not in local control, Engine not in setup, Engine following up,
+                    Gearbox feedback in drive (if gearbox is fitted), Jet not missing, Jet not in backup, Jet not in setup, Jet not stuck, Jet has hydraulic
+                    power, Steering feedback in range, Reverse feedback in range.</td></tr>
+                                                                <tr><td>Under Local Control</td><td style="text-align:center">Discrete</td><td style="text-align:center">2</td><td style="text-align:center">2</td><td>Set if this module is under local control.</td></tr>
+                                                                <tr><td>Waterjet Has Fault</td><td style="text-align:center">Discrete</td><td style="text-align:center">4</td><td style="text-align:center">2</td><td>Set if a fault has been detected with the waterjet controlled by this module.
+                    This includes faults with the steering, reverse, thrust bearing, hydraulic power unit, or any other waterjet component.</td></tr>
+                                                                                </table>
+                        
+                        <a name="pgn65288"></a><h3>2.16  PGN 65288 Transmission Status</h3>
+                        <p>
+                            <ul>
+                            <li>Transmission rate: Every 1 s</li>
+                            <li>Priority: 6</li>
+                            <li>Direction: Sent to the external controller</li>
+                            <li>Sent by: PCU Module</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>Gear</td><td style="text-align:center">TransmissionGear</td><td style="text-align:center">0</td><td style="text-align:center">4</td><td>The current gear the transmission is in.</td></tr>
+                                                                <tr><td>Shift Inhibit</td><td style="text-align:center">Discrete</td><td style="text-align:center">4</td><td style="text-align:center">2</td><td>Set if the transmission gear should not be changed.  Note that
+                    this is an input from the transmission to the engine controller and is a
+                    local feature.  To see if shifting is allowed from the system point of
+                    view, check `Shift OK` and `Shift Detail`.</td></tr>
+                                                                <tr><td>Shift OK</td><td style="text-align:center">bool</td><td style="text-align:center">6</td><td style="text-align:center">1</td><td>Set if the XCI and external demands are in an appropriate state to
+                    change gear. Check the `Shift Detail` field for more information.</td></tr>
+                                                                                            <tr><td>Shift Detail</td><td style="text-align:center">ShiftDetail</td><td style="text-align:center">8</td><td style="text-align:center">8</td><td>Provides detail about the transmission interlocks currently present.</td></tr>
+                                                                                </table>
+                        
+                        <a name="pgn65289"></a><h3>2.17  PGN 65289 Shaft Status</h3>
+                        <p>
+                            <ul>
+                            <li>Transmission rate: Every 100 ms</li>
+                            <li>Priority: 3</li>
+                            <li>Direction: Sent to the external controller</li>
+                            <li>Sent by: JCU Module</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>Speed</td><td style="text-align:center">RPM</td><td style="text-align:center">0</td><td style="text-align:center">16</td><td>The absolute speed of rotation of the shaft.</td></tr>
+                                                                <tr><td>Direction</td><td style="text-align:center">ShaftDirection</td><td style="text-align:center">16</td><td style="text-align:center">4</td><td>The direction of rotation of the shaft referenced to the waterjet.</td></tr>
+                                                                <tr><td>Shaft Brake State</td><td style="text-align:center">ShaftBrakeStatus</td><td style="text-align:center">20</td><td style="text-align:center">3</td><td>Reports the current state of the shaft brake.
+                    Set to Active if the shaft brake is engaged.
+                    Set to Inhibited if the shaft brake cannot be engaged at this time.
+                    Set to Failed if the shaft brake is reporting an error.
+                    Set to Inactive if the shaft brake is not engaged.
+                    Set to Error if the state of the shaft brake cannot be determined, e.g., due to comms failure.
+                    Set to NotFitted if a shaft brake is not fitted on the shaft.</td></tr>
+                                                                <tr><td>Power Limit Is Active</td><td style="text-align:center">Discrete</td><td style="text-align:center">23</td><td style="text-align:center">2</td><td></td></tr>
+                                                                                </table>
+                        
+                        <a name="pgn65290"></a><h3>2.18  PGN 65290 Engine Status</h3>
+                        <p>Describes the state of an engine.
+                            <ul>
+                            <li>Transmission rate: Every 100 ms</li>
+                            <li>Priority: 3</li>
+                            <li>Direction: Sent to the external controller</li>
+                            <li>Sent by: PCU Module</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>Speed</td><td style="text-align:center">RPM</td><td style="text-align:center">0</td><td style="text-align:center">16</td><td>The absolute speed of rotation of the engine.</td></tr>
+                                                                <tr><td>Running</td><td style="text-align:center">Discrete</td><td style="text-align:center">16</td><td style="text-align:center">2</td><td>Set if the engine is currently running. Some installations
+                    may have a shaft running signal but no measure of the RPM.</td></tr>
+                                                                <tr><td>Warmup</td><td style="text-align:center">Discrete</td><td style="text-align:center">18</td><td style="text-align:center">2</td><td>Set if the engine is currently warming up. While warming up
+                    the engine may idle higher than demanded, limit the maximum speed, be damaged
+                    if a maximum speed is exceeded, or do other engine specific actions.</td></tr>
+                                                                <tr><td>Under Local Control</td><td style="text-align:center">Discrete</td><td style="text-align:center">20</td><td style="text-align:center">2</td><td>Set if control has been taken over at the engines local
+                    control panel. Control of the engine may have been lost. Cannot be overridden.</td></tr>
+                                                                                </table>
+                        
+                        <a name="pgn65291"></a><h3>2.19  PGN 65291 Engine Controller Status</h3>
+                        <p>Describes the state of the module controlling the engine.
+                            <ul>
+                            <li>Transmission rate: Every 1 s</li>
+                            <li>Priority: 6</li>
+                            <li>Direction: Sent to the external controller</li>
+                            <li>Sent by: PCU Module</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>In Shutdown</td><td style="text-align:center">bool</td><td style="text-align:center">0</td><td style="text-align:center">1</td><td>Set if the engine controller has detected a fault such as
+                    loss of demand or an error in demand and has shut down engine control. The
+                    engine will be at idle. The fault must be cleared and throttle demand returned
+                    to idle before control will resume.</td></tr>
+                                                                <tr><td>In Backup</td><td style="text-align:center">bool</td><td style="text-align:center">1</td><td style="text-align:center">1</td><td>Set if this module is under backup control.</td></tr>
+                                                                <tr><td>Start Allowed</td><td style="text-align:center">Discrete</td><td style="text-align:center">2</td><td style="text-align:center">2</td><td>Set if the engine is stopped, and throttle is idle, and the engine reports
+                    that it can be started. When this is set the engine may be started.</td></tr>
+                                                                                </table>
+                        
+                        <a name="pgn65292"></a><h3>2.20  PGN 65292 Supply Status</h3>
+                        <p>Describes the state of a power supply into one module.
+                            <ul>
+                            <li>Transmission rate: Every 1 s</li>
+                            <li>Priority: 6</li>
+                            <li>Direction: Sent to the external controller</li>
+                            <li>Sent by: PCU Module</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>Voltage</td><td style="text-align:center">Voltage</td><td style="text-align:center">0</td><td style="text-align:center">16</td><td>The voltage of the supply as it arrives at the module. May be less than the
+                    supply at the source due to losses in the system.</td></tr>
+                                                                <tr><td>Source</td><td style="text-align:center">SupplySource</td><td style="text-align:center">16</td><td style="text-align:center">4</td><td>The source of the supply into this module. Module referenced.</td></tr>
+                                                                <tr><td>Voltage OK</td><td style="text-align:center">Discrete</td><td style="text-align:center">20</td><td style="text-align:center">2</td><td>Set if the supply is at an acceptable level for normal operation.</td></tr>
+                                                                                </table>
+                        
+                        <a name="pgn65293"></a><h3>2.21  PGN 65293 Alarm</h3>
+                        <p>The alarm message represents one alarm on one module. An alarm is uniquely identified by the combination
+                of source module, code, sub-code, and origin.
+                Only one alarm with that combination may exist at any one time.
+                            <ul>
+                            <li>Transmission rate: Every 1 s</li>
+                            <li>Priority: 4</li>
+                            <li>Direction: Sent to the external controller</li>
+                            <li>Sent by: Any module</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>Code</td><td style="text-align:center">AlarmCode</td><td style="text-align:center">0</td><td style="text-align:center">16</td><td>The globally unique alarm code.</td></tr>
+                                                                <tr><td>Subcode</td><td style="text-align:center">AlarmSubcode</td><td style="text-align:center">16</td><td style="text-align:center">16</td><td>A alarm code specific sub code. Provides detail about the fault or alarm</td></tr>
+                                                                <tr><td>Origin</td><td style="text-align:center">AlarmOrigin</td><td style="text-align:center">32</td><td style="text-align:center">8</td><td>The original source of this alarm.</td></tr>
+                                                                <tr><td>Severity</td><td style="text-align:center">AlarmSeverity</td><td style="text-align:center">40</td><td style="text-align:center">4</td><td>The severity of the alarm.</td></tr>
+                                                                <tr><td>Acknowledged</td><td style="text-align:center">bool</td><td style="text-align:center">44</td><td style="text-align:center">1</td><td>Set if the alarm has been acknowledged.</td></tr>
+                                                                <tr><td>Cleared</td><td style="text-align:center">bool</td><td style="text-align:center">45</td><td style="text-align:center">1</td><td>Set if the fault has been removed.</td></tr>
+                                                                <tr><td>Silenced</td><td style="text-align:center">bool</td><td style="text-align:center">46</td><td style="text-align:center">1</td><td>Set if the alarm has been silenced without being acknowledged.
+                    Reserved for future use.</td></tr>
+                                                                <tr><td>Retriggered</td><td style="text-align:center">bool</td><td style="text-align:center">47</td><td style="text-align:center">1</td><td>Set if the alarm has been acknowledged but automatically re-triggered due to a time out.
+                    Reserved for future use.</td></tr>
+                                                                                </table>
+                        
+                        <a name="pgn65294"></a><h3>2.22  PGN 65294 Alarm Text</h3>
+                        <p>The text of the alarm in an appropriate form to show the operator.
+                The text may be different for a different code, sub-code, source address, or origin.
+                The module will provide text in only one language. It is the responsibility of the external
+                controller to translate this into the appropriate language for the operator.
+                            <ul>
+                            <li>Transmission rate: On request only</li>
+                            <li>Priority: 6</li>
+                            <li>Direction: Sent to the external controller</li>
+                            <li>Sent by: Any module</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>Code</td><td style="text-align:center">AlarmCode</td><td style="text-align:center">0</td><td style="text-align:center">16</td><td>The globally unique alarm code.</td></tr>
+                                                                <tr><td>Subcode</td><td style="text-align:center">AlarmSubcode</td><td style="text-align:center">16</td><td style="text-align:center">16</td><td>A alarm code specific sub code. Provides detail about the fault or alarm.</td></tr>
+                                                                <tr><td>Origin</td><td style="text-align:center">AlarmOrigin</td><td style="text-align:center">32</td><td style="text-align:center">8</td><td>The original source of this alarm.</td></tr>
+                                                                <tr><td>Text</td><td style="text-align:center">ByteArray</td><td style="text-align:center">40</td><td style="text-align:center">Variable</td><td>The operator visible text.</td></tr>
+                                                    </table>
+                        
+                        <a name="pgn65295"></a><h3>2.23  PGN 65295 Waterjet Steering Demand</h3>
+                        <p>Controls the steering nozzle position.
+                            <ul>
+                            <li>Transmission rate: Every 100 ms</li>
+                            <li>Priority: 3</li>
+                            <li>Direction: Received from the external controller</li>
+                            <li>Sent by: Waterjet Controllers</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>Target</td><td style="text-align:center">Address</td><td style="text-align:center">0</td><td style="text-align:center">8</td><td>The target address of the waterjet to control. A target of
+                    'Global' controls all waterjets simultaneously.</td></tr>
+                                                                <tr><td>Position</td><td style="text-align:center">Percentage</td><td style="text-align:center">8</td><td style="text-align:center">16</td><td>The target steering position.</td></tr>
+                                                                                </table>
+                        
+                        <a name="pgn65296"></a><h3>2.24  PGN 65296 Waterjet Reverse Demand</h3>
+                        <p>Controls the reverse duct position.
+                            <ul>
+                            <li>Transmission rate: Every 100 ms</li>
+                            <li>Priority: 3</li>
+                            <li>Direction: Received from the external controller</li>
+                            <li>Sent by: Waterjet Controllers</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>Target</td><td style="text-align:center">Address</td><td style="text-align:center">0</td><td style="text-align:center">8</td><td>The target address of the waterjet to control. A target of 'Global' controls all waterjets simultaneously.</td></tr>
+                                                                <tr><td>Position</td><td style="text-align:center">Percentage</td><td style="text-align:center">8</td><td style="text-align:center">16</td><td>The target reverse position.</td></tr>
+                                                                                </table>
+                        
+                        <a name="pgn65297"></a><h3>2.25  PGN 65297 Engine Demand</h3>
+                        <p>Controls the engine throttle.
+                            <ul>
+                            <li>Transmission rate: Every 100 ms</li>
+                            <li>Priority: 3</li>
+                            <li>Direction: Received from the external controller</li>
+                            <li>Sent by: Engine Controllers</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>Target</td><td style="text-align:center">Address</td><td style="text-align:center">0</td><td style="text-align:center">8</td><td>The target address of the engine to control. A target of
+                    'Global' controls all engines simultaneously.</td></tr>
+                                                                <tr><td>Position</td><td style="text-align:center">PercentageSingleSided</td><td style="text-align:center">8</td><td style="text-align:center">16</td><td>The target throttle position. Note that the achieved engine
+                    speed is engine, load, boat speed, and installation dependant.</td></tr>
+                                                                                </table>
+                        
+                        <a name="pgn65298"></a><h3>2.26  PGN 65298 Vessel Thrust Demand</h3>
+                        <p>Controls the overall thrust on the boat by appropriately setting the
+                steering, reverse, and throttle positions on all engines and waterjets.
+
+                The vessel thrust demand is limited to the manoeuvring thrust envelope intended
+                for low speed manoeuvring of the vessel.
+
+                This thrust may be an approximation, may be non-linear, and may require
+                calibration of the vessel at commissioning time. Contact your HamiltonJet
+                representative for details on the implementation and your vessel.
+                            <ul>
+                            <li>Transmission rate: Every 100 ms</li>
+                            <li>Priority: 3</li>
+                            <li>Direction: Received from the external controller</li>
+                            <li>Sent by: XCI</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>Surge</td><td style="text-align:center">Percentage</td><td style="text-align:center">0</td><td style="text-align:center">16</td><td>The surge (X) demand where 100 % represents ahead, 0 %
+                    represents zero speed, and -100 % represents astern.</td></tr>
+                                                                <tr><td>Sway</td><td style="text-align:center">Percentage</td><td style="text-align:center">16</td><td style="text-align:center">16</td><td>The sway (Y) demand where 100 % represents to starboard, 0
+                    % represents zero speed, and -100 % represents to port.</td></tr>
+                                                                <tr><td>Yaw</td><td style="text-align:center">Percentage</td><td style="text-align:center">32</td><td style="text-align:center">16</td><td>The yaw (theta) demand where 100 % represents to starboard,
+                    0 % represents ahead, and -100 % represents to port.</td></tr>
+                                                                                </table>
+                        
+                        <a name="pgn65299"></a><h3>2.27  PGN 65299 Transmission Demand</h3>
+                        <p>Controls the gear on a transmission. The gear may not change if the interlocks are present.
+                            <ul>
+                            <li>Transmission rate: Every 100 ms</li>
+                            <li>Priority: 3</li>
+                            <li>Direction: Received from the external controller</li>
+                            <li>Sent by: Engine Controllers</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>Target</td><td style="text-align:center">Address</td><td style="text-align:center">0</td><td style="text-align:center">8</td><td>The target address of the transmission to control. A
+                    target of 'Global' controls all transmissions simultaneously.</td></tr>
+                                                                <tr><td>Position</td><td style="text-align:center">TransmissionGear</td><td style="text-align:center">8</td><td style="text-align:center">4</td><td>The target gear.</td></tr>
+                                                                                </table>
+                        
+                        <a name="pgn65300"></a><h3>2.28  PGN 65300 Transfer Demand</h3>
+                        <p>Represents the requested state of transfer and the intended control
+                location. Sent by the external controller to take control, lock, and to engage and
+                disengage the autopilot.
+
+                An interlock may stop control from transferring. The external system should monitor
+                the `Transfer detail` field in the External Control Interface message for the deny
+                reason.
+                            <ul>
+                            <li>Transmission rate: Every 1 s</li>
+                            <li>Priority: 3</li>
+                            <li>Direction: Received from the external controller</li>
+                            <li>Sent by: XCI</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>Take Control</td><td style="text-align:center">bool</td><td style="text-align:center">0</td><td style="text-align:center">1</td><td>Set when the external controller intends to take control. A rising edge must be seen
+                    on this bit to action the take control process.
+
+                    The external control must monitor the External Control
+                    Interface message to determine if it is actually in control and to determine
+                    why it has not taken control.</td></tr>
+                                                                <tr><td>Lock Control</td><td style="text-align:center">bool</td><td style="text-align:center">1</td><td style="text-align:center">1</td><td>Set to lock control at the external control. Any attempts to transfer to a different
+                    system shall be denied. Has no effect unless `Take Control` is also set and control
+                    is at the external system.</td></tr>
+                                                                <tr><td>Autopilot Allowed</td><td style="text-align:center">bool</td><td style="text-align:center">2</td><td style="text-align:center">1</td><td>Set to allow the autopilot to engage. Clear to forcibly disengage the autopilot.
+                    Has no effect unless `In control` is also set and control is at the external system.</td></tr>
+                                                                                </table>
+                        
+                        <a name="pgn65301"></a><h3>2.29  PGN 65301 Alarm Acknowledge</h3>
+                        <p>Acknowledges an alarm. Sent by the external controller.
+                If sent to the global address, acknowledges all alarms of this code and sub code.
+                            <ul>
+                            <li>Transmission rate: On request only</li>
+                            <li>Priority: 6</li>
+                            <li>Direction: Received from the external controller</li>
+                            <li>Sent by: Any module</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>Target</td><td style="text-align:center">Address</td><td style="text-align:center">0</td><td style="text-align:center">8</td><td>The address of the module with the alarm. May be `Global`.</td></tr>
+                                                                <tr><td>Code</td><td style="text-align:center">AlarmCode</td><td style="text-align:center">8</td><td style="text-align:center">16</td><td>The globally unique alarm code.</td></tr>
+                                                                <tr><td>Subcode</td><td style="text-align:center">AlarmSubcode</td><td style="text-align:center">24</td><td style="text-align:center">16</td><td>The alarm sub code of the alarm to acknowledge.</td></tr>
+                                                                <tr><td>Origin</td><td style="text-align:center">AlarmOrigin</td><td style="text-align:center">40</td><td style="text-align:center">8</td><td>The original source of this alarm.</td></tr>
+                                                                                </table>
+                        
+                        <a name="pgn65303"></a><h3>2.30  PGN 65303 Advanced Control Status</h3>
+                        <p>This message describes the state of the Advanced Control.
+                            <ul>
+                            <li>Transmission rate: Every 1 s</li>
+                            <li>Priority: 6</li>
+                            <li>Direction: Sent to the external controller</li>
+                            <li>Sent by: XCI</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>Advanced Control OK</td><td style="text-align:center">bool</td><td style="text-align:center">0</td><td style="text-align:center">1</td><td>Set if the system is available for Advanced Control modes.</td></tr>
+                                                                                            <tr><td>Advanced Control Mode</td><td style="text-align:center">AdvancedControlMode</td><td style="text-align:center">8</td><td style="text-align:center">8</td><td>Provides detail on the Advanced Control mode.</td></tr>
+                                                                <tr><td>Sensor Status</td><td style="text-align:center">SensorStatus</td><td style="text-align:center">16</td><td style="text-align:center">8</td><td>Provides detail on the Advanced Controls sensors. This is a binary word which can contain any of multiple bits.</td></tr>
+                                                                <tr><td>Control Status</td><td style="text-align:center">ControlStatus</td><td style="text-align:center">24</td><td style="text-align:center">8</td><td>Provides detail on the Advanced Controls control. This is a binary word which can contain any of multiple bits.</td></tr>
+                                                                <tr><td>Advanced Control Detail</td><td style="text-align:center">AdvancedControlDetail</td><td style="text-align:center">32</td><td style="text-align:center">8</td><td>Provides detail on the availability of Advanced Control.</td></tr>
+                                                                                </table>
+                        
+                        <a name="pgn65304"></a><h3>2.31  PGN 65304 Advanced Control Errors</h3>
+                        <p>This message outputs the errors in the internal control loop.
+                            <ul>
+                            <li>Transmission rate: Every 250 ms when in JETanchor control</li>
+                            <li>Priority: 6</li>
+                            <li>Direction: Sent to the external controller</li>
+                            <li>Sent by: XCI</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>Error Surge</td><td style="text-align:center">ErrorDistance</td><td style="text-align:center">0</td><td style="text-align:center">16</td><td>The error in the surge axis control loop measured in millimetres.</td></tr>
+                                                                <tr><td>Error Sway</td><td style="text-align:center">ErrorDistance</td><td style="text-align:center">16</td><td style="text-align:center">16</td><td>The error in the sway axis control loop measured in millimetres.</td></tr>
+                                                                <tr><td>Error Yaw</td><td style="text-align:center">ErrorAngular</td><td style="text-align:center">32</td><td style="text-align:center">16</td><td>The error in the yaw axis control loop measured in 0.1 milliradians.</td></tr>
+                                                                                </table>
+                        
+                        <a name="pgn65305"></a><h3>2.32  PGN 65305 Advanced Control GPS Dynamics</h3>
+                        <p>This message outputs the dynamic information from the GPS.
+                            <ul>
+                            <li>Transmission rate: On request only</li>
+                            <li>Priority: 6</li>
+                            <li>Direction: Sent to the external controller</li>
+                            <li>Sent by: XCI</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>GPS Velocity North</td><td style="text-align:center">Velocity</td><td style="text-align:center">0</td><td style="text-align:center">16</td><td>The GPS velocity north.</td></tr>
+                                                                <tr><td>GPS Velocity East</td><td style="text-align:center">Velocity</td><td style="text-align:center">16</td><td style="text-align:center">16</td><td>The GPS velocity east.</td></tr>
+                                                                <tr><td>GPS Heading</td><td style="text-align:center">Heading</td><td style="text-align:center">32</td><td style="text-align:center">16</td><td>The GPS heading.</td></tr>
+                                                                <tr><td>GPS Rate Of Turn</td><td style="text-align:center">RateOfTurn</td><td style="text-align:center">48</td><td style="text-align:center">16</td><td>The GPS rate of turn.</td></tr>
+                                                    </table>
+                        
+                        <a name="pgn65306"></a><h3>2.33  PGN 65306 Advanced Control GPS Position And Accuracy</h3>
+                        <p>This message outputs the information from the GPS.
+                            <ul>
+                            <li>Transmission rate: On request only</li>
+                            <li>Priority: 6</li>
+                            <li>Direction: Sent to the external controller</li>
+                            <li>Sent by: XCI</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>GPS Latitude Degrees</td><td style="text-align:center">LatitudeDegrees</td><td style="text-align:center">0</td><td style="text-align:center">8</td><td>The GPS latitude degrees.</td></tr>
+                                                                <tr><td>GPS Latitude Fraction</td><td style="text-align:center">FractionOfADegree</td><td style="text-align:center">8</td><td style="text-align:center">32</td><td>The GPS latitude fraction.</td></tr>
+                                                                <tr><td>GPS Longitude Degrees</td><td style="text-align:center">LongitudeDegrees</td><td style="text-align:center">40</td><td style="text-align:center">16</td><td>The GPS longitude degrees.</td></tr>
+                                                                <tr><td>GPS Longitude Fraction</td><td style="text-align:center">FractionOfADegree</td><td style="text-align:center">56</td><td style="text-align:center">32</td><td>The GPS longitude fraction.</td></tr>
+                                                                <tr><td>GPS Number Of Satellites</td><td style="text-align:center">Satellites</td><td style="text-align:center">88</td><td style="text-align:center">8</td><td>The GPS number of satellites.</td></tr>
+                                                                <tr><td>GPS HDOP</td><td style="text-align:center">HDOP</td><td style="text-align:center">96</td><td style="text-align:center">8</td><td>The GPS horizontal dilution of precision.</td></tr>
+                                                    </table>
+                        
+                        <a name="pgn65307"></a><h3>2.34  PGN 65307 Advanced Control Demand</h3>
+                        <p>Enable Advanced Control modes.
+                            <ul>
+                            <li>Transmission rate: Every 1 s</li>
+                            <li>Priority: 3</li>
+                            <li>Direction: Received from the external controller</li>
+                            <li>Sent by: XCI</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>Enable Station Keeping</td><td style="text-align:center">bool</td><td style="text-align:center">0</td><td style="text-align:center">1</td><td>Set to enable the Advanced Controls into the station keeping mode.</td></tr>
+                                                                <tr><td>Enable Virtual Anchor</td><td style="text-align:center">bool</td><td style="text-align:center">1</td><td style="text-align:center">1</td><td>Set to enable the Advanced Controls into the virtual anchor mode.</td></tr>
+                                                                                </table>
+                        
+                        <a name="pgn65308"></a><h3>2.35  PGN 65308 Idle RPM Demand</h3>
+                        <p>Controls the Idle RPM for all Engines.
+                            <ul>
+                            <li>Transmission rate: Every 1 s</li>
+                            <li>Priority: 3</li>
+                            <li>Direction: Received from the external controller</li>
+                            <li>Sent by: Engine Controllers</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>Idle</td><td style="text-align:center">PercentageSingleSided</td><td style="text-align:center">0</td><td style="text-align:center">16</td><td>The Idle RPM demand. This is limited internally by a parameter 'Maximum Idle Throttle Adjustment'.
+                    If this value is exceeded it will be limited to this parameter.</td></tr>
+                                                                                </table>
+                        
+                        <a name="pgn65317"></a><h3>2.36  PGN 65317 Vessel Heading And Velocity Status</h3>
+                        <p>This message outputs the information from the vessel controller.
+                            <ul>
+                            <li>Transmission rate: Every 100 ms when in Heading and Velocity control</li>
+                            <li>Priority: 3</li>
+                            <li>Direction: Sent to the external controller</li>
+                            <li>Sent by: XCI</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>Heading</td><td style="text-align:center">Heading</td><td style="text-align:center">0</td><td style="text-align:center">16</td><td>The current vessel heading.</td></tr>
+                                                                <tr><td>Velocity</td><td style="text-align:center">Velocity</td><td style="text-align:center">16</td><td style="text-align:center">16</td><td>The current vessel velocity.</td></tr>
+                                                                <tr><td>Rate Of Turn</td><td style="text-align:center">RateOfTurn</td><td style="text-align:center">32</td><td style="text-align:center">16</td><td>The current vessel rate of turn.</td></tr>
+                                                                                </table>
+                        
+                        <a name="pgn65337"></a><h3>2.37  PGN 65337 Vessel Heading And Velocity Demand</h3>
+                        <p>Controls the vessel heading and velocity demand.
+                            <ul>
+                            <li>Transmission rate: Every 100 ms</li>
+                            <li>Priority: 3</li>
+                            <li>Direction: Received from the external controller</li>
+                            <li>Sent by: XCI</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>Heading</td><td style="text-align:center">Heading</td><td style="text-align:center">0</td><td style="text-align:center">16</td><td>The target heading demand.</td></tr>
+                                                                <tr><td>Velocity</td><td style="text-align:center">Velocity</td><td style="text-align:center">16</td><td style="text-align:center">16</td><td>The target velocity demand.</td></tr>
+                                                                <tr><td>Maximum Rate Of Turn</td><td style="text-align:center">MaximumRateOfTurn</td><td style="text-align:center">32</td><td style="text-align:center">8</td><td>The maximum rate of turn limit.</td></tr>
+                                                                <tr><td>Maximum Surge Acceleration</td><td style="text-align:center">MaximumAcceleration</td><td style="text-align:center">40</td><td style="text-align:center">8</td><td>The maximum surge acceleration.</td></tr>
+                                                                                </table>
+                        
+                        <a name="pgn65338"></a><h3>2.38  PGN 65338 Vessel Heading And Surge Thrust Demand</h3>
+                        <p>Controls the vessel heading and surge thrust demand.
+                            <ul>
+                            <li>Transmission rate: Every 100 ms</li>
+                            <li>Priority: 3</li>
+                            <li>Direction: Received from the external controller</li>
+                            <li>Sent by: XCI</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>Heading</td><td style="text-align:center">Heading</td><td style="text-align:center">0</td><td style="text-align:center">16</td><td>The target heading demand.</td></tr>
+                                                                <tr><td>Surge Thrust</td><td style="text-align:center">Percentage</td><td style="text-align:center">16</td><td style="text-align:center">16</td><td>The surge thrust demand operates from the full thrust envelope. This allows
+                    for high speed manoeuvring of the vessel. Caution is recommended at high surge
+                    thrust demands given the high thrust forces available.
+
+                    This thrust may be an approximation, may be non-linear, and may require
+                    calibration of the vessel at commissioning time. Contact your HamiltonJet
+                    representative for details on the implementation and your vessel.
+
+                    The surge (X) demand where 100 % represents ahead, 0 %
+                    represents zero speed, and -100 % represents astern.</td></tr>
+                                                                <tr><td>Maximum Rate Of Turn</td><td style="text-align:center">MaximumRateOfTurn</td><td style="text-align:center">32</td><td style="text-align:center">8</td><td>The maximum rate of turn limit.</td></tr>
+                                                                                </table>
+                        
+                        <a name="pgn65339"></a><h3>2.39  PGN 65339 Vessel Yaw Thrust And Velocity Demand</h3>
+                        <p>Controls the vessel velocity and yaw thrust demand.
+                            <ul>
+                            <li>Transmission rate: Every 100 ms</li>
+                            <li>Priority: 3</li>
+                            <li>Direction: Received from the external controller</li>
+                            <li>Sent by: XCI</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>Yaw Thrust</td><td style="text-align:center">Percentage</td><td style="text-align:center">0</td><td style="text-align:center">16</td><td>The yaw thrust demand operates from the full thrust envelope. This allows
+                    for high speed manoeuvring of the vessel. Caution is recommended at high yaw
+                    thrust demands given the high thrust forces available.
+
+                    This thrust may be an approximation, may be non-linear, and may require
+                    calibration of the vessel at commissioning time. Contact your HamiltonJet
+                    representative for details on the implementation and your vessel.
+
+                    The yaw (theta) demand where 100 % represents to starboard,
+                    0 % represents ahead, and -100 % represents to port.</td></tr>
+                                                                <tr><td>Velocity</td><td style="text-align:center">Velocity</td><td style="text-align:center">16</td><td style="text-align:center">16</td><td>The target velocity demand.</td></tr>
+                                                                <tr><td>Maximum Surge Acceleration</td><td style="text-align:center">MaximumAcceleration</td><td style="text-align:center">32</td><td style="text-align:center">8</td><td>The maximum surge acceleration.</td></tr>
+                                                                                </table>
+                        
+                        <a name="pgn65340"></a><h3>2.40  PGN 65340 Control Set Feedback</h3>
+                        <p>Represents the current state of a control set from a defined operating position.
+                            <ul>
+                            <li>Transmission rate: Every 1000 ms or on change when enabled</li>
+                            <li>Priority: 6</li>
+                            <li>Direction: Sent to the external controller</li>
+                            <li>Sent by: XCI</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>Control Station</td><td style="text-align:center">ControlStation</td><td style="text-align:center">0</td><td style="text-align:center">3</td><td>Defines the control station location.</td></tr>
+                                                                <tr><td>Operator Position</td><td style="text-align:center">OperatorPosition</td><td style="text-align:center">3</td><td style="text-align:center">3</td><td>Defines the operator position location within the control station.</td></tr>
+                                                                <tr><td>Control Set</td><td style="text-align:center">ControlSet</td><td style="text-align:center">6</td><td style="text-align:center">3</td><td>Defines the control set instance within the operator position.</td></tr>
+                                                                <tr><td>In Control</td><td style="text-align:center">bool</td><td style="text-align:center">9</td><td style="text-align:center">1</td><td>Set when the control set is in control of the vessel.</td></tr>
+                                                                <tr><td>Locked</td><td style="text-align:center">bool</td><td style="text-align:center">10</td><td style="text-align:center">1</td><td>Set when the control set is locked.</td></tr>
+                                                                <tr><td>Three Axis</td><td style="text-align:center">bool</td><td style="text-align:center">11</td><td style="text-align:center">1</td><td>Set when the control set is a three axis device.</td></tr>
+                                                                                            <tr><td>Position 0</td><td style="text-align:center">PercentageShortish</td><td style="text-align:center">14</td><td style="text-align:center">10</td><td>If the control set is a standard control set Position 0
+                    represents the helm position.
+
+                    If the control set is a three axis control set Position 0
+                    represents the yaw axis position.</td></tr>
+                                                                <tr><td>Position 1</td><td style="text-align:center">PercentageShortish</td><td style="text-align:center">24</td><td style="text-align:center">10</td><td>If the control set is a standard control set Position 1
+                    represents the port reverse lever position.
+
+                    If the control set is a three axis control set Position 1
+                    represents the sway axis position.</td></tr>
+                                                                <tr><td>Position 2</td><td style="text-align:center">PercentageShortish</td><td style="text-align:center">34</td><td style="text-align:center">10</td><td>If the control set is a standard control set Position 2
+                    represents the port throttle lever position.
+
+                    If the control set is a three axis control set Position 2
+                    represents the surge axis position.</td></tr>
+                                                                <tr><td>Position 3</td><td style="text-align:center">PercentageShortish</td><td style="text-align:center">44</td><td style="text-align:center">10</td><td>If the control set is a standard control set Position 3
+                    represents the starboard reverse lever position.
+
+                    If the control set is a three axis control set Position 3
+                    is set to Not Fitted.</td></tr>
+                                                                <tr><td>Position 4</td><td style="text-align:center">PercentageShortish</td><td style="text-align:center">54</td><td style="text-align:center">10</td><td>If the control set is a standard control set Position 4
+                    represents the starboard throttle lever position.
+
+                    If the control set is a three axis control set Position 4
+                    is set to Not Fitted.</td></tr>
+                                                    </table>
+                        
+                        <a name="pgn65377"></a><h3>2.41  PGN 65377 Electric And Hybrid Vessel Status</h3>
+                        <p>Vessel power mode and mode availability information for Electric and Hybrid vessels.
+                            <ul>
+                            <li>Transmission rate: Every 1 s</li>
+                            <li>Priority: 3</li>
+                            <li>Direction: Sent to the external controller</li>
+                            <li>Sent by: XCI</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>Vessel Power Mode</td><td style="text-align:center">VesselPowerMode</td><td style="text-align:center">0</td><td style="text-align:center">4</td><td></td></tr>
+                                                                <tr><td>Hybrid Automatic Is Available</td><td style="text-align:center">bool</td><td style="text-align:center">4</td><td style="text-align:center">1</td><td></td></tr>
+                                                                <tr><td>Hybrid Electric Is Available</td><td style="text-align:center">bool</td><td style="text-align:center">5</td><td style="text-align:center">1</td><td></td></tr>
+                                                                <tr><td>Hybrid Boost Is Available</td><td style="text-align:center">bool</td><td style="text-align:center">6</td><td style="text-align:center">1</td><td></td></tr>
+                                                                <tr><td>Hybrid Diesel Is Available</td><td style="text-align:center">bool</td><td style="text-align:center">7</td><td style="text-align:center">1</td><td></td></tr>
+                                                                <tr><td>Hybrid Generation Is Available</td><td style="text-align:center">bool</td><td style="text-align:center">8</td><td style="text-align:center">1</td><td></td></tr>
+                                                                <tr><td>Shore Charging Start Is Available</td><td style="text-align:center">bool</td><td style="text-align:center">9</td><td style="text-align:center">1</td><td></td></tr>
+                                                                <tr><td>Shore Charging Stop Is Available</td><td style="text-align:center">bool</td><td style="text-align:center">10</td><td style="text-align:center">1</td><td></td></tr>
+                                                                <tr><td>Electrical System Stop Is Available</td><td style="text-align:center">bool*</td><td style="text-align:center">11</td><td style="text-align:center">Variable</td><td></td></tr>
+                                                                <tr><td>Electrical System Switchboard Start Is Available</td><td style="text-align:center">bool*</td><td style="text-align:center">12</td><td style="text-align:center">Variable</td><td></td></tr>
+                                                                <tr><td>Electrical System Genset Start Is Available</td><td style="text-align:center">bool*</td><td style="text-align:center">13</td><td style="text-align:center">Variable</td><td></td></tr>
+                                                                <tr><td>Begin Genset Warm-Up Is Available</td><td style="text-align:center">bool*</td><td style="text-align:center">14</td><td style="text-align:center">Variable</td><td></td></tr>
+                                                                <tr><td>Cancel Genset Warm-Up Is Available</td><td style="text-align:center">bool*</td><td style="text-align:center">15</td><td style="text-align:center">Variable</td><td></td></tr>
+                                                                                </table>
+                        
+                        <a name="pgn65378"></a><h3>2.42  PGN 65378 Electric And Hybrid Button Input</h3>
+                        <p>Electric and hybrid-specific button input for associated input to an Operator Position.
+                            <ul>
+                            <li>Transmission rate: Every 1 s</li>
+                            <li>Priority: 3</li>
+                            <li>Direction: Received from the external controller</li>
+                            <li>Sent by: XCI</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>Hybrid Automatic</td><td style="text-align:center">Discrete</td><td style="text-align:center">0</td><td style="text-align:center">2</td><td></td></tr>
+                                                                <tr><td>Hybrid Electric</td><td style="text-align:center">Discrete</td><td style="text-align:center">2</td><td style="text-align:center">2</td><td></td></tr>
+                                                                <tr><td>Hybrid Diesel</td><td style="text-align:center">Discrete</td><td style="text-align:center">4</td><td style="text-align:center">2</td><td></td></tr>
+                                                                <tr><td>Hybrid Generation</td><td style="text-align:center">Discrete</td><td style="text-align:center">6</td><td style="text-align:center">2</td><td></td></tr>
+                                                                <tr><td>Hybrid Boost</td><td style="text-align:center">Discrete</td><td style="text-align:center">8</td><td style="text-align:center">2</td><td></td></tr>
+                                                                <tr><td>Clear Electrical System Faults</td><td style="text-align:center">Discrete*</td><td style="text-align:center">10</td><td style="text-align:center">Variable</td><td></td></tr>
+                                                                <tr><td>Shore Charging Start</td><td style="text-align:center">Discrete</td><td style="text-align:center">12</td><td style="text-align:center">2</td><td></td></tr>
+                                                                <tr><td>Shore Charging Stop</td><td style="text-align:center">Discrete</td><td style="text-align:center">14</td><td style="text-align:center">2</td><td></td></tr>
+                                                                <tr><td>Hybrid Genset Nominal</td><td style="text-align:center">Discrete</td><td style="text-align:center">16</td><td style="text-align:center">2</td><td></td></tr>
+                                                                <tr><td>Hybrid Genset Maximum</td><td style="text-align:center">Discrete</td><td style="text-align:center">18</td><td style="text-align:center">2</td><td></td></tr>
+                                                                <tr><td>Electrical System Stop</td><td style="text-align:center">Discrete*</td><td style="text-align:center">20</td><td style="text-align:center">Variable</td><td></td></tr>
+                                                                <tr><td>Electrical System Switchboard Start</td><td style="text-align:center">Discrete*</td><td style="text-align:center">22</td><td style="text-align:center">Variable</td><td></td></tr>
+                                                                <tr><td>Electrical System Genset Start</td><td style="text-align:center">Discrete*</td><td style="text-align:center">24</td><td style="text-align:center">Variable</td><td></td></tr>
+                                                                <tr><td>Begin Genset Warm-Up</td><td style="text-align:center">Discrete*</td><td style="text-align:center">26</td><td style="text-align:center">Variable</td><td></td></tr>
+                                                                <tr><td>Cancel Genset Warm-Up</td><td style="text-align:center">Discrete*</td><td style="text-align:center">28</td><td style="text-align:center">Variable</td><td></td></tr>
+                                                                                </table>
+                        
+                        <a name="pgn65379"></a><h3>2.43  PGN 65379 Operator Position Button Input</h3>
+                        <p>Button input for associated input to an Operator Position.
+                            <ul>
+                            <li>Transmission rate: Every 1 s</li>
+                            <li>Priority: 3</li>
+                            <li>Direction: Received from the external controller</li>
+                            <li>Sent by: XCI</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>Alarm Ack Or Silence</td><td style="text-align:center">Discrete</td><td style="text-align:center">0</td><td style="text-align:center">2</td><td></td></tr>
+                                                                                </table>
+                        
+                        <a name="pgn65380"></a><h3>2.44  PGN 65380 Operator Position Status</h3>
+                        <p>Operator Position Alarm Status
+                            <ul>
+                            <li>Transmission rate: Every 1 s</li>
+                            <li>Priority: 3</li>
+                            <li>Direction: Sent to the external controller</li>
+                            <li>Sent by: XCI</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>Control Station</td><td style="text-align:center">ControlStation</td><td style="text-align:center">0</td><td style="text-align:center">3</td><td>Defines the control station location.</td></tr>
+                                                                <tr><td>Operator Position</td><td style="text-align:center">OperatorPosition</td><td style="text-align:center">3</td><td style="text-align:center">3</td><td>Defines the operator position location within the control station.</td></tr>
+                                                                <tr><td>Indicated Alarm Code</td><td style="text-align:center">AlarmCode</td><td style="text-align:center">6</td><td style="text-align:center">16</td><td>The globally unique alarm code for the notification being displayed at the control station.
+                    For AVX, this is the notification being displayed on the SDU at the first operating position of the control station.</td></tr>
+                                                                <tr><td>Indicated Alarm Source</td><td style="text-align:center">Address</td><td style="text-align:center">22</td><td style="text-align:center">8</td><td>The source address for the alarm.</td></tr>
+                                                                <tr><td>Indicated Alarm Subcode</td><td style="text-align:center">AlarmSubcode</td><td style="text-align:center">30</td><td style="text-align:center">16</td><td>The alarm code specific sub code for the notification being displayed at the control station.
+                    For AVX, this is the notification being displayed on the SDU at the first operating position of the control station.</td></tr>
+                                                                <tr><td>Indicated Alarm Origin</td><td style="text-align:center">AlarmOrigin</td><td style="text-align:center">46</td><td style="text-align:center">8</td><td>The original source of the notification being displayed at the control station.
+                    For AVX, this is the notification being displayed on the SDU at the first operating position of the control station.</td></tr>
+                                                                <tr><td>In Control</td><td style="text-align:center">bool</td><td style="text-align:center">54</td><td style="text-align:center">1</td><td>Set to true when any control set within this operator position is in control of the vessel.</td></tr>
+                                                                                </table>
+                        
+                        <a name="pgn65381"></a><h3>2.45  PGN 65381 Sub-System Reset</h3>
+                        <p>Attempt to reset the sub-system related to an alarm.
+                Not supported on all systems, and may not be supported for all alarm codes.
+                            <ul>
+                            <li>Transmission rate: On request only</li>
+                            <li>Priority: 6</li>
+                            <li>Direction: Received from the external controller</li>
+                            <li>Sent by: XCI</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>Target</td><td style="text-align:center">Address</td><td style="text-align:center">0</td><td style="text-align:center">8</td><td>The address of the module with the alarm. May be `Global`.</td></tr>
+                                                                <tr><td>Code</td><td style="text-align:center">AlarmCode</td><td style="text-align:center">8</td><td style="text-align:center">16</td><td>The globally unique alarm code.</td></tr>
+                                                                <tr><td>Subcode</td><td style="text-align:center">AlarmSubcode</td><td style="text-align:center">24</td><td style="text-align:center">16</td><td>The alarm sub code of the alarm to acknowledge.</td></tr>
+                                                                <tr><td>Origin</td><td style="text-align:center">AlarmOrigin</td><td style="text-align:center">40</td><td style="text-align:center">8</td><td>The original source of this alarm.</td></tr>
+                                                                                </table>
+                        
+                        <a name="pgn65390"></a><h3>2.46  PGN 65390 Error Page</h3>
+                        <p>An Error Page contains up to two (Error Code, Error Subcode) pairs. Each error is uniquely identified
+                by the combination of Error Code, Error Subcode, and sending address. The sending address identifies
+                the origin. Multiple Error Pages are sent to comprise an error list of active errors. Each unique error
+                only occurs once in the error list.
+                The encoding of the Error Code and Error Subcode depends on the sending address.
+                The encoding is implementation specific, and not documented here.
+                            <ul>
+                            <li>Transmission rate: Every 25 ms</li>
+                            <li>Priority: 6</li>
+                            <li>Direction: Sent to the external controller</li>
+                            <li>Sent by: Any module</li>
+                            </ul>
+                        </p>
+
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                                                            <tr><td>Error Codes</td><td style="text-align:center">ErrorCode*</td><td style="text-align:center">0</td><td style="text-align:center">Variable</td><td></td></tr>
+                                                                <tr><td>Error Subcodes</td><td style="text-align:center">ErrorSubcode*</td><td style="text-align:center">16</td><td style="text-align:center">Variable</td><td></td></tr>
+                                                    </table>
+                        
+
+                    <a name="pgn126464"></a><h3>2.47  PGN 126464 PGN List</h3>
+                    <p>The list of PGNs transmitted or received by this module. <p>On J1939 networks, requesting this PGN will cause a receive list PGN and a separate transmit list PGN to be transmitted. See the function code field for the type. <p>
+                        <ul>
+                        <li>Transmission rate: On request only</li>
+                        <li>Length: At least 8 bits</li>
+                        <li>Priority: 6</li>
+                        <li>Direction: Sent to the external controller</li>
+                        <li>Sent by: Any module</li>
+                        </ul>
+                    </p>
+
+                    <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                        <tr><td>Group Function</td><td style="text-align:center">uint8</td><td style="text-align:center">0</td>
+                            <td style="text-align:center">8</td><td>The type of this PGN.</td></tr>
+                        <tr><td>Parameter Group Numbers</td><td>ByteArray</td><td style="text-align:center">8</td>
+                            <td style="text-align:center">Variable</td><td>A list of PGNs.</td></tr>
+                    </table>
+
+                    <hr>
+
+                                                            <a name="pgnindex"></a><h2>3  PGN Index</h2>
+
+                    <li><a href="#pgn59392">PGN 59392</a>: Acknowledgement Message</li>
+                    <li><a href="#pgn59904">PGN 59904</a>: Request</li>
+                    <li><a href="#pgn60160">PGN 60160</a>: Data Transfer</li>
+                    <li><a href="#pgn60416">PGN 60416</a>: Connection Mgmt</li>
+                    <li><a href="#pgn60928">PGN 60928</a>: Address Claimed</li>
+                    <li><a href="#pgn65242">PGN 65242</a>: Software Identification</li>
+                    <li><a href="#pgn65259">PGN 65259</a>: Component Identification</li>
+
+                        <li><a href="#pgn65280">PGN 65280:</a> System Status</li>
+                        <li><a href="#pgn65281">PGN 65281:</a> External Control Interface</li>
+                        <li><a href="#pgn65282">PGN 65282:</a> Autopilot Status</li>
+                        <li><a href="#pgn65283">PGN 65283:</a> Waterjet Steering Status</li>
+                        <li><a href="#pgn65284">PGN 65284:</a> Waterjet Reverse Status</li>
+                        <li><a href="#pgn65285">PGN 65285:</a> Thrust Bearing</li>
+                        <li><a href="#pgn65286">PGN 65286:</a> Hydraulic Power Unit</li>
+                        <li><a href="#pgn65287">PGN 65287:</a> Waterjet Controller Status</li>
+                        <li><a href="#pgn65288">PGN 65288:</a> Transmission Status</li>
+                        <li><a href="#pgn65289">PGN 65289:</a> Shaft Status</li>
+                        <li><a href="#pgn65290">PGN 65290:</a> Engine Status</li>
+                        <li><a href="#pgn65291">PGN 65291:</a> Engine Controller Status</li>
+                        <li><a href="#pgn65292">PGN 65292:</a> Supply Status</li>
+                        <li><a href="#pgn65293">PGN 65293:</a> Alarm</li>
+                        <li><a href="#pgn65294">PGN 65294:</a> Alarm Text</li>
+                        <li><a href="#pgn65295">PGN 65295:</a> Waterjet Steering Demand</li>
+                        <li><a href="#pgn65296">PGN 65296:</a> Waterjet Reverse Demand</li>
+                        <li><a href="#pgn65297">PGN 65297:</a> Engine Demand</li>
+                        <li><a href="#pgn65298">PGN 65298:</a> Vessel Thrust Demand</li>
+                        <li><a href="#pgn65299">PGN 65299:</a> Transmission Demand</li>
+                        <li><a href="#pgn65300">PGN 65300:</a> Transfer Demand</li>
+                        <li><a href="#pgn65301">PGN 65301:</a> Alarm Acknowledge</li>
+                        <li><a href="#pgn65303">PGN 65303:</a> Advanced Control Status</li>
+                        <li><a href="#pgn65304">PGN 65304:</a> Advanced Control Errors</li>
+                        <li><a href="#pgn65305">PGN 65305:</a> Advanced Control GPS Dynamics</li>
+                        <li><a href="#pgn65306">PGN 65306:</a> Advanced Control GPS Position And Accuracy</li>
+                        <li><a href="#pgn65307">PGN 65307:</a> Advanced Control Demand</li>
+                        <li><a href="#pgn65308">PGN 65308:</a> Idle RPM Demand</li>
+                        <li><a href="#pgn65317">PGN 65317:</a> Vessel Heading And Velocity Status</li>
+                        <li><a href="#pgn65337">PGN 65337:</a> Vessel Heading And Velocity Demand</li>
+                        <li><a href="#pgn65338">PGN 65338:</a> Vessel Heading And Surge Thrust Demand</li>
+                        <li><a href="#pgn65339">PGN 65339:</a> Vessel Yaw Thrust And Velocity Demand</li>
+                        <li><a href="#pgn65340">PGN 65340:</a> Control Set Feedback</li>
+                        <li><a href="#pgn65377">PGN 65377:</a> Electric And Hybrid Vessel Status</li>
+                        <li><a href="#pgn65378">PGN 65378:</a> Electric And Hybrid Button Input</li>
+                        <li><a href="#pgn65379">PGN 65379:</a> Operator Position Button Input</li>
+                        <li><a href="#pgn65380">PGN 65380:</a> Operator Position Status</li>
+                        <li><a href="#pgn65381">PGN 65381:</a> Sub-System Reset</li>
+                        <li><a href="#pgn65390">PGN 65390:</a> Error Page</li>
+
+                    <li><a href="#pgn126464">PGN 126464</a>: PGN List</li>
+
+                    </p>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

@@ -1,10 +1,13 @@
+using System.ComponentModel;
+using AVX3.HWEmulators.ViewModel;
 using AVX3.JCUEmulator.Model;
+using HamJet.HWEmulation.ViewModel;
 
 namespace AVX3.JCUEmulatorConsole
 {
     internal class Program
     {
-private static JCUEmulatorModel? _JCUEmulatorApp;
+        private static JCUEmulatorModel? _JCUEmulatorApp;
 
         static async Task Main( string[] args )
         {
@@ -17,7 +20,7 @@ private static JCUEmulatorModel? _JCUEmulatorApp;
             // equivalent to specifying NEITHER and means BOTH are fitted)
             bool? steeringFitted = null;
             bool? reverseFitted = null;
-//            bool resetPosition = false;
+            //            bool resetPosition = false;
             int jhpu_lvlInitial = -1;
             int jhpu_tempInitial = -1;
             int mon_flex_12vInitial = -1;
@@ -26,6 +29,7 @@ private static JCUEmulatorModel? _JCUEmulatorApp;
             int flex_resInitial = -1;
             int flex_4to20maInitial = -1;
             uint jetShaftFeatureCount = 3;
+            bool verbose = false;
 
             for ( uint i = 0; i < args.Length; i++ )
             {
@@ -102,10 +106,10 @@ private static JCUEmulatorModel? _JCUEmulatorApp;
                         steeringFitted = steeringFitted ?? false;
                         reverseFitted = false;
                     }
-                    //else if ( argItems[0].ToLowerInvariant() == "-resetposition" )
-                    //{
-                    //    resetPosition = true;
-                    //}
+                    else if ( argItems[0].ToLowerInvariant() == "-verbose" )
+                    {
+                        verbose = true;
+                    }
                     else
                     {
                         // Unrecognized - ignore
@@ -134,12 +138,44 @@ private static JCUEmulatorModel? _JCUEmulatorApp;
                     Console.Error.WriteLine( $"JCU emulator failed to initialise: {_JCUEmulatorApp.InitialisationException}" );
                     return;
                 }
+
+                if ( verbose )
+                {
+                    //console outputting of property changes for testing purposes
+                    _JCUEmulatorApp.SteeringNozzleAxis.SolenoidPlus.PropertyChanged += ( sender, e ) =>
+                    {
+                        if ( sender != null )
+                        {
+                            Console.WriteLine( $"SteeringNozzleAxis.SolenoidPlus.PropertyChanged -> {e.PropertyName} to {_JCUEmulatorApp.SteeringNozzleAxis.SolenoidPlus.Current.ToString()}" );
+                        }
+                    };
+                    _JCUEmulatorApp.SteeringNozzleAxis.SolenoidMinus.PropertyChanged += ( sender, e ) =>
+                    {
+                        if ( sender != null )
+                        {
+                            Console.WriteLine( $"SteeringNozzleAxis.SolenoidMinus.PropertyChanged -> {e.PropertyName} to {_JCUEmulatorApp.SteeringNozzleAxis.SolenoidMinus.Current.ToString()}" );
+                        }
+                    };
+                    _JCUEmulatorApp.SteeringNozzleAxis.Axis.SensorA.PropertyChanged += ( sender, e ) =>
+                    {
+                        if ( sender != null )
+                        {
+                            Console.WriteLine( $"SteeringNozzleAxis.Axis.SensorA.PropertyChanged -> {e.PropertyName}" );
+                        }
+                    };
+                    _JCUEmulatorApp.SteeringNozzleAxis.Axis.SensorB.PropertyChanged += ( sender, e ) =>
+                    {
+                        if ( sender != null )
+                        {
+                            Console.WriteLine( $"SteeringNozzleAxis.Axis.SensorB.PropertyChanged -> {e.PropertyName}" );
+                        }
+                    };
+                }
             }
             catch ( Exception )
             {
                 throw;
             }
-
 
             using var cts = new CancellationTokenSource();
 
@@ -156,6 +192,10 @@ private static JCUEmulatorModel? _JCUEmulatorApp;
 
             try
             {
+                Console.WriteLine( "AppIdentifier: " + appIdentifier );
+                Console.WriteLine( "UnitInstance: " + unitInstance );
+                Console.WriteLine( "Location: " + location );
+                Console.WriteLine( "" );
                 // Pass cts.Token to your long-running work
                 await DoWorkAsync( cts.Token );
             }
@@ -168,13 +208,14 @@ private static JCUEmulatorModel? _JCUEmulatorApp;
                 Console.WriteLine( "Cleanup complete. Exiting." );
             }
 
-            static async Task DoWorkAsync( CancellationToken token )
+        }
+
+        static async Task DoWorkAsync( CancellationToken token )
+        {
+            while ( !token.IsCancellationRequested )
             {
-                while ( !token.IsCancellationRequested )
-                {
-                    Console.WriteLine( "Emulating..." );
-                    await Task.Delay( 60000, token );
-                }
+                Console.WriteLine( "Emulating..." );
+                await Task.Delay( 60000, token );
             }
         }
 

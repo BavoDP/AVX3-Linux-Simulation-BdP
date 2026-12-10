@@ -1,5 +1,5 @@
 param(
-    [string]$Target = 'bavodepauw@172.30.190.49',
+    [string]$Target = 'bavodepauw@172.20.100.10',
     [string]$RemoteDir = 'jcu'
 )
 
