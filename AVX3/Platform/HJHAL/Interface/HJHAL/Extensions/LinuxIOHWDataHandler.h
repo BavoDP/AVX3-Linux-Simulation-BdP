@@ -14,6 +14,7 @@
 #include "HamRTime/Collections/Vector.h"
 #include "LinuxFormattedPipeDriver.h"
 #include "HJHAL/Extensions/LinuxIOHWDataHandler.h"
+#include "HamRTime/Extensions/Blocking/LinuxReactor.h"
 
 
 // Defines
