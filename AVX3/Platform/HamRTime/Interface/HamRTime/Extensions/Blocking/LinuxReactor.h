@@ -63,7 +63,7 @@ namespace HamJet {
 
                 EventHandlerList _allEventHandlers;
 
-				std::vector<pollfd> _pollfds;
+				std::vector<pollfd> _pollFds;
             };
         }
     }
