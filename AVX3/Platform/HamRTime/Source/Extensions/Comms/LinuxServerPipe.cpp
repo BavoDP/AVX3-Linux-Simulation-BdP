@@ -7,6 +7,12 @@
 ///
 
 // Includes
+#include <sys/socket.h>
+#include <sys/un.h>
+#include <unistd.h>
+#include <map>
+#include <string>
+
 #include "Linux.h"
 #include "HamRTime/Extensions/Comms/LinuxServerPipe.h"
 #include "HamRTime/Diagnostics/Trace.h"
@@ -32,18 +38,6 @@ const char* ServerPipe::BaseName = Pipe::BaseName;
 // External Functions
 
 // Local Functions
-ServerPipe::ServerPipe(const char* name, DataHandler* phandler)
-    : Pipe(phandler)
-{
-    _pipe = CreateNamedPipe(name,
-        PIPE_ACCESS_DUPLEX | FILE_FLAG_OVERLAPPED,
-        PIPE_TYPE_MESSAGE | PIPE_READMODE_MESSAGE | PIPE_WAIT,
-        PIPE_UNLIMITED_INSTANCES,
-        sizeof(_readBuffer), sizeof(_readBuffer), Timeout, NULL);
-    _DEBUG_ASSERT_(_pipe != INVALID_HANDLE_VALUE);
-
-    Listen();
-}
 
 void ServerPipe::Restart()
 {
@@ -51,68 +45,54 @@ void ServerPipe::Restart()
     Listen();
 }
 
-void ServerPipe::Listen()
+int ServerPipe::GetListenSocket(const char* name)
 {
-    ResetEvent(_rxEvent);
+    static std::map<std::string, int> sockets;       // one listener per pipe name
+    auto it = sockets.find(name);
+    if (it != sockets.end()) return it->second;
 
-    bool connected = ConnectNamedPipe(_pipe, &_overlappedRead);
-
-    if (connected)
+    int fd = socket(AF_UNIX, SOCK_SEQPACKET | SOCK_NONBLOCK | SOCK_CLOEXEC, 0);
+    sockaddr_un addr = {};
+    addr.sun_family = AF_UNIX;
+    strncpy(addr.sun_path, SocketPathFor(name).c_str(), sizeof(addr.sun_path) - 1);
+    unlink(addr.sun_path);                          // remove stale socket file
+    if (bind(fd, (sockaddr*)&addr, sizeof(addr)) != 0 || listen(fd, 10) != 0)
     {
-        _DEBUG_ASSERT_(false);
+        close(fd);
+        fd = -1;
     }
-
-    uint32_t err = 0; //GetLastError();
-
-    if (err == ERROR_IO_PENDING)
-    {
-        // Keep listening
-    }
-    else if (err == ERROR_PIPE_CONNECTED)
-    {
-        // Connected straight away
-        SetEvent(_rxEvent);
-    }
-    else
-    {
-        _DEBUG_ASSERT_(false);
-    }
+    sockets[name] = fd;
+    return fd;
 }
+
+ServerPipe::ServerPipe(const char* name, DataHandler* phandler) : Pipe(phandler)
+{
+    _listenFd = GetListenSocket(name);
+    _pipe = INVALID_HANDLE_VALUE;
+    _DEBUG_ASSERT_(_listenFd >= 0);
+}
+
+void ServerPipe::Listen() {}      // nothing to do: we poll the shared listen fd
 
 void ServerPipe::HandleEvent()
 {
-    uint32_t got;
-    bool success = false; //GetOverlappedResult(_pipe, &_overlappedRead, &got, FALSE);
-
-    if (success == 0)
+    if (!_connected)
     {
-        Restart();
+        int fd = accept4(_listenFd, nullptr, nullptr, SOCK_NONBLOCK | SOCK_CLOEXEC);
+        if (fd < 0) return;                         // EAGAIN: another slot took it
+        _pipe = reinterpret_cast<void*>(static_cast<intptr_t>(fd));
+        _connected = true;
+        if (_pdataHandler != nullptr) _pdataHandler->Connected(this);
+        return;
     }
-    else
-    {
-        if (!_connected)
-        {
-            _connected = true;
-        }
-        else
-        {
-            if (got > 0)
-            {
-                Dispatch(_readBuffer, got);
-            }
-        }
-
-        ResetEvent(_rxEvent);
-        Read();
-    }
+    Read();        // check how Pipe::Read handles 0 bytes (client closed) and call Restart()
 }
 
 void ServerPipe::Disconnect()
 {
-    DisconnectNamedPipe(_pipe);
+    if (_pipe != INVALID_HANDLE_VALUE) { close(ClientFd()); _pipe = INVALID_HANDLE_VALUE; }
     _connected = false;
 }
-
 
 ServerPipeGroup::ServerPipeGroup(const char* name, DataHandler* phandler, int count /*=10*/)
 {

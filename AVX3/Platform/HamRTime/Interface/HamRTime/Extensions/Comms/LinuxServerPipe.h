@@ -27,7 +27,7 @@ namespace Comms
     /// A group of server pipes.  Servers are normally created as a group
     /// to handle multiple connections.
     ///
-    class ServerPipeGroup : public HamJet::RTE::Blocking::EventHandler
+    class ServerPipeGroup : public HamJet::RTE::Blocking::EventHandlerGroup
     {
     public:
         /// Create a new pipe group with the given pipe name.
@@ -60,7 +60,13 @@ namespace Comms
         /// @see Pipe.h
         static const char* BaseName;
 
+        int32_t FileDescriptor() const override { return _connected ? ClientFd() : _listenFd; }
+
     private:
+        int ClientFd() const { return static_cast<int>(reinterpret_cast<intptr_t>(_pipe)); }
+        static int GetListenSocket(const char* name);   // shared per name
+        int _listenFd;
+
         void Listen();
         void Disconnect();
         virtual void Restart();
