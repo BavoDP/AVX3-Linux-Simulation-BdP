@@ -10,6 +10,7 @@
 #include "HamRTime/Diagnostics/Trace.h"
 #include "HamRTime/Timing/SystemTick.h"
 
+#include "HamRTime/Extensions/Blocking/LinuxReactor.h"
 #include "HJHAL/Extensions/LinuxCANOverPipeDriver.h"
 
 using namespace HamJet::RTE::Blocking;

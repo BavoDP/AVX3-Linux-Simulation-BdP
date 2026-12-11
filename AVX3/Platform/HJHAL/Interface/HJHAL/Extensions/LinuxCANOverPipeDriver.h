@@ -9,6 +9,8 @@
 #include "HamRTime/Blocking/ISettable.h"
 #include "HamRTime/Collections/List.h"
 
+#include "HamRTime/Extensions/Blocking/LinuxReactor.h"
+
 #include "HJHAL/CANDriver.h"
 #include "HJHAL/Extensions/LinuxFormattedPipeDriver.h"
 
