@@ -57,7 +57,7 @@ CommandLineConfiguration::CommandLineConfiguration()
 {
 }
 
-CommandLineConfiguration::SetArguments(const char* args)
+void CommandLineConfiguration::SetArguments(const char* args)
 {
     Trace::WriteLine("%s: %s", "LinuxConfiguration.cpp - CommandLineCOnfiguration() - args:", args);
     _pparser = new CCmdLineParser(args);

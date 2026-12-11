@@ -42,10 +42,11 @@ public:
 class CommandLineConfiguration : public ConfigurationProvider
 {
 public:
-    CommandLineConfiguration(const char * args);
+    CommandLineConfiguration();
     ~CommandLineConfiguration() {}
     virtual const char* Get(const char* pclass, const char* pname, const char* pinstance);
 
+    void SetArguments(const char* args)
 private:
     CCmdLineParser* _pparser;
 };
