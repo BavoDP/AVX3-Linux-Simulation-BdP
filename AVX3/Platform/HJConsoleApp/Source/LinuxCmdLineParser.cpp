@@ -35,15 +35,15 @@ CCmdLineParser::~CCmdLineParser()
     m_ValsMap.clear();
 }
 
-bool CCmdLineParser::Parse(const char * sCmdLine) {
-    if(!sCmdLine) return false;
+bool CCmdLineParser::Parse(const char * args) {
+    if(!args) return false;
 
-    m_sCmdLine = sCmdLine;
+    m_sCmdLine = args;
     m_ValsMap.clear();
     const CCmdLineParser_String sEmpty;
 
     int nArgs = 0;
-    const char * sCurrent = sCmdLine;
+    const char * sCurrent = m_sCmdLine.c_str();
     while(true) {
         // /Key:"arg"
         if(strlen(sCurrent) == 0) { break; } // No data left

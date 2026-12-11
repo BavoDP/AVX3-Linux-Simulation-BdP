@@ -178,15 +178,16 @@ namespace AVX3
 
 int main(int argc, char* argv[])
 {
-    // std::string all_args;
-    // for (int i = 1; i < argc; ++i) {
-    //     if (i > 1) {
-    //         all_args += " "; // Add space between arguments
-    //     }
-    //     all_args += argv[i];
-    // }
+    std::string all_args;
+    for (int i = 1; i < argc; ++i) {
+        if (i > 1) {
+            all_args += " "; // Add space between arguments
+        }
+        all_args += argv[i];
+    }
     // Trace::WriteLine( "main.cpp - entry - with %u arguments", argc);
     // Trace::WriteLine( "%s: %s", "main.cpp - entry - with args", all_args.c_str());
+    Configuration::SetCommandLineArguments(all_args);
 
     OperatingConditionManager::Init();
 

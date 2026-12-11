@@ -238,8 +238,44 @@ bool LinuxNVDriver::CheckDevice()
     return (_status == ErrorNo::ErrorOK );
 }
 
+// Equivalent to `mkdir -p` for all parent directories of a file path
+bool createParentDirectories(const std::string& filePath, mode_t mode = 0755) {
+    size_t pos = 0;
+
+    // Find each '/' separator to create parent directories one by one
+    while ((pos = filePath.find('/', pos)) != std::string::npos) {
+        std::string subDir = filePath.substr(0, pos);
+        pos++; // Move past the '/'
+
+        // Skip empty substrings (e.g., leading '/' for absolute paths or '//')
+        if (subDir.empty()) continue;
+
+        if (mkdir(subDir.c_str(), mode) != 0) {
+            // Ignore EEXIST (directory already exists); fail on actual errors
+            if (errno != EEXIST) {
+                std::cerr << "mkdir failed for " << subDir << ": " << strerror(errno) << '\n';
+                return false;
+            }
+
+            // Optional safety check: ensure the existing path is actually a directory
+            struct stat st;
+            if (stat(subDir.c_str(), &st) != 0 || !S_ISDIR(st.st_mode)) {
+                std::cerr << subDir << " exists but is not a directory\n";
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
+
 int32_t LinuxNVDriver::OpenFile( uint32_t desiredAccess, bool createIfNonExistent, bool* newFileCreated )
 {
+    // Create parent directories if they don't exist
+    if (!createParentDirectories(_filename, 0755)) {
+        return 1;
+    }
+
     if ( createIfNonExistent )
     {
         if ( newFileCreated == nullptr )

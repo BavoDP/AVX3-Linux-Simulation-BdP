@@ -109,17 +109,20 @@ void LinuxuPDriver::Reset( HJTypes::ResetType type )
     if ( type == HJTypes::ResetType::Normal )
     {
         // This is a 'normal' reset. Will not increment the monitor's crash counter.
-        exit( NormalResetReturnCode );
+        fflush(nullptr);
+        _exit( NormalResetReturnCode );
     }
     else if ( type == HJTypes::ResetType::ToBoot )
     {
         // This reset is deliberate to push us into service mode
-        exit( ResetToServiceModeReturnCode );
+        fflush(nullptr);
+        _exit( ResetToServiceModeReturnCode );
     }
     else
     {
         // This is an abnormal reset. Will push us one step closer to service mode.
-        exit( AbnormalResetReturnCode );
+        fflush(nullptr);
+        _exit( AbnormalResetReturnCode );
     }
 }
 

@@ -77,6 +77,8 @@ private:
 class Configuration
 {
 public:
+	static const void SetCommandLineArguments(const char* args);
+
     /// Gets the requested configuration item.
     ///
     /// @param pclass    the top level class name.  May be NULL for global

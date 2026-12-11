@@ -53,7 +53,11 @@ bool Configuration::_initialised;
 //===================================================================
 // CommandLineConfiguration
 
-CommandLineConfiguration::CommandLineConfiguration(const char* args)
+CommandLineConfiguration::CommandLineConfiguration()
+{
+}
+
+CommandLineConfiguration::SetArguments(const char* args)
 {
     Trace::WriteLine("%s: %s", "LinuxConfiguration.cpp - CommandLineCOnfiguration() - args:", args);
     _pparser = new CCmdLineParser(args);
@@ -208,6 +212,17 @@ int32_t Configuration::GetInt(const char* pclass, const char* pname, const char*
         //    }
         //}
     }
+}
+
+const void Configuration::SetCommandLineArguments(const char* args)
+{
+	Bootstrap();
+	if (_pprovider != nullptr)
+	{
+		delete _pprovider;
+	}
+	_pprovider = new CommandLineConfiguration();
+	static_cast<CommandLineConfiguration*>(_pprovider)->SetArguments(args);
 }
 
 uint32_t Configuration::GetUInt(const char* pclass, const char* pname, const char* pinstance /*=nullptr*/, uint32_t udefault /*=0*/)
