@@ -50,9 +50,6 @@ namespace Blocking
 #endif
         }
 
-        Reactor(const Reactor&) = delete;
-        Reactor& operator=(const Reactor&) = delete;
-
         void Reactor::add(int fd, uint32_t events, Callback cb) {
             entries_[fd] = Entry{ events, std::move(cb), false };
 #ifndef USE_POLL

@@ -66,8 +66,9 @@ namespace Blocking
 
         ~Reactor();
 
-        Reactor(const Reactor&);
-        Reactor& operator=(const Reactor&);
+        Reactor(const Reactor&) = delete;
+        Reactor& operator=(const Reactor&) = delete;
+
 
         void add(int fd, uint32_t events, Callback cb);
 
