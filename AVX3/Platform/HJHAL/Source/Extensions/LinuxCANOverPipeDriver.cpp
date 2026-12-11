@@ -74,7 +74,7 @@ namespace Drivers
     CANOverPipeDriver::~CANOverPipeDriver()
     {
         // Stop the reactor thread
-        _reactor.WaitStopped();     // calls Stop() then waits for Run() to finish
+        _preactor.WaitStopped();     // calls Stop() then waits for Run() to finish
         if (_reactorThread.joinable())
             _reactorThread.join();
 
