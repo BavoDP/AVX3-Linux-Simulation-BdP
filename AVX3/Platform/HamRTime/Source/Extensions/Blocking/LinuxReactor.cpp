@@ -98,14 +98,14 @@ namespace Blocking
         void Reactor::stop() { running_ = false; }
 
 #ifdef USE_POLL
-        static short Reactor::to_poll(uint32_t e) {
+        short Reactor::to_poll(uint32_t e) {
             short out = 0;
             if (e & kRead) out |= POLLIN;
             if (e & kWrite) out |= POLLOUT;
             return out;
         }
 
-        static uint32_t Reactor::from_poll(short r) {
+        uint32_t Reactor::from_poll(short r) {
             uint32_t out = 0;
             if (r & (POLLIN | POLLHUP)) out |= kRead;
             if (r & POLLOUT) out |= kWrite;
@@ -128,14 +128,14 @@ namespace Blocking
             }
         }
 #else
-        static uint32_t Reactor::to_epoll(uint32_t e) {
+        uint32_t Reactor::to_epoll(uint32_t e) {
             uint32_t out = 0;
             if (e & kRead) out |= EPOLLIN;
             if (e & kWrite) out |= EPOLLOUT;
             return out;
         }
 
-        static uint32_t Reactor::from_epoll(uint32_t r) {
+        uint32_t Reactor::from_epoll(uint32_t r) {
             uint32_t out = 0;
             if (r & (EPOLLIN | EPOLLHUP | EPOLLRDHUP)) out |= kRead;
             if (r & EPOLLOUT) out |= kWrite;
