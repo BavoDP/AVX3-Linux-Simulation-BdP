@@ -15,12 +15,21 @@
 
 // Defines
 
+
 // Types
 
 namespace HamJet {
 namespace RTE {
 namespace Comms
 {
+
+    /// Maps a Windows-style pipe name (\\.\pipe\HJ.xyz) to a Unix domain socket path.
+    inline std::string SocketPathFor(const char* name)
+    {
+        const char* pleaf = strrchr(name, '\\');
+        return std::string("/tmp/") + (pleaf != nullptr ? pleaf + 1 : name); //TODO make sure this is OK, AI chose this
+    }
+
     /// Base class for the different types of pipe.
     ///
     class Pipe : public EndPoint

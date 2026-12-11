@@ -18,16 +18,6 @@
 using namespace HamJet::RTE::Blocking;
 using namespace HamJet::RTE::Diagnostics;
 
-namespace
-{
-    /// Maps a Windows-style pipe name (\\.\pipe\HJ.xyz) to a Unix domain socket path.
-    std::string SocketPathFor( const char* name )
-    {
-        const char* pleaf = strrchr( name, '\\' );
-        return std::string( "/tmp/" ) + ( pleaf != nullptr ? pleaf + 1 : name ); //TODO make sure this is OK, AI chose this
-    }
-}
-
 namespace HamJet::RTE::Comms
 {
     ClientPipe::ClientPipe(const char* name, DataHandler* pdataHandler, ISettable* pupEvent, ReadMode mode/*=ReadMode::MessageMode*/ )
