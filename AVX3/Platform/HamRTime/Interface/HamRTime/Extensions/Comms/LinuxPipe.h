@@ -6,6 +6,8 @@
 
 // Includes
 #include <stdint.h>
+#include <string>
+#include <string.h>
 
 #include "Linux.h"
 
