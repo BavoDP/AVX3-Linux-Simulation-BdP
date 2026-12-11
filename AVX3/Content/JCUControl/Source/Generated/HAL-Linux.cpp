@@ -32,22 +32,22 @@
 #include "HJDataUtilities/DataHelpers.h"
 
 
-//#include "HJIPC/IPCDirectory.h"
+#include "HJIPC/IPCDirectory.h"
 
 
 #include "HJHAL/Extensions/LinuxuPDriver.h"
 #include "HJHAL/Extensions/LinuxIOHWDataHandler.h"
-//#include "HJHAL/Extensions/Win32AACDriver.h"
+#include "HJHAL/Extensions/LinuxAACDriver.h"
 #include "HJHAL/Extensions/LinuxADCDriver.h"
-//#include "HJHAL/Extensions/Win32CANOverPipeDriver.h"
+#include "HJHAL/Extensions/LinuxCANOverPipeDriver.h"
 #include "HJHAL/CANOverSocketDriver.h"
 #include "HJHAL/CANBridgedRingOverSocketDriver.h"
 #include "HJHAL/Extensions/LinuxCaptureDriver.h"
 #include "HJHAL/Extensions/LinuxConstantCurrentDriver.h"
-//#include "HJHAL/Extensions/Win32DACDriver.h"
+#include "HJHAL/Extensions/LinuxDACDriver.h"
 #include "HJHAL/Extensions/LinuxGPIODriver.h"
-//#include "HJHAL/Extensions/Win32PotentiometerDriver.h"
-//#include "HJHAL/Extensions/Win32PWMDriver.h"
+#include "HJHAL/Extensions/LinuxPotentiometerDriver.h"
+#include "HJHAL/Extensions/LinuxPWMDriver.h"
 #include "HJHAL/Extensions/LinuxSPIMasterDriver.h"
 #include "HJHAL/Extensions/LinuxRTCDriver.h"
 #include "HJHAL/Extensions/LinuxUSARTDriver.h"
@@ -163,7 +163,7 @@ SocketDriver* HAL::_pSocket[1];    // Really '0' but we can't have a zero-size a
 
 namespace
 {
-    const char* RootPipeName = "\\\\.\\pipe";
+    const char* RootPipeName = "/./pipe";
     // Local Functions
     char* PlaceAB( const char* pformat );
     void BuildChannelName( char (&output)[50], const char* pinput );
@@ -530,7 +530,7 @@ namespace
         }
         else
         {
-            if ( pinput[0] != '\\' )
+            if ( pinput[0] != '/' )
             {
                 // Use the default base name
                 snprintf( poutput, len, "%s", Comms::Pipe::BaseName );
@@ -561,14 +561,14 @@ namespace
     void CreatePipeDriverPipeName( char* poutput, const int len, const char* pname )
     {
         // Create a unique pipe name by appending the unit instance number to the pipe name specified
-        snprintf( poutput, len, "%s\\%s_%u", RootPipeName, pname,
+        snprintf( poutput, len, "%s/%s_%u", RootPipeName, pname,
             Configuration::GetUInt( "HW", "unitinstance" ) );
         Diagnostics::Trace::WriteLine( "%s", poutput );
     }
     void CreateNVStoreFileName( char* poutput, const int len, const char* pname)
     {
         // Note that the hard-coded parts of this string are generated from unit and micro fields of HAL.xml:
-        snprintf( poutput, len, "%s\\JCU%u\\main%u%s.bin", Configuration::Get( "HW", "nvstore", "", "." ),
+        snprintf( poutput, len, "%s/JCU%u/main%u%s.bin", Configuration::Get( "HW", "nvstore", "", "." ),
             Configuration::GetUInt( "HW", "unitinstance" ),
             Configuration::GetUInt( "HW", "microinstance" ),
             pname );

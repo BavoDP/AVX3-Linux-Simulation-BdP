@@ -625,18 +625,28 @@ add_library(HJHAL STATIC
      ../AVX3/Platform/HJHAL/Source/HAL.cpp
      ../AVX3/Platform/HJHAL/Source/CANOverSocketDriver.cpp
      ../AVX3/Platform/HJHAL/Source/USARTOverSocketDriver.cpp
+     ../AVX3/Platform/HJHAL/Source/Extensions/LinuxAACDataHandler.cpp
+     ../AVX3/Platform/HJHAL/Source/Extensions/LinuxAACDriver.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxADCDataHandler.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxADCDriver.cpp
+     ../AVX3/Platform/HJHAL/Source/Extensions/LinuxCANOverPipeDriver.cpp
+     ../AVX3/Platform/HJHAL/Source/Extensions/LinuxCANRingOverPipeDriver.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxCaptureDataHandler.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxCaptureDriver.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxConstantCurrentDataHandler.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxConstantCurrentDriver.cpp
+     ../AVX3/Platform/HJHAL/Source/Extensions/LinuxDACDataHandler.cpp
+     ../AVX3/Platform/HJHAL/Source/Extensions/LinuxDACDriver.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxFormattedPipeDriver.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxGPIODataHandler.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxGPIODriver.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxIOHWDataHandler.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxMulticastSocketDriver.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxNVDriver.cpp
+     ../AVX3/Platform/HJHAL/Source/Extensions/LinuxPotentiometerDataHandler.cpp
+     ../AVX3/Platform/HJHAL/Source/Extensions/LinuxPotentiometerDriver.cpp
+     ../AVX3/Platform/HJHAL/Source/Extensions/LinuxPWMDataHandler.cpp
+     ../AVX3/Platform/HJHAL/Source/Extensions/LinuxPWDDriver.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxRTCDriver.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxSPIDataHandler.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxSPIMasterDriver.cpp
