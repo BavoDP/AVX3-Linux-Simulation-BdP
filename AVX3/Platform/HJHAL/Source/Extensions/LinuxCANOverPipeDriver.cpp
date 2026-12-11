@@ -6,8 +6,6 @@
 ///
 
 // Includes
-#include <windows.h>
-
 #include "HamRTime/Diagnostics/Debug.h"
 #include "HamRTime/Diagnostics/Trace.h"
 #include "HamRTime/Timing/SystemTick.h"
@@ -234,9 +232,7 @@ namespace Drivers
     void CANOverPipeDriver::StartReactor()
     {
         // Start thread for the reactor
-        DWORD reactorThreadId;
-
-        _reactorThread = CreateThread(0, 0, (LPTHREAD_START_ROUTINE)RunCANReactor, _preactor, 0, &reactorThreadId);
+        _reactorThread = std::thread([this] { _reactor.Run(); });
     }
 
 
