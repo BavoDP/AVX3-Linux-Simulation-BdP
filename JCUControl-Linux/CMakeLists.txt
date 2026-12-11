@@ -94,15 +94,15 @@ add_library(HamRTime STATIC
    #  ../AVX3/Platform/HamRTime/Source/Extensions/Comms/LinuxServerPipe.cpp
      ../AVX3/Platform/HamRTime/Source/Extensions/Comms/LinuxUDPEndPoint.cpp
      ../AVX3/Platform/HamRTime/Source/Implementations/LinuxOSAL.cpp
-     ../AVX3/Platform/HamRTime/Source/Implementations/Win32ProcessRunner.cpp
-     ../AVX3/Platform/HamRTime/Source/Implementations/Blocking/STDEventGroup.cpp
+     ../AVX3/Platform/HamRTime/Source/Implementations/LinuxProcessRunner.cpp
+     ../AVX3/Platform/HamRTime/Source/Implementations/Blocking/LinuxEventGroup.cpp
      ../AVX3/Platform/HamRTime/Source/Implementations/Diagnostics/LinuxTrace.cpp
      ../AVX3/Platform/HamRTime/Source/Implementations/Diagnostics/LinuxDebugger.cpp
      ../AVX3/Platform/HamRTime/Source/Implementations/Memory/LinuxSystemHeap.cpp
      ../AVX3/Platform/HamRTime/Source/Implementations/Threading/LinuxIdleThread.cpp
      ../AVX3/Platform/HamRTime/Source/Implementations/Threading/LinuxThread.cpp
      ../AVX3/Platform/HamRTime/Source/Implementations/Threading/LinuxMutex.cpp
-     ../AVX3/Platform/HamRTime/Source/Implementations/Timing/SystemTick.stub.cpp
+     ../AVX3/Platform/HamRTime/Source/Implementations/Timing/LinuxSystemTick.cpp
      ../AVX3/Platform/HamRTime/Source/Implementations/Utilities/LinuxStringHelper.cpp
      ../AVX3/Platform/HamRTime/Source/Math/Arithmetic.cpp
      ../AVX3/Platform/HamRTime/Source/Math/Geometry.cpp
