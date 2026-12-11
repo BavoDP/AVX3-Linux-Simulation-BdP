@@ -646,7 +646,7 @@ add_library(HJHAL STATIC
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxPotentiometerDataHandler.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxPotentiometerDriver.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxPWMDataHandler.cpp
-     ../AVX3/Platform/HJHAL/Source/Extensions/LinuxPWDDriver.cpp
+     ../AVX3/Platform/HJHAL/Source/Extensions/LinuxPWMDriver.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxRTCDriver.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxSPIDataHandler.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxSPIMasterDriver.cpp
