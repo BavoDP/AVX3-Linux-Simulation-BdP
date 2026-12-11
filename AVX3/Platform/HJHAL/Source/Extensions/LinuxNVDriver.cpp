@@ -8,11 +8,12 @@
 #include "HamRTime/Diagnostics/Trace.h"
 #include "HamRTime/Diagnostics/Debug.h"
 #include "HamRTime/Math/Math.h"
-#include <string.h>
+#include <cstring>
 #include <fcntl.h>
+#include <iostream>
+#include <string>
+#include <sys/stat.h>
 #include <unistd.h>
-#include <errno.h>
-
 // Defines
 
 // Types
@@ -253,14 +254,16 @@ bool createParentDirectories(const std::string& filePath, mode_t mode = 0755) {
         if (mkdir(subDir.c_str(), mode) != 0) {
             // Ignore EEXIST (directory already exists); fail on actual errors
             if (errno != EEXIST) {
-                std::cerr << "mkdir failed for " << subDir << ": " << strerror(errno) << '\n';
+                //TODO Make this a trace
+                //std::cerr << "mkdir failed for " << subDir << ": " << strerror(errno) << '\n';
                 return false;
             }
 
             // Optional safety check: ensure the existing path is actually a directory
             struct stat st;
             if (stat(subDir.c_str(), &st) != 0 || !S_ISDIR(st.st_mode)) {
-                std::cerr << subDir << " exists but is not a directory\n";
+                //TODO MAKE this a trace
+                //std::cerr << subDir << " exists but is not a directory\n";
                 return false;
             }
         }
