@@ -10,6 +10,8 @@
 
 // Includes
 #include "HamRTime/Extensions/Blocking/LinuxEventHandler.h"
+#include <poll.h>
+#include <vector>
 
 // Defines
 
@@ -61,10 +63,7 @@ namespace HamJet {
 
                 EventHandlerList _allEventHandlers;
 
-                // This is a little wasteful, we could allocate only what we need with a new[] - but we're in Linux so we don't care.
-                // And it somehow avoids a problem with linking HamJet.SystemAccess.AVX3.Interop.v1
-                void* _eventHandles[MAXIMUM_WAIT_OBJECTS];
-
+				std::vector<pollfd> _pollfds;
             };
         }
     }
