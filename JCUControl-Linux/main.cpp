@@ -17,6 +17,7 @@
 
 #include "HJTypes/Types.h"
 
+#include "LinuxConfiguration.h"
 
 using AVX3::IdleTask;
 using AVX3::MainTask;
