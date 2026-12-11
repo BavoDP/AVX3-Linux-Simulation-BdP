@@ -11,6 +11,14 @@
 // Includes
 
 // Defines
+enum Event : uint32_t {
+    kRead = 1u << 0,
+    kWrite = 1u << 1,
+    kError = 1u << 2,
+};
+
+using Callback = std::function<void(uint32_t)>;
+
 
 // Types
 

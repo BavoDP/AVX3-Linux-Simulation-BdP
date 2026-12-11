@@ -32,14 +32,6 @@
 #include <unordered_map>
 #include <vector>
 
-enum Event : uint32_t {
-    kRead = 1u << 0,
-    kWrite = 1u << 1,
-    kError = 1u << 2,
-};
-
-using Callback = std::function<void(uint32_t)>;
-
 void set_nonblocking(int fd) {
     int flags = ::fcntl(fd, F_GETFL, 0);
     if (flags == -1 || ::fcntl(fd, F_SETFL, flags | O_NONBLOCK) == -1) {
