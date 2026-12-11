@@ -7,6 +7,7 @@
 ///
 
 // Includes
+#include "HamRTime/Extensions/Blocking/LinuxReactor.h"
 #include "HamRTime/Diagnostics/Debug.h"
 #include <arpa/inet.h>
 #include <fcntl.h>
@@ -69,9 +70,7 @@ namespace HamJet {
 namespace RTE {
 namespace Blocking
 {
-    class Reactor {
-    public:
-        Reactor() {
+        Reactor::Reactor() {
 #ifndef USE_POLL
             epfd_ = ::epoll_create1(EPOLL_CLOEXEC);
             if (epfd_ == -1) {
@@ -80,7 +79,7 @@ namespace Blocking
 #endif
         }
 
-        ~Reactor() {
+        Reactor::~Reactor() {
             for (auto& [fd, _] : entries_) ::close(fd);
 #ifndef USE_POLL
             if (epfd_ != -1) ::close(epfd_);
@@ -90,7 +89,7 @@ namespace Blocking
         Reactor(const Reactor&) = delete;
         Reactor& operator=(const Reactor&) = delete;
 
-        void add(int fd, uint32_t events, Callback cb) {
+        void Reactor::add(int fd, uint32_t events, Callback cb) {
             entries_[fd] = Entry{ events, std::move(cb), false };
 #ifndef USE_POLL
             epoll_event ev{};
@@ -103,7 +102,7 @@ namespace Blocking
 #endif
         }
 
-        void modify(int fd, uint32_t events) {
+        void Reactor::modify(int fd, uint32_t events) {
             auto it = entries_.find(fd);
             if (it == entries_.end() || it->second.closing) return;
             it->second.events = events;
@@ -118,7 +117,7 @@ namespace Blocking
         }
 
         // Safe to call from inside a callback.
-        void remove(int fd) {
+        void Reactor::remove(int fd) {
             auto it = entries_.find(fd);
             if (it == entries_.end() || it->second.closing) return;
             it->second.closing = true;
@@ -128,31 +127,24 @@ namespace Blocking
             pending_close_.push_back(fd);
         }
 
-        void run() {
+        void Reactor::run() {
             while (running_) {
                 step(1000);
                 flush_closed();
             }
         }
 
-        void stop() { running_ = false; }
-
-    private:
-        struct Entry {
-            uint32_t events = 0;
-            Callback cb;
-            bool closing = false;
-        };
+        void Reactor::stop() { running_ = false; }
 
 #ifdef USE_POLL
-        static short to_poll(uint32_t e) {
+        static short Reactor::to_poll(uint32_t e) {
             short out = 0;
             if (e & kRead) out |= POLLIN;
             if (e & kWrite) out |= POLLOUT;
             return out;
         }
 
-        static uint32_t from_poll(short r) {
+        static uint32_t Reactor::from_poll(short r) {
             uint32_t out = 0;
             if (r & (POLLIN | POLLHUP)) out |= kRead;
             if (r & POLLOUT) out |= kWrite;
@@ -160,7 +152,7 @@ namespace Blocking
             return out;
         }
 
-        void step(int timeout_ms) {
+        void Reactor::step(int timeout_ms) {
             std::vector<pollfd> fds;
             fds.reserve(entries_.size());
             for (const auto& [fd, entry] : entries_) {
@@ -175,14 +167,14 @@ namespace Blocking
             }
         }
 #else
-        static uint32_t to_epoll(uint32_t e) {
+        static uint32_t Reactor::to_epoll(uint32_t e) {
             uint32_t out = 0;
             if (e & kRead) out |= EPOLLIN;
             if (e & kWrite) out |= EPOLLOUT;
             return out;
         }
 
-        static uint32_t from_epoll(uint32_t r) {
+        static uint32_t Reactor::from_epoll(uint32_t r) {
             uint32_t out = 0;
             if (r & (EPOLLIN | EPOLLHUP | EPOLLRDHUP)) out |= kRead;
             if (r & EPOLLOUT) out |= kWrite;
@@ -190,7 +182,7 @@ namespace Blocking
             return out;
         }
 
-        void step(int timeout_ms) {
+        void Reactor::step(int timeout_ms) {
             epoll_event ready[64];
             int n = ::epoll_wait(epfd_, ready, 64, timeout_ms);
             if (n <= 0) return;
@@ -200,28 +192,22 @@ namespace Blocking
             }
         }
 
-        int epfd_ = -1;
 #endif
 
-        void dispatch(int fd, uint32_t mask) {
+        void Reactor::dispatch(int fd, uint32_t mask) {
             auto it = entries_.find(fd);
             if (it == entries_.end() || it->second.closing) return;
             Callback cb = it->second.cb;  // copy in case map mutates
             cb(mask);
         }
 
-        void flush_closed() {
+        void Reactor::flush_closed() {
             for (int fd : pending_close_) {
                 entries_.erase(fd);
                 ::close(fd);
             }
             pending_close_.clear();
         }
-
-        bool running_ = true;
-        std::unordered_map<int, Entry> entries_;
-        std::vector<int> pending_close_;
-    };
 
     struct Connection {
         int fd;

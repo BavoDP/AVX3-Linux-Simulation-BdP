@@ -9,6 +9,7 @@
 #include <stdint.h>
 
 #include "HJHAL/Extensions/LinuxIOHWDataHandler.h"
+#include "HamRTime/Extensions/Blocking/LinuxReactor.h"
 #include "HamRTime/Extensions/Comms/LinuxClientPipe.h"
 #include "HamRTime/Diagnostics/Debug.h"
 
