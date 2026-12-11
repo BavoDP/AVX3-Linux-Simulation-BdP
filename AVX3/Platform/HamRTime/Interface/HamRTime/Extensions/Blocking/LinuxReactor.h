@@ -24,9 +24,9 @@ namespace Blocking
     ///
     class Reactor {
     public:
-        Reactor() 
+        Reactor();
 
-        ~Reactor() 
+        ~Reactor();
 
         Reactor(const Reactor&);
         Reactor& operator=(const Reactor&);
