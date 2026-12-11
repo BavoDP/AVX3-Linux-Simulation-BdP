@@ -43,24 +43,13 @@ bool LinuxRTCDriver::Time( UnixTime& currentTime, CentiSeconds& currentCentiSeco
 
 bool LinuxRTCDriver::SetTime( UnixTime time, CentiSeconds centiSeconds )
 {
-    DateTime dateTime;
-    TimeConverters::UnixTimeToUTC( time, dateTime );
-
-    char commandLine[50];
-    sprintf(commandLine, "/root/set_time.sh %04u.%02u.%02u-%02u:%02u:%02u", dateTime.Year, dateTime.Month,
-           dateTime.Day, dateTime.Hour, dateTime.Minute, dateTime.Second );
-
-    Trace::WriteLine( commandLine );
-
-    bool success = ( system(commandLine) == 0 );
-
-    return success;
+    //for simulation nothing is required, according to AI
+    return true;
 }
 
 bool LinuxRTCDriver::TimeIsSet() const
 {
-    struct stat dummy;
-    return ( stat("/mnt/small/time_set", &dummy) == 0 );
+    return true;
 }
 
 }

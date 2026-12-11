@@ -371,7 +371,7 @@ add_library(HJIdentity STATIC
      ../AVX3/Platform/HJIdentity/Source/NodeIdentity.cpp
      ../AVX3/Platform/HJIdentity/Source/Revision.cpp
      ../AVX3/Platform/HJIdentity/Source/Version.cpp
-     ../AVX3/Platform/HJIdentity/Source/Implementations/Win32NodeIdentity.cpp
+     ../AVX3/Platform/HJIdentity/Source/Implementations/LinuxSimNodeIdentity.cpp
 )
 target_link_libraries(HJIdentity PRIVATE
     HJTypes
