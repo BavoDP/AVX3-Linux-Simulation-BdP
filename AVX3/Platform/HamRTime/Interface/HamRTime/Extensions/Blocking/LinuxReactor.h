@@ -9,111 +9,65 @@
 #pragma once
 
 // Includes
-#include <arpa/inet.h>
-#include <fcntl.h>
-#include <netinet/in.h>
-#include <sys/socket.h>
-#include <unistd.h>
-
-#ifdef USE_POLL
-#include <poll.h>
-#else
-#include <sys/epoll.h>
-#endif
-
-#include <cerrno>
-#include <cstdint>
-#include <cstring>
-#include <functional>
-#include <iostream>
-#include <memory>
-#include <stdexcept>
-#include <string>
-#include <unordered_map>
-#include <vector>
-
+#include "HamRTime/Extensions/Blocking/LinuxEventHandler.h"
 
 // Defines
-enum Event : uint32_t {
-    kRead = 1u << 0,
-    kWrite = 1u << 1,
-    kError = 1u << 2,
-};
-
-using Callback = std::function<void(uint32_t)>;
-
-void set_nonblocking(int fd) {
-    int flags = ::fcntl(fd, F_GETFL, 0);
-    if (flags == -1 || ::fcntl(fd, F_SETFL, flags | O_NONBLOCK) == -1) {
-        throw std::runtime_error(std::string("fcntl: ") + std::strerror(errno));
-    }
-}
-
 
 // Types
 
 namespace HamJet {
-namespace RTE {
-namespace Blocking
-{
-    /// A single threaded reactor that handles a set of groups and pipes.
-    /// The reactor manages all of the groups and connects and dispatches
-    /// as appropriate.
-    ///
-    class Reactor {
-    public:
-        Reactor();
+    namespace RTE {
+        namespace Blocking
+        {
+            /// A single threaded reactor that handles a set of groups and pipes.
+            /// The reactor manages all of the groups and connects and dispatches
+            /// as appropriate.
+            ///
+            class Reactor
+            {
+            public:
+                Reactor();
+                virtual ~Reactor();
 
-        ~Reactor();
+                /// Start the reactor running.  Does not return.
+                void Run();
+                /// Stop the reactor running.  The reactor will stop later.
+                void Stop();
+                /// Stop the reactor and wait until it has finished
+                void WaitStopped();
 
-        Reactor(const Reactor&) = delete;
-        Reactor& operator=(const Reactor&) = delete;
+                bool IsFinished() const { return _finished; }
+                bool IsRunning() const { return _running; }
 
+                /// Add a new EventHandler group for this reactor to manage.
+                void Add(EventHandlerGroup* pgroup) { _eventHandlerGroups.push_back(pgroup); }
+                /// Add a new handler for this reactor to manage.
+                void Add(EventHandler* phandler) { _eventHandlers.push_back(phandler); }
 
-        void add(int fd, uint32_t events, Callback cb);
+                EventHandlerList AllEventHandlers() { return _allEventHandlers; }
+                EventHandlerGroupList AllEventHandlerGroups() { return _eventHandlerGroups; }
 
-        void modify(int fd, uint32_t events);
+                static const int TickTime = 1000;
 
-        // Safe to call from inside a callback.
-        void remove(int fd);
+            protected:
+                virtual void Tick() {}
 
-        void run();
+            private:
+                volatile bool _running;
+                volatile bool _finished;
 
-        void stop();
+                EventHandlerList _eventHandlers;
+                EventHandlerGroupList _eventHandlerGroups;
 
-    private:
-        struct Entry {
-            uint32_t events = 0;
-            Callback cb;
-            bool closing = false;
-        };
+                EventHandlerList _allEventHandlers;
 
-#ifdef USE_POLL
-        static short to_poll(uint32_t e);
+                // This is a little wasteful, we could allocate only what we need with a new[] - but we're in Linux so we don't care.
+                // And it somehow avoids a problem with linking HamJet.SystemAccess.AVX3.Interop.v1
+                void* _eventHandles[MAXIMUM_WAIT_OBJECTS];
 
-        static uint32_t from_poll(short r);
-
-        void step(int timeout_ms);
-#else
-        static uint32_t to_epoll(uint32_t e);
-
-        static uint32_t from_epoll(uint32_t r);
-
-        void step(int timeout_ms);
-
-        int epfd_ = -1;
-#endif
-
-        void dispatch(int fd, uint32_t mask);
-
-        void flush_closed();
-
-        bool running_ = true;
-        std::unordered_map<int, Entry> entries_;
-        std::vector<int> pending_close_;
-    };
-}
-}
+            };
+        }
+    }
 }
 // namespace HamJet::RTE::Blocking
 

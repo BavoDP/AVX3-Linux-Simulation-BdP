@@ -13,6 +13,7 @@
 #include "HamRTime/Blocking/ISettable.h"
 #include "HamRTime/Collections/Vector.h"
 #include "LinuxFormattedPipeDriver.h"
+#include "HJHAL/Extensions/LinuxIOHWDataHandler.h"
 
 
 // Defines
