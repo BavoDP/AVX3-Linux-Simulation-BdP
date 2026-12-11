@@ -3,6 +3,24 @@
 // compat/sal.h
 #pragma once
 
+/*
+* NOTE: This really should be shared with the C# emulators, somehow, as otherwise we will get different port numbers from the names
+* !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+* This is an attempt at replacing the windows specific IPCDirectory
+*/
+/// <summary>
+/// Computes a deterministic UDP port number for a channel name by hashing the name with the djb2 algorithm.
+/// </summary>
+/// <param name="channelName">The null-terminated name of the channel to map to a UDP port. Must not be null.</param>
+/// <returns>A UDP port number in the range 20000 to 29999 derived from the hash of the channel name.</returns>
+static unsigned short GetUDPPort(const char* channelName)
+{
+    uint32_t h = 5381;                                   // djb2 hash
+    for (const char* p = channelName; *p; ++p)
+        h = h * 33 + static_cast<uint8_t>(*p);
+    return static_cast<unsigned short>(20000 + (h % 10000));   // 20000-29999
+}
+
 #define _In_
 #define _In_opt_
 #define _Out_

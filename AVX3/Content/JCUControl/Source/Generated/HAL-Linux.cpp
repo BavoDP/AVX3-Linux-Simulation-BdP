@@ -171,6 +171,7 @@ namespace
     void CreateDataHandlerPipeName( char* poutput, const int len, const char* pdriverType );
     void CreatePipeDriverPipeName( char* poutput, const int len, const char* pname );
     void CreateNVStoreFileName( char* poutput, const int len, const char* pname );
+
 }
 // Class Implementation
 
@@ -425,7 +426,7 @@ void HAL::Init( Blocking::EventGroup* pEventGroup )
         char propulsionlineDefaultPipe[50];
         BuildChannelName( propulsionlineDefaultPipe, "CANPropulsionLine" );
         const char* pPropulsionLineChannelName = Configuration::Get("pipe", "CANPropulsionLine", NULL, propulsionlineDefaultPipe);
-        unsigned short propulsionlineUdpPort = 0; //GetUDPPort(pPropulsionLineChannelName);
+        unsigned short propulsionlineUdpPort = GetUDPPort(pPropulsionLineChannelName);
         if ( propulsionlineUdpPort )
         {
             HamJet::RTE::Diagnostics::Trace::WriteLine("PropulsionLine UDP ChannelName=%s, Port=%d", pPropulsionLineChannelName, propulsionlineUdpPort);
@@ -459,7 +460,7 @@ void HAL::Init( Blocking::EventGroup* pEventGroup )
         {   // USARTPort::PeerMicroLink
             char peermicrolinkChannelName[50];
             BuildChannelName( peermicrolinkChannelName, "PeerMicroLink" );
-            unsigned short peermicrolinkUdpPort = 0 /*GetUDPPort(peermicrolinkChannelName)*/;
+            unsigned short peermicrolinkUdpPort = GetUDPPort(peermicrolinkChannelName);
             if (peermicrolinkUdpPort)
             {
                 static LinuxMulticastSocketDriver peermicrolinkSocket(peermicrolinkUdpPort);
