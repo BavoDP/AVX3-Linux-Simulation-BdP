@@ -12,7 +12,7 @@
 // Includes
 #include <stdint.h>
 
-//#include "HamRTime/Extensions/Blocking/LinuxEventHandler.h"
+#include "HamRTime/Extensions/Blocking/LinuxEventHandler.h"
 #include "HamRTime/Extensions/Blocking/LinuxSignalHandler.h"
 #include "HamRTime/Extensions/Comms/LinuxPipe.h"
 

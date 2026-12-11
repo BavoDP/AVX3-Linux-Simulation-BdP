@@ -89,7 +89,7 @@ add_library(HamRTime STATIC
      ../AVX3/Platform/HamRTime/Source/Extensions/Blocking/LinuxReactor.cpp
      ../AVX3/Platform/HamRTime/Source/Extensions/Comms/LinuxClientPipe.cpp
      ../AVX3/Platform/HamRTime/Source/Extensions/Comms/LinuxPipe.cpp
-   #  ../AVX3/Platform/HamRTime/Source/Extensions/Comms/LinuxServerPipe.cpp
+     ../AVX3/Platform/HamRTime/Source/Extensions/Comms/LinuxServerPipe.cpp
      ../AVX3/Platform/HamRTime/Source/Extensions/Comms/LinuxUDPEndPoint.cpp
      ../AVX3/Platform/HamRTime/Source/Implementations/LinuxOSAL.cpp
      ../AVX3/Platform/HamRTime/Source/Implementations/LinuxProcessRunner.cpp

@@ -35,11 +35,11 @@ const char* ServerPipe::BaseName = Pipe::BaseName;
 ServerPipe::ServerPipe(const char* name, DataHandler* phandler)
     : Pipe(phandler)
 {
-    //_pipe = CreateNamedPipe(name,
-    //    PIPE_ACCESS_DUPLEX | FILE_FLAG_OVERLAPPED,
-    //    PIPE_TYPE_MESSAGE | PIPE_READMODE_MESSAGE | PIPE_WAIT,
-    //    PIPE_UNLIMITED_INSTANCES,
-    //    sizeof(_readBuffer), sizeof(_readBuffer), Timeout, NULL);
+    _pipe = CreateNamedPipe(name,
+        PIPE_ACCESS_DUPLEX | FILE_FLAG_OVERLAPPED,
+        PIPE_TYPE_MESSAGE | PIPE_READMODE_MESSAGE | PIPE_WAIT,
+        PIPE_UNLIMITED_INSTANCES,
+        sizeof(_readBuffer), sizeof(_readBuffer), Timeout, NULL);
     _DEBUG_ASSERT_(_pipe != INVALID_HANDLE_VALUE);
 
     Listen();
@@ -53,14 +53,14 @@ void ServerPipe::Restart()
 
 void ServerPipe::Listen()
 {
-    //ResetEvent(_rxEvent);
+    ResetEvent(_rxEvent);
 
-    //bool connected = ConnectNamedPipe(_pipe, &_overlappedRead);
+    bool connected = ConnectNamedPipe(_pipe, &_overlappedRead);
 
-    //if (connected)
-    //{
-    //    _DEBUG_ASSERT_(false);
-    //}
+    if (connected)
+    {
+        _DEBUG_ASSERT_(false);
+    }
 
     uint32_t err = 0; //GetLastError();
 
@@ -71,7 +71,7 @@ void ServerPipe::Listen()
     else if (err == ERROR_PIPE_CONNECTED)
     {
         // Connected straight away
-//        SetEvent(_rxEvent);
+        SetEvent(_rxEvent);
     }
     else
     {
@@ -102,14 +102,14 @@ void ServerPipe::HandleEvent()
             }
         }
 
- //       ResetEvent(_rxEvent);
+        ResetEvent(_rxEvent);
         Read();
     }
 }
 
 void ServerPipe::Disconnect()
 {
-//    DisconnectNamedPipe(_pipe);
+    DisconnectNamedPipe(_pipe);
     _connected = false;
 }
 
@@ -121,13 +121,13 @@ ServerPipeGroup::ServerPipeGroup(const char* name, DataHandler* phandler, int co
     for (int i = 0; i < count; i++)
     {
         ServerPipe* ppipe = new ServerPipe(name, phandler);
-//        _eventHandlers.push_back(ppipe);
+        _eventHandlers.push_back(ppipe);
     }
 }
 
 bool ServerPipeGroup::Write(const uint8_t * pbuffer, uint32_t count)
 {
-  /*  for (HamJet::RTE::Blocking::EventHandlerList::iterator it = _eventHandlers.begin(); it != _eventHandlers.end(); it++)
+    for (HamJet::RTE::Blocking::EventHandlerList::iterator it = _eventHandlers.begin(); it != _eventHandlers.end(); it++)
     {
         EndPoint *ppipe = static_cast<EndPoint*>(*it);
 
@@ -135,7 +135,7 @@ bool ServerPipeGroup::Write(const uint8_t * pbuffer, uint32_t count)
         {
             ppipe->Write(pbuffer, count);
         }
-    }*/
+    }
 
     return true;
 }
