@@ -9,6 +9,7 @@
 
 // Includes
 #include <stdint.h>
+#include <thread>
 
 #include "HamRTime/Blocking/ISettable.h"
 #include "HamRTime/Collections/Vector.h"
@@ -52,8 +53,9 @@ private:
     HamJet::RTE::Collections::ReferenceVector<HamJet::RTE::Comms::DataHandler, _MaximumHWDataHandlers> _dataHandlers;
 
     HamJet::RTE::Blocking::Reactor _reactor;
-    void* _reactorThread;
     bool _notConnected;
+
+    std::thread _reactorThread;
 
 };
 

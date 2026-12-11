@@ -19,17 +19,6 @@ using namespace HamJet::Protocols;
 
 
 // Local routines
-namespace
-{
-    /// Run the reactor
-    ///
-    void RunIOHWReactor( void* arg )
-    {
-        Reactor* preactor = (Reactor*)arg;
-        preactor->Run();
-    }
-}
-
 
 namespace HamJet {
 namespace Drivers
@@ -50,8 +39,7 @@ LinuxIOHWDataHandler::LinuxIOHWDataHandler( const char* ppipeName, ISettable& up
         _reactor.Add( _ppipe );
 
         // Start thread for the reactor
-        uint32_t reactorThreadId;
-        _reactorThread = CreateThread( 0, 0, (LPTHREAD_START_ROUTINE)RunIOHWReactor, &_reactor, 0, &reactorThreadId );
+        _reactorThread = std::thread( [this]{ _reactor.Run(); } );
     }
     _TRACE_ASSERT_( _ppipe != nullptr );
 }
@@ -59,8 +47,9 @@ LinuxIOHWDataHandler::LinuxIOHWDataHandler( const char* ppipeName, ISettable& up
 LinuxIOHWDataHandler::~LinuxIOHWDataHandler()
 {
     // Stop the reactor thread
-    _reactor.WaitStopped();
-    CloseHandle( _reactorThread );
+    _reactor.WaitStopped();     // calls Stop() then waits for Run() to finish
+    if (_reactorThread.joinable())
+        _reactorThread.join();
     delete _ppipe;
 }
 
