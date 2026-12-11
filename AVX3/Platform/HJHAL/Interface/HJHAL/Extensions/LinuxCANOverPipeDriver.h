@@ -5,6 +5,7 @@
 
 // Includes
 #include <stdint.h>
+#include <thread>
 
 #include "HamRTime/Blocking/ISettable.h"
 #include "HamRTime/Collections/List.h"
@@ -98,7 +99,7 @@ namespace Drivers
         static const uint32_t FilterListLength = 28;
         HamJet::RTE::Collections::FixedSizeList<CANFrameFilter, FilterListLength> _filters;
 
-        HANDLE _reactorThread;
+        std::thread _reactorThread;
         bool _notConnected;
     };
 
