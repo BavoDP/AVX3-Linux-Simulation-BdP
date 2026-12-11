@@ -9,6 +9,29 @@
 #pragma once
 
 // Includes
+#include <arpa/inet.h>
+#include <fcntl.h>
+#include <netinet/in.h>
+#include <sys/socket.h>
+#include <unistd.h>
+
+#ifdef USE_POLL
+#include <poll.h>
+#else
+#include <sys/epoll.h>
+#endif
+
+#include <cerrno>
+#include <cstdint>
+#include <cstring>
+#include <functional>
+#include <iostream>
+#include <memory>
+#include <stdexcept>
+#include <string>
+#include <unordered_map>
+#include <vector>
+
 
 // Defines
 enum Event : uint32_t {
@@ -18,6 +41,13 @@ enum Event : uint32_t {
 };
 
 using Callback = std::function<void(uint32_t)>;
+
+void set_nonblocking(int fd) {
+    int flags = ::fcntl(fd, F_GETFL, 0);
+    if (flags == -1 || ::fcntl(fd, F_SETFL, flags | O_NONBLOCK) == -1) {
+        throw std::runtime_error(std::string("fcntl: ") + std::strerror(errno));
+    }
+}
 
 
 // Types
