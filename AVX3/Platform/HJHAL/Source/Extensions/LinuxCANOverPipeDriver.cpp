@@ -74,7 +74,7 @@ namespace Drivers
     CANOverPipeDriver::~CANOverPipeDriver()
     {
         // Stop the reactor thread
-        _preactor.WaitStopped();     // calls Stop() then waits for Run() to finish
+        _preactor->WaitStopped();     // calls Stop() then waits for Run() to finish
         if (_reactorThread.joinable())
             _reactorThread.join();
 
@@ -233,7 +233,7 @@ namespace Drivers
     void CANOverPipeDriver::StartReactor()
     {
         // Start thread for the reactor
-        _reactorThread = std::thread([this] { _preactor.Run(); });
+        _reactorThread = std::thread([this] { _preactor->Run(); });
     }
 
 
