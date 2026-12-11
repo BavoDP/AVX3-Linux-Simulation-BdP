@@ -88,7 +88,7 @@ add_library(HamRTime STATIC
      ../AVX3/Platform/HamRTime/Source/Diagnostics/LevelDiagnostic.cpp
      ../AVX3/Platform/HamRTime/Source/Diagnostics/StackChecker.cpp
      ../AVX3/Platform/HamRTime/Source/Diagnostics/Trace.cpp
-     ../AVX3/Platform/HamRTime/Source/Extensions/Blocking/LinuxSignalHandler.cpp
+     ../AVX3/Platform/HamRTime/Source/Extensions/Blocking/LinuxReactor.cpp
      ../AVX3/Platform/HamRTime/Source/Extensions/Comms/LinuxClientPipe.cpp
      ../AVX3/Platform/HamRTime/Source/Extensions/Comms/LinuxPipe.cpp
    #  ../AVX3/Platform/HamRTime/Source/Extensions/Comms/LinuxServerPipe.cpp

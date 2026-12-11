@@ -49,7 +49,7 @@ private:
     HamJet::RTE::Comms::ClientPipe* _ppipe;
     HamJet::RTE::Collections::ReferenceVector<HamJet::RTE::Comms::DataHandler, _MaximumHWDataHandlers> _dataHandlers;
 
-    //HamJet::RTE::Blocking::Reactor _reactor;
+    HamJet::RTE::Blocking::Reactor _reactor;
     void* _reactorThread;
     bool _notConnected;
 
