@@ -6,7 +6,6 @@
 ///
 
 // Includes
-#include <windows.h>
 
 #include "HamRTime/Diagnostics/Trace.h"
 #include "HamRTime/Timing/SystemTick.h"
