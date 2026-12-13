@@ -214,7 +214,7 @@ int32_t Configuration::GetInt(const char* pclass, const char* pname, const char*
     }
 }
 
-const void Configuration::SetCommandLineArguments(const char* args)
+const void Configuration::SetCommandLineArguments(std::string args)
 {
 	Bootstrap();
 	if (_pprovider != nullptr)

@@ -78,7 +78,7 @@ private:
 class Configuration
 {
 public:
-	static const void SetCommandLineArguments(const char* args);
+	static const void SetCommandLineArguments(std::string args);
 
     /// Gets the requested configuration item.
     ///
