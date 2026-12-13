@@ -424,7 +424,7 @@ add_library(Common STATIC
      ../AVX3/Content/Common/Source/GearboxLamp.cpp
      ../AVX3/Content/Common/Source/GPIOIndicator.cpp
      ../AVX3/Content/Common/Source/GPIOInput.cpp
-     ../AVX3/Content/Common/Source/IdleTask-Linux.cpp
+     ../AVX3/Content/Common/Source/IdleTask-LinuxSimulation.cpp
      ../AVX3/Content/Common/Source/IlluminationManager.cpp
      ../AVX3/Content/Common/Source/IncDecBuffer.cpp
      ../AVX3/Content/Common/Source/Indicator.cpp
