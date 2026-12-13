@@ -53,6 +53,7 @@ namespace HamJet.IPC.NamedPipes
 
         private async void AwaitConnection()
         {
+            Console.WriteLine( $"Awaiting connection to pipe '{_pipeName}'..." );
             base.Stream = new NamedPipeClientStream( ".", _pipeName, PipeDirection.InOut, PipeOptions.Asynchronous );
             _awaitingConnection = new CancellationTokenSource();
 
@@ -74,6 +75,7 @@ namespace HamJet.IPC.NamedPipes
             finally
             {
                 // And once we're connected, whenever that is...
+                Console.WriteLine( $"Connected to pipe '{_pipeName}'" );
                 _awaitingConnection.Dispose();
                 _awaitingConnection = null;
 

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -195,6 +195,7 @@ namespace HamJet.Services.IPC
         {
             set
             {
+                Console.WriteLine( $"Channel being set" );
                 // Out with the old
                 _udpClient?.Dispose();
                 _udpClient = null;
@@ -217,6 +218,7 @@ namespace HamJet.Services.IPC
                             port = value.Port;
                         }
                         Debug.WriteLine( $"Opening UDP port {port}" );
+                        Console.WriteLine( $"[CAN] Channel '{value.Name}' -> UDP port {port}" );
                         _udpClient = new UDPFormattedMessageSocket<CANMessage>( port );
                         _udpClient.MessageReceivedHandler += this.OnCANSourceMessageReceived;
                     }
@@ -228,6 +230,7 @@ namespace HamJet.Services.IPC
                         string pipeName = value.Name.StartsWith( "HJ." ) ? value.Name
                                                                          : "HJ." + value.Name;
                         Debug.WriteLine( $"Opening CAN Pipe {pipeName}" );
+                        Console.WriteLine( $"[CAN] Channel '{value.Name}' -> CAN Pipe {pipeName}" );
                         _pipeClient = new PipeClient( pipeName, Pipe.RequiredBufferSize<CANMessage>() );
                         _pipeClient.MessageReceivedEvent += _pipeDecoder.OnMessageReceived;
                     }
