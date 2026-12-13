@@ -7,7 +7,9 @@
 // Includes
 #include <stdint.h>
 #include <string>
+#include <stdlib.h>
 #include <string.h>
+#include <vector>
 
 #include "Linux.h"
 
@@ -25,11 +27,18 @@ namespace RTE {
 namespace Comms
 {
 
-    /// Maps a Windows-style pipe name (\\.\pipe\HJ.xyz) to a Unix domain socket path.
+    /// Maps a Windows-style pipe name (\\.\pipe\HJ.xyz) to the Unix domain socket path used by .NET named pipes
+    /// ($TMPDIR or /tmp, then "CoreFxPipe_<name>"), so that this pipe interoperates with the .NET HW emulators.
     inline std::string SocketPathFor(const char* name)
     {
         const char* pleaf = strrchr(name, '\\');
-        return std::string("/tmp/") + (pleaf != nullptr ? pleaf + 1 : name); //TODO make sure this is OK, AI chose this
+        const char* ptmp = getenv("TMPDIR");
+        std::string dir = ( ptmp != nullptr && ptmp[0] != '\0' ) ? ptmp : "/tmp";
+        if ( dir.back() != '/' )
+        {
+            dir += '/';
+        }
+        return dir + "CoreFxPipe_" + (pleaf != nullptr ? pleaf + 1 : name);
     }
 
     /// Base class for the different types of pipe.
@@ -91,6 +100,9 @@ namespace Comms
         int _messageCount;
 
         unsigned char _readBuffer[4096];
+
+        /// Received bytes not yet assembled into a complete length-prefixed message.
+        std::vector<uint8_t> _rxPending;
     };
 
 }

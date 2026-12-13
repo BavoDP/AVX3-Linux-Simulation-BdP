@@ -51,7 +51,7 @@ int ServerPipe::GetListenSocket(const char* name)
     auto it = sockets.find(name);
     if (it != sockets.end()) return it->second;
 
-    int fd = socket(AF_UNIX, SOCK_SEQPACKET | SOCK_NONBLOCK | SOCK_CLOEXEC, 0);
+    int fd = socket(AF_UNIX, SOCK_STREAM | SOCK_NONBLOCK | SOCK_CLOEXEC, 0);
     sockaddr_un addr = {};
     addr.sun_family = AF_UNIX;
     strncpy(addr.sun_path, SocketPathFor(name).c_str(), sizeof(addr.sun_path) - 1);
@@ -91,6 +91,7 @@ void ServerPipe::HandleEvent()
 void ServerPipe::Disconnect()
 {
     if (_pipe != INVALID_HANDLE_VALUE) { close(ClientFd()); _pipe = INVALID_HANDLE_VALUE; }
+    _rxPending.clear();
     _connected = false;
 }
 

@@ -44,9 +44,10 @@ namespace HamJet::RTE::Comms
         if ( _pipe != INVALID_HANDLE_VALUE )
         {
             close( FileDescriptor() );
-            _pipe = INVALID_HANDLE_VALUE;
+                _pipe = INVALID_HANDLE_VALUE;
         }
 
+        _rxPending.clear();
         _connected = false;
     }
 
@@ -54,7 +55,7 @@ namespace HamJet::RTE::Comms
     {
         Close();
 
-        int fd = socket( AF_UNIX, SOCK_SEQPACKET | SOCK_NONBLOCK | SOCK_CLOEXEC, 0 );
+        int fd = socket( AF_UNIX, SOCK_STREAM | SOCK_NONBLOCK | SOCK_CLOEXEC, 0 );
         int error = errno;
         if ( fd >= 0 )
         {

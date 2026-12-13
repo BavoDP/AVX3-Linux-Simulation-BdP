@@ -57,9 +57,16 @@ namespace HamJet {
             void Reactor::Run()
             {
                 _finished = false; _running = true;
-                // build _allEventHandlers from groups + standalone handlers, as Win32 does
                 while (_running)
                 {
+                    // Rebuild from standalone handlers + groups so that handlers added after Run() started are picked up
+                    _allEventHandlers = _eventHandlers;
+                    for (EventHandlerGroup* g : _eventHandlerGroups)
+                    {
+                        EventHandlerList& groupHandlers = g->EventHandlers();
+                        _allEventHandlers.insert(_allEventHandlers.end(), groupHandlers.begin(), groupHandlers.end());
+                    }
+
                     _pollFds.clear();
                     for (EventHandler* h : _allEventHandlers)
                         _pollFds.push_back({ h->FileDescriptor(), POLLIN, 0 });
