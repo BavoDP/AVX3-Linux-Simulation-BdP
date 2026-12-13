@@ -11,6 +11,10 @@
 #include "HamRTime/Compatibility.h"
 #include <string.h>
 
+#include "HamRTime/Diagnostics/Trace.h"
+
+using namespace HamJet::RTE::Diagnostics;
+
 // A ugly hack by MLH.  tchar.h doesn't exist under cygwin
 #define _T(_x) _x
 #define _tcsinc(_a) (_a + 1)
@@ -53,6 +57,7 @@ bool CCmdLineParser::Parse(const char * args) {
         // Key:"arg"
         if(strlen(sArg) == 0) break; // String ends with delimeter
         const char * sVal = strpbrk(sArg, m_sValueSep);
+        Trace::WriteLine("%s: %s", "LinuxCmdLineParser.cpp - Parse() - Value:", sVal);
         if(sVal == NULL) { //Key ends command line
             CCmdLineParser_String csKey(sArg);
             m_ValsMap.insert(CValsMap::value_type(csKey, sEmpty));
