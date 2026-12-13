@@ -241,28 +241,28 @@ uint32_t Configuration::GetUInt(const char* pclass, const char* pname, const cha
         {
             return udefault;
         }
-        //else
-        //{
-        //    pgot = ExpandEnvironment(pgot);
+        else
+        {
+            pgot = ExpandEnvironment(pgot);
 
-        //    // Convert to an integer
-        //    char *pend;
+            // Convert to an integer
+            char *pend;
 
-        //    // Detect hexadecimal numbers, otherwise assume decimal (we NEVER use octal)
-        //    unsigned long value = strtoul(pgot, &pend, pgot[1] == 'x' || pgot[1] == 'X' ? 0 : 10);
+            // Detect hexadecimal numbers, otherwise assume decimal (we NEVER use octal)
+            unsigned long value = strtoul(pgot, &pend, pgot[1] == 'x' || pgot[1] == 'X' ? 0 : 10);
 
-        //    if (pend != pgot + strlen(pgot))
-        //    {
-        //        // The value wasn't parsed correctly.  Assert so you catch it.
-        //        _DEBUG_ASSERT_(false);
+            if (pend != pgot + strlen(pgot))
+            {
+                // The value wasn't parsed correctly.  Assert so you catch it.
+                _DEBUG_ASSERT_(false);
 
-        //        return udefault;
-        //    }
-        //    else
-        //    {
-        //        return (uint32_t )value;
-        //    }
-        //}
+                return udefault;
+            }
+            else
+            {
+                return (uint32_t )value;
+            }
+        }
     }
 }
 
@@ -282,28 +282,28 @@ uint64_t Configuration::GetULLInt(const char* pclass, const char* pname, const c
         {
             return ulldefault;
         }
-        //else
-        //{
-        //    pgot = ExpandEnvironment(pgot);
+        else
+        {
+            pgot = ExpandEnvironment(pgot);
 
-        //    // Convert to a 64-bit integer
-        //    char *pend;
+            // Convert to a 64-bit integer
+            char *pend;
 
-        //    // Detect hexadecimal numbers, otherwise assume decimal (we NEVER use octal)
-        //    unsigned long long value = strtoull(pgot, &pend, pgot[1] == 'x' || pgot[1] == 'X' ? 0 : 10);
+            // Detect hexadecimal numbers, otherwise assume decimal (we NEVER use octal)
+            unsigned long long value = strtoull(pgot, &pend, pgot[1] == 'x' || pgot[1] == 'X' ? 0 : 10);
 
-        //    if (pend != pgot + strlen(pgot))
-        //    {
-        //        // The value wasn't parsed correctly.  Assert so you catch it.
-        //        _DEBUG_ASSERT_(false);
+            if (pend != pgot + strlen(pgot))
+            {
+                // The value wasn't parsed correctly.  Assert so you catch it.
+                _DEBUG_ASSERT_(false);
 
-        //        return ulldefault;
-        //    }
-        //    else
-        //    {
-        //        return (uint64_t )value;
-        //    }
-        //}
+                return ulldefault;
+            }
+            else
+            {
+                return (uint64_t )value;
+            }
+        }
     }
 }
 
