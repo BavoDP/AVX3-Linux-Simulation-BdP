@@ -166,10 +166,10 @@ const char* Configuration::Get(const char* pclass, const char* pname, const char
         {
             return pdefault;
         }
-        //else
-        //{
-        //    return ExpandEnvironment(pgot);
-        //}
+        else
+        {
+            return ExpandEnvironment(pgot);
+        }
     }
 }
 
@@ -189,28 +189,28 @@ int32_t Configuration::GetInt(const char* pclass, const char* pname, const char*
         {
             return idefault;
         }
-        //else
-        //{
-        //    pgot = ExpandEnvironment(pgot);
+        else
+        {
+            pgot = ExpandEnvironment(pgot);
 
-        //    // Convert to an integer
-        //    char *pend;
+            // Convert to an integer
+            char *pend;
 
-        //    // Detect hexadecimal numbers, otherwise assume decimal (we NEVER use octal)
-        //    long value = strtol(pgot, &pend, pgot[1] == 'x' || pgot[1] == 'X' ? 0 : 10);
+            // Detect hexadecimal numbers, otherwise assume decimal (we NEVER use octal)
+            long value = strtol(pgot, &pend, pgot[1] == 'x' || pgot[1] == 'X' ? 0 : 10);
 
-        //    if (pend != pgot + strlen(pgot))
-        //    {
-        //        // The value wasn't parsed correctly.  Assert so you catch it.
-        //        _DEBUG_ASSERT_(false);
+            if (pend != pgot + strlen(pgot))
+            {
+                // The value wasn't parsed correctly.  Assert so you catch it.
+                _DEBUG_ASSERT_(false);
 
-        //        return idefault;
-        //    }
-        //    else
-        //    {
-        //        return (int32_t )value;
-        //    }
-        //}
+                return idefault;
+            }
+            else
+            {
+                return (int32_t )value;
+            }
+        }
     }
 }
 
@@ -443,7 +443,7 @@ void Configuration::Bootstrap()
             _exeName = strdup(name);
         }
 
-        Trace::WriteLine("%s: %s", "LinuxCOnfiguration.cpp - Bootstrap - _exeName", _exeName);
+        Trace::WriteLine("%s: %s", "LinuxConfiguration.cpp - Bootstrap - _exeName", _exeName);
 
         // Use a command line parser to try to load an INI file
         //CommandLineConfiguration* command = new CommandLineConfiguration();
