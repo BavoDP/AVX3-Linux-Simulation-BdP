@@ -138,8 +138,10 @@ namespace AVX3
         Trace::WriteLineIf( _Trace, "%s: NodeRecord %s valid", __FUNCTION__, ( _nodeRecordStatus.IsOK() ? "is" : "is not" ) );
         // Handle any changes required in the Node itself (if overridden)
         HandleNewNodeRecord();
+        Trace::WriteLineIf(_Trace, "%s: HandleNewNodeRecord() called", __FUNCTION__);
         // (Re)Build the System Model (if overridden)
         UpdateSystemModel();
+        Trace::WriteLineIf(_Trace, "%s: UpdateSystemModel() called", __FUNCTION__);
     }
 
     AVX3Types::DesignReference BoundNode::BindingDesignReference()
