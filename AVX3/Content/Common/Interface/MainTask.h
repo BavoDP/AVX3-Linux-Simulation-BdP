@@ -89,7 +89,7 @@ namespace AVX3
                                          HamJet::Protocols::NMEA2000Protocol::AcknowledgeGroupFunction& ack );
 
     private:
-        static constexpr bool _Trace = false;
+        static constexpr bool _Trace = true;
 
         /// Private constructor as this is a static class
         MainTask() = default;

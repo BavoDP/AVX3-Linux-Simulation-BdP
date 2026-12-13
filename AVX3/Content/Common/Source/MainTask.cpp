@@ -163,6 +163,7 @@ namespace AVX3
     void MainTask::HandleOperatingConditionSTMStateChanged( const OperatingConditionSTM* psignallingSTM,
                                                             OperatingConditionSTM::State previous, OperatingConditionSTM::State current )
     {
+        Trace::WriteLine("OpCondSTM: %u => %u", (uint32_t)previous, (uint32_t)current);
         if ( psignallingSTM->SubstateOfNonFunctional( current ) || psignallingSTM->SubstateOfNonParticipating( current ) )
         {
             // We are 'Stopped' or otherwise in Non-Participating or Non-Functional -

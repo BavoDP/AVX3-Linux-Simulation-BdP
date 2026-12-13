@@ -106,7 +106,7 @@ namespace AVX3
         static OperatingConditionSTM _operatingConditionSTM;
 
         // Turn on/off trace messages for this class
-        static constexpr bool _Trace = false;
+        static constexpr bool _Trace = true;
 
     };
 

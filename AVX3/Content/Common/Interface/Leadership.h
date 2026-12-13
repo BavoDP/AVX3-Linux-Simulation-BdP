@@ -113,7 +113,7 @@ public:
 private:
 
     /// Set to 'true' to enable extended Trace message output.
-    static constexpr bool _Trace = false;
+    static constexpr bool _Trace = true;
 
     enum class Redundancy : uint8_t
     {
