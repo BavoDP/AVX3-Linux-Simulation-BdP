@@ -67,6 +67,10 @@ namespace HamJet {
                         _allEventHandlers.insert(_allEventHandlers.end(), groupHandlers.begin(), groupHandlers.end());
                     }
 
+                    // Tick first so that client pipes connect immediately rather than after the first poll timeout
+                    for (EventHandler* h : _allEventHandlers) h->Tick();
+                    Tick();
+
                     _pollFds.clear();
                     for (EventHandler* h : _allEventHandlers)
                         _pollFds.push_back({ h->FileDescriptor(), POLLIN, 0 });
@@ -77,8 +81,6 @@ namespace HamJet {
                             if (_pollFds[i].revents & (POLLIN | POLLHUP | POLLERR))
                                 _allEventHandlers[i]->HandleEvent();
 
-                    for (EventHandler* h : _allEventHandlers) h->Tick();
-                    Tick();  // ClientPipe::Tick() reconnects when not connected
                 }
                 _finished = true;
             }
