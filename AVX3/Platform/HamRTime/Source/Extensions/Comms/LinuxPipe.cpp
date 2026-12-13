@@ -15,6 +15,7 @@ namespace RTE {
 namespace Comms
 {
     // Constant data
+    bool Pipe::Verbose = false;
     const char Pipe::BaseName[] = "\\\\.\\pipe\\HJ.";
     const char Pipe::RootName[] = "\\\\.\\pipe";
     const char Pipe::DefaultBase[] = "\\HJ.";

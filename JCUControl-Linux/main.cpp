@@ -18,6 +18,10 @@
 #include "HJTypes/Types.h"
 
 #include "HJConsoleApp/LinuxConfiguration.h"
+#include "HamRTime/Extensions/Comms/LinuxPipe.h"
+
+#include <stdio.h>
+#include <string.h>
 
 using AVX3::IdleTask;
 using AVX3::MainTask;
@@ -181,7 +185,12 @@ int main(int argc, char* argv[])
 {
     std::string all_args;
     for (int i = 1; i < argc; ++i) {
-        if (i > 1) {
+        // -verbose is handled here and not passed on to the configuration parser
+        if (strcmp(argv[i], "-verbose") == 0) {
+            HamJet::RTE::Comms::Pipe::Verbose = true;
+            continue;
+        }
+        if (!all_args.empty()) {
             all_args += " "; // Add space between arguments
         }
         all_args += argv[i];

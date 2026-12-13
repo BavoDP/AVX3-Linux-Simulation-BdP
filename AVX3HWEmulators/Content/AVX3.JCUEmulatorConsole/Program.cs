@@ -96,6 +96,10 @@ private static JCUEmulatorModel? _JCUEmulatorApp;
                     {
                         reverseFitted = true;
                     }
+                    else if ( argItems[0].ToLowerInvariant() == "-verbose" )
+                    {
+                        HamJet.IPC.NamedPipes.PipeLog.Verbose = true;
+                    }
                     else if ( argItems[0].ToLowerInvariant() == "-isboost" )
                     {
                         // If someone has already specified "-issteering", retain that - otherwise treat as 'Non-steerable Boost'.

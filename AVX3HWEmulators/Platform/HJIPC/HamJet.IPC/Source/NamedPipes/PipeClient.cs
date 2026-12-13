@@ -8,6 +8,20 @@ using HamJet.Data.Utilities;
 
 namespace HamJet.IPC.NamedPipes
 {
+    /// <summary>Console logging for pipe connection status; only writes when Verbose is true (set by the -verbose command line argument).</summary>
+    public static class PipeLog
+    {
+        public static bool Verbose { get; set; }
+
+        public static void Write( string message )
+        {
+            if ( Verbose )
+            {
+                Console.WriteLine( message );
+            }
+        }
+    }
+
     public class PipeClient : Pipe
     {
         private CancellationTokenSource _awaitingConnection;
@@ -53,7 +67,7 @@ namespace HamJet.IPC.NamedPipes
 
         private async void AwaitConnection()
         {
-            Console.WriteLine( $"Awaiting connection to pipe '{_pipeName}'..." );
+            PipeLog.Write( $"Awaiting connection to pipe '{_pipeName}'..." );
             base.Stream = new NamedPipeClientStream( ".", _pipeName, PipeDirection.InOut, PipeOptions.Asynchronous );
             _awaitingConnection = new CancellationTokenSource();
 
@@ -75,12 +89,12 @@ namespace HamJet.IPC.NamedPipes
             finally
             {
                 // And once we're connected, whenever that is...
-                Console.WriteLine( $"Connected to pipe '{_pipeName}'" );
                 _awaitingConnection.Dispose();
                 _awaitingConnection = null;
 
                 if ( this.IsConnected )
                 {
+                    PipeLog.Write( $"Connected to pipe '{_pipeName}'" );
                     this.BeginRead();
                 }
             }
@@ -88,6 +102,7 @@ namespace HamJet.IPC.NamedPipes
 
         private void PipeClientDisconnectedEvent( object sender, ServerStreamEventArgs e )
         {
+            PipeLog.Write( $"Disconnected from pipe '{_pipeName}'" );
             this.Stop();
             // We can't Disconnect a NamedPipeClientStream, so we have to get rid of the old one and make a new one from scratch...
             this.AwaitConnection();

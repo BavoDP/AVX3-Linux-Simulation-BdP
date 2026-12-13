@@ -111,6 +111,7 @@ namespace HamJet.IPC.NamedPipes
             serverStream.MessageReceivedEvent += this.OnMessageReceived;
             serverStream.WriteCompletedEvent += this.OnWriteCompleted;
 
+            PipeLog.Write( $"Waiting for client on pipe '{_pipeName}'" );
             serverStream.Start();
         }
 
@@ -153,6 +154,7 @@ namespace HamJet.IPC.NamedPipes
         /// </summary>
         private void OnServerStreamConnected( object sender, ServerStreamEventArgs eventArgs )
         {
+            PipeLog.Write( $"Client connected to pipe '{_pipeName}'" );
             _synchronizationContext.Post( e => ClientConnectedEvent?.Invoke( this, (EventArgs)e ), eventArgs );
 
             // Create a additional server stream as a preparation for new connection
@@ -164,6 +166,7 @@ namespace HamJet.IPC.NamedPipes
         /// </summary>
         private void OnServerStreamDisconnected( object sender, ServerStreamEventArgs eventArgs )
         {
+            PipeLog.Write( $"Client disconnected from pipe '{_pipeName}'" );
             _synchronizationContext.Post( e => ClientDisconnectedEvent?.Invoke( this, (EventArgs)e ), eventArgs );
 
             this.StopServerStream( eventArgs.StreamID );

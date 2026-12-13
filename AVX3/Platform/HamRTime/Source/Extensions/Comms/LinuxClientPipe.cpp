@@ -9,6 +9,7 @@
 #include "HamRTime/Diagnostics/Trace.h"
 
 #include <errno.h>
+#include <stdio.h>
 #include <string.h>
 #include <string>
 #include <sys/socket.h>
@@ -41,6 +42,11 @@ namespace HamJet::RTE::Comms
 
     void ClientPipe::Close()
     {
+        if ( _connected && Verbose )
+        {
+            printf( "Disconnected from pipe %s\n", _name );
+        }
+
         if ( _pipe != INVALID_HANDLE_VALUE )
         {
             close( FileDescriptor() );
@@ -77,6 +83,10 @@ namespace HamJet::RTE::Comms
         if ( _pipe != INVALID_HANDLE_VALUE )
         {
             Trace::WriteLineIf( _TraceOn, "Connected to pipe %s\r\n", _name );
+            if ( Verbose )
+            {
+                printf( "Connected to pipe %s (%s)\n", _name, SocketPathFor( _name ).c_str() );
+            }
 
             if ( _pupEvent != nullptr )
             {
@@ -95,6 +105,11 @@ namespace HamJet::RTE::Comms
         else
         {
             ++_connectFailureCount;
+
+            if ( Verbose && ( ( _connectFailureCount % ConnectFailureReportRate ) == 1 ) )
+            {
+                printf( "Failed to connect to pipe %s (%s): %s\n", _name, SocketPathFor( _name ).c_str(), strerror( error ) );
+            }
 
             // Write first failure, and each ConnectFailureReportRate time after that
             Trace::WriteLineIf( ( _connectFailureCount % ConnectFailureReportRate ) == 1, "Failed to connect to pipe %s: (error = %d)\r\n", _name, error );

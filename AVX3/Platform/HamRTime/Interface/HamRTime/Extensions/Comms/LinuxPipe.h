@@ -78,6 +78,9 @@ namespace Comms
         ///     a backslash, including numbers and special characters. The entire
         ///     pipe name string can be up to 256 characters long. Pipe names are
         ///     not case sensitive.
+        /// Set (from the -verbose command line argument) to log pipe connection status to stdout.
+        static bool Verbose;
+
         static const char BaseName[];
         static const char RootName[];
         static const char DefaultBase[];
