@@ -57,10 +57,10 @@ CommandLineConfiguration::CommandLineConfiguration()
 {
 }
 
-void CommandLineConfiguration::SetArguments(const char* args)
+void CommandLineConfiguration::SetArguments(std::string args)
 {
-    Trace::WriteLine("%s: %s", "LinuxConfiguration.cpp - CommandLineCOnfiguration() - args:", args);
-    _pparser = new CCmdLineParser(args);
+    Trace::WriteLine("%s: %s", "LinuxConfiguration.cpp - CommandLineCOnfiguration() - args:", args.c_str());
+    _pparser = new CCmdLineParser(args.c_str());
 }
 
 const char* CommandLineConfiguration::Get(const char* pclass, const char* pname, const char* pinstance)
