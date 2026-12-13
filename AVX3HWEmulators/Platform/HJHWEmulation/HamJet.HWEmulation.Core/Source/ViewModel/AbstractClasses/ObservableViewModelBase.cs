@@ -1,0 +1,66 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq;
+using System.Runtime.CompilerServices;
+
+using HamJet.Data.Utilities;
+
+namespace HamJet.HWEmulation.ViewModel
+{
+    /// <summary>
+    /// Portable base class for the emulator logic classes. It provides property change notification,
+    /// a DisplayName and an AutomationID, with no dependency on any UI framework.
+    /// </summary>
+    public abstract class ObservableViewModelBase : INotifyPropertyChanged
+    {
+        protected ObservableViewModelBase()
+        {
+        }
+
+        protected ObservableViewModelBase( string displayName, string automationID = "" )
+        {
+            this.DisplayName = displayName;
+            this.AutomationID = automationID;
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        public virtual string DisplayName
+        {
+            get;
+            set => this.SetProperty( ref field, value );
+        }
+
+        public string AutomationID
+        {
+            get;
+            set => this.SetProperty( ref field, value );
+        }
+
+        protected bool SetProperty<T>( ref T backingField, T value, [CallerMemberName] string propertyName = null )
+        {
+            if ( EqualityComparer<T>.Default.Equals( backingField, value ) )
+            {
+                return false;
+            }
+
+            backingField = value;
+            this.PropertyChanged?.Invoke( this, new PropertyChangedEventArgs( propertyName ) );
+            return true;
+        }
+
+        public virtual void SignalPropertyChanged( [CallerMemberName] string propertyName = null )
+        {
+            this.PropertyChanged?.Invoke( this, new PropertyChangedEventArgs( propertyName ) );
+        }
+
+        public string MakeChildAutoID( string childID ) => MakeAutoID( this.AutomationID, childID );
+
+        public static string MakeAutoID( params string[] ids )
+        {
+            return string.Join( ".", string.Join( ".", ids ).Split( '.' ).Select(
+                block => block.ToPascalCase() ) ).RemoveFromStart( "." ).RemoveFromEnd( "." );
+        }
+    }
+}

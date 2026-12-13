@@ -31,11 +31,6 @@ namespace HamJet.IPC.NamedPipes
 #pragma warning restore CA1416
             base( receiveBufferSize )
         {
-            if ( !RuntimeInformation.IsOSPlatform( OSPlatform.Windows ) )
-            {
-                throw new PlatformNotSupportedException( $"Not running on Windows - this method is unsupported: {StringHelpers.MethodName()}" );
-            }
-
             _pipeName = pipeName;
             _readMode = readMode;
             this.DisconnectedEvent += this.PipeClientDisconnectedEvent;
@@ -64,8 +59,12 @@ namespace HamJet.IPC.NamedPipes
             try
             {
                 await this.Stream.ConnectAsync( _awaitingConnection.Token );
-                // Can only set the ReadMode once the pipe is connected
-                this.Stream.ReadMode = _readMode;
+                // Can only set the ReadMode once the pipe is connected.
+                // Message mode is Windows-only; elsewhere messages are length-prefixed (see PipeFraming).
+                if ( !PipeFraming.UseLengthPrefix )
+                {
+                    this.Stream.ReadMode = _readMode;
+                }
             }
             catch ( OperationCanceledException )
             {

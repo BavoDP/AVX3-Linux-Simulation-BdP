@@ -23,13 +23,12 @@ namespace HamJet.IPC.NamedPipes
         public PipeServerStream( string pipeName, int maxNumberOfStreamInstances, uint receiveBufferSize = 255 ) :
             base( receiveBufferSize )
         {
-            if ( !RuntimeInformation.IsOSPlatform( OSPlatform.Windows ) )
-            {
-                throw new PlatformNotSupportedException( $"Not running on Windows - this method is unsupported: {StringHelpers.MethodName()}" );
-            }
-
+            // Message mode is only used when framing isn't, which is the case on Windows
+#pragma warning disable CA1416
             base.Stream = new NamedPipeServerStream( pipeName, PipeDirection.InOut, maxNumberOfStreamInstances,
-                                                     PipeTransmissionMode.Message, PipeOptions.Asynchronous );
+                                                     PipeFraming.UseLengthPrefix ? PipeTransmissionMode.Byte : PipeTransmissionMode.Message,
+                                                     PipeOptions.Asynchronous );
+#pragma warning restore CA1416
             this.DisconnectedEvent += this.StreamDisconnectedEvent;
             this.Mutex = new object();
             this.IsStopping = false;

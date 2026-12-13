@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Text;
 using System.Runtime.InteropServices;
 
@@ -14,6 +14,11 @@ namespace HamJet.Services.IPC
         ///////////////////////////////////////////////////////////////////////
         public static int GetChannelCount()
         {
+            if ( !OperatingSystem.IsWindows() )
+            {
+                return 0;
+            }
+
             try
             {
                 return DllGetChannelCount();
@@ -28,6 +33,11 @@ namespace HamJet.Services.IPC
 
         public static string GetChannelName( int channelIndex )
         {
+            if ( !OperatingSystem.IsWindows() )
+            {
+                return string.Empty;
+            }
+
             StringBuilder channelName = new StringBuilder( 40 );
             DllGetChannelName( (ushort) channelIndex, channelName, channelName.Capacity );
 
@@ -37,6 +47,11 @@ namespace HamJet.Services.IPC
 
         public static ushort GetUDPPort( string channelName )
         {
+            if ( !OperatingSystem.IsWindows() )
+            {
+                return ComputeUDPPort( channelName );
+            }
+
             ushort port = DllGetUDPPort( channelName );
             if ( port == 0 )
             {
@@ -44,6 +59,23 @@ namespace HamJet.Services.IPC
             }
 
             return port;
+        }
+
+        /// <summary>
+        /// Computes a deterministic UDP port (20000-29999) for a channel name using the djb2 hash.
+        /// Matches the native implementation used by the non-Windows peers.
+        /// </summary>
+        public static ushort ComputeUDPPort( string channelName )
+        {
+            ArgumentNullException.ThrowIfNull( channelName );
+
+            uint h = 5381;
+            foreach ( byte b in Encoding.UTF8.GetBytes( channelName ) )
+            {
+                h = unchecked( h * 33 + b );
+            }
+
+            return (ushort)( 20000 + ( h % 10000 ) );
         }
 
         ///////////////////////////////////////////////////////////////////////

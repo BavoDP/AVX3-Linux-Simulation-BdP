@@ -43,7 +43,8 @@ namespace HamJet.IPC.ProgramControl
             //  app.manifest change.
             //  https://stackoverflow.com/a/4232259/386091
             //  https://stackoverflow.com/a/9507862/386091
-            if ( Environment.OSVersion.Version < new Version( 6, 2 ) )
+            // On other platforms nothing is done, and AddProcess() is a no-op.
+            if ( !OperatingSystem.IsWindows() || ( Environment.OSVersion.Version < new Version( 6, 2 ) ) )
             {
                 return;
             }

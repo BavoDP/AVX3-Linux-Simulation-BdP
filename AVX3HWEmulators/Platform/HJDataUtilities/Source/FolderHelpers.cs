@@ -94,6 +94,12 @@ namespace HamJet.Data.Utilities
         {
             string appsPath = null;
 
+            // The install location is only recorded in the Windows registry
+            if ( !OperatingSystem.IsWindows() )
+            {
+                return AppContext.BaseDirectory;
+            }
+
             try
             {
                 // Will be null if the InstallLocation doesn't exist
@@ -119,7 +125,7 @@ namespace HamJet.Data.Utilities
         // PENDING: Move other calls to iconpath/imagepath in ViewModels to use this one
         public static string IconPath( string iconName )
         {
-            return Path.Combine( FolderHelpers.ApplicationFolder, $@"Images\{iconName}" );
+            return Path.Combine( FolderHelpers.ApplicationFolder, Path.Combine( "Images", iconName ) );
         }
 
         public static bool FoldersAreInSync( string folder1Path, string folder2Path, bool compareSubFolders = false )

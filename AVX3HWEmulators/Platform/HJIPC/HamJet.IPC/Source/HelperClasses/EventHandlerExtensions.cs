@@ -1,5 +1,7 @@
 ﻿using System;
+#if WINDOWS
 using System.Windows.Threading;
+#endif
 
 namespace HamJet.IPC
 {
@@ -15,6 +17,7 @@ namespace HamJet.IPC
                 foreach ( EventHandler<T> eventHandlerDelegate in delegates )
                 {
 
+#if WINDOWS
                     if ( ( eventHandlerDelegate.Target is DispatcherObject dispatcherObject ) &&
                          ( dispatcherObject.CheckAccess() == false ) )
                     {
@@ -22,6 +25,7 @@ namespace HamJet.IPC
                         dispatcherObject.Dispatcher.Invoke( DispatcherPriority.DataBind, eventHandlerDelegate, sender, eventArgs );
                     }
                     else
+#endif
                     {
                         // Invoke eventHandler delegate in this thread
                         eventHandlerDelegate( sender, eventArgs );

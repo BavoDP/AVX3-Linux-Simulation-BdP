@@ -71,11 +71,6 @@ namespace HamJet.IPC.UnitTest
         [TestMethod]
         public void TestReceive()
         {
-            if ( !RuntimeInformation.IsOSPlatform( OSPlatform.Windows ) )
-            {
-                throw new PlatformNotSupportedException( $"Not running on Windows - this method is unsupported: {StringHelpers.MethodName()}" );
-            }
-
             var decoder = new FormattedMessageDecoder();
             decoder.CANEvent += this.OnCANMessageReceived;
 
