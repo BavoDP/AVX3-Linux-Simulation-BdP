@@ -759,6 +759,10 @@ add_library(HJHAL STATIC
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxNVDriver.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxPotentiometerDataHandler.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxPotentiometerDriver.cpp
+     ../AVX3/Platform/HJHAL/Source/Extensions/LinuxPulseInDataHandler.cpp
+     ../AVX3/Platform/HJHAL/Source/Extensions/LinuxPulseInDriver.cpp
+     ../AVX3/Platform/HJHAL/Source/Extensions/LinuxPulseOutDataHandler.cpp
+     ../AVX3/Platform/HJHAL/Source/Extensions/LinuxPulseOutDriver.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxPWMDataHandler.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxPWMDriver.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxRTCDriver.cpp
