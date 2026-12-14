@@ -760,6 +760,8 @@ add_library(HJHAL STATIC
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxConstantCurrentDriver.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxDACDataHandler.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxDACDriver.cpp
+     ../AVX3/Platform/HJHAL/Source/Extensions/LinuxExternalInterruptDataHandler.cpp
+     ../AVX3/Platform/HJHAL/Source/Extensions/LinuxExternalInterruptDriver.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxFormattedPipeDriver.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxGPIODataHandler.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxGPIODriver.cpp
