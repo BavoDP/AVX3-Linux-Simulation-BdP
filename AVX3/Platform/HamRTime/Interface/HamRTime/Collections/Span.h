@@ -8,6 +8,7 @@
 
 #pragma once
 #include <iterator>
+#include <cstdint>
 
 namespace HamJet::RTE::Collections
 {
