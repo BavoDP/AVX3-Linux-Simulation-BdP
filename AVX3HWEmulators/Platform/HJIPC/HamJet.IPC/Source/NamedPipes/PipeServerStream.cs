@@ -29,6 +29,7 @@ namespace HamJet.IPC.NamedPipes
                                                      PipeFraming.UseLengthPrefix ? PipeTransmissionMode.Byte : PipeTransmissionMode.Message,
                                                      PipeOptions.Asynchronous );
 #pragma warning restore CA1416
+            this.LogName = pipeName;
             this.DisconnectedEvent += this.StreamDisconnectedEvent;
             this.Mutex = new object();
             this.IsStopping = false;

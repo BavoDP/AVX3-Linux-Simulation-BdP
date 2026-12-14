@@ -36,6 +36,7 @@ namespace HamJet::RTE::Comms
 
         virtual void HandleEvent();
         virtual void Tick();
+        virtual const char* PipeName() const { return _name; }
 
     private:
         void Connect();

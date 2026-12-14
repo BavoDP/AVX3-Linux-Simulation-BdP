@@ -20,6 +20,22 @@ namespace HamJet.IPC.NamedPipes
                 Console.WriteLine( message );
             }
         }
+
+        private const int _MaxBytesLogged = 256;
+
+        /// <summary>Logs the bytes of a message sent (TX) or received (RX) on a pipe, as hex.</summary>
+        public static void Message( string direction, string pipeName, byte[] bytes, int length )
+        {
+            if ( !Verbose || ( bytes == null ) )
+            {
+                return;
+            }
+
+            int shown = Math.Min( Math.Min( length, bytes.Length ), _MaxBytesLogged );
+            string hex = BitConverter.ToString( bytes, 0, shown ).Replace( '-', ' ' );
+            string more = ( length > shown ) ? " ..." : string.Empty;
+            Console.WriteLine( $"{DateTime.Now:HH:mm:ss.fff} {direction} '{pipeName}' {length} bytes: {hex}{more}" );
+        }
     }
 
     public class PipeClient : Pipe
@@ -46,6 +62,7 @@ namespace HamJet.IPC.NamedPipes
             base( receiveBufferSize )
         {
             _pipeName = pipeName;
+            this.LogName = pipeName;
             _readMode = readMode;
             this.DisconnectedEvent += this.PipeClientDisconnectedEvent;
             this.AwaitConnection();

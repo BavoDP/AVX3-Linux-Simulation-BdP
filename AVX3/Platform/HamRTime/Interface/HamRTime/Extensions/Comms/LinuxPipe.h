@@ -92,6 +92,9 @@ namespace Comms
         void Read();
         virtual void Restart() = 0;
 
+        /// The name of the pipe, used when logging messages (-verbose).
+        virtual const char* PipeName() const { return ""; }
+
         bool _connected;
         DataHandler* _pdataHandler;
 

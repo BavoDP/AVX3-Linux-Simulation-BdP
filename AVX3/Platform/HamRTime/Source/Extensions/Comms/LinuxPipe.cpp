@@ -8,6 +8,9 @@
 #include "HamRTime/Diagnostics/Debug.h"
 
 #include <errno.h>
+#include <stdio.h>
+#include <string>
+#include <time.h>
 #include <sys/socket.h>
 
 namespace HamJet {
@@ -23,6 +26,30 @@ namespace Comms
     // Length-prefix framing; must match HamJet.IPC PipeFraming on the .NET side.
     static const uint32_t HeaderSize = 4;
     static const uint32_t MaxFrameSize = 1024 * 1024;
+
+    // Logs a message sent (TX) or received (RX) on the pipe, as hex. Only used when Verbose is set.
+    static void LogMessage( const char* direction, const char* pipeName, const uint8_t* pbuffer, uint32_t count )
+    {
+        static const uint32_t MaxBytesLogged = 256;
+        const uint32_t shown = count < MaxBytesLogged ? count : MaxBytesLogged;
+
+        std::string hex;
+        char byteText[4];
+        for ( uint32_t i = 0; i < shown; i++ )
+        {
+            snprintf( byteText, sizeof( byteText ), "%02X ", pbuffer[i] );
+            hex += byteText;
+        }
+
+        timespec now;
+        clock_gettime( CLOCK_REALTIME, &now );
+        tm local;
+        localtime_r( &now.tv_sec, &local );
+
+        printf( "%02d:%02d:%02d.%03d %s '%s' %u bytes: %s%s\n", local.tm_hour, local.tm_min, local.tm_sec,
+                static_cast<int>( now.tv_nsec / 1000000 ), direction, pipeName != nullptr ? pipeName : "", count, hex.c_str(),
+                count > shown ? "..." : "" );
+    }
 
     /// The pdataHandler parameter is the owner of this pipe and is passed in so that Pipe::Dispatch can
     /// call the owner's DataHandler::Dispatch routine as a callback.
@@ -118,6 +145,11 @@ namespace Comms
             memcpy( frame.data() + HeaderSize, pbuffer, count );
         }
 
+        if ( Verbose )
+        {
+            LogMessage( "TX", PipeName(), pbuffer, count );
+        }
+
         ssize_t sent = send( FileDescriptor(), frame.data(), frame.size(), MSG_NOSIGNAL | MSG_DONTWAIT );
         return sent == static_cast<ssize_t>( frame.size() );
     }
@@ -125,6 +157,11 @@ namespace Comms
     void Pipe::Dispatch( uint8_t * pbuffer, uint32_t count )
     {
         _messageCount++;
+
+        if ( Verbose )
+        {
+            LogMessage( "RX", PipeName(), pbuffer, count );
+        }
 
         if ( _pdataHandler != nullptr )
         {

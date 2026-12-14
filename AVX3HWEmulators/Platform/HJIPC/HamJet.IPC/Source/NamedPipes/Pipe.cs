@@ -72,6 +72,9 @@ namespace HamJet.IPC.NamedPipes
         ///////////////////////////////////////////////////////////////////////
         public string ID { get; private set; }
 
+        /// <summary>Pipe name used when logging messages (-verbose).</summary>
+        protected string LogName { get; set; } = string.Empty;
+
         public bool IsConnected => this.Stream?.IsConnected ?? false;
 
         protected PipeStream Stream
@@ -140,6 +143,7 @@ namespace HamJet.IPC.NamedPipes
                 return;
             }
 
+            PipeLog.Message( "TX", this.LogName, data.Buffer, data.Buffer.Length );
             try
             {
                 this.Stream?.BeginWrite( data.Buffer, 0, data.Buffer.Length, this.EndWriteCallBack, data );
@@ -234,6 +238,7 @@ namespace HamJet.IPC.NamedPipes
                     else
                     {
                         // Message is completed
+                        PipeLog.Message( "RX", this.LogName, data.Buffer, data.Buffer.Length );
                         this.MessageReceivedEvent?.SignalEvent( this, new MessageReceivedEventArgs { Bytes = data.Buffer } );
 
                         // Begin a new reading operation
@@ -273,6 +278,7 @@ namespace HamJet.IPC.NamedPipes
             }
 
             var frame = PipeFraming.Frame( message );
+            PipeLog.Message( "TX", this.LogName, message, message.Length );
 
             try
             {
@@ -352,6 +358,8 @@ namespace HamJet.IPC.NamedPipes
                     {
                         break;
                     }
+
+                    PipeLog.Message( "RX", this.LogName, payload, length );
 
                     // Consistent with message mode: messages are delivered in a buffer of the receive size,
                     // and anything larger than that is dropped.
