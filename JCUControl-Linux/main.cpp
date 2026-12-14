@@ -186,6 +186,10 @@ int main(int argc, char* argv[])
     std::string all_args;
     for (int i = 1; i < argc; ++i) {
         // -verbose is handled here and not passed on to the configuration parser
+        if (strcmp(argv[i], "-verbose-messages") == 0) {
+            HamJet::RTE::Comms::Pipe::VerboseMessages = true;
+            continue;
+        }
         if (strcmp(argv[i], "-verbose") == 0) {
             HamJet::RTE::Comms::Pipe::Verbose = true;
             continue;

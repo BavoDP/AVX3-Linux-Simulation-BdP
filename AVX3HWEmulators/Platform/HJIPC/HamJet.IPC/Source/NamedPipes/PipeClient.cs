@@ -13,6 +13,9 @@ namespace HamJet.IPC.NamedPipes
     {
         public static bool Verbose { get; set; }
 
+        /// <summary>Set by -verbose-messages; logs every message sent/received on the pipes.</summary>
+        public static bool VerboseMessages { get; set; }
+
         public static void Write( string message )
         {
             if ( Verbose )
@@ -26,7 +29,7 @@ namespace HamJet.IPC.NamedPipes
         /// <summary>Logs the bytes of a message sent (TX) or received (RX) on a pipe, as hex.</summary>
         public static void Message( string direction, string pipeName, byte[] bytes, int length )
         {
-            if ( !Verbose || ( bytes == null ) )
+            if ( !VerboseMessages || ( bytes == null ) )
             {
                 return;
             }

@@ -100,6 +100,10 @@ private static JCUEmulatorModel? _JCUEmulatorApp;
                     {
                         HamJet.IPC.NamedPipes.PipeLog.Verbose = true;
                     }
+                    else if ( argItems[0].ToLowerInvariant() == "-verbose-messages" )
+                    {
+                        HamJet.IPC.NamedPipes.PipeLog.VerboseMessages = true;
+                    }
                     else if ( argItems[0].ToLowerInvariant() == "-isboost" )
                     {
                         // If someone has already specified "-issteering", retain that - otherwise treat as 'Non-steerable Boost'.

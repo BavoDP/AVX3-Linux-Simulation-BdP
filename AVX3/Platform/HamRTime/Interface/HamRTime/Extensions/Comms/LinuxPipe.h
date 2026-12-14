@@ -81,6 +81,9 @@ namespace Comms
         /// Set (from the -verbose command line argument) to log pipe connection status to stdout.
         static bool Verbose;
 
+        /// Set (from -verbose-messages) to log every message sent/received, as hex.
+        static bool VerboseMessages;
+
         static const char BaseName[];
         static const char RootName[];
         static const char DefaultBase[];

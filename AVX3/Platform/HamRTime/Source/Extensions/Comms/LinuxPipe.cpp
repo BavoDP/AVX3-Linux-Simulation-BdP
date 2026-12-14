@@ -19,6 +19,7 @@ namespace Comms
 {
     // Constant data
     bool Pipe::Verbose = false;
+    bool Pipe::VerboseMessages = false;
     const char Pipe::BaseName[] = "\\\\.\\pipe\\HJ.";
     const char Pipe::RootName[] = "\\\\.\\pipe";
     const char Pipe::DefaultBase[] = "\\HJ.";
@@ -27,7 +28,7 @@ namespace Comms
     static const uint32_t HeaderSize = 4;
     static const uint32_t MaxFrameSize = 1024 * 1024;
 
-    // Logs a message sent (TX) or received (RX) on the pipe, as hex. Only used when Verbose is set.
+    // Logs a message sent (TX) or received (RX) on the pipe, as hex. Only used when VerboseMessages is set.
     static void LogMessage( const char* direction, const char* pipeName, const uint8_t* pbuffer, uint32_t count )
     {
         static const uint32_t MaxBytesLogged = 256;
@@ -145,7 +146,7 @@ namespace Comms
             memcpy( frame.data() + HeaderSize, pbuffer, count );
         }
 
-        if ( Verbose )
+        if ( VerboseMessages )
         {
             LogMessage( "TX", PipeName(), pbuffer, count );
         }
@@ -158,7 +159,7 @@ namespace Comms
     {
         _messageCount++;
 
-        if ( Verbose )
+        if ( VerboseMessages )
         {
             LogMessage( "RX", PipeName(), pbuffer, count );
         }
