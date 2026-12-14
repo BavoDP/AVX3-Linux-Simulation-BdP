@@ -737,6 +737,7 @@ add_library(HJHAL STATIC
      ../AVX3/Platform/HJHAL/Source/USARTOverSocketDriver.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxAACDataHandler.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxAACDriver.cpp
+     ../AVX3/Platform/HJHAL/Source/Extensions/LinuxAD7327ADCDriver.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxADCDataHandler.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxADCDriver.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxCANOverPipeDriver.cpp
