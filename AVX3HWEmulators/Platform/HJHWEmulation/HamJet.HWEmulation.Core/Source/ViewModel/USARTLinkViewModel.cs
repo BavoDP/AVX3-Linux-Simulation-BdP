@@ -4,15 +4,13 @@ using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Windows.Threading;
-
-using HamJet.MVVM.ViewModel;
+//using System.Windows.Threading;
 
 using HamJet.HWEmulation.Model;
 
 namespace HamJet.HWEmulation.ViewModel
 {
-    public class USARTLinkViewModel : BaseViewModel
+    public class USARTLinkViewModel : ObservableViewModelBase
     {
         private USART _usartA;
         private UInt64 _bytesBridgedFromA;

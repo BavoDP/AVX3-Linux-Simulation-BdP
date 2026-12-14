@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
-using HamJet.MVVM.ViewModel;
+
 
 using HamJet.HWEmulation.ViewModel;
 
 namespace AVX3.HWEmulators.ViewModel
 {
-    public class DualTrackbarViewModel : BaseViewModel
+    public class DualTrackbarViewModel : ObservableViewModelBase
     {
         ///////////////////////////////////////////////////////////////////////
         // Constructor

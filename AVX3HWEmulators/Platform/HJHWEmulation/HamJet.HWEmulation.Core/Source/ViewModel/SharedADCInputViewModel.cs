@@ -1,12 +1,10 @@
 using System;
 
-using HamJet.MVVM.ViewModel;
-
 using HamJet.HWEmulation.Model;
 
 namespace HamJet.HWEmulation.ViewModel
 {
-    public class SharedADCInputViewModel : BaseViewModel
+    public class SharedADCInputViewModel : ObservableViewModelBase
     {
         private ADCChannel _channelA;
         private ADCChannel _channelB;

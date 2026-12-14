@@ -3,12 +3,11 @@ using System.ComponentModel;
 using System.Collections.Generic;
 using HamJet.HWEmulation.Model;
 using HamJet.HWEmulation.ViewModel;
-using HamJet.MVVM.ViewModel;
 
 
 namespace AVX3.HWEmulators.ViewModel
 {
-    public class BatteryInputViewModel : BaseViewModel
+    public class BatteryInputViewModel : ObservableViewModelBase
     {
         private List<VoltageInputViewModel> _batteryAVoltage;
         private List<VoltageInputViewModel> _batteryBVoltage;

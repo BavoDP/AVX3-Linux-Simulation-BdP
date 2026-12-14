@@ -1,12 +1,11 @@
 
-using HamJet.MVVM.ViewModel;
 
 using HamJet.HWEmulation.Model;
 using HamJet.HWEmulation.ViewModel;
 
 namespace AVX3.HWEmulators.ViewModel
 {
-    public class EngineInterfaceViewModel : BaseViewModel
+    public class EngineInterfaceViewModel : ObservableViewModelBase
     {
         ///////////////////////////////////////////////////////////////////////
         // Constructor

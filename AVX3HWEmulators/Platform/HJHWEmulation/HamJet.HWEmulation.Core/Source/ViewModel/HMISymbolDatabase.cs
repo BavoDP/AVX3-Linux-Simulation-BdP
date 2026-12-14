@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 namespace HamJet.HWEmulation.ViewModel
 {
+
     public class HMISymbolDatabase
     {
         // HIU and MBU

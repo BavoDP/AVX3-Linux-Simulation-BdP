@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 
@@ -62,5 +63,31 @@ namespace HamJet.HWEmulation.ViewModel
             return string.Join( ".", string.Join( ".", ids ).Split( '.' ).Select(
                 block => block.ToPascalCase() ) ).RemoveFromStart( "." ).RemoveFromEnd( "." );
         }
+
+        protected string GetHALFilePath( string processorName, string version = "h100" )
+        {
+            // Provide this as a backwards compatible interface for existing AVX3HWEmulators:
+            return this.GetHALFilePathFrom( "./HJHardwareDefinitions", processorName, version );
+        }
+
+        protected string GetHALFilePathFrom( string directory, string processorName, string version = "h100" )
+        {
+            string HALFilePath = String.Empty;
+
+            string[] files = Directory.GetFiles( directory, String.Format( "{0}*{1}*.xml", processorName, version ) );
+
+            if ( files.Length > 0 )
+            {
+                HALFilePath = files[0];
+            }
+            else
+            {
+                throw new Exception( String.Format( "Unable to find HAL definition file for {0} [{1}]", processorName, version ) );
+            }
+
+            return HALFilePath;
+        }
+
+
     }
 }

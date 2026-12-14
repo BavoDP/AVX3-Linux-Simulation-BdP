@@ -1,11 +1,14 @@
 using HamJet.MVVM.ViewModel;
 using HamJet.HWEmulation.Model;
 using HamJet.HWEmulation.ViewModel;
+using AVX3.PCUEmulator.Model;
 
 namespace AVX3.PCUEmulator.ViewModel
 {
-    public class RelayAndSwitchViewModel : BaseViewModel
+    public class RelayAndSwitchViewModel : HWEmulatorViewModel
     {
+        private readonly RelayAndSwitchModel _model;
+
 
         public RelayAndSwitchViewModel( SinkMultiplexerViewModel sinkMultiplexer,
                                      GPIOChannel auxRelay1A, GPIOChannel auxRelay1B,
@@ -13,40 +16,16 @@ namespace AVX3.PCUEmulator.ViewModel
                                      GPIOChannel idleSwitch1A, GPIOChannel idleSwitch1B,
                                      GPIOChannel idleSwitch2A, GPIOChannel idleSwitch2B )
         {
+            _model = new RelayAndSwitchModel( sinkMultiplexer,
+                                             auxRelay1A, auxRelay1B,
+                                             auxRelay2A, auxRelay2B,
+                                             idleSwitch1A, idleSwitch1B,
+                                             idleSwitch2A, idleSwitch2B );
 
-            this.AuxiliaryRelay1Control = new DualGPIOSinkViewModel( "Auxiliary Relay 1 Control",
-                                                                     sinkMultiplexer,
-                                                                     auxRelay1A,
-                                                                     auxRelay1B );
-            this.AuxiliaryRelay1 = new DualGPIOSwitchSinkViewModel( "Auxiliary Relay 1",
-                                                                    this.AuxiliaryRelay1Control,
-                                                                    GPIOPinLevel.Lo );
-
-
-            this.AuxiliaryRelay2Control = new DualGPIOSinkViewModel( "Auxiliary Relay 2 Control",
-                                                                     sinkMultiplexer,
-                                                                     auxRelay2A,
-                                                                     auxRelay2B );
-            this.AuxiliaryRelay2 = new DualGPIOSwitchSinkViewModel( "Auxiliary Relay 2",
-                                                                    this.AuxiliaryRelay2Control,
-                                                                    GPIOPinLevel.Lo );
-
-
-            this.IdleSwitch1Control = new DualGPIOSinkViewModel( "Idle Switch 1 Control",
-                                                                 sinkMultiplexer,
-                                                                 idleSwitch1A,
-                                                                 idleSwitch1B );
-            this.IdleSwitch1NO = new DualGPIOSwitchSinkViewModel( "Idle Switch 1 NO",
-                                                                  this.IdleSwitch1Control,
-                                                                  GPIOPinLevel.Lo );
-
-            this.IdleSwitch2Control = new DualGPIOSinkViewModel( "Idle Switch 2 Control",
-                                                                 sinkMultiplexer,
-                                                                 idleSwitch2A,
-                                                                 idleSwitch2B );
-            this.IdleSwitch2NO = new DualGPIOSwitchSinkViewModel( "Idle Switch 2 NO",
-                                                                  this.IdleSwitch2Control,
-                                                                  GPIOPinLevel.Lo );
+            if ( _model.InitialisationException != null )
+            {
+                this.Exception.PopulateWith( _model.InitialisationException );
+            }
         }
 
 
@@ -54,13 +33,13 @@ namespace AVX3.PCUEmulator.ViewModel
         // Exposed Data
         ///////////////////////////////////////////////////////////////////////
 
-        public DualGPIOSinkViewModel AuxiliaryRelay1Control { get; private set; }
-        public DualGPIOSwitchSinkViewModel AuxiliaryRelay1 { get; private set; }
-        public DualGPIOSinkViewModel AuxiliaryRelay2Control { get; private set; }
-        public DualGPIOSwitchSinkViewModel AuxiliaryRelay2 { get; private set; }
-        public DualGPIOSinkViewModel IdleSwitch1Control { get; private set; }
-        public DualGPIOSwitchSinkViewModel IdleSwitch1NO { get; private set; }
-        public DualGPIOSinkViewModel IdleSwitch2Control { get; private set; }
-        public DualGPIOSwitchSinkViewModel IdleSwitch2NO { get; private set; }
+        public DualGPIOSinkViewModel AuxiliaryRelay1Control => _model.AuxiliaryRelay1Control;
+        public DualGPIOSwitchSinkViewModel AuxiliaryRelay1 => _model.AuxiliaryRelay1;
+        public DualGPIOSinkViewModel AuxiliaryRelay2Control => _model.AuxiliaryRelay2Control;
+        public DualGPIOSwitchSinkViewModel AuxiliaryRelay2 => _model.AuxiliaryRelay2;
+        public DualGPIOSinkViewModel IdleSwitch1Control => _model.IdleSwitch1Control;
+        public DualGPIOSwitchSinkViewModel IdleSwitch1NO => _model.IdleSwitch1NO;
+        public DualGPIOSinkViewModel IdleSwitch2Control => _model.IdleSwitch2Control;
+        public DualGPIOSwitchSinkViewModel IdleSwitch2NO => _model.IdleSwitch2NO;
     }
 }

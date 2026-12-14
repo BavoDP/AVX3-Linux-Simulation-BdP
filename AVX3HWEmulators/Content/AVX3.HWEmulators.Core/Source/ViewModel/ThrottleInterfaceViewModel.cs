@@ -1,11 +1,10 @@
 using HamJet.HWEmulation.Model;
 using HamJet.HWEmulation.ViewModel;
 
-using HamJet.MVVM.ViewModel;
 
 namespace AVX3.HWEmulators.ViewModel
 {
-    public class ThrottleInterfaceViewModel : BaseViewModel
+    public class ThrottleInterfaceViewModel : ObservableViewModelBase
     {
         ///////////////////////////////////////////////////////////////////////
         // Constructor

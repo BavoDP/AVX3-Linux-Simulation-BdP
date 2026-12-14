@@ -8,12 +8,6 @@ using HamJet.HWEmulation.Model;
 namespace HamJet.HWEmulation.ViewModel
 {
 
-    public enum MonitorType
-    {
-        PCUv1AD7327,
-        PCUv2AD7327
-    }
-
     public class MonitoredDualAnalogueSinkViewModel : DualAnalogueSinkViewModel
     {
         private MonitorType _type;

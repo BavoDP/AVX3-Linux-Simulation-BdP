@@ -1,10 +1,9 @@
-using HamJet.MVVM.ViewModel;
 using HamJet.HWEmulation.Model;
 using HamJet.HWEmulation.ViewModel;
 
 namespace AVX3.HWEmulators.ViewModel
 {
-    public class GearboxInterfaceViewModel : BaseViewModel
+    public class GearboxInterfaceViewModel : ObservableViewModelBase
     {
         ///////////////////////////////////////////////////////////////////////
         // Constructor

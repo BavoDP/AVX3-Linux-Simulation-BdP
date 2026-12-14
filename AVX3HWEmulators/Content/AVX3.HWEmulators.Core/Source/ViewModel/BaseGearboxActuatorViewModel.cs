@@ -1,13 +1,14 @@
 using System;
 
-using HamJet.MVVM.ViewModel;
+using HamJet.HWEmulation.Model;
+using HamJet.HWEmulation.ViewModel;
 
 using HamJet.Types.HJTypes;
 
 
 namespace AVX3.HWEmulators.ViewModel
 {
-    public abstract class BaseGearboxActuatorViewModel : BaseViewModel
+    public abstract class BaseGearboxActuatorViewModel : ObservableViewModelBase
     {
         public GearboxState GearboxActuationState
         {

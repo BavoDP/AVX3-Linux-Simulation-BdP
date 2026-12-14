@@ -1,11 +1,10 @@
-using HamJet.MVVM.ViewModel;
 
 using HamJet.HWEmulation.Model;
 using HamJet.HWEmulation.ViewModel;
 
 namespace AVX3.HWEmulators.ViewModel
 {
-    public class PowerSupplyViewModel : BaseViewModel
+    public class PowerSupplyViewModel : ObservableViewModelBase
     {
 
         public PowerSupplyViewModel( SinkMultiplexerViewModel sinkMultiplexer,

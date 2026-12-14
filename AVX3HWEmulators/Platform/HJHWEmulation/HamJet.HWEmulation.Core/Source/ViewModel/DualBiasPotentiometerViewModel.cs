@@ -1,14 +1,12 @@
 using System;
 using System.ComponentModel;
 
-using HamJet.MVVM.ViewModel;
-using HamJet.MVVM.ViewResources;
 
 using HamJet.HWEmulation.Model;
 
 namespace HamJet.HWEmulation.ViewModel
 {
-    public class DualBiasPotentiometerViewModel : BaseViewModel
+    public class DualBiasPotentiometerViewModel : ObservableViewModelBase
     {
         private SinkMultiplexerViewModel _sinkMultiplexer;
 

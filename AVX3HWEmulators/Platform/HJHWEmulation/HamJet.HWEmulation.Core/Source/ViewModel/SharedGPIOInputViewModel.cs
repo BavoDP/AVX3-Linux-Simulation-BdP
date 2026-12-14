@@ -3,14 +3,11 @@ using System.ComponentModel;
 using System.Threading;
 using System.Threading.Tasks;
 
-using HamJet.MVVM.ViewModel;
-using HamJet.MVVM.ViewResources;
-
 using HamJet.HWEmulation.Model;
 
 namespace HamJet.HWEmulation.ViewModel
 {
-    public class SharedGPIOInputViewModel : BaseViewModel
+    public class SharedGPIOInputViewModel : ObservableViewModelBase
     {
         private GPIOChannel _gpioAChannel;
         private GPIOChannel _gpioBChannel;
