@@ -64,6 +64,8 @@ include_directories(
     ../AVX3/Platform/XCTypes/Interface
     ../AVX3/Content/JCUControl/Source
     ../AVX3/Platform/HamRTime/Source/Implementations/Threading
+    ../AVX3/Platform/CwMtxStaticallyDimensioned
+    ../AVX3/Platform/CorvusESSTypes/Interface
     ../AVX3/Platform/DanfossECSTypes/Interface
 )
 
