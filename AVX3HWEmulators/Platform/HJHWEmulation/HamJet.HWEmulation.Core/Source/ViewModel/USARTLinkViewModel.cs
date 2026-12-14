@@ -4,7 +4,6 @@ using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-//using System.Windows.Threading;
 
 using HamJet.HWEmulation.Model;
 
@@ -16,7 +15,7 @@ namespace HamJet.HWEmulation.ViewModel
         private UInt64 _bytesBridgedFromA;
         private USART _usartB;
         private UInt64 _bytesBridgedFromB;
-        private DispatcherTimer _updateTimer;
+        private System.Threading.Timer _updateTimer;
         private bool _bytesBridgedFromAChanged;
         private bool _bytesBridgedFromBChanged;
 
@@ -44,11 +43,7 @@ namespace HamJet.HWEmulation.ViewModel
             }
 
             // Timer to update the public BytesBridged properties every 500ms
-            _updateTimer = new DispatcherTimer();
-            _updateTimer.Tick += new EventHandler(UpdateTimer_Tick);
-            // Set timer interval to 500ms
-            _updateTimer.Interval = new TimeSpan(0, 0, 0, 0, 500);
-            _updateTimer.Start();
+            _updateTimer = new System.Threading.Timer(UpdateTimer_Tick, null, 0, 500);
         }
 
         ///////////////////////////////////////////////////////////////////////
@@ -130,7 +125,7 @@ namespace HamJet.HWEmulation.ViewModel
             }
         }
 
-        private void UpdateTimer_Tick(object sender, EventArgs e)
+        private void UpdateTimer_Tick(object state)
         {
             if (_bytesBridgedFromAChanged)
             {

@@ -67,6 +67,7 @@ namespace AVX3.PCUEmulator.ViewModel
                 {
                     this.ScreenEmulatorGUI = new BT8XXHostViewModel( unitInstance, guiDir, this.MainMicro.RootPipeName, this.MainMicro.SPI( "SPI3" ) );
                 }
+                this.AlarmSounder = new SounderViewModel( LEDColour.Red, this.MainMicro.IOPin( "GPIOE", "BEEP_EN" ) );
             }
             catch (Exception e)
             {
@@ -95,7 +96,7 @@ namespace AVX3.PCUEmulator.ViewModel
         public PWMLEDViewModel BackflushLED => _model.BackflushLED;
 
         public PWMLEDViewModel AlarmLED => _model.AlarmLED;
-        public SounderViewModel AlarmSounder => _model.AlarmSounder;
+        public SounderViewModel AlarmSounder { get; private set; }
 
         public SharedButtonViewModel LocalOnOffButton { get; private set; }
 

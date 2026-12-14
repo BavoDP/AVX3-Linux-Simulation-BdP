@@ -58,7 +58,6 @@ namespace AVX3.PCUEmulator.Model
                 this.BackflushLED = new PWMLEDViewModel( LEDColour.Orange, this.MainMicro.PWMChannel( "LED", "LED15" ) );
 
                 this.AlarmLED = new PWMLEDViewModel( LEDColour.Orange, this.MainMicro.PWMChannel( "LED", "LED18" ) );
-                this.AlarmSounder = new SounderViewModel( LEDColour.Red, this.MainMicro.IOPin( "GPIOE", "BEEP_EN" ) );
 
             }
             catch ( Exception e )
@@ -85,7 +84,6 @@ namespace AVX3.PCUEmulator.Model
         public PWMLEDViewModel BackflushLED { get; private set; }
 
         public PWMLEDViewModel AlarmLED { get; private set; }
-        public SounderViewModel AlarmSounder { get; private set; }
 
         public Exception InitialisationException { get; private set; }
 
