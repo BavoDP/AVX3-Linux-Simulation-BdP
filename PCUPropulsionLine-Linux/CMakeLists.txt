@@ -764,6 +764,7 @@ add_library(HJHAL STATIC
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxGPIODataHandler.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxGPIODriver.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxIOHWDataHandler.cpp
+     ../AVX3/Platform/HJHAL/Source/Extensions/LinuxISL28023ADCDriver.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxMulticastSocketDriver.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxNVDriver.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxPotentiometerDataHandler.cpp
