@@ -1882,19 +1882,19 @@ namespace HamJet::Types
 {
     // Enums cannot have a default constructor (although they may be zero-initialised) so Default<T>() must be used to provide a proper default
     template <>
-    constexpr inline ISO11783Types::IndustryGroup Default<ISO11783Types::IndustryGroup>()
+    inline constexpr ISO11783Types::IndustryGroup Default<ISO11783Types::IndustryGroup>()
     {
         return ISO11783Types::IndustryGroup{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<ISO11783Types::IndustryGroup>()
+    inline constexpr uint32_t Width<ISO11783Types::IndustryGroup>()
     {
         return ISO11783Types::IndustryGroupWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( ISO11783Types::IndustryGroup value )
+    inline constexpr bool IsValid( ISO11783Types::IndustryGroup value )
     {
         switch ( value )
         {
@@ -1914,19 +1914,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline ISO11783Types::DeviceClass Default<ISO11783Types::DeviceClass>()
+    inline constexpr ISO11783Types::DeviceClass Default<ISO11783Types::DeviceClass>()
     {
         return ISO11783Types::DeviceClass{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<ISO11783Types::DeviceClass>()
+    inline constexpr uint32_t Width<ISO11783Types::DeviceClass>()
     {
         return ISO11783Types::DeviceClassWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( ISO11783Types::DeviceClass value )
+    inline constexpr bool IsValid( ISO11783Types::DeviceClass value )
     {
         switch ( value )
         {
@@ -1950,19 +1950,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline ISO11783Types::Function Default<ISO11783Types::Function>()
+    inline constexpr ISO11783Types::Function Default<ISO11783Types::Function>()
     {
         return ISO11783Types::Function{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<ISO11783Types::Function>()
+    inline constexpr uint32_t Width<ISO11783Types::Function>()
     {
         return ISO11783Types::FunctionWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( ISO11783Types::Function value )
+    inline constexpr bool IsValid( ISO11783Types::Function value )
     {
         switch ( value )
         {
@@ -1978,19 +1978,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline ISO11783Types::ManufacturerCode Default<ISO11783Types::ManufacturerCode>()
+    inline constexpr ISO11783Types::ManufacturerCode Default<ISO11783Types::ManufacturerCode>()
     {
         return ISO11783Types::ManufacturerCode{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<ISO11783Types::ManufacturerCode>()
+    inline constexpr uint32_t Width<ISO11783Types::ManufacturerCode>()
     {
         return ISO11783Types::ManufacturerCodeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( ISO11783Types::ManufacturerCode value )
+    inline constexpr bool IsValid( ISO11783Types::ManufacturerCode value )
     {
         switch ( value )
         {
@@ -2048,19 +2048,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline ISO11783Types::AcknowledgementType Default<ISO11783Types::AcknowledgementType>()
+    inline constexpr ISO11783Types::AcknowledgementType Default<ISO11783Types::AcknowledgementType>()
     {
         return ISO11783Types::AcknowledgementType{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<ISO11783Types::AcknowledgementType>()
+    inline constexpr uint32_t Width<ISO11783Types::AcknowledgementType>()
     {
         return ISO11783Types::AcknowledgementTypeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( ISO11783Types::AcknowledgementType value )
+    inline constexpr bool IsValid( ISO11783Types::AcknowledgementType value )
     {
         switch ( value )
         {
@@ -2076,18 +2076,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline ISO11783Types::GroupFunction Default<ISO11783Types::GroupFunction>()
+    inline constexpr ISO11783Types::GroupFunction Default<ISO11783Types::GroupFunction>()
     {
         return ISO11783Types::GroupFunction::ConnectionAbort;
     }
     template<>
-    constexpr inline uint32_t Width<ISO11783Types::GroupFunction>()
+    inline constexpr uint32_t Width<ISO11783Types::GroupFunction>()
     {
         return ISO11783Types::GroupFunctionWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( ISO11783Types::GroupFunction value )
+    inline constexpr bool IsValid( ISO11783Types::GroupFunction value )
     {
         switch ( value )
         {

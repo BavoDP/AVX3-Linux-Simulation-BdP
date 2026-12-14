@@ -5290,18 +5290,18 @@ namespace HamJet::Types
 {
     // Enums cannot have a default constructor (although they may be zero-initialised) so Default<T>() must be used to provide a proper default
     template <>
-    constexpr inline InTechCCLTypes::Discrete Default<InTechCCLTypes::Discrete>()
+    inline constexpr InTechCCLTypes::Discrete Default<InTechCCLTypes::Discrete>()
     {
         return InTechCCLTypes::Discrete::SignalNotAvailable;
     }
     template<>
-    constexpr inline uint32_t Width<InTechCCLTypes::Discrete>()
+    inline constexpr uint32_t Width<InTechCCLTypes::Discrete>()
     {
         return InTechCCLTypes::DiscreteWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( InTechCCLTypes::Discrete value )
+    inline constexpr bool IsValid( InTechCCLTypes::Discrete value )
     {
         switch ( value )
         {
@@ -5316,18 +5316,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline InTechCCLTypes::ButtonState Default<InTechCCLTypes::ButtonState>()
+    inline constexpr InTechCCLTypes::ButtonState Default<InTechCCLTypes::ButtonState>()
     {
         return InTechCCLTypes::ButtonState::SignalNotAvailable;
     }
     template<>
-    constexpr inline uint32_t Width<InTechCCLTypes::ButtonState>()
+    inline constexpr uint32_t Width<InTechCCLTypes::ButtonState>()
     {
         return InTechCCLTypes::ButtonStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( InTechCCLTypes::ButtonState value )
+    inline constexpr bool IsValid( InTechCCLTypes::ButtonState value )
     {
         switch ( value )
         {
@@ -5343,18 +5343,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline InTechCCLTypes::SleepRequest Default<InTechCCLTypes::SleepRequest>()
+    inline constexpr InTechCCLTypes::SleepRequest Default<InTechCCLTypes::SleepRequest>()
     {
         return InTechCCLTypes::SleepRequest::None;
     }
     template<>
-    constexpr inline uint32_t Width<InTechCCLTypes::SleepRequest>()
+    inline constexpr uint32_t Width<InTechCCLTypes::SleepRequest>()
     {
         return InTechCCLTypes::SleepRequestWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( InTechCCLTypes::SleepRequest value )
+    inline constexpr bool IsValid( InTechCCLTypes::SleepRequest value )
     {
         switch ( value )
         {
@@ -5370,18 +5370,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline InTechCCLTypes::SilentRequest Default<InTechCCLTypes::SilentRequest>()
+    inline constexpr InTechCCLTypes::SilentRequest Default<InTechCCLTypes::SilentRequest>()
     {
         return InTechCCLTypes::SilentRequest::None;
     }
     template<>
-    constexpr inline uint32_t Width<InTechCCLTypes::SilentRequest>()
+    inline constexpr uint32_t Width<InTechCCLTypes::SilentRequest>()
     {
         return InTechCCLTypes::SilentRequestWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( InTechCCLTypes::SilentRequest value )
+    inline constexpr bool IsValid( InTechCCLTypes::SilentRequest value )
     {
         switch ( value )
         {
@@ -5396,18 +5396,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline InTechCCLTypes::SwitchStateDemand Default<InTechCCLTypes::SwitchStateDemand>()
+    inline constexpr InTechCCLTypes::SwitchStateDemand Default<InTechCCLTypes::SwitchStateDemand>()
     {
         return InTechCCLTypes::SwitchStateDemand::SignalNotAvailable;
     }
     template<>
-    constexpr inline uint32_t Width<InTechCCLTypes::SwitchStateDemand>()
+    inline constexpr uint32_t Width<InTechCCLTypes::SwitchStateDemand>()
     {
         return InTechCCLTypes::SwitchStateDemandWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( InTechCCLTypes::SwitchStateDemand value )
+    inline constexpr bool IsValid( InTechCCLTypes::SwitchStateDemand value )
     {
         switch ( value )
         {
@@ -5422,18 +5422,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline InTechCCLTypes::RestartSignal Default<InTechCCLTypes::RestartSignal>()
+    inline constexpr InTechCCLTypes::RestartSignal Default<InTechCCLTypes::RestartSignal>()
     {
         return InTechCCLTypes::RestartSignal::False;
     }
     template<>
-    constexpr inline uint32_t Width<InTechCCLTypes::RestartSignal>()
+    inline constexpr uint32_t Width<InTechCCLTypes::RestartSignal>()
     {
         return InTechCCLTypes::RestartSignalWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( InTechCCLTypes::RestartSignal value )
+    inline constexpr bool IsValid( InTechCCLTypes::RestartSignal value )
     {
         switch ( value )
         {
@@ -5448,18 +5448,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline InTechCCLTypes::SwitchStateFeedback Default<InTechCCLTypes::SwitchStateFeedback>()
+    inline constexpr InTechCCLTypes::SwitchStateFeedback Default<InTechCCLTypes::SwitchStateFeedback>()
     {
         return InTechCCLTypes::SwitchStateFeedback::SignalNotAvailable;
     }
     template<>
-    constexpr inline uint32_t Width<InTechCCLTypes::SwitchStateFeedback>()
+    inline constexpr uint32_t Width<InTechCCLTypes::SwitchStateFeedback>()
     {
         return InTechCCLTypes::SwitchStateFeedbackWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( InTechCCLTypes::SwitchStateFeedback value )
+    inline constexpr bool IsValid( InTechCCLTypes::SwitchStateFeedback value )
     {
         switch ( value )
         {
@@ -5475,18 +5475,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline InTechCCLTypes::AggregatedSwitchStateFeedback Default<InTechCCLTypes::AggregatedSwitchStateFeedback>()
+    inline constexpr InTechCCLTypes::AggregatedSwitchStateFeedback Default<InTechCCLTypes::AggregatedSwitchStateFeedback>()
     {
         return InTechCCLTypes::AggregatedSwitchStateFeedback::SignalNotAvailable0b11;
     }
     template<>
-    constexpr inline uint32_t Width<InTechCCLTypes::AggregatedSwitchStateFeedback>()
+    inline constexpr uint32_t Width<InTechCCLTypes::AggregatedSwitchStateFeedback>()
     {
         return InTechCCLTypes::AggregatedSwitchStateFeedbackWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( InTechCCLTypes::AggregatedSwitchStateFeedback value )
+    inline constexpr bool IsValid( InTechCCLTypes::AggregatedSwitchStateFeedback value )
     {
         switch ( value )
         {
@@ -5502,18 +5502,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline InTechCCLTypes::FakeDisconnectDemand Default<InTechCCLTypes::FakeDisconnectDemand>()
+    inline constexpr InTechCCLTypes::FakeDisconnectDemand Default<InTechCCLTypes::FakeDisconnectDemand>()
     {
         return InTechCCLTypes::FakeDisconnectDemand::SignalNotAvailable;
     }
     template<>
-    constexpr inline uint32_t Width<InTechCCLTypes::FakeDisconnectDemand>()
+    inline constexpr uint32_t Width<InTechCCLTypes::FakeDisconnectDemand>()
     {
         return InTechCCLTypes::FakeDisconnectDemandWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( InTechCCLTypes::FakeDisconnectDemand value )
+    inline constexpr bool IsValid( InTechCCLTypes::FakeDisconnectDemand value )
     {
         switch ( value )
         {
@@ -5528,18 +5528,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline InTechCCLTypes::AirConditioningPrecondition Default<InTechCCLTypes::AirConditioningPrecondition>()
+    inline constexpr InTechCCLTypes::AirConditioningPrecondition Default<InTechCCLTypes::AirConditioningPrecondition>()
     {
         return InTechCCLTypes::AirConditioningPrecondition::SignalNotAvailable;
     }
     template<>
-    constexpr inline uint32_t Width<InTechCCLTypes::AirConditioningPrecondition>()
+    inline constexpr uint32_t Width<InTechCCLTypes::AirConditioningPrecondition>()
     {
         return InTechCCLTypes::AirConditioningPreconditionWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( InTechCCLTypes::AirConditioningPrecondition value )
+    inline constexpr bool IsValid( InTechCCLTypes::AirConditioningPrecondition value )
     {
         switch ( value )
         {
@@ -5555,18 +5555,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline InTechCCLTypes::LockState Default<InTechCCLTypes::LockState>()
+    inline constexpr InTechCCLTypes::LockState Default<InTechCCLTypes::LockState>()
     {
         return InTechCCLTypes::LockState::SignalNotAvailable;
     }
     template<>
-    constexpr inline uint32_t Width<InTechCCLTypes::LockState>()
+    inline constexpr uint32_t Width<InTechCCLTypes::LockState>()
     {
         return InTechCCLTypes::LockStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( InTechCCLTypes::LockState value )
+    inline constexpr bool IsValid( InTechCCLTypes::LockState value )
     {
         switch ( value )
         {
@@ -5584,18 +5584,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline InTechCCLTypes::CCSPlugType Default<InTechCCLTypes::CCSPlugType>()
+    inline constexpr InTechCCLTypes::CCSPlugType Default<InTechCCLTypes::CCSPlugType>()
     {
         return InTechCCLTypes::CCSPlugType::SignalNotAvailable;
     }
     template<>
-    constexpr inline uint32_t Width<InTechCCLTypes::CCSPlugType>()
+    inline constexpr uint32_t Width<InTechCCLTypes::CCSPlugType>()
     {
         return InTechCCLTypes::CCSPlugTypeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( InTechCCLTypes::CCSPlugType value )
+    inline constexpr bool IsValid( InTechCCLTypes::CCSPlugType value )
     {
         switch ( value )
         {
@@ -5616,18 +5616,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline InTechCCLTypes::EVSEIDSequenceNumber Default<InTechCCLTypes::EVSEIDSequenceNumber>()
+    inline constexpr InTechCCLTypes::EVSEIDSequenceNumber Default<InTechCCLTypes::EVSEIDSequenceNumber>()
     {
         return InTechCCLTypes::EVSEIDSequenceNumber::SignalNotAvailable;
     }
     template<>
-    constexpr inline uint32_t Width<InTechCCLTypes::EVSEIDSequenceNumber>()
+    inline constexpr uint32_t Width<InTechCCLTypes::EVSEIDSequenceNumber>()
     {
         return InTechCCLTypes::EVSEIDSequenceNumberWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( InTechCCLTypes::EVSEIDSequenceNumber value )
+    inline constexpr bool IsValid( InTechCCLTypes::EVSEIDSequenceNumber value )
     {
         switch ( value )
         {
@@ -5647,18 +5647,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline InTechCCLTypes::CCLState Default<InTechCCLTypes::CCLState>()
+    inline constexpr InTechCCLTypes::CCLState Default<InTechCCLTypes::CCLState>()
     {
         return InTechCCLTypes::CCLState::SignalNotAvailable;
     }
     template<>
-    constexpr inline uint32_t Width<InTechCCLTypes::CCLState>()
+    inline constexpr uint32_t Width<InTechCCLTypes::CCLState>()
     {
         return InTechCCLTypes::CCLStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( InTechCCLTypes::CCLState value )
+    inline constexpr bool IsValid( InTechCCLTypes::CCLState value )
     {
         switch ( value )
         {
@@ -5679,18 +5679,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline InTechCCLTypes::WakeupReason Default<InTechCCLTypes::WakeupReason>()
+    inline constexpr InTechCCLTypes::WakeupReason Default<InTechCCLTypes::WakeupReason>()
     {
         return InTechCCLTypes::WakeupReason::SignalNotAvailable;
     }
     template<>
-    constexpr inline uint32_t Width<InTechCCLTypes::WakeupReason>()
+    inline constexpr uint32_t Width<InTechCCLTypes::WakeupReason>()
     {
         return InTechCCLTypes::WakeupReasonWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( InTechCCLTypes::WakeupReason value )
+    inline constexpr bool IsValid( InTechCCLTypes::WakeupReason value )
     {
         switch ( value )
         {
@@ -5714,18 +5714,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline InTechCCLTypes::EVSEACDCParameterID Default<InTechCCLTypes::EVSEACDCParameterID>()
+    inline constexpr InTechCCLTypes::EVSEACDCParameterID Default<InTechCCLTypes::EVSEACDCParameterID>()
     {
         return InTechCCLTypes::EVSEACDCParameterID::SignalNotAvailable;
     }
     template<>
-    constexpr inline uint32_t Width<InTechCCLTypes::EVSEACDCParameterID>()
+    inline constexpr uint32_t Width<InTechCCLTypes::EVSEACDCParameterID>()
     {
         return InTechCCLTypes::EVSEACDCParameterIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( InTechCCLTypes::EVSEACDCParameterID value )
+    inline constexpr bool IsValid( InTechCCLTypes::EVSEACDCParameterID value )
     {
         switch ( value )
         {
@@ -5746,18 +5746,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline InTechCCLTypes::HighVoltageSwitchState Default<InTechCCLTypes::HighVoltageSwitchState>()
+    inline constexpr InTechCCLTypes::HighVoltageSwitchState Default<InTechCCLTypes::HighVoltageSwitchState>()
     {
         return InTechCCLTypes::HighVoltageSwitchState::SignalNotAvailable;
     }
     template<>
-    constexpr inline uint32_t Width<InTechCCLTypes::HighVoltageSwitchState>()
+    inline constexpr uint32_t Width<InTechCCLTypes::HighVoltageSwitchState>()
     {
         return InTechCCLTypes::HighVoltageSwitchStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( InTechCCLTypes::HighVoltageSwitchState value )
+    inline constexpr bool IsValid( InTechCCLTypes::HighVoltageSwitchState value )
     {
         switch ( value )
         {
@@ -5774,18 +5774,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline InTechCCLTypes::EVSEStatus Default<InTechCCLTypes::EVSEStatus>()
+    inline constexpr InTechCCLTypes::EVSEStatus Default<InTechCCLTypes::EVSEStatus>()
     {
         return InTechCCLTypes::EVSEStatus::SignalNotAvailable;
     }
     template<>
-    constexpr inline uint32_t Width<InTechCCLTypes::EVSEStatus>()
+    inline constexpr uint32_t Width<InTechCCLTypes::EVSEStatus>()
     {
         return InTechCCLTypes::EVSEStatusWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( InTechCCLTypes::EVSEStatus value )
+    inline constexpr bool IsValid( InTechCCLTypes::EVSEStatus value )
     {
         switch ( value )
         {
@@ -5806,18 +5806,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline InTechCCLTypes::ChargingProtocol Default<InTechCCLTypes::ChargingProtocol>()
+    inline constexpr InTechCCLTypes::ChargingProtocol Default<InTechCCLTypes::ChargingProtocol>()
     {
         return InTechCCLTypes::ChargingProtocol::SignalNotAvailable;
     }
     template<>
-    constexpr inline uint32_t Width<InTechCCLTypes::ChargingProtocol>()
+    inline constexpr uint32_t Width<InTechCCLTypes::ChargingProtocol>()
     {
         return InTechCCLTypes::ChargingProtocolWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( InTechCCLTypes::ChargingProtocol value )
+    inline constexpr bool IsValid( InTechCCLTypes::ChargingProtocol value )
     {
         switch ( value )
         {
@@ -5836,18 +5836,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline InTechCCLTypes::ChargingMode Default<InTechCCLTypes::ChargingMode>()
+    inline constexpr InTechCCLTypes::ChargingMode Default<InTechCCLTypes::ChargingMode>()
     {
         return InTechCCLTypes::ChargingMode::SignalNotAvailable;
     }
     template<>
-    constexpr inline uint32_t Width<InTechCCLTypes::ChargingMode>()
+    inline constexpr uint32_t Width<InTechCCLTypes::ChargingMode>()
     {
         return InTechCCLTypes::ChargingModeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( InTechCCLTypes::ChargingMode value )
+    inline constexpr bool IsValid( InTechCCLTypes::ChargingMode value )
     {
         switch ( value )
         {
@@ -5866,18 +5866,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline InTechCCLTypes::PlugState Default<InTechCCLTypes::PlugState>()
+    inline constexpr InTechCCLTypes::PlugState Default<InTechCCLTypes::PlugState>()
     {
         return InTechCCLTypes::PlugState::SignalNotAvailable;
     }
     template<>
-    constexpr inline uint32_t Width<InTechCCLTypes::PlugState>()
+    inline constexpr uint32_t Width<InTechCCLTypes::PlugState>()
     {
         return InTechCCLTypes::PlugStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( InTechCCLTypes::PlugState value )
+    inline constexpr bool IsValid( InTechCCLTypes::PlugState value )
     {
         switch ( value )
         {
@@ -5894,18 +5894,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline InTechCCLTypes::EVSEState Default<InTechCCLTypes::EVSEState>()
+    inline constexpr InTechCCLTypes::EVSEState Default<InTechCCLTypes::EVSEState>()
     {
         return InTechCCLTypes::EVSEState::SignalNotAvailable;
     }
     template<>
-    constexpr inline uint32_t Width<InTechCCLTypes::EVSEState>()
+    inline constexpr uint32_t Width<InTechCCLTypes::EVSEState>()
     {
         return InTechCCLTypes::EVSEStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( InTechCCLTypes::EVSEState value )
+    inline constexpr bool IsValid( InTechCCLTypes::EVSEState value )
     {
         switch ( value )
         {
@@ -5932,18 +5932,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline InTechCCLTypes::VDV261VehicleConditioningParameterID Default<InTechCCLTypes::VDV261VehicleConditioningParameterID>()
+    inline constexpr InTechCCLTypes::VDV261VehicleConditioningParameterID Default<InTechCCLTypes::VDV261VehicleConditioningParameterID>()
     {
         return InTechCCLTypes::VDV261VehicleConditioningParameterID::SignalNotAvailable;
     }
     template<>
-    constexpr inline uint32_t Width<InTechCCLTypes::VDV261VehicleConditioningParameterID>()
+    inline constexpr uint32_t Width<InTechCCLTypes::VDV261VehicleConditioningParameterID>()
     {
         return InTechCCLTypes::VDV261VehicleConditioningParameterIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( InTechCCLTypes::VDV261VehicleConditioningParameterID value )
+    inline constexpr bool IsValid( InTechCCLTypes::VDV261VehicleConditioningParameterID value )
     {
         switch ( value )
         {
@@ -5961,18 +5961,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline InTechCCLTypes::ControlPilotState Default<InTechCCLTypes::ControlPilotState>()
+    inline constexpr InTechCCLTypes::ControlPilotState Default<InTechCCLTypes::ControlPilotState>()
     {
         return InTechCCLTypes::ControlPilotState::SignalNotAvailable;
     }
     template<>
-    constexpr inline uint32_t Width<InTechCCLTypes::ControlPilotState>()
+    inline constexpr uint32_t Width<InTechCCLTypes::ControlPilotState>()
     {
         return InTechCCLTypes::ControlPilotStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( InTechCCLTypes::ControlPilotState value )
+    inline constexpr bool IsValid( InTechCCLTypes::ControlPilotState value )
     {
         switch ( value )
         {
@@ -5992,18 +5992,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline InTechCCLTypes::VCUErrorNumber Default<InTechCCLTypes::VCUErrorNumber>()
+    inline constexpr InTechCCLTypes::VCUErrorNumber Default<InTechCCLTypes::VCUErrorNumber>()
     {
         return InTechCCLTypes::VCUErrorNumber::NoData;
     }
     template<>
-    constexpr inline uint32_t Width<InTechCCLTypes::VCUErrorNumber>()
+    inline constexpr uint32_t Width<InTechCCLTypes::VCUErrorNumber>()
     {
         return InTechCCLTypes::VCUErrorNumberWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( InTechCCLTypes::VCUErrorNumber value )
+    inline constexpr bool IsValid( InTechCCLTypes::VCUErrorNumber value )
     {
         switch ( value )
         {
@@ -6027,18 +6027,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline InTechCCLTypes::EVSEPrecondition Default<InTechCCLTypes::EVSEPrecondition>()
+    inline constexpr InTechCCLTypes::EVSEPrecondition Default<InTechCCLTypes::EVSEPrecondition>()
     {
         return InTechCCLTypes::EVSEPrecondition::SignalNotAvailable;
     }
     template<>
-    constexpr inline uint32_t Width<InTechCCLTypes::EVSEPrecondition>()
+    inline constexpr uint32_t Width<InTechCCLTypes::EVSEPrecondition>()
     {
         return InTechCCLTypes::EVSEPreconditionWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( InTechCCLTypes::EVSEPrecondition value )
+    inline constexpr bool IsValid( InTechCCLTypes::EVSEPrecondition value )
     {
         switch ( value )
         {
@@ -6053,18 +6053,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline InTechCCLTypes::CCLErrorNumber Default<InTechCCLTypes::CCLErrorNumber>()
+    inline constexpr InTechCCLTypes::CCLErrorNumber Default<InTechCCLTypes::CCLErrorNumber>()
     {
         return InTechCCLTypes::CCLErrorNumber::SignalNotAvailable;
     }
     template<>
-    constexpr inline uint32_t Width<InTechCCLTypes::CCLErrorNumber>()
+    inline constexpr uint32_t Width<InTechCCLTypes::CCLErrorNumber>()
     {
         return InTechCCLTypes::CCLErrorNumberWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( InTechCCLTypes::CCLErrorNumber value )
+    inline constexpr bool IsValid( InTechCCLTypes::CCLErrorNumber value )
     {
         switch ( value )
         {
@@ -6158,18 +6158,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline InTechCCLTypes::VDV261ChargeState Default<InTechCCLTypes::VDV261ChargeState>()
+    inline constexpr InTechCCLTypes::VDV261ChargeState Default<InTechCCLTypes::VDV261ChargeState>()
     {
         return InTechCCLTypes::VDV261ChargeState::SignalNotAvailable;
     }
     template<>
-    constexpr inline uint32_t Width<InTechCCLTypes::VDV261ChargeState>()
+    inline constexpr uint32_t Width<InTechCCLTypes::VDV261ChargeState>()
     {
         return InTechCCLTypes::VDV261ChargeStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( InTechCCLTypes::VDV261ChargeState value )
+    inline constexpr bool IsValid( InTechCCLTypes::VDV261ChargeState value )
     {
         switch ( value )
         {

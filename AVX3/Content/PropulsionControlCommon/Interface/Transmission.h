@@ -18,13 +18,13 @@ namespace AVX3::PropulsionControl
 	template<typename DemandT>
 	constexpr HamJet::Types::HJTypes::ElectricMachineMode CorrespondingMode;
 
-	template<> constexpr auto CorrespondingMode<HamJet::Types::HJTypes::RPMBipolar> =
+	template<> inline constexpr auto CorrespondingMode<HamJet::Types::HJTypes::RPMBipolar> =
 		HamJet::Types::HJTypes::ElectricMachineMode::RPM;
 
-	template<> constexpr auto CorrespondingMode<HamJet::Types::HJTypes::TorqueBipolar> =
+	template<> inline constexpr auto CorrespondingMode<HamJet::Types::HJTypes::TorqueBipolar> =
 		HamJet::Types::HJTypes::ElectricMachineMode::Torque;
 
-	template<> constexpr auto CorrespondingMode<HamJet::Types::HJTypes::PowerUltraHighBipolar> =
+	template<> inline constexpr auto CorrespondingMode<HamJet::Types::HJTypes::PowerUltraHighBipolar> =
 		HamJet::Types::HJTypes::ElectricMachineMode::Power;
 
 	template<typename T>

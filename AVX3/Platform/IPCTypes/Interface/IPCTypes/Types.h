@@ -50,19 +50,19 @@ namespace HamJet::Types
 {
     // Enums cannot have a default constructor (although they may be zero-initialised) so Default<T>() must be used to provide a proper default
     template <>
-    constexpr inline IPCTypes::FrameType Default<IPCTypes::FrameType>()
+    inline constexpr IPCTypes::FrameType Default<IPCTypes::FrameType>()
     {
         return IPCTypes::FrameType{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<IPCTypes::FrameType>()
+    inline constexpr uint32_t Width<IPCTypes::FrameType>()
     {
         return IPCTypes::FrameTypeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( IPCTypes::FrameType value )
+    inline constexpr bool IsValid( IPCTypes::FrameType value )
     {
         switch ( value )
         {

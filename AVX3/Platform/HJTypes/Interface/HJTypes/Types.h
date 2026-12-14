@@ -17318,19 +17318,19 @@ namespace HamJet::Types
 {
     // Enums cannot have a default constructor (although they may be zero-initialised) so Default<T>() must be used to provide a proper default
     template <>
-    constexpr inline HJTypes::BootMessageID Default<HJTypes::BootMessageID>()
+    inline constexpr HJTypes::BootMessageID Default<HJTypes::BootMessageID>()
     {
         return HJTypes::BootMessageID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<HJTypes::BootMessageID>()
+    inline constexpr uint32_t Width<HJTypes::BootMessageID>()
     {
         return HJTypes::BootMessageIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::BootMessageID value )
+    inline constexpr bool IsValid( HJTypes::BootMessageID value )
     {
         switch ( value )
         {
@@ -17374,18 +17374,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::BootInstructionCode Default<HJTypes::BootInstructionCode>()
+    inline constexpr HJTypes::BootInstructionCode Default<HJTypes::BootInstructionCode>()
     {
         return HJTypes::BootInstructionCode::NoOp;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::BootInstructionCode>()
+    inline constexpr uint32_t Width<HJTypes::BootInstructionCode>()
     {
         return HJTypes::BootInstructionCodeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::BootInstructionCode value )
+    inline constexpr bool IsValid( HJTypes::BootInstructionCode value )
     {
         switch ( value )
         {
@@ -17399,18 +17399,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::EnvironmentDescriptor Default<HJTypes::EnvironmentDescriptor>()
+    inline constexpr HJTypes::EnvironmentDescriptor Default<HJTypes::EnvironmentDescriptor>()
     {
         return HJTypes::EnvironmentDescriptor::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::EnvironmentDescriptor>()
+    inline constexpr uint32_t Width<HJTypes::EnvironmentDescriptor>()
     {
         return HJTypes::EnvironmentDescriptorWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::EnvironmentDescriptor value )
+    inline constexpr bool IsValid( HJTypes::EnvironmentDescriptor value )
     {
         switch ( value )
         {
@@ -17437,18 +17437,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::AppType Default<HJTypes::AppType>()
+    inline constexpr HJTypes::AppType Default<HJTypes::AppType>()
     {
         return HJTypes::AppType::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::AppType>()
+    inline constexpr uint32_t Width<HJTypes::AppType>()
     {
         return HJTypes::AppTypeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::AppType value )
+    inline constexpr bool IsValid( HJTypes::AppType value )
     {
         switch ( value )
         {
@@ -17479,18 +17479,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::UnitType Default<HJTypes::UnitType>()
+    inline constexpr HJTypes::UnitType Default<HJTypes::UnitType>()
     {
         return HJTypes::UnitType::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::UnitType>()
+    inline constexpr uint32_t Width<HJTypes::UnitType>()
     {
         return HJTypes::UnitTypeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::UnitType value )
+    inline constexpr bool IsValid( HJTypes::UnitType value )
     {
         switch ( value )
         {
@@ -17506,19 +17506,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::VersionStage Default<HJTypes::VersionStage>()
+    inline constexpr HJTypes::VersionStage Default<HJTypes::VersionStage>()
     {
         return HJTypes::VersionStage{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<HJTypes::VersionStage>()
+    inline constexpr uint32_t Width<HJTypes::VersionStage>()
     {
         return HJTypes::VersionStageWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::VersionStage value )
+    inline constexpr bool IsValid( HJTypes::VersionStage value )
     {
         switch ( value )
         {
@@ -17534,18 +17534,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::DiagnosticCode Default<HJTypes::DiagnosticCode>()
+    inline constexpr HJTypes::DiagnosticCode Default<HJTypes::DiagnosticCode>()
     {
         return HJTypes::DiagnosticCode::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::DiagnosticCode>()
+    inline constexpr uint32_t Width<HJTypes::DiagnosticCode>()
     {
         return HJTypes::DiagnosticCodeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::DiagnosticCode value )
+    inline constexpr bool IsValid( HJTypes::DiagnosticCode value )
     {
         switch ( value )
         {
@@ -17561,18 +17561,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::FailureCode Default<HJTypes::FailureCode>()
+    inline constexpr HJTypes::FailureCode Default<HJTypes::FailureCode>()
     {
         return HJTypes::FailureCode::NotAvailable;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::FailureCode>()
+    inline constexpr uint32_t Width<HJTypes::FailureCode>()
     {
         return HJTypes::FailureCodeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::FailureCode value )
+    inline constexpr bool IsValid( HJTypes::FailureCode value )
     {
         switch ( value )
         {
@@ -17593,19 +17593,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::DirectoryID Default<HJTypes::DirectoryID>()
+    inline constexpr HJTypes::DirectoryID Default<HJTypes::DirectoryID>()
     {
         return HJTypes::DirectoryID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<HJTypes::DirectoryID>()
+    inline constexpr uint32_t Width<HJTypes::DirectoryID>()
     {
         return HJTypes::DirectoryIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::DirectoryID value )
+    inline constexpr bool IsValid( HJTypes::DirectoryID value )
     {
         switch ( value )
         {
@@ -17619,18 +17619,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::ResetType Default<HJTypes::ResetType>()
+    inline constexpr HJTypes::ResetType Default<HJTypes::ResetType>()
     {
         return HJTypes::ResetType::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::ResetType>()
+    inline constexpr uint32_t Width<HJTypes::ResetType>()
     {
         return HJTypes::ResetTypeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::ResetType value )
+    inline constexpr bool IsValid( HJTypes::ResetType value )
     {
         switch ( value )
         {
@@ -17658,18 +17658,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::ProductFamily Default<HJTypes::ProductFamily>()
+    inline constexpr HJTypes::ProductFamily Default<HJTypes::ProductFamily>()
     {
         return HJTypes::ProductFamily::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::ProductFamily>()
+    inline constexpr uint32_t Width<HJTypes::ProductFamily>()
     {
         return HJTypes::ProductFamilyWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::ProductFamily value )
+    inline constexpr bool IsValid( HJTypes::ProductFamily value )
     {
         switch ( value )
         {
@@ -17686,18 +17686,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::uPType Default<HJTypes::uPType>()
+    inline constexpr HJTypes::uPType Default<HJTypes::uPType>()
     {
         return HJTypes::uPType::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::uPType>()
+    inline constexpr uint32_t Width<HJTypes::uPType>()
     {
         return HJTypes::uPTypeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::uPType value )
+    inline constexpr bool IsValid( HJTypes::uPType value )
     {
         switch ( value )
         {
@@ -17716,18 +17716,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::LabelType Default<HJTypes::LabelType>()
+    inline constexpr HJTypes::LabelType Default<HJTypes::LabelType>()
     {
         return HJTypes::LabelType::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::LabelType>()
+    inline constexpr uint32_t Width<HJTypes::LabelType>()
     {
         return HJTypes::LabelTypeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::LabelType value )
+    inline constexpr bool IsValid( HJTypes::LabelType value )
     {
         switch ( value )
         {
@@ -17745,18 +17745,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::UnitMaturity Default<HJTypes::UnitMaturity>()
+    inline constexpr HJTypes::UnitMaturity Default<HJTypes::UnitMaturity>()
     {
         return HJTypes::UnitMaturity::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::UnitMaturity>()
+    inline constexpr uint32_t Width<HJTypes::UnitMaturity>()
     {
         return HJTypes::UnitMaturityWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::UnitMaturity value )
+    inline constexpr bool IsValid( HJTypes::UnitMaturity value )
     {
         switch ( value )
         {
@@ -17772,18 +17772,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::ButtonState Default<HJTypes::ButtonState>()
+    inline constexpr HJTypes::ButtonState Default<HJTypes::ButtonState>()
     {
         return HJTypes::ButtonState::IsNotFitted;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::ButtonState>()
+    inline constexpr uint32_t Width<HJTypes::ButtonState>()
     {
         return HJTypes::ButtonStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::ButtonState value )
+    inline constexpr bool IsValid( HJTypes::ButtonState value )
     {
         switch ( value )
         {
@@ -17800,18 +17800,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::ButtonEvent Default<HJTypes::ButtonEvent>()
+    inline constexpr HJTypes::ButtonEvent Default<HJTypes::ButtonEvent>()
     {
         return HJTypes::ButtonEvent::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::ButtonEvent>()
+    inline constexpr uint32_t Width<HJTypes::ButtonEvent>()
     {
         return HJTypes::ButtonEventWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::ButtonEvent value )
+    inline constexpr bool IsValid( HJTypes::ButtonEvent value )
     {
         switch ( value )
         {
@@ -17830,19 +17830,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::LanguageCode Default<HJTypes::LanguageCode>()
+    inline constexpr HJTypes::LanguageCode Default<HJTypes::LanguageCode>()
     {
         return HJTypes::LanguageCode{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<HJTypes::LanguageCode>()
+    inline constexpr uint32_t Width<HJTypes::LanguageCode>()
     {
         return HJTypes::LanguageCodeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::LanguageCode value )
+    inline constexpr bool IsValid( HJTypes::LanguageCode value )
     {
         switch ( value )
         {
@@ -17855,18 +17855,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::VesselImage Default<HJTypes::VesselImage>()
+    inline constexpr HJTypes::VesselImage Default<HJTypes::VesselImage>()
     {
         return HJTypes::VesselImage::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::VesselImage>()
+    inline constexpr uint32_t Width<HJTypes::VesselImage>()
     {
         return HJTypes::VesselImageWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::VesselImage value )
+    inline constexpr bool IsValid( HJTypes::VesselImage value )
     {
         switch ( value )
         {
@@ -17881,19 +17881,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::LEDState Default<HJTypes::LEDState>()
+    inline constexpr HJTypes::LEDState Default<HJTypes::LEDState>()
     {
         return HJTypes::LEDState{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<HJTypes::LEDState>()
+    inline constexpr uint32_t Width<HJTypes::LEDState>()
     {
         return HJTypes::LEDStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::LEDState value )
+    inline constexpr bool IsValid( HJTypes::LEDState value )
     {
         switch ( value )
         {
@@ -17907,18 +17907,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::SwitchState Default<HJTypes::SwitchState>()
+    inline constexpr HJTypes::SwitchState Default<HJTypes::SwitchState>()
     {
         return HJTypes::SwitchState::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::SwitchState>()
+    inline constexpr uint32_t Width<HJTypes::SwitchState>()
     {
         return HJTypes::SwitchStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::SwitchState value )
+    inline constexpr bool IsValid( HJTypes::SwitchState value )
     {
         switch ( value )
         {
@@ -17933,18 +17933,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::RelayFunction Default<HJTypes::RelayFunction>()
+    inline constexpr HJTypes::RelayFunction Default<HJTypes::RelayFunction>()
     {
         return HJTypes::RelayFunction::NotFitted;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::RelayFunction>()
+    inline constexpr uint32_t Width<HJTypes::RelayFunction>()
     {
         return HJTypes::RelayFunctionWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::RelayFunction value )
+    inline constexpr bool IsValid( HJTypes::RelayFunction value )
     {
         switch ( value )
         {
@@ -17971,18 +17971,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::OutputFunction Default<HJTypes::OutputFunction>()
+    inline constexpr HJTypes::OutputFunction Default<HJTypes::OutputFunction>()
     {
         return HJTypes::OutputFunction::NotFitted;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::OutputFunction>()
+    inline constexpr uint32_t Width<HJTypes::OutputFunction>()
     {
         return HJTypes::OutputFunctionWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::OutputFunction value )
+    inline constexpr bool IsValid( HJTypes::OutputFunction value )
     {
         switch ( value )
         {
@@ -18030,18 +18030,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::InputFunction Default<HJTypes::InputFunction>()
+    inline constexpr HJTypes::InputFunction Default<HJTypes::InputFunction>()
     {
         return HJTypes::InputFunction::NotFitted;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::InputFunction>()
+    inline constexpr uint32_t Width<HJTypes::InputFunction>()
     {
         return HJTypes::InputFunctionWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::InputFunction value )
+    inline constexpr bool IsValid( HJTypes::InputFunction value )
     {
         switch ( value )
         {
@@ -18071,18 +18071,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::AnalogOutputFunction Default<HJTypes::AnalogOutputFunction>()
+    inline constexpr HJTypes::AnalogOutputFunction Default<HJTypes::AnalogOutputFunction>()
     {
         return HJTypes::AnalogOutputFunction::NotFitted;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::AnalogOutputFunction>()
+    inline constexpr uint32_t Width<HJTypes::AnalogOutputFunction>()
     {
         return HJTypes::AnalogOutputFunctionWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::AnalogOutputFunction value )
+    inline constexpr bool IsValid( HJTypes::AnalogOutputFunction value )
     {
         switch ( value )
         {
@@ -18095,18 +18095,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::AnalogInputFunction Default<HJTypes::AnalogInputFunction>()
+    inline constexpr HJTypes::AnalogInputFunction Default<HJTypes::AnalogInputFunction>()
     {
         return HJTypes::AnalogInputFunction::NotFitted;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::AnalogInputFunction>()
+    inline constexpr uint32_t Width<HJTypes::AnalogInputFunction>()
     {
         return HJTypes::AnalogInputFunctionWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::AnalogInputFunction value )
+    inline constexpr bool IsValid( HJTypes::AnalogInputFunction value )
     {
         switch ( value )
         {
@@ -18120,18 +18120,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::Discrete Default<HJTypes::Discrete>()
+    inline constexpr HJTypes::Discrete Default<HJTypes::Discrete>()
     {
         return HJTypes::Discrete::Error;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::Discrete>()
+    inline constexpr uint32_t Width<HJTypes::Discrete>()
     {
         return HJTypes::DiscreteWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::Discrete value )
+    inline constexpr bool IsValid( HJTypes::Discrete value )
     {
         switch ( value )
         {
@@ -18146,18 +18146,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::ThrottleSurface Default<HJTypes::ThrottleSurface>()
+    inline constexpr HJTypes::ThrottleSurface Default<HJTypes::ThrottleSurface>()
     {
         return HJTypes::ThrottleSurface::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::ThrottleSurface>()
+    inline constexpr uint32_t Width<HJTypes::ThrottleSurface>()
     {
         return HJTypes::ThrottleSurfaceWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::ThrottleSurface value )
+    inline constexpr bool IsValid( HJTypes::ThrottleSurface value )
     {
         switch ( value )
         {
@@ -18172,18 +18172,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::ThrottleType Default<HJTypes::ThrottleType>()
+    inline constexpr HJTypes::ThrottleType Default<HJTypes::ThrottleType>()
     {
         return HJTypes::ThrottleType::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::ThrottleType>()
+    inline constexpr uint32_t Width<HJTypes::ThrottleType>()
     {
         return HJTypes::ThrottleTypeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::ThrottleType value )
+    inline constexpr bool IsValid( HJTypes::ThrottleType value )
     {
         switch ( value )
         {
@@ -18201,18 +18201,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::AnalogIOType Default<HJTypes::AnalogIOType>()
+    inline constexpr HJTypes::AnalogIOType Default<HJTypes::AnalogIOType>()
     {
         return HJTypes::AnalogIOType::NotFitted;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::AnalogIOType>()
+    inline constexpr uint32_t Width<HJTypes::AnalogIOType>()
     {
         return HJTypes::AnalogIOTypeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::AnalogIOType value )
+    inline constexpr bool IsValid( HJTypes::AnalogIOType value )
     {
         switch ( value )
         {
@@ -18229,18 +18229,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::HydraulicPowerDetectionMethod Default<HJTypes::HydraulicPowerDetectionMethod>()
+    inline constexpr HJTypes::HydraulicPowerDetectionMethod Default<HJTypes::HydraulicPowerDetectionMethod>()
     {
         return HJTypes::HydraulicPowerDetectionMethod::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::HydraulicPowerDetectionMethod>()
+    inline constexpr uint32_t Width<HJTypes::HydraulicPowerDetectionMethod>()
     {
         return HJTypes::HydraulicPowerDetectionMethodWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::HydraulicPowerDetectionMethod value )
+    inline constexpr bool IsValid( HJTypes::HydraulicPowerDetectionMethod value )
     {
         switch ( value )
         {
@@ -18258,18 +18258,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::ThrustDetectionMethod Default<HJTypes::ThrustDetectionMethod>()
+    inline constexpr HJTypes::ThrustDetectionMethod Default<HJTypes::ThrustDetectionMethod>()
     {
         return HJTypes::ThrustDetectionMethod::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::ThrustDetectionMethod>()
+    inline constexpr uint32_t Width<HJTypes::ThrustDetectionMethod>()
     {
         return HJTypes::ThrustDetectionMethodWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::ThrustDetectionMethod value )
+    inline constexpr bool IsValid( HJTypes::ThrustDetectionMethod value )
     {
         switch ( value )
         {
@@ -18286,18 +18286,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::ExternalProtocolType Default<HJTypes::ExternalProtocolType>()
+    inline constexpr HJTypes::ExternalProtocolType Default<HJTypes::ExternalProtocolType>()
     {
         return HJTypes::ExternalProtocolType::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::ExternalProtocolType>()
+    inline constexpr uint32_t Width<HJTypes::ExternalProtocolType>()
     {
         return HJTypes::ExternalProtocolTypeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::ExternalProtocolType value )
+    inline constexpr bool IsValid( HJTypes::ExternalProtocolType value )
     {
         switch ( value )
         {
@@ -18310,18 +18310,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::AutopilotInputType Default<HJTypes::AutopilotInputType>()
+    inline constexpr HJTypes::AutopilotInputType Default<HJTypes::AutopilotInputType>()
     {
         return HJTypes::AutopilotInputType::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::AutopilotInputType>()
+    inline constexpr uint32_t Width<HJTypes::AutopilotInputType>()
     {
         return HJTypes::AutopilotInputTypeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::AutopilotInputType value )
+    inline constexpr bool IsValid( HJTypes::AutopilotInputType value )
     {
         switch ( value )
         {
@@ -18336,18 +18336,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::DEPRECATEDAutopilotFeedbackType Default<HJTypes::DEPRECATEDAutopilotFeedbackType>()
+    inline constexpr HJTypes::DEPRECATEDAutopilotFeedbackType Default<HJTypes::DEPRECATEDAutopilotFeedbackType>()
     {
         return HJTypes::DEPRECATEDAutopilotFeedbackType::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::DEPRECATEDAutopilotFeedbackType>()
+    inline constexpr uint32_t Width<HJTypes::DEPRECATEDAutopilotFeedbackType>()
     {
         return HJTypes::DEPRECATEDAutopilotFeedbackTypeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::DEPRECATEDAutopilotFeedbackType value )
+    inline constexpr bool IsValid( HJTypes::DEPRECATEDAutopilotFeedbackType value )
     {
         switch ( value )
         {
@@ -18362,18 +18362,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::AutopilotFeedbackType Default<HJTypes::AutopilotFeedbackType>()
+    inline constexpr HJTypes::AutopilotFeedbackType Default<HJTypes::AutopilotFeedbackType>()
     {
         return HJTypes::AutopilotFeedbackType::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::AutopilotFeedbackType>()
+    inline constexpr uint32_t Width<HJTypes::AutopilotFeedbackType>()
     {
         return HJTypes::AutopilotFeedbackTypeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::AutopilotFeedbackType value )
+    inline constexpr bool IsValid( HJTypes::AutopilotFeedbackType value )
     {
         switch ( value )
         {
@@ -18390,18 +18390,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::AnalogOutputSource Default<HJTypes::AnalogOutputSource>()
+    inline constexpr HJTypes::AnalogOutputSource Default<HJTypes::AnalogOutputSource>()
     {
         return HJTypes::AnalogOutputSource::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::AnalogOutputSource>()
+    inline constexpr uint32_t Width<HJTypes::AnalogOutputSource>()
     {
         return HJTypes::AnalogOutputSourceWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::AnalogOutputSource value )
+    inline constexpr bool IsValid( HJTypes::AnalogOutputSource value )
     {
         switch ( value )
         {
@@ -18416,18 +18416,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::AutopilotState Default<HJTypes::AutopilotState>()
+    inline constexpr HJTypes::AutopilotState Default<HJTypes::AutopilotState>()
     {
         return HJTypes::AutopilotState::Error;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::AutopilotState>()
+    inline constexpr uint32_t Width<HJTypes::AutopilotState>()
     {
         return HJTypes::AutopilotStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::AutopilotState value )
+    inline constexpr bool IsValid( HJTypes::AutopilotState value )
     {
         switch ( value )
         {
@@ -18442,18 +18442,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::GearboxState Default<HJTypes::GearboxState>()
+    inline constexpr HJTypes::GearboxState Default<HJTypes::GearboxState>()
     {
         return HJTypes::GearboxState::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::GearboxState>()
+    inline constexpr uint32_t Width<HJTypes::GearboxState>()
     {
         return HJTypes::GearboxStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::GearboxState value )
+    inline constexpr bool IsValid( HJTypes::GearboxState value )
     {
         switch ( value )
         {
@@ -18472,18 +18472,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::GearboxOutputType Default<HJTypes::GearboxOutputType>()
+    inline constexpr HJTypes::GearboxOutputType Default<HJTypes::GearboxOutputType>()
     {
         return HJTypes::GearboxOutputType::NotFitted;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::GearboxOutputType>()
+    inline constexpr uint32_t Width<HJTypes::GearboxOutputType>()
     {
         return HJTypes::GearboxOutputTypeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::GearboxOutputType value )
+    inline constexpr bool IsValid( HJTypes::GearboxOutputType value )
     {
         switch ( value )
         {
@@ -18499,18 +18499,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::GearboxFeedbackType Default<HJTypes::GearboxFeedbackType>()
+    inline constexpr HJTypes::GearboxFeedbackType Default<HJTypes::GearboxFeedbackType>()
     {
         return HJTypes::GearboxFeedbackType::NotFitted;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::GearboxFeedbackType>()
+    inline constexpr uint32_t Width<HJTypes::GearboxFeedbackType>()
     {
         return HJTypes::GearboxFeedbackTypeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::GearboxFeedbackType value )
+    inline constexpr bool IsValid( HJTypes::GearboxFeedbackType value )
     {
         switch ( value )
         {
@@ -18526,18 +18526,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::ShaftDirection Default<HJTypes::ShaftDirection>()
+    inline constexpr HJTypes::ShaftDirection Default<HJTypes::ShaftDirection>()
     {
         return HJTypes::ShaftDirection::Error;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::ShaftDirection>()
+    inline constexpr uint32_t Width<HJTypes::ShaftDirection>()
     {
         return HJTypes::ShaftDirectionWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::ShaftDirection value )
+    inline constexpr bool IsValid( HJTypes::ShaftDirection value )
     {
         switch ( value )
         {
@@ -18554,18 +18554,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::IncDec Default<HJTypes::IncDec>()
+    inline constexpr HJTypes::IncDec Default<HJTypes::IncDec>()
     {
         return HJTypes::IncDec::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::IncDec>()
+    inline constexpr uint32_t Width<HJTypes::IncDec>()
     {
         return HJTypes::IncDecWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::IncDec value )
+    inline constexpr bool IsValid( HJTypes::IncDec value )
     {
         switch ( value )
         {
@@ -18580,18 +18580,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::PropulsionLineLocation Default<HJTypes::PropulsionLineLocation>()
+    inline constexpr HJTypes::PropulsionLineLocation Default<HJTypes::PropulsionLineLocation>()
     {
         return HJTypes::PropulsionLineLocation::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::PropulsionLineLocation>()
+    inline constexpr uint32_t Width<HJTypes::PropulsionLineLocation>()
     {
         return HJTypes::PropulsionLineLocationWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::PropulsionLineLocation value )
+    inline constexpr bool IsValid( HJTypes::PropulsionLineLocation value )
     {
         switch ( value )
         {
@@ -18610,19 +18610,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::JetRole Default<HJTypes::JetRole>()
+    inline constexpr HJTypes::JetRole Default<HJTypes::JetRole>()
     {
         return HJTypes::JetRole{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<HJTypes::JetRole>()
+    inline constexpr uint32_t Width<HJTypes::JetRole>()
     {
         return HJTypes::JetRoleWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::JetRole value )
+    inline constexpr bool IsValid( HJTypes::JetRole value )
     {
         switch ( value )
         {
@@ -18637,19 +18637,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::ControlSetLocation Default<HJTypes::ControlSetLocation>()
+    inline constexpr HJTypes::ControlSetLocation Default<HJTypes::ControlSetLocation>()
     {
         return HJTypes::ControlSetLocation{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<HJTypes::ControlSetLocation>()
+    inline constexpr uint32_t Width<HJTypes::ControlSetLocation>()
     {
         return HJTypes::ControlSetLocationWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::ControlSetLocation value )
+    inline constexpr bool IsValid( HJTypes::ControlSetLocation value )
     {
         switch ( value )
         {
@@ -18663,18 +18663,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::DEPRECATEDControlSetType Default<HJTypes::DEPRECATEDControlSetType>()
+    inline constexpr HJTypes::DEPRECATEDControlSetType Default<HJTypes::DEPRECATEDControlSetType>()
     {
         return HJTypes::DEPRECATEDControlSetType::None;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::DEPRECATEDControlSetType>()
+    inline constexpr uint32_t Width<HJTypes::DEPRECATEDControlSetType>()
     {
         return HJTypes::DEPRECATEDControlSetTypeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::DEPRECATEDControlSetType value )
+    inline constexpr bool IsValid( HJTypes::DEPRECATEDControlSetType value )
     {
         switch ( value )
         {
@@ -18689,18 +18689,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::ControlSetType Default<HJTypes::ControlSetType>()
+    inline constexpr HJTypes::ControlSetType Default<HJTypes::ControlSetType>()
     {
         return HJTypes::ControlSetType::None;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::ControlSetType>()
+    inline constexpr uint32_t Width<HJTypes::ControlSetType>()
     {
         return HJTypes::ControlSetTypeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::ControlSetType value )
+    inline constexpr bool IsValid( HJTypes::ControlSetType value )
     {
         switch ( value )
         {
@@ -18717,18 +18717,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::ControlMode Default<HJTypes::ControlMode>()
+    inline constexpr HJTypes::ControlMode Default<HJTypes::ControlMode>()
     {
         return HJTypes::ControlMode::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::ControlMode>()
+    inline constexpr uint32_t Width<HJTypes::ControlMode>()
     {
         return HJTypes::ControlModeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::ControlMode value )
+    inline constexpr bool IsValid( HJTypes::ControlMode value )
     {
         switch ( value )
         {
@@ -18750,18 +18750,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::ControlAction Default<HJTypes::ControlAction>()
+    inline constexpr HJTypes::ControlAction Default<HJTypes::ControlAction>()
     {
         return HJTypes::ControlAction::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::ControlAction>()
+    inline constexpr uint32_t Width<HJTypes::ControlAction>()
     {
         return HJTypes::ControlActionWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::ControlAction value )
+    inline constexpr bool IsValid( HJTypes::ControlAction value )
     {
         switch ( value )
         {
@@ -18776,18 +18776,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::ControlMethod Default<HJTypes::ControlMethod>()
+    inline constexpr HJTypes::ControlMethod Default<HJTypes::ControlMethod>()
     {
         return HJTypes::ControlMethod::DirectSurface;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::ControlMethod>()
+    inline constexpr uint32_t Width<HJTypes::ControlMethod>()
     {
         return HJTypes::ControlMethodWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::ControlMethod value )
+    inline constexpr bool IsValid( HJTypes::ControlMethod value )
     {
         switch ( value )
         {
@@ -18801,18 +18801,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::SetpointType Default<HJTypes::SetpointType>()
+    inline constexpr HJTypes::SetpointType Default<HJTypes::SetpointType>()
     {
         return HJTypes::SetpointType::None;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::SetpointType>()
+    inline constexpr uint32_t Width<HJTypes::SetpointType>()
     {
         return HJTypes::SetpointTypeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::SetpointType value )
+    inline constexpr bool IsValid( HJTypes::SetpointType value )
     {
         switch ( value )
         {
@@ -18829,18 +18829,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::InputTarget Default<HJTypes::InputTarget>()
+    inline constexpr HJTypes::InputTarget Default<HJTypes::InputTarget>()
     {
         return HJTypes::InputTarget::None;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::InputTarget>()
+    inline constexpr uint32_t Width<HJTypes::InputTarget>()
     {
         return HJTypes::InputTargetWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::InputTarget value )
+    inline constexpr bool IsValid( HJTypes::InputTarget value )
     {
         switch ( value )
         {
@@ -18856,18 +18856,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::MixedLeverOrientation Default<HJTypes::MixedLeverOrientation>()
+    inline constexpr HJTypes::MixedLeverOrientation Default<HJTypes::MixedLeverOrientation>()
     {
         return HJTypes::MixedLeverOrientation::NotFitted;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::MixedLeverOrientation>()
+    inline constexpr uint32_t Width<HJTypes::MixedLeverOrientation>()
     {
         return HJTypes::MixedLeverOrientationWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::MixedLeverOrientation value )
+    inline constexpr bool IsValid( HJTypes::MixedLeverOrientation value )
     {
         switch ( value )
         {
@@ -18883,19 +18883,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::DEPRECATEDHelmType Default<HJTypes::DEPRECATEDHelmType>()
+    inline constexpr HJTypes::DEPRECATEDHelmType Default<HJTypes::DEPRECATEDHelmType>()
     {
         return HJTypes::DEPRECATEDHelmType{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<HJTypes::DEPRECATEDHelmType>()
+    inline constexpr uint32_t Width<HJTypes::DEPRECATEDHelmType>()
     {
         return HJTypes::DEPRECATEDHelmTypeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::DEPRECATEDHelmType value )
+    inline constexpr bool IsValid( HJTypes::DEPRECATEDHelmType value )
     {
         switch ( value )
         {
@@ -18909,19 +18909,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::HelmType Default<HJTypes::HelmType>()
+    inline constexpr HJTypes::HelmType Default<HJTypes::HelmType>()
     {
         return HJTypes::HelmType{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<HJTypes::HelmType>()
+    inline constexpr uint32_t Width<HJTypes::HelmType>()
     {
         return HJTypes::HelmTypeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::HelmType value )
+    inline constexpr bool IsValid( HJTypes::HelmType value )
     {
         switch ( value )
         {
@@ -18937,18 +18937,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::ControlStationName Default<HJTypes::ControlStationName>()
+    inline constexpr HJTypes::ControlStationName Default<HJTypes::ControlStationName>()
     {
         return HJTypes::ControlStationName::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::ControlStationName>()
+    inline constexpr uint32_t Width<HJTypes::ControlStationName>()
     {
         return HJTypes::ControlStationNameWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::ControlStationName value )
+    inline constexpr bool IsValid( HJTypes::ControlStationName value )
     {
         switch ( value )
         {
@@ -19025,18 +19025,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::EngineeringStationRole Default<HJTypes::EngineeringStationRole>()
+    inline constexpr HJTypes::EngineeringStationRole Default<HJTypes::EngineeringStationRole>()
     {
         return HJTypes::EngineeringStationRole::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::EngineeringStationRole>()
+    inline constexpr uint32_t Width<HJTypes::EngineeringStationRole>()
     {
         return HJTypes::EngineeringStationRoleWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::EngineeringStationRole value )
+    inline constexpr bool IsValid( HJTypes::EngineeringStationRole value )
     {
         switch ( value )
         {
@@ -19056,19 +19056,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::JetAxis Default<HJTypes::JetAxis>()
+    inline constexpr HJTypes::JetAxis Default<HJTypes::JetAxis>()
     {
         return HJTypes::JetAxis{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<HJTypes::JetAxis>()
+    inline constexpr uint32_t Width<HJTypes::JetAxis>()
     {
         return HJTypes::JetAxisWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::JetAxis value )
+    inline constexpr bool IsValid( HJTypes::JetAxis value )
     {
         switch ( value )
         {
@@ -19082,19 +19082,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::ControlSurface Default<HJTypes::ControlSurface>()
+    inline constexpr HJTypes::ControlSurface Default<HJTypes::ControlSurface>()
     {
         return HJTypes::ControlSurface{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<HJTypes::ControlSurface>()
+    inline constexpr uint32_t Width<HJTypes::ControlSurface>()
     {
         return HJTypes::ControlSurfaceWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::ControlSurface value )
+    inline constexpr bool IsValid( HJTypes::ControlSurface value )
     {
         switch ( value )
         {
@@ -19110,18 +19110,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::ControlAllocationMethod Default<HJTypes::ControlAllocationMethod>()
+    inline constexpr HJTypes::ControlAllocationMethod Default<HJTypes::ControlAllocationMethod>()
     {
         return HJTypes::ControlAllocationMethod::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::ControlAllocationMethod>()
+    inline constexpr uint32_t Width<HJTypes::ControlAllocationMethod>()
     {
         return HJTypes::ControlAllocationMethodWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::ControlAllocationMethod value )
+    inline constexpr bool IsValid( HJTypes::ControlAllocationMethod value )
     {
         switch ( value )
         {
@@ -19136,18 +19136,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::SwayAllocationMethod Default<HJTypes::SwayAllocationMethod>()
+    inline constexpr HJTypes::SwayAllocationMethod Default<HJTypes::SwayAllocationMethod>()
     {
         return HJTypes::SwayAllocationMethod::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::SwayAllocationMethod>()
+    inline constexpr uint32_t Width<HJTypes::SwayAllocationMethod>()
     {
         return HJTypes::SwayAllocationMethodWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::SwayAllocationMethod value )
+    inline constexpr bool IsValid( HJTypes::SwayAllocationMethod value )
     {
         switch ( value )
         {
@@ -19162,18 +19162,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::GPSType Default<HJTypes::GPSType>()
+    inline constexpr HJTypes::GPSType Default<HJTypes::GPSType>()
     {
         return HJTypes::GPSType::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::GPSType>()
+    inline constexpr uint32_t Width<HJTypes::GPSType>()
     {
         return HJTypes::GPSTypeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::GPSType value )
+    inline constexpr bool IsValid( HJTypes::GPSType value )
     {
         switch ( value )
         {
@@ -19190,18 +19190,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::PositionFixStatus Default<HJTypes::PositionFixStatus>()
+    inline constexpr HJTypes::PositionFixStatus Default<HJTypes::PositionFixStatus>()
     {
         return HJTypes::PositionFixStatus::Error;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::PositionFixStatus>()
+    inline constexpr uint32_t Width<HJTypes::PositionFixStatus>()
     {
         return HJTypes::PositionFixStatusWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::PositionFixStatus value )
+    inline constexpr bool IsValid( HJTypes::PositionFixStatus value )
     {
         switch ( value )
         {
@@ -19220,18 +19220,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::HeadingMode Default<HJTypes::HeadingMode>()
+    inline constexpr HJTypes::HeadingMode Default<HJTypes::HeadingMode>()
     {
         return HJTypes::HeadingMode::Error;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::HeadingMode>()
+    inline constexpr uint32_t Width<HJTypes::HeadingMode>()
     {
         return HJTypes::HeadingModeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::HeadingMode value )
+    inline constexpr bool IsValid( HJTypes::HeadingMode value )
     {
         switch ( value )
         {
@@ -19246,18 +19246,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::VesselAxis Default<HJTypes::VesselAxis>()
+    inline constexpr HJTypes::VesselAxis Default<HJTypes::VesselAxis>()
     {
         return HJTypes::VesselAxis::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::VesselAxis>()
+    inline constexpr uint32_t Width<HJTypes::VesselAxis>()
     {
         return HJTypes::VesselAxisWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::VesselAxis value )
+    inline constexpr bool IsValid( HJTypes::VesselAxis value )
     {
         switch ( value )
         {
@@ -19275,19 +19275,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::ThreeAxisInput Default<HJTypes::ThreeAxisInput>()
+    inline constexpr HJTypes::ThreeAxisInput Default<HJTypes::ThreeAxisInput>()
     {
         return HJTypes::ThreeAxisInput{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<HJTypes::ThreeAxisInput>()
+    inline constexpr uint32_t Width<HJTypes::ThreeAxisInput>()
     {
         return HJTypes::ThreeAxisInputWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::ThreeAxisInput value )
+    inline constexpr bool IsValid( HJTypes::ThreeAxisInput value )
     {
         switch ( value )
         {
@@ -19302,18 +19302,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::SignalType Default<HJTypes::SignalType>()
+    inline constexpr HJTypes::SignalType Default<HJTypes::SignalType>()
     {
         return HJTypes::SignalType::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::SignalType>()
+    inline constexpr uint32_t Width<HJTypes::SignalType>()
     {
         return HJTypes::SignalTypeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::SignalType value )
+    inline constexpr bool IsValid( HJTypes::SignalType value )
     {
         switch ( value )
         {
@@ -19336,18 +19336,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::IlluminationStep Default<HJTypes::IlluminationStep>()
+    inline constexpr HJTypes::IlluminationStep Default<HJTypes::IlluminationStep>()
     {
         return HJTypes::IlluminationStep::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::IlluminationStep>()
+    inline constexpr uint32_t Width<HJTypes::IlluminationStep>()
     {
         return HJTypes::IlluminationStepWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::IlluminationStep value )
+    inline constexpr bool IsValid( HJTypes::IlluminationStep value )
     {
         switch ( value )
         {
@@ -19367,18 +19367,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::DuplexMode Default<HJTypes::DuplexMode>()
+    inline constexpr HJTypes::DuplexMode Default<HJTypes::DuplexMode>()
     {
         return HJTypes::DuplexMode::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::DuplexMode>()
+    inline constexpr uint32_t Width<HJTypes::DuplexMode>()
     {
         return HJTypes::DuplexModeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::DuplexMode value )
+    inline constexpr bool IsValid( HJTypes::DuplexMode value )
     {
         switch ( value )
         {
@@ -19393,18 +19393,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::EthernetSpeed Default<HJTypes::EthernetSpeed>()
+    inline constexpr HJTypes::EthernetSpeed Default<HJTypes::EthernetSpeed>()
     {
         return HJTypes::EthernetSpeed::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::EthernetSpeed>()
+    inline constexpr uint32_t Width<HJTypes::EthernetSpeed>()
     {
         return HJTypes::EthernetSpeedWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::EthernetSpeed value )
+    inline constexpr bool IsValid( HJTypes::EthernetSpeed value )
     {
         switch ( value )
         {
@@ -19419,18 +19419,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::GearboxFeedbackSource Default<HJTypes::GearboxFeedbackSource>()
+    inline constexpr HJTypes::GearboxFeedbackSource Default<HJTypes::GearboxFeedbackSource>()
     {
         return HJTypes::GearboxFeedbackSource::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::GearboxFeedbackSource>()
+    inline constexpr uint32_t Width<HJTypes::GearboxFeedbackSource>()
     {
         return HJTypes::GearboxFeedbackSourceWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::GearboxFeedbackSource value )
+    inline constexpr bool IsValid( HJTypes::GearboxFeedbackSource value )
     {
         switch ( value )
         {
@@ -19446,18 +19446,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::GenericStatus Default<HJTypes::GenericStatus>()
+    inline constexpr HJTypes::GenericStatus Default<HJTypes::GenericStatus>()
     {
         return HJTypes::GenericStatus::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::GenericStatus>()
+    inline constexpr uint32_t Width<HJTypes::GenericStatus>()
     {
         return HJTypes::GenericStatusWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::GenericStatus value )
+    inline constexpr bool IsValid( HJTypes::GenericStatus value )
     {
         switch ( value )
         {
@@ -19476,18 +19476,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::OperationalStatus Default<HJTypes::OperationalStatus>()
+    inline constexpr HJTypes::OperationalStatus Default<HJTypes::OperationalStatus>()
     {
         return HJTypes::OperationalStatus::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::OperationalStatus>()
+    inline constexpr uint32_t Width<HJTypes::OperationalStatus>()
     {
         return HJTypes::OperationalStatusWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::OperationalStatus value )
+    inline constexpr bool IsValid( HJTypes::OperationalStatus value )
     {
         switch ( value )
         {
@@ -19504,18 +19504,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::ElectricMachineMode Default<HJTypes::ElectricMachineMode>()
+    inline constexpr HJTypes::ElectricMachineMode Default<HJTypes::ElectricMachineMode>()
     {
         return HJTypes::ElectricMachineMode::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::ElectricMachineMode>()
+    inline constexpr uint32_t Width<HJTypes::ElectricMachineMode>()
     {
         return HJTypes::ElectricMachineModeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::ElectricMachineMode value )
+    inline constexpr bool IsValid( HJTypes::ElectricMachineMode value )
     {
         switch ( value )
         {
@@ -19533,18 +19533,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::VesselPropulsionType Default<HJTypes::VesselPropulsionType>()
+    inline constexpr HJTypes::VesselPropulsionType Default<HJTypes::VesselPropulsionType>()
     {
         return HJTypes::VesselPropulsionType::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::VesselPropulsionType>()
+    inline constexpr uint32_t Width<HJTypes::VesselPropulsionType>()
     {
         return HJTypes::VesselPropulsionTypeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::VesselPropulsionType value )
+    inline constexpr bool IsValid( HJTypes::VesselPropulsionType value )
     {
         switch ( value )
         {
@@ -19561,18 +19561,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::ElectricalSystemInterfaceType Default<HJTypes::ElectricalSystemInterfaceType>()
+    inline constexpr HJTypes::ElectricalSystemInterfaceType Default<HJTypes::ElectricalSystemInterfaceType>()
     {
         return HJTypes::ElectricalSystemInterfaceType::Error;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::ElectricalSystemInterfaceType>()
+    inline constexpr uint32_t Width<HJTypes::ElectricalSystemInterfaceType>()
     {
         return HJTypes::ElectricalSystemInterfaceTypeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::ElectricalSystemInterfaceType value )
+    inline constexpr bool IsValid( HJTypes::ElectricalSystemInterfaceType value )
     {
         switch ( value )
         {
@@ -19589,18 +19589,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::EnergyStorageSystemInterfaceType Default<HJTypes::EnergyStorageSystemInterfaceType>()
+    inline constexpr HJTypes::EnergyStorageSystemInterfaceType Default<HJTypes::EnergyStorageSystemInterfaceType>()
     {
         return HJTypes::EnergyStorageSystemInterfaceType::Error;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::EnergyStorageSystemInterfaceType>()
+    inline constexpr uint32_t Width<HJTypes::EnergyStorageSystemInterfaceType>()
     {
         return HJTypes::EnergyStorageSystemInterfaceTypeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::EnergyStorageSystemInterfaceType value )
+    inline constexpr bool IsValid( HJTypes::EnergyStorageSystemInterfaceType value )
     {
         switch ( value )
         {
@@ -19615,18 +19615,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::ElectricalSystemModelType Default<HJTypes::ElectricalSystemModelType>()
+    inline constexpr HJTypes::ElectricalSystemModelType Default<HJTypes::ElectricalSystemModelType>()
     {
         return HJTypes::ElectricalSystemModelType::NotFitted;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::ElectricalSystemModelType>()
+    inline constexpr uint32_t Width<HJTypes::ElectricalSystemModelType>()
     {
         return HJTypes::ElectricalSystemModelTypeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::ElectricalSystemModelType value )
+    inline constexpr bool IsValid( HJTypes::ElectricalSystemModelType value )
     {
         switch ( value )
         {
@@ -19641,18 +19641,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::ChargeControllerInterfaceType Default<HJTypes::ChargeControllerInterfaceType>()
+    inline constexpr HJTypes::ChargeControllerInterfaceType Default<HJTypes::ChargeControllerInterfaceType>()
     {
         return HJTypes::ChargeControllerInterfaceType::Error;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::ChargeControllerInterfaceType>()
+    inline constexpr uint32_t Width<HJTypes::ChargeControllerInterfaceType>()
     {
         return HJTypes::ChargeControllerInterfaceTypeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::ChargeControllerInterfaceType value )
+    inline constexpr bool IsValid( HJTypes::ChargeControllerInterfaceType value )
     {
         switch ( value )
         {
@@ -19666,18 +19666,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::ElectricalSystemFunction Default<HJTypes::ElectricalSystemFunction>()
+    inline constexpr HJTypes::ElectricalSystemFunction Default<HJTypes::ElectricalSystemFunction>()
     {
         return HJTypes::ElectricalSystemFunction::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::ElectricalSystemFunction>()
+    inline constexpr uint32_t Width<HJTypes::ElectricalSystemFunction>()
     {
         return HJTypes::ElectricalSystemFunctionWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::ElectricalSystemFunction value )
+    inline constexpr bool IsValid( HJTypes::ElectricalSystemFunction value )
     {
         switch ( value )
         {
@@ -19695,18 +19695,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::ElectricalSystemComponent Default<HJTypes::ElectricalSystemComponent>()
+    inline constexpr HJTypes::ElectricalSystemComponent Default<HJTypes::ElectricalSystemComponent>()
     {
         return HJTypes::ElectricalSystemComponent::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::ElectricalSystemComponent>()
+    inline constexpr uint32_t Width<HJTypes::ElectricalSystemComponent>()
     {
         return HJTypes::ElectricalSystemComponentWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::ElectricalSystemComponent value )
+    inline constexpr bool IsValid( HJTypes::ElectricalSystemComponent value )
     {
         switch ( value )
         {
@@ -19739,18 +19739,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::BatteryConnectionMode Default<HJTypes::BatteryConnectionMode>()
+    inline constexpr HJTypes::BatteryConnectionMode Default<HJTypes::BatteryConnectionMode>()
     {
         return HJTypes::BatteryConnectionMode::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::BatteryConnectionMode>()
+    inline constexpr uint32_t Width<HJTypes::BatteryConnectionMode>()
     {
         return HJTypes::BatteryConnectionModeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::BatteryConnectionMode value )
+    inline constexpr bool IsValid( HJTypes::BatteryConnectionMode value )
     {
         switch ( value )
         {
@@ -19766,18 +19766,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::ParameterInstance Default<HJTypes::ParameterInstance>()
+    inline constexpr HJTypes::ParameterInstance Default<HJTypes::ParameterInstance>()
     {
         return HJTypes::ParameterInstance::None;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::ParameterInstance>()
+    inline constexpr uint32_t Width<HJTypes::ParameterInstance>()
     {
         return HJTypes::ParameterInstanceWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::ParameterInstance value )
+    inline constexpr bool IsValid( HJTypes::ParameterInstance value )
     {
         switch ( value )
         {
@@ -19806,18 +19806,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::ElectricalSystemScope Default<HJTypes::ElectricalSystemScope>()
+    inline constexpr HJTypes::ElectricalSystemScope Default<HJTypes::ElectricalSystemScope>()
     {
         return HJTypes::ElectricalSystemScope::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::ElectricalSystemScope>()
+    inline constexpr uint32_t Width<HJTypes::ElectricalSystemScope>()
     {
         return HJTypes::ElectricalSystemScopeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::ElectricalSystemScope value )
+    inline constexpr bool IsValid( HJTypes::ElectricalSystemScope value )
     {
         switch ( value )
         {
@@ -19840,18 +19840,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::EnergyStorageSystemStatus Default<HJTypes::EnergyStorageSystemStatus>()
+    inline constexpr HJTypes::EnergyStorageSystemStatus Default<HJTypes::EnergyStorageSystemStatus>()
     {
         return HJTypes::EnergyStorageSystemStatus::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::EnergyStorageSystemStatus>()
+    inline constexpr uint32_t Width<HJTypes::EnergyStorageSystemStatus>()
     {
         return HJTypes::EnergyStorageSystemStatusWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::EnergyStorageSystemStatus value )
+    inline constexpr bool IsValid( HJTypes::EnergyStorageSystemStatus value )
     {
         switch ( value )
         {
@@ -19868,18 +19868,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::ElectricMachineCoupling Default<HJTypes::ElectricMachineCoupling>()
+    inline constexpr HJTypes::ElectricMachineCoupling Default<HJTypes::ElectricMachineCoupling>()
     {
         return HJTypes::ElectricMachineCoupling::NotFitted;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::ElectricMachineCoupling>()
+    inline constexpr uint32_t Width<HJTypes::ElectricMachineCoupling>()
     {
         return HJTypes::ElectricMachineCouplingWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::ElectricMachineCoupling value )
+    inline constexpr bool IsValid( HJTypes::ElectricMachineCoupling value )
     {
         switch ( value )
         {
@@ -19895,18 +19895,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::ShoreChargingInletStatusFlagID Default<HJTypes::ShoreChargingInletStatusFlagID>()
+    inline constexpr HJTypes::ShoreChargingInletStatusFlagID Default<HJTypes::ShoreChargingInletStatusFlagID>()
     {
         return HJTypes::ShoreChargingInletStatusFlagID::CommsFault;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::ShoreChargingInletStatusFlagID>()
+    inline constexpr uint32_t Width<HJTypes::ShoreChargingInletStatusFlagID>()
     {
         return HJTypes::ShoreChargingInletStatusFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::ShoreChargingInletStatusFlagID value )
+    inline constexpr bool IsValid( HJTypes::ShoreChargingInletStatusFlagID value )
     {
         switch ( value )
         {
@@ -19927,18 +19927,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::ShoreChargingChargeState Default<HJTypes::ShoreChargingChargeState>()
+    inline constexpr HJTypes::ShoreChargingChargeState Default<HJTypes::ShoreChargingChargeState>()
     {
         return HJTypes::ShoreChargingChargeState::NotFitted;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::ShoreChargingChargeState>()
+    inline constexpr uint32_t Width<HJTypes::ShoreChargingChargeState>()
     {
         return HJTypes::ShoreChargingChargeStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::ShoreChargingChargeState value )
+    inline constexpr bool IsValid( HJTypes::ShoreChargingChargeState value )
     {
         switch ( value )
         {
@@ -19963,18 +19963,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::MonitoredStatus Default<HJTypes::MonitoredStatus>()
+    inline constexpr HJTypes::MonitoredStatus Default<HJTypes::MonitoredStatus>()
     {
         return HJTypes::MonitoredStatus::OK;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::MonitoredStatus>()
+    inline constexpr uint32_t Width<HJTypes::MonitoredStatus>()
     {
         return HJTypes::MonitoredStatusWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::MonitoredStatus value )
+    inline constexpr bool IsValid( HJTypes::MonitoredStatus value )
     {
         switch ( value )
         {
@@ -19989,18 +19989,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::BatteryChargeLevel Default<HJTypes::BatteryChargeLevel>()
+    inline constexpr HJTypes::BatteryChargeLevel Default<HJTypes::BatteryChargeLevel>()
     {
         return HJTypes::BatteryChargeLevel::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::BatteryChargeLevel>()
+    inline constexpr uint32_t Width<HJTypes::BatteryChargeLevel>()
     {
         return HJTypes::BatteryChargeLevelWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::BatteryChargeLevel value )
+    inline constexpr bool IsValid( HJTypes::BatteryChargeLevel value )
     {
         switch ( value )
         {
@@ -20017,18 +20017,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::BowThrusterState Default<HJTypes::BowThrusterState>()
+    inline constexpr HJTypes::BowThrusterState Default<HJTypes::BowThrusterState>()
     {
         return HJTypes::BowThrusterState::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::BowThrusterState>()
+    inline constexpr uint32_t Width<HJTypes::BowThrusterState>()
     {
         return HJTypes::BowThrusterStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::BowThrusterState value )
+    inline constexpr bool IsValid( HJTypes::BowThrusterState value )
     {
         switch ( value )
         {
@@ -20047,18 +20047,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::JETfighterState Default<HJTypes::JETfighterState>()
+    inline constexpr HJTypes::JETfighterState Default<HJTypes::JETfighterState>()
     {
         return HJTypes::JETfighterState::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::JETfighterState>()
+    inline constexpr uint32_t Width<HJTypes::JETfighterState>()
     {
         return HJTypes::JETfighterStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::JETfighterState value )
+    inline constexpr bool IsValid( HJTypes::JETfighterState value )
     {
         switch ( value )
         {
@@ -20077,18 +20077,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::JETfighterRequestDeniedReason Default<HJTypes::JETfighterRequestDeniedReason>()
+    inline constexpr HJTypes::JETfighterRequestDeniedReason Default<HJTypes::JETfighterRequestDeniedReason>()
     {
         return HJTypes::JETfighterRequestDeniedReason::None;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::JETfighterRequestDeniedReason>()
+    inline constexpr uint32_t Width<HJTypes::JETfighterRequestDeniedReason>()
     {
         return HJTypes::JETfighterRequestDeniedReasonWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::JETfighterRequestDeniedReason value )
+    inline constexpr bool IsValid( HJTypes::JETfighterRequestDeniedReason value )
     {
         switch ( value )
         {
@@ -20106,18 +20106,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::DirectPropulsionControlPriority Default<HJTypes::DirectPropulsionControlPriority>()
+    inline constexpr HJTypes::DirectPropulsionControlPriority Default<HJTypes::DirectPropulsionControlPriority>()
     {
         return HJTypes::DirectPropulsionControlPriority::None;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::DirectPropulsionControlPriority>()
+    inline constexpr uint32_t Width<HJTypes::DirectPropulsionControlPriority>()
     {
         return HJTypes::DirectPropulsionControlPriorityWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::DirectPropulsionControlPriority value )
+    inline constexpr bool IsValid( HJTypes::DirectPropulsionControlPriority value )
     {
         switch ( value )
         {
@@ -20133,18 +20133,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::TriggeringType Default<HJTypes::TriggeringType>()
+    inline constexpr HJTypes::TriggeringType Default<HJTypes::TriggeringType>()
     {
         return HJTypes::TriggeringType::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::TriggeringType>()
+    inline constexpr uint32_t Width<HJTypes::TriggeringType>()
     {
         return HJTypes::TriggeringTypeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::TriggeringType value )
+    inline constexpr bool IsValid( HJTypes::TriggeringType value )
     {
         switch ( value )
         {
@@ -20158,18 +20158,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::ShaftBrakeConfiguration Default<HJTypes::ShaftBrakeConfiguration>()
+    inline constexpr HJTypes::ShaftBrakeConfiguration Default<HJTypes::ShaftBrakeConfiguration>()
     {
         return HJTypes::ShaftBrakeConfiguration::NotFitted;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::ShaftBrakeConfiguration>()
+    inline constexpr uint32_t Width<HJTypes::ShaftBrakeConfiguration>()
     {
         return HJTypes::ShaftBrakeConfigurationWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::ShaftBrakeConfiguration value )
+    inline constexpr bool IsValid( HJTypes::ShaftBrakeConfiguration value )
     {
         switch ( value )
         {
@@ -20185,18 +20185,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::ShaftBrakeStatus Default<HJTypes::ShaftBrakeStatus>()
+    inline constexpr HJTypes::ShaftBrakeStatus Default<HJTypes::ShaftBrakeStatus>()
     {
         return HJTypes::ShaftBrakeStatus::NotFitted;
     }
     template<>
-    constexpr inline uint32_t Width<HJTypes::ShaftBrakeStatus>()
+    inline constexpr uint32_t Width<HJTypes::ShaftBrakeStatus>()
     {
         return HJTypes::ShaftBrakeStatusWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::ShaftBrakeStatus value )
+    inline constexpr bool IsValid( HJTypes::ShaftBrakeStatus value )
     {
         switch ( value )
         {
@@ -20214,19 +20214,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline HJTypes::PreChargingState Default<HJTypes::PreChargingState>()
+    inline constexpr HJTypes::PreChargingState Default<HJTypes::PreChargingState>()
     {
         return HJTypes::PreChargingState{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<HJTypes::PreChargingState>()
+    inline constexpr uint32_t Width<HJTypes::PreChargingState>()
     {
         return HJTypes::PreChargingStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( HJTypes::PreChargingState value )
+    inline constexpr bool IsValid( HJTypes::PreChargingState value )
     {
         switch ( value )
         {

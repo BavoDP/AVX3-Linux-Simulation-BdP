@@ -1604,19 +1604,19 @@ namespace HamJet::Types
 {
     // Enums cannot have a default constructor (although they may be zero-initialised) so Default<T>() must be used to provide a proper default
     template <>
-    constexpr inline CorvusESSTypes::Faults1FlagID Default<CorvusESSTypes::Faults1FlagID>()
+    inline constexpr CorvusESSTypes::Faults1FlagID Default<CorvusESSTypes::Faults1FlagID>()
     {
         return CorvusESSTypes::Faults1FlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<CorvusESSTypes::Faults1FlagID>()
+    inline constexpr uint32_t Width<CorvusESSTypes::Faults1FlagID>()
     {
         return CorvusESSTypes::Faults1FlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( CorvusESSTypes::Faults1FlagID value )
+    inline constexpr bool IsValid( CorvusESSTypes::Faults1FlagID value )
     {
         switch ( value )
         {
@@ -1644,19 +1644,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline CorvusESSTypes::Faults2FlagID Default<CorvusESSTypes::Faults2FlagID>()
+    inline constexpr CorvusESSTypes::Faults2FlagID Default<CorvusESSTypes::Faults2FlagID>()
     {
         return CorvusESSTypes::Faults2FlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<CorvusESSTypes::Faults2FlagID>()
+    inline constexpr uint32_t Width<CorvusESSTypes::Faults2FlagID>()
     {
         return CorvusESSTypes::Faults2FlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( CorvusESSTypes::Faults2FlagID value )
+    inline constexpr bool IsValid( CorvusESSTypes::Faults2FlagID value )
     {
         switch ( value )
         {
@@ -1684,19 +1684,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline CorvusESSTypes::Faults3FlagID Default<CorvusESSTypes::Faults3FlagID>()
+    inline constexpr CorvusESSTypes::Faults3FlagID Default<CorvusESSTypes::Faults3FlagID>()
     {
         return CorvusESSTypes::Faults3FlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<CorvusESSTypes::Faults3FlagID>()
+    inline constexpr uint32_t Width<CorvusESSTypes::Faults3FlagID>()
     {
         return CorvusESSTypes::Faults3FlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( CorvusESSTypes::Faults3FlagID value )
+    inline constexpr bool IsValid( CorvusESSTypes::Faults3FlagID value )
     {
         switch ( value )
         {
@@ -1712,19 +1712,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline CorvusESSTypes::StringStatus Default<CorvusESSTypes::StringStatus>()
+    inline constexpr CorvusESSTypes::StringStatus Default<CorvusESSTypes::StringStatus>()
     {
         return CorvusESSTypes::StringStatus{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<CorvusESSTypes::StringStatus>()
+    inline constexpr uint32_t Width<CorvusESSTypes::StringStatus>()
     {
         return CorvusESSTypes::StringStatusWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( CorvusESSTypes::StringStatus value )
+    inline constexpr bool IsValid( CorvusESSTypes::StringStatus value )
     {
         switch ( value )
         {
@@ -1738,19 +1738,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline CorvusESSTypes::Gen4FaultsFlagID Default<CorvusESSTypes::Gen4FaultsFlagID>()
+    inline constexpr CorvusESSTypes::Gen4FaultsFlagID Default<CorvusESSTypes::Gen4FaultsFlagID>()
     {
         return CorvusESSTypes::Gen4FaultsFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<CorvusESSTypes::Gen4FaultsFlagID>()
+    inline constexpr uint32_t Width<CorvusESSTypes::Gen4FaultsFlagID>()
     {
         return CorvusESSTypes::Gen4FaultsFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( CorvusESSTypes::Gen4FaultsFlagID value )
+    inline constexpr bool IsValid( CorvusESSTypes::Gen4FaultsFlagID value )
     {
         switch ( value )
         {
@@ -1771,19 +1771,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline CorvusESSTypes::Gen4StringFaultsFlagID Default<CorvusESSTypes::Gen4StringFaultsFlagID>()
+    inline constexpr CorvusESSTypes::Gen4StringFaultsFlagID Default<CorvusESSTypes::Gen4StringFaultsFlagID>()
     {
         return CorvusESSTypes::Gen4StringFaultsFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<CorvusESSTypes::Gen4StringFaultsFlagID>()
+    inline constexpr uint32_t Width<CorvusESSTypes::Gen4StringFaultsFlagID>()
     {
         return CorvusESSTypes::Gen4StringFaultsFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( CorvusESSTypes::Gen4StringFaultsFlagID value )
+    inline constexpr bool IsValid( CorvusESSTypes::Gen4StringFaultsFlagID value )
     {
         switch ( value )
         {
@@ -1805,19 +1805,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline CorvusESSTypes::Gen4WarningsFlagID Default<CorvusESSTypes::Gen4WarningsFlagID>()
+    inline constexpr CorvusESSTypes::Gen4WarningsFlagID Default<CorvusESSTypes::Gen4WarningsFlagID>()
     {
         return CorvusESSTypes::Gen4WarningsFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<CorvusESSTypes::Gen4WarningsFlagID>()
+    inline constexpr uint32_t Width<CorvusESSTypes::Gen4WarningsFlagID>()
     {
         return CorvusESSTypes::Gen4WarningsFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( CorvusESSTypes::Gen4WarningsFlagID value )
+    inline constexpr bool IsValid( CorvusESSTypes::Gen4WarningsFlagID value )
     {
         switch ( value )
         {
@@ -1834,19 +1834,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline CorvusESSTypes::Gen4StringWarningsFlagID Default<CorvusESSTypes::Gen4StringWarningsFlagID>()
+    inline constexpr CorvusESSTypes::Gen4StringWarningsFlagID Default<CorvusESSTypes::Gen4StringWarningsFlagID>()
     {
         return CorvusESSTypes::Gen4StringWarningsFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<CorvusESSTypes::Gen4StringWarningsFlagID>()
+    inline constexpr uint32_t Width<CorvusESSTypes::Gen4StringWarningsFlagID>()
     {
         return CorvusESSTypes::Gen4StringWarningsFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( CorvusESSTypes::Gen4StringWarningsFlagID value )
+    inline constexpr bool IsValid( CorvusESSTypes::Gen4StringWarningsFlagID value )
     {
         switch ( value )
         {
@@ -1864,19 +1864,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline CorvusESSTypes::StringRedundancyStatusFlagID Default<CorvusESSTypes::StringRedundancyStatusFlagID>()
+    inline constexpr CorvusESSTypes::StringRedundancyStatusFlagID Default<CorvusESSTypes::StringRedundancyStatusFlagID>()
     {
         return CorvusESSTypes::StringRedundancyStatusFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<CorvusESSTypes::StringRedundancyStatusFlagID>()
+    inline constexpr uint32_t Width<CorvusESSTypes::StringRedundancyStatusFlagID>()
     {
         return CorvusESSTypes::StringRedundancyStatusFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( CorvusESSTypes::StringRedundancyStatusFlagID value )
+    inline constexpr bool IsValid( CorvusESSTypes::StringRedundancyStatusFlagID value )
     {
         switch ( value )
         {
@@ -1889,19 +1889,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline CorvusESSTypes::Gen4StringStatusFlagID Default<CorvusESSTypes::Gen4StringStatusFlagID>()
+    inline constexpr CorvusESSTypes::Gen4StringStatusFlagID Default<CorvusESSTypes::Gen4StringStatusFlagID>()
     {
         return CorvusESSTypes::Gen4StringStatusFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<CorvusESSTypes::Gen4StringStatusFlagID>()
+    inline constexpr uint32_t Width<CorvusESSTypes::Gen4StringStatusFlagID>()
     {
         return CorvusESSTypes::Gen4StringStatusFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( CorvusESSTypes::Gen4StringStatusFlagID value )
+    inline constexpr bool IsValid( CorvusESSTypes::Gen4StringStatusFlagID value )
     {
         switch ( value )
         {
@@ -1920,19 +1920,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline CorvusESSTypes::StringPreChargeStatusFlagID Default<CorvusESSTypes::StringPreChargeStatusFlagID>()
+    inline constexpr CorvusESSTypes::StringPreChargeStatusFlagID Default<CorvusESSTypes::StringPreChargeStatusFlagID>()
     {
         return CorvusESSTypes::StringPreChargeStatusFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<CorvusESSTypes::StringPreChargeStatusFlagID>()
+    inline constexpr uint32_t Width<CorvusESSTypes::StringPreChargeStatusFlagID>()
     {
         return CorvusESSTypes::StringPreChargeStatusFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( CorvusESSTypes::StringPreChargeStatusFlagID value )
+    inline constexpr bool IsValid( CorvusESSTypes::StringPreChargeStatusFlagID value )
     {
         switch ( value )
         {
@@ -1951,19 +1951,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline CorvusESSTypes::PackControllerStatusFlagID Default<CorvusESSTypes::PackControllerStatusFlagID>()
+    inline constexpr CorvusESSTypes::PackControllerStatusFlagID Default<CorvusESSTypes::PackControllerStatusFlagID>()
     {
         return CorvusESSTypes::PackControllerStatusFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<CorvusESSTypes::PackControllerStatusFlagID>()
+    inline constexpr uint32_t Width<CorvusESSTypes::PackControllerStatusFlagID>()
     {
         return CorvusESSTypes::PackControllerStatusFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( CorvusESSTypes::PackControllerStatusFlagID value )
+    inline constexpr bool IsValid( CorvusESSTypes::PackControllerStatusFlagID value )
     {
         switch ( value )
         {
@@ -1976,19 +1976,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline CorvusESSTypes::StackAlarmStatusFlagID Default<CorvusESSTypes::StackAlarmStatusFlagID>()
+    inline constexpr CorvusESSTypes::StackAlarmStatusFlagID Default<CorvusESSTypes::StackAlarmStatusFlagID>()
     {
         return CorvusESSTypes::StackAlarmStatusFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<CorvusESSTypes::StackAlarmStatusFlagID>()
+    inline constexpr uint32_t Width<CorvusESSTypes::StackAlarmStatusFlagID>()
     {
         return CorvusESSTypes::StackAlarmStatusFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( CorvusESSTypes::StackAlarmStatusFlagID value )
+    inline constexpr bool IsValid( CorvusESSTypes::StackAlarmStatusFlagID value )
     {
         switch ( value )
         {
@@ -2004,18 +2004,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline CorvusESSTypes::ModbusInterfaceVersion Default<CorvusESSTypes::ModbusInterfaceVersion>()
+    inline constexpr CorvusESSTypes::ModbusInterfaceVersion Default<CorvusESSTypes::ModbusInterfaceVersion>()
     {
         return CorvusESSTypes::ModbusInterfaceVersion::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<CorvusESSTypes::ModbusInterfaceVersion>()
+    inline constexpr uint32_t Width<CorvusESSTypes::ModbusInterfaceVersion>()
     {
         return CorvusESSTypes::ModbusInterfaceVersionWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( CorvusESSTypes::ModbusInterfaceVersion value )
+    inline constexpr bool IsValid( CorvusESSTypes::ModbusInterfaceVersion value )
     {
         switch ( value )
         {
@@ -2030,19 +2030,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline CorvusESSTypes::BatterySystemControllerSubSections Default<CorvusESSTypes::BatterySystemControllerSubSections>()
+    inline constexpr CorvusESSTypes::BatterySystemControllerSubSections Default<CorvusESSTypes::BatterySystemControllerSubSections>()
     {
         return CorvusESSTypes::BatterySystemControllerSubSections{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<CorvusESSTypes::BatterySystemControllerSubSections>()
+    inline constexpr uint32_t Width<CorvusESSTypes::BatterySystemControllerSubSections>()
     {
         return CorvusESSTypes::BatterySystemControllerSubSectionsWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( CorvusESSTypes::BatterySystemControllerSubSections value )
+    inline constexpr bool IsValid( CorvusESSTypes::BatterySystemControllerSubSections value )
     {
         switch ( value )
         {
@@ -2056,19 +2056,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline CorvusESSTypes::BatteryStringSubSections Default<CorvusESSTypes::BatteryStringSubSections>()
+    inline constexpr CorvusESSTypes::BatteryStringSubSections Default<CorvusESSTypes::BatteryStringSubSections>()
     {
         return CorvusESSTypes::BatteryStringSubSections{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<CorvusESSTypes::BatteryStringSubSections>()
+    inline constexpr uint32_t Width<CorvusESSTypes::BatteryStringSubSections>()
     {
         return CorvusESSTypes::BatteryStringSubSectionsWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( CorvusESSTypes::BatteryStringSubSections value )
+    inline constexpr bool IsValid( CorvusESSTypes::BatteryStringSubSections value )
     {
         switch ( value )
         {
@@ -2082,19 +2082,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline CorvusESSTypes::BatteryStackSubSections Default<CorvusESSTypes::BatteryStackSubSections>()
+    inline constexpr CorvusESSTypes::BatteryStackSubSections Default<CorvusESSTypes::BatteryStackSubSections>()
     {
         return CorvusESSTypes::BatteryStackSubSections{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<CorvusESSTypes::BatteryStackSubSections>()
+    inline constexpr uint32_t Width<CorvusESSTypes::BatteryStackSubSections>()
     {
         return CorvusESSTypes::BatteryStackSubSectionsWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( CorvusESSTypes::BatteryStackSubSections value )
+    inline constexpr bool IsValid( CorvusESSTypes::BatteryStackSubSections value )
     {
         switch ( value )
         {

@@ -3380,18 +3380,18 @@ namespace HamJet::Types
 {
     // Enums cannot have a default constructor (although they may be zero-initialised) so Default<T>() must be used to provide a proper default
     template <>
-    constexpr inline NMEA2000Types::GenericStatusPair Default<NMEA2000Types::GenericStatusPair>()
+    inline constexpr NMEA2000Types::GenericStatusPair Default<NMEA2000Types::GenericStatusPair>()
     {
         return NMEA2000Types::GenericStatusPair::Error;
     }
     template<>
-    constexpr inline uint32_t Width<NMEA2000Types::GenericStatusPair>()
+    inline constexpr uint32_t Width<NMEA2000Types::GenericStatusPair>()
     {
         return NMEA2000Types::GenericStatusPairWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( NMEA2000Types::GenericStatusPair value )
+    inline constexpr bool IsValid( NMEA2000Types::GenericStatusPair value )
     {
         switch ( value )
         {
@@ -3407,18 +3407,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline NMEA2000Types::ModeData Default<NMEA2000Types::ModeData>()
+    inline constexpr NMEA2000Types::ModeData Default<NMEA2000Types::ModeData>()
     {
         return NMEA2000Types::ModeData::Error;
     }
     template<>
-    constexpr inline uint32_t Width<NMEA2000Types::ModeData>()
+    inline constexpr uint32_t Width<NMEA2000Types::ModeData>()
     {
         return NMEA2000Types::ModeDataWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( NMEA2000Types::ModeData value )
+    inline constexpr bool IsValid( NMEA2000Types::ModeData value )
     {
         switch ( value )
         {
@@ -3437,18 +3437,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline NMEA2000Types::ErrorCodesAcknowledgement Default<NMEA2000Types::ErrorCodesAcknowledgement>()
+    inline constexpr NMEA2000Types::ErrorCodesAcknowledgement Default<NMEA2000Types::ErrorCodesAcknowledgement>()
     {
         return NMEA2000Types::ErrorCodesAcknowledgement::HJErrorUnknown;
     }
     template<>
-    constexpr inline uint32_t Width<NMEA2000Types::ErrorCodesAcknowledgement>()
+    inline constexpr uint32_t Width<NMEA2000Types::ErrorCodesAcknowledgement>()
     {
         return NMEA2000Types::ErrorCodesAcknowledgementWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( NMEA2000Types::ErrorCodesAcknowledgement value )
+    inline constexpr bool IsValid( NMEA2000Types::ErrorCodesAcknowledgement value )
     {
         switch ( value )
         {
@@ -3468,18 +3468,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline NMEA2000Types::ModeGNSS Default<NMEA2000Types::ModeGNSS>()
+    inline constexpr NMEA2000Types::ModeGNSS Default<NMEA2000Types::ModeGNSS>()
     {
         return NMEA2000Types::ModeGNSS::Error;
     }
     template<>
-    constexpr inline uint32_t Width<NMEA2000Types::ModeGNSS>()
+    inline constexpr uint32_t Width<NMEA2000Types::ModeGNSS>()
     {
         return NMEA2000Types::ModeGNSSWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( NMEA2000Types::ModeGNSS value )
+    inline constexpr bool IsValid( NMEA2000Types::ModeGNSS value )
     {
         switch ( value )
         {
@@ -3499,18 +3499,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline NMEA2000Types::TimeSource Default<NMEA2000Types::TimeSource>()
+    inline constexpr NMEA2000Types::TimeSource Default<NMEA2000Types::TimeSource>()
     {
         return NMEA2000Types::TimeSource::Null;
     }
     template<>
-    constexpr inline uint32_t Width<NMEA2000Types::TimeSource>()
+    inline constexpr uint32_t Width<NMEA2000Types::TimeSource>()
     {
         return NMEA2000Types::TimeSourceWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( NMEA2000Types::TimeSource value )
+    inline constexpr bool IsValid( NMEA2000Types::TimeSource value )
     {
         switch ( value )
         {
@@ -3529,18 +3529,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline NMEA2000Types::QualityGNSS Default<NMEA2000Types::QualityGNSS>()
+    inline constexpr NMEA2000Types::QualityGNSS Default<NMEA2000Types::QualityGNSS>()
     {
         return NMEA2000Types::QualityGNSS::Error;
     }
     template<>
-    constexpr inline uint32_t Width<NMEA2000Types::QualityGNSS>()
+    inline constexpr uint32_t Width<NMEA2000Types::QualityGNSS>()
     {
         return NMEA2000Types::QualityGNSSWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( NMEA2000Types::QualityGNSS value )
+    inline constexpr bool IsValid( NMEA2000Types::QualityGNSS value )
     {
         switch ( value )
         {
@@ -3562,18 +3562,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline NMEA2000Types::DirectionReference Default<NMEA2000Types::DirectionReference>()
+    inline constexpr NMEA2000Types::DirectionReference Default<NMEA2000Types::DirectionReference>()
     {
         return NMEA2000Types::DirectionReference::Error;
     }
     template<>
-    constexpr inline uint32_t Width<NMEA2000Types::DirectionReference>()
+    inline constexpr uint32_t Width<NMEA2000Types::DirectionReference>()
     {
         return NMEA2000Types::DirectionReferenceWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( NMEA2000Types::DirectionReference value )
+    inline constexpr bool IsValid( NMEA2000Types::DirectionReference value )
     {
         switch ( value )
         {
@@ -3589,18 +3589,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline NMEA2000Types::CalculationType Default<NMEA2000Types::CalculationType>()
+    inline constexpr NMEA2000Types::CalculationType Default<NMEA2000Types::CalculationType>()
     {
         return NMEA2000Types::CalculationType::Error;
     }
     template<>
-    constexpr inline uint32_t Width<NMEA2000Types::CalculationType>()
+    inline constexpr uint32_t Width<NMEA2000Types::CalculationType>()
     {
         return NMEA2000Types::CalculationTypeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( NMEA2000Types::CalculationType value )
+    inline constexpr bool IsValid( NMEA2000Types::CalculationType value )
     {
         switch ( value )
         {
@@ -3616,18 +3616,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline NMEA2000Types::ErrorCodesTransmitIntervalAcknowledgement Default<NMEA2000Types::ErrorCodesTransmitIntervalAcknowledgement>()
+    inline constexpr NMEA2000Types::ErrorCodesTransmitIntervalAcknowledgement Default<NMEA2000Types::ErrorCodesTransmitIntervalAcknowledgement>()
     {
         return NMEA2000Types::ErrorCodesTransmitIntervalAcknowledgement::RequestOrCommandNotSupported;
     }
     template<>
-    constexpr inline uint32_t Width<NMEA2000Types::ErrorCodesTransmitIntervalAcknowledgement>()
+    inline constexpr uint32_t Width<NMEA2000Types::ErrorCodesTransmitIntervalAcknowledgement>()
     {
         return NMEA2000Types::ErrorCodesTransmitIntervalAcknowledgementWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( NMEA2000Types::ErrorCodesTransmitIntervalAcknowledgement value )
+    inline constexpr bool IsValid( NMEA2000Types::ErrorCodesTransmitIntervalAcknowledgement value )
     {
         switch ( value )
         {
@@ -3644,18 +3644,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline NMEA2000Types::ErrorCodesCommandAcknowledgement Default<NMEA2000Types::ErrorCodesCommandAcknowledgement>()
+    inline constexpr NMEA2000Types::ErrorCodesCommandAcknowledgement Default<NMEA2000Types::ErrorCodesCommandAcknowledgement>()
     {
         return NMEA2000Types::ErrorCodesCommandAcknowledgement::HJErrorUnknown;
     }
     template<>
-    constexpr inline uint32_t Width<NMEA2000Types::ErrorCodesCommandAcknowledgement>()
+    inline constexpr uint32_t Width<NMEA2000Types::ErrorCodesCommandAcknowledgement>()
     {
         return NMEA2000Types::ErrorCodesCommandAcknowledgementWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( NMEA2000Types::ErrorCodesCommandAcknowledgement value )
+    inline constexpr bool IsValid( NMEA2000Types::ErrorCodesCommandAcknowledgement value )
     {
         switch ( value )
         {
@@ -3675,19 +3675,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline NMEA2000Types::GroupFunction Default<NMEA2000Types::GroupFunction>()
+    inline constexpr NMEA2000Types::GroupFunction Default<NMEA2000Types::GroupFunction>()
     {
         return NMEA2000Types::GroupFunction{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<NMEA2000Types::GroupFunction>()
+    inline constexpr uint32_t Width<NMEA2000Types::GroupFunction>()
     {
         return NMEA2000Types::GroupFunctionWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( NMEA2000Types::GroupFunction value )
+    inline constexpr bool IsValid( NMEA2000Types::GroupFunction value )
     {
         switch ( value )
         {
@@ -3706,18 +3706,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline NMEA2000Types::PrioritySet Default<NMEA2000Types::PrioritySet>()
+    inline constexpr NMEA2000Types::PrioritySet Default<NMEA2000Types::PrioritySet>()
     {
         return NMEA2000Types::PrioritySet::DoNotChangePriority;
     }
     template<>
-    constexpr inline uint32_t Width<NMEA2000Types::PrioritySet>()
+    inline constexpr uint32_t Width<NMEA2000Types::PrioritySet>()
     {
         return NMEA2000Types::PrioritySetWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( NMEA2000Types::PrioritySet value )
+    inline constexpr bool IsValid( NMEA2000Types::PrioritySet value )
     {
         switch ( value )
         {
@@ -3731,19 +3731,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline NMEA2000Types::TypeOfSystem Default<NMEA2000Types::TypeOfSystem>()
+    inline constexpr NMEA2000Types::TypeOfSystem Default<NMEA2000Types::TypeOfSystem>()
     {
         return NMEA2000Types::TypeOfSystem{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<NMEA2000Types::TypeOfSystem>()
+    inline constexpr uint32_t Width<NMEA2000Types::TypeOfSystem>()
     {
         return NMEA2000Types::TypeOfSystemWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( NMEA2000Types::TypeOfSystem value )
+    inline constexpr bool IsValid( NMEA2000Types::TypeOfSystem value )
     {
         switch ( value )
         {
@@ -3760,19 +3760,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline NMEA2000Types::GNSSIntegrity Default<NMEA2000Types::GNSSIntegrity>()
+    inline constexpr NMEA2000Types::GNSSIntegrity Default<NMEA2000Types::GNSSIntegrity>()
     {
         return NMEA2000Types::GNSSIntegrity{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<NMEA2000Types::GNSSIntegrity>()
+    inline constexpr uint32_t Width<NMEA2000Types::GNSSIntegrity>()
     {
         return NMEA2000Types::GNSSIntegrityWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( NMEA2000Types::GNSSIntegrity value )
+    inline constexpr bool IsValid( NMEA2000Types::GNSSIntegrity value )
     {
         switch ( value )
         {
@@ -3788,18 +3788,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline NMEA2000Types::NMEACertificationLevel Default<NMEA2000Types::NMEACertificationLevel>()
+    inline constexpr NMEA2000Types::NMEACertificationLevel Default<NMEA2000Types::NMEACertificationLevel>()
     {
         return NMEA2000Types::NMEACertificationLevel::NotApplicable;
     }
     template<>
-    constexpr inline uint32_t Width<NMEA2000Types::NMEACertificationLevel>()
+    inline constexpr uint32_t Width<NMEA2000Types::NMEACertificationLevel>()
     {
         return NMEA2000Types::NMEACertificationLevelWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( NMEA2000Types::NMEACertificationLevel value )
+    inline constexpr bool IsValid( NMEA2000Types::NMEACertificationLevel value )
     {
         switch ( value )
         {
@@ -3814,18 +3814,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline NMEA2000Types::CANState Default<NMEA2000Types::CANState>()
+    inline constexpr NMEA2000Types::CANState Default<NMEA2000Types::CANState>()
     {
         return NMEA2000Types::CANState::NotAvailable;
     }
     template<>
-    constexpr inline uint32_t Width<NMEA2000Types::CANState>()
+    inline constexpr uint32_t Width<NMEA2000Types::CANState>()
     {
         return NMEA2000Types::CANStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( NMEA2000Types::CANState value )
+    inline constexpr bool IsValid( NMEA2000Types::CANState value )
     {
         switch ( value )
         {
@@ -3841,18 +3841,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline NMEA2000Types::DeviceStatus Default<NMEA2000Types::DeviceStatus>()
+    inline constexpr NMEA2000Types::DeviceStatus Default<NMEA2000Types::DeviceStatus>()
     {
         return NMEA2000Types::DeviceStatus::NotAvailable;
     }
     template<>
-    constexpr inline uint32_t Width<NMEA2000Types::DeviceStatus>()
+    inline constexpr uint32_t Width<NMEA2000Types::DeviceStatus>()
     {
         return NMEA2000Types::DeviceStatusWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( NMEA2000Types::DeviceStatus value )
+    inline constexpr bool IsValid( NMEA2000Types::DeviceStatus value )
     {
         switch ( value )
         {
@@ -3868,19 +3868,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline NMEA2000Types::TransmittedPGNGroupFunctionCode Default<NMEA2000Types::TransmittedPGNGroupFunctionCode>()
+    inline constexpr NMEA2000Types::TransmittedPGNGroupFunctionCode Default<NMEA2000Types::TransmittedPGNGroupFunctionCode>()
     {
         return NMEA2000Types::TransmittedPGNGroupFunctionCode{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<NMEA2000Types::TransmittedPGNGroupFunctionCode>()
+    inline constexpr uint32_t Width<NMEA2000Types::TransmittedPGNGroupFunctionCode>()
     {
         return NMEA2000Types::TransmittedPGNGroupFunctionCodeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( NMEA2000Types::TransmittedPGNGroupFunctionCode value )
+    inline constexpr bool IsValid( NMEA2000Types::TransmittedPGNGroupFunctionCode value )
     {
         switch ( value )
         {
@@ -3894,19 +3894,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline NMEA2000Types::EngineDiscreteWarningStatus1FlagID Default<NMEA2000Types::EngineDiscreteWarningStatus1FlagID>()
+    inline constexpr NMEA2000Types::EngineDiscreteWarningStatus1FlagID Default<NMEA2000Types::EngineDiscreteWarningStatus1FlagID>()
     {
         return NMEA2000Types::EngineDiscreteWarningStatus1FlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<NMEA2000Types::EngineDiscreteWarningStatus1FlagID>()
+    inline constexpr uint32_t Width<NMEA2000Types::EngineDiscreteWarningStatus1FlagID>()
     {
         return NMEA2000Types::EngineDiscreteWarningStatus1FlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( NMEA2000Types::EngineDiscreteWarningStatus1FlagID value )
+    inline constexpr bool IsValid( NMEA2000Types::EngineDiscreteWarningStatus1FlagID value )
     {
         switch ( value )
         {
@@ -3934,19 +3934,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline NMEA2000Types::EngineDiscreteWarningStatus2FlagID Default<NMEA2000Types::EngineDiscreteWarningStatus2FlagID>()
+    inline constexpr NMEA2000Types::EngineDiscreteWarningStatus2FlagID Default<NMEA2000Types::EngineDiscreteWarningStatus2FlagID>()
     {
         return NMEA2000Types::EngineDiscreteWarningStatus2FlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<NMEA2000Types::EngineDiscreteWarningStatus2FlagID>()
+    inline constexpr uint32_t Width<NMEA2000Types::EngineDiscreteWarningStatus2FlagID>()
     {
         return NMEA2000Types::EngineDiscreteWarningStatus2FlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( NMEA2000Types::EngineDiscreteWarningStatus2FlagID value )
+    inline constexpr bool IsValid( NMEA2000Types::EngineDiscreteWarningStatus2FlagID value )
     {
         switch ( value )
         {

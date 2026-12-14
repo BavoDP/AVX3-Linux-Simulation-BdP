@@ -88,19 +88,19 @@ namespace HamJet::Types
 {
     // Enums cannot have a default constructor (although they may be zero-initialised) so Default<T>() must be used to provide a proper default
     template <>
-    constexpr inline HamJet::Protocols::BaseProtocol::MessageFormat Default<HamJet::Protocols::BaseProtocol::MessageFormat>()
+    inline constexpr HamJet::Protocols::BaseProtocol::MessageFormat Default<HamJet::Protocols::BaseProtocol::MessageFormat>()
     {
         return HamJet::Protocols::BaseProtocol::MessageFormat::Invalid;
     }
 
     template<>
-    constexpr inline uint32_t Width<HamJet::Protocols::BaseProtocol::MessageFormat>()
+    inline constexpr uint32_t Width<HamJet::Protocols::BaseProtocol::MessageFormat>()
     {
         return 32;
     }
 
     template<>
-    constexpr inline bool IsValid( HamJet::Protocols::BaseProtocol::MessageFormat value )
+    inline constexpr bool IsValid( HamJet::Protocols::BaseProtocol::MessageFormat value )
     {
         return true;
     }

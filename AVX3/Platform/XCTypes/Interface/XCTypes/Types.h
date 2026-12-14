@@ -6151,18 +6151,18 @@ namespace HamJet::Types
 {
     // Enums cannot have a default constructor (although they may be zero-initialised) so Default<T>() must be used to provide a proper default
     template <>
-    constexpr inline XCTypes::Discrete Default<XCTypes::Discrete>()
+    inline constexpr XCTypes::Discrete Default<XCTypes::Discrete>()
     {
         return XCTypes::Discrete::Error;
     }
     template<>
-    constexpr inline uint32_t Width<XCTypes::Discrete>()
+    inline constexpr uint32_t Width<XCTypes::Discrete>()
     {
         return XCTypes::DiscreteWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( XCTypes::Discrete value )
+    inline constexpr bool IsValid( XCTypes::Discrete value )
     {
         switch ( value )
         {
@@ -6177,18 +6177,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline XCTypes::MonitoredStatus Default<XCTypes::MonitoredStatus>()
+    inline constexpr XCTypes::MonitoredStatus Default<XCTypes::MonitoredStatus>()
     {
         return XCTypes::MonitoredStatus::OK;
     }
     template<>
-    constexpr inline uint32_t Width<XCTypes::MonitoredStatus>()
+    inline constexpr uint32_t Width<XCTypes::MonitoredStatus>()
     {
         return XCTypes::MonitoredStatusWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( XCTypes::MonitoredStatus value )
+    inline constexpr bool IsValid( XCTypes::MonitoredStatus value )
     {
         switch ( value )
         {
@@ -6203,18 +6203,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline XCTypes::OperationalStatus Default<XCTypes::OperationalStatus>()
+    inline constexpr XCTypes::OperationalStatus Default<XCTypes::OperationalStatus>()
     {
         return XCTypes::OperationalStatus::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<XCTypes::OperationalStatus>()
+    inline constexpr uint32_t Width<XCTypes::OperationalStatus>()
     {
         return XCTypes::OperationalStatusWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( XCTypes::OperationalStatus value )
+    inline constexpr bool IsValid( XCTypes::OperationalStatus value )
     {
         switch ( value )
         {
@@ -6231,18 +6231,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline XCTypes::GensetStatus Default<XCTypes::GensetStatus>()
+    inline constexpr XCTypes::GensetStatus Default<XCTypes::GensetStatus>()
     {
         return XCTypes::GensetStatus::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<XCTypes::GensetStatus>()
+    inline constexpr uint32_t Width<XCTypes::GensetStatus>()
     {
         return XCTypes::GensetStatusWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( XCTypes::GensetStatus value )
+    inline constexpr bool IsValid( XCTypes::GensetStatus value )
     {
         switch ( value )
         {
@@ -6264,18 +6264,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline XCTypes::ElectricPropulsionStatus Default<XCTypes::ElectricPropulsionStatus>()
+    inline constexpr XCTypes::ElectricPropulsionStatus Default<XCTypes::ElectricPropulsionStatus>()
     {
         return XCTypes::ElectricPropulsionStatus::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<XCTypes::ElectricPropulsionStatus>()
+    inline constexpr uint32_t Width<XCTypes::ElectricPropulsionStatus>()
     {
         return XCTypes::ElectricPropulsionStatusWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( XCTypes::ElectricPropulsionStatus value )
+    inline constexpr bool IsValid( XCTypes::ElectricPropulsionStatus value )
     {
         switch ( value )
         {
@@ -6294,18 +6294,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline XCTypes::HouseLoadStatus Default<XCTypes::HouseLoadStatus>()
+    inline constexpr XCTypes::HouseLoadStatus Default<XCTypes::HouseLoadStatus>()
     {
         return XCTypes::HouseLoadStatus::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<XCTypes::HouseLoadStatus>()
+    inline constexpr uint32_t Width<XCTypes::HouseLoadStatus>()
     {
         return XCTypes::HouseLoadStatusWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( XCTypes::HouseLoadStatus value )
+    inline constexpr bool IsValid( XCTypes::HouseLoadStatus value )
     {
         switch ( value )
         {
@@ -6327,18 +6327,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline XCTypes::BatteryStringGroupStatus Default<XCTypes::BatteryStringGroupStatus>()
+    inline constexpr XCTypes::BatteryStringGroupStatus Default<XCTypes::BatteryStringGroupStatus>()
     {
         return XCTypes::BatteryStringGroupStatus::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<XCTypes::BatteryStringGroupStatus>()
+    inline constexpr uint32_t Width<XCTypes::BatteryStringGroupStatus>()
     {
         return XCTypes::BatteryStringGroupStatusWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( XCTypes::BatteryStringGroupStatus value )
+    inline constexpr bool IsValid( XCTypes::BatteryStringGroupStatus value )
     {
         switch ( value )
         {
@@ -6361,18 +6361,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline XCTypes::Function Default<XCTypes::Function>()
+    inline constexpr XCTypes::Function Default<XCTypes::Function>()
     {
         return XCTypes::Function::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<XCTypes::Function>()
+    inline constexpr uint32_t Width<XCTypes::Function>()
     {
         return XCTypes::FunctionWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( XCTypes::Function value )
+    inline constexpr bool IsValid( XCTypes::Function value )
     {
         switch ( value )
         {
@@ -6394,18 +6394,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline XCTypes::TransmissionGear Default<XCTypes::TransmissionGear>()
+    inline constexpr XCTypes::TransmissionGear Default<XCTypes::TransmissionGear>()
     {
         return XCTypes::TransmissionGear::Error;
     }
     template<>
-    constexpr inline uint32_t Width<XCTypes::TransmissionGear>()
+    inline constexpr uint32_t Width<XCTypes::TransmissionGear>()
     {
         return XCTypes::TransmissionGearWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( XCTypes::TransmissionGear value )
+    inline constexpr bool IsValid( XCTypes::TransmissionGear value )
     {
         switch ( value )
         {
@@ -6424,18 +6424,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline XCTypes::ShiftDetail Default<XCTypes::ShiftDetail>()
+    inline constexpr XCTypes::ShiftDetail Default<XCTypes::ShiftDetail>()
     {
         return XCTypes::ShiftDetail::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<XCTypes::ShiftDetail>()
+    inline constexpr uint32_t Width<XCTypes::ShiftDetail>()
     {
         return XCTypes::ShiftDetailWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( XCTypes::ShiftDetail value )
+    inline constexpr bool IsValid( XCTypes::ShiftDetail value )
     {
         switch ( value )
         {
@@ -6467,18 +6467,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline XCTypes::ShaftDirection Default<XCTypes::ShaftDirection>()
+    inline constexpr XCTypes::ShaftDirection Default<XCTypes::ShaftDirection>()
     {
         return XCTypes::ShaftDirection::Error;
     }
     template<>
-    constexpr inline uint32_t Width<XCTypes::ShaftDirection>()
+    inline constexpr uint32_t Width<XCTypes::ShaftDirection>()
     {
         return XCTypes::ShaftDirectionWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( XCTypes::ShaftDirection value )
+    inline constexpr bool IsValid( XCTypes::ShaftDirection value )
     {
         switch ( value )
         {
@@ -6495,18 +6495,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline XCTypes::SupplySource Default<XCTypes::SupplySource>()
+    inline constexpr XCTypes::SupplySource Default<XCTypes::SupplySource>()
     {
         return XCTypes::SupplySource::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<XCTypes::SupplySource>()
+    inline constexpr uint32_t Width<XCTypes::SupplySource>()
     {
         return XCTypes::SupplySourceWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( XCTypes::SupplySource value )
+    inline constexpr bool IsValid( XCTypes::SupplySource value )
     {
         switch ( value )
         {
@@ -6524,18 +6524,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline XCTypes::TransferDetail Default<XCTypes::TransferDetail>()
+    inline constexpr XCTypes::TransferDetail Default<XCTypes::TransferDetail>()
     {
         return XCTypes::TransferDetail::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<XCTypes::TransferDetail>()
+    inline constexpr uint32_t Width<XCTypes::TransferDetail>()
     {
         return XCTypes::TransferDetailWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( XCTypes::TransferDetail value )
+    inline constexpr bool IsValid( XCTypes::TransferDetail value )
     {
         switch ( value )
         {
@@ -6563,19 +6563,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline XCTypes::AlarmSeverity Default<XCTypes::AlarmSeverity>()
+    inline constexpr XCTypes::AlarmSeverity Default<XCTypes::AlarmSeverity>()
     {
         return XCTypes::AlarmSeverity{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<XCTypes::AlarmSeverity>()
+    inline constexpr uint32_t Width<XCTypes::AlarmSeverity>()
     {
         return XCTypes::AlarmSeverityWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( XCTypes::AlarmSeverity value )
+    inline constexpr bool IsValid( XCTypes::AlarmSeverity value )
     {
         switch ( value )
         {
@@ -6591,18 +6591,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline XCTypes::AdvancedControlMode Default<XCTypes::AdvancedControlMode>()
+    inline constexpr XCTypes::AdvancedControlMode Default<XCTypes::AdvancedControlMode>()
     {
         return XCTypes::AdvancedControlMode::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<XCTypes::AdvancedControlMode>()
+    inline constexpr uint32_t Width<XCTypes::AdvancedControlMode>()
     {
         return XCTypes::AdvancedControlModeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( XCTypes::AdvancedControlMode value )
+    inline constexpr bool IsValid( XCTypes::AdvancedControlMode value )
     {
         switch ( value )
         {
@@ -6621,18 +6621,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline XCTypes::SensorStatus Default<XCTypes::SensorStatus>()
+    inline constexpr XCTypes::SensorStatus Default<XCTypes::SensorStatus>()
     {
         return XCTypes::SensorStatus::None;
     }
     template<>
-    constexpr inline uint32_t Width<XCTypes::SensorStatus>()
+    inline constexpr uint32_t Width<XCTypes::SensorStatus>()
     {
         return XCTypes::SensorStatusWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( XCTypes::SensorStatus value )
+    inline constexpr bool IsValid( XCTypes::SensorStatus value )
     {
         switch ( value )
         {
@@ -6648,18 +6648,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline XCTypes::ControlStatus Default<XCTypes::ControlStatus>()
+    inline constexpr XCTypes::ControlStatus Default<XCTypes::ControlStatus>()
     {
         return XCTypes::ControlStatus::None;
     }
     template<>
-    constexpr inline uint32_t Width<XCTypes::ControlStatus>()
+    inline constexpr uint32_t Width<XCTypes::ControlStatus>()
     {
         return XCTypes::ControlStatusWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( XCTypes::ControlStatus value )
+    inline constexpr bool IsValid( XCTypes::ControlStatus value )
     {
         switch ( value )
         {
@@ -6675,18 +6675,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline XCTypes::AdvancedControlDetail Default<XCTypes::AdvancedControlDetail>()
+    inline constexpr XCTypes::AdvancedControlDetail Default<XCTypes::AdvancedControlDetail>()
     {
         return XCTypes::AdvancedControlDetail::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<XCTypes::AdvancedControlDetail>()
+    inline constexpr uint32_t Width<XCTypes::AdvancedControlDetail>()
     {
         return XCTypes::AdvancedControlDetailWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( XCTypes::AdvancedControlDetail value )
+    inline constexpr bool IsValid( XCTypes::AdvancedControlDetail value )
     {
         switch ( value )
         {
@@ -6706,18 +6706,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline XCTypes::ElectricMachineMode Default<XCTypes::ElectricMachineMode>()
+    inline constexpr XCTypes::ElectricMachineMode Default<XCTypes::ElectricMachineMode>()
     {
         return XCTypes::ElectricMachineMode::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<XCTypes::ElectricMachineMode>()
+    inline constexpr uint32_t Width<XCTypes::ElectricMachineMode>()
     {
         return XCTypes::ElectricMachineModeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( XCTypes::ElectricMachineMode value )
+    inline constexpr bool IsValid( XCTypes::ElectricMachineMode value )
     {
         switch ( value )
         {
@@ -6734,18 +6734,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline XCTypes::ElectricalSystemFaultFlagID Default<XCTypes::ElectricalSystemFaultFlagID>()
+    inline constexpr XCTypes::ElectricalSystemFaultFlagID Default<XCTypes::ElectricalSystemFaultFlagID>()
     {
         return XCTypes::ElectricalSystemFaultFlagID::Count;
     }
     template<>
-    constexpr inline uint32_t Width<XCTypes::ElectricalSystemFaultFlagID>()
+    inline constexpr uint32_t Width<XCTypes::ElectricalSystemFaultFlagID>()
     {
         return XCTypes::ElectricalSystemFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( XCTypes::ElectricalSystemFaultFlagID value )
+    inline constexpr bool IsValid( XCTypes::ElectricalSystemFaultFlagID value )
     {
         switch ( value )
         {
@@ -6790,18 +6790,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline XCTypes::ElectricPropulsionFaultFlagID Default<XCTypes::ElectricPropulsionFaultFlagID>()
+    inline constexpr XCTypes::ElectricPropulsionFaultFlagID Default<XCTypes::ElectricPropulsionFaultFlagID>()
     {
         return XCTypes::ElectricPropulsionFaultFlagID::Count;
     }
     template<>
-    constexpr inline uint32_t Width<XCTypes::ElectricPropulsionFaultFlagID>()
+    inline constexpr uint32_t Width<XCTypes::ElectricPropulsionFaultFlagID>()
     {
         return XCTypes::ElectricPropulsionFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( XCTypes::ElectricPropulsionFaultFlagID value )
+    inline constexpr bool IsValid( XCTypes::ElectricPropulsionFaultFlagID value )
     {
         switch ( value )
         {
@@ -6828,18 +6828,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline XCTypes::EnergyStorageSystemStatus Default<XCTypes::EnergyStorageSystemStatus>()
+    inline constexpr XCTypes::EnergyStorageSystemStatus Default<XCTypes::EnergyStorageSystemStatus>()
     {
         return XCTypes::EnergyStorageSystemStatus::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<XCTypes::EnergyStorageSystemStatus>()
+    inline constexpr uint32_t Width<XCTypes::EnergyStorageSystemStatus>()
     {
         return XCTypes::EnergyStorageSystemStatusWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( XCTypes::EnergyStorageSystemStatus value )
+    inline constexpr bool IsValid( XCTypes::EnergyStorageSystemStatus value )
     {
         switch ( value )
         {
@@ -6856,18 +6856,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline XCTypes::VesselPowerMode Default<XCTypes::VesselPowerMode>()
+    inline constexpr XCTypes::VesselPowerMode Default<XCTypes::VesselPowerMode>()
     {
         return XCTypes::VesselPowerMode::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<XCTypes::VesselPowerMode>()
+    inline constexpr uint32_t Width<XCTypes::VesselPowerMode>()
     {
         return XCTypes::VesselPowerModeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( XCTypes::VesselPowerMode value )
+    inline constexpr bool IsValid( XCTypes::VesselPowerMode value )
     {
         switch ( value )
         {
@@ -6887,18 +6887,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline XCTypes::PropulsionLinePowerMode Default<XCTypes::PropulsionLinePowerMode>()
+    inline constexpr XCTypes::PropulsionLinePowerMode Default<XCTypes::PropulsionLinePowerMode>()
     {
         return XCTypes::PropulsionLinePowerMode::Error;
     }
     template<>
-    constexpr inline uint32_t Width<XCTypes::PropulsionLinePowerMode>()
+    inline constexpr uint32_t Width<XCTypes::PropulsionLinePowerMode>()
     {
         return XCTypes::PropulsionLinePowerModeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( XCTypes::PropulsionLinePowerMode value )
+    inline constexpr bool IsValid( XCTypes::PropulsionLinePowerMode value )
     {
         switch ( value )
         {
@@ -6921,18 +6921,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline XCTypes::ShoreChargingPlugState Default<XCTypes::ShoreChargingPlugState>()
+    inline constexpr XCTypes::ShoreChargingPlugState Default<XCTypes::ShoreChargingPlugState>()
     {
         return XCTypes::ShoreChargingPlugState::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<XCTypes::ShoreChargingPlugState>()
+    inline constexpr uint32_t Width<XCTypes::ShoreChargingPlugState>()
     {
         return XCTypes::ShoreChargingPlugStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( XCTypes::ShoreChargingPlugState value )
+    inline constexpr bool IsValid( XCTypes::ShoreChargingPlugState value )
     {
         switch ( value )
         {
@@ -6948,18 +6948,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline XCTypes::ShoreChargingFaultsFlagID Default<XCTypes::ShoreChargingFaultsFlagID>()
+    inline constexpr XCTypes::ShoreChargingFaultsFlagID Default<XCTypes::ShoreChargingFaultsFlagID>()
     {
         return XCTypes::ShoreChargingFaultsFlagID::Count;
     }
     template<>
-    constexpr inline uint32_t Width<XCTypes::ShoreChargingFaultsFlagID>()
+    inline constexpr uint32_t Width<XCTypes::ShoreChargingFaultsFlagID>()
     {
         return XCTypes::ShoreChargingFaultsFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( XCTypes::ShoreChargingFaultsFlagID value )
+    inline constexpr bool IsValid( XCTypes::ShoreChargingFaultsFlagID value )
     {
         switch ( value )
         {
@@ -6974,18 +6974,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline XCTypes::ShoreChargingChargeState Default<XCTypes::ShoreChargingChargeState>()
+    inline constexpr XCTypes::ShoreChargingChargeState Default<XCTypes::ShoreChargingChargeState>()
     {
         return XCTypes::ShoreChargingChargeState::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<XCTypes::ShoreChargingChargeState>()
+    inline constexpr uint32_t Width<XCTypes::ShoreChargingChargeState>()
     {
         return XCTypes::ShoreChargingChargeStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( XCTypes::ShoreChargingChargeState value )
+    inline constexpr bool IsValid( XCTypes::ShoreChargingChargeState value )
     {
         switch ( value )
         {
@@ -7008,18 +7008,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline XCTypes::ElectricConverterFunction Default<XCTypes::ElectricConverterFunction>()
+    inline constexpr XCTypes::ElectricConverterFunction Default<XCTypes::ElectricConverterFunction>()
     {
         return XCTypes::ElectricConverterFunction::Error;
     }
     template<>
-    constexpr inline uint32_t Width<XCTypes::ElectricConverterFunction>()
+    inline constexpr uint32_t Width<XCTypes::ElectricConverterFunction>()
     {
         return XCTypes::ElectricConverterFunctionWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( XCTypes::ElectricConverterFunction value )
+    inline constexpr bool IsValid( XCTypes::ElectricConverterFunction value )
     {
         switch ( value )
         {
@@ -7035,18 +7035,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline XCTypes::BatteryChargeLevel Default<XCTypes::BatteryChargeLevel>()
+    inline constexpr XCTypes::BatteryChargeLevel Default<XCTypes::BatteryChargeLevel>()
     {
         return XCTypes::BatteryChargeLevel::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<XCTypes::BatteryChargeLevel>()
+    inline constexpr uint32_t Width<XCTypes::BatteryChargeLevel>()
     {
         return XCTypes::BatteryChargeLevelWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( XCTypes::BatteryChargeLevel value )
+    inline constexpr bool IsValid( XCTypes::BatteryChargeLevel value )
     {
         switch ( value )
         {
@@ -7062,18 +7062,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline XCTypes::ShaftBrakeStatus Default<XCTypes::ShaftBrakeStatus>()
+    inline constexpr XCTypes::ShaftBrakeStatus Default<XCTypes::ShaftBrakeStatus>()
     {
         return XCTypes::ShaftBrakeStatus::NotFitted;
     }
     template<>
-    constexpr inline uint32_t Width<XCTypes::ShaftBrakeStatus>()
+    inline constexpr uint32_t Width<XCTypes::ShaftBrakeStatus>()
     {
         return XCTypes::ShaftBrakeStatusWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( XCTypes::ShaftBrakeStatus value )
+    inline constexpr bool IsValid( XCTypes::ShaftBrakeStatus value )
     {
         switch ( value )
         {
@@ -7091,18 +7091,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline XCTypes::ElectricalSystemStartStopStatus Default<XCTypes::ElectricalSystemStartStopStatus>()
+    inline constexpr XCTypes::ElectricalSystemStartStopStatus Default<XCTypes::ElectricalSystemStartStopStatus>()
     {
         return XCTypes::ElectricalSystemStartStopStatus::NotFitted;
     }
     template<>
-    constexpr inline uint32_t Width<XCTypes::ElectricalSystemStartStopStatus>()
+    inline constexpr uint32_t Width<XCTypes::ElectricalSystemStartStopStatus>()
     {
         return XCTypes::ElectricalSystemStartStopStatusWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( XCTypes::ElectricalSystemStartStopStatus value )
+    inline constexpr bool IsValid( XCTypes::ElectricalSystemStartStopStatus value )
     {
         switch ( value )
         {
@@ -7127,18 +7127,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline XCTypes::ElectricalSystemPowerMode Default<XCTypes::ElectricalSystemPowerMode>()
+    inline constexpr XCTypes::ElectricalSystemPowerMode Default<XCTypes::ElectricalSystemPowerMode>()
     {
         return XCTypes::ElectricalSystemPowerMode::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<XCTypes::ElectricalSystemPowerMode>()
+    inline constexpr uint32_t Width<XCTypes::ElectricalSystemPowerMode>()
     {
         return XCTypes::ElectricalSystemPowerModeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( XCTypes::ElectricalSystemPowerMode value )
+    inline constexpr bool IsValid( XCTypes::ElectricalSystemPowerMode value )
     {
         switch ( value )
         {
@@ -7161,18 +7161,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline XCTypes::BreakerState Default<XCTypes::BreakerState>()
+    inline constexpr XCTypes::BreakerState Default<XCTypes::BreakerState>()
     {
         return XCTypes::BreakerState::NotFitted;
     }
     template<>
-    constexpr inline uint32_t Width<XCTypes::BreakerState>()
+    inline constexpr uint32_t Width<XCTypes::BreakerState>()
     {
         return XCTypes::BreakerStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( XCTypes::BreakerState value )
+    inline constexpr bool IsValid( XCTypes::BreakerState value )
     {
         switch ( value )
         {

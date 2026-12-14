@@ -71,5 +71,5 @@ namespace HamJet::Types
 {
     // PENDING: This is the legacy behaviour, should we make this actually check for !Invalid?
     template<>
-    constexpr bool IsValid( HamJet::Protocols::ISO11783Protocol::Address value ) { return true; }
+    inline constexpr bool IsValid( HamJet::Protocols::ISO11783Protocol::Address value ) { return true; }
 }

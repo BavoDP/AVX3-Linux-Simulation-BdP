@@ -31,49 +31,49 @@ template<typename T>
 constexpr const char* Format();
 
 template<>
-constexpr const char* Format<bool>()
+inline constexpr const char* Format<bool>()
 {
     return ( "%d" );
 }
 
 template<>
-constexpr const char* Format<char*>()
+inline constexpr const char* Format<char*>()
 {
     return ( "\"%s\"" );
 };
 
 template<>
-constexpr const char* Format<const char*>()
+inline constexpr const char* Format<const char*>()
 {
     return ( "\"%s\"" );
 };
 
 template<>
-constexpr const char* Format<uint8_t>()
+inline constexpr const char* Format<uint8_t>()
 {
     return ( "%u" );
 };
 
 template<>
-constexpr const char* Format<int8_t>()
+inline constexpr const char* Format<int8_t>()
 {
     return ( "%d" );
 };
 
 template<>
-constexpr const char* Format<uint32_t>()
+inline constexpr const char* Format<uint32_t>()
 {
     return ( "%u" );
 };
 
 template<>
-constexpr const char* Format<int32_t>()
+inline constexpr const char* Format<int32_t>()
 {
     return ( "%d" );
 };
 
 template<>
-constexpr const char* Format<double>()
+inline constexpr const char* Format<double>()
 {
     return ( "%lf" );
 };

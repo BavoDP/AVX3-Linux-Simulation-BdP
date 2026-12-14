@@ -290,18 +290,18 @@ namespace HamJet::Types
 {
     // Enums cannot have a default constructor (although they may be zero-initialised) so Default<T>() must be used to provide a proper default
     template <>
-    constexpr inline TransfluidTypes::DiagnosticCode Default<TransfluidTypes::DiagnosticCode>()
+    inline constexpr TransfluidTypes::DiagnosticCode Default<TransfluidTypes::DiagnosticCode>()
     {
         return TransfluidTypes::DiagnosticCode::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<TransfluidTypes::DiagnosticCode>()
+    inline constexpr uint32_t Width<TransfluidTypes::DiagnosticCode>()
     {
         return TransfluidTypes::DiagnosticCodeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( TransfluidTypes::DiagnosticCode value )
+    inline constexpr bool IsValid( TransfluidTypes::DiagnosticCode value )
     {
         switch ( value )
         {
@@ -331,19 +331,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline TransfluidTypes::NodeID Default<TransfluidTypes::NodeID>()
+    inline constexpr TransfluidTypes::NodeID Default<TransfluidTypes::NodeID>()
     {
         return TransfluidTypes::NodeID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<TransfluidTypes::NodeID>()
+    inline constexpr uint32_t Width<TransfluidTypes::NodeID>()
     {
         return TransfluidTypes::NodeIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( TransfluidTypes::NodeID value )
+    inline constexpr bool IsValid( TransfluidTypes::NodeID value )
     {
         switch ( value )
         {
@@ -362,19 +362,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline TransfluidTypes::GearState Default<TransfluidTypes::GearState>()
+    inline constexpr TransfluidTypes::GearState Default<TransfluidTypes::GearState>()
     {
         return TransfluidTypes::GearState{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<TransfluidTypes::GearState>()
+    inline constexpr uint32_t Width<TransfluidTypes::GearState>()
     {
         return TransfluidTypes::GearStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( TransfluidTypes::GearState value )
+    inline constexpr bool IsValid( TransfluidTypes::GearState value )
     {
         switch ( value )
         {
@@ -388,18 +388,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline TransfluidTypes::HeartbeatStatus Default<TransfluidTypes::HeartbeatStatus>()
+    inline constexpr TransfluidTypes::HeartbeatStatus Default<TransfluidTypes::HeartbeatStatus>()
     {
         return TransfluidTypes::HeartbeatStatus::Bootup;
     }
     template<>
-    constexpr inline uint32_t Width<TransfluidTypes::HeartbeatStatus>()
+    inline constexpr uint32_t Width<TransfluidTypes::HeartbeatStatus>()
     {
         return TransfluidTypes::HeartbeatStatusWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( TransfluidTypes::HeartbeatStatus value )
+    inline constexpr bool IsValid( TransfluidTypes::HeartbeatStatus value )
     {
         switch ( value )
         {
@@ -415,18 +415,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline TransfluidTypes::DriveMode Default<TransfluidTypes::DriveMode>()
+    inline constexpr TransfluidTypes::DriveMode Default<TransfluidTypes::DriveMode>()
     {
         return TransfluidTypes::DriveMode::NoControl;
     }
     template<>
-    constexpr inline uint32_t Width<TransfluidTypes::DriveMode>()
+    inline constexpr uint32_t Width<TransfluidTypes::DriveMode>()
     {
         return TransfluidTypes::DriveModeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( TransfluidTypes::DriveMode value )
+    inline constexpr bool IsValid( TransfluidTypes::DriveMode value )
     {
         switch ( value )
         {

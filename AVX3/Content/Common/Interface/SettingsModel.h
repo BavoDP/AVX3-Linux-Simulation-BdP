@@ -330,8 +330,8 @@ namespace AVX3::SettingsModel
 
     };
 
-    template<> constexpr auto TypeOfSetting<BaseAdjustment> = SettingType::Adjustment;
-    template<> constexpr auto TypeOfSetting<JetMeasurement> = SettingType::JetMeasurement;
-    template<> constexpr auto TypeOfSetting<SelectionList> = SettingType::SelectionList;
+    template<> inline constexpr auto TypeOfSetting<BaseAdjustment> = SettingType::Adjustment;
+    template<> inline constexpr auto TypeOfSetting<JetMeasurement> = SettingType::JetMeasurement;
+    template<> inline constexpr auto TypeOfSetting<SelectionList> = SettingType::SelectionList;
 }
 // namespace AVX3::SettingsModel

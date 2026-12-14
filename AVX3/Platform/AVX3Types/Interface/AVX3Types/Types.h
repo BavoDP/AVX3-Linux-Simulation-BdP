@@ -6431,18 +6431,18 @@ namespace HamJet::Types
 {
     // Enums cannot have a default constructor (although they may be zero-initialised) so Default<T>() must be used to provide a proper default
     template <>
-    constexpr inline AVX3Types::AlertState Default<AVX3Types::AlertState>()
+    inline constexpr AVX3Types::AlertState Default<AVX3Types::AlertState>()
     {
         return AVX3Types::AlertState::Inactive;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::AlertState>()
+    inline constexpr uint32_t Width<AVX3Types::AlertState>()
     {
         return AVX3Types::AlertStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::AlertState value )
+    inline constexpr bool IsValid( AVX3Types::AlertState value )
     {
         switch ( value )
         {
@@ -6457,18 +6457,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::DEPRECATEDNotificationID Default<AVX3Types::DEPRECATEDNotificationID>()
+    inline constexpr AVX3Types::DEPRECATEDNotificationID Default<AVX3Types::DEPRECATEDNotificationID>()
     {
         return AVX3Types::DEPRECATEDNotificationID::None;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::DEPRECATEDNotificationID>()
+    inline constexpr uint32_t Width<AVX3Types::DEPRECATEDNotificationID>()
     {
         return AVX3Types::DEPRECATEDNotificationIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::DEPRECATEDNotificationID value )
+    inline constexpr bool IsValid( AVX3Types::DEPRECATEDNotificationID value )
     {
         switch ( value )
         {
@@ -6732,18 +6732,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::NotificationID Default<AVX3Types::NotificationID>()
+    inline constexpr AVX3Types::NotificationID Default<AVX3Types::NotificationID>()
     {
         return AVX3Types::NotificationID::None;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::NotificationID>()
+    inline constexpr uint32_t Width<AVX3Types::NotificationID>()
     {
         return AVX3Types::NotificationIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::NotificationID value )
+    inline constexpr bool IsValid( AVX3Types::NotificationID value )
     {
         switch ( value )
         {
@@ -7152,18 +7152,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::NotificationSound Default<AVX3Types::NotificationSound>()
+    inline constexpr AVX3Types::NotificationSound Default<AVX3Types::NotificationSound>()
     {
         return AVX3Types::NotificationSound::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::NotificationSound>()
+    inline constexpr uint32_t Width<AVX3Types::NotificationSound>()
     {
         return AVX3Types::NotificationSoundWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::NotificationSound value )
+    inline constexpr bool IsValid( AVX3Types::NotificationSound value )
     {
         switch ( value )
         {
@@ -7182,18 +7182,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::PropulsionLineMode Default<AVX3Types::PropulsionLineMode>()
+    inline constexpr AVX3Types::PropulsionLineMode Default<AVX3Types::PropulsionLineMode>()
     {
         return AVX3Types::PropulsionLineMode::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::PropulsionLineMode>()
+    inline constexpr uint32_t Width<AVX3Types::PropulsionLineMode>()
     {
         return AVX3Types::PropulsionLineModeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::PropulsionLineMode value )
+    inline constexpr bool IsValid( AVX3Types::PropulsionLineMode value )
     {
         switch ( value )
         {
@@ -7211,18 +7211,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::OperatingCondition Default<AVX3Types::OperatingCondition>()
+    inline constexpr AVX3Types::OperatingCondition Default<AVX3Types::OperatingCondition>()
     {
         return AVX3Types::OperatingCondition::NonFunctional;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::OperatingCondition>()
+    inline constexpr uint32_t Width<AVX3Types::OperatingCondition>()
     {
         return AVX3Types::OperatingConditionWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::OperatingCondition value )
+    inline constexpr bool IsValid( AVX3Types::OperatingCondition value )
     {
         switch ( value )
         {
@@ -7238,18 +7238,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::BoundButtonFunction Default<AVX3Types::BoundButtonFunction>()
+    inline constexpr AVX3Types::BoundButtonFunction Default<AVX3Types::BoundButtonFunction>()
     {
         return AVX3Types::BoundButtonFunction::NoFunction;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::BoundButtonFunction>()
+    inline constexpr uint32_t Width<AVX3Types::BoundButtonFunction>()
     {
         return AVX3Types::BoundButtonFunctionWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::BoundButtonFunction value )
+    inline constexpr bool IsValid( AVX3Types::BoundButtonFunction value )
     {
         switch ( value )
         {
@@ -7277,19 +7277,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::SDUConsoleButtonIndex Default<AVX3Types::SDUConsoleButtonIndex>()
+    inline constexpr AVX3Types::SDUConsoleButtonIndex Default<AVX3Types::SDUConsoleButtonIndex>()
     {
         return AVX3Types::SDUConsoleButtonIndex{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::SDUConsoleButtonIndex>()
+    inline constexpr uint32_t Width<AVX3Types::SDUConsoleButtonIndex>()
     {
         return AVX3Types::SDUConsoleButtonIndexWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::SDUConsoleButtonIndex value )
+    inline constexpr bool IsValid( AVX3Types::SDUConsoleButtonIndex value )
     {
         switch ( value )
         {
@@ -7305,19 +7305,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::PCUBackupButtonIndex Default<AVX3Types::PCUBackupButtonIndex>()
+    inline constexpr AVX3Types::PCUBackupButtonIndex Default<AVX3Types::PCUBackupButtonIndex>()
     {
         return AVX3Types::PCUBackupButtonIndex{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::PCUBackupButtonIndex>()
+    inline constexpr uint32_t Width<AVX3Types::PCUBackupButtonIndex>()
     {
         return AVX3Types::PCUBackupButtonIndexWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::PCUBackupButtonIndex value )
+    inline constexpr bool IsValid( AVX3Types::PCUBackupButtonIndex value )
     {
         switch ( value )
         {
@@ -7330,19 +7330,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::MBUConsoleButtonIndex Default<AVX3Types::MBUConsoleButtonIndex>()
+    inline constexpr AVX3Types::MBUConsoleButtonIndex Default<AVX3Types::MBUConsoleButtonIndex>()
     {
         return AVX3Types::MBUConsoleButtonIndex{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::MBUConsoleButtonIndex>()
+    inline constexpr uint32_t Width<AVX3Types::MBUConsoleButtonIndex>()
     {
         return AVX3Types::MBUConsoleButtonIndexWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::MBUConsoleButtonIndex value )
+    inline constexpr bool IsValid( AVX3Types::MBUConsoleButtonIndex value )
     {
         switch ( value )
         {
@@ -7357,19 +7357,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::XCIUControlInterfaceButtonIndex Default<AVX3Types::XCIUControlInterfaceButtonIndex>()
+    inline constexpr AVX3Types::XCIUControlInterfaceButtonIndex Default<AVX3Types::XCIUControlInterfaceButtonIndex>()
     {
         return AVX3Types::XCIUControlInterfaceButtonIndex{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::XCIUControlInterfaceButtonIndex>()
+    inline constexpr uint32_t Width<AVX3Types::XCIUControlInterfaceButtonIndex>()
     {
         return AVX3Types::XCIUControlInterfaceButtonIndexWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::XCIUControlInterfaceButtonIndex value )
+    inline constexpr bool IsValid( AVX3Types::XCIUControlInterfaceButtonIndex value )
     {
         switch ( value )
         {
@@ -7385,18 +7385,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::EnvironmentDescriptor Default<AVX3Types::EnvironmentDescriptor>()
+    inline constexpr AVX3Types::EnvironmentDescriptor Default<AVX3Types::EnvironmentDescriptor>()
     {
         return AVX3Types::EnvironmentDescriptor::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::EnvironmentDescriptor>()
+    inline constexpr uint32_t Width<AVX3Types::EnvironmentDescriptor>()
     {
         return AVX3Types::EnvironmentDescriptorWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::EnvironmentDescriptor value )
+    inline constexpr bool IsValid( AVX3Types::EnvironmentDescriptor value )
     {
         switch ( value )
         {
@@ -7465,18 +7465,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::UnitType Default<AVX3Types::UnitType>()
+    inline constexpr AVX3Types::UnitType Default<AVX3Types::UnitType>()
     {
         return AVX3Types::UnitType::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::UnitType>()
+    inline constexpr uint32_t Width<AVX3Types::UnitType>()
     {
         return AVX3Types::UnitTypeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::UnitType value )
+    inline constexpr bool IsValid( AVX3Types::UnitType value )
     {
         switch ( value )
         {
@@ -7520,18 +7520,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::AppType Default<AVX3Types::AppType>()
+    inline constexpr AVX3Types::AppType Default<AVX3Types::AppType>()
     {
         return AVX3Types::AppType::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::AppType>()
+    inline constexpr uint32_t Width<AVX3Types::AppType>()
     {
         return AVX3Types::AppTypeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::AppType value )
+    inline constexpr bool IsValid( AVX3Types::AppType value )
     {
         switch ( value )
         {
@@ -7624,18 +7624,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::NodeType Default<AVX3Types::NodeType>()
+    inline constexpr AVX3Types::NodeType Default<AVX3Types::NodeType>()
     {
         return AVX3Types::NodeType::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::NodeType>()
+    inline constexpr uint32_t Width<AVX3Types::NodeType>()
     {
         return AVX3Types::NodeTypeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::NodeType value )
+    inline constexpr bool IsValid( AVX3Types::NodeType value )
     {
         switch ( value )
         {
@@ -7687,18 +7687,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::LeadershipState Default<AVX3Types::LeadershipState>()
+    inline constexpr AVX3Types::LeadershipState Default<AVX3Types::LeadershipState>()
     {
         return AVX3Types::LeadershipState::Uninitialised;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::LeadershipState>()
+    inline constexpr uint32_t Width<AVX3Types::LeadershipState>()
     {
         return AVX3Types::LeadershipStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::LeadershipState value )
+    inline constexpr bool IsValid( AVX3Types::LeadershipState value )
     {
         switch ( value )
         {
@@ -7718,18 +7718,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::Group Default<AVX3Types::Group>()
+    inline constexpr AVX3Types::Group Default<AVX3Types::Group>()
     {
         return AVX3Types::Group::None;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::Group>()
+    inline constexpr uint32_t Width<AVX3Types::Group>()
     {
         return AVX3Types::GroupWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::Group value )
+    inline constexpr bool IsValid( AVX3Types::Group value )
     {
         switch ( value )
         {
@@ -7748,19 +7748,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::DirectoryID Default<AVX3Types::DirectoryID>()
+    inline constexpr AVX3Types::DirectoryID Default<AVX3Types::DirectoryID>()
     {
         return AVX3Types::DirectoryID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::DirectoryID>()
+    inline constexpr uint32_t Width<AVX3Types::DirectoryID>()
     {
         return AVX3Types::DirectoryIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::DirectoryID value )
+    inline constexpr bool IsValid( AVX3Types::DirectoryID value )
     {
         switch ( value )
         {
@@ -7785,18 +7785,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::RootFileID Default<AVX3Types::RootFileID>()
+    inline constexpr AVX3Types::RootFileID Default<AVX3Types::RootFileID>()
     {
         return AVX3Types::RootFileID::None;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::RootFileID>()
+    inline constexpr uint32_t Width<AVX3Types::RootFileID>()
     {
         return AVX3Types::RootFileIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::RootFileID value )
+    inline constexpr bool IsValid( AVX3Types::RootFileID value )
     {
         switch ( value )
         {
@@ -7812,18 +7812,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::AdjustmentsRecordID Default<AVX3Types::AdjustmentsRecordID>()
+    inline constexpr AVX3Types::AdjustmentsRecordID Default<AVX3Types::AdjustmentsRecordID>()
     {
         return AVX3Types::AdjustmentsRecordID::None;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::AdjustmentsRecordID>()
+    inline constexpr uint32_t Width<AVX3Types::AdjustmentsRecordID>()
     {
         return AVX3Types::AdjustmentsRecordIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::AdjustmentsRecordID value )
+    inline constexpr bool IsValid( AVX3Types::AdjustmentsRecordID value )
     {
         switch ( value )
         {
@@ -7846,18 +7846,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::AdjustmentItemID Default<AVX3Types::AdjustmentItemID>()
+    inline constexpr AVX3Types::AdjustmentItemID Default<AVX3Types::AdjustmentItemID>()
     {
         return AVX3Types::AdjustmentItemID::None;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::AdjustmentItemID>()
+    inline constexpr uint32_t Width<AVX3Types::AdjustmentItemID>()
     {
         return AVX3Types::AdjustmentItemIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::AdjustmentItemID value )
+    inline constexpr bool IsValid( AVX3Types::AdjustmentItemID value )
     {
         switch ( value )
         {
@@ -7909,19 +7909,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::ACUBusGuardianFaultFlagID Default<AVX3Types::ACUBusGuardianFaultFlagID>()
+    inline constexpr AVX3Types::ACUBusGuardianFaultFlagID Default<AVX3Types::ACUBusGuardianFaultFlagID>()
     {
         return AVX3Types::ACUBusGuardianFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::ACUBusGuardianFaultFlagID>()
+    inline constexpr uint32_t Width<AVX3Types::ACUBusGuardianFaultFlagID>()
     {
         return AVX3Types::ACUBusGuardianFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::ACUBusGuardianFaultFlagID value )
+    inline constexpr bool IsValid( AVX3Types::ACUBusGuardianFaultFlagID value )
     {
         switch ( value )
         {
@@ -7951,19 +7951,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::GenericFaultFlagID Default<AVX3Types::GenericFaultFlagID>()
+    inline constexpr AVX3Types::GenericFaultFlagID Default<AVX3Types::GenericFaultFlagID>()
     {
         return AVX3Types::GenericFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::GenericFaultFlagID>()
+    inline constexpr uint32_t Width<AVX3Types::GenericFaultFlagID>()
     {
         return AVX3Types::GenericFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::GenericFaultFlagID value )
+    inline constexpr bool IsValid( AVX3Types::GenericFaultFlagID value )
     {
         switch ( value )
         {
@@ -7976,19 +7976,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::ACUControlFaultFlagID Default<AVX3Types::ACUControlFaultFlagID>()
+    inline constexpr AVX3Types::ACUControlFaultFlagID Default<AVX3Types::ACUControlFaultFlagID>()
     {
         return AVX3Types::ACUControlFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::ACUControlFaultFlagID>()
+    inline constexpr uint32_t Width<AVX3Types::ACUControlFaultFlagID>()
     {
         return AVX3Types::ACUControlFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::ACUControlFaultFlagID value )
+    inline constexpr bool IsValid( AVX3Types::ACUControlFaultFlagID value )
     {
         switch ( value )
         {
@@ -8034,19 +8034,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::BIUConsoleFaultFlagID Default<AVX3Types::BIUConsoleFaultFlagID>()
+    inline constexpr AVX3Types::BIUConsoleFaultFlagID Default<AVX3Types::BIUConsoleFaultFlagID>()
     {
         return AVX3Types::BIUConsoleFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::BIUConsoleFaultFlagID>()
+    inline constexpr uint32_t Width<AVX3Types::BIUConsoleFaultFlagID>()
     {
         return AVX3Types::BIUConsoleFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::BIUConsoleFaultFlagID value )
+    inline constexpr bool IsValid( AVX3Types::BIUConsoleFaultFlagID value )
     {
         switch ( value )
         {
@@ -8084,19 +8084,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::BTCUControlFaultFlagID Default<AVX3Types::BTCUControlFaultFlagID>()
+    inline constexpr AVX3Types::BTCUControlFaultFlagID Default<AVX3Types::BTCUControlFaultFlagID>()
     {
         return AVX3Types::BTCUControlFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::BTCUControlFaultFlagID>()
+    inline constexpr uint32_t Width<AVX3Types::BTCUControlFaultFlagID>()
     {
         return AVX3Types::BTCUControlFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::BTCUControlFaultFlagID value )
+    inline constexpr bool IsValid( AVX3Types::BTCUControlFaultFlagID value )
     {
         switch ( value )
         {
@@ -8143,19 +8143,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::BTIUExternalInterfaceFaultFlagID Default<AVX3Types::BTIUExternalInterfaceFaultFlagID>()
+    inline constexpr AVX3Types::BTIUExternalInterfaceFaultFlagID Default<AVX3Types::BTIUExternalInterfaceFaultFlagID>()
     {
         return AVX3Types::BTIUExternalInterfaceFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::BTIUExternalInterfaceFaultFlagID>()
+    inline constexpr uint32_t Width<AVX3Types::BTIUExternalInterfaceFaultFlagID>()
     {
         return AVX3Types::BTIUExternalInterfaceFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::BTIUExternalInterfaceFaultFlagID value )
+    inline constexpr bool IsValid( AVX3Types::BTIUExternalInterfaceFaultFlagID value )
     {
         switch ( value )
         {
@@ -8182,19 +8182,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::BTJUConsoleFaultFlagID Default<AVX3Types::BTJUConsoleFaultFlagID>()
+    inline constexpr AVX3Types::BTJUConsoleFaultFlagID Default<AVX3Types::BTJUConsoleFaultFlagID>()
     {
         return AVX3Types::BTJUConsoleFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::BTJUConsoleFaultFlagID>()
+    inline constexpr uint32_t Width<AVX3Types::BTJUConsoleFaultFlagID>()
     {
         return AVX3Types::BTJUConsoleFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::BTJUConsoleFaultFlagID value )
+    inline constexpr bool IsValid( AVX3Types::BTJUConsoleFaultFlagID value )
     {
         switch ( value )
         {
@@ -8221,19 +8221,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::CCUControlFaultFlagID Default<AVX3Types::CCUControlFaultFlagID>()
+    inline constexpr AVX3Types::CCUControlFaultFlagID Default<AVX3Types::CCUControlFaultFlagID>()
     {
         return AVX3Types::CCUControlFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::CCUControlFaultFlagID>()
+    inline constexpr uint32_t Width<AVX3Types::CCUControlFaultFlagID>()
     {
         return AVX3Types::CCUControlFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::CCUControlFaultFlagID value )
+    inline constexpr bool IsValid( AVX3Types::CCUControlFaultFlagID value )
     {
         switch ( value )
         {
@@ -8320,19 +8320,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::CIUConsoleFaultFlagID Default<AVX3Types::CIUConsoleFaultFlagID>()
+    inline constexpr AVX3Types::CIUConsoleFaultFlagID Default<AVX3Types::CIUConsoleFaultFlagID>()
     {
         return AVX3Types::CIUConsoleFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::CIUConsoleFaultFlagID>()
+    inline constexpr uint32_t Width<AVX3Types::CIUConsoleFaultFlagID>()
     {
         return AVX3Types::CIUConsoleFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::CIUConsoleFaultFlagID value )
+    inline constexpr bool IsValid( AVX3Types::CIUConsoleFaultFlagID value )
     {
         switch ( value )
         {
@@ -8368,19 +8368,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::DPIUExternalInterfaceFaultFlagID Default<AVX3Types::DPIUExternalInterfaceFaultFlagID>()
+    inline constexpr AVX3Types::DPIUExternalInterfaceFaultFlagID Default<AVX3Types::DPIUExternalInterfaceFaultFlagID>()
     {
         return AVX3Types::DPIUExternalInterfaceFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::DPIUExternalInterfaceFaultFlagID>()
+    inline constexpr uint32_t Width<AVX3Types::DPIUExternalInterfaceFaultFlagID>()
     {
         return AVX3Types::DPIUExternalInterfaceFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::DPIUExternalInterfaceFaultFlagID value )
+    inline constexpr bool IsValid( AVX3Types::DPIUExternalInterfaceFaultFlagID value )
     {
         switch ( value )
         {
@@ -8425,19 +8425,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::ESIUBusGuardianFaultFlagID Default<AVX3Types::ESIUBusGuardianFaultFlagID>()
+    inline constexpr AVX3Types::ESIUBusGuardianFaultFlagID Default<AVX3Types::ESIUBusGuardianFaultFlagID>()
     {
         return AVX3Types::ESIUBusGuardianFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::ESIUBusGuardianFaultFlagID>()
+    inline constexpr uint32_t Width<AVX3Types::ESIUBusGuardianFaultFlagID>()
     {
         return AVX3Types::ESIUBusGuardianFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::ESIUBusGuardianFaultFlagID value )
+    inline constexpr bool IsValid( AVX3Types::ESIUBusGuardianFaultFlagID value )
     {
         switch ( value )
         {
@@ -8468,19 +8468,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::ESIUControlInterfaceFaultFlagID Default<AVX3Types::ESIUControlInterfaceFaultFlagID>()
+    inline constexpr AVX3Types::ESIUControlInterfaceFaultFlagID Default<AVX3Types::ESIUControlInterfaceFaultFlagID>()
     {
         return AVX3Types::ESIUControlInterfaceFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::ESIUControlInterfaceFaultFlagID>()
+    inline constexpr uint32_t Width<AVX3Types::ESIUControlInterfaceFaultFlagID>()
     {
         return AVX3Types::ESIUControlInterfaceFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::ESIUControlInterfaceFaultFlagID value )
+    inline constexpr bool IsValid( AVX3Types::ESIUControlInterfaceFaultFlagID value )
     {
         switch ( value )
         {
@@ -8538,19 +8538,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::FFCUConsoleFaultFlagID Default<AVX3Types::FFCUConsoleFaultFlagID>()
+    inline constexpr AVX3Types::FFCUConsoleFaultFlagID Default<AVX3Types::FFCUConsoleFaultFlagID>()
     {
         return AVX3Types::FFCUConsoleFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::FFCUConsoleFaultFlagID>()
+    inline constexpr uint32_t Width<AVX3Types::FFCUConsoleFaultFlagID>()
     {
         return AVX3Types::FFCUConsoleFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::FFCUConsoleFaultFlagID value )
+    inline constexpr bool IsValid( AVX3Types::FFCUConsoleFaultFlagID value )
     {
         switch ( value )
         {
@@ -8583,19 +8583,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::HRIURemoteInterfaceFaultFlagID Default<AVX3Types::HRIURemoteInterfaceFaultFlagID>()
+    inline constexpr AVX3Types::HRIURemoteInterfaceFaultFlagID Default<AVX3Types::HRIURemoteInterfaceFaultFlagID>()
     {
         return AVX3Types::HRIURemoteInterfaceFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::HRIURemoteInterfaceFaultFlagID>()
+    inline constexpr uint32_t Width<AVX3Types::HRIURemoteInterfaceFaultFlagID>()
     {
         return AVX3Types::HRIURemoteInterfaceFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::HRIURemoteInterfaceFaultFlagID value )
+    inline constexpr bool IsValid( AVX3Types::HRIURemoteInterfaceFaultFlagID value )
     {
         switch ( value )
         {
@@ -8636,19 +8636,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::JCUControlFaultFlagID Default<AVX3Types::JCUControlFaultFlagID>()
+    inline constexpr AVX3Types::JCUControlFaultFlagID Default<AVX3Types::JCUControlFaultFlagID>()
     {
         return AVX3Types::JCUControlFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::JCUControlFaultFlagID>()
+    inline constexpr uint32_t Width<AVX3Types::JCUControlFaultFlagID>()
     {
         return AVX3Types::JCUControlFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::JCUControlFaultFlagID value )
+    inline constexpr bool IsValid( AVX3Types::JCUControlFaultFlagID value )
     {
         switch ( value )
         {
@@ -8705,19 +8705,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::MBUConsoleFaultFlagID Default<AVX3Types::MBUConsoleFaultFlagID>()
+    inline constexpr AVX3Types::MBUConsoleFaultFlagID Default<AVX3Types::MBUConsoleFaultFlagID>()
     {
         return AVX3Types::MBUConsoleFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::MBUConsoleFaultFlagID>()
+    inline constexpr uint32_t Width<AVX3Types::MBUConsoleFaultFlagID>()
     {
         return AVX3Types::MBUConsoleFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::MBUConsoleFaultFlagID value )
+    inline constexpr bool IsValid( AVX3Types::MBUConsoleFaultFlagID value )
     {
         switch ( value )
         {
@@ -8762,19 +8762,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::NTUMonitorFaultFlagID Default<AVX3Types::NTUMonitorFaultFlagID>()
+    inline constexpr AVX3Types::NTUMonitorFaultFlagID Default<AVX3Types::NTUMonitorFaultFlagID>()
     {
         return AVX3Types::NTUMonitorFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::NTUMonitorFaultFlagID>()
+    inline constexpr uint32_t Width<AVX3Types::NTUMonitorFaultFlagID>()
     {
         return AVX3Types::NTUMonitorFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::NTUMonitorFaultFlagID value )
+    inline constexpr bool IsValid( AVX3Types::NTUMonitorFaultFlagID value )
     {
         switch ( value )
         {
@@ -8810,19 +8810,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::PCUBackupControlFaultFlagID Default<AVX3Types::PCUBackupControlFaultFlagID>()
+    inline constexpr AVX3Types::PCUBackupControlFaultFlagID Default<AVX3Types::PCUBackupControlFaultFlagID>()
     {
         return AVX3Types::PCUBackupControlFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::PCUBackupControlFaultFlagID>()
+    inline constexpr uint32_t Width<AVX3Types::PCUBackupControlFaultFlagID>()
     {
         return AVX3Types::PCUBackupControlFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::PCUBackupControlFaultFlagID value )
+    inline constexpr bool IsValid( AVX3Types::PCUBackupControlFaultFlagID value )
     {
         switch ( value )
         {
@@ -8861,19 +8861,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::PCUPropulsionLineFaultFlagID Default<AVX3Types::PCUPropulsionLineFaultFlagID>()
+    inline constexpr AVX3Types::PCUPropulsionLineFaultFlagID Default<AVX3Types::PCUPropulsionLineFaultFlagID>()
     {
         return AVX3Types::PCUPropulsionLineFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::PCUPropulsionLineFaultFlagID>()
+    inline constexpr uint32_t Width<AVX3Types::PCUPropulsionLineFaultFlagID>()
     {
         return AVX3Types::PCUPropulsionLineFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::PCUPropulsionLineFaultFlagID value )
+    inline constexpr bool IsValid( AVX3Types::PCUPropulsionLineFaultFlagID value )
     {
         switch ( value )
         {
@@ -8958,19 +8958,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::PCXUInputOutputFaultFlagID Default<AVX3Types::PCXUInputOutputFaultFlagID>()
+    inline constexpr AVX3Types::PCXUInputOutputFaultFlagID Default<AVX3Types::PCXUInputOutputFaultFlagID>()
     {
         return AVX3Types::PCXUInputOutputFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::PCXUInputOutputFaultFlagID>()
+    inline constexpr uint32_t Width<AVX3Types::PCXUInputOutputFaultFlagID>()
     {
         return AVX3Types::PCXUInputOutputFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::PCXUInputOutputFaultFlagID value )
+    inline constexpr bool IsValid( AVX3Types::PCXUInputOutputFaultFlagID value )
     {
         switch ( value )
         {
@@ -9013,19 +9013,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::SDUAPIFaultFlagID Default<AVX3Types::SDUAPIFaultFlagID>()
+    inline constexpr AVX3Types::SDUAPIFaultFlagID Default<AVX3Types::SDUAPIFaultFlagID>()
     {
         return AVX3Types::SDUAPIFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::SDUAPIFaultFlagID>()
+    inline constexpr uint32_t Width<AVX3Types::SDUAPIFaultFlagID>()
     {
         return AVX3Types::SDUAPIFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::SDUAPIFaultFlagID value )
+    inline constexpr bool IsValid( AVX3Types::SDUAPIFaultFlagID value )
     {
         switch ( value )
         {
@@ -9059,19 +9059,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::SDUConsoleFaultFlagID Default<AVX3Types::SDUConsoleFaultFlagID>()
+    inline constexpr AVX3Types::SDUConsoleFaultFlagID Default<AVX3Types::SDUConsoleFaultFlagID>()
     {
         return AVX3Types::SDUConsoleFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::SDUConsoleFaultFlagID>()
+    inline constexpr uint32_t Width<AVX3Types::SDUConsoleFaultFlagID>()
     {
         return AVX3Types::SDUConsoleFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::SDUConsoleFaultFlagID value )
+    inline constexpr bool IsValid( AVX3Types::SDUConsoleFaultFlagID value )
     {
         switch ( value )
         {
@@ -9115,19 +9115,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::SDUDisplayFaultFlagID Default<AVX3Types::SDUDisplayFaultFlagID>()
+    inline constexpr AVX3Types::SDUDisplayFaultFlagID Default<AVX3Types::SDUDisplayFaultFlagID>()
     {
         return AVX3Types::SDUDisplayFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::SDUDisplayFaultFlagID>()
+    inline constexpr uint32_t Width<AVX3Types::SDUDisplayFaultFlagID>()
     {
         return AVX3Types::SDUDisplayFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::SDUDisplayFaultFlagID value )
+    inline constexpr bool IsValid( AVX3Types::SDUDisplayFaultFlagID value )
     {
         switch ( value )
         {
@@ -9159,19 +9159,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::VCUControlFaultFlagID Default<AVX3Types::VCUControlFaultFlagID>()
+    inline constexpr AVX3Types::VCUControlFaultFlagID Default<AVX3Types::VCUControlFaultFlagID>()
     {
         return AVX3Types::VCUControlFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::VCUControlFaultFlagID>()
+    inline constexpr uint32_t Width<AVX3Types::VCUControlFaultFlagID>()
     {
         return AVX3Types::VCUControlFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::VCUControlFaultFlagID value )
+    inline constexpr bool IsValid( AVX3Types::VCUControlFaultFlagID value )
     {
         switch ( value )
         {
@@ -9214,19 +9214,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::VCUGateKeeperFaultFlagID Default<AVX3Types::VCUGateKeeperFaultFlagID>()
+    inline constexpr AVX3Types::VCUGateKeeperFaultFlagID Default<AVX3Types::VCUGateKeeperFaultFlagID>()
     {
         return AVX3Types::VCUGateKeeperFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::VCUGateKeeperFaultFlagID>()
+    inline constexpr uint32_t Width<AVX3Types::VCUGateKeeperFaultFlagID>()
     {
         return AVX3Types::VCUGateKeeperFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::VCUGateKeeperFaultFlagID value )
+    inline constexpr bool IsValid( AVX3Types::VCUGateKeeperFaultFlagID value )
     {
         switch ( value )
         {
@@ -9257,19 +9257,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::XCIUBusGuardianFaultFlagID Default<AVX3Types::XCIUBusGuardianFaultFlagID>()
+    inline constexpr AVX3Types::XCIUBusGuardianFaultFlagID Default<AVX3Types::XCIUBusGuardianFaultFlagID>()
     {
         return AVX3Types::XCIUBusGuardianFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::XCIUBusGuardianFaultFlagID>()
+    inline constexpr uint32_t Width<AVX3Types::XCIUBusGuardianFaultFlagID>()
     {
         return AVX3Types::XCIUBusGuardianFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::XCIUBusGuardianFaultFlagID value )
+    inline constexpr bool IsValid( AVX3Types::XCIUBusGuardianFaultFlagID value )
     {
         switch ( value )
         {
@@ -9300,19 +9300,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::XCIUControlInterfaceFaultFlagID Default<AVX3Types::XCIUControlInterfaceFaultFlagID>()
+    inline constexpr AVX3Types::XCIUControlInterfaceFaultFlagID Default<AVX3Types::XCIUControlInterfaceFaultFlagID>()
     {
         return AVX3Types::XCIUControlInterfaceFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::XCIUControlInterfaceFaultFlagID>()
+    inline constexpr uint32_t Width<AVX3Types::XCIUControlInterfaceFaultFlagID>()
     {
         return AVX3Types::XCIUControlInterfaceFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::XCIUControlInterfaceFaultFlagID value )
+    inline constexpr bool IsValid( AVX3Types::XCIUControlInterfaceFaultFlagID value )
     {
         switch ( value )
         {
@@ -9349,19 +9349,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::XIUBusGuardianFaultFlagID Default<AVX3Types::XIUBusGuardianFaultFlagID>()
+    inline constexpr AVX3Types::XIUBusGuardianFaultFlagID Default<AVX3Types::XIUBusGuardianFaultFlagID>()
     {
         return AVX3Types::XIUBusGuardianFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::XIUBusGuardianFaultFlagID>()
+    inline constexpr uint32_t Width<AVX3Types::XIUBusGuardianFaultFlagID>()
     {
         return AVX3Types::XIUBusGuardianFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::XIUBusGuardianFaultFlagID value )
+    inline constexpr bool IsValid( AVX3Types::XIUBusGuardianFaultFlagID value )
     {
         switch ( value )
         {
@@ -9392,19 +9392,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::XIUExternalInterfaceFaultFlagID Default<AVX3Types::XIUExternalInterfaceFaultFlagID>()
+    inline constexpr AVX3Types::XIUExternalInterfaceFaultFlagID Default<AVX3Types::XIUExternalInterfaceFaultFlagID>()
     {
         return AVX3Types::XIUExternalInterfaceFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::XIUExternalInterfaceFaultFlagID>()
+    inline constexpr uint32_t Width<AVX3Types::XIUExternalInterfaceFaultFlagID>()
     {
         return AVX3Types::XIUExternalInterfaceFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::XIUExternalInterfaceFaultFlagID value )
+    inline constexpr bool IsValid( AVX3Types::XIUExternalInterfaceFaultFlagID value )
     {
         switch ( value )
         {
@@ -9440,19 +9440,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::LCULocalControlFaultFlagID Default<AVX3Types::LCULocalControlFaultFlagID>()
+    inline constexpr AVX3Types::LCULocalControlFaultFlagID Default<AVX3Types::LCULocalControlFaultFlagID>()
     {
         return AVX3Types::LCULocalControlFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::LCULocalControlFaultFlagID>()
+    inline constexpr uint32_t Width<AVX3Types::LCULocalControlFaultFlagID>()
     {
         return AVX3Types::LCULocalControlFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::LCULocalControlFaultFlagID value )
+    inline constexpr bool IsValid( AVX3Types::LCULocalControlFaultFlagID value )
     {
         switch ( value )
         {
@@ -9499,19 +9499,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::VDRIUBusGuardianFaultFlagID Default<AVX3Types::VDRIUBusGuardianFaultFlagID>()
+    inline constexpr AVX3Types::VDRIUBusGuardianFaultFlagID Default<AVX3Types::VDRIUBusGuardianFaultFlagID>()
     {
         return AVX3Types::VDRIUBusGuardianFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::VDRIUBusGuardianFaultFlagID>()
+    inline constexpr uint32_t Width<AVX3Types::VDRIUBusGuardianFaultFlagID>()
     {
         return AVX3Types::VDRIUBusGuardianFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::VDRIUBusGuardianFaultFlagID value )
+    inline constexpr bool IsValid( AVX3Types::VDRIUBusGuardianFaultFlagID value )
     {
         switch ( value )
         {
@@ -9541,19 +9541,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::VDRIUExternalInterfaceFaultFlagID Default<AVX3Types::VDRIUExternalInterfaceFaultFlagID>()
+    inline constexpr AVX3Types::VDRIUExternalInterfaceFaultFlagID Default<AVX3Types::VDRIUExternalInterfaceFaultFlagID>()
     {
         return AVX3Types::VDRIUExternalInterfaceFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::VDRIUExternalInterfaceFaultFlagID>()
+    inline constexpr uint32_t Width<AVX3Types::VDRIUExternalInterfaceFaultFlagID>()
     {
         return AVX3Types::VDRIUExternalInterfaceFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::VDRIUExternalInterfaceFaultFlagID value )
+    inline constexpr bool IsValid( AVX3Types::VDRIUExternalInterfaceFaultFlagID value )
     {
         switch ( value )
         {
@@ -9586,19 +9586,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::xJUConsoleFaultFlagID Default<AVX3Types::xJUConsoleFaultFlagID>()
+    inline constexpr AVX3Types::xJUConsoleFaultFlagID Default<AVX3Types::xJUConsoleFaultFlagID>()
     {
         return AVX3Types::xJUConsoleFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::xJUConsoleFaultFlagID>()
+    inline constexpr uint32_t Width<AVX3Types::xJUConsoleFaultFlagID>()
     {
         return AVX3Types::xJUConsoleFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::xJUConsoleFaultFlagID value )
+    inline constexpr bool IsValid( AVX3Types::xJUConsoleFaultFlagID value )
     {
         switch ( value )
         {
@@ -9635,18 +9635,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::ErrorState Default<AVX3Types::ErrorState>()
+    inline constexpr AVX3Types::ErrorState Default<AVX3Types::ErrorState>()
     {
         return AVX3Types::ErrorState::None;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::ErrorState>()
+    inline constexpr uint32_t Width<AVX3Types::ErrorState>()
     {
         return AVX3Types::ErrorStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::ErrorState value )
+    inline constexpr bool IsValid( AVX3Types::ErrorState value )
     {
         switch ( value )
         {
@@ -9663,18 +9663,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::RemoteErrorID Default<AVX3Types::RemoteErrorID>()
+    inline constexpr AVX3Types::RemoteErrorID Default<AVX3Types::RemoteErrorID>()
     {
         return AVX3Types::RemoteErrorID::None;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::RemoteErrorID>()
+    inline constexpr uint32_t Width<AVX3Types::RemoteErrorID>()
     {
         return AVX3Types::RemoteErrorIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::RemoteErrorID value )
+    inline constexpr bool IsValid( AVX3Types::RemoteErrorID value )
     {
         switch ( value )
         {
@@ -9739,18 +9739,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::DEPRECATEDPropulsionLineErrorID Default<AVX3Types::DEPRECATEDPropulsionLineErrorID>()
+    inline constexpr AVX3Types::DEPRECATEDPropulsionLineErrorID Default<AVX3Types::DEPRECATEDPropulsionLineErrorID>()
     {
         return AVX3Types::DEPRECATEDPropulsionLineErrorID::None;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::DEPRECATEDPropulsionLineErrorID>()
+    inline constexpr uint32_t Width<AVX3Types::DEPRECATEDPropulsionLineErrorID>()
     {
         return AVX3Types::DEPRECATEDPropulsionLineErrorIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::DEPRECATEDPropulsionLineErrorID value )
+    inline constexpr bool IsValid( AVX3Types::DEPRECATEDPropulsionLineErrorID value )
     {
         switch ( value )
         {
@@ -9827,18 +9827,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::PropulsionLineErrorID Default<AVX3Types::PropulsionLineErrorID>()
+    inline constexpr AVX3Types::PropulsionLineErrorID Default<AVX3Types::PropulsionLineErrorID>()
     {
         return AVX3Types::PropulsionLineErrorID::None;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::PropulsionLineErrorID>()
+    inline constexpr uint32_t Width<AVX3Types::PropulsionLineErrorID>()
     {
         return AVX3Types::PropulsionLineErrorIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::PropulsionLineErrorID value )
+    inline constexpr bool IsValid( AVX3Types::PropulsionLineErrorID value )
     {
         switch ( value )
         {
@@ -9945,18 +9945,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::BackupErrorID Default<AVX3Types::BackupErrorID>()
+    inline constexpr AVX3Types::BackupErrorID Default<AVX3Types::BackupErrorID>()
     {
         return AVX3Types::BackupErrorID::None;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::BackupErrorID>()
+    inline constexpr uint32_t Width<AVX3Types::BackupErrorID>()
     {
         return AVX3Types::BackupErrorIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::BackupErrorID value )
+    inline constexpr bool IsValid( AVX3Types::BackupErrorID value )
     {
         switch ( value )
         {
@@ -9983,18 +9983,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::ElectricalSystemErrorID Default<AVX3Types::ElectricalSystemErrorID>()
+    inline constexpr AVX3Types::ElectricalSystemErrorID Default<AVX3Types::ElectricalSystemErrorID>()
     {
         return AVX3Types::ElectricalSystemErrorID::None;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::ElectricalSystemErrorID>()
+    inline constexpr uint32_t Width<AVX3Types::ElectricalSystemErrorID>()
     {
         return AVX3Types::ElectricalSystemErrorIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::ElectricalSystemErrorID value )
+    inline constexpr bool IsValid( AVX3Types::ElectricalSystemErrorID value )
     {
         switch ( value )
         {
@@ -10413,18 +10413,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::NotificationState Default<AVX3Types::NotificationState>()
+    inline constexpr AVX3Types::NotificationState Default<AVX3Types::NotificationState>()
     {
         return AVX3Types::NotificationState::Error;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::NotificationState>()
+    inline constexpr uint32_t Width<AVX3Types::NotificationState>()
     {
         return AVX3Types::NotificationStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::NotificationState value )
+    inline constexpr bool IsValid( AVX3Types::NotificationState value )
     {
         switch ( value )
         {
@@ -10441,18 +10441,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::DiagnosticCode Default<AVX3Types::DiagnosticCode>()
+    inline constexpr AVX3Types::DiagnosticCode Default<AVX3Types::DiagnosticCode>()
     {
         return AVX3Types::DiagnosticCode::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::DiagnosticCode>()
+    inline constexpr uint32_t Width<AVX3Types::DiagnosticCode>()
     {
         return AVX3Types::DiagnosticCodeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::DiagnosticCode value )
+    inline constexpr bool IsValid( AVX3Types::DiagnosticCode value )
     {
         switch ( value )
         {
@@ -11803,18 +11803,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::SupplyID Default<AVX3Types::SupplyID>()
+    inline constexpr AVX3Types::SupplyID Default<AVX3Types::SupplyID>()
     {
         return AVX3Types::SupplyID::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::SupplyID>()
+    inline constexpr uint32_t Width<AVX3Types::SupplyID>()
     {
         return AVX3Types::SupplyIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::SupplyID value )
+    inline constexpr bool IsValid( AVX3Types::SupplyID value )
     {
         switch ( value )
         {
@@ -11829,19 +11829,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::AxisSupervisorFailedFlagID Default<AVX3Types::AxisSupervisorFailedFlagID>()
+    inline constexpr AVX3Types::AxisSupervisorFailedFlagID Default<AVX3Types::AxisSupervisorFailedFlagID>()
     {
         return AVX3Types::AxisSupervisorFailedFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::AxisSupervisorFailedFlagID>()
+    inline constexpr uint32_t Width<AVX3Types::AxisSupervisorFailedFlagID>()
     {
         return AVX3Types::AxisSupervisorFailedFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::AxisSupervisorFailedFlagID value )
+    inline constexpr bool IsValid( AVX3Types::AxisSupervisorFailedFlagID value )
     {
         switch ( value )
         {
@@ -11860,19 +11860,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::AxisSupervisorDegradedFlagID Default<AVX3Types::AxisSupervisorDegradedFlagID>()
+    inline constexpr AVX3Types::AxisSupervisorDegradedFlagID Default<AVX3Types::AxisSupervisorDegradedFlagID>()
     {
         return AVX3Types::AxisSupervisorDegradedFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::AxisSupervisorDegradedFlagID>()
+    inline constexpr uint32_t Width<AVX3Types::AxisSupervisorDegradedFlagID>()
     {
         return AVX3Types::AxisSupervisorDegradedFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::AxisSupervisorDegradedFlagID value )
+    inline constexpr bool IsValid( AVX3Types::AxisSupervisorDegradedFlagID value )
     {
         switch ( value )
         {
@@ -11892,19 +11892,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::JetSetupMeasurement Default<AVX3Types::JetSetupMeasurement>()
+    inline constexpr AVX3Types::JetSetupMeasurement Default<AVX3Types::JetSetupMeasurement>()
     {
         return AVX3Types::JetSetupMeasurement{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::JetSetupMeasurement>()
+    inline constexpr uint32_t Width<AVX3Types::JetSetupMeasurement>()
     {
         return AVX3Types::JetSetupMeasurementWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::JetSetupMeasurement value )
+    inline constexpr bool IsValid( AVX3Types::JetSetupMeasurement value )
     {
         switch ( value )
         {
@@ -11919,19 +11919,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::JetSetupStep Default<AVX3Types::JetSetupStep>()
+    inline constexpr AVX3Types::JetSetupStep Default<AVX3Types::JetSetupStep>()
     {
         return AVX3Types::JetSetupStep{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::JetSetupStep>()
+    inline constexpr uint32_t Width<AVX3Types::JetSetupStep>()
     {
         return AVX3Types::JetSetupStepWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::JetSetupStep value )
+    inline constexpr bool IsValid( AVX3Types::JetSetupStep value )
     {
         switch ( value )
         {
@@ -11950,19 +11950,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::JetSetupResult Default<AVX3Types::JetSetupResult>()
+    inline constexpr AVX3Types::JetSetupResult Default<AVX3Types::JetSetupResult>()
     {
         return AVX3Types::JetSetupResult{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::JetSetupResult>()
+    inline constexpr uint32_t Width<AVX3Types::JetSetupResult>()
     {
         return AVX3Types::JetSetupResultWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::JetSetupResult value )
+    inline constexpr bool IsValid( AVX3Types::JetSetupResult value )
     {
         switch ( value )
         {
@@ -11981,18 +11981,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::JetSetupShaftEngagementState Default<AVX3Types::JetSetupShaftEngagementState>()
+    inline constexpr AVX3Types::JetSetupShaftEngagementState Default<AVX3Types::JetSetupShaftEngagementState>()
     {
         return AVX3Types::JetSetupShaftEngagementState::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::JetSetupShaftEngagementState>()
+    inline constexpr uint32_t Width<AVX3Types::JetSetupShaftEngagementState>()
     {
         return AVX3Types::JetSetupShaftEngagementStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::JetSetupShaftEngagementState value )
+    inline constexpr bool IsValid( AVX3Types::JetSetupShaftEngagementState value )
     {
         switch ( value )
         {
@@ -12008,18 +12008,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::JetSetupShaftEngagementError Default<AVX3Types::JetSetupShaftEngagementError>()
+    inline constexpr AVX3Types::JetSetupShaftEngagementError Default<AVX3Types::JetSetupShaftEngagementError>()
     {
         return AVX3Types::JetSetupShaftEngagementError::OK;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::JetSetupShaftEngagementError>()
+    inline constexpr uint32_t Width<AVX3Types::JetSetupShaftEngagementError>()
     {
         return AVX3Types::JetSetupShaftEngagementErrorWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::JetSetupShaftEngagementError value )
+    inline constexpr bool IsValid( AVX3Types::JetSetupShaftEngagementError value )
     {
         switch ( value )
         {
@@ -12036,19 +12036,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::InstanceCode Default<AVX3Types::InstanceCode>()
+    inline constexpr AVX3Types::InstanceCode Default<AVX3Types::InstanceCode>()
     {
         return AVX3Types::InstanceCode{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::InstanceCode>()
+    inline constexpr uint32_t Width<AVX3Types::InstanceCode>()
     {
         return AVX3Types::InstanceCodeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::InstanceCode value )
+    inline constexpr bool IsValid( AVX3Types::InstanceCode value )
     {
         switch ( value )
         {
@@ -12069,19 +12069,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::XCPElectricalSystemInstanceCode Default<AVX3Types::XCPElectricalSystemInstanceCode>()
+    inline constexpr AVX3Types::XCPElectricalSystemInstanceCode Default<AVX3Types::XCPElectricalSystemInstanceCode>()
     {
         return AVX3Types::XCPElectricalSystemInstanceCode{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::XCPElectricalSystemInstanceCode>()
+    inline constexpr uint32_t Width<AVX3Types::XCPElectricalSystemInstanceCode>()
     {
         return AVX3Types::XCPElectricalSystemInstanceCodeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::XCPElectricalSystemInstanceCode value )
+    inline constexpr bool IsValid( AVX3Types::XCPElectricalSystemInstanceCode value )
     {
         switch ( value )
         {
@@ -12098,19 +12098,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::ElectricalSystemInstanceCode Default<AVX3Types::ElectricalSystemInstanceCode>()
+    inline constexpr AVX3Types::ElectricalSystemInstanceCode Default<AVX3Types::ElectricalSystemInstanceCode>()
     {
         return AVX3Types::ElectricalSystemInstanceCode{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::ElectricalSystemInstanceCode>()
+    inline constexpr uint32_t Width<AVX3Types::ElectricalSystemInstanceCode>()
     {
         return AVX3Types::ElectricalSystemInstanceCodeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::ElectricalSystemInstanceCode value )
+    inline constexpr bool IsValid( AVX3Types::ElectricalSystemInstanceCode value )
     {
         switch ( value )
         {
@@ -12125,19 +12125,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::NotificationLevel Default<AVX3Types::NotificationLevel>()
+    inline constexpr AVX3Types::NotificationLevel Default<AVX3Types::NotificationLevel>()
     {
         return AVX3Types::NotificationLevel{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::NotificationLevel>()
+    inline constexpr uint32_t Width<AVX3Types::NotificationLevel>()
     {
         return AVX3Types::NotificationLevelWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::NotificationLevel value )
+    inline constexpr bool IsValid( AVX3Types::NotificationLevel value )
     {
         switch ( value )
         {
@@ -12153,18 +12153,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::JetSensorInput Default<AVX3Types::JetSensorInput>()
+    inline constexpr AVX3Types::JetSensorInput Default<AVX3Types::JetSensorInput>()
     {
         return AVX3Types::JetSensorInput::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::JetSensorInput>()
+    inline constexpr uint32_t Width<AVX3Types::JetSensorInput>()
     {
         return AVX3Types::JetSensorInputWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::JetSensorInput value )
+    inline constexpr bool IsValid( AVX3Types::JetSensorInput value )
     {
         switch ( value )
         {
@@ -12192,19 +12192,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::VoyageDataReportMode Default<AVX3Types::VoyageDataReportMode>()
+    inline constexpr AVX3Types::VoyageDataReportMode Default<AVX3Types::VoyageDataReportMode>()
     {
         return AVX3Types::VoyageDataReportMode{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::VoyageDataReportMode>()
+    inline constexpr uint32_t Width<AVX3Types::VoyageDataReportMode>()
     {
         return AVX3Types::VoyageDataReportModeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::VoyageDataReportMode value )
+    inline constexpr bool IsValid( AVX3Types::VoyageDataReportMode value )
     {
         switch ( value )
         {
@@ -12220,19 +12220,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::VoyageDataSentenceRate Default<AVX3Types::VoyageDataSentenceRate>()
+    inline constexpr AVX3Types::VoyageDataSentenceRate Default<AVX3Types::VoyageDataSentenceRate>()
     {
         return AVX3Types::VoyageDataSentenceRate{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::VoyageDataSentenceRate>()
+    inline constexpr uint32_t Width<AVX3Types::VoyageDataSentenceRate>()
     {
         return AVX3Types::VoyageDataSentenceRateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::VoyageDataSentenceRate value )
+    inline constexpr bool IsValid( AVX3Types::VoyageDataSentenceRate value )
     {
         switch ( value )
         {
@@ -12249,18 +12249,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::RegistrationStatus Default<AVX3Types::RegistrationStatus>()
+    inline constexpr AVX3Types::RegistrationStatus Default<AVX3Types::RegistrationStatus>()
     {
         return AVX3Types::RegistrationStatus::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::RegistrationStatus>()
+    inline constexpr uint32_t Width<AVX3Types::RegistrationStatus>()
     {
         return AVX3Types::RegistrationStatusWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::RegistrationStatus value )
+    inline constexpr bool IsValid( AVX3Types::RegistrationStatus value )
     {
         switch ( value )
         {
@@ -12278,18 +12278,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::SupportOperation Default<AVX3Types::SupportOperation>()
+    inline constexpr AVX3Types::SupportOperation Default<AVX3Types::SupportOperation>()
     {
         return AVX3Types::SupportOperation::Error;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::SupportOperation>()
+    inline constexpr uint32_t Width<AVX3Types::SupportOperation>()
     {
         return AVX3Types::SupportOperationWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::SupportOperation value )
+    inline constexpr bool IsValid( AVX3Types::SupportOperation value )
     {
         switch ( value )
         {
@@ -12321,18 +12321,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::LeverOrdering Default<AVX3Types::LeverOrdering>()
+    inline constexpr AVX3Types::LeverOrdering Default<AVX3Types::LeverOrdering>()
     {
         return AVX3Types::LeverOrdering::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::LeverOrdering>()
+    inline constexpr uint32_t Width<AVX3Types::LeverOrdering>()
     {
         return AVX3Types::LeverOrderingWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::LeverOrdering value )
+    inline constexpr bool IsValid( AVX3Types::LeverOrdering value )
     {
         switch ( value )
         {
@@ -12348,18 +12348,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::UnitStatus Default<AVX3Types::UnitStatus>()
+    inline constexpr AVX3Types::UnitStatus Default<AVX3Types::UnitStatus>()
     {
         return AVX3Types::UnitStatus::Error;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::UnitStatus>()
+    inline constexpr uint32_t Width<AVX3Types::UnitStatus>()
     {
         return AVX3Types::UnitStatusWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::UnitStatus value )
+    inline constexpr bool IsValid( AVX3Types::UnitStatus value )
     {
         switch ( value )
         {
@@ -12376,18 +12376,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::NetworkContext Default<AVX3Types::NetworkContext>()
+    inline constexpr AVX3Types::NetworkContext Default<AVX3Types::NetworkContext>()
     {
         return AVX3Types::NetworkContext::Error;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::NetworkContext>()
+    inline constexpr uint32_t Width<AVX3Types::NetworkContext>()
     {
         return AVX3Types::NetworkContextWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::NetworkContext value )
+    inline constexpr bool IsValid( AVX3Types::NetworkContext value )
     {
         switch ( value )
         {
@@ -12414,18 +12414,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::SystemContext Default<AVX3Types::SystemContext>()
+    inline constexpr AVX3Types::SystemContext Default<AVX3Types::SystemContext>()
     {
         return AVX3Types::SystemContext::Error;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::SystemContext>()
+    inline constexpr uint32_t Width<AVX3Types::SystemContext>()
     {
         return AVX3Types::SystemContextWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::SystemContext value )
+    inline constexpr bool IsValid( AVX3Types::SystemContext value )
     {
         switch ( value )
         {
@@ -12454,18 +12454,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::MeasurementsFunction Default<AVX3Types::MeasurementsFunction>()
+    inline constexpr AVX3Types::MeasurementsFunction Default<AVX3Types::MeasurementsFunction>()
     {
         return AVX3Types::MeasurementsFunction::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::MeasurementsFunction>()
+    inline constexpr uint32_t Width<AVX3Types::MeasurementsFunction>()
     {
         return AVX3Types::MeasurementsFunctionWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::MeasurementsFunction value )
+    inline constexpr bool IsValid( AVX3Types::MeasurementsFunction value )
     {
         switch ( value )
         {
@@ -12488,18 +12488,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::UnitFunction Default<AVX3Types::UnitFunction>()
+    inline constexpr AVX3Types::UnitFunction Default<AVX3Types::UnitFunction>()
     {
         return AVX3Types::UnitFunction::Error;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::UnitFunction>()
+    inline constexpr uint32_t Width<AVX3Types::UnitFunction>()
     {
         return AVX3Types::UnitFunctionWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::UnitFunction value )
+    inline constexpr bool IsValid( AVX3Types::UnitFunction value )
     {
         switch ( value )
         {
@@ -12517,18 +12517,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::VesselPowerMode Default<AVX3Types::VesselPowerMode>()
+    inline constexpr AVX3Types::VesselPowerMode Default<AVX3Types::VesselPowerMode>()
     {
         return AVX3Types::VesselPowerMode::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::VesselPowerMode>()
+    inline constexpr uint32_t Width<AVX3Types::VesselPowerMode>()
     {
         return AVX3Types::VesselPowerModeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::VesselPowerMode value )
+    inline constexpr bool IsValid( AVX3Types::VesselPowerMode value )
     {
         switch ( value )
         {
@@ -12550,18 +12550,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::PropulsionLinePowerMode Default<AVX3Types::PropulsionLinePowerMode>()
+    inline constexpr AVX3Types::PropulsionLinePowerMode Default<AVX3Types::PropulsionLinePowerMode>()
     {
         return AVX3Types::PropulsionLinePowerMode::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::PropulsionLinePowerMode>()
+    inline constexpr uint32_t Width<AVX3Types::PropulsionLinePowerMode>()
     {
         return AVX3Types::PropulsionLinePowerModeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::PropulsionLinePowerMode value )
+    inline constexpr bool IsValid( AVX3Types::PropulsionLinePowerMode value )
     {
         switch ( value )
         {
@@ -12584,18 +12584,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::ElectricalSystemPowerMode Default<AVX3Types::ElectricalSystemPowerMode>()
+    inline constexpr AVX3Types::ElectricalSystemPowerMode Default<AVX3Types::ElectricalSystemPowerMode>()
     {
         return AVX3Types::ElectricalSystemPowerMode::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::ElectricalSystemPowerMode>()
+    inline constexpr uint32_t Width<AVX3Types::ElectricalSystemPowerMode>()
     {
         return AVX3Types::ElectricalSystemPowerModeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::ElectricalSystemPowerMode value )
+    inline constexpr bool IsValid( AVX3Types::ElectricalSystemPowerMode value )
     {
         switch ( value )
         {
@@ -12618,18 +12618,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::PropulsionLinePowerModeLock Default<AVX3Types::PropulsionLinePowerModeLock>()
+    inline constexpr AVX3Types::PropulsionLinePowerModeLock Default<AVX3Types::PropulsionLinePowerModeLock>()
     {
         return AVX3Types::PropulsionLinePowerModeLock::Error;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::PropulsionLinePowerModeLock>()
+    inline constexpr uint32_t Width<AVX3Types::PropulsionLinePowerModeLock>()
     {
         return AVX3Types::PropulsionLinePowerModeLockWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::PropulsionLinePowerModeLock value )
+    inline constexpr bool IsValid( AVX3Types::PropulsionLinePowerModeLock value )
     {
         switch ( value )
         {
@@ -12646,18 +12646,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::VirtualAnchorMode Default<AVX3Types::VirtualAnchorMode>()
+    inline constexpr AVX3Types::VirtualAnchorMode Default<AVX3Types::VirtualAnchorMode>()
     {
         return AVX3Types::VirtualAnchorMode::Error;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::VirtualAnchorMode>()
+    inline constexpr uint32_t Width<AVX3Types::VirtualAnchorMode>()
     {
         return AVX3Types::VirtualAnchorModeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::VirtualAnchorMode value )
+    inline constexpr bool IsValid( AVX3Types::VirtualAnchorMode value )
     {
         switch ( value )
         {
@@ -12671,18 +12671,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::FrameReference Default<AVX3Types::FrameReference>()
+    inline constexpr AVX3Types::FrameReference Default<AVX3Types::FrameReference>()
     {
         return AVX3Types::FrameReference::Error;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::FrameReference>()
+    inline constexpr uint32_t Width<AVX3Types::FrameReference>()
     {
         return AVX3Types::FrameReferenceWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::FrameReference value )
+    inline constexpr bool IsValid( AVX3Types::FrameReference value )
     {
         switch ( value )
         {
@@ -12699,19 +12699,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::OperatorHMIRole Default<AVX3Types::OperatorHMIRole>()
+    inline constexpr AVX3Types::OperatorHMIRole Default<AVX3Types::OperatorHMIRole>()
     {
         return AVX3Types::OperatorHMIRole{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<AVX3Types::OperatorHMIRole>()
+    inline constexpr uint32_t Width<AVX3Types::OperatorHMIRole>()
     {
         return AVX3Types::OperatorHMIRoleWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::OperatorHMIRole value )
+    inline constexpr bool IsValid( AVX3Types::OperatorHMIRole value )
     {
         switch ( value )
         {
@@ -12727,18 +12727,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::DEPRECATEDGearboxControlStatus Default<AVX3Types::DEPRECATEDGearboxControlStatus>()
+    inline constexpr AVX3Types::DEPRECATEDGearboxControlStatus Default<AVX3Types::DEPRECATEDGearboxControlStatus>()
     {
         return AVX3Types::DEPRECATEDGearboxControlStatus::Available;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::DEPRECATEDGearboxControlStatus>()
+    inline constexpr uint32_t Width<AVX3Types::DEPRECATEDGearboxControlStatus>()
     {
         return AVX3Types::DEPRECATEDGearboxControlStatusWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::DEPRECATEDGearboxControlStatus value )
+    inline constexpr bool IsValid( AVX3Types::DEPRECATEDGearboxControlStatus value )
     {
         switch ( value )
         {
@@ -12757,18 +12757,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::GearboxControlStatus Default<AVX3Types::GearboxControlStatus>()
+    inline constexpr AVX3Types::GearboxControlStatus Default<AVX3Types::GearboxControlStatus>()
     {
         return AVX3Types::GearboxControlStatus::NotFitted;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::GearboxControlStatus>()
+    inline constexpr uint32_t Width<AVX3Types::GearboxControlStatus>()
     {
         return AVX3Types::GearboxControlStatusWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::GearboxControlStatus value )
+    inline constexpr bool IsValid( AVX3Types::GearboxControlStatus value )
     {
         switch ( value )
         {
@@ -12790,18 +12790,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::PropulsionLineEvent Default<AVX3Types::PropulsionLineEvent>()
+    inline constexpr AVX3Types::PropulsionLineEvent Default<AVX3Types::PropulsionLineEvent>()
     {
         return AVX3Types::PropulsionLineEvent::Error;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::PropulsionLineEvent>()
+    inline constexpr uint32_t Width<AVX3Types::PropulsionLineEvent>()
     {
         return AVX3Types::PropulsionLineEventWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::PropulsionLineEvent value )
+    inline constexpr bool IsValid( AVX3Types::PropulsionLineEvent value )
     {
         switch ( value )
         {
@@ -12817,18 +12817,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::ElectricalSystemControlStrategy Default<AVX3Types::ElectricalSystemControlStrategy>()
+    inline constexpr AVX3Types::ElectricalSystemControlStrategy Default<AVX3Types::ElectricalSystemControlStrategy>()
     {
         return AVX3Types::ElectricalSystemControlStrategy::Invalid;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::ElectricalSystemControlStrategy>()
+    inline constexpr uint32_t Width<AVX3Types::ElectricalSystemControlStrategy>()
     {
         return AVX3Types::ElectricalSystemControlStrategyWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::ElectricalSystemControlStrategy value )
+    inline constexpr bool IsValid( AVX3Types::ElectricalSystemControlStrategy value )
     {
         switch ( value )
         {
@@ -12843,18 +12843,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::ElectricalSystemOperation Default<AVX3Types::ElectricalSystemOperation>()
+    inline constexpr AVX3Types::ElectricalSystemOperation Default<AVX3Types::ElectricalSystemOperation>()
     {
         return AVX3Types::ElectricalSystemOperation::NotFitted;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::ElectricalSystemOperation>()
+    inline constexpr uint32_t Width<AVX3Types::ElectricalSystemOperation>()
     {
         return AVX3Types::ElectricalSystemOperationWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::ElectricalSystemOperation value )
+    inline constexpr bool IsValid( AVX3Types::ElectricalSystemOperation value )
     {
         switch ( value )
         {
@@ -12874,18 +12874,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline AVX3Types::ElectricalSystemStartStopStatus Default<AVX3Types::ElectricalSystemStartStopStatus>()
+    inline constexpr AVX3Types::ElectricalSystemStartStopStatus Default<AVX3Types::ElectricalSystemStartStopStatus>()
     {
         return AVX3Types::ElectricalSystemStartStopStatus::NotFitted;
     }
     template<>
-    constexpr inline uint32_t Width<AVX3Types::ElectricalSystemStartStopStatus>()
+    inline constexpr uint32_t Width<AVX3Types::ElectricalSystemStartStopStatus>()
     {
         return AVX3Types::ElectricalSystemStartStopStatusWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( AVX3Types::ElectricalSystemStartStopStatus value )
+    inline constexpr bool IsValid( AVX3Types::ElectricalSystemStartStopStatus value )
     {
         switch ( value )
         {

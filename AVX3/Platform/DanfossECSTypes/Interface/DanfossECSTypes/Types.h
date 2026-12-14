@@ -2508,19 +2508,19 @@ namespace HamJet::Types
 {
     // Enums cannot have a default constructor (although they may be zero-initialised) so Default<T>() must be used to provide a proper default
     template <>
-    constexpr inline DanfossECSTypes::V1ConverterStatusFlagID Default<DanfossECSTypes::V1ConverterStatusFlagID>()
+    inline constexpr DanfossECSTypes::V1ConverterStatusFlagID Default<DanfossECSTypes::V1ConverterStatusFlagID>()
     {
         return DanfossECSTypes::V1ConverterStatusFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::V1ConverterStatusFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::V1ConverterStatusFlagID>()
     {
         return DanfossECSTypes::V1ConverterStatusFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::V1ConverterStatusFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::V1ConverterStatusFlagID value )
     {
         switch ( value )
         {
@@ -2536,18 +2536,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::V1ModuleState Default<DanfossECSTypes::V1ModuleState>()
+    inline constexpr DanfossECSTypes::V1ModuleState Default<DanfossECSTypes::V1ModuleState>()
     {
         return DanfossECSTypes::V1ModuleState::Initializing;
     }
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::V1ModuleState>()
+    inline constexpr uint32_t Width<DanfossECSTypes::V1ModuleState>()
     {
         return DanfossECSTypes::V1ModuleStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::V1ModuleState value )
+    inline constexpr bool IsValid( DanfossECSTypes::V1ModuleState value )
     {
         switch ( value )
         {
@@ -2566,19 +2566,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::InverterFault1FlagID Default<DanfossECSTypes::InverterFault1FlagID>()
+    inline constexpr DanfossECSTypes::InverterFault1FlagID Default<DanfossECSTypes::InverterFault1FlagID>()
     {
         return DanfossECSTypes::InverterFault1FlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::InverterFault1FlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::InverterFault1FlagID>()
     {
         return DanfossECSTypes::InverterFault1FlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::InverterFault1FlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::InverterFault1FlagID value )
     {
         switch ( value )
         {
@@ -2596,19 +2596,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::InverterFault2FlagID Default<DanfossECSTypes::InverterFault2FlagID>()
+    inline constexpr DanfossECSTypes::InverterFault2FlagID Default<DanfossECSTypes::InverterFault2FlagID>()
     {
         return DanfossECSTypes::InverterFault2FlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::InverterFault2FlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::InverterFault2FlagID>()
     {
         return DanfossECSTypes::InverterFault2FlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::InverterFault2FlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::InverterFault2FlagID value )
     {
         switch ( value )
         {
@@ -2633,19 +2633,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::V1InverterWarningFlagID Default<DanfossECSTypes::V1InverterWarningFlagID>()
+    inline constexpr DanfossECSTypes::V1InverterWarningFlagID Default<DanfossECSTypes::V1InverterWarningFlagID>()
     {
         return DanfossECSTypes::V1InverterWarningFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::V1InverterWarningFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::V1InverterWarningFlagID>()
     {
         return DanfossECSTypes::V1InverterWarningFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::V1InverterWarningFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::V1InverterWarningFlagID value )
     {
         switch ( value )
         {
@@ -2663,19 +2663,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::EnergyStorageSystemFaultFlagID Default<DanfossECSTypes::EnergyStorageSystemFaultFlagID>()
+    inline constexpr DanfossECSTypes::EnergyStorageSystemFaultFlagID Default<DanfossECSTypes::EnergyStorageSystemFaultFlagID>()
     {
         return DanfossECSTypes::EnergyStorageSystemFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::EnergyStorageSystemFaultFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::EnergyStorageSystemFaultFlagID>()
     {
         return DanfossECSTypes::EnergyStorageSystemFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::EnergyStorageSystemFaultFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::EnergyStorageSystemFaultFlagID value )
     {
         switch ( value )
         {
@@ -2691,19 +2691,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::EnergyStorageSystemWarningFlagID Default<DanfossECSTypes::EnergyStorageSystemWarningFlagID>()
+    inline constexpr DanfossECSTypes::EnergyStorageSystemWarningFlagID Default<DanfossECSTypes::EnergyStorageSystemWarningFlagID>()
     {
         return DanfossECSTypes::EnergyStorageSystemWarningFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::EnergyStorageSystemWarningFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::EnergyStorageSystemWarningFlagID>()
     {
         return DanfossECSTypes::EnergyStorageSystemWarningFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::EnergyStorageSystemWarningFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::EnergyStorageSystemWarningFlagID value )
     {
         switch ( value )
         {
@@ -2722,19 +2722,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::DCLinkStatusFlagID Default<DanfossECSTypes::DCLinkStatusFlagID>()
+    inline constexpr DanfossECSTypes::DCLinkStatusFlagID Default<DanfossECSTypes::DCLinkStatusFlagID>()
     {
         return DanfossECSTypes::DCLinkStatusFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::DCLinkStatusFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::DCLinkStatusFlagID>()
     {
         return DanfossECSTypes::DCLinkStatusFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::DCLinkStatusFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::DCLinkStatusFlagID value )
     {
         switch ( value )
         {
@@ -2747,19 +2747,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::DCLinkWarningFlagID Default<DanfossECSTypes::DCLinkWarningFlagID>()
+    inline constexpr DanfossECSTypes::DCLinkWarningFlagID Default<DanfossECSTypes::DCLinkWarningFlagID>()
     {
         return DanfossECSTypes::DCLinkWarningFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::DCLinkWarningFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::DCLinkWarningFlagID>()
     {
         return DanfossECSTypes::DCLinkWarningFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::DCLinkWarningFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::DCLinkWarningFlagID value )
     {
         switch ( value )
         {
@@ -2773,19 +2773,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::ModeStatusFlagID Default<DanfossECSTypes::ModeStatusFlagID>()
+    inline constexpr DanfossECSTypes::ModeStatusFlagID Default<DanfossECSTypes::ModeStatusFlagID>()
     {
         return DanfossECSTypes::ModeStatusFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::ModeStatusFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::ModeStatusFlagID>()
     {
         return DanfossECSTypes::ModeStatusFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::ModeStatusFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::ModeStatusFlagID value )
     {
         switch ( value )
         {
@@ -2802,19 +2802,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::VesselStatus1FlagID Default<DanfossECSTypes::VesselStatus1FlagID>()
+    inline constexpr DanfossECSTypes::VesselStatus1FlagID Default<DanfossECSTypes::VesselStatus1FlagID>()
     {
         return DanfossECSTypes::VesselStatus1FlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::VesselStatus1FlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::VesselStatus1FlagID>()
     {
         return DanfossECSTypes::VesselStatus1FlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::VesselStatus1FlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::VesselStatus1FlagID value )
     {
         switch ( value )
         {
@@ -2827,19 +2827,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::V1ConverterFaultFlagID Default<DanfossECSTypes::V1ConverterFaultFlagID>()
+    inline constexpr DanfossECSTypes::V1ConverterFaultFlagID Default<DanfossECSTypes::V1ConverterFaultFlagID>()
     {
         return DanfossECSTypes::V1ConverterFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::V1ConverterFaultFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::V1ConverterFaultFlagID>()
     {
         return DanfossECSTypes::V1ConverterFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::V1ConverterFaultFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::V1ConverterFaultFlagID value )
     {
         switch ( value )
         {
@@ -2861,18 +2861,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::PropulsionMode Default<DanfossECSTypes::PropulsionMode>()
+    inline constexpr DanfossECSTypes::PropulsionMode Default<DanfossECSTypes::PropulsionMode>()
     {
         return DanfossECSTypes::PropulsionMode::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::PropulsionMode>()
+    inline constexpr uint32_t Width<DanfossECSTypes::PropulsionMode>()
     {
         return DanfossECSTypes::PropulsionModeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::PropulsionMode value )
+    inline constexpr bool IsValid( DanfossECSTypes::PropulsionMode value )
     {
         switch ( value )
         {
@@ -2889,19 +2889,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::AllowedPropulsionModesFlagID Default<DanfossECSTypes::AllowedPropulsionModesFlagID>()
+    inline constexpr DanfossECSTypes::AllowedPropulsionModesFlagID Default<DanfossECSTypes::AllowedPropulsionModesFlagID>()
     {
         return DanfossECSTypes::AllowedPropulsionModesFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::AllowedPropulsionModesFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::AllowedPropulsionModesFlagID>()
     {
         return DanfossECSTypes::AllowedPropulsionModesFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::AllowedPropulsionModesFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::AllowedPropulsionModesFlagID value )
     {
         switch ( value )
         {
@@ -2917,19 +2917,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::VesselRequirementsFlagID Default<DanfossECSTypes::VesselRequirementsFlagID>()
+    inline constexpr DanfossECSTypes::VesselRequirementsFlagID Default<DanfossECSTypes::VesselRequirementsFlagID>()
     {
         return DanfossECSTypes::VesselRequirementsFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::VesselRequirementsFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::VesselRequirementsFlagID>()
     {
         return DanfossECSTypes::VesselRequirementsFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::VesselRequirementsFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::VesselRequirementsFlagID value )
     {
         switch ( value )
         {
@@ -2945,19 +2945,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::PropulsionStateFlagID Default<DanfossECSTypes::PropulsionStateFlagID>()
+    inline constexpr DanfossECSTypes::PropulsionStateFlagID Default<DanfossECSTypes::PropulsionStateFlagID>()
     {
         return DanfossECSTypes::PropulsionStateFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::PropulsionStateFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::PropulsionStateFlagID>()
     {
         return DanfossECSTypes::PropulsionStateFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::PropulsionStateFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::PropulsionStateFlagID value )
     {
         switch ( value )
         {
@@ -2973,18 +2973,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::BatteryConnectionMode Default<DanfossECSTypes::BatteryConnectionMode>()
+    inline constexpr DanfossECSTypes::BatteryConnectionMode Default<DanfossECSTypes::BatteryConnectionMode>()
     {
         return DanfossECSTypes::BatteryConnectionMode::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::BatteryConnectionMode>()
+    inline constexpr uint32_t Width<DanfossECSTypes::BatteryConnectionMode>()
     {
         return DanfossECSTypes::BatteryConnectionModeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::BatteryConnectionMode value )
+    inline constexpr bool IsValid( DanfossECSTypes::BatteryConnectionMode value )
     {
         switch ( value )
         {
@@ -2999,19 +2999,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::PowerplantNotificationFlagID Default<DanfossECSTypes::PowerplantNotificationFlagID>()
+    inline constexpr DanfossECSTypes::PowerplantNotificationFlagID Default<DanfossECSTypes::PowerplantNotificationFlagID>()
     {
         return DanfossECSTypes::PowerplantNotificationFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::PowerplantNotificationFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::PowerplantNotificationFlagID>()
     {
         return DanfossECSTypes::PowerplantNotificationFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::PowerplantNotificationFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::PowerplantNotificationFlagID value )
     {
         switch ( value )
         {
@@ -3026,19 +3026,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::ManualEnableFlagID Default<DanfossECSTypes::ManualEnableFlagID>()
+    inline constexpr DanfossECSTypes::ManualEnableFlagID Default<DanfossECSTypes::ManualEnableFlagID>()
     {
         return DanfossECSTypes::ManualEnableFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::ManualEnableFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::ManualEnableFlagID>()
     {
         return DanfossECSTypes::ManualEnableFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::ManualEnableFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::ManualEnableFlagID value )
     {
         switch ( value )
         {
@@ -3051,19 +3051,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::ManualDisableFlagID Default<DanfossECSTypes::ManualDisableFlagID>()
+    inline constexpr DanfossECSTypes::ManualDisableFlagID Default<DanfossECSTypes::ManualDisableFlagID>()
     {
         return DanfossECSTypes::ManualDisableFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::ManualDisableFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::ManualDisableFlagID>()
     {
         return DanfossECSTypes::ManualDisableFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::ManualDisableFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::ManualDisableFlagID value )
     {
         switch ( value )
         {
@@ -3076,19 +3076,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::FuseStatusFlagID Default<DanfossECSTypes::FuseStatusFlagID>()
+    inline constexpr DanfossECSTypes::FuseStatusFlagID Default<DanfossECSTypes::FuseStatusFlagID>()
     {
         return DanfossECSTypes::FuseStatusFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::FuseStatusFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::FuseStatusFlagID>()
     {
         return DanfossECSTypes::FuseStatusFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::FuseStatusFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::FuseStatusFlagID value )
     {
         switch ( value )
         {
@@ -3104,19 +3104,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::FuseWarningsFlagID Default<DanfossECSTypes::FuseWarningsFlagID>()
+    inline constexpr DanfossECSTypes::FuseWarningsFlagID Default<DanfossECSTypes::FuseWarningsFlagID>()
     {
         return DanfossECSTypes::FuseWarningsFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::FuseWarningsFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::FuseWarningsFlagID>()
     {
         return DanfossECSTypes::FuseWarningsFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::FuseWarningsFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::FuseWarningsFlagID value )
     {
         switch ( value )
         {
@@ -3132,19 +3132,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::AlarmStatusFlagID Default<DanfossECSTypes::AlarmStatusFlagID>()
+    inline constexpr DanfossECSTypes::AlarmStatusFlagID Default<DanfossECSTypes::AlarmStatusFlagID>()
     {
         return DanfossECSTypes::AlarmStatusFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::AlarmStatusFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::AlarmStatusFlagID>()
     {
         return DanfossECSTypes::AlarmStatusFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::AlarmStatusFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::AlarmStatusFlagID value )
     {
         switch ( value )
         {
@@ -3160,19 +3160,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::IOWarningWord1FlagID Default<DanfossECSTypes::IOWarningWord1FlagID>()
+    inline constexpr DanfossECSTypes::IOWarningWord1FlagID Default<DanfossECSTypes::IOWarningWord1FlagID>()
     {
         return DanfossECSTypes::IOWarningWord1FlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::IOWarningWord1FlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::IOWarningWord1FlagID>()
     {
         return DanfossECSTypes::IOWarningWord1FlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::IOWarningWord1FlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::IOWarningWord1FlagID value )
     {
         switch ( value )
         {
@@ -3200,19 +3200,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::IOWarningWord2FlagID Default<DanfossECSTypes::IOWarningWord2FlagID>()
+    inline constexpr DanfossECSTypes::IOWarningWord2FlagID Default<DanfossECSTypes::IOWarningWord2FlagID>()
     {
         return DanfossECSTypes::IOWarningWord2FlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::IOWarningWord2FlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::IOWarningWord2FlagID>()
     {
         return DanfossECSTypes::IOWarningWord2FlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::IOWarningWord2FlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::IOWarningWord2FlagID value )
     {
         switch ( value )
         {
@@ -3228,19 +3228,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::ConnectionLostWarningWordFlagID Default<DanfossECSTypes::ConnectionLostWarningWordFlagID>()
+    inline constexpr DanfossECSTypes::ConnectionLostWarningWordFlagID Default<DanfossECSTypes::ConnectionLostWarningWordFlagID>()
     {
         return DanfossECSTypes::ConnectionLostWarningWordFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::ConnectionLostWarningWordFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::ConnectionLostWarningWordFlagID>()
     {
         return DanfossECSTypes::ConnectionLostWarningWordFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::ConnectionLostWarningWordFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::ConnectionLostWarningWordFlagID value )
     {
         switch ( value )
         {
@@ -3253,19 +3253,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::ECSStatusFlagID Default<DanfossECSTypes::ECSStatusFlagID>()
+    inline constexpr DanfossECSTypes::ECSStatusFlagID Default<DanfossECSTypes::ECSStatusFlagID>()
     {
         return DanfossECSTypes::ECSStatusFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::ECSStatusFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::ECSStatusFlagID>()
     {
         return DanfossECSTypes::ECSStatusFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::ECSStatusFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::ECSStatusFlagID value )
     {
         switch ( value )
         {
@@ -3283,19 +3283,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::ECSWarningWord1FlagID Default<DanfossECSTypes::ECSWarningWord1FlagID>()
+    inline constexpr DanfossECSTypes::ECSWarningWord1FlagID Default<DanfossECSTypes::ECSWarningWord1FlagID>()
     {
         return DanfossECSTypes::ECSWarningWord1FlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::ECSWarningWord1FlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::ECSWarningWord1FlagID>()
     {
         return DanfossECSTypes::ECSWarningWord1FlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::ECSWarningWord1FlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::ECSWarningWord1FlagID value )
     {
         switch ( value )
         {
@@ -3323,19 +3323,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::ECSWarningWord2FlagID Default<DanfossECSTypes::ECSWarningWord2FlagID>()
+    inline constexpr DanfossECSTypes::ECSWarningWord2FlagID Default<DanfossECSTypes::ECSWarningWord2FlagID>()
     {
         return DanfossECSTypes::ECSWarningWord2FlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::ECSWarningWord2FlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::ECSWarningWord2FlagID>()
     {
         return DanfossECSTypes::ECSWarningWord2FlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::ECSWarningWord2FlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::ECSWarningWord2FlagID value )
     {
         switch ( value )
         {
@@ -3351,19 +3351,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::ECSFaultFlagID Default<DanfossECSTypes::ECSFaultFlagID>()
+    inline constexpr DanfossECSTypes::ECSFaultFlagID Default<DanfossECSTypes::ECSFaultFlagID>()
     {
         return DanfossECSTypes::ECSFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::ECSFaultFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::ECSFaultFlagID>()
     {
         return DanfossECSTypes::ECSFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::ECSFaultFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::ECSFaultFlagID value )
     {
         switch ( value )
         {
@@ -3377,19 +3377,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::VesselWarningsFlagID Default<DanfossECSTypes::VesselWarningsFlagID>()
+    inline constexpr DanfossECSTypes::VesselWarningsFlagID Default<DanfossECSTypes::VesselWarningsFlagID>()
     {
         return DanfossECSTypes::VesselWarningsFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::VesselWarningsFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::VesselWarningsFlagID>()
     {
         return DanfossECSTypes::VesselWarningsFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::VesselWarningsFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::VesselWarningsFlagID value )
     {
         switch ( value )
         {
@@ -3417,19 +3417,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::ACIsolatorStatusFlagID Default<DanfossECSTypes::ACIsolatorStatusFlagID>()
+    inline constexpr DanfossECSTypes::ACIsolatorStatusFlagID Default<DanfossECSTypes::ACIsolatorStatusFlagID>()
     {
         return DanfossECSTypes::ACIsolatorStatusFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::ACIsolatorStatusFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::ACIsolatorStatusFlagID>()
     {
         return DanfossECSTypes::ACIsolatorStatusFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::ACIsolatorStatusFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::ACIsolatorStatusFlagID value )
     {
         switch ( value )
         {
@@ -3443,19 +3443,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::RemoteControlStatus Default<DanfossECSTypes::RemoteControlStatus>()
+    inline constexpr DanfossECSTypes::RemoteControlStatus Default<DanfossECSTypes::RemoteControlStatus>()
     {
         return DanfossECSTypes::RemoteControlStatus{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::RemoteControlStatus>()
+    inline constexpr uint32_t Width<DanfossECSTypes::RemoteControlStatus>()
     {
         return DanfossECSTypes::RemoteControlStatusWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::RemoteControlStatus value )
+    inline constexpr bool IsValid( DanfossECSTypes::RemoteControlStatus value )
     {
         switch ( value )
         {
@@ -3471,19 +3471,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::RCSControlStationStatusFlagID Default<DanfossECSTypes::RCSControlStationStatusFlagID>()
+    inline constexpr DanfossECSTypes::RCSControlStationStatusFlagID Default<DanfossECSTypes::RCSControlStationStatusFlagID>()
     {
         return DanfossECSTypes::RCSControlStationStatusFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::RCSControlStationStatusFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::RCSControlStationStatusFlagID>()
     {
         return DanfossECSTypes::RCSControlStationStatusFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::RCSControlStationStatusFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::RCSControlStationStatusFlagID value )
     {
         switch ( value )
         {
@@ -3497,19 +3497,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::StartInterlockedNotificationFlagID Default<DanfossECSTypes::StartInterlockedNotificationFlagID>()
+    inline constexpr DanfossECSTypes::StartInterlockedNotificationFlagID Default<DanfossECSTypes::StartInterlockedNotificationFlagID>()
     {
         return DanfossECSTypes::StartInterlockedNotificationFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::StartInterlockedNotificationFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::StartInterlockedNotificationFlagID>()
     {
         return DanfossECSTypes::StartInterlockedNotificationFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::StartInterlockedNotificationFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::StartInterlockedNotificationFlagID value )
     {
         switch ( value )
         {
@@ -3526,19 +3526,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::RCSControlStationNotificationFlagID Default<DanfossECSTypes::RCSControlStationNotificationFlagID>()
+    inline constexpr DanfossECSTypes::RCSControlStationNotificationFlagID Default<DanfossECSTypes::RCSControlStationNotificationFlagID>()
     {
         return DanfossECSTypes::RCSControlStationNotificationFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::RCSControlStationNotificationFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::RCSControlStationNotificationFlagID>()
     {
         return DanfossECSTypes::RCSControlStationNotificationFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::RCSControlStationNotificationFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::RCSControlStationNotificationFlagID value )
     {
         switch ( value )
         {
@@ -3552,19 +3552,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::SeriesMode Default<DanfossECSTypes::SeriesMode>()
+    inline constexpr DanfossECSTypes::SeriesMode Default<DanfossECSTypes::SeriesMode>()
     {
         return DanfossECSTypes::SeriesMode{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::SeriesMode>()
+    inline constexpr uint32_t Width<DanfossECSTypes::SeriesMode>()
     {
         return DanfossECSTypes::SeriesModeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::SeriesMode value )
+    inline constexpr bool IsValid( DanfossECSTypes::SeriesMode value )
     {
         switch ( value )
         {
@@ -3581,19 +3581,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::ModuleManualStatusFlagID Default<DanfossECSTypes::ModuleManualStatusFlagID>()
+    inline constexpr DanfossECSTypes::ModuleManualStatusFlagID Default<DanfossECSTypes::ModuleManualStatusFlagID>()
     {
         return DanfossECSTypes::ModuleManualStatusFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::ModuleManualStatusFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::ModuleManualStatusFlagID>()
     {
         return DanfossECSTypes::ModuleManualStatusFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::ModuleManualStatusFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::ModuleManualStatusFlagID value )
     {
         switch ( value )
         {
@@ -3606,19 +3606,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::GensetModuleState Default<DanfossECSTypes::GensetModuleState>()
+    inline constexpr DanfossECSTypes::GensetModuleState Default<DanfossECSTypes::GensetModuleState>()
     {
         return DanfossECSTypes::GensetModuleState{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::GensetModuleState>()
+    inline constexpr uint32_t Width<DanfossECSTypes::GensetModuleState>()
     {
         return DanfossECSTypes::GensetModuleStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::GensetModuleState value )
+    inline constexpr bool IsValid( DanfossECSTypes::GensetModuleState value )
     {
         switch ( value )
         {
@@ -3640,19 +3640,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::PropulsionInverterStatusFlagID Default<DanfossECSTypes::PropulsionInverterStatusFlagID>()
+    inline constexpr DanfossECSTypes::PropulsionInverterStatusFlagID Default<DanfossECSTypes::PropulsionInverterStatusFlagID>()
     {
         return DanfossECSTypes::PropulsionInverterStatusFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::PropulsionInverterStatusFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::PropulsionInverterStatusFlagID>()
     {
         return DanfossECSTypes::PropulsionInverterStatusFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::PropulsionInverterStatusFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::PropulsionInverterStatusFlagID value )
     {
         switch ( value )
         {
@@ -3673,19 +3673,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::GensetInverterStatusFlagID Default<DanfossECSTypes::GensetInverterStatusFlagID>()
+    inline constexpr DanfossECSTypes::GensetInverterStatusFlagID Default<DanfossECSTypes::GensetInverterStatusFlagID>()
     {
         return DanfossECSTypes::GensetInverterStatusFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::GensetInverterStatusFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::GensetInverterStatusFlagID>()
     {
         return DanfossECSTypes::GensetInverterStatusFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::GensetInverterStatusFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::GensetInverterStatusFlagID value )
     {
         switch ( value )
         {
@@ -3704,19 +3704,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::HouseInverterStatusFlagID Default<DanfossECSTypes::HouseInverterStatusFlagID>()
+    inline constexpr DanfossECSTypes::HouseInverterStatusFlagID Default<DanfossECSTypes::HouseInverterStatusFlagID>()
     {
         return DanfossECSTypes::HouseInverterStatusFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::HouseInverterStatusFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::HouseInverterStatusFlagID>()
     {
         return DanfossECSTypes::HouseInverterStatusFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::HouseInverterStatusFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::HouseInverterStatusFlagID value )
     {
         switch ( value )
         {
@@ -3735,19 +3735,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::V2InverterStatus1FlagID Default<DanfossECSTypes::V2InverterStatus1FlagID>()
+    inline constexpr DanfossECSTypes::V2InverterStatus1FlagID Default<DanfossECSTypes::V2InverterStatus1FlagID>()
     {
         return DanfossECSTypes::V2InverterStatus1FlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::V2InverterStatus1FlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::V2InverterStatus1FlagID>()
     {
         return DanfossECSTypes::V2InverterStatus1FlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::V2InverterStatus1FlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::V2InverterStatus1FlagID value )
     {
         switch ( value )
         {
@@ -3760,19 +3760,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::V2ElectricMachineInverterFaultFlagID Default<DanfossECSTypes::V2ElectricMachineInverterFaultFlagID>()
+    inline constexpr DanfossECSTypes::V2ElectricMachineInverterFaultFlagID Default<DanfossECSTypes::V2ElectricMachineInverterFaultFlagID>()
     {
         return DanfossECSTypes::V2ElectricMachineInverterFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::V2ElectricMachineInverterFaultFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::V2ElectricMachineInverterFaultFlagID>()
     {
         return DanfossECSTypes::V2ElectricMachineInverterFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::V2ElectricMachineInverterFaultFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::V2ElectricMachineInverterFaultFlagID value )
     {
         switch ( value )
         {
@@ -3799,19 +3799,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::V2HouseLoadInverterFault1FlagID Default<DanfossECSTypes::V2HouseLoadInverterFault1FlagID>()
+    inline constexpr DanfossECSTypes::V2HouseLoadInverterFault1FlagID Default<DanfossECSTypes::V2HouseLoadInverterFault1FlagID>()
     {
         return DanfossECSTypes::V2HouseLoadInverterFault1FlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::V2HouseLoadInverterFault1FlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::V2HouseLoadInverterFault1FlagID>()
     {
         return DanfossECSTypes::V2HouseLoadInverterFault1FlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::V2HouseLoadInverterFault1FlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::V2HouseLoadInverterFault1FlagID value )
     {
         switch ( value )
         {
@@ -3836,19 +3836,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::V2HouseLoadInverterFault2FlagID Default<DanfossECSTypes::V2HouseLoadInverterFault2FlagID>()
+    inline constexpr DanfossECSTypes::V2HouseLoadInverterFault2FlagID Default<DanfossECSTypes::V2HouseLoadInverterFault2FlagID>()
     {
         return DanfossECSTypes::V2HouseLoadInverterFault2FlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::V2HouseLoadInverterFault2FlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::V2HouseLoadInverterFault2FlagID>()
     {
         return DanfossECSTypes::V2HouseLoadInverterFault2FlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::V2HouseLoadInverterFault2FlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::V2HouseLoadInverterFault2FlagID value )
     {
         switch ( value )
         {
@@ -3861,19 +3861,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::V2InverterWarning1FlagID Default<DanfossECSTypes::V2InverterWarning1FlagID>()
+    inline constexpr DanfossECSTypes::V2InverterWarning1FlagID Default<DanfossECSTypes::V2InverterWarning1FlagID>()
     {
         return DanfossECSTypes::V2InverterWarning1FlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::V2InverterWarning1FlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::V2InverterWarning1FlagID>()
     {
         return DanfossECSTypes::V2InverterWarning1FlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::V2InverterWarning1FlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::V2InverterWarning1FlagID value )
     {
         switch ( value )
         {
@@ -3889,19 +3889,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::V2InverterWarning2FlagID Default<DanfossECSTypes::V2InverterWarning2FlagID>()
+    inline constexpr DanfossECSTypes::V2InverterWarning2FlagID Default<DanfossECSTypes::V2InverterWarning2FlagID>()
     {
         return DanfossECSTypes::V2InverterWarning2FlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::V2InverterWarning2FlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::V2InverterWarning2FlagID>()
     {
         return DanfossECSTypes::V2InverterWarning2FlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::V2InverterWarning2FlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::V2InverterWarning2FlagID value )
     {
         switch ( value )
         {
@@ -3914,19 +3914,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::EngineStatusFlagID Default<DanfossECSTypes::EngineStatusFlagID>()
+    inline constexpr DanfossECSTypes::EngineStatusFlagID Default<DanfossECSTypes::EngineStatusFlagID>()
     {
         return DanfossECSTypes::EngineStatusFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::EngineStatusFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::EngineStatusFlagID>()
     {
         return DanfossECSTypes::EngineStatusFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::EngineStatusFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::EngineStatusFlagID value )
     {
         switch ( value )
         {
@@ -3941,19 +3941,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::EngineFaultFlagID Default<DanfossECSTypes::EngineFaultFlagID>()
+    inline constexpr DanfossECSTypes::EngineFaultFlagID Default<DanfossECSTypes::EngineFaultFlagID>()
     {
         return DanfossECSTypes::EngineFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::EngineFaultFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::EngineFaultFlagID>()
     {
         return DanfossECSTypes::EngineFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::EngineFaultFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::EngineFaultFlagID value )
     {
         switch ( value )
         {
@@ -3970,19 +3970,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::EngineWarningFlagID Default<DanfossECSTypes::EngineWarningFlagID>()
+    inline constexpr DanfossECSTypes::EngineWarningFlagID Default<DanfossECSTypes::EngineWarningFlagID>()
     {
         return DanfossECSTypes::EngineWarningFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::EngineWarningFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::EngineWarningFlagID>()
     {
         return DanfossECSTypes::EngineWarningFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::EngineWarningFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::EngineWarningFlagID value )
     {
         switch ( value )
         {
@@ -3996,19 +3996,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::GensetFaultFlagID Default<DanfossECSTypes::GensetFaultFlagID>()
+    inline constexpr DanfossECSTypes::GensetFaultFlagID Default<DanfossECSTypes::GensetFaultFlagID>()
     {
         return DanfossECSTypes::GensetFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::GensetFaultFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::GensetFaultFlagID>()
     {
         return DanfossECSTypes::GensetFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::GensetFaultFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::GensetFaultFlagID value )
     {
         switch ( value )
         {
@@ -4023,19 +4023,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::MotorFaultFlagID Default<DanfossECSTypes::MotorFaultFlagID>()
+    inline constexpr DanfossECSTypes::MotorFaultFlagID Default<DanfossECSTypes::MotorFaultFlagID>()
     {
         return DanfossECSTypes::MotorFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::MotorFaultFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::MotorFaultFlagID>()
     {
         return DanfossECSTypes::MotorFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::MotorFaultFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::MotorFaultFlagID value )
     {
         switch ( value )
         {
@@ -4052,19 +4052,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::TransformerFaultFlagID Default<DanfossECSTypes::TransformerFaultFlagID>()
+    inline constexpr DanfossECSTypes::TransformerFaultFlagID Default<DanfossECSTypes::TransformerFaultFlagID>()
     {
         return DanfossECSTypes::TransformerFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::TransformerFaultFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::TransformerFaultFlagID>()
     {
         return DanfossECSTypes::TransformerFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::TransformerFaultFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::TransformerFaultFlagID value )
     {
         switch ( value )
         {
@@ -4080,19 +4080,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::MotorWarningFlagID Default<DanfossECSTypes::MotorWarningFlagID>()
+    inline constexpr DanfossECSTypes::MotorWarningFlagID Default<DanfossECSTypes::MotorWarningFlagID>()
     {
         return DanfossECSTypes::MotorWarningFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::MotorWarningFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::MotorWarningFlagID>()
     {
         return DanfossECSTypes::MotorWarningFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::MotorWarningFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::MotorWarningFlagID value )
     {
         switch ( value )
         {
@@ -4114,19 +4114,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::GensetWarningFlagID Default<DanfossECSTypes::GensetWarningFlagID>()
+    inline constexpr DanfossECSTypes::GensetWarningFlagID Default<DanfossECSTypes::GensetWarningFlagID>()
     {
         return DanfossECSTypes::GensetWarningFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::GensetWarningFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::GensetWarningFlagID>()
     {
         return DanfossECSTypes::GensetWarningFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::GensetWarningFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::GensetWarningFlagID value )
     {
         switch ( value )
         {
@@ -4144,19 +4144,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::TransformerWarningFlagID Default<DanfossECSTypes::TransformerWarningFlagID>()
+    inline constexpr DanfossECSTypes::TransformerWarningFlagID Default<DanfossECSTypes::TransformerWarningFlagID>()
     {
         return DanfossECSTypes::TransformerWarningFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::TransformerWarningFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::TransformerWarningFlagID>()
     {
         return DanfossECSTypes::TransformerWarningFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::TransformerWarningFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::TransformerWarningFlagID value )
     {
         switch ( value )
         {
@@ -4176,19 +4176,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::V2ConverterState Default<DanfossECSTypes::V2ConverterState>()
+    inline constexpr DanfossECSTypes::V2ConverterState Default<DanfossECSTypes::V2ConverterState>()
     {
         return DanfossECSTypes::V2ConverterState{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::V2ConverterState>()
+    inline constexpr uint32_t Width<DanfossECSTypes::V2ConverterState>()
     {
         return DanfossECSTypes::V2ConverterStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::V2ConverterState value )
+    inline constexpr bool IsValid( DanfossECSTypes::V2ConverterState value )
     {
         switch ( value )
         {
@@ -4206,19 +4206,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::V2StoreModuleState Default<DanfossECSTypes::V2StoreModuleState>()
+    inline constexpr DanfossECSTypes::V2StoreModuleState Default<DanfossECSTypes::V2StoreModuleState>()
     {
         return DanfossECSTypes::V2StoreModuleState{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::V2StoreModuleState>()
+    inline constexpr uint32_t Width<DanfossECSTypes::V2StoreModuleState>()
     {
         return DanfossECSTypes::V2StoreModuleStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::V2StoreModuleState value )
+    inline constexpr bool IsValid( DanfossECSTypes::V2StoreModuleState value )
     {
         switch ( value )
         {
@@ -4244,19 +4244,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::V2DCDCConverterStatusFlagID Default<DanfossECSTypes::V2DCDCConverterStatusFlagID>()
+    inline constexpr DanfossECSTypes::V2DCDCConverterStatusFlagID Default<DanfossECSTypes::V2DCDCConverterStatusFlagID>()
     {
         return DanfossECSTypes::V2DCDCConverterStatusFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::V2DCDCConverterStatusFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::V2DCDCConverterStatusFlagID>()
     {
         return DanfossECSTypes::V2DCDCConverterStatusFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::V2DCDCConverterStatusFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::V2DCDCConverterStatusFlagID value )
     {
         switch ( value )
         {
@@ -4273,19 +4273,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::V2DCDCConverterFaultFlagID Default<DanfossECSTypes::V2DCDCConverterFaultFlagID>()
+    inline constexpr DanfossECSTypes::V2DCDCConverterFaultFlagID Default<DanfossECSTypes::V2DCDCConverterFaultFlagID>()
     {
         return DanfossECSTypes::V2DCDCConverterFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::V2DCDCConverterFaultFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::V2DCDCConverterFaultFlagID>()
     {
         return DanfossECSTypes::V2DCDCConverterFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::V2DCDCConverterFaultFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::V2DCDCConverterFaultFlagID value )
     {
         switch ( value )
         {
@@ -4311,19 +4311,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::V2DCDCConverterWarningFlagID Default<DanfossECSTypes::V2DCDCConverterWarningFlagID>()
+    inline constexpr DanfossECSTypes::V2DCDCConverterWarningFlagID Default<DanfossECSTypes::V2DCDCConverterWarningFlagID>()
     {
         return DanfossECSTypes::V2DCDCConverterWarningFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::V2DCDCConverterWarningFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::V2DCDCConverterWarningFlagID>()
     {
         return DanfossECSTypes::V2DCDCConverterWarningFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::V2DCDCConverterWarningFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::V2DCDCConverterWarningFlagID value )
     {
         switch ( value )
         {
@@ -4344,19 +4344,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::BatteryStringGroupStatusFlagID Default<DanfossECSTypes::BatteryStringGroupStatusFlagID>()
+    inline constexpr DanfossECSTypes::BatteryStringGroupStatusFlagID Default<DanfossECSTypes::BatteryStringGroupStatusFlagID>()
     {
         return DanfossECSTypes::BatteryStringGroupStatusFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::BatteryStringGroupStatusFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::BatteryStringGroupStatusFlagID>()
     {
         return DanfossECSTypes::BatteryStringGroupStatusFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::BatteryStringGroupStatusFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::BatteryStringGroupStatusFlagID value )
     {
         switch ( value )
         {
@@ -4370,19 +4370,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::BatteryStringGroupWarningFlagID Default<DanfossECSTypes::BatteryStringGroupWarningFlagID>()
+    inline constexpr DanfossECSTypes::BatteryStringGroupWarningFlagID Default<DanfossECSTypes::BatteryStringGroupWarningFlagID>()
     {
         return DanfossECSTypes::BatteryStringGroupWarningFlagID{ 2 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::BatteryStringGroupWarningFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::BatteryStringGroupWarningFlagID>()
     {
         return DanfossECSTypes::BatteryStringGroupWarningFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::BatteryStringGroupWarningFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::BatteryStringGroupWarningFlagID value )
     {
         switch ( value )
         {
@@ -4397,19 +4397,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::BatteryStringGroupFaultFlagID Default<DanfossECSTypes::BatteryStringGroupFaultFlagID>()
+    inline constexpr DanfossECSTypes::BatteryStringGroupFaultFlagID Default<DanfossECSTypes::BatteryStringGroupFaultFlagID>()
     {
         return DanfossECSTypes::BatteryStringGroupFaultFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::BatteryStringGroupFaultFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::BatteryStringGroupFaultFlagID>()
     {
         return DanfossECSTypes::BatteryStringGroupFaultFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::BatteryStringGroupFaultFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::BatteryStringGroupFaultFlagID value )
     {
         switch ( value )
         {
@@ -4427,19 +4427,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::HotelModuleState Default<DanfossECSTypes::HotelModuleState>()
+    inline constexpr DanfossECSTypes::HotelModuleState Default<DanfossECSTypes::HotelModuleState>()
     {
         return DanfossECSTypes::HotelModuleState{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::HotelModuleState>()
+    inline constexpr uint32_t Width<DanfossECSTypes::HotelModuleState>()
     {
         return DanfossECSTypes::HotelModuleStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::HotelModuleState value )
+    inline constexpr bool IsValid( DanfossECSTypes::HotelModuleState value )
     {
         switch ( value )
         {
@@ -4461,19 +4461,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::PropulsionModuleState Default<DanfossECSTypes::PropulsionModuleState>()
+    inline constexpr DanfossECSTypes::PropulsionModuleState Default<DanfossECSTypes::PropulsionModuleState>()
     {
         return DanfossECSTypes::PropulsionModuleState{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::PropulsionModuleState>()
+    inline constexpr uint32_t Width<DanfossECSTypes::PropulsionModuleState>()
     {
         return DanfossECSTypes::PropulsionModuleStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::PropulsionModuleState value )
+    inline constexpr bool IsValid( DanfossECSTypes::PropulsionModuleState value )
     {
         switch ( value )
         {
@@ -4490,19 +4490,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::ModuleResetCommandFlagID Default<DanfossECSTypes::ModuleResetCommandFlagID>()
+    inline constexpr DanfossECSTypes::ModuleResetCommandFlagID Default<DanfossECSTypes::ModuleResetCommandFlagID>()
     {
         return DanfossECSTypes::ModuleResetCommandFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::ModuleResetCommandFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::ModuleResetCommandFlagID>()
     {
         return DanfossECSTypes::ModuleResetCommandFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::ModuleResetCommandFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::ModuleResetCommandFlagID value )
     {
         switch ( value )
         {
@@ -4515,19 +4515,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::ModeResetCommand Default<DanfossECSTypes::ModeResetCommand>()
+    inline constexpr DanfossECSTypes::ModeResetCommand Default<DanfossECSTypes::ModeResetCommand>()
     {
         return DanfossECSTypes::ModeResetCommand{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::ModeResetCommand>()
+    inline constexpr uint32_t Width<DanfossECSTypes::ModeResetCommand>()
     {
         return DanfossECSTypes::ModeResetCommandWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::ModeResetCommand value )
+    inline constexpr bool IsValid( DanfossECSTypes::ModeResetCommand value )
     {
         switch ( value )
         {
@@ -4541,19 +4541,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::ModuleManualCommandFlagID Default<DanfossECSTypes::ModuleManualCommandFlagID>()
+    inline constexpr DanfossECSTypes::ModuleManualCommandFlagID Default<DanfossECSTypes::ModuleManualCommandFlagID>()
     {
         return DanfossECSTypes::ModuleManualCommandFlagID{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::ModuleManualCommandFlagID>()
+    inline constexpr uint32_t Width<DanfossECSTypes::ModuleManualCommandFlagID>()
     {
         return DanfossECSTypes::ModuleManualCommandFlagIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::ModuleManualCommandFlagID value )
+    inline constexpr bool IsValid( DanfossECSTypes::ModuleManualCommandFlagID value )
     {
         switch ( value )
         {
@@ -4568,19 +4568,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::GensetInverterSubSections Default<DanfossECSTypes::GensetInverterSubSections>()
+    inline constexpr DanfossECSTypes::GensetInverterSubSections Default<DanfossECSTypes::GensetInverterSubSections>()
     {
         return DanfossECSTypes::GensetInverterSubSections{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::GensetInverterSubSections>()
+    inline constexpr uint32_t Width<DanfossECSTypes::GensetInverterSubSections>()
     {
         return DanfossECSTypes::GensetInverterSubSectionsWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::GensetInverterSubSections value )
+    inline constexpr bool IsValid( DanfossECSTypes::GensetInverterSubSections value )
     {
         switch ( value )
         {
@@ -4595,19 +4595,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::PropulsionInverterSubSections Default<DanfossECSTypes::PropulsionInverterSubSections>()
+    inline constexpr DanfossECSTypes::PropulsionInverterSubSections Default<DanfossECSTypes::PropulsionInverterSubSections>()
     {
         return DanfossECSTypes::PropulsionInverterSubSections{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::PropulsionInverterSubSections>()
+    inline constexpr uint32_t Width<DanfossECSTypes::PropulsionInverterSubSections>()
     {
         return DanfossECSTypes::PropulsionInverterSubSectionsWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::PropulsionInverterSubSections value )
+    inline constexpr bool IsValid( DanfossECSTypes::PropulsionInverterSubSections value )
     {
         switch ( value )
         {
@@ -4622,19 +4622,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::HouseInverterSubSections Default<DanfossECSTypes::HouseInverterSubSections>()
+    inline constexpr DanfossECSTypes::HouseInverterSubSections Default<DanfossECSTypes::HouseInverterSubSections>()
     {
         return DanfossECSTypes::HouseInverterSubSections{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::HouseInverterSubSections>()
+    inline constexpr uint32_t Width<DanfossECSTypes::HouseInverterSubSections>()
     {
         return DanfossECSTypes::HouseInverterSubSectionsWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::HouseInverterSubSections value )
+    inline constexpr bool IsValid( DanfossECSTypes::HouseInverterSubSections value )
     {
         switch ( value )
         {
@@ -4649,19 +4649,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::FilterSubSections Default<DanfossECSTypes::FilterSubSections>()
+    inline constexpr DanfossECSTypes::FilterSubSections Default<DanfossECSTypes::FilterSubSections>()
     {
         return DanfossECSTypes::FilterSubSections{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::FilterSubSections>()
+    inline constexpr uint32_t Width<DanfossECSTypes::FilterSubSections>()
     {
         return DanfossECSTypes::FilterSubSectionsWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::FilterSubSections value )
+    inline constexpr bool IsValid( DanfossECSTypes::FilterSubSections value )
     {
         switch ( value )
         {
@@ -4675,19 +4675,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::DCDCConverterSubSections Default<DanfossECSTypes::DCDCConverterSubSections>()
+    inline constexpr DanfossECSTypes::DCDCConverterSubSections Default<DanfossECSTypes::DCDCConverterSubSections>()
     {
         return DanfossECSTypes::DCDCConverterSubSections{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::DCDCConverterSubSections>()
+    inline constexpr uint32_t Width<DanfossECSTypes::DCDCConverterSubSections>()
     {
         return DanfossECSTypes::DCDCConverterSubSectionsWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::DCDCConverterSubSections value )
+    inline constexpr bool IsValid( DanfossECSTypes::DCDCConverterSubSections value )
     {
         switch ( value )
         {
@@ -4701,19 +4701,19 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline DanfossECSTypes::BatteryStringGroupSubSections Default<DanfossECSTypes::BatteryStringGroupSubSections>()
+    inline constexpr DanfossECSTypes::BatteryStringGroupSubSections Default<DanfossECSTypes::BatteryStringGroupSubSections>()
     {
         return DanfossECSTypes::BatteryStringGroupSubSections{ 0 };
     }
 
     template<>
-    constexpr inline uint32_t Width<DanfossECSTypes::BatteryStringGroupSubSections>()
+    inline constexpr uint32_t Width<DanfossECSTypes::BatteryStringGroupSubSections>()
     {
         return DanfossECSTypes::BatteryStringGroupSubSectionsWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( DanfossECSTypes::BatteryStringGroupSubSections value )
+    inline constexpr bool IsValid( DanfossECSTypes::BatteryStringGroupSubSections value )
     {
         switch ( value )
         {

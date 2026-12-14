@@ -2936,18 +2936,18 @@ namespace HamJet::Types
 {
     // Enums cannot have a default constructor (although they may be zero-initialised) so Default<T>() must be used to provide a proper default
     template <>
-    constexpr inline NMEA0183Types::TalkerID Default<NMEA0183Types::TalkerID>()
+    inline constexpr NMEA0183Types::TalkerID Default<NMEA0183Types::TalkerID>()
     {
         return NMEA0183Types::TalkerID::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<NMEA0183Types::TalkerID>()
+    inline constexpr uint32_t Width<NMEA0183Types::TalkerID>()
     {
         return NMEA0183Types::TalkerIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( NMEA0183Types::TalkerID value )
+    inline constexpr bool IsValid( NMEA0183Types::TalkerID value )
     {
         switch ( value )
         {
@@ -2969,18 +2969,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline NMEA0183Types::HemisphereProprietaryID Default<NMEA0183Types::HemisphereProprietaryID>()
+    inline constexpr NMEA0183Types::HemisphereProprietaryID Default<NMEA0183Types::HemisphereProprietaryID>()
     {
         return NMEA0183Types::HemisphereProprietaryID::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<NMEA0183Types::HemisphereProprietaryID>()
+    inline constexpr uint32_t Width<NMEA0183Types::HemisphereProprietaryID>()
     {
         return NMEA0183Types::HemisphereProprietaryIDWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( NMEA0183Types::HemisphereProprietaryID value )
+    inline constexpr bool IsValid( NMEA0183Types::HemisphereProprietaryID value )
     {
         switch ( value )
         {
@@ -2995,18 +2995,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline NMEA0183Types::HeadingMode Default<NMEA0183Types::HeadingMode>()
+    inline constexpr NMEA0183Types::HeadingMode Default<NMEA0183Types::HeadingMode>()
     {
         return NMEA0183Types::HeadingMode::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<NMEA0183Types::HeadingMode>()
+    inline constexpr uint32_t Width<NMEA0183Types::HeadingMode>()
     {
         return NMEA0183Types::HeadingModeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( NMEA0183Types::HeadingMode value )
+    inline constexpr bool IsValid( NMEA0183Types::HeadingMode value )
     {
         switch ( value )
         {
@@ -3021,18 +3021,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline NMEA0183Types::SystemType Default<NMEA0183Types::SystemType>()
+    inline constexpr NMEA0183Types::SystemType Default<NMEA0183Types::SystemType>()
     {
         return NMEA0183Types::SystemType::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<NMEA0183Types::SystemType>()
+    inline constexpr uint32_t Width<NMEA0183Types::SystemType>()
     {
         return NMEA0183Types::SystemTypeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( NMEA0183Types::SystemType value )
+    inline constexpr bool IsValid( NMEA0183Types::SystemType value )
     {
         switch ( value )
         {
@@ -3045,18 +3045,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline NMEA0183Types::ControlStationName Default<NMEA0183Types::ControlStationName>()
+    inline constexpr NMEA0183Types::ControlStationName Default<NMEA0183Types::ControlStationName>()
     {
         return NMEA0183Types::ControlStationName::None;
     }
     template<>
-    constexpr inline uint32_t Width<NMEA0183Types::ControlStationName>()
+    inline constexpr uint32_t Width<NMEA0183Types::ControlStationName>()
     {
         return NMEA0183Types::ControlStationNameWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( NMEA0183Types::ControlStationName value )
+    inline constexpr bool IsValid( NMEA0183Types::ControlStationName value )
     {
         switch ( value )
         {
@@ -3074,18 +3074,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline NMEA0183Types::ShaftSpeedSource Default<NMEA0183Types::ShaftSpeedSource>()
+    inline constexpr NMEA0183Types::ShaftSpeedSource Default<NMEA0183Types::ShaftSpeedSource>()
     {
         return NMEA0183Types::ShaftSpeedSource::NotFitted;
     }
     template<>
-    constexpr inline uint32_t Width<NMEA0183Types::ShaftSpeedSource>()
+    inline constexpr uint32_t Width<NMEA0183Types::ShaftSpeedSource>()
     {
         return NMEA0183Types::ShaftSpeedSourceWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( NMEA0183Types::ShaftSpeedSource value )
+    inline constexpr bool IsValid( NMEA0183Types::ShaftSpeedSource value )
     {
         switch ( value )
         {
@@ -3099,18 +3099,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline NMEA0183Types::TransducerSwitchState Default<NMEA0183Types::TransducerSwitchState>()
+    inline constexpr NMEA0183Types::TransducerSwitchState Default<NMEA0183Types::TransducerSwitchState>()
     {
         return NMEA0183Types::TransducerSwitchState::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<NMEA0183Types::TransducerSwitchState>()
+    inline constexpr uint32_t Width<NMEA0183Types::TransducerSwitchState>()
     {
         return NMEA0183Types::TransducerSwitchStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( NMEA0183Types::TransducerSwitchState value )
+    inline constexpr bool IsValid( NMEA0183Types::TransducerSwitchState value )
     {
         switch ( value )
         {
@@ -3124,18 +3124,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline NMEA0183Types::SwitchState Default<NMEA0183Types::SwitchState>()
+    inline constexpr NMEA0183Types::SwitchState Default<NMEA0183Types::SwitchState>()
     {
         return NMEA0183Types::SwitchState::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<NMEA0183Types::SwitchState>()
+    inline constexpr uint32_t Width<NMEA0183Types::SwitchState>()
     {
         return NMEA0183Types::SwitchStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( NMEA0183Types::SwitchState value )
+    inline constexpr bool IsValid( NMEA0183Types::SwitchState value )
     {
         switch ( value )
         {
@@ -3149,18 +3149,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline NMEA0183Types::ValidState Default<NMEA0183Types::ValidState>()
+    inline constexpr NMEA0183Types::ValidState Default<NMEA0183Types::ValidState>()
     {
         return NMEA0183Types::ValidState::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<NMEA0183Types::ValidState>()
+    inline constexpr uint32_t Width<NMEA0183Types::ValidState>()
     {
         return NMEA0183Types::ValidStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( NMEA0183Types::ValidState value )
+    inline constexpr bool IsValid( NMEA0183Types::ValidState value )
     {
         switch ( value )
         {
@@ -3174,18 +3174,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline NMEA0183Types::RPMValidState Default<NMEA0183Types::RPMValidState>()
+    inline constexpr NMEA0183Types::RPMValidState Default<NMEA0183Types::RPMValidState>()
     {
         return NMEA0183Types::RPMValidState::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<NMEA0183Types::RPMValidState>()
+    inline constexpr uint32_t Width<NMEA0183Types::RPMValidState>()
     {
         return NMEA0183Types::RPMValidStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( NMEA0183Types::RPMValidState value )
+    inline constexpr bool IsValid( NMEA0183Types::RPMValidState value )
     {
         switch ( value )
         {
@@ -3199,18 +3199,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline NMEA0183Types::PercentageValidState Default<NMEA0183Types::PercentageValidState>()
+    inline constexpr NMEA0183Types::PercentageValidState Default<NMEA0183Types::PercentageValidState>()
     {
         return NMEA0183Types::PercentageValidState::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<NMEA0183Types::PercentageValidState>()
+    inline constexpr uint32_t Width<NMEA0183Types::PercentageValidState>()
     {
         return NMEA0183Types::PercentageValidStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( NMEA0183Types::PercentageValidState value )
+    inline constexpr bool IsValid( NMEA0183Types::PercentageValidState value )
     {
         switch ( value )
         {
@@ -3224,18 +3224,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline NMEA0183Types::CardinalDirection Default<NMEA0183Types::CardinalDirection>()
+    inline constexpr NMEA0183Types::CardinalDirection Default<NMEA0183Types::CardinalDirection>()
     {
         return NMEA0183Types::CardinalDirection::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<NMEA0183Types::CardinalDirection>()
+    inline constexpr uint32_t Width<NMEA0183Types::CardinalDirection>()
     {
         return NMEA0183Types::CardinalDirectionWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( NMEA0183Types::CardinalDirection value )
+    inline constexpr bool IsValid( NMEA0183Types::CardinalDirection value )
     {
         switch ( value )
         {
@@ -3251,18 +3251,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline NMEA0183Types::SatelliteMode Default<NMEA0183Types::SatelliteMode>()
+    inline constexpr NMEA0183Types::SatelliteMode Default<NMEA0183Types::SatelliteMode>()
     {
         return NMEA0183Types::SatelliteMode::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<NMEA0183Types::SatelliteMode>()
+    inline constexpr uint32_t Width<NMEA0183Types::SatelliteMode>()
     {
         return NMEA0183Types::SatelliteModeWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( NMEA0183Types::SatelliteMode value )
+    inline constexpr bool IsValid( NMEA0183Types::SatelliteMode value )
     {
         switch ( value )
         {
@@ -3284,18 +3284,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline NMEA0183Types::NavigationalStatus Default<NMEA0183Types::NavigationalStatus>()
+    inline constexpr NMEA0183Types::NavigationalStatus Default<NMEA0183Types::NavigationalStatus>()
     {
         return NMEA0183Types::NavigationalStatus::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<NMEA0183Types::NavigationalStatus>()
+    inline constexpr uint32_t Width<NMEA0183Types::NavigationalStatus>()
     {
         return NMEA0183Types::NavigationalStatusWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( NMEA0183Types::NavigationalStatus value )
+    inline constexpr bool IsValid( NMEA0183Types::NavigationalStatus value )
     {
         switch ( value )
         {
@@ -3311,18 +3311,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline NMEA0183Types::GPSQuality Default<NMEA0183Types::GPSQuality>()
+    inline constexpr NMEA0183Types::GPSQuality Default<NMEA0183Types::GPSQuality>()
     {
         return NMEA0183Types::GPSQuality::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<NMEA0183Types::GPSQuality>()
+    inline constexpr uint32_t Width<NMEA0183Types::GPSQuality>()
     {
         return NMEA0183Types::GPSQualityWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( NMEA0183Types::GPSQuality value )
+    inline constexpr bool IsValid( NMEA0183Types::GPSQuality value )
     {
         switch ( value )
         {
@@ -3340,18 +3340,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline NMEA0183Types::GearboxState Default<NMEA0183Types::GearboxState>()
+    inline constexpr NMEA0183Types::GearboxState Default<NMEA0183Types::GearboxState>()
     {
         return NMEA0183Types::GearboxState::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<NMEA0183Types::GearboxState>()
+    inline constexpr uint32_t Width<NMEA0183Types::GearboxState>()
     {
         return NMEA0183Types::GearboxStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( NMEA0183Types::GearboxState value )
+    inline constexpr bool IsValid( NMEA0183Types::GearboxState value )
     {
         switch ( value )
         {
@@ -3368,18 +3368,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline NMEA0183Types::GearboxRatio Default<NMEA0183Types::GearboxRatio>()
+    inline constexpr NMEA0183Types::GearboxRatio Default<NMEA0183Types::GearboxRatio>()
     {
         return NMEA0183Types::GearboxRatio::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<NMEA0183Types::GearboxRatio>()
+    inline constexpr uint32_t Width<NMEA0183Types::GearboxRatio>()
     {
         return NMEA0183Types::GearboxRatioWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( NMEA0183Types::GearboxRatio value )
+    inline constexpr bool IsValid( NMEA0183Types::GearboxRatio value )
     {
         switch ( value )
         {
@@ -3393,18 +3393,18 @@ namespace HamJet::Types
 
 
     template <>
-    constexpr inline NMEA0183Types::JETfighterState Default<NMEA0183Types::JETfighterState>()
+    inline constexpr NMEA0183Types::JETfighterState Default<NMEA0183Types::JETfighterState>()
     {
         return NMEA0183Types::JETfighterState::Unknown;
     }
     template<>
-    constexpr inline uint32_t Width<NMEA0183Types::JETfighterState>()
+    inline constexpr uint32_t Width<NMEA0183Types::JETfighterState>()
     {
         return NMEA0183Types::JETfighterStateWidth;
     }
 
     template<>
-    constexpr inline bool IsValid( NMEA0183Types::JETfighterState value )
+    inline constexpr bool IsValid( NMEA0183Types::JETfighterState value )
     {
         switch ( value )
         {
