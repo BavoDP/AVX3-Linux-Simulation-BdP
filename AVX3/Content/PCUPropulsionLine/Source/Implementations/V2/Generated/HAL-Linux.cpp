@@ -20,7 +20,7 @@
 // Includes
 #include <stdint.h>
 #include <stdio.h>
-#include <windows.h>
+#include "Linux.h"
 #include "HWMap.h"
 #include "HamRTime/Diagnostics/Debug.h"
 #include "HamRTime/Diagnostics/Trace.h"
