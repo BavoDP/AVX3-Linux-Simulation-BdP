@@ -1,7 +1,8 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:vm="clr-namespace:AVX3.HWEmulators.ViewModel;assembly=AVX3.HWEmulators"
-                    xmlns:pcuevm="clr-namespace:AVX3.PCUEmulator.ViewModel;assembly=AVX3.PCUEmulator.ViewModel"
+                     xmlns:avx3core="clr-namespace:AVX3.HWEmulators.ViewModel;assembly=AVX3.HWEmulators.Core"
+                   xmlns:pcuevm="clr-namespace:AVX3.PCUEmulator.ViewModel;assembly=AVX3.PCUEmulator.ViewModel"
                     >
 
     <ResourceDictionary.MergedDictionaries>
@@ -62,7 +63,7 @@
         </StackPanel>
     </DataTemplate>
 
-    <DataTemplate x:Key="ThrottleInterfaceView" DataType="{x:Type vm:ThrottleInterfaceViewModel}">
+    <DataTemplate x:Key="ThrottleInterfaceView" DataType="{x:Type avx3core:ThrottleInterfaceViewModel}">
         <Grid>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="160" />

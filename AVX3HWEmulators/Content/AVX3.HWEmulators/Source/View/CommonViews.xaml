@@ -4,6 +4,8 @@
                     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                     xmlns:vm="clr-namespace:AVX3.HWEmulators.ViewModel"
                     xmlns:hjvm="clr-namespace:HamJet.HWEmulation.ViewModel;assembly=HamJet.HWEmulation.v1"
+                    xmlns:hjvmcore="clr-namespace:HamJet.HWEmulation.ViewModel;assembly=HamJet.HWEmulation.Core.v1"
+                    xmlns:avx3core="clr-namespace:AVX3.HWEmulators.ViewModel;assembly=AVX3.HWEmulators.Core"
                     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
                     xmlns:hjmvvm="clr-namespace:HamJet.MVVM.ViewModel;assembly=HamJet.MVVM.v1"
                     mc:Ignorable="d">
@@ -272,7 +274,7 @@
         </StackPanel>
     </DataTemplate>
 
-    <DataTemplate x:Key="GearboxInterfaceView"  DataType="{x:Type vm:GearboxInterfaceViewModel}">
+    <DataTemplate x:Key="GearboxInterfaceView"  DataType="{x:Type avx3core:GearboxInterfaceViewModel}">
         <StackPanel>
             <StackPanel Orientation="Horizontal">
                 <StackPanel Orientation="Horizontal" Margin="0, 0, 0, 0" VerticalAlignment="Center">
@@ -332,7 +334,7 @@
     </DataTemplate>
 
     <DataTemplate x:Key="V2GearboxActuatorView">
-        <StackPanel Orientation="Horizontal" d:DataContext="{d:DesignInstance Type=vm:V2GearboxActuatorViewModel}">
+        <StackPanel Orientation="Horizontal" d:DataContext="{d:DesignInstance Type=avx3core:V2GearboxActuatorViewModel}">
             <StackPanel Orientation="Horizontal" Margin="0, 0, 0, 0" VerticalAlignment="Center">
                 <TextBlock Text="{Binding Path=SelectDRV.DisplayName}" />
                 <TextBlock Text=": " />
@@ -471,7 +473,7 @@
         </Grid>
     </DataTemplate>
 
-    <DataTemplate x:Key="AnalogueOutputView" DataType="{x:Type hjvm:MonitoredDualAnalogueSinkViewModel}">
+    <DataTemplate x:Key="AnalogueOutputView" DataType="{x:Type hjvmcore:MonitoredDualAnalogueSinkViewModel}">
         <Grid>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="150" />
