@@ -818,7 +818,6 @@ add_executable(PCUPropulsionLine
      ../AVX3/Content/PCUPropulsionLine/Source/Implementations/V2PCUPropulsionLine.cpp
      ../AVX3/Content/PCUPropulsionLine/Source/Implementations/V2PCUPropulsionLineFaultMonitor.cpp
      ../AVX3/Content/PCUPropulsionLine/Source/Generated/FunctionTriggers.cpp
-     ../AVX3/Content/PCUPropulsionLine/Source/Generated/JCUControlDiagnostics.cpp
      ../AVX3/Content/PCUPropulsionLine/Source/Generated/NetworkPools-Win32.cpp
      ../AVX3/Content/PCUPropulsionLine/Source/Generated/NetworkStack.cpp
      ../AVX3/Content/PCUPropulsionLine/Source/Generated/PCUPropulsionLineDiagnostics.cpp
