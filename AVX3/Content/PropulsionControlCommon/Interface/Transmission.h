@@ -14,122 +14,122 @@
 
 namespace AVX3::PropulsionControl
 {
-    // Transmission related Propulsion Control free variables/functions:
-    template<typename DemandT>
-    constexpr HamJet::Types::HJTypes::ElectricMachineMode CorrespondingMode;
+	// Transmission related Propulsion Control free variables/functions:
+	template<typename DemandT>
+	constexpr HamJet::Types::HJTypes::ElectricMachineMode CorrespondingMode;
 
-    template<>
-    constexpr auto CorrespondingMode<HamJet::Types::HJTypes::RPMBipolar> =
-        HamJet::Types::HJTypes::ElectricMachineMode::RPM;
+	template<> constexpr auto CorrespondingMode<HamJet::Types::HJTypes::RPMBipolar> =
+		HamJet::Types::HJTypes::ElectricMachineMode::RPM;
 
-    template<>
-    constexpr auto CorrespondingMode<HamJet::Types::HJTypes::TorqueBipolar> =
-        HamJet::Types::HJTypes::ElectricMachineMode::Torque;
+	template<> constexpr auto CorrespondingMode<HamJet::Types::HJTypes::TorqueBipolar> =
+		HamJet::Types::HJTypes::ElectricMachineMode::Torque;
 
-    template<>
-    constexpr auto CorrespondingMode<HamJet::Types::HJTypes::PowerUltraHighBipolar> =
-        HamJet::Types::HJTypes::ElectricMachineMode::Power;
+	template<> constexpr auto CorrespondingMode<HamJet::Types::HJTypes::PowerUltraHighBipolar> =
+		HamJet::Types::HJTypes::ElectricMachineMode::Power;
 
-    template<typename T>
-    bool IsNearZero( T value, T tolerance )
-    {
-        constexpr auto zero = HamJet::Data::Utilities::template Zero<T>;
-        return HamJet::Data::Utilities::IsWithinTolerance( value, zero, tolerance );
-    }
+	template<typename T>
+	bool IsNearZero(T value, T tolerance)
+	{
+		constexpr auto zero = HamJet::Data::Utilities::template Zero<T>;
+		return HamJet::Data::Utilities::IsWithinTolerance(value, zero, tolerance);
+	}
 
-    template<typename T>
-    bool IsNearZeroOrOutOfRange( T value, T tolerance )
-    {
-        constexpr auto zero = HamJet::Data::Utilities::template Zero<T>;
-        return HamJet::Data::Utilities::IsWithinToleranceOrOutOfRange( value, zero, tolerance );
-    }
+	template<typename T>
+	bool IsNearZeroOrOutOfRange(T value, T tolerance)
+	{
+		constexpr auto zero = HamJet::Data::Utilities::template Zero<T>;
+		return HamJet::Data::Utilities::IsWithinToleranceOrOutOfRange(value, zero, tolerance);
+	}
 
-    // The base Transmission class, in retrospect more for exposition and conceptual alignment than anything else.
-    // Not a polymorphic base, and serves very little in the way of code re-use, could very well be re-factored to just a namespace...
-    template<typename DemandT, typename FeedbackT = DemandT>
-    struct Transmission
-    {
+	// The base Transmission class, in retrospect more for exposition and conceptual alignment than anything else.
+	// Not a polymorphic base, and serves very little in the way of code re-use, could very well be re-factored to just a namespace...
+	template<typename DemandT, typename FeedbackT = DemandT>
+	struct Transmission
+	{
 
-        struct Feedback
-        {
-            Feedback() = default;
+		struct Feedback
+		{
+			Feedback() = default;
 
-            Feedback( FeedbackT quantity, HamJet::Types::HJTypes::GearboxState physicalGearbox,
-                      HamJet::Types::HJTypes::Discrete auxiliaryClutch ) :
-                Quantity( quantity ),
-                PhysicalGearbox( physicalGearbox ),
-                AuxiliaryClutch( auxiliaryClutch )
-            {}
+			Feedback(FeedbackT quantity, HamJet::Types::HJTypes::GearboxState physicalGearbox,
+				HamJet::Types::HJTypes::Discrete auxiliaryClutch) :
+				Quantity(quantity),
+				PhysicalGearbox(physicalGearbox),
+				AuxiliaryClutch(auxiliaryClutch)
+			{
+			}
 
-            FeedbackT Quantity = FeedbackT::Error;
-            HamJet::Types::HJTypes::GearboxState PhysicalGearbox = HamJet::Types::HJTypes::GearboxState::Unknown;
-            HamJet::Types::HJTypes::Discrete AuxiliaryClutch = HamJet::Types::HJTypes::Discrete::NotFitted;
+			FeedbackT Quantity = FeedbackT::Error;
+			HamJet::Types::HJTypes::GearboxState PhysicalGearbox = HamJet::Types::HJTypes::GearboxState::Unknown;
+			HamJet::Types::HJTypes::Discrete AuxiliaryClutch = HamJet::Types::HJTypes::Discrete::NotFitted;
 
-            bool operator==( const Feedback& other ) const
-            {
-                return ( ( Quantity == other.Quantity ) &&
-                         ( PhysicalGearbox == other.PhysicalGearbox ) &&
-                         ( AuxiliaryClutch == other.AuxiliaryClutch ) );
-            }
-        };
+			bool operator==(const Feedback& other) const
+			{
+				return ((Quantity == other.Quantity) &&
+					(PhysicalGearbox == other.PhysicalGearbox) &&
+					(AuxiliaryClutch == other.AuxiliaryClutch));
+			}
+		};
 
-        struct Demand
-        {
-            Demand() = default;
+		struct Demand
+		{
+			Demand() = default;
 
-            Demand( DemandT quantity, HamJet::Types::HJTypes::GearboxState shaftEngagement ) :
-                Quantity( quantity ),
-                ShaftEngagement( shaftEngagement )
-            {}
+			Demand(DemandT quantity, HamJet::Types::HJTypes::GearboxState shaftEngagement) :
+				Quantity(quantity),
+				ShaftEngagement(shaftEngagement)
+			{
+			}
 
-            DemandT Quantity = DemandT::Error;
-            HamJet::Types::HJTypes::GearboxState ShaftEngagement = HamJet::Types::HJTypes::GearboxState::Unknown;
+			DemandT Quantity = DemandT::Error;
+			HamJet::Types::HJTypes::GearboxState ShaftEngagement = HamJet::Types::HJTypes::GearboxState::Unknown;
 
-            bool operator==( const Demand& other ) const
-            {
-                return ( ( Quantity == other.Quantity ) &&
-                         ( ShaftEngagement == other.ShaftEngagement ) );
-            }
-        };
+			bool operator==(const Demand& other) const
+			{
+				return ((Quantity == other.Quantity) &&
+					(ShaftEngagement == other.ShaftEngagement));
+			}
+		};
 
-        Transmission() :
-            _status( PowertrainStatus::Ready ),
-            _isEngaged( false )
-        {}
+		Transmission() :
+			_status(PowertrainStatus::Ready),
+			_isEngaged(false)
+		{
+		}
 
-        bool IsEngaged() const { return _isEngaged; }
+		bool IsEngaged() const { return _isEngaged; }
 
-        PowertrainStatus Status() const { return _status; }
+		PowertrainStatus Status() const { return _status; }
 
-        void DisengageImmediately() { SetDisengaged(); }
+		void DisengageImmediately() { SetDisengaged(); }
 
-        void EngageImmediately() { SetEngaged(); }
+		void EngageImmediately() { SetEngaged(); }
 
-    protected:
+	protected:
 
-        void SetDisengaged()
-        {
-            _isEngaged = false;
-            _status = PowertrainStatus::Ready;
-        }
+		void SetDisengaged()
+		{
+			_isEngaged = false;
+			_status = PowertrainStatus::Ready;
+		}
 
-        void SetEngaged()
-        {
-            _isEngaged = true;
-            _status = PowertrainStatus::Ready;
-        }
+		void SetEngaged()
+		{
+			_isEngaged = true;
+			_status = PowertrainStatus::Ready;
+		}
 
-        void SetWaitingForElectricMachine() { _status = PowertrainStatus::WaitingForElectricMachine; }
-        void SetWaitingForGearboxEngagement() { _status = PowertrainStatus::WaitingForGearboxEngagement; }
-        void SetWaitingForGearboxDisengagement() { _status = PowertrainStatus::WaitingForGearboxDisengagement; }
-        void SetWaitingForAuxiliaryClutchEngagement() { _status = PowertrainStatus::WaitingForAuxiliaryClutchEngagement; }
-        void SetWaitingForAuxiliaryClutchDisengagement() { _status = PowertrainStatus::WaitingForAuxiliaryClutchDisengagement; }
+		void SetWaitingForElectricMachine() { _status = PowertrainStatus::WaitingForElectricMachine; }
+		void SetWaitingForGearboxEngagement() { _status = PowertrainStatus::WaitingForGearboxEngagement; }
+		void SetWaitingForGearboxDisengagement() { _status = PowertrainStatus::WaitingForGearboxDisengagement; }
+		void SetWaitingForAuxiliaryClutchEngagement() { _status = PowertrainStatus::WaitingForAuxiliaryClutchEngagement; }
+		void SetWaitingForAuxiliaryClutchDisengagement() { _status = PowertrainStatus::WaitingForAuxiliaryClutchDisengagement; }
 
-    private:
+	private:
 
-        // These are private to force derived classes to use the SetEngaged(), SetDisengaged() etc. methods which makes it easier
-        // to audit where status changes happen
-        PowertrainStatus _status;
-        bool _isEngaged;
-    };
+		// These are private to force derived classes to use the SetEngaged(), SetDisengaged() etc. methods which makes it easier
+		// to audit where status changes happen
+		PowertrainStatus _status;
+		bool _isEngaged;
+	};
 }

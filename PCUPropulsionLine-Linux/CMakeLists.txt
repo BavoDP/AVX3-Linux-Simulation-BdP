@@ -315,6 +315,7 @@ add_library(AVX3SystemModel STATIC
      ../AVX3/Platform/AVX3SystemModel/Source/Layout/PropulsionLine/ElectricMachineInterface/ElectricMachineInterface.cpp
      ../AVX3/Platform/AVX3SystemModel/Source/Layout/PropulsionLine/Engine.cpp
      ../AVX3/Platform/AVX3SystemModel/Source/Layout/PropulsionLine/ExternalHybridControlInterface.cpp
+     ../AVX3/Platform/AVX3SystemModel/Source/Layout/PropulsionLine/FFSController.cpp
      ../AVX3/Platform/AVX3SystemModel/Source/Layout/PropulsionLine/Gearbox.cpp
      ../AVX3/Platform/AVX3SystemModel/Source/Layout/PropulsionLine/IOExpander.cpp
      ../AVX3/Platform/AVX3SystemModel/Source/Layout/PropulsionLine/JetReverse.cpp
@@ -323,6 +324,7 @@ add_library(AVX3SystemModel STATIC
      ../AVX3/Platform/AVX3SystemModel/Source/Layout/PropulsionLine/PropulsionErrorController.cpp
      ../AVX3/Platform/AVX3SystemModel/Source/Layout/PropulsionLine/PropulsionLine.cpp
      ../AVX3/Platform/AVX3SystemModel/Source/Layout/PropulsionLine/PropulsionOutputController.cpp
+     ../AVX3/Platform/AVX3SystemModel/Source/Layout/PropulsionLine/RemoteErrorController.cpp
      ../AVX3/Platform/AVX3SystemModel/Source/Layout/Source/AutoSource.cpp
      ../AVX3/Platform/AVX3SystemModel/Source/Layout/Source/ListSourceItems.cpp
      ../AVX3/Platform/AVX3SystemModel/Source/Layout/Source/UpdatableSource.cpp
@@ -330,6 +332,7 @@ add_library(AVX3SystemModel STATIC
      ../AVX3/Platform/AVX3SystemModel/Source/Physical/Units/AdvancedControlUnit.cpp
      ../AVX3/Platform/AVX3SystemModel/Source/Physical/Units/BackupInputUnit.cpp
      ../AVX3/Platform/AVX3SystemModel/Source/Physical/Units/CombinedControlUnit.cpp
+     ../AVX3/Platform/AVX3SystemModel/Source/Physical/Units/DirectPropulsionInterfaceUnit.cpp
      ../AVX3/Platform/AVX3SystemModel/Source/Physical/Units/DualLeverUnit.cpp
      ../AVX3/Platform/AVX3SystemModel/Source/Physical/Units/ElectricalSystemInterfaceUnit.cpp
      ../AVX3/Platform/AVX3SystemModel/Source/Physical/Units/ExternalControlInterfaceUnit.cpp
@@ -745,7 +748,9 @@ target_link_libraries(HJFileSystem PRIVATE
 add_library(HJHAL STATIC
      ../AVX3/Platform/HJHAL/Source/ADCDriver.cpp
      ../AVX3/Platform/HJHAL/Source/HAL.cpp
+     ../AVX3/Platform/HJHAL/Source/CANOverNILDriver.cpp
      ../AVX3/Platform/HJHAL/Source/CANOverSocketDriver.cpp
+     ../AVX3/Platform/HJHAL/Source/NILOverUSARTDriver.cpp
      ../AVX3/Platform/HJHAL/Source/USARTOverSocketDriver.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxAACDataHandler.cpp
      ../AVX3/Platform/HJHAL/Source/Extensions/LinuxAACDriver.cpp
@@ -902,6 +907,7 @@ add_library(PropulsionControlCommon STATIC
 target_link_libraries(PropulsionControlCommon PRIVATE
     AVX3Protocol
     AVX3Types
+    HJThrustModels
     HJTypes
     NMEA2000Protocol
     Common
