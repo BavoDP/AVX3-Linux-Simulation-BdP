@@ -545,8 +545,30 @@ target_link_libraries(HJMemoryStructures PRIVATE
 )
 #AVX3MemoryStructures
 add_library(AVX3MemoryStructures STATIC
+     ../AVX3/Platform/AVX3MemoryStructures/Source/Generated/Win32ACUacEnvironmentHardwareTable.cpp
+     ../AVX3/Platform/AVX3MemoryStructures/Source/Generated/Win32ACUmainEnvironmentHardwareTable.cpp
+     ../AVX3/Platform/AVX3MemoryStructures/Source/Generated/Win32BIUmainEnvironmentHardwareTable.cpp
+     ../AVX3/Platform/AVX3MemoryStructures/Source/Generated/Win32CCUmainEnvironmentHardwareTable.cpp
+     ../AVX3/Platform/AVX3MemoryStructures/Source/Generated/Win32CIUmainEnvironmentHardwareTable.cpp
+     ../AVX3/Platform/AVX3MemoryStructures/Source/Generated/Win32EIUethEnvironmentHardwareTable.cpp
+     ../AVX3/Platform/AVX3MemoryStructures/Source/Generated/Win32EIUmainEnvironmentHardwareTable.cpp
+     ../AVX3/Platform/AVX3MemoryStructures/Source/Generated/Win32GPIUmainEnvironmentHardwareTable.cpp
+     ../AVX3/Platform/AVX3MemoryStructures/Source/Generated/Win32HRIUmainEnvironmentHardwareTable.cpp
      ../AVX3/Platform/AVX3MemoryStructures/Source/Generated/Win32JCUmainEnvironmentHardwareTable.cpp
-     #TODO add all the nodetypes to this
+     ../AVX3/Platform/AVX3MemoryStructures/Source/Generated/Win32LCUmainEnvironmentHardwareTable.cpp
+     ../AVX3/Platform/AVX3MemoryStructures/Source/Generated/Win32MBUmainEnvironmentHardwareTable.cpp
+     ../AVX3/Platform/AVX3MemoryStructures/Source/Generated/Win32NTUmainEnvironmentHardwareTable.cpp
+     ../AVX3/Platform/AVX3MemoryStructures/Source/Generated/Win32PCUbackupEnvironmentHardwareTable.cpp
+     ../AVX3/Platform/AVX3MemoryStructures/Source/Generated/Win32PCUbackupV2EnvironmentHardwareTable.cpp
+     ../AVX3/Platform/AVX3MemoryStructures/Source/Generated/Win32PCUmainEnvironmentHardwareTable.cpp
+     ../AVX3/Platform/AVX3MemoryStructures/Source/Generated/Win32PCUmainV2EnvironmentHardwareTable.cpp
+     ../AVX3/Platform/AVX3MemoryStructures/Source/Generated/Win32SDUapiEnvironmentHardwareTable.cpp
+     ../AVX3/Platform/AVX3MemoryStructures/Source/Generated/Win32SDUmainEnvironmentHardwareTable.cpp
+     ../AVX3/Platform/AVX3MemoryStructures/Source/Generated/Win32VCUgateEnvironmentHardwareTable.cpp
+     ../AVX3/Platform/AVX3MemoryStructures/Source/Generated/Win32VCUmainEnvironmentHardwareTable.cpp
+     ../AVX3/Platform/AVX3MemoryStructures/Source/Generated/Win32XIUmainEnvironmentHardwareTable.cpp
+     ../AVX3/Platform/AVX3MemoryStructures/Source/Generated/Win32XIUxiEnvironmentHardwareTable.cpp
+     ../AVX3/Platform/AVX3MemoryStructures/Source/Generated/Win32xJUmainEnvironmentHardwareTable.cpp
 )
 target_link_libraries(AVX3MemoryStructures PRIVATE
     HJDataUtilities
@@ -555,8 +577,29 @@ target_link_libraries(AVX3MemoryStructures PRIVATE
 )
 #AVX3Calibration
 add_library(AVX3Calibration STATIC
+     ../AVX3/Platform/AVX3Calibration/Source/ACUacCalibration.cpp
+     ../AVX3/Platform/AVX3Calibration/Source/ACUmainCalibration.cpp
+     ../AVX3/Platform/AVX3Calibration/Source/BIUmainCalibration.cpp
+     ../AVX3/Platform/AVX3Calibration/Source/CCUmainCalibration.cpp
+     ../AVX3/Platform/AVX3Calibration/Source/CIUmainCalibration.cpp
+     ../AVX3/Platform/AVX3Calibration/Source/EIUethCalibration.cpp
+     ../AVX3/Platform/AVX3Calibration/Source/GPIUmainCalibration.cpp
+     ../AVX3/Platform/AVX3Calibration/Source/HRIUmainCalibration.cpp
      ../AVX3/Platform/AVX3Calibration/Source/JCUmainCalibration.cpp
-     #TODO add all the nodetypes to this
+     ../AVX3/Platform/AVX3Calibration/Source/LCUmainCalibration.cpp
+     ../AVX3/Platform/AVX3Calibration/Source/MBUmainCalibration.cpp
+     ../AVX3/Platform/AVX3Calibration/Source/NTUmainCalibration.cpp
+     ../AVX3/Platform/AVX3Calibration/Source/PCUbackupCalibration.cpp
+     ../AVX3/Platform/AVX3Calibration/Source/PCUbackupV2Calibration.cpp
+     ../AVX3/Platform/AVX3Calibration/Source/PCUmainCalibration.cpp
+     ../AVX3/Platform/AVX3Calibration/Source/PCUmainV2Calibration.cpp
+     ../AVX3/Platform/AVX3Calibration/Source/SDUapiCalibration.cpp
+     ../AVX3/Platform/AVX3Calibration/Source/SDUapiCalibration.cpp
+     ../AVX3/Platform/AVX3Calibration/Source/VCUgateCalibration.cpp
+     ../AVX3/Platform/AVX3Calibration/Source/VCUmainCalibration.cpp
+     ../AVX3/Platform/AVX3Calibration/Source/XIUmainCalibration.cpp
+     ../AVX3/Platform/AVX3Calibration/Source/XIUxiCalibration.cpp
+     ../AVX3/Platform/AVX3Calibration/Source/xJUmainCalibration.cpp
 )
 target_link_libraries(AVX3Calibration PRIVATE
     AVX3MemoryStructures
@@ -580,6 +623,19 @@ target_link_libraries(AVX3NodeDataStore PRIVATE
     AVX3Types
     HJTypes
     NMEA2000Protocol
+)
+#CorvusESSTypes
+add_library(CorvusESSTypes STATIC
+     ../AVX3/Platform/CorvusESSTypes/Source/Convert.cpp
+     ../AVX3/Platform/CorvusESSTypes/Source/Generated/Types.cpp
+)
+#DanfossECSTypes
+add_library(DanfossECSTypes STATIC
+     ../AVX3/Platform/DanfossECSTypes/Source/Convert.cpp
+     ../AVX3/Platform/DanfossECSTypes/Source/Generated/Types.cpp
+)
+target_link_libraries(DanfossECSTypes PRIVATE
+    HJTypes
 )
 #AVX3NodeRecords
 add_library(AVX3NodeRecords STATIC
@@ -614,13 +670,39 @@ add_library(AVX3NodeRecords STATIC
      ../AVX3/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/xJUConsoleNodeRecord.cpp
 )
 target_link_libraries(AVX3NodeRecords PRIVATE
-    AVX3MemoryStructures
+    AVX3Types
+    CorvusESSTypes
+    DanfossECSTypes
     HJTypes
+    NMEA0183Types
+    XCTypes
 )
 #AVX3Population
 add_library(AVX3Population STATIC
+     ../AVX3/Platform/AVX3Population/Source/ACUacPopulation.cpp
+     ../AVX3/Platform/AVX3Population/Source/ACUmainPopulation.cpp
+     ../AVX3/Platform/AVX3Population/Source/BIUmainPopulation.cpp
+     ../AVX3/Platform/AVX3Population/Source/CCUmainPopulation.cpp
+     ../AVX3/Platform/AVX3Population/Source/CIUmainPopulation.cpp
+     ../AVX3/Platform/AVX3Population/Source/EIUethPopulation.cpp
+     ../AVX3/Platform/AVX3Population/Source/EIUmainPopulation.cpp
+     ../AVX3/Platform/AVX3Population/Source/GPIUmainPopulation.cpp
+     ../AVX3/Platform/AVX3Population/Source/HRIUmainPopulation.cpp
      ../AVX3/Platform/AVX3Population/Source/JCUmainPopulation.cpp
-     #TODO add all the nodetypes to this
+     ../AVX3/Platform/AVX3Population/Source/LCUmainPopulation.cpp
+     ../AVX3/Platform/AVX3Population/Source/MBUmainPopulation.cpp
+     ../AVX3/Platform/AVX3Population/Source/NTUmainPopulation.cpp
+     ../AVX3/Platform/AVX3Population/Source/PCUbackupPopulation.cpp
+     ../AVX3/Platform/AVX3Population/Source/PCUbackupV2Population.cpp
+     ../AVX3/Platform/AVX3Population/Source/PCUmainPopulation.cpp
+     ../AVX3/Platform/AVX3Population/Source/PCUmainV2Population.cpp
+     ../AVX3/Platform/AVX3Population/Source/SDUapiPopulation.cpp
+     ../AVX3/Platform/AVX3Population/Source/SDUmainPopulation.cpp
+     ../AVX3/Platform/AVX3Population/Source/VCUgatePopulation.cpp
+     ../AVX3/Platform/AVX3Population/Source/VCUmainPopulation.cpp
+     ../AVX3/Platform/AVX3Population/Source/XIUmainPopulation.cpp
+     ../AVX3/Platform/AVX3Population/Source/XIUxiPopulation.cpp
+     ../AVX3/Platform/AVX3Population/Source/xJUmainPopulation.cpp
 )
 target_link_libraries(AVX3Population PRIVATE
     AVX3MemoryStructures
@@ -660,7 +742,6 @@ target_link_libraries(HJFileSystem PRIVATE
     #TODO if needed
 #HJHAL
 add_library(HJHAL STATIC
-    #TODO add a lot more Linux files if required
      ../AVX3/Platform/HJHAL/Source/ADCDriver.cpp
      ../AVX3/Platform/HJHAL/Source/HAL.cpp
      ../AVX3/Platform/HJHAL/Source/CANOverSocketDriver.cpp
