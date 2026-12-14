@@ -283,6 +283,7 @@ add_library(AVX3SystemModel STATIC
      ../AVX3/Platform/AVX3SystemModel/Source/Layout/NotificationIndicator.cpp
      ../AVX3/Platform/AVX3SystemModel/Source/Layout/RemoteController.cpp #this causes multiple definitions
      ../AVX3/Platform/AVX3SystemModel/Source/Layout/RemoteDemandController.cpp
+     ../AVX3/Platform/AVX3SystemModel/Source/Layout/RemoteErrorController.cpp
      ../AVX3/Platform/AVX3SystemModel/Source/Layout/RemoteNetworkExtender.cpp
      ../AVX3/Platform/AVX3SystemModel/Source/Layout/RemoteNotificationController.cpp
      ../AVX3/Platform/AVX3SystemModel/Source/Layout/VesselIOExpander.cpp
@@ -324,7 +325,6 @@ add_library(AVX3SystemModel STATIC
      ../AVX3/Platform/AVX3SystemModel/Source/Layout/PropulsionLine/PropulsionErrorController.cpp
      ../AVX3/Platform/AVX3SystemModel/Source/Layout/PropulsionLine/PropulsionLine.cpp
      ../AVX3/Platform/AVX3SystemModel/Source/Layout/PropulsionLine/PropulsionOutputController.cpp
-     ../AVX3/Platform/AVX3SystemModel/Source/Layout/PropulsionLine/RemoteErrorController.cpp
      ../AVX3/Platform/AVX3SystemModel/Source/Layout/Source/AutoSource.cpp
      ../AVX3/Platform/AVX3SystemModel/Source/Layout/Source/ListSourceItems.cpp
      ../AVX3/Platform/AVX3SystemModel/Source/Layout/Source/UpdatableSource.cpp
