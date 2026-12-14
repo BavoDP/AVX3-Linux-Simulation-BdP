@@ -32,7 +32,7 @@
 #include "HJDataUtilities/DataHelpers.h"
 
 
-#include "HJIPC/IPCDirectory.h"
+//#include "HJIPC/IPCDirectory.h"
 
 
 #include "HJHAL/Extensions/LinuxuPDriver.h"
@@ -688,11 +688,11 @@ namespace
         static char buffer[50];
         if ( Configuration::GetUInt( "HW", "microinstance" ) )
         {
-            sprintf_s( buffer, sizeof( buffer ), pformat, 'B' );
+            sprintf( buffer, sizeof( buffer ), pformat, 'B' );
         }
         else
         {
-            sprintf_s( buffer, sizeof( buffer ), pformat, 'A' );
+            sprintf( buffer, sizeof( buffer ), pformat, 'A' );
         }
         return buffer;
     }
@@ -714,43 +714,43 @@ namespace
         {
         }
         // PCU0.MicroLink ... etc.
-        sprintf_s( output, sizeof( output ), "%s%d.%s", punit, Configuration::GetUInt( "HW", "unitinstance" ), pinput );
+        sprintf( output, sizeof( output ), "%s%d.%s", punit, Configuration::GetUInt( "HW", "unitinstance" ), pinput );
     }
     void CreatePipeName( char* poutput, const int len, const char* pinput, const char* pdefaultPipeName, bool appendUnit )
     {
         if ( pinput == nullptr )
         {
-            strcpy_s( poutput, len, Comms::Pipe::BaseName );
+            strcpy( poutput, Comms::Pipe::BaseName );
             if ( appendUnit )
             {
-                sprintf_s( poutput, len, "%sPCU%u.", poutput, Configuration::GetUInt( "HW", "unitinstance" ) );
+                sprintf( poutput, "%sPCU%u.", poutput, Configuration::GetUInt( "HW", "unitinstance" ) );
             }
-            sprintf_s( poutput, len, "%s%s", poutput, pdefaultPipeName );
+            sprintf( poutput, "%s%s", poutput, pdefaultPipeName );
         }
         else
         {
             if ( pinput[0] != '\\' )
             {
                 // Use the default base name
-                strcpy_s( poutput, len, Comms::Pipe::BaseName );
+                strcpy( poutput, Comms::Pipe::BaseName );
             }
             else
             {
                 // The input string includes the base name
-                strcpy_s( poutput, len, RootPipeName );
+                strcpy( poutput, RootPipeName );
             }
             if ( appendUnit )
             {
-                sprintf_s( poutput, len, "%sPCU%u.", poutput, Configuration::GetUInt( "HW", "unitinstance" ) );
+                sprintf( poutput, "%sPCU%u.", poutput, Configuration::GetUInt( "HW", "unitinstance" ) );
             }
-            strcat_s( poutput, len, pinput );
+            strcat( poutput, pinput );
         }
         Diagnostics::Trace::WriteLine( "%s", poutput );
     }
     void CreateDataHandlerPipeName( char* poutput, const int len, const char* pdriverType )
     {
         // Note that the hard-coded parts of this string are generated from unit and micro fields of HAL.xml:
-        sprintf_s( poutput, len, "%sPCU%umain%u.%s", Comms::Pipe::BaseName,
+        sprintf( poutput, len, "%sPCU%umain%u.%s", Comms::Pipe::BaseName,
             Configuration::GetUInt( "HW", "unitinstance" ),
             Configuration::GetUInt( "HW", "microinstance" ),
             pdriverType );
@@ -759,14 +759,14 @@ namespace
     void CreatePipeDriverPipeName( char* poutput, const int len, const char* pname )
     {
         // Create a unique pipe name by appending the unit instance number to the pipe name specified
-        sprintf_s( poutput, len, "%s\\%s_%u", RootPipeName, pname,
+        sprintf( poutput, len, "%s\\%s_%u", RootPipeName, pname,
             Configuration::GetUInt( "HW", "unitinstance" ) );
         Diagnostics::Trace::WriteLine( "%s", poutput );
     }
     void CreateNVStoreFileName( char* poutput, const int len, const char* pname)
     {
         // Note that the hard-coded parts of this string are generated from unit and micro fields of HAL.xml:
-        sprintf_s( poutput, len, "%s\\PCU%u\\main%u%s.bin", Configuration::Get( "HW", "nvstore", "", "." ),
+        sprintf( poutput, len, "%s\\PCU%u\\main%u%s.bin", Configuration::Get( "HW", "nvstore", "", "." ),
             Configuration::GetUInt( "HW", "unitinstance" ),
             Configuration::GetUInt( "HW", "microinstance" ),
             pname );
