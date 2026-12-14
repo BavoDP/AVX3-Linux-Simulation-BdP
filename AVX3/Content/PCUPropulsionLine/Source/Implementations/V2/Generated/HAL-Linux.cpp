@@ -688,11 +688,11 @@ namespace
         static char buffer[50];
         if ( Configuration::GetUInt( "HW", "microinstance" ) )
         {
-            sprintf( buffer, sizeof( buffer ), pformat, 'B' );
+            printf( buffer, sizeof( buffer ), pformat, 'B' );
         }
         else
         {
-            sprintf( buffer, sizeof( buffer ), pformat, 'A' );
+            printf( buffer, sizeof( buffer ), pformat, 'A' );
         }
         return buffer;
     }
@@ -714,7 +714,7 @@ namespace
         {
         }
         // PCU0.MicroLink ... etc.
-        sprintf( output, sizeof( output ), "%s%d.%s", punit, Configuration::GetUInt( "HW", "unitinstance" ), pinput );
+        sprintf( output, "%s%d.%s", punit, Configuration::GetUInt( "HW", "unitinstance" ), pinput );
     }
     void CreatePipeName( char* poutput, const int len, const char* pinput, const char* pdefaultPipeName, bool appendUnit )
     {
@@ -750,7 +750,7 @@ namespace
     void CreateDataHandlerPipeName( char* poutput, const int len, const char* pdriverType )
     {
         // Note that the hard-coded parts of this string are generated from unit and micro fields of HAL.xml:
-        sprintf( poutput, len, "%sPCU%umain%u.%s", Comms::Pipe::BaseName,
+        sprintf( poutput, "%sPCU%umain%u.%s", Comms::Pipe::BaseName,
             Configuration::GetUInt( "HW", "unitinstance" ),
             Configuration::GetUInt( "HW", "microinstance" ),
             pdriverType );
@@ -759,14 +759,14 @@ namespace
     void CreatePipeDriverPipeName( char* poutput, const int len, const char* pname )
     {
         // Create a unique pipe name by appending the unit instance number to the pipe name specified
-        sprintf( poutput, len, "%s\\%s_%u", RootPipeName, pname,
+        sprintf( poutput, "%s\\%s_%u", RootPipeName, pname,
             Configuration::GetUInt( "HW", "unitinstance" ) );
         Diagnostics::Trace::WriteLine( "%s", poutput );
     }
     void CreateNVStoreFileName( char* poutput, const int len, const char* pname)
     {
         // Note that the hard-coded parts of this string are generated from unit and micro fields of HAL.xml:
-        sprintf( poutput, len, "%s\\PCU%u\\main%u%s.bin", Configuration::Get( "HW", "nvstore", "", "." ),
+        sprintf( poutput, "%s\\PCU%u\\main%u%s.bin", Configuration::Get( "HW", "nvstore", "", "." ),
             Configuration::GetUInt( "HW", "unitinstance" ),
             Configuration::GetUInt( "HW", "microinstance" ),
             pname );
