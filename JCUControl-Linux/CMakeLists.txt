@@ -570,8 +570,35 @@ target_link_libraries(AVX3NodeDataStore PRIVATE
 )
 #AVX3NodeRecords
 add_library(AVX3NodeRecords STATIC
+     ../AVX3/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/ACUBusGuardianNodeRecord.cpp
+     ../AVX3/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/ACUControlNodeRecord.cpp
+     ../AVX3/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/BIUConsoleNodeRecord.cpp
+     ../AVX3/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/CCUControlNodeRecord.cpp
+     ../AVX3/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/CIUConsoleNodeRecord.cpp
+     ../AVX3/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/DPIUExternalInterfaceNodeRecord.cpp
+     ../AVX3/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/ESIUBusGuardianNodeRecord.cpp
+     ../AVX3/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/ESIUControlInterfaceNodeRecord.cpp
+     ../AVX3/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/FFCUConsoleNodeRecord.cpp
+     ../AVX3/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/HRIURemoteInterfaceNodeRecord.cpp
      ../AVX3/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/JCUControlNodeRecord.cpp
-     #TODO add all the nodetypes to this
+     ../AVX3/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/LCULocalControlNodeRecord.cpp
+     ../AVX3/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/MBUConsoleNodeRecord.cpp
+     ../AVX3/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/NTUMonitorNodeRecord.cpp
+     ../AVX3/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/PCUBackupControlNodeRecord.cpp
+     ../AVX3/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/PCUPropulsionLineNodeRecord.cpp
+     ../AVX3/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/PCXUInputOutputNodeRecord.cpp
+     ../AVX3/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/SDUAPINodeRecord.cpp
+     ../AVX3/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/SDUConsoleNodeRecord.cpp
+     ../AVX3/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/SDUDisplayNodeRecord.cpp
+     ../AVX3/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/VCUControlNodeRecord.cpp
+     ../AVX3/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/VCUGateKeeperNodeRecord.cpp
+     ../AVX3/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/VDRIUBusGuardianNodeRecord.cpp
+     ../AVX3/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/VDRIUExternalInterfaceNodeRecord.cpp
+     ../AVX3/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/XCIUBusGuardianNodeRecord.cpp
+     ../AVX3/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/XCIUControlInterfaceNodeRecord.cpp
+     ../AVX3/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/XIUBusGuardianNodeRecord.cpp
+     ../AVX3/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/XIUExternalInterfaceNodeRecord.cpp
+     ../AVX3/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/xJUConsoleNodeRecord.cpp
 )
 target_link_libraries(AVX3NodeRecords PRIVATE
     AVX3MemoryStructures
