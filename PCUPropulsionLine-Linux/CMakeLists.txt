@@ -836,7 +836,7 @@ add_executable(PCUPropulsionLine
      ../AVX3/Platform/HJConsoleApp/Source/LinuxIniParser.cpp #created a copy as was very WIN32
      ../AVX3/Platform/HJConsoleApp/Source/LinuxConfiguration.cpp #created a copy as was very WIN32
 
-     ../AVX3/Content/PCUPropulsionLine/Source/Generated/HAL-Linux.cpp #edited - not generated
+     ../AVX3/Content/PCUPropulsionLine/Source/Implementations/V2/Generated/HAL-Linux.cpp #edited - not generated
 )
 target_precompile_headers(PCUPropulsionLine PRIVATE 
      ../AVX3/Content/Common/Interface/PCH.h
