@@ -31,14 +31,18 @@ if ( args.Length == 0 || args[0] is "-h" or "--help" or "help" )
     return args.Length == 0 ? 1 : 0;
 }
 
-if ( !RuntimeInformation.IsOSPlatform( OSPlatform.Linux ) )
+if (!System.Diagnostics.Debugger.IsAttached)
 {
-    Console.Error.WriteLine( "LauncherLinux only supports Linux." );
-    return 1;
+    if (!RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
+    {
+        Console.Error.WriteLine("LauncherLinux only supports Linux.");
+        return 1;
+    }
 }
 
 try
 {
+    Console.WriteLine("LauncherLinux starting...");
     return args[0] switch
     {
         "list" => Commands.Run( args[1..], dryRun: true ),
@@ -63,6 +67,7 @@ static class Commands
 {
     public static int Run( string[] args, bool dryRun )
     {
+        string? pathXml = "Launcher-Paths.xml";
         string? config = null;
         string userEnvironment = string.Empty;
         string baseDirectory = Directory.GetCurrentDirectory();
@@ -100,15 +105,22 @@ static class Commands
             }
         }
 
+        List<PlannedProgram> paths = LaunchPlan.Build(Load(pathXml), selection, userEnvironment, baseDirectory);
+        if (paths.Count == 0)
+        {
+            Console.Error.WriteLine("Launcher-Paths.xml not found");
+            return 1;
+        }
+
         if ( config == null )
         {
             throw new ArgumentException( "No config file specified" );
         }
 
-        List<PlannedProgram> plan = LaunchPlan.Build( Load( config ), selection, userEnvironment, baseDirectory );
-        if ( plan.Count == 0 )
+        List<PlannedProgram> plan = LaunchPlan.Build(Load(config), selection, userEnvironment, baseDirectory);
+        if (plan.Count == 0)
         {
-            Console.Error.WriteLine( "Nothing to start: no programs match." );
+            Console.Error.WriteLine("Nothing to start: no programs match.");
             return 1;
         }
 
