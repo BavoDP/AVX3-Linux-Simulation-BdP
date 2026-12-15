@@ -1,0 +1,128 @@
+/// Server pipes that listen for incomming connections from a client
+/// pipe.
+///
+/// @file   ServerPipe.cpp
+/// @author MLH
+/// @date   17/07/2007
+///
+
+// Includes
+#include "HamRTime/Extensions/Comms/Win32ServerPipe.h"
+#include "HamRTime/Diagnostics/Trace.h"
+#include <HamRTime/Diagnostics/Debug.h>
+
+using namespace HamJet::RTE::Comms;
+
+// Defines
+
+// Types
+
+// External data
+
+// Local data
+
+// Constant data
+const char* ServerPipe::BaseName = Pipe::BaseName;
+
+// Global data
+
+// Macros
+
+// External Functions
+
+// Local Functions
+
+ServerPipeGroup::ServerPipeGroup( const char* name, DataHandler* phandler, int count /*=10*/ )
+{
+    _TRACE_ASSERT_( count > 0 );
+
+    for ( int i = 0; i < count; i++ )
+    {
+        ServerPipe* ppipe = new ServerPipe( name, phandler );
+        _eventHandlers.push_back( ppipe );
+    }
+}
+
+// mocked: bool ServerPipeGroup::Write(const uint8_t * pbuffer, uint32_t count)
+
+
+ServerPipe::ServerPipe( const char* name, DataHandler* phandler )
+    : Pipe( phandler )
+{
+    _pipe = CreateNamedPipe( name,
+        PIPE_ACCESS_DUPLEX | FILE_FLAG_OVERLAPPED,
+        PIPE_TYPE_MESSAGE | PIPE_READMODE_MESSAGE | PIPE_WAIT,
+        PIPE_UNLIMITED_INSTANCES,
+        sizeof( _readBuffer ), sizeof( _readBuffer ), Timeout, NULL );
+    _DEBUG_ASSERT_( _pipe != INVALID_HANDLE_VALUE );
+
+    Listen();
+}
+
+void ServerPipe::Restart()
+{
+    Disconnect();
+    Listen();
+}
+
+void ServerPipe::Listen()
+{
+    ResetEvent( _rxEvent );
+
+    BOOL connected = ConnectNamedPipe( _pipe, &_overlappedRead );
+
+    if ( connected )
+    {
+        _DEBUG_ASSERT_( false );
+    }
+
+    DWORD err = GetLastError();
+
+    if ( err == ERROR_IO_PENDING )
+    {
+        // Keep listening
+    }
+    else if ( err == ERROR_PIPE_CONNECTED )
+    {
+        // Connected straight away
+        SetEvent( _rxEvent );
+    }
+    else
+    {
+        _DEBUG_ASSERT_( false );
+    }
+}
+
+void ServerPipe::HandleEvent()
+{
+    DWORD got;
+    BOOL success = GetOverlappedResult( _pipe, &_overlappedRead, &got, FALSE );
+
+    if ( success == 0 )
+    {
+        Restart();
+    }
+    else
+    {
+        if ( !_connected )
+        {
+            _connected = true;
+        }
+        else
+        {
+            if ( got > 0 )
+            {
+                Dispatch( _readBuffer, got );
+            }
+        }
+
+        ResetEvent( _rxEvent );
+        Read();
+    }
+}
+
+void ServerPipe::Disconnect()
+{
+    DisconnectNamedPipe( _pipe );
+    _connected = false;
+}

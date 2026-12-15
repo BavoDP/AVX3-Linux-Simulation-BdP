@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<protocol xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+          xsi:schemaLocation="http://hamctl/svn/Software/Applications/BuildTools/CodeGeneration/trunk/Content/CodeGen/ProtocolGen/Schema/Protocol.xsd
+          file:..\..\..\BuildTools\CodeGen\ProtocolGen\Schema\Protocol.xsd"
+          name="ISO11783 Protocol" version="0.0">
+    <pgn name="AddressClaimed" number="60928">
+        <description>
+            Notifies the other nodes which NAME has claimed an address.
+            Used for self-configuring nodes.
+        </description>
+        <field name="Manufacturer Code" type="Manufacturer Code" />
+        <field name="Identity Number" type="Identity Number" />
+        <field name="ECU Instance" type="ECU Instance" />
+        <field name="Function Instance" type="Function Instance" />
+        <field name="Function" type="Function" />
+        <field name="Reserved" type="bool">
+            <description>Reserved for future definition by ISO</description>
+        </field>
+        <field name="Device Class" type="Device Class">
+            <description>Device Class (formerly Vehicle System)</description>
+        </field>
+        <field name="Device Class Instance" type="Device Class Instance">
+            <description>Device Class Instance (formerly Vehicle System Instance)</description>
+        </field>
+        <field name="Industry Group" type="Industry Group" />
+        <field name="Arbitrary Address Capable" type="bool">
+            <description>Indicates whether an ECU is self-configurable(1) or not(0)</description>
+        </field>
+    </pgn>
+    <pgn name="Request" number="59904">
+        <description>Sent to a node to request a Parameter Group from that node.</description>
+        <field name="Requested PGN" type="u24">
+            <description>The number of the requested Parameter Group</description>
+        </field>
+    </pgn>
+    <pgn name="Acknowledgement Message" number="59392">
+        <description>
+            Used to provide a handshaking mechanism between transmitting
+            and receiving devices.
+        </description>
+        <field name="Control Byte" type="Acknowledgement Type"/>
+        <field name="Group Function Value" type="u8">
+            <description>Group Function Value (if applicable).</description>
+        </field>
+        <fill width="16" />
+        <field name="Address Acknowledged" type="u8">
+            <description>The address being acknowledged</description>
+        </field>
+        <field name="Requested PGN" type="u24">
+            <description>Parameter Group Number of requested information</description>
+        </field>
+    </pgn>
+    <pgn name="Connection Mode Request To Send" number="60416">
+        <description>
+            The "Transport Protocol - Connection Management" group function is used for the transfer
+            of Parameter Groups that have 9 or more bytes of data. The specific function is defined
+            by the value of the first field.
+            0x10 (TP.CM_RTS): Connection Mode Request to Send
+            0x11 (TP.CM_CTS): Connection Mode Clear to Send
+            0x13 (TP.CM_EndOfMsgACK): End of Message Acknowledgement
+            0xFF (TP.Conn_Abort): Connection Abort
+            0x20 (TP.CM_BAM): Broadcast Announce Message (Not currently implemented)
+        </description>
+        <field name="Control Byte" type="Group Function" fixedValue="Connection Mode Request To Send"/>
+        <field name="Total Message Size" type="u16">
+            <description>Total message size in bytes</description>
+        </field>
+        <field name="Total Number Of Packets" type="u8"/>
+        <field name="RESERVED" type="u8" fixedValue="0xFF"/>
+        <field name="Packeted PGN" type="u24">
+            <description>Parameter Group Number of packeted message</description>
+        </field>
+    </pgn>
+    <pgn name="Connection Mode Clear To Send" number="60416">
+        <description>
+            @see ConnectionModeRequestToSend
+        </description>
+        <field name="Control Byte" type="Group Function" fixedValue="Connection Mode Clear To Send"/>
+        <field name="Number Of Packets" type="u8">
+            <description>The number of packets that can be sent at this time</description>
+        </field>
+        <field name="Next Packet" type="u8">
+            <description>The number of the next packet to send</description>
+        </field>
+        <array name="RESERVED" type="u8" count="2" fixedValue="0xFF"/>
+        <field name="Packeted PGN" type="u24">
+            <description>Parameter Group Number of packeted message</description>
+        </field>
+    </pgn>
+    <pgn name="End Of Message Acknowledgement" number="60416">
+        <description>
+            @see ConnectionModeRequestToSend
+        </description>
+        <field name="Control Byte" type="Group Function" fixedValue="End Of Message Acknowledgement"/>
+        <field name="Total Message Size" type="u16">
+            <description>Total size in bytes of the received message</description>
+        </field>
+        <field name="Total Number Of Packets" type="u8">
+            <description>The number of packets in the received message</description>
+        </field>
+        <field name="RESERVED" type="u8" fixedValue="0xFF"/>
+        <field name="Packeted PGN" type="u24">
+            <description>Parameter Group Number of packeted message</description>
+        </field>
+    </pgn>
+    <pgn name="Connection Abort" number="60416">
+        <description>
+            @see ConnectionModeRequestToSend
+        </description>
+        <field name="Control Byte" type="Group Function" fixedValue="Connection Abort"/>
+        <array name="RESERVED" type="u8" count="4" fixedValue="0xFF"/>
+        <field name="Packeted PGN" type="u24">
+            <description>Parameter Group Number of packeted message</description>
+        </field>
+    </pgn>
+    <pgn name="Transport Protocol Data Transfer" number="60160">
+        <description>
+            An individual packet of a multi-packet message transfer.
+        </description>
+        <field name="Sequence Number" type="u8"/>
+        <array name="Packetised Data" type="u8" count="7">
+            <description>
+                The data. The last packet of a multi-packet transfer may require
+                less than seven bytes. The extra bytes should be set to 0xFF.
+            </description>
+        </array>
+    </pgn>
+    <pgn name="Time/Date" number="65254" priority="6">
+        <description>
+            Provides Coordinated Universal Time (UTC) and local-offset information for clock synchronisation.
+            Default transmission mode is “on-request”.
+        </description>
+        <field name="Seconds" type="Seconds"/>
+        <field name="Minutes" type="Minutes"/>
+        <field name="Hours" type="Hours"/>
+        <field name="Month" type="Month"/>
+        <field name="Day" type="Day Of Month"/>
+        <field name="Year" type="Year"/>
+        <field name="Local Minute Offset" type="Local Minute Offset"/>
+        <field name="Local Hour Offset" type="Local Hour Offset"/>
+    </pgn>
+    <pgn name="Component Identification" number="65259">
+        <description>
+            Identification of the component split into make, model, serial number, and unit number components separated by '`*`'.
+            For blueARROW, the format is: `HAMJT*blue ARROW module-type*serial-number**`. An example is `HAMJT*blue ARROW JIM*B204050030600245-3**`.
+            For AVX, the format is: `HAMJT*AVX unit-type*serial-number**`. An example is `HAMJT*AVX JCU*021123000345**`.
+        </description>
+        <blob name="Identification" count="0">
+            <description>The multi-part component identification string.</description>
+        </blob>
+    </pgn>
+    <pgn name="Software Identification" number="65242">
+        <description>
+            Software Identification with formatting as:
+            blueARROW - `normal-version*backup-version*boot-block-version*protocol-version*`;
+            MECS - `software-version**protocol-version*`;
+            AVX - `package-version*application-version*bootloader-version*protocol-version*`.
+            The protocol version is optional but required for any gateways.
+            An example identification for a blueARROW JIM is `1.1B-5678*1.1C-5700*1.0-1234**`. Note the blank protocol version.
+            An example identification for a MECS ACI is `5.4.0*2.0*`. ACI software v5.4.0 with XCP protocol version 2.0.
+            An example identification for a AVX XCI is `12.345.1*2.5.12345.0.*5.9.3456.0*1.5*`.
+        </description>
+        <field name="Number Of Fields" type="u8">
+            <description>
+                Number of Software Identification designators represented in the
+                software identification parameter group. Valid Range = 0 to 125."
+            </description>
+        </field>
+        <blob name="Identification" count="0">
+            <description>The multi-part software identification of an electronic module.</description>
+        </blob>
+    </pgn>
+
+</protocol>

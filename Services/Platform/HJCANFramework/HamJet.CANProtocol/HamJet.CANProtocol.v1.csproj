@@ -1,0 +1,147 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <LangVersion>14.0</LangVersion>
+    <OutputType>Library</OutputType>
+
+    <RootNamespace>HamJet.CANProtocol</RootNamespace>
+    <AssemblyName>HamJet.CANProtocol.v1</AssemblyName>
+
+    <!-- Match old behaviour: only compile explicitly listed files -->
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+
+    <!-- Because you have Properties\AssemblyInfo.cs -->
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+
+    <!-- Keep behaviour close to old project -->
+    <ImplicitUsings>false</ImplicitUsings>
+    <Nullable>disable</Nullable>
+
+	<Deterministic>false</Deterministic>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>$(SolutionDir)Output\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>$(SolutionDir)Output\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+
+  <!-- Explicit compile items because default compile items are disabled -->
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Source\CANAccessService.cs" />
+    <Compile Include="Source\Generated\AVX3Protocol\PDUDecoder.cs" />
+    <Compile Include="Source\Generated\AVX3Protocol\PGN.cs" />
+    <Compile Include="Source\Generated\AVX3Protocol\Protocol.cs" />
+    <Compile Include="Source\Generated\HJProtocol\PDUDecoder.cs" />
+    <Compile Include="Source\Generated\ISO11783Protocol\PDUDecoder.cs" />
+    <Compile Include="Source\Generated\ISO11783Protocol\PGN.cs" />
+    <Compile Include="Source\Generated\ISO11783Protocol\Protocol.cs" />
+    <Compile Include="Source\Generated\HJProtocol\PGN.cs" />
+    <Compile Include="Source\Generated\HJProtocol\Protocol.cs" />
+    <Compile Include="Source\Generated\NMEA0183Protocol\SentenceID.cs" />
+    <Compile Include="Source\Generated\VersionNumber.cs" />
+    <Compile Include="Source\Generated\NMEA2000Protocol\PDUDecoder.cs" />
+    <Compile Include="Source\Generated\XCProtocol\PDUDecoder.cs" />
+    <Compile Include="Source\Generated\XCProtocol\PGN.cs" />
+    <Compile Include="Source\Generated\XCProtocol\Protocol.cs" />
+    <Compile Include="Source\Generated\NMEA2000Protocol\PGN.cs" />
+    <Compile Include="Source\Generated\NMEA2000Protocol\Protocol.cs" />
+    <Compile Include="Source\Generated\PLEProtocol\PDUDecoder.cs" />
+    <Compile Include="Source\Generated\PLEProtocol\PGN.cs" />
+    <Compile Include="Source\Generated\PLEProtocol\Protocol.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\..\..\Platform\AVX3Protocol\AVX3Protocol-CodeGen.mk">
+      <Link>AVX3Protocol-CodeGen.mk</Link>
+    </Content>
+    <Content Include="..\..\..\Platform\ISO11783Protocol\ISO11783Protocol-CodeGen.mk">
+      <Link>ISO11783Protocol-CodeGen.mk</Link>
+    </Content>
+    <Content Include="..\..\..\Platform\NMEA0183Protocol\NMEA0183Protocol-CodeGen.mk">
+      <Link>NMEA0183Protocol-CodeGen.mk</Link>
+    </Content>
+    <Content Include="..\..\..\Platform\NMEA2000Protocol\NMEA2000Protocol-CodeGen.mk">
+      <Link>NMEA2000Protocol-CodeGen.mk</Link>
+    </Content>
+    <Content Include="..\..\..\Platform\HJProtocol\HJProtocol-CodeGen.mk">
+      <Link>HJProtocol-CodeGen.mk</Link>
+    </Content>
+    <Content Include="..\..\..\Platform\XCProtocol\XCProtocol-CodeGen.mk">
+      <Link>XCProtocol-CodeGen.mk</Link>
+    </Content>
+    <Content Include="..\..\..\Platform\PLEProtocol\PLEProtocol-CodeGen.mk">
+      <Link>PLEProtocol-CodeGen.mk</Link>
+    </Content>
+
+    <Content Include="..\..\..\Platform\AVX3Protocol\Definitions\Protocol.xml">
+      <Link>Source\Generated\AVX3Protocol\Protocol.xml</Link>
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="..\..\..\Platform\HJProtocol\Definitions\Protocol.xml">
+      <Link>Source\Generated\HJProtocol\Protocol.xml</Link>
+    </Content>
+    <Content Include="..\..\..\Platform\ISO11783Protocol\Definitions\Protocol.xml">
+      <Link>Source\Generated\ISO11783Protocol\Protocol.xml</Link>
+    </Content>
+    <Content Include="..\..\..\Platform\NMEA0183Protocol\Definitions\Protocol.xml">
+      <Link>Source\Generated\NMEA0183Protocol\Protocol.xml</Link>
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="..\..\..\Platform\NMEA2000Protocol\Definitions\Protocol.xml">
+      <Link>Source\Generated\NMEA2000Protocol\Protocol.xml</Link>
+    </Content>
+    <Content Include="..\..\..\Platform\XCProtocol\Definitions\Protocol.xml">
+      <Link>Source\Generated\XCProtocol\Protocol.xml</Link>
+    </Content>
+    <Content Include="..\..\..\Platform\PLEProtocol\Definitions\Protocol.xml">
+      <Link>Source\Generated\PLEProtocol\Protocol.xml</Link>
+    </Content>
+
+    <Content Include="HamJet.CANProtocol-CodeGen.mk" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Platform\BaseProtocol\HamJet.Protocol.Base.v1.csproj" />
+    <ProjectReference Include="..\..\..\Platform\HJTypes\HamJet.Types.HJ.v1.csproj" />
+    <ProjectReference Include="..\..\..\Platform\ISO11783Types\HamJet.Types.ISO11783.v1.csproj" />
+    <ProjectReference Include="..\..\..\Platform\NMEA2000Types\HamJet.Types.NMEA2000.v1.csproj" />
+    <ProjectReference Include="..\..\..\Platform\XCTypes\HamJet.Types.XC.v1.csproj" />
+    <ProjectReference Include="..\..\..\Platform\HJDataUtilities\HamJet.Data.Utilities.v2.csproj" />
+    <ProjectReference Include="..\..\..\Platform\AVX3Types\HamJet.Types.AVX3.v2.csproj" />
+    <ProjectReference Include="..\..\..\Platform\PLETypes\HamJet.Types.PLE.v1.csproj" />
+    <ProjectReference Include="..\..\..\Platform\NMEA0183Types\HamJet.Types.NMEA0183.v1.csproj" />
+    <ProjectReference Include="..\HamJet.CANComms\HamJet.CANComms.v1.csproj" />
+  </ItemGroup>
+
+  <!-- Pre-build make steps, converted from old multi-line PreBuildEvent -->
+  <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
+    <Exec Command="HJBash -c make -s -C $(ProjectDir) -f $(ProjectDir)HamJet.CANProtocol-CodeGen.mk all" />
+    <Exec Command="HJBash -c make -s -C $(SolutionDir)Platform\AVX3Protocol\ -f AVX3Protocol-CodeGen.mk Csharp TARGETDIR=$(ProjectDir)" />
+    <Exec Command="HJBash -c make -s -C $(SolutionDir)Platform\HJProtocol\ -f HJProtocol-CodeGen.mk Csharp TARGETDIR=$(ProjectDir)" />
+    <Exec Command="HJBash -c make -s -C $(SolutionDir)Platform\ISO11783Protocol\ -f ISO11783Protocol-CodeGen.mk Csharp TARGETDIR=$(ProjectDir)" />
+    <Exec Command="HJBash -c make -s -C $(SolutionDir)Platform\NMEA0183Protocol\ -f NMEA0183Protocol-CodeGen.mk csharpIDOnly TARGETDIR=$(ProjectDir)" />
+    <Exec Command="HJBash -c make -s -C $(SolutionDir)Platform\NMEA2000Protocol\ -f NMEA2000Protocol-CodeGen.mk Csharp TARGETDIR=$(ProjectDir)" />
+    <Exec Command="HJBash -c make -s -C $(SolutionDir)Platform\XCProtocol\ -f XCProtocol-CodeGen.mk Csharp TARGETDIR=$(ProjectDir)" />
+    <Exec Command="HJBash -c make -s -C $(SolutionDir)Platform\PLEProtocol\ -f PLEProtocol-CodeGen.mk Csharp TARGETDIR=$(ProjectDir)" />
+  </Target>
+
+</Project>

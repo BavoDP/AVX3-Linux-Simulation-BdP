@@ -1,0 +1,254 @@
+<!DOCTYPE CrossStudio_Project_File>
+<solution Name="AVX3SystemModel-ARMv7EM" target="8" version="2">
+  <project Name="AVX3SystemModel-ARMv7EM">
+    <configuration
+      Name="Common"
+      Platform="ARM"
+      arm_architecture="v7EM"
+      arm_core_type="Cortex-M4"
+      arm_instruction_set="Thumb"
+      arm_library_instruction_set="Thumb"
+      c_additional_options="-Wshadow"
+      c_enforce_ansi_checking="Yes"
+      c_preprocessor_definitions="TOOLCHAIN_RCWARM_$(StudioMajorVersion)_$(StudioMinorVersion);ARCHITECTURE_ARMV7EM"
+      c_user_include_directories="Interface"
+      gcc_c_language_standard="c11"
+      gcc_cplusplus_language_standard="c++20"
+      hidden="Yes"
+      project_dependencies="AVX3Protocol-ARMv7EM-Prebuild(AVX3Protocol-ARMv7EM);AVX3Types-ARMv7EM-Prebuild(AVX3Types-ARMv7EM);HJTypes-ARMv7EM-Prebuild(HJTypes-ARMv7EM);ISO11783Protocol-ARMv7EM-Prebuild(ISO11783Protocol-ARMv7EM);HJProtocol-ARMv7EM-Prebuild(HJProtocol-ARMv7EM);ISO11783Types-ARMv7EM-Prebuild(ISO11783Types-ARMv7EM)"
+      project_type="Library" />
+    <folder Name="Source Files">
+      <configuration Name="Common" filter="c;cpp;cxx;cc;h;s;asm;inc" />
+      <folder Name="Layout">
+        <folder Name="Area">
+          <file file_name="Source/Layout/Area/Area.cpp" />
+          <file file_name="Source/Layout/Area/BackupControlSet.cpp" />
+          <file file_name="Source/Layout/Area/ControlStation.cpp" />
+          <file file_name="Source/Layout/Area/OperatingPosition.cpp" />
+          <file file_name="Source/Layout/Area/RemoteControlSet.cpp" />
+          <file file_name="Source/Layout/Area/StandardControlSet.cpp" />
+          <file file_name="Source/Layout/Area/ThreeAxisControlSet.cpp" />
+          <file file_name="Source/Layout/Area/SharedGearboxInput.cpp" />
+          <file file_name="Source/Layout/Area/DualInput.cpp" />
+          <file file_name="Source/Layout/Area/OperatorHMI.cpp" />
+          <file file_name="Source/Layout/Area/EngineeringStation.cpp" />
+          <file file_name="Source/Layout/Area/EngineerHMI.cpp" />
+          <file file_name="Source/Layout/Area/UserHMI.cpp" />
+          <file file_name="Source/Layout/Area/TargetedControlSet.cpp" />
+          <file file_name="Source/Layout/Area/NavigationControlSet.cpp" />
+          <file file_name="Source/Layout/Area/FireFightingControlSet.cpp" />
+        </folder>
+        <folder Name="PropulsionLine">
+          <file file_name="Source/Layout/PropulsionLine/BackupDemandController.cpp" />
+          <file file_name="Source/Layout/PropulsionLine/Engine.cpp" />
+          <file file_name="Source/Layout/PropulsionLine/Gearbox.cpp" />
+          <file file_name="Source/Layout/PropulsionLine/PropulsionLine.cpp" />
+          <file file_name="Source/Layout/PropulsionLine/PropulsionOutputController.cpp" />
+          <file file_name="Source/Layout/PropulsionLine/PropulsionErrorController.cpp" />
+          <file file_name="Source/Layout/PropulsionLine/LocalDemandController.cpp" />
+          <file file_name="Source/Layout/PropulsionLine/JetReverse.cpp" />
+          <file file_name="Source/Layout/PropulsionLine/JetSteering.cpp" />
+          <file file_name="Source/Layout/PropulsionLine/IOExpander.cpp" />
+          <file file_name="Source/Layout/PropulsionLine/ElectricMachineInterface/ElectricMachineInterface.cpp" />
+          <file file_name="Source/Layout/PropulsionLine/ExternalHybridControlInterface.cpp" />
+          <file file_name="Source/Layout/PropulsionLine/FFSController.cpp" />
+          <file file_name="Source/Layout/PropulsionLine/DirectPropulsionController.cpp" />
+        </folder>
+        <file file_name="Source/Layout/AdvancedController.cpp" />
+        <file file_name="Source/Layout/AutopilotController.cpp" />
+        <file file_name="Source/Layout/RemoteController.cpp" />
+        <file file_name="Source/Layout/RemoteDemandController.cpp" />
+        <file file_name="Source/Layout/DisplayController.cpp" />
+        <file file_name="Source/Layout/RemoteNotificationController.cpp" />
+        <file file_name="Source/Layout/Autopilot.cpp" />
+        <file file_name="Source/Layout/RemoteErrorController.cpp" />
+        <folder Name="ExternalInterfaces">
+          <file file_name="Source/Layout/ExternalInterfaces/SupportInterface.cpp" />
+          <file file_name="Source/Layout/ExternalInterfaces/ElectricalSystemInterface.cpp" />
+          <file file_name="Source/Layout/ExternalInterfaces/EnergyStorageSystem.cpp" />
+          <file file_name="Source/Layout/ExternalInterfaces/ElectricalSystem.cpp" />
+        </folder>
+        <folder Name="Source">
+          <file file_name="Source/Layout/Source/ListSourceItems.cpp" />
+          <file file_name="Source/Layout/Source/AutoSource.cpp" />
+          <file file_name="Source/Layout/Source/UpdatableSource.cpp" />
+        </folder>
+        <folder Name="Checks">
+          <file file_name="Source/Layout/Checks/FireFightingControlSetCheck.cpp" />
+          <file file_name="Source/Layout/Checks/OperatorHMICheck.cpp" />
+          <file file_name="Source/Layout/Checks/RemoteControlSetCheck.cpp" />
+          <file file_name="Source/Layout/Checks/PropulsionLineCheck.cpp" />
+        </folder>
+        <file file_name="Source/Layout/RemoteNetworkExtender.cpp" />
+        <file file_name="Source/Layout/NotificationIndicator.cpp" />
+        <file file_name="Source/Layout/ElectricalSystemErrorController.cpp" />
+        <file file_name="Source/Layout/ElectricalSystemController.cpp" />
+        <file file_name="Source/Layout/AssociatedAlarmAckOrSilenceHMI.cpp" />
+        <file file_name="Source/Layout/VesselIOExpander.cpp" />
+      </folder>
+      <folder Name="Physical">
+        <folder Name="Nodes">
+          <file file_name="Source/Physical/Nodes/Node.cpp" />
+        </folder>
+        <folder Name="Units">
+          <file file_name="Source/Physical/Units/AdvancedControlUnit.cpp" />
+          <file file_name="Source/Physical/Units/BackupInputUnit.cpp" />
+          <file file_name="Source/Physical/Units/DualLeverUnit.cpp" />
+          <file file_name="Source/Physical/Units/ExternalControlInterfaceUnit.cpp" />
+          <file file_name="Source/Physical/Units/ExternalInterfaceUnit.cpp" />
+          <file file_name="Source/Physical/Units/FireFightingControlUnit.cpp" />
+          <file file_name="Source/Physical/Units/HelmJoystickUnit.cpp" />
+          <file file_name="Source/Physical/Units/HelmTillerUnit.cpp" />
+          <file file_name="Source/Physical/Units/HelmWheelUnit.cpp" />
+          <file file_name="Source/Physical/Units/JetControlUnit.cpp" />
+          <file file_name="Source/Physical/Units/LocalControlUnit.cpp" />
+          <file file_name="Source/Physical/Units/ManoeuvringJoystickUnit.cpp" />
+          <file file_name="Source/Physical/Units/MouseBoatUnit.cpp" />
+          <file file_name="Source/Physical/Units/NetworkTeeUnit.cpp" />
+          <file file_name="Source/Physical/Units/PropulsionControlExpansionUnit.cpp" />
+          <file file_name="Source/Physical/Units/PropulsionControlUnit.cpp" />
+          <file file_name="Source/Physical/Units/StationDisplayUnit.cpp" />
+          <file file_name="Source/Physical/Units/SteeringJoystickUnit.cpp" />
+          <file file_name="Source/Physical/Units/SupportToolUnit.cpp" />
+          <file file_name="Source/Physical/Units/VesselControlUnit.cpp" />
+          <file file_name="Source/Physical/Units/VoyageDataRecorderInterfaceUnit.cpp" />
+          <file file_name="Source/Physical/Units/CombinedControlUnit.cpp" />
+          <file file_name="Source/Physical/Units/ElectricalSystemInterfaceUnit.cpp" />
+          <file file_name="Source/Physical/Units/DirectPropulsionInterfaceUnit.cpp" />
+        </folder>
+      </folder>
+      <file file_name="Source/SystemModel.cpp" />
+      <file file_name="Source/ElectricalSystemLookup.cpp" />
+    </folder>
+    <folder Name="Interface">
+      <folder Name="Layout">
+        <folder Name="Area">
+          <file file_name="Interface/AVX3SystemModel/Layout/Area/Area.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/Area/BackupControlSet.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/Area/ControlStation.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/Area/OperatingPosition.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/Area/RemoteControlSet.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/Area/StandardControlSet.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/Area/ThreeAxisControlSet.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/Area/SharedGearboxInput.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/Area/DualInput.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/Area/OperatorHMI.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/Area/EngineeringStation.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/Area/EngineerHMI.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/Area/UserHMI.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/Area/TargetedControlSet.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/Area/NavigationControlSet.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/Area/FireFightingControlSet.h" />
+        </folder>
+        <folder Name="PropulsionLine">
+          <file file_name="Interface/AVX3SystemModel/Layout/PropulsionLine/BackupDemandController.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/PropulsionLine/Engine.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/PropulsionLine/Gearbox.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/PropulsionLine/PropulsionLine.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/PropulsionLine/PropulsionOutputController.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/PropulsionLine/PropulsionErrorController.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/PropulsionLine/LocalDemandController.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/PropulsionLine/JetReverse.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/PropulsionLine/JetSteering.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/PropulsionLine/IOExpander.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/PropulsionLine/BackupUnitMonitor.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/PropulsionLine/PropulsionLineUnitMonitor.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/PropulsionLine/ElectricMachineInterface.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/PropulsionLine/ExternalHybridControlInterface.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/PropulsionLine/FFSController.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/PropulsionLine/DirectPropulsionController.h" />
+        </folder>
+        <file file_name="Interface/AVX3SystemModel/Layout/AdvancedController.h" />
+        <file file_name="Interface/AVX3SystemModel/Layout/AutopilotController.h" />
+        <file file_name="Interface/AVX3SystemModel/Layout/RemoteController.h" />
+        <file file_name="Interface/AVX3SystemModel/Layout/RemoteDemandController.h" />
+        <file file_name="Interface/AVX3SystemModel/Layout/DisplayController.h" />
+        <file file_name="Interface/AVX3SystemModel/Layout/RemoteNotificationController.h" />
+        <file file_name="Interface/AVX3SystemModel/Layout/ControlSetContext.h" />
+        <file file_name="Interface/AVX3SystemModel/Layout/Autopilot.h" />
+        <file file_name="Interface/AVX3SystemModel/Layout/RemoteErrorController.h" />
+        <file file_name="Interface/AVX3SystemModel/Layout/RemoteUnitMonitor.h" />
+        <file file_name="Interface/AVX3SystemModel/Layout/UnitMonitor.h" />
+        <folder Name="Source">
+          <file file_name="Interface/AVX3SystemModel/Layout/Source/LostRedundancyVisitor.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/Source/FindSourceVisitor.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/Source/FailureCodeVisitor.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/Source/LostFunctionalityVisitor.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/Source/SetSourcesEnabledVisitor.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/Source/ListSourceItems.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/Source/Source.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/Source/ListSource.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/Source/ManualSource.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/Source/AutoSource.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/Source/UpdatableSource.h" />
+        </folder>
+        <folder Name="ExternalInterfaces">
+          <file file_name="Interface/AVX3SystemModel/Layout/ExternalInterfaces/SupportInterface.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/ExternalInterfaces/ElectricalSystemInterface.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/ExternalInterfaces/ElectricalSystem.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/ExternalInterfaces/EnergyStorageSystem.h" />
+        </folder>
+        <file file_name="Interface/AVX3SystemModel/Layout/SystemFunction.h" />
+        <folder Name="Checks">
+          <file file_name="Interface/AVX3SystemModel/Layout/Checks/Check.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/Checks/FireFightingControlSetCheck.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/Checks/OperatorHMICheck.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/Checks/RemoteControlSetCheck.h" />
+          <file file_name="Interface/AVX3SystemModel/Layout/Checks/PropulsionLineCheck.h" />
+        </folder>
+        <file file_name="Interface/AVX3SystemModel/Layout/RemoteNetworkExtender.h" />
+        <file file_name="Interface/AVX3SystemModel/Layout/CrossBusUnitMonitor.h" />
+        <file file_name="Interface/AVX3SystemModel/Layout/NotificationIndicator.h" />
+        <file file_name="Interface/AVX3SystemModel/Layout/CombinedUnitMonitor.h" />
+        <file file_name="Interface/AVX3SystemModel/Layout/ElectricalSystemController.h" />
+        <file file_name="Interface/AVX3SystemModel/Layout/AssociatedAlarmAckOrSilenceController.h" />
+        <file file_name="Interface/AVX3SystemModel/Layout/VesselIOExpander.h" />
+      </folder>
+      <folder Name="Physical">
+        <folder Name="Nodes">
+          <file file_name="Interface/AVX3SystemModel/Physical/Nodes/Node.h" />
+        </folder>
+        <folder Name="Units">
+          <file file_name="Interface/AVX3SystemModel/Physical/Units/AdvancedControlUnit.h" />
+          <file file_name="Interface/AVX3SystemModel/Physical/Units/BackupInputUnit.h" />
+          <file file_name="Interface/AVX3SystemModel/Physical/Units/ControlInputUnit.h" />
+          <file file_name="Interface/AVX3SystemModel/Physical/Units/DualLeverUnit.h" />
+          <file file_name="Interface/AVX3SystemModel/Physical/Units/ExternalControlInterfaceUnit.h" />
+          <file file_name="Interface/AVX3SystemModel/Physical/Units/ExternalInterfaceUnit.h" />
+          <file file_name="Interface/AVX3SystemModel/Physical/Units/FireFightingControlUnit.h" />
+          <file file_name="Interface/AVX3SystemModel/Physical/Units/HelmJoystickUnit.h" />
+          <file file_name="Interface/AVX3SystemModel/Physical/Units/HelmTillerUnit.h" />
+          <file file_name="Interface/AVX3SystemModel/Physical/Units/HelmWheelUnit.h" />
+          <file file_name="Interface/AVX3SystemModel/Physical/Units/JetControlUnit.h" />
+          <file file_name="Interface/AVX3SystemModel/Physical/Units/LocalControlUnit.h" />
+          <file file_name="Interface/AVX3SystemModel/Physical/Units/ManoeuvringJoystickUnit.h" />
+          <file file_name="Interface/AVX3SystemModel/Physical/Units/MouseBoatUnit.h" />
+          <file file_name="Interface/AVX3SystemModel/Physical/Units/NetworkTeeUnit.h" />
+          <file file_name="Interface/AVX3SystemModel/Physical/Units/PropulsionControlExpansionUnit.h" />
+          <file file_name="Interface/AVX3SystemModel/Physical/Units/PropulsionControlUnit.h" />
+          <file file_name="Interface/AVX3SystemModel/Physical/Units/StationDisplayUnit.h" />
+          <file file_name="Interface/AVX3SystemModel/Physical/Units/SteeringJoystickUnit.h" />
+          <file file_name="Interface/AVX3SystemModel/Physical/Units/SupportToolUnit.h" />
+          <file file_name="Interface/AVX3SystemModel/Physical/Units/Unit.h" />
+          <file file_name="Interface/AVX3SystemModel/Physical/Units/VesselControlUnit.h" />
+          <file file_name="Interface/AVX3SystemModel/Physical/Units/VoyageDataRecorderInterfaceUnit.h" />
+          <file file_name="Interface/AVX3SystemModel/Physical/Units/ElectricalSystemInterfaceUnit.h" />
+          <file file_name="Interface/AVX3SystemModel/Physical/Units/HandheldRemoteInterfaceUnit.h" />
+          <file file_name="Interface/AVX3SystemModel/Physical/Units/HandheldRemoteJoystickUnit.h" />
+          <file file_name="Interface/AVX3SystemModel/Physical/Units/JoystickUnit.h" />
+          <file file_name="Interface/AVX3SystemModel/Physical/Units/CombinedControlUnit.h" />
+          <file file_name="Interface/AVX3SystemModel/Physical/Units/DirectPropulsionInterfaceUnit.h" />
+        </folder>
+      </folder>
+      <file file_name="Interface/AVX3SystemModel/Caster.h" />
+      <file file_name="Interface/AVX3SystemModel/SystemConstraints.h" />
+      <file file_name="Interface/AVX3SystemModel/SystemModel.h" />
+      <file file_name="Interface/AVX3SystemModel/UnitHeap.h" />
+      <file file_name="Interface/AVX3SystemModel/ElectricalSystemLookup.h" />
+    </folder>
+  </project>
+  <configuration
+    Name="Project"
+    c_preprocessor_definitions="__THUMB"
+    hidden="Yes" />
+</solution>

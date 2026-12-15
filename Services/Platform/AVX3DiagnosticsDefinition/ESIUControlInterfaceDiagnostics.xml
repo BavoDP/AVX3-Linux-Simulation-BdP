@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<diagnostics name="ESIUControlInterface"
+             description="Diagnostic definitions for an ESIUControlInterface Node"
+             hasDanfossECSSourceDiagnostics="true"
+             hasCorvusESSSourceDiagnostics="true"
+             hasHJECSSourceDiagnostics="true" >
+
+    <!-- Note that Danfoss ECs and Corvus ESS source diagnostics don't need to be defined explicitly here any more -
+         they are determined in FieldSupport based on the Danfoss / Corvus Layout maps, and the diagnostics codes
+         are assigned at binding time. All that is needed is to set "hasDanfossECSSourceDiagnostics=true" above (and similar for Corvus). -->
+
+
+    <include path="CorvusESSModelManager.h" />
+    <include path="DanfossECSModelManager.h" />
+    <include path="HJECSModelManager.h" />
+    <include path="ElectricalSystemManager.h" />
+    <include path="EIUethPowerMonitor.h" />
+    <include path="MainTask.h" />
+    <include path="CommandTask.h" />
+    <include path="HJHAL/uPDriver.h" />
+    <include path="HamRTime/Diagnostics/Trace.h" />
+    <include path="HamRTime/Memory/SystemHeap.h" />
+    <include path="HJDataLinkComms/CANFramePool.h" />
+    <include path="HJDataLinkComms/DatablockPool.h" />
+    <include path="ISO11783Comms/PDUPool.h" />
+    <include path="Generated/HWMap.h" />
+    <include path="Generated/NetworkMap.h" />
+    <include path="HJFileSystem/FileSystemManager.h" />
+    <include path="HJInternetComms/InternetStack.h" />
+    <include path="HJInternetComms/Diagnostics.h" />
+    <include path="PerformanceMonitor.h"/>
+    <include path="ElectricalSystemDirector.h"/>
+    <include path="ESIUControlInterfaceParameters.h"/>
+    <include path="ElectricalSystemSourceIdentifiers.h"/>
+    <include path="EthernetMuxManager.h"/>
+    <include path="ChargeControllerDirector.h"/>
+
+    <collection name="Comms">
+        <collection name="System Network 0">
+            <content template="Network">
+                <locationPrefix>HamJet::Comms::Network::NetworkStack::NetworkPortDiagnostics(HamJet::Comms::Network::NetworkPortID::SystemNetwork0).</locationPrefix>
+            </content>
+        </collection>
+        <collection name="System Network 1">
+            <content template="Network">
+                <locationPrefix>HamJet::Comms::Network::NetworkStack::NetworkPortDiagnostics(HamJet::Comms::Network::NetworkPortID::SystemNetwork1).</locationPrefix>
+            </content>
+        </collection>
+        <collection name="External Network 0">
+            <content template="Network">
+                <locationPrefix>HamJet::Comms::Network::NetworkStack::NetworkPortDiagnostics(HamJet::Comms::Network::NetworkPortID::ExternalNetwork0).</locationPrefix>
+            </content>
+            <item code="External Network 0 CAN Termination" kind="value" type="HJTypes::Discrete" doBackgroundRetrieval="true" priority="0">
+                <location>AVX3::ESIUControlInterfaceParameters::CAN1Termination()</location>
+            </item>
+            <content template="Bus">
+                <locationPrefix>HamJet::Comms::Network::NetworkStack::BusPortDiagnostics(HamJet::Comms::Network::BusPortID::NMEA2000).</locationPrefix>
+            </content>
+        </collection>
+        <collection name="External Network 1">
+            <content template="Network">
+                <locationPrefix>HamJet::Comms::Network::NetworkStack::NetworkPortDiagnostics(HamJet::Comms::Network::NetworkPortID::ExternalNetwork1).</locationPrefix>
+            </content>
+            <!-- PENDING: This parameter was added on 2022-EHXGlassBridge devbranch. This should we uncommented when the branch is merged back to trunk. -->
+            <!--<item code="External Network 1 CAN Termination" kind="value" type="HJTypes::Discrete" doBackgroundRetrieval="true" priority="0">
+                <location>AVX3::ESIUControlInterfaceParameters::CAN2Termination()</location>
+            </item>-->
+            <content template="Bus">
+                <locationPrefix>HamJet::Comms::Network::NetworkStack::BusPortDiagnostics(HamJet::Comms::Network::BusPortID::NMEA2000B).</locationPrefix>
+            </content>
+        </collection>
+
+        <collection name="Main A Micro Bus">
+            <content template="CAN Frame Buffer Port">
+                <locationPrefix>HamJet::Comms::Network::NetworkStack::CANFrameBufferPortDiagnostics(HamJet::Comms::Network::BusPortID::MainAMicro).</locationPrefix>
+            </content>
+            <content template="Bus">
+                <locationPrefix>HamJet::Comms::Network::NetworkStack::BusPortDiagnostics(HamJet::Comms::Network::BusPortID::MainAMicro).</locationPrefix>
+            </content>
+        </collection>
+        <collection name="Main B Micro Bus">
+            <content template="CAN Frame Buffer Port">
+                <locationPrefix>HamJet::Comms::Network::NetworkStack::CANFrameBufferPortDiagnostics(HamJet::Comms::Network::BusPortID::MainBMicro).</locationPrefix>
+            </content>
+            <content template="Bus">
+                <locationPrefix>HamJet::Comms::Network::NetworkStack::BusPortDiagnostics(HamJet::Comms::Network::BusPortID::MainBMicro).</locationPrefix>
+            </content>
+        </collection>
+        <collection name="Ethernet Interface">
+            <content template="IP Network Interface">
+                <locationPrefix>HamJet::Comms::Internet::InternetStack::NetworkInterfaceDiagnostics(HamJet::Comms::Internet::IPNetworkInterfaceID::Ethernet).</locationPrefix>
+            </content>
+            <item code="TCP Statistics" kind="text" type="blob">
+                <location>HamJet::Comms::Internet::Diagnostics::TCPStatistics()</location>
+            </item>
+            <item code="UDP Statistics" kind="text" type="blob">
+                <location>
+                    HamJet::Comms::Internet::Diagnostics::UDPStatistics()
+                </location>
+            </item>
+            <item code="ICMP Statistics" kind="text" type="blob">
+                <location>
+                    HamJet::Comms::Internet::Diagnostics::ICMPStatistics()
+                </location>
+            </item>
+            <item code="IP Statistics" kind="text" type="blob">
+                <location>
+                    HamJet::Comms::Internet::Diagnostics::IPStatistics()
+                </location>
+            </item>
+            <item code="IP FRAG Statistics" kind="text" type="blob">
+                <location>
+                    HamJet::Comms::Internet::Diagnostics::IPFRAGStatistics()
+                </location>
+            </item>
+            <item code="ARP Statistics" kind="text" type="blob">
+                <location>
+                    HamJet::Comms::Internet::Diagnostics::ARPStatistics()
+                </location>
+            </item>
+            <item code="Internet Link Statistics" kind="text" type="blob">
+                <location>
+                    HamJet::Comms::Internet::Diagnostics::LinkStatistics()
+                </location>
+            </item>
+            <item code="Internet Heap Statistics" kind="text" type="blob">
+                <location>HamJet::Comms::Internet::Diagnostics::HeapStatistics()</location>
+            </item>
+            <item code="Raw PCB Memory Statistics" kind="text" type="blob">
+                <location>HamJet::Comms::Internet::Diagnostics::RawPCBMemoryStatistics()</location>
+            </item>
+            <item code="UDP PCB Memory Statistics" kind="text" type="blob">
+                <location>HamJet::Comms::Internet::Diagnostics::UDPPCBMemoryStatistics()</location>
+            </item>
+            <item code="TCP PCB Memory Statistics" kind="text" type="blob">
+                <location>HamJet::Comms::Internet::Diagnostics::TCPPCBMemoryStatistics()</location>
+            </item>
+            <item code="TCP PCB Listen Memory Statistics" kind="text" type="blob">
+                <location>HamJet::Comms::Internet::Diagnostics::TCPPCBListenMemoryStatistics()</location>
+            </item>
+            <item code="TCP Segmentation Memory Statistics" kind="text" type="blob">
+                <location>HamJet::Comms::Internet::Diagnostics::TCPSegmentationMemoryStatistics()</location>
+            </item>
+            <item code="TCP Reassembly Memory Statistics" kind="text" type="blob">
+                <location>HamJet::Comms::Internet::Diagnostics::TCPReassemblyMemoryStatistics()</location>
+            </item>
+            <item code="Fragmented PBUF Memory Statistics" kind="text" type="blob">
+                <location>HamJet::Comms::Internet::Diagnostics::FragmentedPBUFMemoryStatistics()</location>
+            </item>
+            <item code="Timeout Memory Statistics" kind="text" type="blob">
+                <location>HamJet::Comms::Internet::Diagnostics::TimeoutMemoryStatistics()</location>
+            </item>
+            <item code="PBUF Memory Statistics" kind="text" type="blob">
+                <location>HamJet::Comms::Internet::Diagnostics::PBUFMemoryStatistics()</location>
+            </item>
+            <item code="PBUF Pool Statistics" kind="text" type="blob">
+                <location>HamJet::Comms::Internet::Diagnostics::PBUFPoolStatistics()</location>
+            </item>
+        </collection>
+    <collection name="ECS Modbus TCP Client">
+        <content template="Modbus TCP Client" isInstanceBased="true">
+            <parentLocation>AVX3::ElectricalSystemDirector::ECSClientDiagnostics</parentLocation>
+        </content>
+    </collection>
+        <collection name="BSC Modbus TCP Client">
+            <content template="Modbus TCP Client" isInstanceBased="true">
+                <parentLocation>AVX3::CorvusESSModelManager::Instance().ClientDiagnostics</parentLocation>
+            </content>
+        </collection>
+        <collection name="ETH">
+            <content template="Ethernet">
+                <locationPrefix>HamJet::Drivers::HAL::EthernetPortDiagnostics(HamJet::Drivers::HWMap::EthernetPort::ETH).</locationPrefix>
+            </content>
+        </collection>
+    </collection>
+    <collection name="Electrical System Control">
+        <item code="Module Manual Enable Request Count" kind="value" type="uint16_t">
+            <location>ElectricalSystemDirector::Diagnostics().ModuleManualEnableRequestCount()</location>
+        </item>
+        <item code="Module Manual Disable Request Count" kind="value" type="uint16_t">
+            <location>ElectricalSystemDirector::Diagnostics().ModuleManualDisableRequestCount()</location>
+        </item>
+    </collection>
+    <collection name="XCP Model">
+        <!-- PENDING - Not currently supported as the flag is 64 bit which is too big for our diagnostics
+         <collection name="Electrical System">
+            <item code="XCP Electrical System Faults" kind="xcpesource" type="XCTypes::Electrical System Fault Flag ID">
+                <location>ElectricalSystemController()</location>
+            </item>
+        </collection>-->
+        <collection name="Electric Propulsion-Line">
+            <!-- PENDING - Not currently supported as the flag is 64 bit which is too big for our diagnostics
+            <item code="XCP Electric Propulsion-Line Faults" kind="xcpesource" type="XCTypes::Electric Propulsion Fault Flag ID">
+                <location>FindElectricPropulsionLine(systemIndex)</location>
+            </item> -->
+            <item code="XCP Electric Machine RPM Feedback" kind="xcpesource" type="XCTypes::RPM, Bipolar">
+                <location>FindElectricPropulsionLine(systemIndex)</location>
+            </item>
+            <item code="XCP Electric Machine Mode Feedback" kind="xcpesource" type="XCTypes::Electric Machine Mode">
+                <location>FindElectricPropulsionLine(systemIndex)</location>
+            </item>
+            <item code="XCP Electric Machine PTI Mode Is Active" kind="xcpesource" type="bool">
+                <location>FindElectricPropulsionLine(systemIndex)</location>
+            </item>
+            <item code="XCP Electric Machine PTO Mode Is Active" kind="xcpesource" type="bool">
+                <location>FindElectricPropulsionLine(systemIndex)</location>
+            </item>
+            <item code="XCP Electric Machine PTI Mode Is Available" kind="xcpesource" type="bool">
+                <location>FindElectricPropulsionLine(systemIndex)</location>
+            </item>
+            <item code="XCP Electric Machine PTO Mode Is Available" kind="xcpesource" type="bool">
+                <location>FindElectricPropulsionLine(systemIndex)</location>
+            </item>
+            <item code="XCP Electric Machine Gearbox Interlock" kind="xcpesource" type="bool">
+                <location>FindElectricPropulsionLine(systemIndex)</location>
+            </item>
+        </collection>
+        <collection name="Energy Storage System">
+            <item code="XCP Energy Storage System Status" kind="xcpesource" type="XCTypes::Energy Storage System Status">
+                <location>EnergyStorageSystem()</location>
+            </item>
+            <item code="XCP Energy Storage System State Of Charge" kind="xcpesource" type="XCTypes::Percentage, Short">
+                <location>EnergyStorageSystem()</location>
+            </item>
+            <item code="XCP Energy Storage System Discharge Power" kind="xcpesource" type="XCTypes::Power, Bipolar">
+                <location>EnergyStorageSystem()</location>
+            </item>
+        </collection>
+    </collection>
+
+    <collection name="Redundant Peer">
+        <item code="Ethernet Mux Holder Unit GUID" kind="value" type="HJTypes::GUID28">
+            <location>AVX3::EthernetMuxManager::Diagnostics().MuxHolderUnitGUID()</location>
+        </item>
+        <item code="Ethernet Mux Holder IP Address" kind="value" type="HJTypes::IPv4 Address">
+            <location>AVX3::EthernetMuxManager::Diagnostics().MuxHolderIPAddressAsUInt32()</location>
+        </item>
+        <item code="Ethernet Mux Is Fitted" kind="value" type="bool">
+            <location>AVX3::EthernetMuxManager::Diagnostics().MuxIsFitted</location>
+        </item>
+        <item code="Has Ethernet Mux" kind="value" type="bool">
+            <location>AVX3::EthernetMuxManager::Diagnostics().HasMux</location>
+        </item>
+        <item code="Wants Ethernet Mux" kind="value" type="bool">
+            <location>AVX3::EthernetMuxManager::Diagnostics().WantMux</location>
+        </item>
+        <item code="Total Seen Redundant Peer Count" kind="value" type="uint16_t">
+            <location>AVX3::EthernetMuxManager::TotalPeerCount()</location>
+        </item>
+        <item code="Currently Seen Redundant Peer Count" kind="value" type="uint16_t">
+            <location>AVX3::EthernetMuxManager::CurrentPeerCount()</location>
+        </item>
+    </collection>
+
+    <collection name="Shore Charging">
+        <item code="Lock Permission" kind="value" type="bool">
+            <location>AVX3::ChargeControllerDirector::Diagnostics().LockPermissionIsGranted()</location>
+        </item>
+        <item code="Charge Permission" kind="value" type="bool">
+            <location>AVX3::ChargeControllerDirector::Diagnostics().ChargePermissionIsGranted()</location>
+        </item>
+        <item code="Inlet Voltage Demand" kind="level" type="HJTypes::Voltage, Very High" doBackgroundRetrieval="true" priority="1">
+            <location>AVX3::ChargeControllerDirector::Diagnostics().InletVoltageDemandDiagnostic()</location>
+        </item>
+        <item code="Charge Current Demand" kind="level" type="HJTypes::Current, Bipolar, Ultra High">
+            <location>AVX3::ChargeControllerDirector::Diagnostics().ChargeCurrentDemandDiagnostic()</location>
+        </item>
+        <item code="Total Charge Power" kind="level" type="HJTypes::Power, Ultra High, Bipolar">
+            <location>AVX3::ChargeControllerDirector::Diagnostics().TotalChargePowerDiagnostic()</location>
+        </item>
+    </collection>
+
+    <collection name="Shore Charging Inlet">
+        <item code="Charge State" kind="value" type="HJTypes::Shore Charging Charge State" isInstanceBased="true">
+            <parentLocation>AVX3::ChargeControllerDirector::GetInletDiagnostics</parentLocation>
+            <location>ChargeState()</location>
+        </item>
+        <item code="Inlet Status Flags" kind="value" type="HJTypes::Shore Charging Inlet Status Flag ID" isInstanceBased="true">
+            <parentLocation>AVX3::ChargeControllerDirector::GetInletDiagnostics</parentLocation>
+            <location>InletStatus().Value()</location>
+        </item>
+        <item code="Pre-Charge State" kind="value" type="HJTypes::Pre-Charging State" isInstanceBased="true">
+            <parentLocation>AVX3::ChargeControllerDirector::GetInletDiagnostics</parentLocation>
+            <location>PreChargeState()</location>
+        </item>
+        <item code="Disconnector State" kind="value" type="HJTypes::Discrete" isInstanceBased="true">
+            <parentLocation>AVX3::ChargeControllerDirector::GetInletDiagnostics</parentLocation>
+            <location>DisconnectorState()</location>
+        </item>
+        <item code="Actual Inlet Voltage" kind="level" type="HJTypes::Voltage, Very High" isInstanceBased="true" doBackgroundRetrieval="true" priority="1">
+            <parentLocation>AVX3::ChargeControllerDirector::GetInletDiagnostics</parentLocation>
+            <location>ActualInletVoltageDiagnostic()</location>
+        </item>
+        <item code="Actual Charge Current" kind="level" type="HJTypes::Current, Bipolar, Ultra High" isInstanceBased="true">
+            <parentLocation>AVX3::ChargeControllerDirector::GetInletDiagnostics</parentLocation>
+            <location>ActualChargeCurrentDiagnostic()</location>
+        </item>
+        <item code="Inlet Temperature High Side" kind="level" type="HJTypes::Temperature, Bipolar" isInstanceBased="true">
+            <parentLocation>AVX3::ChargeControllerDirector::GetInletDiagnostics</parentLocation>
+            <location>TemperatureMeasurementHighSideDiagnostic()</location>
+        </item>
+        <item code="Inlet Temperature Low Side" kind="level" type="HJTypes::Temperature, Bipolar" isInstanceBased="true">
+            <parentLocation>AVX3::ChargeControllerDirector::GetInletDiagnostics</parentLocation>
+            <location>TemperatureMeasurementLowSideDiagnostic()</location>
+        </item>
+    </collection>
+
+</diagnostics>

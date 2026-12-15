@@ -1,0 +1,91 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <LangVersion>14.0</LangVersion>
+    <OutputType>Library</OutputType>
+
+    <RootNamespace>HamJet.Models.Support.UnitTest</RootNamespace>
+    <AssemblyName>HamJet.Models.Support.UnitTest</AssemblyName>
+
+    <!-- Match old behaviour: only compile explicitly listed files -->
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+
+    <!-- You still have Properties\AssemblyInfo.cs -->
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+
+    <!-- Test project settings -->
+    <IsPackable>false</IsPackable>
+
+    <!-- Keep behaviour close to old project -->
+    <ImplicitUsings>false</ImplicitUsings>
+    <Nullable>disable</Nullable>
+	
+    <Deterministic>false</Deterministic>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\..\Output\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\..\..\Output\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+
+  <!-- Explicit compile items because default compile items are disabled -->
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Source\DataValues\NonNumericDataValueTests.cs" />
+    <Compile Include="Source\DataValues\NumericDataValueTests.cs" />
+    <Compile Include="Source\DataValues\PGNBasedDataItemTests.cs" />
+    <Compile Include="Source\ModelItemCoverageTests.cs" />
+    <Compile Include="Source\Repository\ParameterDefaultsTests.cs" />
+    <Compile Include="Source\Repository\SystemPackageInfoTests.cs" />
+    <Compile Include="Source\TestUtilities\ModelCoverageTestHelpers.cs" />
+    <Compile Include="Source\Vessel\ControlSystem\ControlSystemDescriptionTests.cs" />
+    <Compile Include="Source\Vessel\EngineersLog\EngineersLogEntryTests.cs" />
+    <Compile Include="Source\Vessel\Enums\EnumHelperTests.cs" />
+    <Compile Include="Source\Vessel\Propulsion\Jet\AVXControl\JetControl\JetControlParameterTests.cs" />
+    <Compile Include="Source\Vessel\Propulsion\PropulsionDescriptionTests.cs" />
+    <Compile Include="Source\Vessel\Propulsion\PropulsionUpdateTests.cs" />
+    <Compile Include="Source\Vessel\RepositoryLog\RepositoryLogEntryTests.cs" />
+    <Compile Include="Source\Vessel\Session\SessionTests.cs" />
+    <Compile Include="Source\Vessel\SystemLog\SystemLogFileSummaryTests.cs" />
+    <Compile Include="Source\Vessel\VisitLog\VisitLogEntryTests.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="coverlet.msbuild">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="coverlet.collector">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="MSTest.TestFramework" />
+    <PackageReference Include="MSTest.TestAdapter" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Platform\HJDataUtilities\HamJet.Data.Utilities.v2.csproj" />
+    <ProjectReference Include="..\..\..\Platform\HJSupportModelBase\HamJet.Models.Support.Base\HamJet.Models.Support.Base.v1.csproj" />
+    <ProjectReference Include="..\..\..\Platform\HJTypes\HamJet.Types.HJ.v1.csproj" />
+    <ProjectReference Include="..\HamJet.Models.Support\HamJet.Models.Support.v3.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="utf-8"?>
+<dictionary xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+            xsi:schemaLocation="http://hamctl/svn/Software/Applications/BuildTools/CodeGeneration/trunk/Content/CodeGen/TypesGen/Schema/Types.xsd
+                                file:..\..\..\BuildTools\CodeGen\TypesGen\Schema\Types.xsd"
+            name="ISO11783Types" version="5" >
+    <!-- Enumerated Types -->
+    <enum name="Industry Group" datatype="u3" default="0">
+        <comment>Unique identifier for use in the NAME field in IOS11783</comment>
+        <entry name="Global" value="0" />
+        <entry name="On Highway"/>
+        <entry name="Agriculture Forestry" />
+        <entry name="Construction" />
+        <entry name="Marine" />
+        <entry name="Industrial Process Control" />
+        <entry name="Reserved0" value="6" />
+        <entry name="Reserved1" value="7" />
+    </enum>
+    <enum name="Device Class" datatype="u7" default="0">
+        <comment>
+            Provide a common NAME for a group of functions within a
+            connected network; when combined with an industry group can be correlated
+            to a common NAME, e.g. "planter" with "agricultural equipment"
+        </comment>
+        <entry name="Reserved 2000" value="0"/>
+        <entry name="System Tools" value="10"/>
+        <entry name="Safety Systems" value="20"/>
+        <entry name="Internetwork Device" value="25"/>
+        <entry name="Power Management Lighting" value="30"/>
+        <entry name="Steering" value="40"/>
+        <entry name="Propulsion" value="50"/>
+        <entry name="Navigation" value="60"/>
+        <entry name="Communications" value="70"/>
+        <entry name="Instrumentation General" value="80"/>
+        <entry name="HVAC" value="90"/>
+        <entry name="Deck Cargo Fishing" value="100"/>
+    </enum>
+    <enum name="Function" datatype="u8" default="0">
+        <comment>
+            When value is 0-127, it is independent of any other field.
+            When value is 128-253, definition depends on device class.
+            When combined with industry group and device class, can be
+            correlated to a common NAME for specific hardware.
+        </comment>
+        <entry name="Internetwork Gateway" value="130"/>
+        <entry name="Internetwork Router" value="140"/>
+        <entry name="Internetwork Bridge" value="150"/>
+        <entry name="Internetwork Repeater" value="160"/>
+    </enum>
+    <enum name="Manufacturer Code" datatype="u11" default="0">
+        <comment>
+            Indicates manufacturer of ECU for which the NAME is being
+            referenced; independent of any other NAME field
+        </comment>
+        <entry name="HamiltonJet" value="283"/>
+        <entry name="ABVolvoVolvoPenta" value="174"/>
+        <entry name="ActiaCorporation" value="199"/>
+        <entry name="AetnaEngineering" value="215"/>
+        <entry name="Airmar" value="135"/>
+        <entry name="BeedeElectrical" value="185"/>
+        <entry name="BlueWaterData" value="148"/>
+        <entry name="Bombardier" value="163"/>
+        <entry name="CPacSystemsAB" value="165"/>
+        <entry name="DNAGroup" value="211"/>
+        <entry name="DisenosYTechnologia" value="201"/>
+        <entry name="EMMINetwork" value="224"/>
+        <entry name="ERide" value="243"/>
+        <entry name="EvinrudeBRP" value="235"/>
+        <entry name="FWMurphy" value="78"/>
+        <entry name="FariaInstruments" value="1863"/>
+        <entry name="FloscanInstrument" value="192"/>
+        <entry name="FurunoUSA" value="1855"/>
+        <entry name="Garmin" value="229"/>
+        <entry name="HemisphereGPS" value="88"/>
+        <entry name="HondaMotor" value="257"/>
+        <entry name="JapanRadionCo" value="1853"/>
+        <entry name="JeppesenMarine" value="193"/>
+        <entry name="KvasarAB" value="1859"/>
+        <entry name="LITTON" value="1858"/>
+        <entry name="LowranceElectronics" value="140"/>
+        <entry name="MMP" value="1860"/>
+        <entry name="Maretron" value="137"/>
+        <entry name="MercuryMarine" value="144"/>
+        <entry name="MoritzAerospace" value="176"/>
+        <entry name="MysticValleyCommunications" value="198"/>
+        <entry name="NautibusElectronic" value="147"/>
+        <entry name="Navionics" value="1852"/>
+        <entry name="NorthstarTechnologies" value="1854"/>
+        <entry name="OffshoreSystemsUK" value="161"/>
+        <entry name="Raymarine" value="1851"/>
+        <entry name="SanshinIndustries" value="1862"/>
+        <entry name="Simrad" value="1857"/>
+        <entry name="Teleflex" value="1850"/>
+        <entry name="Trimble" value="1856"/>
+        <entry name="VectorCantech" value="1861"/>
+        <entry name="Westerbeke" value="154"/>
+        <entry name="XantrexTechnology" value="168"/>
+        <entry name="YachtMonitoringSolutions" value="233"/>
+        <entry name="Yanmar" value="172"/>
+        <entry name="ZFMarineElectronics" value="228"/>
+    </enum>
+    <enum name="Acknowledgement Type" datatype="u8" default="0">
+        <comment>Type of acknowledgement</comment>
+        <entry name="ACK" value="0" comment="Positive Acknowledge."/>
+        <entry name="NACK" value="1" comment="Negative Acknowledge."/>
+        <entry name="NACK_AD" value="2" comment="Access denied (PGN supported but access denied)"/>
+        <entry name="NACK_Busy" value="3" comment="Cannot respond (PGN supported but ECU cannot respond now). Re-request the data at a later time."/>
+    </enum>
+    <enum name="Group Function" datatype="u8" default="Connection Abort">
+        <entry value="16" name="Connection Mode Request To Send"/>
+        <entry value="17" name="Connection Mode Clear To Send"/>
+        <entry value="19" name="End Of Message Acknowledgement"/>
+        <entry value="32" name="Broadcast Announce Message"/>
+        <entry value="255" name="Connection Abort"/>
+    </enum>
+
+    <!-- Numeric Types -->
+    <type name="Address" datatype="u8" range="0 to 251" default="Null" safe="true">
+        <comment>ISO11783 CAN device address. Values 0-251 identify devices; 252-255 are reserved for system use.</comment>
+        <entry name="Invalid" value="253" valid="false" comment="Invalid address for internal use only"/>
+        <entry name="Null" value="254" valid="false" comment="Null address, not a usable device identity"/>
+        <entry name="Global" value="255" valid="false" comment="Broadcast destination, not a usable device identity"/>
+    </type>
+    <type name="Device Class Instance" datatype="u4" range="0 to 15" default="0"/>
+    <type name="Function Instance" datatype="u5" range="0 to 31" default="0">
+        <comment>
+            Indicates specific occurrence of a function on a particular
+            device system of a network
+        </comment>
+    </type>
+    <type name="ECU Instance" datatype="u3" range="0 to 7" default="0">
+        <comment>
+            Indicates which of a group of ECUs associated with a given
+            function is referenced
+        </comment>
+    </type>
+    <type name="Seconds" datatype="u8" resolution="0.25" range="0 to 239" units="s" default="Not Fitted" safe="true">
+        <comment>
+            SPN 959: Seconds
+            The seconds component of the current time of day. This should be reported as the seconds component of the current
+            time at UTC (Universal Time Coordinate), a.k.a. GMT; however, it may be reported as the seconds component of the
+            current time at a local time zone. The Local Hour Offset parameter (SPN 1602) is used to indicate if the time of day
+            (SPNs 959, 960, and 961) is the current UTC time or a local time zone time. Refer to SPN 1602 for details.
+            Data Range: 0 to 62.5 s (0 to 250).
+            Reserved Special Value Range: 251 to 255.
+            Operational Range: 0 to 59.75 s (0 to 239), which determines the range of this type.
+        </comment>
+        <entry value="0xFE" name="Error" valid="false"/>
+        <entry value="0xFF" name="Not Fitted" />
+    </type>
+    <type name="Minutes" datatype="u8" resolution="1" range="0 to 59" units="min" default="Not Fitted" safe="true">
+        <comment>
+            SPN 960: Minutes
+            The minutes component of the current time of day. This should be reported as the minutes component of the current time
+            at UTC (Universal Time Coordinate), a.k.a. GMT; however, it may be reported as the minutes component of the current
+            time at a local time zone. The Local Hour Offset parameter (SPN 1602) is used to indicate if the time of day (SPNs 959,
+            960, and 961) is the current UTC time or a local time zone time. Refer to SPN 1602 for details.
+            Data Range: 0 to 250 min.
+            Reserved Special Value Range: 251 to 255.
+            Operational Range: 0 to 59 min, which determines the range of this type.
+        </comment>
+        <entry value="0xFE" name="Error" valid="false"/>
+        <entry value="0xFF" name="Not Fitted" />
+    </type>
+    <type name="Hours" datatype="u8" resolution="1" range="0 to 23" units="h" default="Not Fitted" safe="true">
+        <comment>
+            SPN 961: Hours
+            The hour component of the current time of day. This should be reported as the hour component of the current time at
+            UTC (Universal Time Coordinate), a.k.a. GMT; however, it may be reported as the hour component of the current time at
+            a local time zone. The Local Hour Offset parameter (SPN 1602) is used to indicate if time of day (SPNs 959, 960, and
+            961) is the current UTC time or a local time zone time. Refer to SPN 1602 for details.
+            Data Range: 0 to 250 h.
+            Reserved Special Value Range: 251 to 255.
+            Operational Range: 0 to 23 h, i.e. a 24-hour clock, which determines the range of this type.
+        </comment>
+        <entry value="0xFE" name="Error" valid="false"/>
+        <entry value="0xFF" name="Not Fitted" />
+    </type>
+    <type name="Month" datatype="u8" resolution="1" range="1 to 12" default="Not Fitted" safe="true">
+        <comment>
+            SPN 963: Month
+            The month component of the current calendar date. This should be reported as the month component of the current date
+            at UTC (Universal Time Coordinate), a.k.a. GMT; however, it may be reported as the month component of the current
+            date at a local time zone. The Local Hour Offset parameter (SPN 1602) is used to indicate if the calendar date (SPNs
+            962, 963, and 964) is the current UTC date or a local time zone date. Refer to SPN 1602 for details.
+            NOTE - A value of 0 for the month is null. The value 1 identifies January; 2 identifies February; etc
+            Data Range: 0 to 250 months.
+            Reserved Special Value Range: 251 to 255.
+            Operational Range: 1 to 12 (January to December), which determines the range of this type.
+        </comment>
+        <entry value="0x00" name="Null" valid="false"/>
+        <!-- It would be possible to also define the month names as special values, e.g.:
+             <entry value="0x01" name="January"/> ...
+             This could improve readability in some cases, but there is currently a convention that any given BaseT
+             value is either In-Range and only a numeric value, or Out-Of-Range and either a special value (or undefined).
+             Creating these In-Range special values has the potential to expose this assumption in consuming code,
+             causing different results based on whether handlers check first for IsInRange, or whether it matches as enum value.
+             The alternative is to use an <enum> instead, but that removes functionality like IsInRange and numeric conversions,
+             which in the motivating use case (programatically creating and handling these values) is more important than being able
+             to display or parse months in a slightly more human readable string format. There's nothing stopping the application code
+             from creating that layer itself, if that is needed.
+        -->
+        <entry value="0xFE" name="Error" valid="false"/>
+        <entry value="0xFF" name="Not Fitted"/>
+    </type>
+    <type name="Day Of Month" datatype="u8" resolution="0.25" range="1 to 127" default="Not Fitted" safe="true">
+        <comment>
+            SPN 962: Day (renamed here to Day Of Month for additional clarity).
+            The day component of the current calendar date. This should be reported as the day component of the current date at
+            UTC (Universal Time Coordinate), a.k.a. GMT; however, it may be reported as the day component of the current date at a
+            local time zone. The Local Hour Offset parameter (SPN 1602) is used to indicate if the calendar date (SPNs 962, 963,
+            and 964) is the current UTC date or a local time zone date. Refer to SPN 1602 for details.
+            NOTE - A value of 0 for the date is null. The values 1, 2, 3, and 4 are used to identify the first day of the month; 5, 6, 7,
+            and 8 identify the second day of the month; etc.
+            Data Range: 0 to 62.5 days (0 to 250).
+            Reserved Special Value Range: 251 to 255.
+            Operational Range: 0.25 to 31.75 (1 to 127), which determines the range of this type.
+            If converting from integer days, 1 to 31 (BaseT: 4 to 124).
+
+            Editors Note:
+            There are two ways to deal with this strange seeming resolution at the application level:
+            1) Deal in whole integer days
+            The usual type conversion functions handle this correctly, but take care if using the base value directly.
+            A source that is converting from integer days will send BaseT: 4, 8, 12... which will be correctly converted back to 1, 2, 3...
+            2) Deal in fractional days
+            The usual type conversions can also handle this correctly, but only if the source value is first modified to correctly represent fractional days.
+            For the first of the month: 0.25 => 00:00 to 05:59, 0.50 => 06:00 to 11:59, 0.75 => 12:00 to 17:59, 1.00 => 18:00 to 23:59.
+            e.g., given integer hour and day values:
+            int quarter_of_day = (hour / 6) + 1; // 1 to 4
+            float day_of_month = (day - 1) + (0.25f * quarter_of_day)
+            The motivation to deal in fractional days is to allow simplified handling for constrained devices, and for redundancy that allows cross-validation,
+            particularly in the case where fields are updated/cached individually and non-atomically, especially around midnight.
+            For example, seeing time=00:00 (midnight) with day=1.00 means that it's likely that a race has happened and the time and day values are not synchronised yet.
+            The application can then decide whether to discard/reconcile/retry, etc.
+            If this race condition happened where the source and/or client only dealt in integer days, it would cause the client to jump back in time by a day.
+
+            I couldn't find anything in the spec that says which approach should be taken, so I think this is just up to the application to decide.
+            A robust consumer would tolerate either type of sender. A source that is sending fractional days (e.g. BaseT: 5, day: 1.25) will correctly be decoded to 1.25,
+            but the usual techniques of rounding or flooring (via a conversion function or native type conversion) to integer would result in an incorrect value of 1.
+            The correct way to find the integer day from this type, regardless of the sender, is therefore to always round up.
+        </comment>
+        <entry value="0" name="Null" valid="false"/>
+        <entry value="0xFE" name="Error" valid="false"/>
+        <entry value="0xFF" name="Not Fitted"/>
+    </type>
+    <type name="Year" datatype="u8" resolution="1" range="0 to 250" offset="1985" default="Not Fitted" safe="true">
+        <comment>
+            SPN 964: Year
+            The year component of the current calendar date. This should be reported as the year component of the current date at
+            UTC (Universal Time Coordinate), a.k.a. GMT; however, it may be reported as the year component of the current date at
+            a local time zone. The Local Hour Offset parameter (SPN 1602) is used to indicate if the calendar date (SPNs 962, 963,
+            and 964) is the current UTC date or a local time zone date. Refer to SPN 1602 for details.
+            NOTE - A value of 0 for the year identifies the year 1985; a value of 1 identifies 1986; etc.
+            Data Range: 1985 to 2235 (0 to 250).
+            Reserved Special Value Range: 251 to 255.
+            Operational Range: 1985 to 2235 (same as Data Range), which determines the range of this type.
+        </comment>
+        <entry value="0xFE" name="Error" valid="false"/>
+        <entry value="0xFF" name="Not Fitted"/>
+    </type>
+    <!--  Pre 2004, this was a breaking change:
+    <type name="Local Minute Offset" datatype="u8" resolution="1" range="0 to 59" units="min" default="Not Fitted" safe="true">
+        <comment>Local offset in minutes from a reference time. Inherits the sign from Local Hour Offset.</comment>
+        <entry value="0xFE" name="Error" valid="false"/>
+        <entry value="0xFF" name="Not Fitted"/>
+    </type>
+    -->
+    <type name="Local Minute Offset" datatype="u8" resolution="1" range="66 to 184" offset="-125" units="min" default="Not Fitted" safe="true">
+        <comment>
+            SPN 1601: Local minute offset
+            The minute component of the offset between the UTC time and date and a local time zone time and date. This is the
+            number of minutes to add to UTC (Universal Time Coordinate) time and date to convert to the time and date in the local
+            time zone. The Local Offset is a positive value for time zones East of the Prime Meridian to the International Date Line.
+            The Local Offset is a negative value for time zones West of the Prime Meridian to the International Date Line.
+            The Local Minute Offset is only applicable when the Time and Date parameters are reported as UTC time and date.
+            Refer to SPN 1602 for details.
+            Data Range: -125 to 125 min (0 to 250).
+            Reserved Special Value Range: 251 to 255.
+            Operational Range: -59 to +59 min (66 to 184), which determines the range of this type.
+        </comment>
+        <entry value="0xFE" name="Error" valid="false"/>
+        <entry value="0xFF" name="Not Fitted"/>
+    </type>
+    <type name="Local Hour Offset" datatype="u8" resolution="1" range="102 to 148" offset="-125" units="h" default="Not Fitted" safe="true">
+        <comment>
+            SPN 1602: Local hour offset
+            The hour component of the offset between the UTC (Universal Time Coordinate) time and date and a local time zone time
+            and date. This is the number of hours to add to UTC, a.k.a. GMT, time and date to convert to the time and date in the
+            local time zone. This parameter indicates the time reference of the data reported in the Time and Date SPNs 959, 960.
+            961, 962, 963, and 964. The Local Offset is a positive value for time zones East of the Prime Meridian to the International
+            Date Line. The Local Offset is a negative value for time zones West of the Prime Meridian to the International Date Line.
+            The Local Hour Offset is only applicable when the Time and Date parameters are reported as UTC time and date.
+            Recommended Settings:
+            Applications should not use the "Not Fitted" (0xFF) if using the Time and Date parameters due to some ambiguity of the
+            time standard for the reported time and date values. The recommended settings for the Local Hour Offset settings are:
+            If reporting the Time and Date as Local time, then Local Hour Offset must be reported as "Report Is Local Time" (0xFA).
+            If reporting the Time and Date as UTC time and Local Hour Offset is not supported or not known, then Local Hour Offset
+            must be reported as "Report Is UTC, Local Time Unknown" (0xF9).
+            If reporting the Time and Date as UTC time and Local Hour Offset is known, then Local Hour Offset must be reported as an In-Range value.
+            Data Range: -125 to 125 h (0 to 250)
+            Reserved Special Value Range: 251 to 255.
+            Operational Range: -23 to +23 h (102 to 148), which determines the range of this type.
+        </comment>
+        <entry value="0xF9" name="Report Is UTC, Local Time Unknown"/>
+        <entry value="0xFA" name="Report Is Local Time"/>
+        <entry value="0xFE" name="Error" valid="false"/>
+        <entry value="0xFF" name="Not Fitted"/>
+    </type>
+    <type name="Identity Number" datatype="u21" range="0 to 2097152" default="0">
+        <comment>
+            Necessary where the NAME is not unique (i.e. two identical
+            NAMEs on the same network)
+        </comment>
+    </type>
+
+</dictionary>

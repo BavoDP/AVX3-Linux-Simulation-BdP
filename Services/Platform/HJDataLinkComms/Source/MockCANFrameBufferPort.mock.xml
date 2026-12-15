@@ -1,0 +1,25 @@
+<Library id="HJDataLinkComms/MockCANFrameBufferPort" namespace="HamJet::Services::Comms::DataLink">
+    <Class id="MockCANFrameBufferPort">
+        <Constructor/>
+        <Function id="Send" return="bool">
+            <Parameter type="HamJet::Services::Comms::DataLink::CANFrameBuffer" reference="true"/>
+        </Function>
+        <Function id="Fetch" return="HamJet::Services::Comms::DataLink::CANFrameBuffer*">
+        </Function>
+        <Function id="Flush" return="void">
+        </Function>
+
+        <Function id="HasFrameBuffersToFetch" return="bool" const="true" />
+        <Function id="HasFrameBuffersToSend" return="bool" const="true" />
+        <Function id="HasCommsConnected" return="bool" const="true" />
+        <Function id="FramesFetched" return="uint32_t" const="true" />
+        <Function id="FramesSent" return="uint32_t" const="true" />
+        <Function id="FramesUnsent" return="uint16_t" const="true" />
+        <Function id="FramesUnfetched" return="uint16_t" const="true" />
+        <Function id="DumpCounters" return="void" const="true" />
+        <Function id="GetCounters" return="bool" const="true">
+            <Parameter type="HamJet::Drivers::HWMap::CANPort"/>
+            <Parameter type="HamJet::Protocols::HJProtocol::PortCounters" reference="true"/>
+        </Function>
+    </Class>
+</Library>

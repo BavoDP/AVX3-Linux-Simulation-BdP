@@ -1,0 +1,23 @@
+﻿using System;
+using System.Xml.Serialization;
+
+using HamJet.Types.AVX3Types;
+
+namespace HamJet.Models.SystemModels.AVX3
+{
+    public class EngineerHMI : SystemFunction
+    {
+        ////////////////////////////////////////////////////////////////////////
+        // Constructor
+        ////////////////////////////////////////////////////////////////////////
+        public EngineerHMI()
+        {
+        }
+
+        ////////////////////////////////////////////////////////////////////////
+        // Exposed Data
+        ////////////////////////////////////////////////////////////////////////
+        [XmlIgnore()]
+        public EngineeringStation ParentEngineeringStation{ get; set; }
+    }
+}

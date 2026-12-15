@@ -1,0 +1,110 @@
+<dictionary name="ISO11783" version="5" > 
+    <type name="SelfConfigurableAddress" datatype="bool" width="1">
+        <comment>Indicates whether an ECU is self-configurable(1) or not(0)</comment>
+    </type>
+    <enum name="IndustryGroup" datatype="uint8" width="3">
+        <comment>Unique identifier for use in the NAME field in IOS11783</comment>
+        <entry name="Global" value="0" />
+        <entry name="On Highway"/>
+        <entry name="Agriculture Forestry" />
+        <entry name="Construction" />
+        <entry name="Marine" />
+        <entry name="Industrial Process Control" />
+        <entry name="Reserved0" value="6" />
+        <entry name="Reserved1" value="7" />
+    </enum>
+    <type name="DeviceClassInstance" datatype="uint8" width="4" range="0 to 15"/>
+    <enum name="DeviceClass" datatype="uint8" width="7">
+        <comment>Provide a common NAME for a group of functions within a 
+connected network; when combined with an industry group can be correlated
+to a common NAME, e.g. "planter" with "agricultural equipment"</comment>
+        <entry name="Reserved 2000" value="0"/>
+        <entry name="System Tools" value="10"/>
+        <entry name="Safety Systems" value="20"/>
+        <entry name="Internetwork Device" value="25"/>
+        <entry name="Power Management Lighting" value="30"/>
+        <entry name="Steering" value="40"/>
+        <entry name="Propulsion" value="50"/>
+        <entry name="Navigation" value="60"/>
+        <entry name="Communications" value="70"/>
+        <entry name="Instrumentation General" value="80"/>
+        <entry name="HVAC" value="90"/>
+        <entry name="Deck Cargo Fishing" value="100"/>
+    </enum>
+    <type name="Reserved" datatype="bool" width="1">
+        <comment>Reserved for future definition by ISO</comment>
+    </type>
+    <enum name="Function" datatype="uint8" width="8">
+        <comment>When value is 0-127, it is independent of any other field.
+When value is 128-253, definition depends on device class.
+When combined with industry group and device class, can be
+correlated to a common NAME for specific hardware.</comment>
+        <entry name="Internetwork Gateway" value="130"/>
+        <entry name="Internetwork Router" value="140"/>
+        <entry name="Internetwork Bridge" value="150"/>
+        <entry name="Internetwork Repeater" value="160"/>
+    </enum>
+    <type name="FunctionInstance" datatype="uint8" width="5" range="0 to 31">
+        <comment>Indicates specific occurrence of a function on a particular
+device system of a network</comment>
+    </type>
+    <type name="ECUInstance" datatype="uint8" width="3" range="0 to 7">
+        <comment>Indicates which of a group of ECUs associated with a given
+function is referenced</comment>
+    </type>
+    <enum name="ManufacturerCode" datatype="int16" width="11">
+        <comment>Indicates manufacturer of ECU for which the NAME is being
+referenced; independent of any other NAME field</comment>
+        <entry name="HamiltonJet" value="283"/>
+        <entry name="ABVolvoVolvoPenta" value="174"/>
+        <entry name="ActiaCorporation" value="199"/>
+        <entry name="AetnaEngineering" value="215"/>
+        <entry name="Airmar" value="135"/>
+        <entry name="BeedeElectrical" value="185"/>
+        <entry name="BlueWaterData" value="148"/>
+        <entry name="Bombardier" value="163"/>
+        <entry name="CPacSystemsAB" value="165"/>
+        <entry name="DNAGroup" value="211"/>
+        <entry name="DisenosYTechnologia" value="201"/>
+        <entry name="EMMINetwork" value="224"/>
+        <entry name="ERide" value="243"/>
+        <entry name="EvinrudeBRP" value="235"/>
+        <entry name="FWMurphy" value="78"/>
+        <entry name="FariaInstruments" value="1863"/>
+        <entry name="FloscanInstrument" value="192"/>
+        <entry name="FurunoUSA" value="1855"/>
+        <entry name="Garmin" value="229"/>
+        <entry name="HemisphereGPS" value="88"/>
+        <entry name="HondaMotor" value="257"/>
+        <entry name="JapanRadionCo" value="1853"/>
+        <entry name="JeppesenMarine" value="193"/>
+        <entry name="KvasarAB" value="1859"/>
+        <entry name="LITTON" value="1858"/>
+        <entry name="LowranceElectronics" value="140"/>
+        <entry name="MMP" value="1860"/>
+        <entry name="Maretron" value="137"/>
+        <entry name="MercuryMarine" value="144"/>
+        <entry name="MoritzAerospace" value="176"/>
+        <entry name="MysticValleyCommunications" value="198"/>
+        <entry name="NautibusElectronic" value="147"/>
+        <entry name="Navionics" value="1852"/>
+        <entry name="NorthstarTechnologies" value="1854"/>
+        <entry name="OffshoreSystemsUK" value="161"/>
+        <entry name="Raymarine" value="1851"/>
+        <entry name="SanshinIndustries" value="1862"/>
+        <entry name="Simrad" value="1857"/>
+        <entry name="Teleflex" value="1850"/>
+        <entry name="Trimble" value="1856"/>
+        <entry name="VectorCantech" value="1861"/>
+        <entry name="Westerbeke" value="154"/>
+        <entry name="XantrexTechnology" value="168"/>
+        <entry name="YachtMonitoringSolutions" value="233"/>
+        <entry name="Yanmar" value="172"/>
+        <entry name="ZFMarineElectronics" value="228"/>
+    </enum>
+    <type name="IdentityNumber" datatype="int32" width="21" range="0 to 2097152">
+        <comment>Necessary where the NAME is not unique (i.e. two identical
+NAMEs on the same network)</comment>
+    </type>
+
+</dictionary>

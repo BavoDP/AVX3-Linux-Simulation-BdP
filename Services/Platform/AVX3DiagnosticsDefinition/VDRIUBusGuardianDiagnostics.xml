@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<diagnostics name="VDRIUBusGuardian">
+    <description>Diagnostic definitions for an VDRIUBusGuardian Node. Note that diagnostics
+        relating to the ACUmain hardware are defined in ACUmainDiagnosticsDefinition.xml
+    </description>
+
+    <include path="ACUmainPowerMonitor.h" />
+    <include path="MainTask.h" />
+    <include path="CommandTask.h" />
+    <include path="HJHAL/uPDriver.h" />
+    <include path="HamRTime/Diagnostics/Trace.h" />
+    <include path="HamRTime/Memory/SystemHeap.h" />
+    <include path="HJDataLinkComms/CANFramePool.h" />
+    <include path="HJDataLinkComms/DatablockPool.h" />
+    <include path="ISO11783Comms/PDUPool.h" />
+    <include path="Generated/NetworkMap.h" />
+    <include path="Generated/HWMap.h" />
+    <include path="HJFileSystem/FileSystemManager.h" />
+    <include path="PerformanceMonitor.h"/>
+
+    <collection name="Comms">
+        <collection name="System Network">
+            <content template="Network">
+                <locationPrefix>HamJet::Comms::Network::NetworkStack::NetworkPortDiagnostics(HamJet::Comms::Network::NetworkPortID::SystemNetwork).</locationPrefix>
+            </content>
+        </collection>
+        <collection name="Bus Bridge">
+            <content template="CAN Frame Buffer Port">
+                <locationPrefix>HamJet::Comms::Network::NetworkStack::CANFrameBufferPortDiagnostics(HamJet::Comms::Network::BusBridgeID::System).</locationPrefix>
+            </content>
+            <content template="Bus Bridge">
+                <locationPrefix>HamJet::Comms::Network::NetworkStack::BusBridgeDiagnostics(HamJet::Comms::Network::BusBridgeID::System).</locationPrefix>
+            </content>
+        </collection>
+        <collection name="Cross Bus">
+            <content template="CAN Frame Buffer Port">
+                <locationPrefix>HamJet::Comms::Network::NetworkStack::CANFrameBufferPortDiagnostics(HamJet::Comms::Network::BusPortID::Cross).</locationPrefix>
+            </content>
+            <content template="Bus">
+                <locationPrefix>HamJet::Comms::Network::NetworkStack::BusPortDiagnostics(HamJet::Comms::Network::BusPortID::Cross).</locationPrefix>
+            </content>
+        </collection>
+        <collection name="AC Micro Bus">
+            <content template="CAN Frame Buffer Port">
+                <locationPrefix>HamJet::Comms::Network::NetworkStack::CANFrameBufferPortDiagnostics(HamJet::Comms::Network::BusPortID::ACMicro).</locationPrefix>
+            </content>
+            <content template="Bus">
+                <locationPrefix>HamJet::Comms::Network::NetworkStack::BusPortDiagnostics(HamJet::Comms::Network::BusPortID::ACMicro).</locationPrefix>
+            </content>
+        </collection>
+    </collection>
+
+</diagnostics>

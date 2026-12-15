@@ -1,0 +1,299 @@
+<protocol name="NMEA0183 Protocol" version="0.0">
+    <sentence name="Datum Reference" identifier="DTM">
+    </sentence>
+    <sentence name="GPS Position And Fix Data" identifier="GGA"
+              fieldFormat="*UTC Time,*Latitude,*Latitude NS,*Longitude,*Longitude EW,*GPS Quality,*Number Of Satellites,*HDOP,*Orthometric Height,M,*Geoid Seperation,M,*Age Of Diff GPS,*Reference station ID">
+        <field name="UTC Time" type="NMEA0183Types::Time In Day" converter="TimeInDayToHHMMSSDotSS"/>
+        <field name="Latitude" type="NMEA0183Types::Angle Degrees, Long" converter="AngleDegreesLongToDDMMDotMMMMMMM" />
+        <field name="Latitude NS" type="NMEA0183Types::Cardinal Direction" converter="CardinalDirectionToString"/>
+        <field name="Longitude" type="NMEA0183Types::Angle Degrees, Long" converter="AngleDegreesLongToDDDMMDotMMMMMMM" />
+        <field name="Longitude EW" type="NMEA0183Types::Cardinal Direction" converter="CardinalDirectionToString" />
+        <field name="GPS Quality" type="NMEA0183Types::GPS Quality" printFormat="%d" />
+        <field name="Number Of Satellites" type="uint8_t" />
+        <field name="HDOP" type="NMEA0183Types::Percentage, Unipolar" converter="ToFloat" printFormat="%.1f" />
+        <field name="Orthometric Height" type="NMEA0183Types::Distance, Super High, Bipolar, Long" converter="ToFloat" printFormat="%.2f" defaultValue="NotFitted" />
+        <field name="Geoid Seperation" type="NMEA0183Types::Distance, Super High, Bipolar, Long" converter="ToFloat" printFormat="%.2f" defaultValue="NotFitted" />
+        <field name="Age Of Diff GPS" type="uint32_t" defaultValue="0" />
+        <field name="Reference station ID" type="uint16_t" defaultValue="0" />
+    </sentence>
+    <sentence name="Geographic Position" identifier="GLL">
+    </sentence>
+    <sentence name="GNSS Position And Fix Data" identifier="GNS">
+    </sentence>
+    <sentence name="GNSS Range Residual" identifier="GRS">
+    </sentence>
+    <sentence name="GNSS DOP And Active Satellites" identifier="GSA">
+    </sentence>
+    <sentence name="GNSS Pseudo Range Statistics" identifier="GST">
+    </sentence>
+    <sentence name="GNSS Satellites In View" identifier="GSV">
+    </sentence>
+    <sentence name="Magnetic Deviation And Variation" identifier="HDG">
+    </sentence>
+    <sentence name="Magnetic Heading" identifier="HDM">
+    </sentence>
+    <sentence name="True Heading" identifier="HDT"
+              fieldFormat="*Heading Degrees,T" >
+        <field name="Heading Degrees" type="NMEA0183Types::Angle Degrees, Long" converter="ToFloat" printFormat="%.3f" />
+    </sentence>
+    <sentence name="Heave" identifier="HEV">
+    </sentence>
+    <sentence name="Recommended Minimum Specific GNSS Data" identifier="RMC"
+              fieldFormat="*UTC Time,*Status,*Latitude,*Latitude NS,*Longitude,*Longitude EW,*Speed Over Ground,*Course Over Ground,,">
+        <!-- This $GPRMC NMEA sentence is used when interfacing to the vShip vessel simulator. Currently vShip incorrectly formats the
+             following fields:
+                (a) "UTC time" is formatted as "012345" omitting the decimal place and milliseconds values (ie. "012345.00"). This converter
+                should be removed when an update from vShip is rolled out to the regional offices. When updated the correct converter
+                to use is: TimeInDayToHHMMSSDotSS
+                (b) The "Date", "Magnetic Variation" fields are all blank.
+                (c) There is a comma seperator missing for the "Magnetic Variation EW" field.
+             These workarounds should be reverted when vShip can be updated and rolled out to the regional offices. -->
+        <field name="UTC Time" type="NMEA0183Types::Time In Day" converter="TimeInDayToHHMMSS" />
+        <field name="Status" type="NMEA0183Types::Valid State" converter="ValidStateToString" />
+        <field name="Latitude" type="NMEA0183Types::Angle Degrees, Long" converter="AngleDegreesLongToDDMMDotMMM" />
+        <field name="Latitude NS" type="NMEA0183Types::Cardinal Direction" converter="CardinalDirectionToString" />
+        <field name="Longitude" type="NMEA0183Types::Angle Degrees, Long" converter="AngleDegreesLongToDDDMMDotMMM" />
+        <field name="Longitude EW" type="NMEA0183Types::Cardinal Direction" converter="CardinalDirectionToString" />
+        <field name="Speed Over Ground"  type="NMEA0183Types::Speed, Knots" converter="ToFloat" printFormat="%03.1f" />
+        <field name="Course Over Ground" type="NMEA0183Types::Angle Degrees, Long" converter="ToFloat" printFormat="%03.1f" />
+        <!-- To be restored after vShip software update (see the comment above):
+        <field name="Date" type="NMEA0183Types::Date" converter="DateToDDMMYY" defaultValue="{0, 0, 0}" />
+        <field name="Magnetic Variation" type="NMEA0183Types::Angle Degrees, Long" converter="ToFloat" printFormat="%03.1f" defaultValue="0" />
+        <field name="Magnetic Variation EW" type="NMEA0183Types::Cardinal Direction" converter="CardinalDirectionToString" defaultValue="Unknown" / -->
+    </sentence>
+    <sentence name="Rate Of Turn" identifier="ROT"
+              fieldFormat="*Rate Of Turn Degrees Per Minute,*Status" >
+        <field name="Rate Of Turn Degrees Per Minute" type="NMEA0183Types::Angle Degrees, Bipolar, Super High, Longish" converter="ToFloat" printFormat="%03.1f" />
+        <field name="Status" type="NMEA0183Types::Valid State" converter="ValidStateToString" />
+    </sentence>
+    <sentence name="Range Residual And Position Error" identifier="RRE">
+    </sentence>
+    <sentence name="COG And Ground Speed" identifier="VTG"
+              fieldFormat="*Track Made Good True,T,*Track Made Good Magnetic,M,*Speed Knots,N,*Speed Over Ground Km Per Hour,K,A">
+        <field name="Track Made Good True" type="NMEA0183Types::Angle Degrees, Long" converter="ToFloat" printFormat="%03.1f" defaultValue="NotFitted" />
+        <field name="Track Made Good Magnetic" type="NMEA0183Types::Angle Degrees, Long" converter="ToFloat" printFormat="%03.1f" defaultValue="NotFitted" />
+        <field name="Speed Knots" type="NMEA0183Types::Speed, Knots" converter="ToFloat" printFormat="%03.1f" defaultValue="Error" />
+        <field name="Speed Over Ground Km Per Hour" type="NMEA0183Types::Speed, KPH" converter="ToFloat" printFormat="%03.1f" defaultValue="NotFitted" />
+    </sentence>
+    <sentence name="Time Heading Roll And Pitch" identifier="SHR">
+    </sentence>
+    <sentence name="Hemisphere Proprietary" identifier="SAT"
+              fieldFormat="HPR,*UTC Time,*Heading,*Pitch,*Roll,*Mode">
+        <description>
+            Hemisphere Proprietary sentence. Current implementation only supports HPR (Heading Pitch Roll).
+            The first field specifies the data format in this sentence.
+            GBS:
+            HPR:
+            INTLT:
+            When we need to support other data other than HPR, we need to implement something that's
+            similar to Request / Command / Acknowledge Function Group in NMEA2000 Protocol.
+        </description>
+        <!--<field name="Proprietary ID" type="NMEA0183Types::Hemisphere Proprietary ID" />-->
+        <field name="UTC Time" type="NMEA0183Types::Time In Day" converter="TimeInDayToHHMMSSDotSS" />
+        <field name="Heading" type="NMEA0183Types::Angle Degrees, Bipolar, High, Longish" converter="ToFloat" printFormat="%.2f" />
+        <field name="Pitch" type="NMEA0183Types::Angle Degrees, Bipolar, High, Longish" converter="ToFloat" printFormat="%.2f" />
+        <field name="Roll" type="NMEA0183Types::Angle Degrees, Bipolar, High, Longish" converter="ToFloat" printFormat="%.2f" />
+        <field name="Mode" type="NMEA0183Types::Heading Mode" converter="HeadingModeToString" />
+    </sentence>
+    <sentence name="Hemisphere Receiver Information" identifier="JI"
+                    fieldFormat="*Serial Number,*Fleet Number,*Hardware Version,*Production Date,*Subscription Begin Date,*Subscription End Date,*Software Version,*DSP Version">
+        <field name="Serial Number" type="NMEA0183Types::GUID28" printFormat="%d" />
+        <field name="Fleet Number" type="NMEA0183Types::Validated UInt8" printFormat="%d" />
+        <field name="Hardware Version" type="NMEA0183Types::Validated UInt8" printFormat="%d" />
+        <field name="Production Date" type="NMEA0183Types::Date" converter="DateToDDMMYYYY" />
+        <field name="Subscription Begin Date" type="NMEA0183Types::Date" converter="DateToDDSlashMMSlashYYYY" />
+        <field name="Subscription End Date" type="NMEA0183Types::Date" converter="DateToDDSlashMMSlashYYYY" />
+        <array name="Software Version" type="char" count="11" />
+        <field name="DSP Version" type="NMEA0183Types::Validated UInt8" printFormat="%d" />
+    </sentence>
+    <sentence name="Proprietary VShip Motion" identifier="MOT"
+                    fieldFormat="*XMotion,*YMotion,*ZMotion">
+        <field name="XMotion" type="NMEA0183Types::Velocity, Bipolar" converter="ToFloat" printFormat="%.2f" defaultValue="0" />
+        <field name="YMotion" type="NMEA0183Types::Velocity, Bipolar" converter="ToFloat" printFormat="%.2f" defaultValue="0" />
+        <field name="ZMotion" type="NMEA0183Types::Velocity, Bipolar" converter="ToFloat" printFormat="%.2f" defaultValue="0" />
+    </sentence>
+    <sentence name="Proprietary VShip Roll Pitch Yaw" identifier="DID"
+                    fieldFormat="*Pitch,*Roll,*Heading">
+        <field name="Pitch" type="NMEA0183Types::Angle Degrees, Bipolar, High, Longish" converter="ToFloat" printFormat="%.2f" defaultValue="0" />
+        <field name="Roll" type="NMEA0183Types::Angle Degrees, Bipolar, High, Longish" converter="ToFloat" printFormat="%.2f" defaultValue="0" />
+        <field name="Heading" type="NMEA0183Types::Angle Degrees, Bipolar, High, Longish" converter="ToFloat" printFormat="%.2f" />
+    </sentence>
+
+    <sentence name="Alarm" identifier="ALR"
+              fieldFormat="*UTC Time,*Code,*Active,*Acknowledged,*Description">
+        <field name="UTC Time" type="NMEA0183Types::Time In Day" converter="TimeInDayToHHMMSSDotSS" />
+        <!--PENDING: 'Code' printformat can be increased to 4-digit. But need to verify that NMEA parser can handle it. HLDM 977. -->
+        <field name="Code" type="NMEA0183Types::Notification ID" printFormat="%03d" />
+        <field name="Active" type="NMEA0183Types::Valid State" converter="ValidStateToString" />
+        <field name="Acknowledged" type="NMEA0183Types::Valid State" converter="ValidStateToString" />
+        <array name="Description" type="char" count="51" />
+    </sentence>
+
+    <sentence name="Propulsion Remote Control" identifier="PRC"
+              fieldFormat="*Throttle Demand,*Throttle Demand Is Valid,*RPM Feedback,*RPM Feedback Is Valid,*Reverse Demand,*Reverse Demand Is Valid,*In Control Station,*Jet ID">
+        <field name="Throttle Demand" type="NMEA0183Types::Percentage, Unipolar" converter="ToFloat" printFormat="%.1f" />
+        <field name="Throttle Demand Is Valid" type="NMEA0183Types::Valid State" converter="ValidStateToString" />
+        <field name="RPM Feedback" type="NMEA0183Types::RPM, Bipolar" converter="ToFloat" printFormat="%.0f" />
+        <field name="RPM Feedback Is Valid" type="NMEA0183Types::RPM Valid State" converter="RPMValidStateToString" />
+        <field name="Reverse Demand" type="NMEA0183Types::Percentage, Bipolar" converter="ToFloat" printFormat="%.1f" />
+        <field name="Reverse Demand Is Valid" type="NMEA0183Types::Percentage Valid State" converter="PercentageValidStateToString" />
+        <field name="In Control Station" type="NMEA0183Types::Control Station ID" converter="ControlStationIDToAbbreNMEA0183StationName" />
+        <field name="Jet ID" type="NMEA0183Types::Jet ID" printFormat="%d" />
+    </sentence>
+
+    <sentence name="Revolutions Per Minute" identifier="RPM"
+              fieldFormat="*RPM Source,*Jet ID,*RPM,*Reverse Feedback,*Data Is Valid">
+        <field name="RPM Source" type="NMEA0183Types::Shaft Speed Source" converter="ShaftSpeedSourceToString" />
+        <field name="Jet ID" type="NMEA0183Types::Jet ID" printFormat="%d" />
+        <field name="RPM" type="NMEA0183Types::RPM, Bipolar" converter="ToFloat" printFormat="%.0f" />
+        <field name="Reverse Feedback" type="NMEA0183Types::Percentage, Bipolar" converter="ToFloat" printFormat="%.1f" />
+        <field name="Data Is Valid" type="NMEA0183Types::Valid State" converter="ValidStateToString" />
+    </sentence>
+
+    <sentence name="Rudder Order Angle" identifier="ROR"
+          fieldFormat="*Starboard Steering Demand,*Starboard Steering Demand Is Valid,*Port Steering Demand,*Port Steering Demand Is Valid,*In Control Station">
+        <field name="Starboard Steering Demand" type="NMEA0183Types::Percentage, Bipolar" converter="ToFloat" printFormat="%.1f" />
+        <field name="Starboard Steering Demand Is Valid" type="NMEA0183Types::Valid State" converter="ValidStateToString" />
+        <field name="Port Steering Demand" type="NMEA0183Types::Percentage, Bipolar" converter="ToFloat" printFormat="%.1f" />
+        <field name="Port Steering Demand Is Valid" type="NMEA0183Types::Valid State" converter="ValidStateToString" />
+        <field name="In Control Station" type="NMEA0183Types::Control Station ID" converter="ControlStationIDToAbbreNMEA0183StationName" />
+    </sentence>
+
+    <sentence name="Rudder Sensor Angle" identifier="RSA"
+          fieldFormat="*Starboard Steering Feedback,*Starboard Steering Feedback Is Valid,*Port Steering Feedback,*Port Steering Feedback Is Valid">
+        <field name="Starboard Steering Feedback" type="NMEA0183Types::Percentage, Bipolar" converter="ToFloat" printFormat="%.1f" />
+        <field name="Starboard Steering Feedback Is Valid" type="NMEA0183Types::Valid State" converter="ValidStateToString" />
+        <field name="Port Steering Feedback" type="NMEA0183Types::Percentage, Bipolar" converter="ToFloat" printFormat="%.1f" />
+        <field name="Port Steering Feedback Is Valid" type="NMEA0183Types::Valid State" converter="ValidStateToString" />
+    </sentence>
+
+    <sentence name="Transducer Jet Bearing Oil Switch Temp" identifier="XDR"
+              fieldFormat="S,*PressureOK,B,Bearing P *Jet ID,S,*TemperatureOK,B,Bearing T *Jet ID,S,*LevelOK,B,Bearing low *Jet ID">
+        <field name="PressureOK" type="NMEA0183Types::Transducer Switch State" printFormat="%d" />
+        <field name="TemperatureOK" type="NMEA0183Types::Transducer Switch State" printFormat="%d" />
+        <field name="LevelOK" type="NMEA0183Types::Transducer Switch State" printFormat="%d" />
+        <field name="Jet ID" type="NMEA0183Types::Jet ID" printFormat="%d" />
+    </sentence>
+
+    <sentence name="Transducer Jet Bearing Oil PT100 Temp" identifier="XDR"
+              fieldFormat="S,*PressureOK,B,Bearing P *Jet ID,C,*Temperature,C,Bearing T *Jet ID,S,*LevelOK,B,Bearing low *Jet ID">
+        <field name="PressureOK" type="NMEA0183Types::Transducer Switch State" printFormat="%d" />
+        <field name="Temperature" type="NMEA0183Types::Temperature, Bipolar, Shortish" converter="ToFloat" printFormat="%.1f" />
+        <field name="LevelOK" type="NMEA0183Types::Transducer Switch State" printFormat="%d" />
+        <field name="Jet ID" type="NMEA0183Types::Jet ID" printFormat="%d" />
+    </sentence>
+
+    <sentence name="Transducer Jet Hydraulic Oil" identifier="XDR"
+              fieldFormat="P,*Pressure,B,Oil P *Jet ID,C,*Temperature,C,Oil T *Jet ID,S,*LevelOK,B,Oil low *Jet ID">
+        <field name="Pressure" type="NMEA0183Types::Pressure, Short" converter="PressureShortToBar" printFormat="%.1f" />
+        <field name="Temperature" type="NMEA0183Types::Temperature, Bipolar, Shortish" converter="ToFloat" printFormat="%.1f" />
+        <field name="LevelOK" type="NMEA0183Types::Transducer Switch State" printFormat="%d" />
+        <field name="Jet ID" type="NMEA0183Types::Jet ID" printFormat="%d" />
+    </sentence>
+
+    <sentence name="Transducer Feedback" identifier="XDR"
+              fieldFormat="G,*Steering,,fSt *Jet ID,G,*Reverse,,fRv *Jet ID,G,*Gearbox,,fGb *Jet ID">
+        <field name="Steering" type="NMEA0183Types::Percentage, Bipolar" converter="ToFloat" printFormat="%.1f" />
+        <field name="Reverse" type="NMEA0183Types::Percentage, Bipolar" converter="ToFloat" printFormat="%.1f" />
+        <field name="Gearbox" type="NMEA0183Types::Gearbox State" printFormat="%d" />
+        <field name="Jet ID" type="NMEA0183Types::Jet ID" printFormat="%d" />
+    </sentence>
+
+    <sentence name="Transducer Demand" identifier="XDR"
+              fieldFormat="G,*Steering,,dSt *Jet ID,G,*Reverse,,dRv *Jet ID,G,*Throttle,,dTh *Jet ID,G,*In Control Station,,dCt *Jet ID,G,*Gearbox,,dGb *Jet ID">
+        <field name="Steering" type="NMEA0183Types::Percentage, Bipolar" converter="ToFloat" printFormat="%.1f" />
+        <field name="Reverse" type="NMEA0183Types::Percentage, Bipolar" converter="ToFloat" printFormat="%.1f" />
+        <field name="Throttle" type="NMEA0183Types::Percentage, Unipolar" converter="ToFloat" printFormat="%.1f" />
+        <field name="In Control Station" type="NMEA0183Types::Control Station ID" converter="ControlStationIDToAbbreNMEA0183StationName" />
+        <field name="Gearbox" type="NMEA0183Types::Gearbox State" printFormat="%d" />
+        <field name="Jet ID" type="NMEA0183Types::Jet ID" printFormat="%d" />
+    </sentence>
+
+    <sentence name="Time And Date" identifier="ZDA"
+              fieldFormat="*UTC Time,*Day,*Month,*Year,*Local Hours,*Local Minutes">
+        <field name="UTC Time" type="NMEA0183Types::Time In Day" converter="TimeInDayToHHMMSSDotSS" />
+        <field name="Day" type="NMEA0183Types::Validated UInt8" printFormat="%02d" />
+        <field name="Month" type="NMEA0183Types::Validated UInt8" printFormat="%02d" />
+        <field name="Year" type="NMEA0183Types::Validated UInt16" printFormat="%04d" />
+        <field name="Local Hours" type="NMEA0183Types::Validated Int8" printFormat="%02d" />
+        <field name="Local Minutes" type="NMEA0183Types::Validated UInt8" printFormat="%02d" />
+    </sentence>
+
+    <!--Proprietary Sentences - HamiltonJet Specific-->
+
+    <sentence name="Active Fault" identifier="FLT"
+              fieldFormat="*UTC Time,*Unit Type,*Unit GUID,*Node ID,*Fault">
+        <field name="UTC Time" type="NMEA0183Types::Time In Day" converter="TimeInDayToHHMMSSDotSS" />
+        <field name="Unit Type" type="NMEA0183Types::Unit Type" printFormat="%X" />
+        <field name="Unit GUID" type="NMEA0183Types::GUID28" printFormat="%X" />
+        <field name="Node ID" type="NMEA0183Types::Node Number" printFormat="%X" />
+        <field name="Fault" type="NMEA0183Types::Fault Flags, Long" converter="FaultFlagsLongToHex" />
+    </sentence>
+
+    <sentence name="Jet Sensor Data" identifier="JSN"
+              fieldFormat="*Jet ID,*BearingOilPressureOK,*BearingOilTemperatureOK,*BearingOilTemperature,*BearingOilLevelOK,*HydraulicOilPressure,*HydraulicOilTemperature,*HydraulicOilLevelOK">
+        <field name="Jet ID" type="NMEA0183Types::Jet ID" printFormat="%d" />
+        <field name="BearingOilPressureOK" type="NMEA0183Types::Transducer Switch State" printFormat="%d" />
+        <field name="BearingOilTemperatureOK" type="NMEA0183Types::Transducer Switch State" printFormat="%d" />
+        <field name="BearingOilTemperature" type="NMEA0183Types::Temperature, Bipolar, Shortish" converter="ToFloat" printFormat="%.1f" />
+        <field name="BearingOilLevelOK" type="NMEA0183Types::Transducer Switch State" printFormat="%d" />
+        <field name="HydraulicOilPressure" type="NMEA0183Types::Pressure, Short" converter="PressureShortToBar" printFormat="%.1f" />
+        <field name="HydraulicOilTemperature" type="NMEA0183Types::Temperature, Bipolar, Shortish" converter="ToFloat" printFormat="%.1f" />
+        <field name="HydraulicOilLevelOK" type="NMEA0183Types::Transducer Switch State" printFormat="%d" />
+    </sentence>
+
+    <sentence name="Jet Steering Demand" identifier="RRC"
+              fieldFormat="*Steering Demand,*Steering Demand Is Valid,*In Control Station,*Jet ID">
+        <field name="Steering Demand" type="NMEA0183Types::Percentage, Bipolar" converter="ToFloat" printFormat="%.1f" />
+        <field name="Steering Demand Is Valid" type="NMEA0183Types::Percentage Valid State" converter="PercentageValidStateToString" />
+        <field name="In Control Station" type="NMEA0183Types::Control Station ID" converter="ControlStationIDToAbbreNMEA0183StationName" />
+        <field name="Jet ID" type="NMEA0183Types::Jet ID" printFormat="%d" />
+    </sentence>
+
+    <sentence name="Jet Steering Feedback" identifier="RSX"
+              fieldFormat="*Jet ID,*Steering Feedback,*Steering Feedback Is Valid">
+        <field name="Steering Feedback" type="NMEA0183Types::Percentage, Bipolar" converter="ToFloat" printFormat="%.1f" />
+        <field name="Steering Feedback Is Valid" type="NMEA0183Types::Valid State" converter="ValidStateToString" />
+        <field name="Jet ID" type="NMEA0183Types::Jet ID" printFormat="%d" />
+    </sentence>
+
+    <sentence name="Station Mapping" identifier="SMP"
+              fieldFormat="*Identifier 1,*Name 1,*Identifier 2,*Name 2,*Identifier 3,*Name 3,*Identifier 4,*Name 4,*Identifier 5,*Name 5,*Identifier 6,*Name 6">
+        <field name="Identifier 1" type="NMEA0183Types::Control Station ID" converter="ControlStationIDToAbbreNMEA0183StationName" />
+        <field name="Name 1" type="HJTypes::Control Station Name" converter="ControlStationNameToString" />
+        <field name="Identifier 2" type="NMEA0183Types::Control Station ID" converter="ControlStationIDToAbbreNMEA0183StationName" />
+        <field name="Name 2" type="HJTypes::Control Station Name" converter="ControlStationNameToString" />
+        <field name="Identifier 3" type="NMEA0183Types::Control Station ID" converter="ControlStationIDToAbbreNMEA0183StationName" />
+        <field name="Name 3" type="HJTypes::Control Station Name" converter="ControlStationNameToString" />
+        <field name="Identifier 4" type="NMEA0183Types::Control Station ID" converter="ControlStationIDToAbbreNMEA0183StationName" />
+        <field name="Name 4" type="HJTypes::Control Station Name" converter="ControlStationNameToString" />
+        <field name="Identifier 5" type="NMEA0183Types::Control Station ID" converter="ControlStationIDToAbbreNMEA0183StationName" />
+        <field name="Name 5" type="HJTypes::Control Station Name" converter="ControlStationNameToString" />
+        <field name="Identifier 6" type="NMEA0183Types::Control Station ID" converter="ControlStationIDToAbbreNMEA0183StationName" />
+        <field name="Name 6" type="HJTypes::Control Station Name" converter="ControlStationNameToString" />
+    </sentence>
+
+    <sentence name="System Version" identifier="SVR"
+              fieldFormat="*System Type,*Version,*Software Package Version,*System Key,*Number Of Jets,*Number Of Stations">
+        <field name="System Type" type="NMEA0183Types::System Type" converter="SystemTypeToString" />
+        <field name="Version" type="u8" printFormat="%d" />
+        <array name="Software Package Version" type="char" count="25" />
+        <field name="System Key" type="NMEA0183Types::Key32" printFormat="%X" />
+        <field name="Number Of Jets" type="u8" />
+        <field name="Number Of Stations" type="u8" />
+    </sentence>
+
+    <sentence name="Fire Fighting" identifier="FFI"
+              fieldFormat="*Jet ID,*FiFi State,*FiFi Fault,*Gearbox,*FiFi Ratio,*FiFi Throttle Demand,*Pump Station Throttle Demand,*FiFi Clutch,*Data Is Valid">
+        <field name="Jet ID" type="NMEA0183Types::Jet ID" printFormat="%d" />
+        <field name="FiFi State" type="NMEA0183Types::JETfighter State" printFormat="%d" />
+        <field name="FiFi Fault" type="NMEA0183Types::Switch State" printFormat="%d" />
+        <field name="Gearbox" type="NMEA0183Types::Gearbox State" printFormat="%d" />
+        <field name="FiFi Ratio" type="NMEA0183Types::Gearbox Ratio" printFormat="%d" />
+        <field name="FiFi Throttle Demand" type="NMEA0183Types::Percentage, Shorter" converter="ToFloat" printFormat="%.1f" />
+        <field name="Pump Station Throttle Demand" type="NMEA0183Types::Signal" converter="ToFloat" printFormat="%.1f" />
+        <field name="FiFi Clutch" type="NMEA0183Types::Switch State" printFormat="%d" />
+        <field name="Data Is Valid" type="NMEA0183Types::Valid State" converter="ValidStateToString" />
+    </sentence>
+
+</protocol>

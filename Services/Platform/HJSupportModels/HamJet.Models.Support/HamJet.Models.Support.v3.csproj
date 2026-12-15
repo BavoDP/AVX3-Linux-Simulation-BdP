@@ -1,0 +1,172 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <LangVersion>14.0</LangVersion>
+    <OutputType>Library</OutputType>
+
+    <RootNamespace>HamJet.Models.Support</RootNamespace>
+    <AssemblyName>HamJet.Models.Support.v3</AssemblyName>
+
+    <!-- Match old behaviour: only compile explicitly listed files -->
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+
+    <!-- You still have Properties\AssemblyInfo.cs -->
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+
+    <!-- Keep behaviour close to old project -->
+    <ImplicitUsings>false</ImplicitUsings>
+    <Nullable>disable</Nullable>
+	
+    <Deterministic>false</Deterministic>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>$(SolutionDir)\Output\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>$(SolutionDir)\Output\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+
+  <!-- Explicit compile items because default compile items are disabled -->
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Source\Generated\VersionNumber.cs" />
+    <Compile Include="Source\Repository\ParameterDefaults.cs" />
+    <Compile Include="Source\Repository\SystemPackageInfo.cs" />
+    <Compile Include="Source\VesselProject\Classification.cs" />
+    <Compile Include="Source\VesselProject\Enums\ClassApproval.cs" />
+    <Compile Include="Source\VesselProject\Enums\Country.cs" />
+    <Compile Include="Source\VesselProject\Enums\ReasonClosed.cs" />
+    <Compile Include="Source\VesselProject\Enums\VesselProjectPhase.cs" />
+    <Compile Include="Source\Vessel\ControlSystem\AutopilotDescription.cs" />
+    <Compile Include="Source\Vessel\ControlSystem\ControlSystemDescription.cs" />
+    <Compile Include="Source\Vessel\ControlSystem\Specifications\AdvancedControls\AHReferenceDescription.cs" />
+    <Compile Include="Source\Vessel\Enums\AdvancedControllerOrientation.cs" />
+    <Compile Include="Source\Vessel\Enums\ControlSetConfiguration.cs" />
+    <Compile Include="Source\Vessel\Enums\DPICount.cs" />
+    <Compile Include="Source\Vessel\Enums\IBSType.cs" />
+    <Compile Include="Source\Vessel\Enums\LeverType.cs" />
+    <Compile Include="Source\VesselProject\Enums\SalesRegion.cs" />
+    <Compile Include="Source\VesselProject\Enums\VesselProjectStatus.cs" />
+    <Compile Include="Source\VesselProject\Enums\WaterSalinity.cs" />
+    <Compile Include="Source\VesselProject\OrderEstimates.cs" />
+    <Compile Include="Source\VesselProject\UserInputs\Enums\UserInputDependencies.cs" />
+    <Compile Include="Source\VesselProject\Company.cs" />
+    <Compile Include="Source\Vessel\Enums\OperatingPositionConfiguration.cs" />
+    <Compile Include="Source\Vessel\Enums\OverwatchConfiguration.cs" />
+    <Compile Include="Source\Vessel\Enums\SensorType.cs" />
+    <Compile Include="Source\Vessel\Enums\VesselIdentifierState.cs" />
+    <Compile Include="Source\Vessel\GPSAntenna\GPSAntennaCharacteristics.cs" />
+    <Compile Include="Source\Vessel\Enums\VesselType.cs" />
+    <Compile Include="Source\Vessel\Enums\UnitsOfDisplacement.cs" />
+    <Compile Include="Source\Vessel\Propulsion\EngineDescription.cs" />
+    <Compile Include="Source\Vessel\Enums\EngineMake.cs" />
+    <Compile Include="Source\VesselProject\Enums\ProjectProposalStatus.cs" />
+    <Compile Include="Source\Vessel\Enums\RatingType.cs" />
+    <Compile Include="Source\Vessel\Enums\SuperstructureLocation.cs" />
+    <Compile Include="Source\Vessel\Enums\UnitsOfLength.cs" />
+    <Compile Include="Source\Vessel\Enums\UnitsOfPower.cs" />
+    <Compile Include="Source\VesselProject\Enums\ProjectProposalPhase.cs" />
+    <Compile Include="Source\VesselProject\ExpectedEnvironment.cs" />
+    <Compile Include="Source\VesselProject\ExpectedPerformance.cs" />
+    <Compile Include="Source\VesselProject\ExpectedVesselSpeeds.cs" />
+    <Compile Include="Source\VesselProject\HullResistenceDataStatus.cs" />
+    <Compile Include="Source\VesselProject\ModelTestingDetails.cs" />
+    <Compile Include="Source\Vessel\AbstractClasses\VesselLogEntry.cs" />
+    <Compile Include="Source\Vessel\EngineersLog\EngineersLogEntry.cs" />
+    <Compile Include="Source\Vessel\Enums\IterationPhase.cs" />
+    <Compile Include="Source\Vessel\Enums\PropulsionLineConfiguration.cs" />
+    <Compile Include="Source\Vessel\Enums\HullForm.cs" />
+    <Compile Include="Source\Vessel\Propulsion\EnginePower.cs" />
+    <Compile Include="Source\Vessel\Propulsion\GearboxDescription.cs" />
+    <Compile Include="Source\Vessel\Hull\HullCharacteristics.cs" />
+    <Compile Include="Source\Vessel\Hull\HullProperties.cs" />
+    <Compile Include="Source\Vessel\Hull\HullDescription.cs" />
+    <Compile Include="Source\Vessel\Enums\HullMaterial.cs" />
+    <Compile Include="Source\Vessel\Hull\HullDisplacement.cs" />
+    <Compile Include="Source\Vessel\Propulsion\PropulsionLineDescription.cs" />
+    <Compile Include="Source\Vessel\RepositoryLog\AbstractClasses\RepositoryLogEntry.cs" />
+    <Compile Include="Source\Vessel\RepositoryLog\Enums\VesselProjectIterationEvent.cs" />
+    <Compile Include="Source\Vessel\RepositoryLog\VesselProjectProposalLog.cs" />
+    <Compile Include="Source\Vessel\RepositoryLog\VesselProjectProposalLogEntry.cs" />
+    <Compile Include="Source\Vessel\Propulsion\Jet\AVXControl\JetControl\JetAxisCurrentControlParameters.cs" />
+    <Compile Include="Source\Vessel\Propulsion\Jet\AVXControl\JetControl\JetAxisPositionControlParameters.cs" />
+    <Compile Include="Source\Vessel\Propulsion\Jet\JetConfiguration.cs" />
+    <Compile Include="Source\Vessel\Propulsion\JetDescription.cs" />
+    <Compile Include="Source\Vessel\Propulsion\Jet\JetCharacteristics.cs" />
+    <Compile Include="Source\Vessel\Propulsion\Jet\AVXControl\JetControl\JetControlParameters.cs" />
+    <Compile Include="Source\Vessel\Propulsion\Jet\JetGeometry.cs" />
+    <Compile Include="Source\Vessel\Propulsion\Jet\JetPerformanceCharacteristics.cs" />
+    <Compile Include="Source\Vessel\Propulsion\Jet\ReverseCalibrationPoint.cs" />
+    <Compile Include="Source\Vessel\Propulsion\Jet\SteeringCalibrationPoint.cs" />
+    <Compile Include="Source\Vessel\Propulsion\PropulsionDescription.cs" />
+    <Compile Include="Source\Vessel\Session\AdvancedControlSetupSession.cs" />
+    <Compile Include="Source\Vessel\Session\BowThrusterSetupSession.cs" />
+    <Compile Include="Source\Vessel\Session\DualMeasurement.cs" />
+    <Compile Include="Source\Vessel\Session\HighSpeedAdvancedControlSetupSession.cs" />
+    <Compile Include="Source\Vessel\Session\Measurement.cs" />
+    <Compile Include="Source\Vessel\Session\PropulsionLineSetupSession.cs" />
+    <Compile Include="Source\Vessel\Session\Session.cs" />
+    <Compile Include="Source\Vessel\Session\TextMeasurement.cs" />
+    <Compile Include="Source\Vessel\Session\ThreeAxisControlSetupSession.cs" />
+    <Compile Include="Source\Vessel\VesselIterationDescription.cs" />
+    <Compile Include="Source\Vessel\VesselIterationDimensions.cs" />
+    <Compile Include="Source\Vessel\VesselUsage.cs" />
+    <Compile Include="Source\Vessel\RepositoryLog\Enums\VesselIterationEvent.cs" />
+    <Compile Include="Source\Vessel\Propulsion\Jet\JetSerialNumber.cs" />
+    <Compile Include="Source\Vessel\SystemLog\CollectionOfSystemLogFileSummary.cs" />
+    <Compile Include="Source\Vessel\SystemLog\Enums\CaptureStatus.cs" />
+    <Compile Include="Source\Vessel\SystemLog\Enums\SystemLogFileType.cs" />
+    <Compile Include="Source\Vessel\SystemLog\SystemLogFileSummary.cs" />
+    <Compile Include="Source\Vessel\VesselDescription.cs" />
+    <Compile Include="Source\Vessel\Hull\HullGeometry.cs" />
+    <Compile Include="Source\Vessel\VisitLog\Enums\VisitOperation.cs" />
+    <Compile Include="Source\Vessel\VisitLog\Enums\VisitOperationResult.cs" />
+    <Compile Include="Source\Vessel\RepositoryLog\VesselIterationLog.cs" />
+    <Compile Include="Source\Vessel\RepositoryLog\VesselIterationLogEntry.cs" />
+    <Compile Include="Source\Vessel\VisitLog\VisitLogDetail.cs" />
+    <Compile Include="Source\Vessel\VisitLog\VisitLogEntry.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\Version-HJSupportModels.xml">
+      <Link>Version-HJSupportModels.xml</Link>
+    </Content>
+    <Content Include="HamJet.Models.Support.mk" />
+    <Content Include="Version-HamJet.Models.Support.xml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Platform\BaseProtocol\HamJet.Protocol.Base.v1.csproj" />
+    <ProjectReference Include="..\..\..\Platform\HJDataUtilities\HamJet.Data.Utilities.v2.csproj" />
+    <ProjectReference Include="..\..\..\Platform\HJAppDiagnostics\HamJet.Diagnostics.App\HamJet.Diagnostics.App.v1.csproj" />
+    <ProjectReference Include="..\..\..\Platform\HJSupportModelBase\HamJet.Models.Support.Base\HamJet.Models.Support.Base.v1.csproj" />
+    <ProjectReference Include="..\..\..\Platform\HJTypes\HamJet.Types.HJ.v1.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Source\Permissions\" />
+  </ItemGroup>
+
+  <!-- Pre-build make step, converted from old PreBuildEvent -->
+  <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
+    <Exec Command="HJBash -c make -C $(ProjectDir) -s -f HamJet.Models.Support.mk all" />
+  </Target>
+
+</Project>

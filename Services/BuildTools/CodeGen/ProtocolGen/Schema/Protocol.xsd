@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xsd:schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+            attributeFormDefault="unqualified"
+            elementFormDefault="qualified">
+
+  <xsd:simpleType name="NotEmptyString">
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:simpleType name="ASCIIString">
+    <xsd:restriction base="xsd:string">
+        <xsd:pattern value="[&#x20;-&#x7E;]+"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <!-- Note that 0 is NOT positive (or negative) -->
+  <!-- Note that xsd has a built-in xsd:positiveInteger and xsd:nonNegativeInteger but that only allows base 10 literals,
+     but our codegen allows *any* valid python integer literal, e.g. 0x01, 1, 0b1 are all valid.
+     Note that python also accepts octal literals (e.g. 0o1 or 0O1) but the below regex doesn't allow them
+     as we don't use them. -->
+  <xsd:simpleType name="PositiveInteger">
+    <xsd:restriction base="xsd:string">
+        <xsd:pattern value="(0[xX]0*[1-9A-F][0-9A-F]*|0[bB]0*1[0-1]*|[1-9][0-9]*)"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:simpleType name="NonNegativeInteger">
+    <xsd:restriction base="xsd:string">
+        <xsd:pattern value="(0[xX][0-9A-F]+|0[bB][0-1]+|[0-9]+)"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:complexType name="fieldType">
+    <xsd:all minOccurs="0">
+        <xsd:element name="description" type="NotEmptyString"/>
+    </xsd:all>
+    <xsd:attribute name="name" type="NotEmptyString" use="required" />
+    <xsd:attribute name="fieldno" type="PositiveInteger" use="optional" />
+    <xsd:attribute name="type" type="NotEmptyString" use="required" />
+    <xsd:attribute name="width" type="PositiveInteger" use="optional" />
+    <xsd:attribute name="isParameterPair" type="xsd:boolean" use="optional" />
+    <xsd:attribute name="fixedValue" type="NotEmptyString" use="optional" />
+    <xsd:attribute name="converter" type="NotEmptyString" use="optional" />
+    <xsd:attribute name="printFormat" type="NotEmptyString" use="optional" />
+    <xsd:attribute name="defaultValue" type="NotEmptyString" use="optional" />
+    <xsd:attribute name="publish" type="NotEmptyString" use="optional" />
+  </xsd:complexType>
+
+  <xsd:complexType name="unTypedFieldType">
+    <xsd:all minOccurs="0">
+        <xsd:element name="description" type="NotEmptyString"/>
+    </xsd:all>
+    <xsd:attribute name="name" type="NotEmptyString" use="required" />
+    <xsd:attribute name="fieldno" type="PositiveInteger" use="optional" />
+    <xsd:attribute name="width" type="PositiveInteger" use="optional" />
+    <xsd:attribute name="isParameterPair" type="xsd:boolean" use="optional" />
+    <xsd:attribute name="fixedValue" type="NotEmptyString" use="optional" />
+    <xsd:attribute name="converter" type="NotEmptyString" use="optional" />
+    <xsd:attribute name="printFormat" type="NotEmptyString" use="optional" />
+    <xsd:attribute name="defaultValue" type="NotEmptyString" use="optional" />
+    <xsd:attribute name="publish" type="NotEmptyString" use="optional" />
+  </xsd:complexType>
+
+  <xsd:complexType name="blobType">
+    <xsd:all minOccurs="0">
+        <xsd:element name="description" type="NotEmptyString"/>
+    </xsd:all>
+    <xsd:attribute name="name" type="NotEmptyString" use="required" />
+    <xsd:attribute name="fieldno" type="PositiveInteger" use="optional" />
+    <xsd:attribute name="count" type="NonNegativeInteger" use="optional" />
+    <xsd:attribute name="capacity" type="NonNegativeInteger" use="optional" />
+    <xsd:attribute name="publish" type="NotEmptyString" use="optional" />
+  </xsd:complexType>
+
+  <xsd:complexType name="arrayType">
+    <xsd:all minOccurs="0">
+        <xsd:element name="description" type="NotEmptyString"/>
+    </xsd:all>
+    <xsd:attribute name="name" type="NotEmptyString" use="required" />
+    <xsd:attribute name="fieldno" type="PositiveInteger" use="optional" />
+    <xsd:attribute name="type" type="NotEmptyString" use="required" />
+    <xsd:attribute name="count" type="NonNegativeInteger" use="required" />
+    <xsd:attribute name="width" type="PositiveInteger" use="optional" />
+    <xsd:attribute name="converter" type="NotEmptyString" use="optional" />
+    <xsd:attribute name="printFormat" type="NotEmptyString" use="optional" />
+    <xsd:attribute name="fixedValue" type="NotEmptyString" use="optional" />
+    <xsd:attribute name="defaultValue" type="NotEmptyString" use="optional" />
+    <xsd:attribute name="publish" type="NotEmptyString" use="optional" />
+  </xsd:complexType>
+
+  <xsd:complexType name="fillType">
+    <xsd:attribute name="fieldno" type="PositiveInteger" use="optional" />
+    <xsd:attribute name="width" type="PositiveInteger" use="required" />
+    <xsd:attribute name="bigEndian" type="xsd:boolean" use="optional" />
+    <xsd:attribute name="publish" type="NotEmptyString" use="optional" />
+  </xsd:complexType>
+
+  <xsd:complexType name="extensionType">
+    <xsd:attribute name="comment" type="NotEmptyString" use="required" />
+    <xsd:attribute name="publish" type="NotEmptyString" use="optional" />
+  </xsd:complexType>
+
+  <xsd:complexType name="booleanType">
+    <xsd:all minOccurs="0">
+        <xsd:element name="description" type="NotEmptyString"/>
+    </xsd:all>
+    <xsd:attribute name="name" type="NotEmptyString" use="required" />
+    <xsd:attribute name="fieldno" type="PositiveInteger" use="optional" />
+    <xsd:attribute name="defaultValue" type="xsd:boolean" use="optional" />
+    <xsd:attribute name="fixedValue" type="xsd:boolean" use="optional" />
+    <xsd:attribute name="converter" type="NotEmptyString" use="optional" />
+    <xsd:attribute name="printFormat" type="NotEmptyString" use="optional" />
+    <xsd:attribute name="publish" type="NotEmptyString" use="optional" />
+  </xsd:complexType>
+
+  <xsd:complexType name="pgnType">
+    <xsd:choice maxOccurs="unbounded">
+        <xsd:element name="description" type="NotEmptyString"/>
+        <xsd:element name="field" type="fieldType" />
+        <xsd:element name="untypedfield" type="unTypedFieldType" />
+        <xsd:element name="blob" type="blobType" />
+        <xsd:element name="boolean" type="booleanType" />
+        <xsd:element name="fill" type="fillType" />
+        <xsd:element name="array" type="arrayType" />
+        <xsd:element name="extension" type="extensionType"/>
+    </xsd:choice>
+    <xsd:attribute name="name" type="NotEmptyString" use="required" />
+    <xsd:attribute name="number" type="PositiveInteger" use="optional" />
+    <xsd:attribute name="priority" type="NonNegativeInteger" use="optional" />
+    <xsd:attribute name="rxers" type="NotEmptyString" use="optional" />
+    <xsd:attribute name="txers" type="NotEmptyString" use="optional" />
+    <xsd:attribute name="isFastPacket" type="xsd:boolean" use="optional" />
+    <xsd:attribute name="isMultiFrame" type="xsd:boolean" use="optional" />
+    <xsd:attribute name="hasParameterPairs" type="xsd:boolean" use="optional" />
+    <xsd:attribute name="rate" type="NotEmptyString" use="optional" />
+    <xsd:attribute name="publish" type="NotEmptyString" use="optional" />
+  </xsd:complexType>
+
+  <xsd:complexType name="msgType">
+    <xsd:choice maxOccurs="unbounded">
+        <xsd:element name="description" type="NotEmptyString"/>
+        <xsd:element name="field" type="fieldType" />
+        <xsd:element name="untypedfield" type="unTypedFieldType" />
+        <xsd:element name="blob" type="blobType" />
+        <xsd:element name="boolean" type="booleanType" />
+        <xsd:element name="fill" type="fillType" />
+        <xsd:element name="array" type="arrayType" />
+    </xsd:choice>
+    <xsd:attribute name="name" type="NotEmptyString" use="required" />
+    <xsd:attribute name="fmt" type="NotEmptyString" use="optional" />
+  </xsd:complexType>
+
+  <xsd:complexType name="sentenceType">
+    <xsd:choice minOccurs="0" maxOccurs="unbounded">
+        <xsd:element name="description" type="NotEmptyString"/>
+        <xsd:element name="sentenceField" type="NotEmptyString" />
+        <xsd:element name="field" type="fieldType" />
+        <xsd:element name="untypedfield" type="unTypedFieldType" />
+        <xsd:element name="blob" type="blobType" />
+        <xsd:element name="boolean" type="booleanType" />
+        <xsd:element name="fill" type="fillType" />
+        <xsd:element name="array" type="arrayType" />
+    </xsd:choice>
+    <xsd:attribute name="name" type="NotEmptyString" use="required" />
+    <xsd:attribute name="identifier" type="NotEmptyString" use="optional" />
+    <xsd:attribute name="fieldFormat" type="NotEmptyString" use="optional" />
+  </xsd:complexType>
+
+  <xsd:complexType name="collectionType">
+    <xsd:choice maxOccurs="unbounded">
+        <xsd:element name="description" type="NotEmptyString"/>
+        <xsd:element name="pgn" type="pgnType" />
+    </xsd:choice>
+    <xsd:attribute name="name" type="NotEmptyString" use="required" />
+    <xsd:attribute name="first" type="PositiveInteger" use="required" />
+    <xsd:attribute name="last" type="PositiveInteger" use="optional" />
+    <xsd:attribute name="priority" type="NonNegativeInteger" use="optional" />
+    <xsd:attribute name="publish" type="NotEmptyString" use="optional" />
+  </xsd:complexType>
+
+  <xsd:element name="protocol">
+    <xsd:complexType>
+      <xsd:choice maxOccurs="unbounded">
+        <xsd:element name="description" type="NotEmptyString"/>
+        <xsd:element name="pgn" type="pgnType" />
+        <xsd:element name="collection" type="collectionType" />
+        <xsd:element name="msg" type="msgType" />
+        <xsd:element name="sentence" type="sentenceType" />
+      </xsd:choice>
+      <xsd:attribute name="name" type="NotEmptyString" use="required" />
+      <xsd:attribute name="version" type="xsd:decimal" use="required" />
+      <xsd:attribute name="patch" type="xsd:nonNegativeInteger" use="optional" />
+      <xsd:attribute name="enforceFullSingleFrames" type="xsd:boolean" use="optional" />
+      <xsd:attribute name="fill" type="NonNegativeInteger" use="optional" default="1" />
+      <xsd:attribute name="use11bitPGN" type="xsd:boolean" use="optional" default="false"/>
+    </xsd:complexType>
+  </xsd:element>
+
+</xsd:schema>

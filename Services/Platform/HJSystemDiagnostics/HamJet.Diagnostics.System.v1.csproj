@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <LangVersion>14.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <Deterministic>false</Deterministic>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <OutputPath>$(SolutionDir)\Output\Debug</OutputPath>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <OutputPath>$(SolutionDir)\Output\Release</OutputPath>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Platform\BaseProtocol\HamJet.Protocol.Base.v1.csproj" />
+    <ProjectReference Include="..\..\Platform\HJCANFramework\HamJet.CANComms\HamJet.CANComms.v1.csproj" />
+    <ProjectReference Include="..\..\Platform\HJCANFramework\HamJet.CANProtocol\HamJet.CANProtocol.v1.csproj" />
+    <ProjectReference Include="..\..\Platform\HJDataUtilities\HamJet.Data.Utilities.v2.csproj" />
+    <ProjectReference Include="..\..\Platform\HJAppDiagnostics\HamJet.Diagnostics.App\HamJet.Diagnostics.App.v1.csproj" />
+    <ProjectReference Include="..\..\Platform\HJSupportModelBase\HamJet.Models.Support.Base\HamJet.Models.Support.Base.v1.csproj" />
+    <ProjectReference Include="..\..\Platform\HJTypes\HamJet.Types.HJ.v1.csproj" />
+  </ItemGroup>
+
+  <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
+    <Exec Command="HJBash -c make -s -C $(ProjectDir) -f $(ProjectDir)HamJet.Diagnostics.System-CodeGen.mk all" />
+  </Target>
+
+    <ItemGroup>
+      <!-- This marks VersionNumber.cs as generated so VS knows to include it *after* generating -->
+    <Compile Remove="Source\Generated\*.cs" />
+    <Compile Include="Source\Generated\VersionNumber.cs">
+      <AutoGen>true</AutoGen>
+      <DesignTime>true</DesignTime>
+    </Compile>
+  </ItemGroup>
+
+</Project>

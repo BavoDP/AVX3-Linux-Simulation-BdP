@@ -1,0 +1,45 @@
+<!DOCTYPE CrossStudio_Project_File>
+<solution Name="NMEA2000Comms-ARMv7EM" target="8" version="2">
+  <project Name="NMEA2000Comms-ARMv7EM">
+    <configuration
+      Name="Common"
+      Platform="ARM"
+      arm_architecture="v7EM"
+      arm_core_type="Cortex-M4"
+      arm_instruction_set="Thumb"
+      arm_library_instruction_set="Thumb"
+      c_enforce_ansi_checking="Yes"
+      c_additional_options="-Wshadow"
+      c_preprocessor_definitions="TOOLCHAIN_RCWARM_$(StudioMajorVersion)_$(StudioMinorVersion)"
+      c_user_include_directories="Interface"
+      gcc_c_language_standard="c11"
+      gcc_cplusplus_language_standard="c++20"
+      hidden="Yes"
+      project_type="Library" project_dependencies="ISO11783Protocol-ARMv7EM-Prebuild(ISO11783Protocol-ARMv7EM);NMEA2000Protocol-ARMv7EM-Prebuild(NMEA2000Protocol-ARMv7EM);NMEA2000Types-ARMv7EM-Prebuild(NMEA2000Types-ARMv7EM)"/>
+    <folder Name="Source Files">
+      <configuration Name="Common" filter="c;cpp;cxx;cc;h;s;asm;inc" />
+      <file file_name="Source/FrameMaker.cpp" />
+      <file file_name="Source/PDUMaker.cpp" />
+      <file file_name="Source/PDUForge.cpp" />
+      <file file_name="Source/Commander.cpp" />
+      <file file_name="Source/GroupFunction.cpp" />
+      <file file_name="Source/GroupFunctionManager.cpp" />
+      <file file_name="Source/Requestor.cpp" />
+      <file file_name="Source/FastPacket.cpp" />
+    </folder>
+    <folder Name="Interface">
+      <file file_name="Interface/NMEA2000Comms/FrameMaker.h" />
+      <file file_name="Interface/NMEA2000Comms/PDUMaker.h" />
+      <file file_name="Interface/NMEA2000Comms/PDUForge.h" />
+      <file file_name="Interface/NMEA2000Comms/Commander.h" />
+      <file file_name="Interface/NMEA2000Comms/GroupFunction.h" />
+      <file file_name="Interface/NMEA2000Comms/GroupFunctionManager.h" />
+      <file file_name="Interface/NMEA2000Comms/Requestor.h" />
+      <file file_name="Interface/NMEA2000Comms/FastPacket.h" />
+    </folder>
+  </project>
+  <configuration
+    Name="Project"
+    c_preprocessor_definitions="__THUMB"
+    hidden="Yes" />
+</solution>

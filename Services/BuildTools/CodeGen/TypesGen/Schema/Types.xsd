@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xsd:schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+            attributeFormDefault="unqualified"
+            elementFormDefault="qualified">
+
+  <xsd:simpleType name="NotEmptyString">
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:simpleType name="ASCIIString">
+    <xsd:restriction base="xsd:string">
+        <xsd:pattern value="[&#x20;-&#x7E;]+"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:simpleType name="Index">
+    <xsd:restriction base="xsd:string">
+        <xsd:pattern value="0x[0-9A-Fa-f]+|[0-9]+"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:simpleType name="RangeString">
+    <xsd:restriction base="xsd:string">
+        <xsd:pattern value="[+-]?[0-9]+ to [+-]?[0-9]+"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:simpleType name="ResolutionString">
+    <xsd:restriction base="xsd:string">
+        <!-- Matches either a decimal value, an integer, or a fraction.
+             In the case of a decimal value, the leading 0 is optional.
+             In the case of a fraction, the denominator cannot be 0.
+        -->
+        <xsd:pattern value="[0-9]*\.[0-9]+|[0-9]+|[0-9]+/[1-9][0-9]*"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:element name="dictionary">
+    <xsd:complexType>
+      <xsd:choice maxOccurs="unbounded">
+        <xsd:element name="enum" type="enumType" />
+        <xsd:element name="type" type="typeType" />
+        <xsd:element name="struct" type="structType" />
+      </xsd:choice>
+      <xsd:attribute name="name" type="NotEmptyString" />
+      <xsd:attribute name="version" type="NotEmptyString" />
+    </xsd:complexType>
+  </xsd:element>
+
+  <xsd:complexType name="entryType">
+    <xsd:all minOccurs="0">
+        <xsd:element name="description" type="NotEmptyString"/>
+    </xsd:all>
+    <xsd:attribute name="name" type="NotEmptyString" use="required" />
+    <xsd:attribute name="value" type="Index" use="optional" />
+    <xsd:attribute name="comment" type="NotEmptyString" use="optional" />
+    <xsd:attribute name="description" type="NotEmptyString" use="optional" />
+    <xsd:attribute name="valid" type="xsd:boolean" use="optional" />
+    <xsd:attribute name="inrange" type="xsd:boolean" use="optional" />
+    <xsd:attribute name="abbreviation" type="xsd:string" use="optional" />
+  </xsd:complexType>
+
+  <xsd:complexType name="fieldType">
+    <xsd:attribute name="name" type="NotEmptyString" use="required" />
+    <xsd:attribute name="type" type="NotEmptyString" use="required" />
+    <xsd:attribute name="bigEndian" type="xsd:boolean" use="optional" />
+  </xsd:complexType>
+
+  <xsd:complexType name="structEntryType">
+    <xsd:attribute name="name" type="NotEmptyString" use="required" />
+    <xsd:attribute name="value" type="NotEmptyString" use="required" />
+  </xsd:complexType>
+
+  <!-- Enum Type definition -->
+  <xsd:complexType name="enumType">
+    <xsd:choice maxOccurs="unbounded">
+        <xsd:element name="comment" type="NotEmptyString" />
+        <xsd:element name="entry" type="entryType" />
+    </xsd:choice>
+    <xsd:attribute name="name" type="NotEmptyString" use="required" />
+    <xsd:attribute name="datatype" type="NotEmptyString" use="required" />
+    <xsd:attribute name="width" type="xsd:integer" use="optional" />
+    <xsd:attribute name="comment" type="NotEmptyString" use="optional" />
+    <xsd:attribute name="default" type="NotEmptyString" use="required" />
+    <xsd:attribute name="bigEndian" type="xsd:boolean" use="optional" />
+  </xsd:complexType>
+
+
+  <!-- Numeric Type definition -->
+  <xsd:complexType name="typeType">
+    <xsd:sequence>
+        <xsd:choice maxOccurs="1" minOccurs="0">
+            <xsd:element name="comment" type="NotEmptyString" />
+        </xsd:choice>
+        <xsd:choice maxOccurs="unbounded" minOccurs="0">
+            <xsd:element name="entry" type="entryType" />
+        </xsd:choice>
+    </xsd:sequence>
+    <xsd:attribute name="name" type="NotEmptyString" use="required" />
+    <xsd:attribute name="datatype" type="NotEmptyString" use="required" />
+    <xsd:attribute name="value" type="NotEmptyString" use="optional" />
+    <xsd:attribute name="units" type="xsd:string" use="optional" />
+    <xsd:attribute name="unitsASCII" type="ASCIIString" use="optional" />
+    <xsd:attribute name="prefixSpaceToUnits" type="xsd:boolean" use="optional" />
+    <xsd:attribute name="encoding" type="NotEmptyString" use="optional" />
+    <xsd:attribute name="resolution" type="ResolutionString" use="optional" />
+    <xsd:attribute name="range" type="RangeString" use="optional" />
+    <xsd:attribute name="nominalRange" type="RangeString" use="optional" />
+    <xsd:attribute name="comment" type="NotEmptyString" use="optional" />
+    <xsd:attribute name="width" type="xsd:integer" use="optional" />
+    <xsd:attribute name="offset" type="xsd:float" use="optional" />
+    <xsd:attribute name="safe" type="xsd:boolean" use="optional" />
+    <xsd:attribute name="default" type="NotEmptyString" use="required" />
+    <xsd:attribute name="bigEndian" type="xsd:boolean" use="optional" />
+  </xsd:complexType>
+
+  <!-- Structures Type definition -->
+  <xsd:complexType name="structType">
+    <xsd:sequence>
+      <xsd:choice maxOccurs="unbounded" minOccurs="1">
+          <xsd:element name="comment" type="NotEmptyString" />
+          <xsd:element name="field" type="fieldType" />
+      </xsd:choice>
+      <xsd:choice maxOccurs="unbounded" minOccurs="0">
+          <xsd:element name="entry" type="structEntryType" />
+      </xsd:choice>
+    </xsd:sequence>
+    <xsd:attribute name="name" type="NotEmptyString" use="required" />
+    <!-- PENDING: Width is totally ignored (not even in the Model anymore), but
+         this has been left in the schema for compatibility with Types.xmls that
+         are still in use (eg in devbranches). This should be removed when it is
+         more convenient to do so. -->
+    <xsd:attribute name="width" type="xsd:integer" use="optional" />
+    <xsd:attribute name="comment" type="NotEmptyString" use="optional" />
+    <xsd:attribute name="reflection" type="xsd:boolean" use="optional" />
+    <xsd:attribute name="aggregate" type="xsd:boolean" use="optional">
+      <xsd:annotation>
+        <xsd:documentation>When set to true, the struct will allow initialisation as an *aggregate type*. No constructors will be generated. Instances of the class can be created via a designated initialiser. Defaults to false.</xsd:documentation>
+      </xsd:annotation>
+    </xsd:attribute>
+  </xsd:complexType>
+
+</xsd:schema>

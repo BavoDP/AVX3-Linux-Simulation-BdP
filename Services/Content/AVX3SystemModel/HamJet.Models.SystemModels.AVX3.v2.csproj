@@ -1,0 +1,649 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <LangVersion>14.0</LangVersion>
+    <OutputType>Library</OutputType>
+    <RootNamespace>HamJet.Models.SystemModels.AVX3</RootNamespace>
+    <AssemblyName>HamJet.Models.SystemModels.AVX3.v2</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <ImplicitUsings>false</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <Deterministic>false</Deterministic>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\Output\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\..\Output\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Source\AbstractClasses\NetworkAddressableItem.cs" />
+    <Compile Include="Source\AVX3SystemDescription.cs" />
+    <Compile Include="Source\DataItems\AbstractClasses\InstancedPGNBasedDataItem.cs" />
+    <Compile Include="Source\DataItems\AbstractClasses\BaseNodeRecordItem.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\FlagsSourceDiagnostic.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\Generated\ACUBusGuardianDiagnostics.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\Generated\ACUControlDiagnostics.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\Generated\BTCUControlDiagnostics.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\Generated\DPIUExternalInterfaceDiagnostics.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\Generated\ESIUBusGuardianDiagnostics.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\Generated\ESIUControlInterfaceDiagnostics.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\Generated\CCUControlDiagnostics.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\Generated\FFCUConsoleDiagnostics.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\Generated\HRIURemoteInterfaceDiagnostics.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\Generated\HRJUConsoleDiagnostics.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\Generated\LCULocalControlDiagnostics.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\Generated\PCXUInputOutputDiagnostics.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\Generated\VDRIUBusGuardianDiagnostics.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\Generated\VDRIUExternalInterfaceDiagnostics.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\Generated\XCIUBusGuardianDiagnostics.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\Generated\XCIUControlInterfaceDiagnostics.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\Generated\xJUConsoleDiagnostics.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\HelperClasses\DiagnosticCollection.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\AbstractClasses\NodeDiagnostics.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\BooleanSourceDiagnostic.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\EnumSourceDiagnostic.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\Generated\BIUConsoleDiagnostics.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\Generated\CIUConsoleDiagnostics.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\Generated\MBUConsoleDiagnostics.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\Generated\NTUMonitorDiagnostics.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\Generated\PCUBackupControlDiagnostics.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\Generated\PCUPropulsionLineDiagnostics.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\Generated\SDUAPIDiagnostics.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\Generated\SDUConsoleDiagnostics.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\Generated\SDUDisplayDiagnostics.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\Generated\VCUControlDiagnostics.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\Generated\VCUGateKeeperDiagnostics.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\Generated\XIUBusGuardianDiagnostics.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\Generated\XIUExternalInterfaceDiagnostics.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\HelperClasses\SourceDiagnosticHelper.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\Interfaces\IRetrievableSourceDiagnostic.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\UnisignedIntegerSourceDiagnostic.cs" />
+    <Compile Include="Source\DataItems\NodeConfiguration\BowThrusterEnvelope.cs" />
+    <Compile Include="Source\DataItems\NodeConfiguration\GPSCharacteristicsMeasurements.cs" />
+    <Compile Include="Source\DataItems\NodeConfiguration\JetAxisControllerPositionParameters.cs" />
+    <Compile Include="Source\DataItems\NodeConfiguration\MaximumVelocityMeasurements.cs" />
+    <Compile Include="Source\DataItems\NodeConfiguration\AxisMeasurements.cs" />
+    <Compile Include="Source\DataItems\NodeConfiguration\JetThrustEnvelope.cs" />
+    <Compile Include="Source\DataItems\NodeConfiguration\NodeRecord.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\Generated\JCUControlDiagnostics.cs" />
+    <Compile Include="Source\DataItems\Diagnostics\NumericSourceDiagnostic.cs" />
+    <Compile Include="Source\DataItems\NodeConfiguration\NodeRecordDataItem.cs" />
+    <Compile Include="Source\DataItems\NodeConfiguration\NodeRecordFieldItem.cs" />
+    <Compile Include="Source\DataItems\NodeConfiguration\NodeRecordItem.cs" />
+    <Compile Include="Source\DataItems\NodeConfiguration\NodeRecordSectionItem.cs" />
+    <Compile Include="Source\DataItems\NodeConfiguration\PropulsionLineAxisMeasurements.cs" />
+    <Compile Include="Source\DataItems\NodeConfiguration\PropulsionLineThrottleMeasurements.cs" />
+    <Compile Include="Source\DataItems\NodeConfiguration\ThreeAxisControlSwayMeasurements.cs" />
+    <Compile Include="Source\DataItems\NodeConfiguration\ThreeAxisControlThrottleMeasurements.cs" />
+    <Compile Include="Source\DataItems\NodeConfiguration\ThrottleControllerMeasurements.cs" />
+    <Compile Include="Source\DataItems\NodeConfiguration\ThrottleResponseMeasurements.cs" />
+    <Compile Include="Source\DataItems\NodeConfiguration\UnitSystemContext.cs" />
+    <Compile Include="Source\DataItems\NodeConfiguration\VesselDynamicsMeasurements.cs" />
+    <Compile Include="Source\DataItems\NodeConfiguration\VesselKinematicsMeasurements.cs" />
+    <Compile Include="Source\DataItems\NodeConfiguration\VesselThrottleMeasurements.cs" />
+    <Compile Include="Source\DataItems\NodeConfiguration\VesselThrustAllocationEnvelope.cs" />
+    <Compile Include="Source\DataItems\NodeFaults\AbstractClasses\Faults.cs" />
+    <Compile Include="Source\DataItems\NodeFaults\ACUBusGuardianFaults.cs" />
+    <Compile Include="Source\DataItems\NodeFaults\ACUControlFaults.cs" />
+    <Compile Include="Source\DataItems\NodeFaults\BIUConsoleFaults.cs" />
+    <Compile Include="Source\DataItems\NodeFaults\BTCUControlFaults.cs" />
+    <Compile Include="Source\DataItems\NodeFaults\CCUControlFaults.cs" />
+    <Compile Include="Source\DataItems\NodeFaults\CIUConsoleFaults.cs" />
+    <Compile Include="Source\DataItems\NodeFaults\DPIUExternalInterfaceFaults.cs" />
+    <Compile Include="Source\DataItems\NodeFaults\FaultReason.cs" />
+    <Compile Include="Source\DataItems\NodeFaults\FFCUConsoleFaults.cs" />
+    <Compile Include="Source\DataItems\NodeFaults\HRIURemoteInterfaceFaults.cs" />
+    <Compile Include="Source\DataItems\NodeFaults\JCUControlFaults.cs" />
+    <Compile Include="Source\DataItems\NodeFaults\LCULocalControlFaults.cs" />
+    <Compile Include="Source\DataItems\NodeFaults\MBUConsoleFaults.cs" />
+    <Compile Include="Source\DataItems\NodeFaults\NodeFault.cs" />
+    <Compile Include="Source\DataItems\NodeFaults\NTUMonitorFaults.cs" />
+    <Compile Include="Source\DataItems\NodeFaults\PCUBackupControlFaults.cs" />
+    <Compile Include="Source\DataItems\NodeFaults\PCUPropulsionLineFaults.cs" />
+    <Compile Include="Source\DataItems\NodeFaults\PCXUInputOutputFaults.cs" />
+    <Compile Include="Source\DataItems\NodeFaults\SDUAPIFaults.cs" />
+    <Compile Include="Source\DataItems\NodeFaults\SDUConsoleFaults.cs" />
+    <Compile Include="Source\DataItems\NodeFaults\SDUDisplayFaults.cs" />
+    <Compile Include="Source\DataItems\NodeFaults\VCUControlFaults.cs" />
+    <Compile Include="Source\DataItems\NodeFaults\VCUGateKeeperFaults.cs" />
+    <Compile Include="Source\DataItems\NodeFaults\VDRIUBusGuardianFaults.cs" />
+    <Compile Include="Source\DataItems\NodeFaults\VDRIUExternalInterfaceFaults.cs" />
+    <Compile Include="Source\DataItems\NodeFaults\ESIUBusGuardianFaults.cs" />
+    <Compile Include="Source\DataItems\NodeFaults\XCIUBusGuardianFaults.cs" />
+    <Compile Include="Source\DataItems\NodeFaults\ESIUControlInterfaceFaults.cs" />
+    <Compile Include="Source\DataItems\NodeFaults\XCIUControlInterfaceFaults.cs" />
+    <Compile Include="Source\DataItems\NodeFaults\XIUBusGuardianFaults.cs" />
+    <Compile Include="Source\DataItems\NodeFaults\XIUExternalInterfaceFaults.cs" />
+    <Compile Include="Source\DataItems\NodeFaults\xJUConsoleFaults.cs" />
+    <Compile Include="Source\DataItems\NodeProperties\AbstractClasses\Version.cs" />
+    <Compile Include="Source\DataItems\NodeProperties\AddressClaimNameData.cs" />
+    <Compile Include="Source\DataItems\NodeProperties\BootloaderVersion.cs" />
+    <Compile Include="Source\DataItems\NodeProperties\Label.cs" />
+    <Compile Include="Source\DataItems\NodeProperties\PackageVersion.cs" />
+    <Compile Include="Source\DataItems\NodeRecordings\RecordedAddresses.cs" />
+    <Compile Include="Source\DataItems\NodeProperties\SoftwareVersion.cs" />
+    <Compile Include="Source\DataItems\NodeConfiguration\VesselIdentity.cs" />
+    <Compile Include="Source\Layout\Source\Approvals\LayoutApproval.cs" />
+    <Compile Include="Source\Layout\Source\Approvals\LayoutCondition.cs" />
+    <Compile Include="Source\Layout\Source\Approvals\LayoutConditionTypes.cs" />
+    <Compile Include="Source\Generated\VersionNumber.cs" />
+    <Compile Include="Source\HelperClasses\EnumHelpers.cs" />
+    <Compile Include="Source\HelperClasses\Reference.cs" />
+    <Compile Include="Source\HelperClasses\StaticDataAccess.cs" />
+    <Compile Include="Source\HelperClasses\SystemLayoutMetricsCollection.cs" />
+    <Compile Include="Source\HelperClasses\SystemParameterPair.cs" />
+    <Compile Include="Source\Interfaces\ISystemAccessAgent.cs" />
+    <Compile Include="Source\LayoutMap.cs" />
+    <Compile Include="Source\AbstractClasses\ReferencedItem.cs" />
+    <Compile Include="Source\Layout\AbstractClasses\SystemFunction.cs" />
+    <Compile Include="Source\Layout\AdvancedAHReference.cs" />
+    <Compile Include="Source\Layout\AdvancedController.cs" />
+    <Compile Include="Source\Layout\AHReference.cs" />
+    <Compile Include="Source\Layout\Area\AdvancedControlModeInputs.cs" />
+    <Compile Include="Source\Layout\Area\Area.cs" />
+    <Compile Include="Source\Layout\Area\AssociatedAlarmAckOrSilenceInput.cs" />
+    <Compile Include="Source\Layout\Area\BackupControlSet.cs" />
+    <Compile Include="Source\Layout\Area\AssociatedOperatorHMI.cs" />
+    <Compile Include="Source\Layout\Area\BoostControlSet.cs" />
+    <Compile Include="Source\Layout\Area\ControlStation.cs" />
+    <Compile Include="Source\Layout\Area\EngineerHMI.cs" />
+    <Compile Include="Source\Layout\Area\FireFightingControlSet.cs" />
+    <Compile Include="Source\Layout\Area\GainInputs.cs" />
+    <Compile Include="Source\Layout\Area\Helm.cs" />
+    <Compile Include="Source\Layout\Area\Input.cs" />
+    <Compile Include="Source\Layout\Area\NavigationControlSet.cs" />
+    <Compile Include="Source\Layout\Area\OperatingPosition.cs" />
+    <Compile Include="Source\Layout\Area\RemoteControlSet.cs" />
+    <Compile Include="Source\Layout\Area\StandardControlSet.cs" />
+    <Compile Include="Source\Layout\Area\TargetedControlSet.cs" />
+    <Compile Include="Source\Layout\Area\ThreeAxisControlSet.cs" />
+    <Compile Include="Source\Layout\BowThrusterInterface.cs" />
+    <Compile Include="Source\Layout\EngineeringStation.cs" />
+    <Compile Include="Source\Layout\ExternalInterfaces\AlarmManagementSystemInterface.cs" />
+    <Compile Include="Source\Layout\ExternalInterfaces\AutopilotInterface.cs" />
+    <Compile Include="Source\Layout\ExternalInterfaces\EHDUInterface.cs" />
+    <Compile Include="Source\Layout\ExternalInterfaces\EnergyStorageSystemInterface.cs" />
+    <Compile Include="Source\Layout\ExternalInterfaces\DynamicPositioningVesselControlInterface.cs" />
+    <Compile Include="Source\Layout\ExternalInterfaces\ExternalAHReferenceInterface.cs" />
+    <Compile Include="Source\Layout\ExternalInterfaces\ElectricalSystemInterface.cs" />
+    <Compile Include="Source\Layout\ExternalInterfaces\ExternalControlInterface.cs" />
+    <Compile Include="Source\Layout\ExternalInterfaces\ExternalIlluminationLevelControlInterface.cs" />
+    <Compile Include="Source\Layout\ExternalInterfaces\GPSInterface.cs" />
+    <Compile Include="Source\Layout\ExternalInterfaces\NMEAInterface.cs" />
+    <Compile Include="Source\Layout\ExternalInterfaces\ShoreChargingInterface.cs" />
+    <Compile Include="Source\Layout\ExternalInterfaces\VoyageDataRecorderInterface.cs" />
+    <Compile Include="Source\Layout\IlluminationLevelAdjuster.cs" />
+    <Compile Include="Source\Layout\ExternalInterfaces\IntegratedBridgeSystemInterface.cs" />
+    <Compile Include="Source\Layout\ExternalInterfaces\SupportInterface.cs" />
+    <Compile Include="Source\Layout\Area\OperatorHMI.cs" />
+    <Compile Include="Source\Layout\ParameterBackupStore.cs" />
+    <Compile Include="Source\Layout\PropulsionLine\DynamicPositioningControlInterface.cs" />
+    <Compile Include="Source\Layout\PropulsionLine\ElectricMachineInterface\ElectricMachineInterface.cs" />
+    <Compile Include="Source\Layout\PropulsionLine\EngineInterface\EngineInterface.cs" />
+    <Compile Include="Source\Layout\PropulsionLine\ExternalHybridControlInterface.cs" />
+    <Compile Include="Source\Layout\PropulsionLine\GearboxInterface\ExtendedGearboxInterface.cs" />
+    <Compile Include="Source\Layout\PropulsionLine\GearboxInterface\GearboxInterface.cs" />
+    <Compile Include="Source\Layout\PropulsionLine\GearboxInterface\GearboxSolenoidInterface.cs" />
+    <Compile Include="Source\Layout\PropulsionLine\IOExpander.cs" />
+    <Compile Include="Source\Layout\PropulsionLine\JetInterface\AuxiliaryHydraulicOilPumpInterface.cs" />
+    <Compile Include="Source\Layout\PropulsionLine\JetInterface\BearingOilPumpInterface.cs" />
+    <Compile Include="Source\Layout\PropulsionLine\JetInterface\ForcedWaterLubricationPumpInterface.cs" />
+    <Compile Include="Source\Layout\PropulsionLine\JetInterface\HydraulicOilPumpInterface.cs" />
+    <Compile Include="Source\Layout\PropulsionLine\JetInterface\JetInterface.cs" />
+    <Compile Include="Source\Layout\PropulsionLine\JetInterface\JetInterfaceProviders.cs" />
+    <Compile Include="Source\Layout\PropulsionLine\JetInterface\ReverseDuctInterface.cs" />
+    <Compile Include="Source\Layout\PropulsionLine\JetInterface\SteeringNozzleInterface.cs" />
+    <Compile Include="Source\Layout\PropulsionLine\JetInterface\TrimNozzleInterface.cs" />
+    <Compile Include="Source\Layout\PropulsionLine\LocalDemandController.cs" />
+    <Compile Include="Source\Layout\PropulsionLine\OverrideInterface.cs" />
+    <Compile Include="Source\Layout\Area\TargetedInput.cs" />
+    <Compile Include="Source\Layout\Area\PropulsionLineInput.cs" />
+    <Compile Include="Source\Layout\PropulsionLine\PropulsionController.cs" />
+    <Compile Include="Source\Layout\RemoteNetworkExtender.cs" />
+    <Compile Include="Source\Layout\RideController.cs" />
+    <Compile Include="Source\Layout\SystemLayout.cs" />
+    <Compile Include="Source\Layout\PropulsionLine\PropulsionLine.cs" />
+    <Compile Include="Source\Layout\RemoteDemandController.cs" />
+    <Compile Include="Source\Layout\SystemLayoutMetrics.cs" />
+    <Compile Include="Source\Layout\SystemLogger.cs" />
+    <Compile Include="Source\Layout\VesselIOExpander.cs" />
+    <Compile Include="Source\Parameters\ArrayParameter.cs" />
+    <Compile Include="Source\Parameters\BoolParameterValue.cs" />
+    <Compile Include="Source\Parameters\Diagnostics\ParameterStateFormatter.cs" />
+    <Compile Include="Source\Parameters\Diagnostics\ParameterStateReporter.cs" />
+    <Compile Include="Source\Parameters\EnumParameterValue.cs" />
+    <Compile Include="Source\Parameters\GlobalParameters\DCLinkControlParameters.cs" />
+    <Compile Include="Source\Parameters\GlobalParameters\DelayParameters.cs" />
+    <Compile Include="Source\Parameters\GlobalParameters\ElectricMachineControlParameters.cs" />
+    <Compile Include="Source\Parameters\GlobalParameters\MaximumSurgeVelocityParameters.cs" />
+    <Compile Include="Source\Parameters\GlobalParameters\StationaryLimitParameters.cs" />
+    <Compile Include="Source\Parameters\InputChoice.cs" />
+    <Compile Include="Source\Parameters\Interfaces\IPlaceable.cs" />
+    <Compile Include="Source\Parameters\Interfaces\IPlacement.cs" />
+    <Compile Include="Source\Parameters\Interfaces\IRetrievalState.cs" />
+    <Compile Include="Source\Parameters\Interfaces\ISystemOptions.cs" />
+    <Compile Include="Source\Parameters\Interfaces\IValidateableParameter.cs" />
+    <Compile Include="Source\Parameters\IPAddressParameterValue.cs" />
+    <Compile Include="Source\Parameters\IParameter.cs" />
+    <Compile Include="Source\Parameters\GlobalParameters\LeverCurvePoint.cs" />
+    <Compile Include="Source\Parameters\NumericParameterValue.cs" />
+    <Compile Include="Source\Parameters\BaseParameter.cs" />
+    <Compile Include="Source\Parameters\GlobalParameters\AdvancedControlParameters.cs" />
+    <Compile Include="Source\Parameters\GlobalParameters\AHReferenceParameters.cs" />
+    <Compile Include="Source\Parameters\GlobalParameters\AHReferenceOrientationParameters.cs" />
+    <Compile Include="Source\Parameters\GlobalParameters\AutopilotParameters.cs" />
+    <Compile Include="Source\Parameters\GlobalParameters\ControlParameters.cs" />
+    <Compile Include="Source\Parameters\GlobalParameters\ControlRampParameters.cs" />
+    <Compile Include="Source\Parameters\GlobalParameters\ElectricalSystemInterfaceParameters.cs" />
+    <Compile Include="Source\Parameters\GlobalParameters\ExternalControlInterfaceParameters.cs" />
+    <Compile Include="Source\Parameters\GlobalParameters\BatteryControlParameters.cs" />
+    <Compile Include="Source\Parameters\GlobalParameters\GearboxControlParameters.cs" />
+    <Compile Include="Source\Parameters\GlobalParameters\GPSAntennaLocationParameters.cs" />
+    <Compile Include="Source\Parameters\GlobalParameters\GPSAntennaParameters.cs" />
+    <Compile Include="Source\Parameters\GlobalParameters\HMIParameters.cs" />
+    <Compile Include="Source\Parameters\GlobalParameters\ExternalInterfaceParameters.cs" />
+    <Compile Include="Source\Parameters\GlobalParameters\PropulsionLineControlParameters.cs" />
+    <Compile Include="Source\Parameters\GlobalParameters\VoyageDataRecorderInterfaceParameters.cs" />
+    <Compile Include="Source\Parameters\OperatingPositionParameters\AnalogOutputParameters.cs" />
+    <Compile Include="Source\Parameters\OperatingPositionParameters\EngineeringStationParameters.cs" />
+    <Compile Include="Source\Parameters\OperatingPositionParameters\StandardControlSetParameters.cs" />
+    <Compile Include="Source\Parameters\PairParameterValue.cs" />
+    <Compile Include="Source\Parameters\Parameter.cs" />
+    <Compile Include="Source\Parameters\ParameterChecking\ParameterEnabler.cs" />
+    <Compile Include="Source\Parameters\ParameterChecking\ParameterValidationMethods.cs" />
+    <Compile Include="Source\Parameters\ParameterChecking\ParameterValidator.cs" />
+    <Compile Include="Source\Parameters\ParameterFactory.cs" />
+    <Compile Include="Source\Parameters\Interfaces\IParameterValue.cs" />
+    <Compile Include="Source\Parameters\PlacedParameter.cs" />
+    <Compile Include="Source\Parameters\Property.cs" />
+    <Compile Include="Source\Parameters\PropulsionLineParameters\ElectricMachineInterfaceParameters\ElectricMachineInterfaceParameters.cs" />
+    <Compile Include="Source\Parameters\PropulsionLineParameters\HybridPropulsionParameters\HybridPropulsionParameters.cs" />
+    <Compile Include="Source\Parameters\PropulsionLineParameters\HybridPropulsionParameters\PowerCurve.cs" />
+    <Compile Include="Source\Parameters\PropulsionLineParameters\HybridPropulsionParameters\PowerCurvePoint.cs" />
+    <Compile Include="Source\Parameters\PropulsionLineParameters\StaticCavitationProtectionParameters.cs" />
+    <Compile Include="Source\Parameters\PropulsionLineParameters\RelayParameters.cs" />
+    <Compile Include="Source\Parameters\PropulsionLineParameters\JetLocationParameters.cs" />
+    <Compile Include="Source\Parameters\GlobalParameters\PhysicalPropertiesParameters.cs" />
+    <Compile Include="Source\Parameters\GlobalParameters\SecurityParameters.cs" />
+    <Compile Include="Source\Parameters\GlobalParameters\StandardControlParameters.cs" />
+    <Compile Include="Source\Parameters\GlobalParameters\ThreeAxisControlParameters.cs" />
+    <Compile Include="Source\Parameters\GlobalParameters\VesselAxisControlGainsParameters.cs" />
+    <Compile Include="Source\Parameters\GlobalParameters\VesselAxisTimeIntervalParameters.cs" />
+    <Compile Include="Source\Parameters\GlobalParameters\VesselParameters.cs" />
+    <Compile Include="Source\Parameters\OperatingPositionParameters\OperatingPositionParameters.cs" />
+    <Compile Include="Source\Parameters\OperatingPositionParameters\SounderParameters.cs" />
+    <Compile Include="Source\Parameters\PropulsionLineParameters\BackupControlParameters\BackupControlParameters.cs" />
+    <Compile Include="Source\Parameters\PropulsionLineParameters\EmergencyDisengageParameters.cs" />
+    <Compile Include="Source\Parameters\PropulsionLineParameters\EngineInterfaceParameters\CurrentThrottleParameters.cs" />
+    <Compile Include="Source\Parameters\PropulsionLineParameters\EngineInterfaceParameters\EngineInterfaceParameters.cs" />
+    <Compile Include="Source\Parameters\PropulsionLineParameters\EngineInterfaceParameters\FrequencyThrottleParameters.cs" />
+    <Compile Include="Source\Parameters\PropulsionLineParameters\EngineInterfaceParameters\PWMThrottleParameters.cs" />
+    <Compile Include="Source\Parameters\PropulsionLineParameters\EngineInterfaceParameters\ThrottleParameters.cs" />
+    <Compile Include="Source\Parameters\PropulsionLineParameters\EngineInterfaceParameters\VoltageThrottleParameters.cs" />
+    <Compile Include="Source\Parameters\PropulsionLineParameters\GearboxInterfaceParameters\GearboxInterfaceParameters.cs" />
+    <Compile Include="Source\Parameters\PropulsionLineParameters\JetInterfaceParameters\JetAxisCurrentControlParameters.cs" />
+    <Compile Include="Source\Parameters\PropulsionLineParameters\JetInterfaceParameters\JetAxisPositionControlParameters.cs" />
+    <Compile Include="Source\Parameters\PropulsionLineParameters\JetInterfaceParameters\JetInterfaceParameters.cs" />
+    <Compile Include="Source\Parameters\PropulsionLineParameters\JetInterfaceParameters\VectoredControlParameters.cs" />
+    <Compile Include="Source\Parameters\PropulsionLineParameters\PropulsionLineParameters.cs" />
+    <Compile Include="Source\HelperClasses\SystemParameterPairs.cs" />
+    <Compile Include="Source\Parameters\PropulsionLineParameters\PropulsionLineStateDetectionParameters.cs" />
+    <Compile Include="Source\Parameters\SetterCategory.cs" />
+    <Compile Include="Source\Parameters\SetterProperty.cs" />
+    <Compile Include="Source\Parameters\SystemParameters.cs" />
+    <Compile Include="Source\Parameters\TextParameterValue.cs" />
+    <Compile Include="Source\Physical\Buses\AbstractClasses\Bus.cs" />
+    <Compile Include="Source\Physical\Buses\Designed\BackupBus.cs" />
+    <Compile Include="Source\Physical\Buses\Designed\Cable.cs" />
+    <Compile Include="Source\Physical\Buses\Designed\CrossBus.cs" />
+    <Compile Include="Source\Physical\Buses\Designed\Segments\CrossSegment.cs" />
+    <Compile Include="Source\Physical\Buses\Designed\ExtensionBus.cs" />
+    <Compile Include="Source\Physical\Buses\Designed\PropulsionLineBus.cs" />
+    <Compile Include="Source\Physical\Buses\Designed\RingBus.cs" />
+    <Compile Include="Source\Physical\Buses\Designed\Segments\PropulsionSegment.cs" />
+    <Compile Include="Source\Physical\Buses\Discovered\DiscoveredBackupBus.cs" />
+    <Compile Include="Source\Physical\Buses\AbstractClasses\DiscoveredBus.cs" />
+    <Compile Include="Source\Physical\Buses\Discovered\DiscoveredCrossBus.cs" />
+    <Compile Include="Source\Physical\Buses\Discovered\Segments\DiscoveredCrossSegment.cs" />
+    <Compile Include="Source\Physical\Buses\Discovered\DiscoveredExtensionBus.cs" />
+    <Compile Include="Source\Physical\Buses\Discovered\DiscoveredPropulsionLineBus.cs" />
+    <Compile Include="Source\Physical\Buses\Discovered\Segments\DiscoveredPropulsionSegment.cs" />
+    <Compile Include="Source\Physical\Buses\Discovered\DiscoveredRingBus.cs" />
+    <Compile Include="Source\Physical\Buses\Enums\BusType.cs" />
+    <Compile Include="Source\Physical\DesignedSystem.cs" />
+    <Compile Include="Source\Physical\DiscoveredSystem.cs" />
+    <Compile Include="Source\Physical\Enums\PackageVersionStatus.cs" />
+    <Compile Include="Source\Physical\Nodes\AbstractClasses\DiscoveredNode.cs" />
+    <Compile Include="Source\Physical\Nodes\AbstractClasses\DualNetworkNode.cs" />
+    <Compile Include="Source\Physical\Nodes\AbstractClasses\PGProcessor.cs" />
+    <Compile Include="Source\Physical\Nodes\AbstractClasses\SingleNetworkNode.cs" />
+    <Compile Include="Source\Physical\Nodes\BTCUControlNode.cs" />
+    <Compile Include="Source\Physical\Nodes\CCUControlNode.cs" />
+    <Compile Include="Source\Physical\Nodes\DPIUExternalInterfaceNode.cs" />
+    <Compile Include="Source\Physical\Nodes\FFCUConsoleNode.cs" />
+    <Compile Include="Source\Physical\Nodes\HelperClasses\NodeHelpers.cs" />
+    <Compile Include="Source\Physical\Nodes\HelperClasses\SystemContextToPropulsionLineLocationConverter.cs" />
+    <Compile Include="Source\Physical\Nodes\HelperClasses\ThreeAxisNodeInputs.cs" />
+    <Compile Include="Source\Physical\Nodes\AbstractClasses\xJUConsoleNode.cs" />
+    <Compile Include="Source\Physical\Nodes\ACUBusGuardianNode.cs" />
+    <Compile Include="Source\Physical\Nodes\ACUControlNode.cs" />
+    <Compile Include="Source\Physical\Nodes\BIUConsoleNode.cs" />
+    <Compile Include="Source\Physical\Nodes\AbstractClasses\CIUConsoleNode.cs" />
+    <Compile Include="Source\Physical\Nodes\DiscoveredNodeSummary.cs" />
+    <Compile Include="Source\Physical\Nodes\DLUConsoleNode.cs" />
+    <Compile Include="Source\Physical\Nodes\HelperClasses\AngularVesselControllerDetails.cs" />
+    <Compile Include="Source\Physical\Nodes\HelperClasses\ButtonPressedArgs.cs" />
+    <Compile Include="Source\Physical\Nodes\HelperClasses\LinearVesselContorllerDetails.cs" />
+    <Compile Include="Source\Physical\Nodes\HelperClasses\NetworkInterface.cs" />
+    <Compile Include="Source\Physical\Nodes\AbstractClasses\HIUConsoleNode.cs" />
+    <Compile Include="Source\Physical\Nodes\HelperClasses\NodeLookup.cs" />
+    <Compile Include="Source\Physical\Nodes\HelperClasses\NodeSourcesUpdatedArgs.cs" />
+    <Compile Include="Source\Physical\Nodes\HJUConsoleNode.cs" />
+    <Compile Include="Source\Physical\Nodes\HRIURemoteInterfaceNode.cs" />
+    <Compile Include="Source\Physical\Nodes\HRJUConsoleNode.cs" />
+    <Compile Include="Source\Physical\Nodes\HTUConsoleNode.cs" />
+    <Compile Include="Source\Physical\Nodes\HWUConsoleNode.cs" />
+    <Compile Include="Source\Physical\Nodes\JCUControlNode.cs" />
+    <Compile Include="Source\Physical\Nodes\LCULocalControlNode.cs" />
+    <Compile Include="Source\Physical\Nodes\MBUConsoleNode.cs" />
+    <Compile Include="Source\Physical\Nodes\MJUConsoleNode.cs" />
+    <Compile Include="Source\Physical\Nodes\NTUMonitorNode.cs" />
+    <Compile Include="Source\Physical\Nodes\PCUBackupControlNode.cs" />
+    <Compile Include="Source\Physical\Nodes\PCUPropulsionLineNode.cs" />
+    <Compile Include="Source\Physical\Nodes\PCXUInputOutputNode.cs" />
+    <Compile Include="Source\Physical\Nodes\SDUAPINode.cs" />
+    <Compile Include="Source\Physical\Nodes\SDUConsoleNode.cs" />
+    <Compile Include="Source\Physical\Nodes\SDUDisplayNode.cs" />
+    <Compile Include="Source\Physical\Nodes\SJUConsoleNode.cs" />
+    <Compile Include="Source\Physical\Nodes\SMJUConsoleNode.cs" />
+    <Compile Include="Source\Physical\Nodes\UnknownNode.cs" />
+    <Compile Include="Source\Physical\Nodes\VCUControlNode.cs" />
+    <Compile Include="Source\Physical\Nodes\VCUGateKeeperNode.cs" />
+    <Compile Include="Source\Physical\Nodes\VDRIUBusGuardianNode.cs" />
+    <Compile Include="Source\Physical\Nodes\VDRIUExternalInterfaceNode.cs" />
+    <Compile Include="Source\Physical\Nodes\ESIUBusGuardianNode.cs" />
+    <Compile Include="Source\Physical\Nodes\XCIUBusGuardianNode.cs" />
+    <Compile Include="Source\Physical\Nodes\ESIUControlInterfaceNode.cs" />
+    <Compile Include="Source\Physical\Nodes\XCIUControlInterfaceNode.cs" />
+    <Compile Include="Source\Physical\Nodes\XIUBusGuardianNode.cs" />
+    <Compile Include="Source\Physical\Nodes\XIUExternalInterfaceNode.cs" />
+    <Compile Include="Source\Physical\Units\AbstractClasses\CIU.cs" />
+    <Compile Include="Source\Physical\Units\AbstractClasses\DiscoveredUnit.cs" />
+    <Compile Include="Source\Physical\Units\AbstractClasses\HIU.cs" />
+    <Compile Include="Source\Physical\Units\AbstractClasses\ThreeAxisUnit.cs" />
+    <Compile Include="Source\Physical\Units\AbstractClasses\Unit.cs" />
+    <Compile Include="Source\Physical\Units\Designed\ACU.cs" />
+    <Compile Include="Source\Physical\Units\Designed\BIU.cs" />
+    <Compile Include="Source\Physical\Units\Designed\BTCU.cs" />
+    <Compile Include="Source\Physical\Units\Designed\CCU.cs" />
+    <Compile Include="Source\Physical\Units\Designed\DLU.cs" />
+    <Compile Include="Source\Physical\Units\Designed\DMIU.cs" />
+    <Compile Include="Source\Physical\Units\Designed\DPIU.cs" />
+    <Compile Include="Source\Physical\Units\Designed\FFCU.cs" />
+    <Compile Include="Source\Physical\Units\Designed\HJU.cs" />
+    <Compile Include="Source\Physical\Units\Designed\HRIU.cs" />
+    <Compile Include="Source\Physical\Units\Designed\HRJU.cs" />
+    <Compile Include="Source\Physical\Units\Designed\HTU.cs" />
+    <Compile Include="Source\Physical\Units\Designed\HWU.cs" />
+    <Compile Include="Source\Physical\Units\Designed\JCU.cs" />
+    <Compile Include="Source\Physical\Units\Designed\LCU.cs" />
+    <Compile Include="Source\Physical\Units\Designed\MBU.cs" />
+    <Compile Include="Source\Physical\Units\Designed\MJU.cs" />
+    <Compile Include="Source\Physical\Units\Designed\NTU.cs" />
+    <Compile Include="Source\Physical\Units\Designed\PCU.cs" />
+    <Compile Include="Source\Physical\Units\Designed\PCXU.cs" />
+    <Compile Include="Source\Physical\Units\Designed\SDU.cs" />
+    <Compile Include="Source\Physical\Units\Designed\SJU.cs" />
+    <Compile Include="Source\Physical\Units\Designed\SMJU.cs" />
+    <Compile Include="Source\Physical\Units\Designed\UnitTemplate.cs" />
+    <Compile Include="Source\Physical\Units\Designed\VCU.cs" />
+    <Compile Include="Source\Physical\Units\Designed\VDRIU.cs" />
+    <Compile Include="Source\Physical\Units\Designed\ESIU.cs" />
+    <Compile Include="Source\Physical\Units\Designed\XCIU.cs" />
+    <Compile Include="Source\Physical\Units\Designed\XIU.cs" />
+    <Compile Include="Source\Physical\Units\Discovered\CollectionOfDiscoveredUnit.cs" />
+    <Compile Include="Source\Physical\Buses\HelperClasses\DiscoveredBusEventArgs.cs" />
+    <Compile Include="Source\Physical\Units\Discovered\DiscoveredACU.cs" />
+    <Compile Include="Source\Physical\Units\Discovered\DiscoveredBIU.cs" />
+    <Compile Include="Source\Physical\Units\Discovered\DiscoveredBTCU.cs" />
+    <Compile Include="Source\Physical\Units\Discovered\DiscoveredCCU.cs" />
+    <Compile Include="Source\Physical\Units\Discovered\DiscoveredCIU.cs" />
+    <Compile Include="Source\Physical\Units\Discovered\DiscoveredDPIU.cs" />
+    <Compile Include="Source\Physical\Units\Discovered\DiscoveredFFCU.cs" />
+    <Compile Include="Source\Physical\Units\Discovered\DiscoveredHRIU.cs" />
+    <Compile Include="Source\Physical\Units\Discovered\DiscoveredHRJU.cs" />
+    <Compile Include="Source\Physical\Units\Discovered\DiscoveredJCU.cs" />
+    <Compile Include="Source\Physical\Units\Discovered\DiscoveredLCU.cs" />
+    <Compile Include="Source\Physical\Units\Discovered\DiscoveredMBU.cs" />
+    <Compile Include="Source\Physical\Units\Discovered\DiscoveredMJU.cs" />
+    <Compile Include="Source\Physical\Units\Discovered\DiscoveredNTU.cs" />
+    <Compile Include="Source\Physical\Units\Discovered\DiscoveredPCU.cs" />
+    <Compile Include="Source\Physical\Units\Discovered\DiscoveredPCXU.cs" />
+    <Compile Include="Source\Physical\Units\Discovered\DiscoveredSDU.cs" />
+    <Compile Include="Source\Physical\Units\Discovered\DiscoveredSJU.cs" />
+    <Compile Include="Source\Physical\Units\Discovered\DiscoveredSMJU.cs" />
+    <Compile Include="Source\Physical\Units\Discovered\DiscoveredUnknownUnit.cs" />
+    <Compile Include="Source\Physical\Units\Discovered\DiscoveredVCU.cs" />
+    <Compile Include="Source\Physical\Units\Discovered\DiscoveredVDRIU.cs" />
+    <Compile Include="Source\Physical\Units\Discovered\DiscoveredESIU.cs" />
+    <Compile Include="Source\Physical\Units\Discovered\DiscoveredXCIU.cs" />
+    <Compile Include="Source\Physical\Units\Discovered\DiscoveredXIU.cs" />
+    <Compile Include="Source\Physical\Units\Discovered\DiscoveredxJU.cs" />
+    <Compile Include="Source\Physical\Units\Enums\ACUNodeNumber.cs" />
+    <Compile Include="Source\Physical\Units\Enums\BIUNodeNumber.cs" />
+    <Compile Include="Source\Physical\Units\Enums\BTCUNodeNumber.cs" />
+    <Compile Include="Source\Physical\Units\Enums\CCUNodeNumber.cs" />
+    <Compile Include="Source\Physical\Units\Enums\CIUNodeNumber.cs" />
+    <Compile Include="Source\Physical\Units\Enums\DPIUNodeNumber.cs" />
+    <Compile Include="Source\Physical\Units\Enums\FFCUNodeNumber.cs" />
+    <Compile Include="Source\Physical\Units\Enums\HRIUNodeNumber.cs" />
+    <Compile Include="Source\Physical\Units\Enums\JCUNodeNumber.cs" />
+    <Compile Include="Source\Physical\Units\Enums\LCUNodeNumber.cs" />
+    <Compile Include="Source\Physical\Units\Enums\MBUNodeNumber.cs" />
+    <Compile Include="Source\Physical\Units\Enums\NTUNodeNumber.cs" />
+    <Compile Include="Source\Physical\Units\Enums\PCUNodeNumber.cs" />
+    <Compile Include="Source\Physical\Units\Enums\PCXUNodeNumber.cs" />
+    <Compile Include="Source\Physical\Units\Enums\SDUNodeNumber.cs" />
+    <Compile Include="Source\Physical\Units\Enums\VCUNodeNumber.cs" />
+    <Compile Include="Source\Physical\Units\Enums\VDRIUNodeNumber.cs" />
+    <Compile Include="Source\Physical\Units\Enums\ESIUNodeNumber.cs" />
+    <Compile Include="Source\Physical\Units\Enums\XCIUNodeNumber.cs" />
+    <Compile Include="Source\Physical\Units\Enums\XIUNodeNumber.cs" />
+    <Compile Include="Source\Physical\Units\Enums\xJUNodeNumber.cs" />
+    <Compile Include="Source\Physical\Units\HelperClasses\ActiveDiscoveredVesselControlProviderItems.cs" />
+    <Compile Include="Source\Physical\Units\HelperClasses\DiscoveredUnitEventArgs.cs" />
+    <Compile Include="Source\Physical\Units\HelperClasses\UnitMappings.cs" />
+    <Compile Include="Source\PropulsionLineMap.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Platform\CorvusESSTypes\HamJet.Types.CorvusESS.v1.csproj">
+      <Name>HamJet.Types.CorvusESS.v1</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\HJDataUtilities\HamJet.Data.Utilities.v2.csproj">
+      <Name>HamJet.Data.Utilities.v2</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\HJAppDiagnostics\HamJet.Diagnostics.App\HamJet.Diagnostics.App.v1.csproj">
+      <Name>HamJet.Diagnostics.App.v1</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\HJSupportModelBase\HamJet.Models.Support.Base\HamJet.Models.Support.Base.v1.csproj">
+      <Name>HamJet.Models.Support.Base.v1</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\HJSupportModels\HamJet.Models.Support\HamJet.Models.Support.v3.csproj">
+      <Name>HamJet.Models.Support.v3</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\HJTypes\HamJet.Types.HJ.v1.csproj">
+      <Name>HamJet.Types.HJ.v1</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\AVX3Types\HamJet.Types.AVX3.v2.csproj">
+      <Name>HamJet.Types.AVX3.v2</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\HJCANFramework\HamJet.CANComms\HamJet.CANComms.v1.csproj">
+      <Name>HamJet.CANComms.v1</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\HJCANFramework\HamJet.CANProtocol\HamJet.CANProtocol.v1.csproj">
+      <Name>HamJet.CANProtocol.v1</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\HJSystemDiagnostics\HamJet.Diagnostics.System.v1.csproj">
+      <Name>HamJet.Diagnostics.System.v1</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\ISO11783Types\HamJet.Types.ISO11783.v1.csproj">
+      <Name>HamJet.Types.ISO11783.v1</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\NMEA0183Types\HamJet.Types.NMEA0183.v1.csproj">
+      <Name>HamJet.Types.NMEA0183.v1</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\DanfossECSTypes\HamJet.Types.DanfossECS.v1.csproj">
+      <Name>HamJet.Types.DanfossECS.v1</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\XCTypes\HamJet.Types.XC.v1.csproj">
+      <Name>HamJet.Types.XC.v1</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Platform\BaseProtocol\HamJet.Protocol.Base.v1.csproj">
+      <Name>HamJet.Protocol.Base.v1</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\..\Platform\AVX3DiagnosticsDefinition\ACUBusGuardianDiagnostics.xml">
+      <Link>Source\DataItems\Diagnostics\ACUBusGuardianDiagnostics.xml</Link>
+    </Content>
+    <Content Include="..\..\Platform\AVX3DiagnosticsDefinition\ACUControlDiagnostics.xml">
+      <Link>Source\DataItems\Diagnostics\ACUControlDiagnostics.xml</Link>
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="..\..\Platform\AVX3DiagnosticsDefinition\BTCUControlDiagnostics.xml">
+      <Link>Source\DataItems\Diagnostics\BTCUControlDiagnostics.xml</Link>
+    </Content>
+    <Content Include="..\..\Platform\AVX3DiagnosticsDefinition\BIUConsoleDiagnostics.xml">
+      <Link>Source\DataItems\Diagnostics\BIUConsoleDiagnostics.xml</Link>
+    </Content>
+    <Content Include="..\..\Platform\AVX3DiagnosticsDefinition\CIUConsoleDiagnostics.xml">
+      <Link>Source\DataItems\Diagnostics\CIUConsoleDiagnostics.xml</Link>
+    </Content>
+    <Content Include="..\..\Platform\AVX3DiagnosticsDefinition\CommonDiagnostics.xml">
+      <Link>Source\DataItems\Diagnostics\CommonDiagnostics.xml</Link>
+    </Content>
+    <Content Include="..\..\Platform\AVX3DiagnosticsDefinition\GPIUmainDiagnostics.xml">
+      <Link>Source\DataItems\Diagnostics\GPIUmainDiagnostics.xml</Link>
+    </Content>
+    <Content Include="..\..\Platform\AVX3DiagnosticsDefinition\JCUControlDiagnostics.xml">
+      <Link>Source\DataItems\Diagnostics\JCUControlDiagnostics.xml</Link>
+    </Content>
+    <Content Include="..\..\Platform\AVX3DiagnosticsDefinition\MBUConsoleDiagnostics.xml">
+      <Link>Source\DataItems\Diagnostics\MBUConsoleDiagnostics.xml</Link>
+    </Content>
+    <Content Include="..\..\Platform\AVX3DiagnosticsDefinition\NTUMonitorDiagnostics.xml">
+      <Link>Source\DataItems\Diagnostics\NTUMonitorDiagnostics.xml</Link>
+    </Content>
+    <Content Include="..\..\Platform\AVX3DiagnosticsDefinition\PCUBackupControlDiagnostics.xml">
+      <Link>Source\DataItems\Diagnostics\PCUBackupControlDiagnostics.xml</Link>
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="..\..\Platform\AVX3DiagnosticsDefinition\PCUPropulsionLineDiagnostics.xml">
+      <Link>Source\DataItems\Diagnostics\PCUPropulsionLineDiagnostics.xml</Link>
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="..\..\Platform\AVX3DiagnosticsDefinition\PCXUInputOutputDiagnostics.xml">
+      <Link>Source\DataItems\Diagnostics\PCXUInputOutputDiagnostics.xml</Link>
+    </Content>
+    <Content Include="..\..\Platform\AVX3DiagnosticsDefinition\SDUAPIDiagnostics.xml">
+      <Link>Source\DataItems\Diagnostics\SDUAPIDiagnostics.xml</Link>
+    </Content>
+    <Content Include="..\..\Platform\AVX3DiagnosticsDefinition\SDUConsoleDiagnostics.xml">
+      <Link>Source\DataItems\Diagnostics\SDUConsoleDiagnostics.xml</Link>
+    </Content>
+    <Content Include="..\..\Platform\AVX3DiagnosticsDefinition\SDUDisplayDiagnostics.xml">
+      <Link>Source\DataItems\Diagnostics\SDUDisplayDiagnostics.xml</Link>
+    </Content>
+    <Content Include="..\..\Platform\AVX3DiagnosticsDefinition\SourceDiagnostics.xml">
+      <Link>Source\DataItems\Diagnostics\SourceDiagnostics.xml</Link>
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="..\..\Platform\AVX3DiagnosticsDefinition\VCUControlDiagnostics.xml">
+      <Link>Source\DataItems\Diagnostics\VCUControlDiagnostics.xml</Link>
+    </Content>
+    <Content Include="..\..\Platform\AVX3DiagnosticsDefinition\VCUGateKeeperDiagnostics.xml">
+      <Link>Source\DataItems\Diagnostics\VCUGateKeeperDiagnostics.xml</Link>
+    </Content>
+    <Content Include="..\..\Platform\AVX3DiagnosticsDefinition\XIUBusGuardianDiagnostics.xml">
+      <Link>Source\DataItems\Diagnostics\XIUBusGuardianDiagnostics.xml</Link>
+    </Content>
+    <Content Include="..\..\Platform\AVX3DiagnosticsDefinition\XIUExternalInterfaceDiagnostics.xml">
+      <Link>Source\DataItems\Diagnostics\XIUExternalInterfaceDiagnostics.xml</Link>
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="..\AVX3DiagnosticsDefinition\ACUacDiagnostics.xml">
+      <Link>Source\DataItems\Diagnostics\ACUacDiagnostics.xml</Link>
+    </Content>
+    <Content Include="..\AVX3DiagnosticsDefinition\ACUmainDiagnostics.xml">
+      <Link>Source\DataItems\Diagnostics\ACUmainDiagnostics.xml</Link>
+    </Content>
+    <Content Include="..\AVX3DiagnosticsDefinition\DPIUExternalInterfaceDiagnostics.xml">
+      <Link>Source\DataItems\Diagnostics\DPIUExternalInterfaceDiagnostics.xml</Link>
+    </Content>
+    <Content Include="..\AVX3DiagnosticsDefinition\EIUethDiagnostics.xml">
+      <Link>Source\DataItems\Diagnostics\EIUethDiagnostics.xml</Link>
+    </Content>
+    <Content Include="..\AVX3DiagnosticsDefinition\EIUmainDiagnostics.xml">
+      <Link>Source\DataItems\Diagnostics\EIUmainDiagnostics.xml</Link>
+    </Content>
+    <Content Include="..\AVX3DiagnosticsDefinition\ESIUBusGuardianDiagnostics.xml">
+      <Link>Source\DataItems\Diagnostics\ESIUBusGuardianDiagnostics.xml</Link>
+    </Content>
+    <Content Include="..\AVX3DiagnosticsDefinition\ESIUControlInterfaceDiagnostics.xml">
+      <Link>Source\DataItems\Diagnostics\ESIUControlInterfaceDiagnostics.xml</Link>
+    </Content>
+    <Content Include="..\AVX3DiagnosticsDefinition\FFCUConsoleDiagnostics.xml">
+      <Link>Source\DataItems\Diagnostics\FFCUConsoleDiagnostics.xml</Link>
+    </Content>
+    <Content Include="..\AVX3DiagnosticsDefinition\CCUControlDiagnostics.xml">
+      <Link>Source\DataItems\Diagnostics\CCUControlDiagnostics.xml</Link>
+    </Content>
+    <Content Include="..\AVX3DiagnosticsDefinition\HRIURemoteInterfaceDiagnostics.xml">
+      <Link>Source\DataItems\Diagnostics\HRIURemoteInterfaceDiagnostics.xml</Link>
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="..\AVX3DiagnosticsDefinition\HRJUConsoleDiagnostics.xml">
+      <Link>Source\DataItems\Diagnostics\HRJUConsoleDiagnostics.xml</Link>
+    </Content>
+    <Content Include="..\AVX3DiagnosticsDefinition\LCULocalControlDiagnostics.xml">
+      <Link>Source\DataItems\Diagnostics\LCULocalControlDiagnostics.xml</Link>
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="..\AVX3DiagnosticsDefinition\VDRIUBusGuardianDiagnostics.xml">
+      <Link>Source\DataItems\Diagnostics\VDRIUBusGuardianDiagnostics.xml</Link>
+    </Content>
+    <Content Include="..\AVX3DiagnosticsDefinition\VDRIUExternalInterfaceDiagnostics.xml">
+      <Link>Source\DataItems\Diagnostics\VDRIUExternalInterfaceDiagnostics.xml</Link>
+    </Content>
+    <Content Include="..\AVX3DiagnosticsDefinition\xJUConsoleDiagnostics.xml">
+      <Link>Source\DataItems\Diagnostics\xJUConsoleDiagnostics.xml</Link>
+    </Content>
+    <Content Include="HamJet.Models.SystemModels.AVX3.mk" />
+    <Content Include="Version-HamJet.Models.SystemModels.AVX3.xml" />
+  </ItemGroup>
+
+  <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
+    <Exec Command="HJBash -c make -C $(ProjectDir) -s -f HamJet.Models.SystemModels.AVX3.mk all" />
+  </Target>
+
+</Project>

@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<diagnostics name="ACUac" description="Diagnostic definitions for node apps running on ACUac hardware">
+
+    <collection name="Power">
+        <item code="Power Input 48V" kind="level" type="HJTypes::Voltage" doBackgroundRetrieval="true" priority="1">
+            <location>AVX3::ACUacPowerMonitor::Power48VCDiagnostic()</location>
+        </item>
+        <item code="Power Internal 5V" kind="level" type="HJTypes::Voltage" doBackgroundRetrieval="true" priority="1">
+            <location>AVX3::ACUacPowerMonitor::Power5VCDiagnostic()</location>
+        </item>
+        <item code="Power Internal 3V3" kind="level" type="HJTypes::Voltage" doBackgroundRetrieval="true" priority="1">
+            <location>AVX3::ACUacPowerMonitor::Power3V3Diagnostic()</location>
+        </item>
+    </collection>
+
+    <collection name="External Power">
+        <item code="Power External CAN 12V" kind="level" type="HJTypes::Voltage" doBackgroundRetrieval="true" priority="1">
+            <location>AVX3::ACUacPowerMonitor::PowerExternalCAN12VDiagnostic()</location>
+        </item>
+        <item code="Power External CAN 12VI" kind="level" type="HJTypes::Current" doBackgroundRetrieval="true" priority="1">
+            <location>AVX3::ACUacPowerMonitor::PowerExternalCAN12VIDiagnostic()</location>
+        </item>
+        <item code="Power External CAN 5V" kind="level" type="HJTypes::Voltage" doBackgroundRetrieval="true" priority="1">
+            <location>AVX3::ACUacPowerMonitor::PowerExternalCAN5VDiagnostic()</location>
+        </item>
+        <item code="Power External Serial 12V" kind="level" type="HJTypes::Voltage" doBackgroundRetrieval="true" priority="1">
+            <location>AVX3::ACUacPowerMonitor::PowerExternalSerial12VDiagnostic()</location>
+        </item>
+        <item code="Power External Serial 12VI" kind="level" type="HJTypes::Current" doBackgroundRetrieval="true" priority="1">
+            <location>AVX3::ACUacPowerMonitor::PowerExternalSerial12VIDiagnostic()</location>
+        </item>
+        <item code="Power External Serial 5V" kind="level" type="HJTypes::Voltage" doBackgroundRetrieval="true" priority="1">
+            <location>AVX3::ACUacPowerMonitor::PowerExternalSerial5VDiagnostic()</location>
+        </item>
+    </collection>
+
+    <collection name="Comms">
+        <collection name="Main A Micro Link CAN">
+            <content template="Link CAN">
+                <locationPrefix>HamJet::Drivers::HAL::CANPortDiagnostics(HamJet::Drivers::HWMap::CANPort::MainAMicroLink).</locationPrefix>
+            </content>
+        </collection>
+        <collection name="Main B Micro Link CAN">
+            <content template="Link CAN">
+                <locationPrefix>HamJet::Drivers::HAL::CANPortDiagnostics(HamJet::Drivers::HWMap::CANPort::MainBMicroLink).</locationPrefix>
+            </content>
+        </collection>
+
+        <collection name="Main A Micro Link NIL">
+            <content template="NIL">
+                <locationPrefix>HamJet::Drivers::HAL::NILPortDiagnostics(HamJet::Drivers::HWMap::NILPort::MainAMicroLink).</locationPrefix>
+            </content>
+        </collection>
+        <collection name="Main B Micro Link NIL">
+            <content template="NIL">
+                <locationPrefix>HamJet::Drivers::HAL::NILPortDiagnostics(HamJet::Drivers::HWMap::NILPort::MainBMicroLink).</locationPrefix>
+            </content>
+        </collection>
+
+        <collection name="Main A Micro Link USART">
+            <content template="USART">
+                <locationPrefix>HamJet::Drivers::HAL::USARTPortDiagnostics(HamJet::Drivers::HWMap::USARTPort::MainAMicroLink).</locationPrefix>
+            </content>
+        </collection>
+        <collection name="Main B Micro Link USART">
+            <content template="USART">
+                <locationPrefix>HamJet::Drivers::HAL::USARTPortDiagnostics(HamJet::Drivers::HWMap::USARTPort::MainBMicroLink).</locationPrefix>
+            </content>
+        </collection>
+        <collection name="External Serial 1 USART">
+            <content template="USART">
+                <locationPrefix>HamJet::Drivers::HAL::USARTPortDiagnostics(HamJet::Drivers::HWMap::USARTPort::SER_1).</locationPrefix>
+            </content>
+        </collection>
+        <collection name="External Serial 2 USART">
+            <content template="USART">
+                <locationPrefix>HamJet::Drivers::HAL::USARTPortDiagnostics(HamJet::Drivers::HWMap::USARTPort::SER_2).</locationPrefix>
+            </content>
+        </collection>
+    </collection>
+
+    <collection name="ADC Port">
+        <content template="ADC Port" codePrefix="ADC1" labelPrefix="ADC1 ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCPortDiagnostics(HamJet::Drivers::HWMap::ADCPort::ADC1).</locationPrefix>
+        </content>
+        <content template="ADC Port" codePrefix="ADC2" labelPrefix="ADC2 ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCPortDiagnostics(HamJet::Drivers::HWMap::ADCPort::ADC2).</locationPrefix>
+        </content>
+        <content template="ADC Port" codePrefix="MON_SER" labelPrefix="MON_SER ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCPortDiagnostics(HamJet::Drivers::HWMap::ADCPort::MON_SER).</locationPrefix>
+        </content>
+        <content template="ADC Port" codePrefix="MON_NMEA2K" labelPrefix="MON_NMEA2K ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCPortDiagnostics(HamJet::Drivers::HWMap::ADCPort::MON_NMEA2K).</locationPrefix>
+        </content>
+    </collection>
+
+    <collection name="ADC Channel">
+        <content template="ADC Channel" codePrefix="ADC1_VTS" labelPrefix="1_VTS ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCChannelDiagnostics(HamJet::Drivers::HWMap::ADCChannel::ADC1_VTS).</locationPrefix>
+        </content>
+        <content template="ADC Channel" codePrefix="ADC1_VREFINT" labelPrefix="1_VREFINT ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCChannelDiagnostics(HamJet::Drivers::HWMap::ADCChannel::ADC1_VREFINT).</locationPrefix>
+        </content>
+        <content template="ADC Channel" codePrefix="ADCMON_48V_C" labelPrefix="MON_48V_C ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCChannelDiagnostics(HamJet::Drivers::HWMap::ADCChannel::ADCMON_48V_C).</locationPrefix>
+        </content>
+        <content template="ADC Channel" codePrefix="ADCMON_5V_C" labelPrefix="MON_5V_C ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCChannelDiagnostics(HamJet::Drivers::HWMap::ADCChannel::ADCMON_5V_C).</locationPrefix>
+        </content>
+        <content template="ADC Channel" codePrefix="ADCMON_NMEA2K_VBUS_12V_N2" labelPrefix="MON_NMEA2K_VBUS_12V_N2  ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCChannelDiagnostics(HamJet::Drivers::HWMap::ADCChannel::ADCMON_NMEA2K_VBUS_12V_N2  ).</locationPrefix>
+        </content>
+        <content template="ADC Channel" codePrefix="ADCMON_NMEA2K_VSENSE_12V_N2" labelPrefix="MON_NMEA2K_VSENSE_12V_N2  ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCChannelDiagnostics(HamJet::Drivers::HWMap::ADCChannel::ADCMON_NMEA2K_VSENSE_12V_N2  ).</locationPrefix>
+        </content>
+        <content template="ADC Channel" codePrefix="ADCMON_NMEA2K_VBUS_12V_N" labelPrefix="MON_NMEA2K_VBUS_12V_N  ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCChannelDiagnostics(HamJet::Drivers::HWMap::ADCChannel::ADCMON_NMEA2K_VBUS_12V_N  ).</locationPrefix>
+        </content>
+        <content template="ADC Channel" codePrefix="ADCMON_NMEA2K_VBUS_5V_N" labelPrefix="MON_NMEA2K_VBUS_5V_N  ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCChannelDiagnostics(HamJet::Drivers::HWMap::ADCChannel::ADCMON_NMEA2K_VBUS_5V_N  ).</locationPrefix>
+        </content>
+        <content template="ADC Channel" codePrefix="ADCMON_NMEA2K_TEMP" labelPrefix="MON_NMEA2K_TEMP  ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCChannelDiagnostics(HamJet::Drivers::HWMap::ADCChannel::ADCMON_NMEA2K_TEMP  ).</locationPrefix>
+        </content>
+        <content template="ADC Channel" codePrefix="ADCMON_SER_VBUS_12V_S2" labelPrefix="MON_SER_VBUS_12V_S2  ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCChannelDiagnostics(HamJet::Drivers::HWMap::ADCChannel::ADCMON_SER_VBUS_12V_S2  ).</locationPrefix>
+        </content>
+        <content template="ADC Channel" codePrefix="ADCMON_SER_VSENSE_12V_S2" labelPrefix="MON_SER_VSENSE_12V_S2  ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCChannelDiagnostics(HamJet::Drivers::HWMap::ADCChannel::ADCMON_SER_VSENSE_12V_S2  ).</locationPrefix>
+        </content>
+        <content template="ADC Channel" codePrefix="ADCMON_SER_VBUS_12V_S" labelPrefix="MON_SER_VBUS_12V_S  ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCChannelDiagnostics(HamJet::Drivers::HWMap::ADCChannel::ADCMON_SER_VBUS_12V_S  ).</locationPrefix>
+        </content>
+        <content template="ADC Channel" codePrefix="ADCMON_SER_VBUS_5V_S" labelPrefix="MON_SER_VBUS_5V_S  ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCChannelDiagnostics(HamJet::Drivers::HWMap::ADCChannel::ADCMON_SER_VBUS_5V_S  ).</locationPrefix>
+        </content>
+        <content template="ADC Channel" codePrefix="ADCMON_SER_TEMP" labelPrefix="MON_SER_TEMP  ">
+            <locationPrefix>HamJet::Drivers::HAL::ADCChannelDiagnostics(HamJet::Drivers::HWMap::ADCChannel::ADCMON_SER_TEMP  ).</locationPrefix>
+        </content>
+    </collection>
+
+</diagnostics>
