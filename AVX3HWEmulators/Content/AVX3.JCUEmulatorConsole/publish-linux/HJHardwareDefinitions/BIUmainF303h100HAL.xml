@@ -1,0 +1,178 @@
+<?xml version='1.0' encoding='utf-8'?>
+<HAL unit="BIU" micro="main">
+
+    <uPClock mode="ExternalOsc" clk="24000000" sysclk="72000000">
+        <clock name="hclk" freq="72000000"/>
+        <clock name="pclk1" freq="36000000"/>
+        <clock name="pclk2" freq="72000000"/>
+        <clock name="adc12clk" freq="72000000"/>
+        <clock name="adc34clk" freq="72000000"/>
+    </uPClock>
+
+    <uP internaladcvref="3.3">
+      <timer port="TIM2"/>
+    </uP>
+
+    <ADC port="ADC1" sampletime="8528" description="Sampling time: 72 MHz, 614 prescale: 614/72000000 = 0.000008528">
+        <channel name="BTN1" id="1" simdefault="65535" description="Active" />
+        <channel name="BTN2" id="2" simdefault="65535" description="RPM+" />
+        <channel name="BTN3" id="3" simdefault="65535" description="RPM-" />
+        <channel name="BTN4" id="4" simdefault="65535" description="Steering Left" />
+        <channel name="MON_48V" id="6" simdefault="46312"/>
+        <channel name="MON_5V" id="7" simdefault="49648"/>
+        <channel name="MON_5V_EXT" id="8" simdefault="49648"/>
+        <channel name="1_VTS" id="16" simdefault="28399"/><!-- ~25°C for STM32F3 -->
+        <channel name="1_VREFINT" id="18" simdefault="32768"/>
+    </ADC>
+    <ADC port="ADC2" sampletime="8528" description="Sampling time: 72 MHz, 614 prescale: 614/72000000 = 0.000008528">
+        <channel name="BTN5" id="1" simdefault="65535" description="Steering Right" />
+        <channel name="BTN6" id="2" simdefault="65535" description="Bucket Top" />
+        <channel name="BTN7" id="3" simdefault="65535" description="Bucket Bottom" />
+        <channel name="BTN8" id="4" simdefault="65535" description="Gearbox" />
+    </ADC>
+
+    <CAN name="Backup" port="CAN" bitrate="250000" sendorder="Chronological" queuedepth="24" description="Schematic name BBUS"/>
+
+    <GPIO port="GPIOA">
+        <channel name="BTN1" id="0" type="Analog" />
+        <channel name="BTN2" id="1" type="Analog" />
+        <channel name="BTN3" id="2" type="Analog" />
+        <channel name="BTN4" id="3" type="Analog" />
+        <channel name="BTN5" id="4" type="Analog" />
+        <channel name="BTN6" id="5" type="Analog" />
+        <channel name="BTN7" id="6" type="Analog" />
+        <channel name="BTN8" id="7" type="Analog" />
+        <channel scope="Private" name="MCO" id="8" type="Input" pull="Up"
+            description="Don't enable MCO by default, for testing only. When configured as MCO = Alternate; Pull-None; Push-Pull; High Speed"/>
+        <channel scope="Anonymous" id="9" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="10" type="Input" pull="Up"/>
+        <channel name="BBUS_RX" id="11" type="Alternate" alternateid="9" pull="None"/>
+        <channel name="BBUS_TX" id="12" type="Alternate" alternateid="9" mode="PushPull" speed="Low"/>
+        <channel scope="Private" name="JTAG_TMS" id="13" type="Alternate" alternateid="0" pull="Up" mode="PushPull" speed="High"/>
+        <channel scope="Private" name="JTAG_TCK" id="14" type="Alternate" alternateid="0" pull="Down"/>
+        <channel scope="Private" name="JTAG_TDI" id="15" type="Alternate" alternateid="0" pull="Up"/>
+    </GPIO>
+    <GPIO port="GPIOB">
+        <channel scope="Anonymous" id="0" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="1" type="Input" pull="Up"/>
+        <channel name="TERM_EN" id="2" type="Output" pull="Up" mode="PushPull" sense="Inverted" speed="Low"/>
+        <channel scope="Private" name="JTAG_TDO" id="3" type="Alternate" alternateid="0" pull="None" mode="PushPull" speed="High"/>
+        <channel scope="Private" name="JTAG_TRST" id="4" type="Alternate" alternateid="0" pull="Up" sense="Inverted"/>
+        <channel name="DBG_GPIO" id="5" type="Output" mode="PushPull" speed="Low" initial="Active"/>
+        <channel name="DBG_TX" id="6" type="Alternate" alternateid="7" mode="PushPull" speed="Low"/>
+        <channel name="DBG_RX" id="7" type="Alternate" alternateid="7" pull="Up"/>
+        <channel scope="Anonymous" id="8" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="9" type="Input" pull="Up"/>
+        <channel name="LED_SDI" id="10" type="Alternate" alternateid="7" mode="PushPull" speed="Low"/>
+        <channel name="LED_SDI_OUT" id="11" type="Alternate" alternateid="7" mode="PushPull"/>
+        <channel name="LED_SCK" id="12" type="Alternate" alternateid="7" mode="PushPull" speed="Low"/>
+        <channel name="LED_EN" id="13" type="Output" mode="PushPull" sense="Inverted" speed="Low"/>
+        <channel scope="Anonymous" id="14" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="15" type="Input" pull="Up"/>
+    </GPIO>
+    <GPIO port="GPIOC">
+        <channel name="MON_48V" id="0" type="Analog"/>
+        <channel name="MON_5V" id="1" type="Analog"/>
+        <channel name="MON_5V_EXT" id="2" type="Analog"/>
+        <channel scope="Anonymous" id="3" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="4" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="5" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="6" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="7" type="Input" pull="Up"/>
+        <channel name="MEM_HOLD" id="8" type="Output" mode="PushPull" sense="Inverted" speed="Low"/>
+        <channel name="MEM_WP" id="9" type="Output" mode="PushPull" sense="Inverted" initial="Active" speed="Low"/>
+        <channel name="MEM_SCK" id="10" type="Alternate" alternateid="6" mode="PushPull" speed="Medium"/>
+        <channel name="MEM_SDO" id="11" type="Alternate" alternateid="6" pull="Up"/>
+        <channel name="MEM_SDI" id="12" type="Alternate" alternateid="6" mode="PushPull" speed="Medium"/>
+        <channel name="BNOTA" id="13" type="Input"/>
+        <channel name="LED_GREEN" id="14" type="Output" mode="OpenDrain" speed="Low" sense="Inverted" />
+        <channel name="LED_RED" id="15" type="Output" mode="OpenDrain" speed="Low" initial="Active"/>
+    </GPIO>
+    <GPIO port="GPIOD">
+        <channel scope="Anonymous" id="0" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="1" type="Input" pull="Up"/>
+        <channel name="MEM_CS" id="2" type="Output" mode="PushPull" sense="Inverted" speed="Low"/>
+        <channel scope="Anonymous" id="3" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="4" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="5" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="6" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="7" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="8" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="9" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="10" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="11" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="12" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="13" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="14" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="15" type="Input" pull="Up"/>
+    </GPIO>
+    <GPIO port="GPIOF">
+        <channel scope="Private" name="OSC_IN" id="0" type="Input"/>
+        <channel scope="Anonymous" id="1" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="2" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="3" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="4" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="5" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="6" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="7" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="8" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="9" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="10" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="11" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="12" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="13" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="14" type="Input" pull="Up"/>
+        <channel scope="Anonymous" id="15" type="Input" pull="Up"/>
+    </GPIO>
+
+    <NV port="Mem" name="FRAM" type="MB85RSxxx" capacity="131072" select="MEM_CS" protect="MEM_WP"/>
+
+    <PWM port="LED" name="LEDDriver" type="TLC5971" select="LED_EN" chainlength="4">
+      <channel name="LED_BTN6_A" id="2" description="Bucket Top" />
+      <channel name="LED_BTN6_B" id="3" description="Bucket Top" />
+      <channel name="LED_BTN5_A" id="4" description="Steering Right" />
+      <channel name="LED_BTN5_B" id="5" description="Steering Right" />
+      <channel name="LED_BTN8_A" id="6" description="Gearbox" />
+      <channel name="LED_BTN8_B" id="7" description="Gearbox" />
+      <channel name="LED_BTN7_A" id="8" description="Bucket Bottom" />
+      <channel name="LED_BTN7_B" id="9" description="Bucket Bottom" />
+      <channel name="LED_BTN4_B" id="10" description="Steering Left" />
+      <channel name="LED_BTN4_A" id="11" description="Steering Left" />
+      <channel name="LED_LAMP3_A" id="12" description="Alarm" />
+      <channel name="LED_TRACKBAR1_4" id="13" description="Steering Left Trackbar" />
+      <channel name="LED_TRACKBAR1_3" id="14" description="Steering Left Trackbar" />
+      <channel name="LED_TRACKBAR1_2" id="15" description="Steering Left Trackbar" />
+      <channel name="LED_LAMP3_B" id="16" description="Alarm" />
+      <channel name="LED_TRACKBAR1_1" id="17" description="Steering Left Trackbar" />
+      <channel name="LED_TRACKBAR4_1" id="18" description="Bucket Bottom Trackbar" />
+      <channel name="LED_TRACKBAR4_2" id="19" description="Bucket Bottom Trackbar" />
+      <channel name="LED_LAMP6" id="20" description="Neutral" />
+      <channel name="LED_LAMP7" id="21" description="Backflush" />
+      <channel name="LED_TRACKBAR4_3" id="22" description="Bucket Bottom Trackbar" />
+      <channel name="LED_LAMP5" id="23" description="Drive" />
+      <channel name="LED_LAMP2" id="24" description="Zero Speed" />
+      <channel name="LED_TRACKBAR3_1" id="25" description="Bucket Top Trackbar" />
+      <channel name="LED_TRACKBAR3_2" id="26" description="Bucket Top Trackbar" />
+      <channel name="LED_TRACKBAR3_3" id="27" description="Bucket Top Trackbar" />
+      <channel name="LED_TRACKBAR2_1" id="28" description="Steering Right Trackbar" />
+      <channel name="LED_LAMP1_A" id="29" description="Backup" />
+      <channel name="LED_LAMP1_B" id="30" description="Backup" />
+      <channel name="LED_TRACKBAR2_2" id="31" description="Steering Right Trackbar" />
+      <channel name="LED_TRACKBAR2_3" id="32" description="Steering Right Trackbar" />
+      <channel name="LED_TRACKBAR2_4" id="33" description="Steering Right Trackbar" />
+      <channel name="LED_LAMP4_B" id="34" description="InLocal" />
+      <channel name="LED_LAMP4_A" id="35" description="InLocal" />
+      <channel name="LED_BTN1_B" id="36" description="Active" />
+      <channel name="LED_BTN1_A" id="37" description="Active" />
+      <channel name="LED_BTN2_A" id="38" description="RPM+" />
+      <channel name="LED_BTN2_B" id="39" description="RPM+" />
+      <channel name="LED_BTN3_A" id="40" description="RPM-" />
+      <channel name="LED_BTN3_B" id="41" description="RPM-" />
+    </PWM>
+
+    <SPI method="DMAed" name="Mem" port="SPI3" form="Master" transfermode="FullDuplex" bitrate="18000000" datalength="8" clockmode="0"/>
+
+    <USART name="Debug" port="USART1" mode="Asynchronous" transfermode="FullDuplex" baud="460800"/>
+    <USART name="LED" port="USART3" mode="Synchronous" transfermode="TxOnlySimplex" baud="1000000" clockmode="0" clocklastbit="Enabled" endianness="MSBitFirst"/>
+
+</HAL>

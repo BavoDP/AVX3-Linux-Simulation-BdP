@@ -1,0 +1,47 @@
+﻿
+namespace HamJet.Models.Support.Vessels
+{
+    public enum VisitOperation
+    {
+        OpenAccessedVessel,
+        EnterOverridden,
+        EnterStopped,
+        ExitOverridden,
+        ExitStopped,
+        AssignIdentity,
+        ApplyBindingData,
+        MeasureIDeadband,
+        CommandPropulsionLineSetupCurrentOutput,
+        CommandPropulsionLineSetupGearboxOutput,
+        CommandMuxRequest,
+        ApplyEngineCalibrationMeasurements,
+        CommandPropulsionLineSetupThrottleOutput,
+        ApplyPropulsionLineSetupMeasurements,
+        UpdateTime,
+        DeliverAndInstallSDUPackage,
+        StartProgramming,
+        ClearNonVolatileStorage,
+        ApplyMaximumVelocityMeasurements,
+        CommandEnterAdvancedControlExternal,
+        CommandEnterThreeAxisExternal,
+        ApplyJetThrustEnvelope,
+        ApplyVesselThrustEnvelopes,
+        ApplyVesselDynamicsMeasurements,
+        ApplyGPSSoftwareVersion,
+        ApplyThreeAxisSwayMeasurements,
+        ApplyThreeAxisThrottleMeasurements,
+        CommandExitAdvancedControlExternal,
+        CommandExitThreeAxisExternal,
+        RegisterSystem,
+        CommandJetSetupMeasurement,
+        ApplyVesselKinematicsMeasurements,
+        ApplyPropulsionLineThrottleMeasurements,
+        ApplyVesselThrottleMeasurements,
+        ApplyAdvancedControlTimeConstants,
+        ApplyStaticCavitationProtectionCoefficients,
+        ApplyHighSpeedVesselDynamicsMeasurements,
+        ApplyDirectPropulsionControlInterfaceMeasurements,
+        ApplyBowThrusterSetupMeasurements,
+        ApplyBowThrusterThrustEnvelope
+    }
+}

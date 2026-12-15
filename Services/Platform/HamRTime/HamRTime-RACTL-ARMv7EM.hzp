@@ -1,0 +1,260 @@
+<!DOCTYPE CrossStudio_Project_File>
+<solution Name="HamRTime-RACTL-ARMv7EM" target="8" version="2">
+  <project Name="HamRTime-RACTL-ARMv7EM">
+    <configuration
+      Name="Common"
+      Platform="ARM"
+      arm_architecture="v7EM"
+      arm_core_type="Cortex-M4"
+      arm_instruction_set="Thumb"
+      arm_library_instruction_set="Thumb"
+      c_additional_options="-Wshadow"
+      c_enforce_ansi_checking="Yes"
+      c_preprocessor_definitions="TOOLCHAIN_RCWARM_$(StudioMajorVersion)_$(StudioMinorVersion);ARCHITECTURE_ARMV7EM"
+      c_user_include_directories="Interface"
+      gcc_c_language_standard="c11"
+      gcc_cplusplus_language_standard="c++20"
+      hidden="Yes"
+      project_type="Library" />
+    <folder Name="Source Files">
+      <configuration Name="Common" filter="c;cpp;cxx;cc;h;s;asm;inc" />
+      <folder Name="Blocking">
+        <file file_name="Source/Blocking/EventGroup.cpp" />
+      </folder>
+      <folder Name="Collections">
+        <file file_name="Source/Collections/Queue.cpp" />
+        <file file_name="Source/Collections/BitArray.cpp" />
+        <file file_name="Source/Collections/Buffer.cpp" />
+        <file file_name="Source/Collections/Blob.cpp" />
+        <file file_name="Source/Collections/List.cpp" />
+        <file file_name="Source/Collections/TwoDimensionalBitset.cpp" />
+        <file file_name="Source/Collections/LinkedList.cpp" />
+        <file file_name="Source/Collections/SinglyLinkedList.cpp" />
+      </folder>
+      <folder Name="Diagnostics">
+        <file file_name="Source/Diagnostics/StackChecker.cpp" />
+        <file file_name="Source/Diagnostics/Trace.cpp" />
+        <file file_name="Source/Diagnostics/Debug.cpp" />
+        <file file_name="Source/Diagnostics/IntervalDiagnostic.cpp" />
+        <file file_name="Source/Diagnostics/LevelDiagnostic.cpp" />
+      </folder>
+      <folder Name="Extensions" />
+      <folder Name="Implementations">
+        <folder Name="Blocking">
+          <file file_name="Source/Implementations/Blocking/RACTLEventGroup.cpp" />
+          <file file_name="Source/Implementations/Blocking/RACTLEventGroup.h" />
+        </folder>
+        <folder Name="Threading">
+          <file file_name="Source/Implementations/Threading/RACTLThread.h" />
+          <file file_name="Source/Implementations/Threading/RACTLThread.cpp" />
+          <file file_name="Source/Implementations/Threading/RACTLThreadHelper.cpp" />
+          <file file_name="Source/Implementations/Threading/RACTLIdleThread.h" />
+          <file file_name="Source/Implementations/Threading/RACTLIdleThread.cpp" />
+          <file file_name="Source/Implementations/Threading/RACTLMutex.cpp" />
+        </folder>
+        <folder Name="Timing">
+          <file file_name="Source/Implementations/Timing/RACTLSystemTick.cpp" />
+        </folder>
+        <file file_name="Source/Implementations/RACTLOSAL.cpp" />
+        <folder Name="Memory">
+          <file file_name="Source/Implementations/Memory/RACTLSystemHeap.cpp" />
+        </folder>
+        <folder Name="Diagnostics">
+          <file file_name="Source/Implementations/Diagnostics/RACSTrace.cpp" />
+          <file file_name="Source/Implementations/Diagnostics/RACSDebugger.cpp" />
+        </folder>
+        <folder Name="Utilities">
+          <file file_name="Source/Implementations/Utilities/RACSStringHelper.cpp" />
+        </folder>
+      </folder>
+      <folder Name="Monitor">
+        <file file_name="Source/Monitor/ConcurrentTrap.cpp" />
+      </folder>
+      <folder Name="Timing">
+        <file file_name="Source/Timing/ExpiryTimer.cpp" />
+        <file file_name="Source/Timing/SoftwareTick.cpp" />
+        <file file_name="Source/Timing/Timer.cpp" />
+        <file file_name="Source/Timing/TimerManager.cpp" />
+        <file file_name="Source/Timing/Stopwatch.cpp" />
+        <file file_name="Source/Timing/TimeConverters.cpp" />
+        <file file_name="Source/Timing/DateTime.cpp" />
+        <file file_name="Source/Timing/Hibernator.cpp" />
+        <file file_name="Source/Timing/DeferredActionTimer.cpp" />
+        <file file_name="Source/Timing/SynchronisingTimer.cpp" />
+      </folder>
+      <folder Name="Utilities">
+        <file file_name="Source/Utilities/BitConverter.cpp" />
+        <file file_name="Source/Utilities/CRC32STM.cpp" />
+        <file file_name="Source/Utilities/MeanFilter.cpp" />
+        <file file_name="Source/Utilities/MovingAverageFilter.cpp" />
+        <file file_name="Source/Utilities/StringHelper.cpp" />
+        <file file_name="Source/Utilities/CRC32.cpp" />
+        <file file_name="Source/Utilities/WrapFilter.cpp" />
+        <file file_name="Source/Utilities/FirstOrderFilter.cpp" />
+        <file file_name="Source/Utilities/LeakyBucket.cpp" />
+        <file file_name="Source/Utilities/BootInstructionHelper.cpp" />
+        <file file_name="Source/Utilities/Jenkins96.cpp" />
+        <file file_name="Source/Utilities/CrockfordBase32.cpp" />
+        <file file_name="Source/Utilities/PID.cpp" />
+        <file file_name="Source/Utilities/MovingMedianFilter.cpp" />
+      </folder>
+      <folder Name="Memory">
+        <file file_name="Source/Memory/Heap.cpp" />
+        <file file_name="Source/Memory/SystemHeap.cpp" />
+      </folder>
+      <folder Name="Math">
+        <file file_name="Source/Math/Arithmetic.cpp" />
+        <file file_name="Source/Math/Random.cpp" />
+        <file file_name="Source/Math/Geometry.cpp" />
+        <file file_name="Source/Math/Integrator.cpp" />
+        <file file_name="Source/Math/Quaternion.cpp" />
+      </folder>
+      <file file_name="Source/ErrorNo.cpp" />
+      <folder Name="Physics">
+        <file file_name="Source/Physics/Physics.cpp" />
+      </folder>
+    </folder>
+    <folder Name="Interface">
+      <folder Name="HamRTime">
+        <folder Name="Blocking">
+          <file file_name="Interface/HamRTime/Blocking/Event.h" />
+          <file file_name="Interface/HamRTime/Blocking/EventGroup.h" />
+          <file file_name="Interface/HamRTime/Blocking/ISettable.h" />
+        </folder>
+        <folder Name="Collections">
+          <file file_name="Interface/HamRTime/Collections/Array.h" />
+          <file file_name="Interface/HamRTime/Collections/List.h" />
+          <file file_name="Interface/HamRTime/Collections/MinQueue.h" />
+          <file file_name="Interface/HamRTime/Collections/StaticMap.h" />
+          <file file_name="Interface/HamRTime/Collections/Queue.h" />
+          <file file_name="Interface/HamRTime/Collections/BitArray.h" />
+          <file file_name="Interface/HamRTime/Collections/Buffer.h" />
+          <file file_name="Interface/HamRtime/Collections/Blob.h" />
+          <file file_name="Interface/HamRTime/Collections/BufferQueue.h" />
+          <file file_name="Interface/HamRTime/Collections/BufferPool.h" />
+          <file file_name="Interface/HamRTime/Collections/SortedBufferQueue.h" />
+          <file file_name="Interface/HamRTime/Collections/ScavengingBufferPool.h" />
+          <file file_name="Interface/HamRTime/Collections/Datablock.h" />
+          <file file_name="Interface/HamRTime/Collections/Stack.h" />
+          <file file_name="Interface/HamRTime/Collections/TwoDimensionalBitset.h" />
+          <file file_name="Interface/HamRTime/Collections/LinkedList.h" />
+          <file file_name="Interface/HamRTime/Collections/Vector.h" />
+          <file file_name="Interface/HamRTime/Collections/MinBufferQueue.h" />
+          <file file_name="Interface/HamRTime/Collections/SinglyLinkedList.h" />
+          <file file_name="Interface/HamRTime/Collections/Flags.h" />
+          <file file_name="Interface/HamRTime/Collections/Pair.h" />
+          <file file_name="Interface/HamRTime/Collections/FlatMultiMap.h" />
+          <file file_name="Interface/HamRTime/Collections/UnorderedFlatMap.h" />
+        </folder>
+        <folder Name="Data">
+          <file file_name="Interface/HamRTime/Data/AppHeader.h" />
+        </folder>
+        <folder Name="Diagnostics">
+          <file file_name="Interface/HamRTime/Diagnostics/StackChecker.h" />
+          <file file_name="Interface/HamRTime/Diagnostics/Trace.h" />
+          <file file_name="Interface/HamRTime/Diagnostics/Debug.h" />
+          <file file_name="Interface/HamRTime/Diagnostics/Debugger.h" />
+          <file file_name="Interface/HamRTime/Diagnostics/IntervalDiagnostic.h" />
+          <file file_name="Interface/HamRTime/Diagnostics/LevelDiagnostic.h" />
+          <file file_name="Interface/HamRTime/Diagnostics/Error.h" />
+          <file file_name="Interface/HamRTime/Diagnostics/TraceDatabase.h" />
+        </folder>
+        <folder Name="Extensions" />
+        <folder Name="Monitor">
+          <file file_name="Interface/HamRTime/Monitor/ConcurrentTrap.h" />
+        </folder>
+        <folder Name="Patterns">
+          <file file_name="Interface/HamRTime/Patterns/Highlander.h" />
+          <file file_name="Interface/HamRTime/Patterns/IStateMachine.h" />
+          <file file_name="Interface/HamRTime/Patterns/Functor.h" />
+          <file file_name="Interface/HamRTime/Patterns/SmartType.h" />
+          <file file_name="Interface/HamRTime/Patterns/Steppable.h" />
+          <file file_name="Interface/HamRTime/Patterns/Rampable.h" />
+          <file file_name="Interface/HamRTime/Patterns/Visitor.h" />
+          <file file_name="Interface/HamRTime/Patterns/Hermit.h" />
+        </folder>
+        <folder Name="Threading">
+          <file file_name="Interface/HamRTime/Threading/Thread.h" />
+          <file file_name="Interface/HamRTime/Threading/IdleThread.h" />
+          <file file_name="Interface/HamRTime/Threading/ThreadHelper.h" />
+          <file file_name="Interface/HamRTime/Threading/AutoLock.h" />
+          <file file_name="Interface/HamRTime/Threading/Mutex.h" />
+        </folder>
+        <folder Name="Timing">
+          <file file_name="Interface/HamRTime/Timing/ExpiryTimer.h" />
+          <file file_name="Interface/HamRTime/Timing/SystemTick.h" />
+          <file file_name="Interface/HamRTime/Timing/SoftwareTick.h" />
+          <file file_name="Interface/HamRTime/Timing/Timer.h" />
+          <file file_name="Interface/HamRTime/Timing/TimerManager.h" />
+          <file file_name="Interface/HamRTime/Timing/Stopwatch.h" />
+          <file file_name="Interface/HamRTime/Timing/TimeConverters.h" />
+          <file file_name="Interface/HamRTime/Timing/DateTime.h" />
+          <file file_name="Interface/HamRTime/Timing/Hibernator.h" />
+          <file file_name="Interface/HamRTime/Timing/DeferredActionTimer.h" />
+          <file file_name="Interface/HamRTime/Timing/SynchronisingTimer.h" />
+        </folder>
+        <folder Name="Utilities">
+          <file file_name="Interface/HamRTime/Utilities/BitConverter.h" />
+          <file file_name="Interface/HamRTime/Utilities/CRC32STM.h" />
+          <file file_name="Interface/HamRTime/Utilities/MeanFilter.h" />
+          <file file_name="Interface/HamRTime/Utilities/MovingAverageFilter.h" />
+          <file file_name="Interface/HamRTime/Utilities/StringHelper.h" />
+          <file file_name="Interface/HamRTime/Utilities/CRC32.h" />
+          <file file_name="Interface/HamRTime/Utilities/JumpFilter.h" />
+          <file file_name="Interface/HamRTime/Utilities/WrapFilter.h" />
+          <file file_name="Interface/HamRTime/Utilities/FirstOrderFilter.h" />
+          <file file_name="Interface/HamRTime/Utilities/WrapCounter.h" />
+          <file file_name="Interface/HamRTime/Utilities/LeakyBucket.h" />
+          <file file_name="Interface/HamRTime/Utilities/BootInstructionHelper.h" />
+          <file file_name="Interface/HamRTime/Utilities/ChangeDetection.h" />
+          <file file_name="Interface/HamRTime/Utilities/CheckedFixed.h" />
+          <file file_name="Interface/HamRTime/Utilities/Jenkins96.h" />
+          <file file_name="Interface/HamRTime/Utilities/LinearInterpolater2D.h" />
+          <file file_name="Interface/HamRTime/Utilities/ChangeFilter.h" />
+          <file file_name="Interface/HamRTime/Utilities/CrockfordBase32.h" />
+          <file file_name="Interface/HamRTime/Utilities/LinearInterpolater1D.h" />
+          <file file_name="Interface/HamRTime/Utilities/PID.h" />
+          <file file_name="Interface/HamRTime/Utilities/HysteresisFilter.h" />
+          <file file_name="Interface/HamRTime/Utilities/SlewRateLimiter.h" />
+          <file file_name="Interface/HamRTime/Utilities/Point2D.h" />
+          <file file_name="Interface/HamRTime/Utilities/FIRFilter.h" />
+          <file file_name="Interface/HamRTime/Utilities/DelayLine.h" />
+          <file file_name="Interface/HamRTime/Utilities/EdgeDetector.h" />
+          <file file_name="Interface/HamRTime/Utilities/CRC.h" />
+          <file file_name="Interface/HamRTime/Utilities/FallingEdgeDelayFilter.h" />
+          <file file_name="Interface/HamRTime/Utilities/MovingMedianFilter.h" />
+          <file file_name="Interface/HamRTime/Utilities/IFilter.h" />
+        </folder>
+        <file file_name="Interface/HamRTime/ErrorNo.h" />
+        <file file_name="Interface/HamRTime/Macros.h" />
+        <file file_name="Interface/HamRTime/OSAL.h" />
+        <file file_name="Interface/HamRTime/Compatibility.h" />
+        <folder Name="Memory">
+          <file file_name="Interface/HamRTime/Memory/Heap.h" />
+          <file file_name="Interface/HamRTime/Memory/Pool.h" />
+          <file file_name="Interface/HamRTime/Memory/SystemHeap.h" />
+          <file file_name="Interface/HamRTime/Memory/WorkingObject.h" />
+        </folder>
+        <file file_name="Interface/HamRTime/Architecture.h" />
+        <folder Name="Math">
+          <file file_name="Interface/HamRTime/Math/Arithmetic.h" />
+          <file file_name="Interface/HamRTime/Math/Average.h" />
+          <file file_name="Interface/HamRTime/Math/Binary.h" />
+          <file file_name="Interface/HamRTime/Math/Geometry.h" />
+          <file file_name="Interface/HamRTime/Math/Math.h" />
+          <file file_name="Interface/HamRTime/Math/Random.h" />
+          <file file_name="Interface/HamRTime/Math/Integrator.h" />
+          <file file_name="Interface/HamRTime/Math/Quaternion.h" />
+          <file file_name="Interface/HamRTime/Math/PeriodicWaveform.h" />
+        </folder>
+        <folder Name="Physics">
+          <file file_name="Interface/HamRTime/Physics/Physics.h" />
+        </folder>
+      </folder>
+    </folder>
+  </project>
+  <configuration
+    Name="Project"
+    c_preprocessor_definitions="__THUMB;CTL_TASKING"
+    hidden="Yes" />
+</solution>

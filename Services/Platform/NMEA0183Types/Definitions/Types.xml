@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="utf-8"?>
+<dictionary xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+            xsi:schemaLocation="http://hamctl/svn/Software/Applications/BuildTools/CodeGeneration/trunk/Content/CodeGen/TypesGen/Schema/Types.xsd
+                                file:..\..\..\BuildTools\CodeGen\TypesGen\Schema\Types.xsd"
+            name="NMEA0183Types" version="1" >
+
+    <!-- NMEA0183Types use description to specify the string/character identifier in the sentence.
+         For the entries that do not have identifier, set to invalid.-->
+
+    <!-- Enumerated Types -->
+    <!-- NOTE: Every enumerated type here needs to have one entry marked as invalid if
+               it is used in NMEA0183Protocol. NMEA0183Protocol requires a null field to be set when an enum is invalid. -->
+    <enum name="Talker ID" datatype="u8" default="Unknown">
+        <comment>Identifying who's talking.</comment>
+        <entry name="GPS" value="0"                                        description="@=abbreviation" abbreviation="GP" />
+        <entry name="Proprietary"                                          description="@=abbreviation" abbreviation="P" />
+        <entry name="Proprietary VShip"                                    description="@=abbreviation" abbreviation="PR" />
+        <entry name="Receiver Response"                                    description="@=abbreviation" abbreviation=">" />
+        <entry name="Propulsion Machinery Including Remote Control System" description="@=abbreviation" abbreviation="RC" />
+        <entry name="Steering Gear"                                        description="@=abbreviation" abbreviation="SG" />
+        <entry name="CWFHamiltonCo Specific"                               description="@=abbreviation" abbreviation="PCWF" />
+        <entry name="GNSS"                                                 description="@=abbreviation" abbreviation="GN" />
+        <entry name="Gyro"                                                 description="@=abbreviation" abbreviation="HE" />
+        <entry name="Turn Indicator"                                       description="@=abbreviation" abbreviation="TI" />
+        <entry name="Count" valid="false" />
+        <entry name="Unknown" value="0xFF" valid="false" />
+    </enum>
+
+    <enum name="Hemisphere Proprietary ID" datatype="u2" default="Unknown">
+        <comment>The Proprietary sub-sentence IDs for the PSAT Sentence</comment>
+        <entry name="Unknown" valid="false" />
+        <entry name="GBS"       abbreviation="GBS" />
+        <entry name="HPR"       abbreviation="HPR"/>
+        <entry name="INTLT"     abbreviation="INTLT"/>
+    </enum>
+
+    <enum name="Heading Mode" datatype="u2" default="Unknown">
+        <comment>The Mode of the Heading measurement</comment>
+        <entry name="Unknown" abbreviation="\0" />
+        <entry name="Gyro"    abbreviation="G" />
+        <entry name="GPS"     abbreviation="N" />
+        <entry name="Invalid" valid="false" />
+    </enum>
+
+    <enum name="System Type" datatype="u8" default="Unknown">
+        <comment>System Type</comment>
+        <entry name="Unknown" valid="false" />
+        <entry name="AVX" />
+    </enum>
+
+    <enum name="Control Station Name" datatype="u8" default="None">
+        <comment>
+            NMEA0183 Standard Control Station Name.
+            Enum values are chosen to match the valid range for Control Station ID.
+        </comment>
+        <entry name="Bridge"                value="0" abbreviation="B" />
+        <entry name="Port Wing"             value="1" abbreviation="P" />
+        <entry name="Starboard Wing"        value="2" abbreviation="S" />
+        <entry name="Engine Control Room"   value="3" abbreviation="C" />
+        <!--Local-->
+        <entry name="Engine Side"           value="4" abbreviation="E" />
+        <!--Port/Starboard not specified-->
+        <entry name="Wing"                  value="5" abbreviation="W" />
+        <entry name="None"                  value="7" abbreviation="\0" valid="false" />
+    </enum>
+
+    <enum name="Shaft Speed Source" datatype="u8" default="Not Fitted">
+        <comment>Shaft Speed Source</comment>
+        <entry name="Not Fitted" valid="false" />
+        <entry name="Engine"     abbreviation="E" />
+        <entry name="Jet Shaft"  abbreviation="S" />
+    </enum>
+
+    <enum name="Transducer Switch State" datatype="u2" default="Unknown">
+        <comment>bool</comment>
+        <!-- NMEA018 Standard: Switch Off -->
+        <entry name="Normal"     value="0" />
+        <!-- NMEA018 Standard: Switch On -->
+        <entry name="Not Normal" value="1" />
+        <!-- This value is for internal use ONLY. Invalid = null field.-->
+        <entry name="Unknown"    value="3" valid="false" />
+    </enum>
+
+    <enum name="Switch State" datatype="u2" default="Unknown">
+        <comment>General Switch State</comment>
+        <entry name="Off"     value="0" />
+        <entry name="On"      value="1" />
+        <!-- This value is for internal use ONLY. Invalid = null field.-->
+        <entry name="Unknown"    value="3" valid="false" />
+    </enum>
+
+    <enum name="Valid State" datatype="u8" default="Unknown">
+        <comment>bool</comment>
+        <entry name="Unknown"   valid="false" />
+        <entry name="True"   abbreviation="A" />
+        <entry name="False"  abbreviation="V" />
+    </enum>
+
+    <enum name="RPM Valid State" datatype="u8" default="Unknown">
+        <comment>bool</comment>
+        <entry name="Unknown"   valid="false" />
+        <entry name="True"   abbreviation="R" />
+        <entry name="False"  abbreviation="V" />
+    </enum>
+
+    <enum name="Percentage Valid State" datatype="u8" default="Unknown">
+        <comment>bool</comment>
+        <entry name="Unknown"   valid="false" />
+        <entry name="True"   abbreviation="P" />
+        <entry name="False"  abbreviation="V" />
+    </enum>
+
+    <enum name="Cardinal Direction" datatype="u8" default="Unknown">
+        <comment>Cardinal Direction</comment>
+        <entry name="Unknown"   valid="false" />
+        <entry name="North"  abbreviation="N" />
+        <entry name="South"  abbreviation="S" />
+        <entry name="East"   abbreviation="E" />
+        <entry name="West"   abbreviation="W" />
+    </enum>
+
+    <enum name="Satellite Mode" datatype="u8" default="Unknown">
+        <comment>Satellite Mode</comment>
+        <entry name="Unknown"   valid="false" />
+        <entry name="Not Used"  abbreviation="\0" />
+        <entry name="No Fix"  abbreviation="N" />
+        <entry name="Autonomous"  abbreviation="A" />
+        <entry name="Differential"   abbreviation="D" />
+        <entry name="Precise"   abbreviation="P" />
+        <entry name="RTK"   abbreviation="R" />
+        <entry name="Float RTK"   abbreviation="F" />
+        <entry name="Estimated"   abbreviation="E" />
+        <entry name="Manual Input"   abbreviation="M" />
+        <entry name="Simulator"   abbreviation="S" />
+    </enum>
+
+    <enum name="Navigational Status" datatype="u8" default="Unknown">
+        <comment>Navigational Status</comment>
+        <entry name="Unknown"   valid="false" />
+        <entry name="Safe"  abbreviation="S" />
+        <entry name="Caution"  abbreviation="C" />
+        <entry name="Unsafe"   abbreviation="U" />
+        <entry name="Not Valid For Navigation"   abbreviation="V" />
+    </enum>
+
+    <enum name="GPS Quality" datatype="u4" default="Unknown">
+        <entry value="0" name="No GPS" />
+        <entry value="1" name="GPS Fix"/>
+        <entry value="2" name="DGPS Fix" />
+        <entry value="3" name="Precise GPS" />
+        <entry value="4" name="RTK Fixed Integer" />
+        <entry value="5" name="RTK Float" />
+        <entry value="14" name="Error" valid="false" />
+        <!-- This value is for internal use ONLY. Invalid = null field.-->
+        <entry name="Unknown" value="0xF" valid="false" />
+    </enum>
+
+    <enum name="Gearbox State" datatype="u4" default="Unknown">
+        <entry name="Drive"             value="1"/>
+        <entry name="Neutral"           value="2"/>
+        <entry name="Backflush"         value="4"/>
+        <entry name="Drive Auto"        value="9"/>
+        <entry name="Neutral Auto"      value="10"/>
+        <!-- This value is for internal use ONLY. Invalid = null field.-->
+        <entry name="Unknown"        value="0xF" valid="false"/>
+    </enum>
+
+    <enum name="Gearbox Ratio" datatype="u4" default="Unknown">
+        <entry name="Low Ratio"      value="1"/>
+        <entry name="High Ratio"     value="2"/>
+        <!-- This value is for internal use ONLY. Invalid = null field.-->
+        <entry name="Unknown"        value="0xF" valid="false"/>
+    </enum>
+
+    <enum name="JETfighter State" datatype="u4" default="Unknown">
+        <comment>JETfighter State of a single Propulsion-Line. </comment>
+        <entry name="Inactive"          value="0"/>
+        <entry name="Priming"           value="1"/>
+        <entry name="Active"            value="2"/>
+        <entry name="Pump Station Mode" value="3"/>
+        <!-- This value is for internal use ONLY. Invalid = null field.-->
+        <entry name="Unknown"           value="0xF" valid="false"/>
+    </enum>
+
+    <!-- Numeric Types -->
+    <!-- NOTE: Every numeric type here needs to have an Error entry that is not
+               in range if using HamJet::DataUtilities::Convert.
+               The actual value isn't important.-->
+
+    <type name="Jet ID" datatype="u8" range="0 to 6" default="Invalid">
+        <entry name="Invalid" value="0xFF" valid="true" />
+    </type>
+
+    <type name="Fault Flags" datatype="u32" resolution="1" range="0 to 4294967295" default="0">
+        <comment>
+            This is a Type rather than an Enum as it is not an enumeration of FlagIDs,
+            but rather the result of the union of all present Fault Flag IDs ( 1 lsh 0 ) | ... | (1 lsh 32 ).
+            There are no special values defined as all combinations are Valid and InRange.
+            Note that this is uint32_t as a full-range uint64_t is not supported by all code-gens
+        </comment>
+    </type>
+
+    <type name="DEPRECATED Notification ID" datatype="u8" resolution="1" range="1 to 255" default="Error">
+        <comment>
+            The Identity Number of a Notification. The actual ID definition is defined
+            in the specific system type. e.g. AVX3 notification ID definition is in AVX3Types.
+        </comment>
+        <entry name="Error" value="0" valid="false"/>
+    </type>
+
+    <type name="Notification ID" datatype="u12" resolution="1" range="1 to 999" default="Error">
+        <!-- PENDING: HLDM #977. Increasing AVX3Types::NotifiationID to 12-bit.
+             As of 21June2024, VDRI manual states that alarm code will be 3-digits from 000 - 999. In reference to MECS document, the alarm code.
+             is 0 - 999. Hence the range here is limited to 999, until its verified that increase to 4-digits of Alarm Code raises no problem. -->
+        <comment>
+            The Identity Number of a Notification. The actual ID definition is defined
+            in the specific system type. e.g. AVX3 notification ID definition is in AVX3Types.
+        </comment>
+        <entry name="Error" value="0" valid="false"/>
+    </type>
+
+    <type name="Unit Type" datatype="u8" resolution="1" range="1 to 254" default="Error">
+        <comment>
+            Associates a Unit Type name with an ID for the AVX3 Product Family.
+        </comment>
+        <entry name="Error" value="0" valid="false" comment="An invalid value" />
+        <entry name="Unknown" value="0xFF" comment="Probably unprogrammed Flash" />
+    </type>
+
+    <type name="RPM, Bipolar" datatype="i14" resolution="1" units="RPM" range="-8100 to +8100" default="Error">
+        <comment>Revolutions Per Minute from 0 to 8100 with single resolution</comment>
+        <entry name="Not Fitted" value="0x1FFF" />
+        <entry name="Error" value="0x1FFE" valid="false"/>
+    </type>
+
+    <type name="Percentage, Bipolar" datatype="i16" range="-20000 to +20000" resolution="0.005" units="%" prefixSpaceToUnits="false" default="Error">
+        <comment>Percentage from -100 to 100 % with 5-milli-% resolution. Replaces, yet is bit compatible with, the now deprecated Demand, Bipolar type.</comment>
+        <entry name="Not Fitted" value="0x7FFF" />
+        <entry name="Error" value="0x7FFE" valid="false"/>
+    </type>
+
+    <type name="Percentage, Unipolar" datatype="u15" range="0 to +20000" resolution="0.005" units="%" prefixSpaceToUnits="false" default="Error">
+        <comment>Percentage from 0 to 100 % with 5-milli-% resolution. Replaces, yet is bit compatible with, the now deprecated Demand type.</comment>
+        <entry name="Not Fitted" value="0x7FFF" />
+        <entry name="Error" value="0x7FFE" valid="false"/>
+    </type>
+
+    <type name="Percentage, Shorter" datatype="u7" resolution="1" units="%" range="0 to +100" prefixSpaceToUnits="false" default="Error">
+        <comment>Percentage from 0 to 100 percent with single percent resolution</comment>
+        <entry name="Not Fitted" value="0x7F"/>
+        <entry name="Error" value="0x7E" valid="false"/>
+    </type>
+
+    <type name="Signal" datatype="i16" range="-4000 to 24000" nominalRange="0 to 20000" resolution="0.005" units="%" prefixSpaceToUnits="false" safe="true" default="Error">
+        <comment>Signal from -20 to 120 % with 5-milli-% resolution</comment>
+        <entry name="Not Fitted" value="0x7FFF" />
+        <entry name="Error" value="0x7FFE" valid="false"/>
+    </type>
+
+    <type name="Control Station ID" datatype="u4" resolution="1" range="0 to 5" default="None">
+        <comment>Control Station Identifier within the Vessel (maximum of 6 Control Stations per Vessel)</comment>
+        <entry name="None" value="0x07" valid="false"/>
+    </type>
+
+    <type name="Temperature, Bipolar, Shortish" datatype="i9" resolution="1" units="°C" unitsASCII=" C" prefixSpaceToUnits="false" range="-256 to +250" default="Error">
+        <comment>Temperature from -256 to 250 degrees-Celsius with single degree-Celsius resolution</comment>
+        <entry name="Not Fitted" value="0x0FF"/>
+        <entry name="Error" value="0x0FE" valid="false"/>
+        <entry name="OK" value="0x0FD"/>
+        <entry name="Out Of Limit" value="0x0FC"/>
+    </type>
+
+    <type name="Pressure, Short" datatype="u8" resolution="100" units="kPa" range="0 to +250" default="Error">
+        <comment>Pressure from 0 to 25000 kilo-Pascal with hecto-kilo-Pascal resolution (0 to 250 bar with bar resolution)</comment>
+        <entry name="Not Fitted" value="0xFF"/>
+        <entry name="Error" value="0xFE" valid="false"/>
+        <entry name="OK" value="0xFD" />
+        <entry name="Out Of Limit" value="0xFC"/>
+    </type>
+
+    <type name="Angle Degrees, Long" datatype="u32" resolution="0.0000001" units="°" unitsASCII=" deg" prefixSpaceToUnits="false" range="0 to 3600000000" default="Error">
+        <comment>Angle from 0 to 360 degrees with extremely fine resolution.</comment>
+        <entry name="Not Fitted" value="0xFFFFFFFF" />
+        <entry name="Error" value="0xFFFFFFFE" valid="false"/>
+    </type>
+
+    <type name="Angle Degrees, Bipolar, Long" datatype="i32" resolution="0.0000001"  units="°" unitsASCII=" deg" prefixSpaceToUnits="false" range="-1800000000 to +1800000000" default="Error">
+        <comment>
+            Angle from -180 to 180 degrees with extremely fine resolution (7 DP). Suitable for Lat/Long.
+            Google Maps works to 6 DP. E.g. -43.539036, 172.582886 is the location of my favourite table at my favourite cafe.
+            In UTM this is Easting 627885.74, Northing 5178106.32 (Zone = 59G).
+        </comment>
+        <entry name="Not Fitted" value="0x7FFFFFFF"/>
+        <entry name="Error" value="0x7FFFFFFE" valid="false" />
+    </type>
+
+    <type name="Angle Degrees, Bipolar, High, Longish" datatype="i17" resolution="0.01" units="°" unitsASCII=" deg" prefixSpaceToUnits="false" range="-36000 to +36000" default="Error">
+        <comment>Angle from -360.0 to 360.0 degrees with 0.01 degree resolution</comment>
+        <entry name="Not Fitted" value="0xFFFF" />
+        <entry name="Error" value="0xFFFE"  valid="false"/>
+    </type>
+
+    <type name="Angle Degrees, Bipolar, Super High, Longish" datatype="i20" resolution="0.1" units="°" unitsASCII=" deg" prefixSpaceToUnits="false" range="-400000 to +400000" default="Error">
+        <comment>Angle from -40000.0 to 40000.0 degrees with 0.1 degree resolution</comment>
+        <entry name="Not Fitted" value="0x7FFFF" />
+        <entry name="Error" value="0x7FFFE"  valid="false"/>
+    </type>
+
+    <type name="Velocity, Bipolar" datatype="i16" resolution="0.002" units="m/s" range="-32750 to 32750" default="Error">
+        <comment>Velocity from -65.50 m/s to 65.50 m/s with 0.002 m/s resolution.</comment>
+        <entry name="Not Fitted" value="0x7FFF"/>
+        <entry name="Error" value="0x7FFE" valid="false"/>
+    </type>
+
+    <type name="Distance, Super High, Bipolar, Long" datatype="i32" resolution="0.1" units="m" range="-2147483000 to 2147483000" default="Error">
+        <comment>Distance from -214748300.0 to 214748300.0 m with 0.1 m resolution.</comment>
+        <entry name="Not Fitted" value="0x7FFFFFFF"/>
+        <entry name="Error" value="0x7FFFFFFE" valid="false"/>
+    </type>
+
+    <type name="Validated UInt8" datatype="u8" range="+0 to +253" resolution="1" default="Error">
+        <comment>
+            An 8 bit unsigned integer, slightly truncated to allow for error values.
+        </comment>
+        <entry name="Not Fitted" value="0xFF"/>
+        <entry name="Error" value="0xFE" valid="false"/>
+    </type>
+
+    <type name="Validated UInt16" datatype="u16" range="+0 to +65533" resolution="1" default="Error">
+        <comment>
+            A 16 bit unsigned integer, slightly truncated to allow for error values.
+        </comment>
+        <entry name="Not Fitted" value="0xFFFF"/>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+    </type>
+
+    <type name="Validated Int8" datatype="i8" range="-128 to +125" resolution="1" default="Error">
+        <comment>
+            An 8 bit signed integer, slightly truncated to allow for error values.
+        </comment>
+        <entry name="Not Fitted" value="0x7F"/>
+        <entry name="Error" value="0x7E" valid="false"/>
+    </type>
+
+    <type name="GUID28" datatype="u28" range="1 to 268435454" default="Error">
+        <!-- It is not necessarily Invalid to have a GUID of "None", for example in a Node Record.
+             To check for an actual usable GUID, IsInRange() should be used instead of IsValid(). -->
+        <entry name="None" value="0" valid="true"/>
+        <entry name="Error" value="0xFFFFFFF" valid="false"/>
+    </type>
+
+    <type name="Key32" datatype="u32" range="1 to 4294967295" default="Error">
+        <entry name="Error" value="0" valid="false"/>
+    </type>
+
+    <type name="Node Number" datatype="u4" range="0 to 14" default="Error">
+        <entry name="Error" value="0xF" valid="false"/>
+    </type>
+
+    <type name="Centi-Seconds" datatype="u7" resolution="0.01" units="s" range="0 to 99" default="Error">
+        <comment>
+            Hundredths of a second. This type is not a time-interval because this one is restricted
+            to represent a proper fraction of a second, rather than any arbitrary time interval.
+        </comment>
+        <entry name="Not Fitted" value="0x7F"/>
+        <entry name="Error" value="0x7E" valid="false"/>
+    </type>
+
+    <type name="Speed, Knots" datatype="u16" resolution="0.01" range="0 to 65500" default="Error">
+        <comment>Speed from 0 to 655 knots with 0.01 knot resolution</comment>
+        <entry name="Not Fitted" value="0xFFFF"/>
+        <entry name="Error" value="0xFFFE"  valid="false"/>
+    </type>
+
+    <type name="Speed" datatype="u16" resolution="0.01" range="0 to 65500" default="Error">
+        <comment>Speed from 0 to 655 meters per second with 0.01 m/s resolution</comment>
+        <entry name="Not Fitted" value="0xFFFF"/>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+    </type>
+
+    <type name="Speed, KPH" datatype="u16" resolution="0.01" range="0 to 65500" default="Error">
+        <comment>Speed from 0 to 655 km per hour with 0.01 km/hr resolution</comment>
+        <entry name="Not Fitted" value="0xFFFF"/>
+        <entry name="Error" value="0xFFFE" valid="false"/>
+    </type>
+
+    <!-- Structured Types -->
+    <struct name="Fault Flags, Long">
+        <comment>128 bits. Broken into "Flags" and "Extended Flags" to match AVX's underlying transport of 64 bit numbers.
+              Further broken into "First" and "Second" to match the limitations of Numeric Types.
+              The "First" means Faults with a FlagID of 0..=31, and "Second" means those from 32..=63.
+        </comment>
+        <field name="First 32 Flags" type="Fault Flags" />
+        <field name="Second 32 Flags" type="Fault Flags" />
+        <field name="First 32 Extended Flags" type="Fault Flags" />
+        <field name="Second 32 Extended Flags" type="Fault Flags" />
+    </struct>
+
+    <struct name="Time In Day">
+        <comment>Time In Day</comment>
+        <field name="Hour" type="Validated UInt8" />
+        <field name="Minute" type="Validated UInt8" />
+        <field name="Second" type="Validated UInt8" />
+        <field name="Centi-Seconds" type="Centi-Seconds" />
+    </struct>
+
+    <struct name="Satellites Mode Indicator">
+        <comment>Satellites Mode Indicator</comment>
+        <field name="GPS" type="Satellite Mode" />
+        <field name="GLONASS" type="Satellite Mode" />
+        <field name="Other" type="Satellite Mode" />
+    </struct>
+
+    <struct name="Date">
+        <comment>Date</comment>
+        <field name="Day" type="Validated UInt8" />
+        <field name="Month" type="Validated UInt8" />
+        <field name="Year" type="Validated UInt16" />
+    </struct>
+
+</dictionary>

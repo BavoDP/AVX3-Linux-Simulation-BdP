@@ -1,0 +1,218 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{52B6308F-B29C-439A-BE6D-74A1AABED4BE}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>HamJetComms</RootNamespace>
+    <ProjectName>HamJet.CANComms.Interop.v1-Csharp</ProjectName>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ResolveNuGetPackages>false</ResolveNuGetPackages>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>NotSet</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>NotSet</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <OutDir>$(SolutionDir)Output\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)Output\$(Configuration)\$(MSBuildProjectName)-MSVS_$(PlatformToolset)\</IntDir>
+    <TargetName>$(ProjectName)</TargetName>
+    <TargetExt>.dll</TargetExt>
+    <IncludePath>$(VC_IncludePath);$(WindowsSDK_IncludePath);$(SolutionDir)Platform\HJTypes\Interface;$(SolutionDir)Platform\HJDataUtilities\Interface;</IncludePath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <OutDir>$(SolutionDir)Output\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)Output\$(Configuration)\$(MSBuildProjectName)-MSVS_$(PlatformToolset)\</IntDir>
+    <TargetName>$(ProjectName)</TargetName>
+    <TargetExt>.dll</TargetExt>
+    <IncludePath>$(VC_IncludePath);$(WindowsSDK_IncludePath);$(SolutionDir)Platform\HJTypes\Interface;$(SolutionDir)Platform\HJDataUtilities\Interface;</IncludePath>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>TOOLCHAIN_MSVS_$(PlatformToolset);_DEBUG;_WINDOWS;_USRDLL;HAMNPCSHARP_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(SolutionDir)Platform\HJDataUtilities\Interface;$(SolutionDir)Platform\HJHAL\Interface;$(SolutionDir)Platform\BaseProtocol\Interface;$(SolutionDir)Platform\NMEA2000Comms\Interface;$(SolutionDir)Platform\ISO11783Types\Interface;$(SolutionDir)Platform\ISO11783Protocol\Interface;$(SolutionDir)Platform\NMEA2000Protocol\Interface;$(SolutionDir)Platform\NMEA2000Types\Interface;$(SolutionDir)Platform\ISO11783Comms\Interface;$(SolutionDir)Platform\IPCTypes\Interface;$(SolutionDir)Platform\IPCProtocol\Interface;$(SolutionDir)Platform\HJNetworkComms\Interface;$(SolutionDir)Platform\HJDataLinkComms\Interface;$(SolutionDir)Platform\HamRTime\Interface;$(SolutionDir)Platform\HJProtocol\Interface;$(SolutionDir)Platform\HJTypes\Interface;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>winmm.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PreBuildEvent>
+      <Command>HJBash -c make -s -f HamJet.CANComms-CodeGen.mk interop</Command>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>TOOLCHAIN_MSVS_$(PlatformToolset);NDEBUG;_WINDOWS;_USRDLL;HAMNPCSHARP_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(SolutionDir)Platform\HJDataUtilities\Interface;$(SolutionDir)Platform\HJHAL\Interface;$(SolutionDir)Platform\BaseProtocol\Interface;$(SolutionDir)Platform\NMEA2000Comms\Interface;$(SolutionDir)Platform\ISO11783Types\Interface;$(SolutionDir)Platform\ISO11783Protocol\Interface;$(SolutionDir)Platform\NMEA2000Protocol\Interface;$(SolutionDir)Platform\NMEA2000Types\Interface;$(SolutionDir)Platform\ISO11783Comms\Interface;$(SolutionDir)Platform\IPCTypes\Interface;$(SolutionDir)Platform\IPCProtocol\Interface;$(SolutionDir)Platform\HJNetworkComms\Interface;$(SolutionDir)Platform\HJDataLinkComms\Interface;$(SolutionDir)Platform\HamRTime\Interface;$(SolutionDir)Platform\HJProtocol\Interface;$(SolutionDir)Platform\HJTypes\Interface;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WholeProgramOptimization>true</WholeProgramOptimization>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <AdditionalDependencies>winmm.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PreBuildEvent>
+      <Command>HJBash -c make -s -f HamJet.CANComms-CodeGen.mk interop</Command>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\..\Platform\HJNetworkComms\Interface\HJNetworkComms\Interoperability\Csharp\PeriodicTriggerInterop.h" />
+    <ClInclude Include="..\..\..\Platform\HJNetworkComms\Interface\HJNetworkComms\Interoperability\Csharp\PGTriggerInterop.h" />
+    <ClInclude Include="..\..\..\Platform\HJNetworkComms\Interface\HJNetworkComms\Interoperability\Csharp\PoolInterop.h" />
+    <ClInclude Include="..\..\ISO11783Comms\Interface\ISO11783Comms\Interoperability\Csharp\AddressClaimInterop.h" />
+    <ClInclude Include="Resources\resource-HamJet.CANComms.Interop.v1-Csharp.h" />
+    <ClInclude Include="Source\Generated\VersionNumber.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\..\Platform\BaseProtocol\Interface\BaseProtocol\Interoperability\Csharp\BaseProtocol\BaseParameterPairs.i" />
+    <None Include="..\..\..\Platform\BaseProtocol\Interface\BaseProtocol\Interoperability\Csharp\BaseProtocol\CANFrame.i" />
+    <None Include="..\..\..\Platform\BaseProtocol\Interface\BaseProtocol\Interoperability\Csharp\BaseProtocol\EncodedFields.i" />
+    <None Include="..\..\..\Platform\BaseProtocol\Interface\BaseProtocol\Interoperability\Csharp\BaseProtocol\NIL.i" />
+    <None Include="..\..\..\Platform\BaseProtocol\Interface\BaseProtocol\Interoperability\Csharp\BaseProtocol\NILChecksum.i" />
+    <None Include="..\..\..\Platform\BaseProtocol\Interface\BaseProtocol\Interoperability\Csharp\BaseProtocol\NILFrame.i" />
+    <None Include="..\..\..\Platform\HamRTime\Interface\HamRTime\Interoperability\Csharp\HamRTime\Blocking\Event.i" />
+    <None Include="..\..\..\Platform\HamRTime\Interface\HamRTime\Interoperability\Csharp\HamRTime\Blocking\EventGroup.i" />
+    <None Include="..\..\..\Platform\HamRTime\Interface\HamRTime\Interoperability\Csharp\HamRTime\Blocking\ISettable.i" />
+    <None Include="..\..\..\Platform\HamRTime\Interface\HamRTime\Interoperability\Csharp\HamRTime\Collections\Buffer.i" />
+    <None Include="..\..\..\Platform\HamRTime\Interface\HamRTime\Interoperability\Csharp\HamRTime\ErrorNo.i" />
+    <None Include="..\..\..\Platform\HamRTime\Interface\HamRTime\Interoperability\Csharp\HamRTime\Timing\SystemTick.i" />
+    <None Include="..\..\..\Platform\HamRTime\Interface\HamRTime\Interoperability\Csharp\HamRTime\Utilities\CRC32STM.i" />
+    <None Include="..\..\..\Platform\HamRTime\Interface\HamRTime\Interoperability\Csharp\HamRTime\Utilities\WPA2Passkey.i" />
+    <None Include="..\..\..\Platform\HJDataUtilities\Interface\HJDataUtilities\Interoperability\Csharp\HJDataUtilities\Packer.i" />
+    <None Include="..\..\..\Platform\HJDataUtilities\Interface\HJDataUtilities\Interoperability\Csharp\HJDataUtilities\Unpacker.i" />
+    <None Include="..\..\..\Platform\HJHAL\Interface\HJHAL\Interoperability\Csharp\HJHAL\CANDriver.i" />
+    <None Include="..\..\..\Platform\HJHAL\Interface\HJHAL\Interoperability\Csharp\HJHAL\CANOverSocketDriver.i" />
+    <None Include="..\..\..\Platform\HJHAL\Interface\HJHAL\Interoperability\Csharp\HJHAL\SocketDriver.i" />
+    <None Include="..\..\..\Platform\HJHAL\Interface\HJHAL\Interoperability\Csharp\HJHAL\Extensions\Win32CANOverPipeDriver.i" />
+    <None Include="..\..\..\Platform\HJHAL\Interface\HJHAL\Interoperability\Csharp\HJHAL\Extensions\Win32SocketDriver.i" />
+    <None Include="..\..\..\Platform\HJDataLinkComms\Interface\HJDataLinkComms\Interoperability\Csharp\HJDataLinkComms\BusPort.i" />
+    <None Include="..\..\..\Platform\HJDataLinkComms\Interface\HJDataLinkComms\Interoperability\Csharp\HJDataLinkComms\ICANFrameBufferPort.i" />
+    <None Include="..\..\..\Platform\HJNetworkComms\Interface\HJNetworkComms\Interoperability\Csharp\HJNetworkComms\NetworkPort.i" />
+    <None Include="..\..\..\Platform\HJNetworkComms\Interface\HJNetworkComms\Interoperability\Csharp\HJNetworkComms\PeriodicTriggerInterop.i" />
+    <None Include="..\..\..\Platform\HJNetworkComms\Interface\HJNetworkComms\Interoperability\Csharp\HJNetworkComms\PGTriggerInterop.i" />
+    <None Include="..\..\..\Platform\HJNetworkComms\Interface\HJNetworkComms\Interoperability\Csharp\HJNetworkComms\PoolInterop.i" />
+    <None Include="..\..\..\Platform\HJNetworkComms\Interface\HJNetworkComms\Interoperability\Csharp\HJNetworkComms\LoopbackPort.i" />
+    <None Include="..\..\..\Platform\HJNetworkComms\Interface\HJNetworkComms\Interoperability\Csharp\HJNetworkComms\NetworkOverCANPort.i" />
+    <None Include="..\..\..\Platform\HJNetworkComms\Interface\HJNetworkComms\Interoperability\Csharp\HJNetworkComms\NetworkService.i" />
+    <None Include="..\..\..\Platform\ISO11783Comms\Interface\ISO11783Comms\Interoperability\Csharp\ISO11783Comms\AddressClaim.i" />
+    <None Include="..\..\..\Platform\ISO11783Comms\Interface\ISO11783Comms\Interoperability\Csharp\ISO11783Comms\AddressClaimInterop.i" />
+    <None Include="..\..\..\Platform\ISO11783Comms\Interface\ISO11783Comms\Interoperability\Csharp\ISO11783Comms\IPDUBufferPort.i" />
+    <None Include="..\..\..\Platform\ISO11783Comms\Interface\ISO11783Comms\Interoperability\Csharp\ISO11783Comms\PDU.i" />
+    <None Include="..\..\..\Platform\ISO11783Comms\Interface\ISO11783Comms\Interoperability\Csharp\ISO11783Comms\PDUBuffer.i" />
+    <None Include="..\..\..\Platform\ISO11783Protocol\Interface\ISO11783Protocol\Interoperability\Csharp\ISO11783Protocol\ProtocolDefinitions.i" />
+    <None Include="..\..\..\Platform\ISO11783Protocol\Interface\ISO11783Protocol\Interoperability\Csharp\ISO11783Protocol\CANFrame.i" />
+    <None Include="..\..\..\Platform\NMEA2000Comms\Interface\NMEA2000Comms\Interoperability\Csharp\NMEA2000Comms\Commander.i" />
+    <None Include="..\..\..\Platform\NMEA2000Comms\Interface\NMEA2000Comms\Interoperability\Csharp\NMEA2000Comms\GroupFunction.i" />
+    <None Include="..\..\..\Platform\NMEA2000Comms\Interface\NMEA2000Comms\Interoperability\Csharp\NMEA2000Comms\GroupFunctionManager.i" />
+    <None Include="..\..\..\Platform\NMEA2000Comms\Interface\NMEA2000Comms\Interoperability\Csharp\NMEA2000Comms\Requestor.i" />
+    <None Include="..\..\HJHAL\Interface\HJHAL\Interoperability\Csharp\HJHAL\Extensions\Win32MulticastSocketDriver.i" />
+    <None Include="..\..\NMEA2000Comms\Interface\NMEA2000Comms\Interoperability\Csharp\NMEA2000Comms\FastPacket.i" />
+    <None Include="Doxyfile" />
+    <CustomBuild Include="Interface\Interoperability\Csharp\HamJet.CANComms.Interop.v1-Csharp.i">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)BuildTools\SWIG\swig.exe -c++ -cppext cpp -csharp -outdir $(ProjectDir)Source\Generated -dllimport %(Filename).dll -o $(ProjectDir)Source\Generated\%(Filename).cpp -outfile HamJet.CANComms.Interop.v1.cs -I$(ProjectDir)Interface -I$(SolutionDir)Platform\HamRTime\Interface -I$(SolutionDir)Platform\HJHAL\Interface   -I$(SolutionDir)Platform\IPCProtocol\Interface -I$(SolutionDir)Platform\BaseProtocol\Interface -I$(SolutionDir)Platform\IPCProtocol\Interface -I$(SolutionDir)Platform\HJNetworkComms\Interface -I$(SolutionDir)Platform\HJDataLinkComms\Interface -I$(SolutionDir)Platform\ISO11783Comms\Interface -I$(SolutionDir)Platform\ISO11783Protocol\Interface  -I$(SolutionDir)Platform\NMEA2000Comms\Interface -I$(SolutionDir)Platform\HJDataUtilities\Interface %(Identity) </Command>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Generating SWIG for %(Filename)</Message>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(ProjectDir)Source\Generated\%(Filename).cpp </Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)BuildTools\SWIG\swig.exe -c++ -cppext cpp -csharp -outdir $(ProjectDir)Source\Generated -dllimport %(Filename).dll -o $(ProjectDir)Source\Generated\%(Filename).cpp -outfile HamJet.CANComms.Interop.v1.cs -I$(ProjectDir)Interface -I$(SolutionDir)Platform\HamRTime\Interface -I$(SolutionDir)Platform\HJHAL\Interface   -I$(SolutionDir)Platform\IPCProtocol\Interface -I$(SolutionDir)Platform\BaseProtocol\Interface -I$(SolutionDir)Platform\IPCProtocol\Interface -I$(SolutionDir)Platform\HJNetworkComms\Interface -I$(SolutionDir)Platform\HJDataLinkComms\Interface -I$(SolutionDir)Platform\ISO11783Comms\Interface -I$(SolutionDir)Platform\ISO11783Protocol\Interface  -I$(SolutionDir)Platform\NMEA2000Comms\Interface -I$(SolutionDir)Platform\HJDataUtilities\Interface %(Identity) </Command>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Generating SWIG for %(Filename)</Message>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(ProjectDir)Source\Generated\%(Filename).cpp </Outputs>
+    </CustomBuild>
+    <None Include="HamJet.CANComms-CodeGen.mk" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\Platform\HJNetworkComms\Source\Interoperability\Csharp\PoolInterop.cpp" />
+    <ClCompile Include="..\..\..\Platform\HJNetworkComms\Source\Interoperability\Csharp\NetworkStackInterop.cpp" />
+    <ClCompile Include="Source\Generated\FunctionTriggers.cpp" />
+    <ClCompile Include="Source\Generated\HamJet.CANComms.Interop.v1-Csharp.cpp" />
+    <ClCompile Include="Source\Generated\PeriodicTriggers.cpp" />
+    <ClCompile Include="Source\Generated\PGCommandTriggers.cpp" />
+    <ClCompile Include="Source\Generated\PGComplexRequestTriggers.cpp" />
+    <ClCompile Include="Source\Generated\PGRequestTriggers.cpp" />
+    <ClCompile Include="Source\Generated\PGTriggers.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Platform\BaseProtocol\BaseProtocol-Win32.vcxproj">
+      <Project>{0746fdc0-6b5c-4e04-86af-18e040b03278}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Platform\HamRTime\HamRTime-Win32.vcxproj">
+      <Project>{6e702205-3923-46ff-a7c8-c4b12738424a}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Platform\HJDataLinkComms\HJDataLinkComms-Win32.vcxproj">
+      <Project>{47ae3dca-5ac2-4bbd-b3b5-7f198ff4921e}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Platform\HJHAL\HJHAL-Win32.vcxproj">
+      <Project>{dc9daa7c-2d6b-4a25-aa5e-13ca4743c269}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Platform\HJNetworkComms\HJNetworkComms-Win32.vcxproj">
+      <Project>{cce9845a-78c2-4fc6-9e07-0d2464053cbe}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Platform\IPCProtocol\IPCProtocol-Win32.vcxproj">
+      <Project>{3e8e408e-826b-4913-8f74-f8843e6a47db}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Platform\ISO11783Comms\ISO11783Comms-Win32.vcxproj">
+      <Project>{9a22eab1-9131-4f07-bb63-e760426df954}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Platform\ISO11783Protocol\ISO11783Protocol-Win32.vcxproj">
+      <Project>{9f93214d-565a-4b9a-8941-4f965371ff1c}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Platform\NMEA2000Comms\NMEA2000Comms-Win32.vcxproj">
+      <Project>{8441d5ab-08be-4b94-a6e4-1bbc6da9c913}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Platform\NMEA2000Protocol\NMEA2000Protocol-Win32.vcxproj">
+      <Project>{0f5ee27f-35b4-4949-9877-295298be68cd}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Platform\HJDataUtilities\HJDataUtilities-Win32.vcxproj">
+      <Project>{2406ad09-b627-467c-8ccd-366ca61c53af}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Resources\HamJet.CANComms.Interop.v1-Csharp.rc" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

@@ -1,0 +1,49 @@
+<!DOCTYPE CrossStudio_Project_File>
+<solution Name="HJDataUtilities-ARMv7EM" target="8" version="2">
+  <configuration
+    Name="Project"
+    c_preprocessor_definitions="__THUMB;CTL_TASKING"
+    hidden="Yes" />
+  <project Name="HJDataUtilities-ARMv7EM">
+    <configuration
+      Name="Common"
+      Platform="ARM"
+      arm_architecture="v7EM"
+      arm_core_type="Cortex-M4"
+      arm_instruction_set="Thumb"
+      arm_library_instruction_set="Thumb"
+      c_additional_options="-Wshadow"
+      c_enforce_ansi_checking="Yes"
+      c_preprocessor_definitions="TOOLCHAIN_RCWARM_$(StudioMajorVersion)_$(StudioMinorVersion);ARCHITECTURE_ARMV7EM"
+      c_user_include_directories="Interface"
+      gcc_c_language_standard="c11"
+      gcc_cplusplus_language_standard="c++20"
+      hidden="Yes"
+      project_type="Library" />
+    <folder Name="Interface">
+      <file file_name="Interface/HJDataUtilities/BaseTypes.h" />
+      <file file_name="Interface/HJDataUtilities/BigEndianPacker.h" />
+      <file file_name="Interface/HJDataUtilities/BigEndianUnpacker.h" />
+      <file file_name="Interface/HJDataUtilities/BitArithmetic.h" />
+      <file file_name="Interface/HJDataUtilities/BooleanLookup.h" />
+      <file file_name="Interface/HJDataUtilities/Builder.h" />
+      <file file_name="Interface/HJDataUtilities/ByteRepresentation.h" />
+      <file file_name="Interface/HJDataUtilities/Convert.h" />
+      <file file_name="Interface/HJDataUtilities/DataHelpers.h" />
+      <file file_name="Interface/HJDataUtilities/Discretionary.h" />
+      <file file_name="Interface/HJDataUtilities/Enum.h" />
+      <file file_name="Interface/HJDataUtilities/IPackable.h" />
+      <file file_name="Interface/HJDataUtilities/Lookup.h" />
+      <file file_name="Interface/HJDataUtilities/Packer.h" />
+      <file file_name="Interface/HJDataUtilities/Polyglot.h" />
+      <file file_name="Interface/HJDataUtilities/String.h" />
+      <file file_name="Interface/HJDataUtilities/Unpacker.h" />
+      <file file_name="Interface/HJDataUtilities/Utilities.h" />
+    </folder>
+    <folder Name="Source Files">
+      <configuration Name="Common" filter="c;cpp;cxx;cc;h;s;asm;inc" />
+      <file file_name="Source/Packer.cpp" />
+      <file file_name="Source/Unpacker.cpp" />
+    </folder>
+  </project>
+</solution>

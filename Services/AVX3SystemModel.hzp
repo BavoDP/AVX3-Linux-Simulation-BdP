@@ -1,0 +1,33 @@
+<!DOCTYPE CrossStudio_Project_File>
+<solution Name="AVX3SystemModel" target="8" version="2">
+  <configuration
+    Name="Common"
+    gcc_cplusplus_language_standard="c++20"
+    libcxx="Yes (No Exceptions)" />
+  <configuration
+    Name="Debug"
+    c_preprocessor_definitions="DEBUG"
+    gcc_debugging_level="Level 3"
+    gcc_optimization_level="None"
+    inherited_configurations="Solution;Project" />
+  <configuration
+    Name="Release"
+    c_preprocessor_definitions="NDEBUG;STARTUP_FROM_RESET"
+    gcc_debugging_level="Level 1"
+    gcc_optimization_level="Level 1"
+    inherited_configurations="Solution;Project"
+    linker_keep_symbols="boot_block_stub"
+    linker_output_format="hex" />
+  <configuration
+    Name="Solution"
+    build_intermediate_directory="../../Output/$(Configuration)/$(ProjectName)-RCWARMGCC"
+    build_output_directory="../../Output/$(Configuration)"
+    c_user_include_directories="./Interface;./Source;../../Platform/RowleyCTL/include;../../Platform/HamRTime/Interface;../../Platform/HJHAL/Interface;../../Platform/BaseProtocol/Interface;../../Platform/HJTypes/Interface;../../Platform/HJProtocol/Interface;../../Platform/AVX3Types/Interface;../../Platform/AVX3Protocol/Interface;../../Platform/ISO11783Types/Interface;../../Platform/ISO11783Protocol/Interface;../../Platform/HJNetworkComms/Interface;../../Platform/HJDataLinkComms/Interface;../../Platform/HJDataUtilities/Interface;../../Platform/ISO11783Comms/Interface;../../Platform/NMEA2000Comms/Interface;../../Platform/SystemModelBase/Interface;../../Platform/XCTypes/Interface;../../Platform/NMEA0183Types/Interface"
+    hidden="Yes" />
+  <folder Name="Platform Projects">
+    <import file_name="Platform/AVX3Types/AVX3Types-ARMv7EM.hzp" />
+    <import file_name="Platform/HamRTime/HamRTime-RACTL-ARMv7EM.hzp" />
+    <import file_name="Platform/ISO11783Types/ISO11783Types-ARMv7EM.hzp" />
+  </folder>
+  <import file_name="Content/AVX3SystemModel/AVX3SystemModel-ARMv7EM.hzp" />
+</solution>

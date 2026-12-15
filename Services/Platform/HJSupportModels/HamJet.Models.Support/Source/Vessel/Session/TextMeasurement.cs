@@ -1,0 +1,34 @@
+﻿using System;
+using System.Xml.Serialization;
+
+namespace HamJet.Models.Support
+{
+    public class TextMeasurement : ModelItem
+    {
+        ////////////////////////////////////////////////////////////////////////
+        // Constructors
+        ////////////////////////////////////////////////////////////////////////
+        public TextMeasurement()
+        {
+            this.Reset();
+        }
+
+        ////////////////////////////////////////////////////////////////////////
+        // Exposed Data
+        ////////////////////////////////////////////////////////////////////////
+        [XmlAttribute( "IsCaptured" )]
+        public bool IsCaptured { get; set; }
+
+        [XmlElement( "Value" )]
+        public String Value { get; set; }
+        
+        ////////////////////////////////////////////////////////////////////////
+        // Public Routines
+        ////////////////////////////////////////////////////////////////////////
+        public void Reset()
+        {
+            this.IsCaptured = false;
+            this.Value = String.Empty;
+        }
+    }
+}

@@ -1,0 +1,21 @@
+﻿using System.Xml.Serialization;
+
+namespace HamJet.Models.SystemModels.AVX3
+{
+    public class ExternalControlInterface : SystemFunction
+    {
+        ////////////////////////////////////////////////////////////////////////
+        // Constructor
+        ////////////////////////////////////////////////////////////////////////
+        public ExternalControlInterface()
+        {
+            this.Index = uint.MaxValue;
+        }
+
+        ///////////////////////////////////////////////////////////////////////
+        // Exposed Data
+        ///////////////////////////////////////////////////////////////////////
+        [XmlElement( "Index" )]
+        public uint Index { get; set; }
+    }
+}

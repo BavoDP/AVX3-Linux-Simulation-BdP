@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<protocol xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+          xsi:schemaLocation="http://hamctl/svn/Software/Applications/BuildTools/CodeGeneration/trunk/Content/CodeGen/ProtocolGen/Schema/Protocol.xsd
+          file:..\..\..\BuildTools\CodeGen\ProtocolGen\Schema\Protocol.xsd"
+          name="IPC Protocol" version="0.0">
+    <msg name="GenericPipeMessage" fmt="Invalid">
+        <description>A generic message with data. Used by type-agnostic layers</description>
+        <field name="DataLength" type="uint8_t" />
+        <array name="Data" count="128" type="uint8_t" defaultValue="0" />
+    </msg>
+    <msg name="CANMessage" fmt="CAN">
+        <description> A single CAN frame</description>
+        <field name="Arbitrator" type="uint32_t" />
+        <field name="DLC" type="uint32_t" />
+        <array name="Data" count="8" type="uint8_t" defaultValue="0" />
+        <field name="TimeStamp" type="uint32_t">
+            <description>
+                Timestamp for the message. This is intended to give a relative time between messages,
+                and to allow messages from disparate sources (such as Softings) to be considered temporally.
+                This is defined as:
+                Time in milliseconds since midnight (00:00:00), January 1, 1970,
+                coordinated universal time (UTC), in 32-bit (modulo 0x100000000).
+                This rolls over every 49d 17h 2m 47.296s - which means that '0' is
+                a valid TimeStamp.
+            </description>
+        </field>
+    </msg>
+    <msg name="ADCMessage" fmt="ADC">
+        <description>A reading on a single ADC channel on a single ADC port</description>
+        <field name="Port" type="uint16_t" />
+        <field name="Channel" type="uint16_t" />
+        <field name="Value" type="uint16_t" />
+    </msg>
+    <msg name="IOPinMessage" fmt="IOPin">
+        <description>A reading on a single GPIO pin on a single GPIO port</description>
+        <field name="Port" type="uint16_t" />
+        <field name="Channel" type="uint16_t" />
+        <field name="IsSet" type="bool" />
+        <fill width="7"/>
+    </msg>
+    <msg name="PWMMessage" fmt="PWM">
+        <description>A PWM demand on a single PWM channel</description>
+        <field name="Port" type="uint16_t" />
+        <field name="Channel" type="uint16_t" />
+        <field name="Enabled" type="bool" />
+        <field name="Frequency" type="uint16_t" />
+        <field name="Duty" type="uint16_t" />
+        <fill width="7"/>
+    </msg>
+    <msg name="UARTMessage" fmt="UART">
+        <description>A block of UART data</description>
+        <field name="Port" type="uint32_t" />
+        <field name="Frame" type="FrameType" />
+        <field name="DataLength" type="uint8_t" />
+        <array name="Data" count="128" type="uint8_t" defaultValue="0" />
+    </msg>
+    <msg name="SPIMessage" fmt="SPI">
+        <description>A block of SPI data</description>
+        <field name="Port" type="uint16_t" />
+        <field name="DataLength" type="uint16_t" />
+        <array name="Data" count="128" type="uint8_t" defaultValue="0" />
+    </msg>
+    <msg name="I2CMessage" fmt="I2C">
+        <description>A frame of I2C data</description>
+        <field name="Port" type="uint16_t" />
+        <field name="SlaveAddress" type="uint16_t" />
+        <field name="DataLength" type="uint8_t" />
+        <array name="Data" count="16" type="uint8_t" defaultValue="0" />
+    </msg>
+    <msg name="ConstantCurrentMessage" fmt="ConstantCurrent">
+        <description>A frame of ConstantCurrent data</description>
+        <field name="Port" type="uint16_t" />
+        <field name="Channel" type="uint16_t" />
+        <field name="CurrentMilliamps" type="uint16_t" />
+    </msg>
+    <msg name="DACMessage" fmt="DAC">
+        <description>A DAC demand on a single DAC channel</description>
+        <field name="Port" type="uint16_t" />
+        <field name="Channel" type="uint16_t" />
+        <field name="Value" type="uint16_t" />
+    </msg>
+    <msg name="CaptureMessage" fmt="Capture">
+        <description>A set of Capture events on a single Capture channel</description>
+        <field name="Port" type="uint16_t" />
+        <field name="Channel" type="uint16_t" />
+        <field name="Number Of Counts" type="uint16_t" />
+        <array name="Counts" type="uint16_t" count="8" defaultValue="0" />
+    </msg>
+    <msg name="AACMessage" fmt="AAC">
+        <description>A AAC configuration on a single AAC channel</description>
+        <field name="Port" type="uint16_t" />
+        <field name="Channel" type="uint16_t" />
+        <field name="Mode" type="uint16_t" />
+        <field name="Enable" type="bool" />
+        <fill width="7"/>
+    </msg>
+    <msg name="PowerTrainMessage" fmt="PowerTrain">
+        <description>A message describing the Power Train state</description>
+        <!-- Engine Speed type is actually HJTypes::RPM -->
+        <field name="EngineSpeed" type="uint16_t" />
+        <!-- Shaft Speed type is actually HJTypes::RPM -->
+        <field name="ShaftSpeed" type="uint16_t" />
+        <!-- Gearbox State type is actually HJTypes::GearboxState -->
+        <field name="GearboxState" type="uint8_t" />
+    </msg>
+    <msg name="VRUMessage" fmt="VRU">
+        <description>A frame of VRU data</description>
+        <!-- Acceleration type is actually HJTypes::Acceleration, Bipolar -->
+        <!-- Orientation type is actually HJTypes::Angle, Bipolar -->
+        <!-- Velocity type is actually HJTypes::Angular Velocity, Bipolar -->
+        <field name="Port" type="uint16_t" />
+        <field name="AccelerationX" type="int16_t" />
+        <field name="AccelerationY" type="int16_t" />
+        <field name="AccelerationZ" type="int16_t" />
+        <field name="OrientationRoll" type="int16_t" />
+        <field name="OrientationPitch" type="int16_t" />
+        <field name="OrientationYaw" type="int16_t" />
+        <field name="VelocityRoll" type="int16_t" />
+        <field name="VelocityPitch" type="int16_t" />
+        <field name="VelocityYaw" type="int16_t" />
+    </msg>
+    <msg name="PotentiometerMessage" fmt="Potentiometer">
+        <description>A Potentiometer demand on a single Potentiometer channel</description>
+        <field name="Port" type="uint16_t" />
+        <field name="Channel" type="uint16_t" />
+        <field name="Value" type="uint16_t" />
+    </msg>
+    <msg name="PDUMessage" fmt="PDU">
+        <description>
+            A transport for PDUs directly over IPC. Sized to match what we currently support
+            over CAN (1785 with ISO11783 Connected Mode).
+            PENDING: Check this works in all target environments.
+            PENDING: If we don't ever need this much, consider reducing or adding variable sized arrays
+            to this Protocol to reduce the memory and CPU requirements.
+        </description>
+        <field name="PGN" type="uint32_t" />
+        <field name="Destination Address" type="uint8_t">
+            <description>
+                Treated as ISO11783Protocol::Address
+            </description>
+        </field>
+        <field name="Source Address"  type="uint8_t">
+            <description>Treated as ISO11783Protocol::Address</description>
+        </field>
+        <field name="Data Length" type="uint16_t" />
+        <array name="Data" count="1785" type="uint8_t" defaultValue="0" />
+    </msg>
+    <msg name="AxisInputMessage" fmt="AxisInput">
+        <description>
+            Used to command an input axis to a given value, e.g. in a HW Emulator
+        </description>
+        <field name="Identifier" type="uint8_t" />
+        <!-- Input type is actually HJTypes::Signal, Bipolar -->
+        <field name="Input" type="int16_t" />
+    </msg>
+    <msg name="ButtonPressMessage" fmt="ButtonPress">
+        <description>
+            Used to trigger a button push for a given time (in ms). Setting
+            PressTime to zero will cancel any existing push.
+        </description>
+        <field name="Identifier" type="uint8_t" />
+        <field name="PressTime" type="uint16_t" />
+    </msg>
+    <msg name="PulseInMessage" fmt="PulseIn">
+        <description>A Pulse In input on a single Pulse In channel</description>
+        <field name="Port" type="uint16_t" />
+        <field name="Channel" type="uint16_t" />
+        <field name="Frequency" type="uint32_t" />
+        <field name="DutyCycle" type="uint16_t" />
+    </msg>
+    <msg name="PulseOutMessage" fmt="PulseOut">
+      <description>A Pulse Out pattern on a single Pulse Out Port</description>
+      <field name="Port" type="uint16_t" />
+      <field name="Frequency" type="int32_t" />
+    </msg>
+    <msg name="LevelWireMessage" fmt="LevelWire">
+        <description>
+            Used to communicate a digital level between a Level Source and Level Sink Wire.
+        </description>
+        <field name="Identifier" type="uint16_t" />
+        <field name="IsHigh" type="bool" />
+        <fill width="7"/>
+    </msg>
+    <msg name="VoltageWireMessage" fmt="VoltageWire">
+        <description>
+            Used to communicate an analog voltage level between a Voltage Source and Voltage Sink Wire.
+        </description>
+        <field name="Identifier" type="uint16_t" />
+        <field name="MilliVolts" type="uint16_t">
+            <description>0 : ~65V with 1 mV resolution.</description>
+        </field>
+    </msg>
+    <msg name="CurrentWireMessage" fmt="CurrentWire">
+        <description>
+            Used to communicate an analog current level between a Current Source and Current Sink Wire.
+        </description>
+        <field name="Identifier" type="uint16_t" />
+        <field name="MicroAmps" type="uint32_t">
+            <description>"0 : ~4.2kA with 1uA resolution.</description>
+        </field>
+    </msg>
+    <msg name="PulseWireMessage" fmt="PulseWire">
+        <description>
+            Used to communicate a pulse train between a Pulse Source and Pulse Sink Wire.
+        </description>
+        <field name="Identifier" type="uint16_t" />
+        <field name="MilliHertz" type="int32_t">
+            <description>-~2.1MHz : ~2.1MHz with 1mHz resolution</description>
+        </field>
+    </msg>
+    <msg name="LEDStatusMessage" fmt="LEDStatus">
+        <description>
+            Used to communicate led status message for automation.
+        </description>
+        <field name="Identifier" type="uint16_t" />
+        <field name="LedState" type="uint8_t" />
+    </msg>
+    <msg name="VoltageLevelMessage" fmt="VoltageLevel">
+        <description>
+            Used to communicate an voltage level for automation.
+        </description>
+        <field name="Identifier" type="uint16_t" />
+        <field name="MilliVolts" type="uint16_t" />
+    </msg>
+    <msg name="ShoreChargingDemandMessage" fmt="ShoreChargingDemand">
+        <description>
+            Used for emulation of Shore Charging systems
+        </description>
+        <field name="Voltage" type="uint16_t">
+            <description>0 to 65.535kV with 1V resolution</description>
+        </field>
+        <field name="SwitchState" type="bool" />
+        <field name="Current" type="uint16_t">
+            <description>0 to 65.535kA with 1A resolution</description>
+        </field>
+        <fill width="7"/>
+    </msg>
+    <msg name="ShoreChargingFeedbackMessage" fmt="ShoreChargingFeedback">
+        <description>
+            Used for emulation of Shore Charging systems
+        </description>
+        <field name="InletVoltage" type="uint16_t">
+            <description>0 to 65.535kV with 1V resolution</description>
+        </field>
+        <field name="DCLinkVoltage" type="uint16_t">
+            <description>0 to 65.535kV with 1V resolution</description>
+        </field>
+        <field name="SwitchState" type="bool" />
+        <field name="Current" type="uint16_t">
+            <description>0 to 65.535kA with 1A resolution</description>
+        </field>
+        <fill width="7"/>
+    </msg>
+    <msg name="DigitalInputMessage" fmt="DigitalInput">
+        <description>Used to set input state of a Digital Input</description>
+        <field name="Identifier" type="uint16_t" />
+        <field name="Input Is Active" type="uint16_t" />
+    </msg>
+    <msg name="DigitalOutputMessage" fmt="DigitalOutput">
+        <description>Used for requesting output state of a Digital Output</description>
+        <field name="Identifier" type="uint16_t" />
+        <field name="Digital Output" type="uint16_t" />
+    </msg>
+    <msg name="AnalogueInputMessage" fmt="AnalogueInput">
+        <description>Used for setting single analogue Input</description>
+        <field name="Identifier" type="uint16_t" />
+        <field name="Analog Input" type="uint32_t" />
+    </msg>
+    <msg name="AnalogueOutputMessage" fmt="AnalogueOutput">
+        <description>Reading of a single analogue Output</description>
+        <field name="Identifier" type="uint16_t" />
+        <field name="Analog Output" type="uint32_t" />
+    </msg>
+    <msg name="RelayStateMessage" fmt="RelayState">
+        <description>Reading state of a Relay output</description>
+        <field name="Identifier" type="uint16_t" />
+        <field name="State" type="uint16_t" />
+    </msg>
+</protocol>
