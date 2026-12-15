@@ -12,7 +12,6 @@ namespace AVX3.PCUEmulator.ViewModel
     {
 
         private readonly PCUEmulatorModel _model;
-        private IPCInputManager _inputManager;
 
         ///////////////////////////////////////////////////////////////////////
         // Constructor
@@ -22,7 +21,6 @@ namespace AVX3.PCUEmulator.ViewModel
             try
             {
                 _model = new PCUEmulatorModel( unitInstance, uiPipeName, location );
-                _inputManager = new IPCInputManager( uiPipeName );
 
             }
             catch ( Exception e )

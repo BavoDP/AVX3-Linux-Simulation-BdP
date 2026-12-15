@@ -8,6 +8,8 @@ namespace AVX3.PCUEmulator.Model
     public class PCUEmulatorModel : BasePCUEmulatorModel
     {
 
+        private IPCInputManager _inputManager;
+
         public PCUEmulatorModel( UInt32 unitInstance, string uiPipeName, int location)
         {
             string PCUUmainHALFilePath = base.GetHALFilePath( "PCUmain" );
@@ -214,6 +216,7 @@ namespace AVX3.PCUEmulator.Model
                                                                                              this.MainBMicro.IOPin( "T", "ENG_DISENGAGE" ) );
                 this.ConnectEngineGearboxLoom( location );
 
+                _inputManager = new IPCInputManager( uiPipeName );
 
             }
             catch ( Exception e )

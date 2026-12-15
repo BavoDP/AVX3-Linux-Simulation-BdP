@@ -12,7 +12,6 @@ namespace AVX3.PCUEmulator.ViewModel
     public class PCUv2EmulatorViewModel : BasePCUEmulatorViewModel
     {
         private readonly PCUv2EmulatorModel _model;
-        private IPCInputManager _inputManager;
 
         ///////////////////////////////////////////////////////////////////////
         // Constructor
@@ -24,7 +23,6 @@ namespace AVX3.PCUEmulator.ViewModel
                 _model = new PCUv2EmulatorModel( unitInstance, uiPipeName, location, guiDir );
 
 
-                _inputManager = new IPCInputManager( uiPipeName );
 
             }
             catch ( Exception e )

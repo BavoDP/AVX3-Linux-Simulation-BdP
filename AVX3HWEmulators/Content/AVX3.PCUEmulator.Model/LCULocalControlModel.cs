@@ -5,18 +5,22 @@ using AVX3.HWEmulators.ViewModel;
 using HamJet.HWEmulation.Model;
 using HamJet.HWEmulation.ViewModel;
 using HamJet.HWEmulation.ViewModel.HelperClasses;
+using HamJet.Types.PLETypes;
 
 namespace AVX3.PCUEmulator.Model
 {
     public class LCULocalControlModel
     {
 
+        private IPCInputManager _inputManager;
 
         public LCULocalControlModel( UInt32 unitInstance, string lcumainHALFilePath,
                                  USART usartA, USART usartB, string guiDir, string uiPipename )
         {
             try
             {
+                _inputManager = new IPCInputManager( uiPipename );
+
                 // LCUmain micro
                 this.MainMicro = new MicroViewModel( lcumainHALFilePath, unitInstance, 0 );
 
@@ -65,6 +69,8 @@ namespace AVX3.PCUEmulator.Model
                 this.InitialisationException = e;
             }
         }
+
+        public IPCInputManager InputManager { get; private set; }
 
         public MicroViewModel MainMicro { get; private set; }
 

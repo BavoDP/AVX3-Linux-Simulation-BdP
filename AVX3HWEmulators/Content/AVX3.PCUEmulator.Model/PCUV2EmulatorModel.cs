@@ -11,6 +11,8 @@ namespace AVX3.PCUEmulator.Model
 {
     public class PCUv2EmulatorModel : BasePCUEmulatorModel
     {
+        private IPCInputManager _inputManager;
+
         public PCUv2EmulatorModel( UInt32 unitInstance, string uiPipeName, int location, string guiDir )
         {
             string PCUUmainV2HALFilePath = base.GetHALFilePath( "PCUmain", "h200" );
@@ -305,6 +307,7 @@ namespace AVX3.PCUEmulator.Model
                                                                                 batterySelected );
 
 
+                _inputManager = new IPCInputManager( uiPipeName );
             }
             catch ( Exception e )
             {

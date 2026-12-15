@@ -4,7 +4,7 @@ namespace AVX3.PCUEmulatorConsole
 {
     internal class Program
     {
-        private static PCUEmulatorModel? _PCUEmulatorApp;
+        private static PCUv2EmulatorModel? _PCUEmulatorApp;
         static async Task Main( string[] args )
         {
 
@@ -12,6 +12,8 @@ namespace AVX3.PCUEmulatorConsole
             int location = 0;
             string simIdentifier = "";
             string appIdentifier = String.Format( "PCU0" );
+            // We will default to using the installed BT8XXLCDEmulator if nothing has been specifically specified
+            string guiDir = null;
             bool resetPosition = false;
 
 
@@ -36,6 +38,10 @@ namespace AVX3.PCUEmulatorConsole
                     else if ( argItems[0].ToLowerInvariant() == "-location" )
                     {
                         location = Convert.ToInt32( argItems[1] );
+                    }
+                    else if ( argItems[0].ToLowerInvariant() == "-guidir" )
+                    {
+                        guiDir = argItems[1];
                     }
                     else
                     {
@@ -73,7 +79,7 @@ namespace AVX3.PCUEmulatorConsole
 
             try
             {
-                _PCUEmulatorApp = new PCUEmulatorModel( unitInstance, appIdentifier, location );
+                _PCUEmulatorApp = new PCUv2EmulatorModel( unitInstance, appIdentifier, location, guiDir );
                 if ( _PCUEmulatorApp.InitialisationException != null )
                 {
                     Console.Error.WriteLine( $"PCU emulator failed to initialise: {_PCUEmulatorApp.InitialisationException}" );

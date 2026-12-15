@@ -13,7 +13,6 @@ namespace AVX3.PCUEmulator.ViewModel
     {
 
         private readonly LCULocalControlModel _model;
-        private IPCInputManager _inputManager;
 
         public LCULocalControlViewModel( UInt32 unitInstance, string lcumainHALFilePath,
                                          USART usartA, USART usartB, string guiDir, HWEmulatorViewModel parentViewModel, string uiPipename)
@@ -22,22 +21,20 @@ namespace AVX3.PCUEmulator.ViewModel
             {
                 _model = new LCULocalControlModel( unitInstance, lcumainHALFilePath, usartA, usartB, guiDir, uiPipename );
 
-                _inputManager = new IPCInputManager( uiPipename );
+                _model.InputManager.Register( AutomationIdentifier.LCULocalOnOffButton, this.LocalOnOffButton );
+                _model.InputManager.Register( AutomationIdentifier.LCUNavUpButton, this.NavUpButton );
+                _model.InputManager.Register( AutomationIdentifier.LCUNavDownButton, this.NavDownButton );
+                _model.InputManager.Register( AutomationIdentifier.LCUNavEscButton, this.NavEscButton );
+                _model.InputManager.Register( AutomationIdentifier.LCUNavEnterButton, this.NavEnterButton );
 
-                _inputManager.Register( AutomationIdentifier.LCULocalOnOffButton, this.LocalOnOffButton );
-                _inputManager.Register( AutomationIdentifier.LCUNavUpButton, this.NavUpButton );
-                _inputManager.Register( AutomationIdentifier.LCUNavDownButton, this.NavDownButton );
-                _inputManager.Register( AutomationIdentifier.LCUNavEscButton, this.NavEscButton );
-                _inputManager.Register( AutomationIdentifier.LCUNavEnterButton, this.NavEnterButton );
-
-                _inputManager.Register( AutomationIdentifier.LCUIncrementRPMButton, this.IncrementRPMButton );
-                _inputManager.Register( AutomationIdentifier.LCUDecrementRPMButton, this.DecrementRPMButton );
-                _inputManager.Register( AutomationIdentifier.LCUStarboardSteeringButton, this.StarboardSteeringButton );
-                _inputManager.Register( AutomationIdentifier.LCUPortSteeringButton, this.PortSteeringButton );
-                _inputManager.Register( AutomationIdentifier.LCUIncrementReverseButton, this.IncrementReverseButton );
-                _inputManager.Register( AutomationIdentifier.LCUDecrementReverseButton, this.DecrementReverseButton );
-                _inputManager.Register( AutomationIdentifier.LCUGearboxButton, this.ChangeGearboxStateButton );
-                _inputManager.Register( AutomationIdentifier.LCUAlarmAcknowledgeButton, this.AlarmAcknowledgeButton );
+                _model.InputManager.Register( AutomationIdentifier.LCUIncrementRPMButton, this.IncrementRPMButton );
+                _model.InputManager.Register( AutomationIdentifier.LCUDecrementRPMButton, this.DecrementRPMButton );
+                _model.InputManager.Register( AutomationIdentifier.LCUStarboardSteeringButton, this.StarboardSteeringButton );
+                _model.InputManager.Register( AutomationIdentifier.LCUPortSteeringButton, this.PortSteeringButton );
+                _model.InputManager.Register( AutomationIdentifier.LCUIncrementReverseButton, this.IncrementReverseButton );
+                _model.InputManager.Register( AutomationIdentifier.LCUDecrementReverseButton, this.DecrementReverseButton );
+                _model.InputManager.Register( AutomationIdentifier.LCUGearboxButton, this.ChangeGearboxStateButton );
+                _model.InputManager.Register( AutomationIdentifier.LCUAlarmAcknowledgeButton, this.AlarmAcknowledgeButton );
 
 
                 this.LocalOnOffButton = new SharedButtonViewModel( this.MainMicro.ADCChannel( "ADC2", "BTN5" ), null, HMISymbolDatabase.PowerSymbol );
