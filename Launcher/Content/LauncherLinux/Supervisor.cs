@@ -1,0 +1,211 @@
+using System.Diagnostics;
+using System.Runtime.InteropServices;
+using System.Text.Json;
+using HamJet.Models.Simulation;
+
+namespace LauncherLinux;
+
+public sealed class Supervisor
+{
+    private const int SIGTERM = 15;
+
+    [DllImport( "libc", SetLastError = true )]
+    private static extern int kill( int pid, int signal );
+
+    public static void Terminate( int pid ) => kill( pid, SIGTERM );
+
+    public sealed record RunningProgram( PlannedProgram Program, Process Process );
+
+    private readonly LauncherSettings _settings;
+    private readonly string _baseDirectory;
+    private readonly string? _logDirectory;
+    private readonly List<RunningProgram> _running = new();
+
+    public Supervisor( LauncherSettings settings, string baseDirectory, string? logDirectory )
+    {
+        _settings = settings;
+        _baseDirectory = baseDirectory;
+        _logDirectory = logDirectory;
+    }
+
+    public IReadOnlyList<RunningProgram> Running => _running;
+
+    public int AliveCount => _running.Count( r => !r.Process.HasExited );
+
+    public void StartAll( IReadOnlyList<PlannedProgram> programs, bool useDelays, CancellationToken cancel )
+    {
+        int? lastOrder = null;
+
+        foreach ( PlannedProgram program in programs )
+        {
+            if ( cancel.IsCancellationRequested )
+            {
+                break;
+            }
+
+            if ( useDelays && lastOrder != null && lastOrder != program.StartOrder )
+            {
+                cancel.WaitHandle.WaitOne( _settings.InterCategoryDelay );
+            }
+            lastOrder = program.StartOrder;
+
+            if ( Start( program ) && useDelays )
+            {
+                cancel.WaitHandle.WaitOne( DelayFor( program.Type ) );
+            }
+        }
+    }
+
+    // SIGTERM everything (reverse start order), wait for a grace period, then SIGKILL what is left
+    public void StopAll()
+    {
+        foreach ( RunningProgram r in Enumerable.Reverse( _running ) )
+        {
+            if ( !r.Process.HasExited )
+            {
+                kill( r.Process.Id, SIGTERM );
+            }
+        }
+
+        var deadline = DateTime.UtcNow.AddMilliseconds( _settings.StopTimeoutMs );
+        while ( AliveCount > 0 && DateTime.UtcNow < deadline )
+        {
+            Thread.Sleep( 50 );
+        }
+
+        foreach ( RunningProgram r in _running.Where( r => !r.Process.HasExited ) )
+        {
+            Console.WriteLine( $"Killing {r.Program.FullName} (pid {r.Process.Id}) - did not stop in time" );
+            r.Process.Kill( entireProcessTree: true );
+        }
+    }
+
+    private bool Start( PlannedProgram program )
+    {
+        string commandLine = program.CommandLine;
+        int space = commandLine.IndexOf( ' ' );
+        string executable = ( space < 0 ? commandLine : commandLine[..space] ).Replace( '\\', '/' );
+        string arguments = space < 0 ? string.Empty : commandLine[( space + 1 )..].Trim();
+
+        string workingDirectory = _baseDirectory;
+        if ( executable.Contains( '/' ) )
+        {
+            executable = Path.GetFullPath( executable, _baseDirectory );
+            workingDirectory = Path.GetDirectoryName( executable ) ?? _baseDirectory;
+
+            if ( !File.Exists( executable ) )
+            {
+                Console.Error.WriteLine( $"FAILED  {program.FullName}: {executable} not found" );
+                return false;
+            }
+        }
+
+        var info = new ProcessStartInfo
+        {
+            FileName = executable,
+            Arguments = arguments,
+            WorkingDirectory = workingDirectory,
+            UseShellExecute = false,
+            RedirectStandardOutput = _logDirectory != null,
+            RedirectStandardError = _logDirectory != null
+        };
+
+        try
+        {
+            var process = Process.Start( info ) ?? throw new InvalidOperationException( "No process created" );
+            if ( _logDirectory != null )
+            {
+                PumpToLog( process, program );
+            }
+            _running.Add( new RunningProgram( program, process ) );
+            Console.WriteLine( $"STARTED {program.FullName} (pid {process.Id})" );
+            return true;
+        }
+        catch ( Exception exception )
+        {
+            Console.Error.WriteLine( $"FAILED  {program.FullName}: {exception.Message}" );
+            return false;
+        }
+    }
+
+    private void PumpToLog( Process process, PlannedProgram program )
+    {
+        Directory.CreateDirectory( _logDirectory! );
+        string safeName = string.Concat( program.FullName.Select( c => char.IsLetterOrDigit( c ) || c is '-' or '_' or '.' ? c : '_' ) );
+        var writer = new StreamWriter( Path.Combine( _logDirectory!, $"{safeName}.log" ), append: false ) { AutoFlush = true };
+        var gate = new object();
+
+        void Write( string? line )
+        {
+            if ( line != null )
+            {
+                lock ( gate ) { writer.WriteLine( line ); }
+            }
+        }
+
+        process.OutputDataReceived += ( _, e ) => Write( e.Data );
+        process.ErrorDataReceived += ( _, e ) => Write( e.Data );
+        process.BeginOutputReadLine();
+        process.BeginErrorReadLine();
+    }
+
+    private int DelayFor( ProgramType type ) => type switch
+    {
+        ProgramType.NodeApp => _settings.InterNodeAppDelay,
+        ProgramType.HWEmulator => _settings.InterHWEmulatorDelay,
+        ProgramType.BusEmulator => _settings.InterBusEmulatorDelay,
+        ProgramType.DevTool => _settings.InterDevToolDelay,
+        _ => 0
+    };
+}
+
+// Lets "stop" and "status" (separate invocations) find a running "start".
+public sealed class LauncherState
+{
+    public sealed record Entry( string Name, int Pid, DateTime StartUtc );
+
+    public int LauncherPid { get; set; }
+    public DateTime LauncherStartUtc { get; set; }
+    public string Config { get; set; } = string.Empty;
+    public List<Entry> Programs { get; set; } = new();
+
+    private static string FilePath =>
+        Path.Combine( System.Environment.GetEnvironmentVariable( "XDG_RUNTIME_DIR" ) ?? Path.GetTempPath(),
+                      $"avx3-launcher-{System.Environment.UserName}.json" );
+
+    public static LauncherState? Load()
+    {
+        try
+        {
+            return File.Exists( FilePath ) ? JsonSerializer.Deserialize<LauncherState>( File.ReadAllText( FilePath ) ) : null;
+        }
+        catch ( JsonException )
+        {
+            return null;
+        }
+    }
+
+    public void Save() => File.WriteAllText( FilePath, JsonSerializer.Serialize( this ) );
+
+    public static void Delete()
+    {
+        if ( File.Exists( FilePath ) )
+        {
+            File.Delete( FilePath );
+        }
+    }
+
+    // Guards against pid reuse: the pid must belong to a process started when we recorded it
+    public static bool IsAlive( int pid, DateTime startUtc )
+    {
+        try
+        {
+            using Process process = Process.GetProcessById( pid );
+            return !process.HasExited && Math.Abs( ( process.StartTime.ToUniversalTime() - startUtc ).TotalSeconds ) < 2;
+        }
+        catch ( Exception )
+        {
+            return false;
+        }
+    }
+}

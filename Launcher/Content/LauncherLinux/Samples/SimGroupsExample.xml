@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Same format as the Win32 Launcher's SimGroups*.xml. Paths are relative to --base-dir (default: current directory). -->
+<group name="Example" tags="">
+  <env>NVSTORE=Example/RingBus</env>
+  <group name="PortOuter PLine" tags="P-line">
+    <env>UNITGUID=80009 UNIT=JCU</env>
+    <program name="JCUControl (80009-0)" type="NodeApp" tags="">./JCUControl -HW.unitinstance=6 -HW.microinstance=0 -HW.unittype=%%UNIT%% -HW.nvstore=%%NVSTORE%% -ID.unitguid=%%UNITGUID%% -ID.deviceid=0</program>
+    <program name="JCUEmulator (80009)" type="HWEmulator" tags="">dotnet AVX3.JCUEmulator.dll -appIdentifier=JCU0 -unitinstance=6 -location=0</program>
+  </group>
+</group>

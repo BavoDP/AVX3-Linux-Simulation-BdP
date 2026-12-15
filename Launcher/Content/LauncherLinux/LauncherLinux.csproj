@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>LauncherLinux</AssemblyName>
+    <RootNamespace>LauncherLinux</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <!--
+    Reuse the SimGroups XML model from the Win32 Launcher's HamJet.Models.Simulation library
+    (compiled in directly, since that library targets net10.0-windows/x86). One schema, one source of truth.
+  -->
+  <PropertyGroup>
+    <SimModelDir>..\..\Platform\HJSimulationModels\HamJet.Models.Simulation\Source\ProgramGroups\</SimModelDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(SimModelDir)ProgramGroupModel.cs" Link="SimModel\ProgramGroupModel.cs" />
+    <Compile Include="$(SimModelDir)ProgramModel.cs" Link="SimModel\ProgramModel.cs" />
+    <Compile Include="$(SimModelDir)Enums\ProgramType.cs" Link="SimModel\ProgramType.cs" />
+    <Compile Include="$(SimModelDir)HelperClasses\NamedElement.cs" Link="SimModel\NamedElement.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Samples\*.xml" CopyToOutputDirectory="PreserveNewest" LinkBase="Samples" />
+  </ItemGroup>
+</Project>
