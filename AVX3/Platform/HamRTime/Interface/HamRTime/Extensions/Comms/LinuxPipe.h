@@ -41,6 +41,10 @@ namespace Comms
         return dir + "CoreFxPipe_" + (pleaf != nullptr ? pleaf + 1 : name);
     }
 
+    /// Logs a message sent (TX) or received (RX) on a pipe or UDP end point, as hex. Callers should check
+    /// Pipe::VerboseMessages first.
+    void LogMessage( const char* direction, const char* name, const uint8_t* pbuffer, uint32_t count );
+
     /// Base class for the different types of pipe.
     ///
     class Pipe : public EndPoint

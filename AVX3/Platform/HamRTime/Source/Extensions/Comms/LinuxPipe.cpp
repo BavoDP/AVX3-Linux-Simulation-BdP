@@ -29,7 +29,7 @@ namespace Comms
     static const uint32_t MaxFrameSize = 1024 * 1024;
 
     // Logs a message sent (TX) or received (RX) on the pipe, as hex. Only used when VerboseMessages is set.
-    static void LogMessage( const char* direction, const char* pipeName, const uint8_t* pbuffer, uint32_t count )
+    void LogMessage( const char* direction, const char* pipeName, const uint8_t* pbuffer, uint32_t count )
     {
         static const uint32_t MaxBytesLogged = 256;
         const uint32_t shown = count < MaxBytesLogged ? count : MaxBytesLogged;

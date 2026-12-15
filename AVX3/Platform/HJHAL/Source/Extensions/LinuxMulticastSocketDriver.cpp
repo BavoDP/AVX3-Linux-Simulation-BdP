@@ -5,6 +5,7 @@
 // Includes
 #include "HJHAL/Extensions/LinuxMulticastSocketDriver.h"
 #include "HamRTime/Diagnostics/Debug.h"
+#include "HamRTime/Extensions/Comms/LinuxPipe.h"
 #include "HamRTime/Diagnostics/Trace.h"
 #include "HJDataUtilities/Packer.h"
 #include "HJDataUtilities/Unpacker.h"
@@ -97,8 +98,12 @@ void LinuxMulticastSocketDriver::Send( uint8_t* pbuffer, uint32_t bufferSize, IS
     uint32_t count = process( &( pbuffer[_HeaderSize] ), bufferSize - _HeaderSize );
 
     // Send It
-    sendto( _socket, pbuffer, count + _HeaderSize, 0,
-            reinterpret_cast<const sockaddr*>( &_addrSend ), sizeof( _addrSend ) );
+    ssize_t sent = sendto( _socket, pbuffer, count + _HeaderSize, 0,
+                           reinterpret_cast<const sockaddr*>( &_addrSend ), sizeof( _addrSend ) );
+    if ( sent >= 0 && HamJet::RTE::Comms::Pipe::VerboseMessages )
+    {
+        HamJet::RTE::Comms::LogMessage( "TX", "UDP", pbuffer + _HeaderSize, count );
+    }
 }
 
 uint32_t LinuxMulticastSocketDriver::Fetch( uint8_t* pbuffer, uint32_t bufferSize, IFetchProcessFunctor& process )
@@ -129,6 +134,10 @@ uint32_t LinuxMulticastSocketDriver::Fetch( uint8_t* pbuffer, uint32_t bufferSiz
 
     // Process just the data remaining after the header
     uint32_t dataCount = static_cast<uint32_t>( n ) - _HeaderSize;
+    if ( HamJet::RTE::Comms::Pipe::VerboseMessages )
+    {
+        HamJet::RTE::Comms::LogMessage( "RX", "UDP", &( pbuffer[_HeaderSize] ), dataCount );
+    }
     process( &( pbuffer[_HeaderSize] ), dataCount );
     return dataCount;
 }

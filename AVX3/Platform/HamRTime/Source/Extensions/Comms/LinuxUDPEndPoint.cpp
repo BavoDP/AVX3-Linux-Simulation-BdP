@@ -6,6 +6,7 @@
 ///
 
 #include "HamRTime/Extensions/Comms/LinuxUDPEndPoint.h"
+#include "HamRTime/Extensions/Comms/LinuxPipe.h"
 #include "HamRTime/Diagnostics/Debug.h"
 #include "HamRTime/Diagnostics/Trace.h"
 
@@ -116,6 +117,10 @@ namespace HamJet::RTE::Comms
 
             ssize_t sent = sendto( _socket, buf, count + 4, 0,
                                    reinterpret_cast<const struct sockaddr*>( &_addrSend ), sizeof( _addrSend ) );
+            if ( sent >= 0 && Pipe::VerboseMessages )
+            {
+                LogMessage( "TX", "UDP", pbuffer, count );
+            }
             return sent >= 0;
         }
         return false;
@@ -159,6 +164,10 @@ namespace HamJet::RTE::Comms
             if ( _pdataHandler != nullptr && UnpackU32LE( _rxBuffer ) != static_cast<uint32_t>( getpid() ) )
             {
                 _messageCount++;
+                if ( Pipe::VerboseMessages )
+                {
+                    LogMessage( "RX", "UDP", _rxBuffer + 4, count - 4 );
+                }
                 if ( !_pdataHandler->Dispatch( this, _rxBuffer + 4, count - 4 ) )
                 {
                     Diagnostics::Trace::WriteLine( "Error in UDPEndPoint::Dispatch()" );

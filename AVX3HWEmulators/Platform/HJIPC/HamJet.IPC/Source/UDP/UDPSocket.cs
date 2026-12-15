@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Diagnostics;
 
 using HamJet.IPC;
+using HamJet.IPC.NamedPipes;
 using HamJet.Data.Utilities;
 using HamJet.Diagnostics.App;
 
@@ -119,6 +120,10 @@ namespace HamJet.Services.IPC
                 {
                     int bytesSent = _udpClient.Send( buffer, buffer.Length, sendEndPoint );
                     bool success = ( bytesSent == totalLength );
+                    if ( success && PipeLog.VerboseMessages )
+                    {
+                        PipeLog.Message( "TX", $"UDP:{_port}", bytes.ToArray(), bytes.Length );
+                    }
                     // PENDING: Log failure?
                     return success;
                 }
@@ -151,6 +156,10 @@ namespace HamJet.Services.IPC
                 {
                     int bytesSent = await _udpClient.SendAsync( buffer, buffer.Length, sendEndPoint );
                     bool success = ( bytesSent == totalLength );
+                    if ( success && PipeLog.VerboseMessages )
+                    {
+                        PipeLog.Message( "TX", $"UDP:{_port}", bytes, bytes.Length );
+                    }
                     // PENDING: Log failure?
                     return success;
                 }
@@ -227,6 +236,7 @@ namespace HamJet.Services.IPC
 
                         if ( message != null )
                         {
+                            PipeLog.Message( "RX", $"UDP:{_port}", message, message.Length );
                             if ( _useSenderAsEndPoint )
                             {
                                 _sendEndPoint = remoteEndPoint;
