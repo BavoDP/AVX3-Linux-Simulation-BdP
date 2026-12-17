@@ -688,11 +688,11 @@ namespace
         static char buffer[50];
         if ( Configuration::GetUInt( "HW", "microinstance" ) )
         {
-            printf( buffer, sizeof( buffer ), pformat, 'B' );
+            snprintf( buffer, sizeof( buffer ), pformat, 'B' );
         }
         else
         {
-            printf( buffer, sizeof( buffer ), pformat, 'A' );
+            snprintf( buffer, sizeof( buffer ), pformat, 'A' );
         }
         return buffer;
     }
@@ -700,12 +700,12 @@ namespace
     {
         const char* punit = "PCU";
         // For PCUMain, map BackupMicroLink to MainA/BMicrolink
-        if ( pinput == "BackupMicroLink" )
+        if (strcmp(pinput, "BackupMicroLink") == 0)
         {
             pinput = PlaceAB( "Main%cMicroLink" );
         }
         // Map PCUx.LocalMicroLink to LCUx.PCUMainA/BMicrolink
-        else if ( pinput == "LocalMicroLink" )
+        else if (strcmp(pinput, "LocalMicroLink") == 0)
         {
             pinput = PlaceAB( "PCUMain%cMicroLink" );
             punit = "LCU"; // channel name has 'LCU' unit designator
@@ -714,7 +714,7 @@ namespace
         {
         }
         // PCU0.MicroLink ... etc.
-        sprintf( output, "%s%d.%s", punit, Configuration::GetUInt( "HW", "unitinstance" ), pinput );
+        snprintf( output, sizeof( output ), "%s%d.%s", punit, Configuration::GetUInt( "HW", "unitinstance" ), pinput );
     }
     void CreatePipeName( char* poutput, const int len, const char* pinput, const char* pdefaultPipeName, bool appendUnit )
     {
@@ -723,9 +723,9 @@ namespace
             strcpy( poutput, Comms::Pipe::BaseName );
             if ( appendUnit )
             {
-                sprintf( poutput, "%sPCU%u.", poutput, Configuration::GetUInt( "HW", "unitinstance" ) );
+                snprintf( poutput, len, "%sPCU%u.", poutput, Configuration::GetUInt( "HW", "unitinstance" ) );
             }
-            sprintf( poutput, "%s%s", poutput, pdefaultPipeName );
+            snprintf( poutput, len, "%s%s", poutput, pdefaultPipeName );
         }
         else
         {
@@ -741,7 +741,7 @@ namespace
             }
             if ( appendUnit )
             {
-                sprintf( poutput, "%sPCU%u.", poutput, Configuration::GetUInt( "HW", "unitinstance" ) );
+                snprintf( poutput, len, "%sPCU%u.", poutput, Configuration::GetUInt( "HW", "unitinstance" ) );
             }
             strcat( poutput, pinput );
         }
