@@ -225,9 +225,17 @@ public static class LaunchPlan
                                 {
                                     cmdLine = cmdLine.Replace("%%PLINELOCATION%%", propLineLocations[refKey.Value]);
                                 }
-                                //if there are %%CAN_A%% or %%CAN_B%%'s left, replace them with themselves
-                                if (cmdLine.Contains("%%CAN_A%%")) cmdLine = cmdLine.Replace("%%CAN_A%%", "CAN_A");
-                                if (cmdLine.Contains("%%CAN_B%%")) cmdLine = cmdLine.Replace("%%CAN_B%%", "CAN_B");
+                                //if there are %%CAN_A%% or %%CAN_B%%'s left, remove the argument completely
+                                if (cmdLine.Contains("%%CAN_A%%"))
+                                {
+                                    string argument = cmdLine.Split(' ').FirstOrDefault(a => a.Contains("%%CAN_A%%"));
+                                    cmdLine = cmdLine.Replace(argument, "");
+                                }
+                                if (cmdLine.Contains("%%CAN_B%%"))
+                                {
+                                    string argument = cmdLine.Split(' ').FirstOrDefault(a => a.Contains("%%CAN_B%%"));
+                                    cmdLine = cmdLine.Replace(argument, "");
+                                }
                                 PlannedProgram plannedProgram = new PlannedProgram(program.Name, fullName, programPath.Type, cmdLine);
                                 plannedUnit.Programs.Add(plannedProgram);
                             }
