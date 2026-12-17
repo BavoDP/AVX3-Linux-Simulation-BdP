@@ -390,6 +390,7 @@ add_library(Common STATIC
      ${AVX3_ROOT}/Content/Common/Source/ManualMembership.cpp
      ${AVX3_ROOT}/Content/Common/Source/MaskedErrors.cpp
      ${AVX3_ROOT}/Content/Common/Source/Measurements.cpp
+     ${AVX3_ROOT}/Content/Common/Source/MeasurementsBackupManager.cpp
      ${AVX3_ROOT}/Content/Common/Source/Membership.cpp
      ${AVX3_ROOT}/Content/Common/Source/MembershipManager.cpp
      ${AVX3_ROOT}/Content/Common/Source/MuxManager.cpp

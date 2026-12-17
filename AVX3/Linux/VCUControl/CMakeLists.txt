@@ -85,6 +85,7 @@ add_executable(VCUControl
      ${AVX3_ROOT}/Content/VCUControl/Source/Generated/PGComplexRequestTriggers.cpp
      ${AVX3_ROOT}/Content/VCUControl/Source/Generated/PGRequestTriggers.cpp
      ${AVX3_ROOT}/Content/VCUControl/Source/Generated/PGTriggers.cpp
+     ${AVX3_ROOT}/Content/VCUControl/Source/Generated/VCUControlDiagnostics.cpp
      ${AVX3_ROOT}/Content/Common/Source/AppHeader.cpp
 #     ${AVX3_ROOT}/Content/Common/Source/ParameterManagerTemp.cpp
      ${AVX3_ROOT}/Content/Common/Source/SoftwareVersionReporter.cpp
