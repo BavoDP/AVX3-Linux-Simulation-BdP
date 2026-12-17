@@ -1,0 +1,22 @@
+﻿using System.Xml.Serialization;
+
+
+namespace HamJet.Models.SystemModels.AVX3
+{
+    public class IntegratedBridgeSystemInterface : SystemFunction
+    {
+        ////////////////////////////////////////////////////////////////////////
+        // Constructor
+        ////////////////////////////////////////////////////////////////////////
+        public IntegratedBridgeSystemInterface()
+        {
+            this.Protocol = "Invalid";
+        }
+
+        ////////////////////////////////////////////////////////////////////////
+        // Exposed Data
+        ////////////////////////////////////////////////////////////////////////
+        [XmlElement( "Protocol" )]
+        public string Protocol { get; set; }
+    }
+}

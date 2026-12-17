@@ -1,0 +1,21 @@
+﻿using System;
+using System.Xml.Serialization;
+
+namespace HamJet.Models.SystemModels.AVX3
+{
+    public class ExternalIlluminationLevelControlInterface : SystemFunction
+    {
+        ////////////////////////////////////////////////////////////////////////
+        // Constructor
+        ////////////////////////////////////////////////////////////////////////
+        public ExternalIlluminationLevelControlInterface()
+        {
+        }
+
+        ////////////////////////////////////////////////////////////////////////
+        // Exposed Data
+        ////////////////////////////////////////////////////////////////////////
+        [XmlIgnore()]
+        public Area ParentArea { get; set; }
+    }
+}

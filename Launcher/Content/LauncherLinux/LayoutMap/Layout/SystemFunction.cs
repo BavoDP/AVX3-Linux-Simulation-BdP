@@ -1,0 +1,26 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Xml.Serialization;
+
+namespace HamJet.Models.SystemModels.AVX3
+{
+    public abstract class SystemFunction
+    {
+        ////////////////////////////////////////////////////////////////////////
+        // Constructor
+        ////////////////////////////////////////////////////////////////////////
+        public SystemFunction()
+        {
+        }
+
+        ////////////////////////////////////////////////////////////////////////
+        // Exposed Data
+        ////////////////////////////////////////////////////////////////////////
+        [XmlElement()]
+        public String ProviderReference { get; set; }
+
+
+    }
+
+}

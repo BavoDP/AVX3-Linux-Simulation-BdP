@@ -198,15 +198,17 @@ public static class LaunchPlan
                             //add the programs to the planned unit
                             foreach (ProgramPath program in programUnit.Programs)
                             {
-                                string microinstance = String.IsNullOrEmpty(program.CommandLine) ? "" : "-" + program.CommandLine.Split('=')[1];
+                                string microinstance = String.IsNullOrEmpty(program.CommandLine) ? "-0" : "-" + program.CommandLine.Split('=')[1];
                                 string fullName = program.FullName + " (" + UnitGuid.ToString() + microinstance + ")";
                                 UnitGuid += GuidIncrement;
                                 //find the programPath in the paths
                                 ProgramPath programPath = (from ProgramPath pp in paths where pp.Name == program.Name select pp).FirstOrDefault();
                                 string cmdLine = programPath.CommandLine;
+                                bool increaseBusNumber = false;
+                                if (string.IsNullOrEmpty(microinstance) == false) { increaseBusNumber = microinstance.Substring(1) != "0"; }
                                 if (programPath.Type == ProgramType.NodeApp)
                                 {
-                                    cmdLine += $" -HW.microinstance={microinstance.Substring(1)} -HW.unittype={unitName} -HW.unitinstance={unitInstance} -ID.unitguid={UnitGuid.ToString()} -ID.deviceid={"0"}";
+                                    cmdLine += $" -HW.microinstance={microinstance.Substring(1)} -HW.unittype={unitName} -HW.unitinstance={unitInstance} -ID.unitguid={UnitGuid.ToString()} -ID.deviceid={microinstance.Substring(1)}";
                                 }
                                 else if (programPath.Type == ProgramType.HWEmulator)
                                 {
@@ -214,8 +216,42 @@ public static class LaunchPlan
                                 }
                                 if (unitBusAndLines.ContainsKey(refKey.Value))
                                 {
-                                    if (unitBusAndLines[unitNameFromLayout].Count > 0) cmdLine = cmdLine.Replace("%%CAN_A%%", unitBusAndLines[unitNameFromLayout][0]);
-                                    if (unitBusAndLines[unitNameFromLayout].Count > 1) cmdLine = cmdLine.Replace("%%CAN_B%%", unitBusAndLines[unitNameFromLayout][1]);
+                                    if (unitBusAndLines[unitNameFromLayout].Count > 0)
+                                    {
+                                        string bus = unitBusAndLines[unitNameFromLayout][0];
+                                        if (increaseBusNumber)
+                                        {
+                                            try
+                                            {
+                                                int busNumber = int.Parse(bus.Substring(bus.IndexOf("_") + 1));
+                                                busNumber++;
+                                                bus = bus.Substring(0, bus.IndexOf("_") + 1) + busNumber.ToString();
+                                            }
+                                            catch (Exception ex)
+                                            {
+                                                string msg = ex.Message;
+                                            }
+                                        }
+                                        cmdLine = cmdLine.Replace("%%CAN_A%%", bus);
+                                    }
+                                    if (unitBusAndLines[unitNameFromLayout].Count > 1)
+                                    {
+                                        string bus = unitBusAndLines[unitNameFromLayout][1];
+                                        if (increaseBusNumber)
+                                        {
+                                            try
+                                            {
+                                                int busNumber = int.Parse(bus.Substring(bus.IndexOf("_") + 1));
+                                                busNumber++;
+                                                bus = bus.Substring(0, bus.IndexOf("_") + 1) + busNumber.ToString();
+                                            }
+                                            catch (Exception ex)
+                                            {
+                                                string msg = ex.Message;
+                                            }
+                                        }
+                                        cmdLine = cmdLine.Replace("%%CAN_B%%", bus);
+                                    }
                                 }
                                 cmdLine = cmdLine.Replace("%%AVX3PATH%%", LauncherConfig.AVX3Path);
                                 cmdLine = cmdLine.Replace("%%HWEMULATORSPATH%%", LauncherConfig.HWEMULATORSPath);
@@ -234,8 +270,9 @@ public static class LaunchPlan
                             result.Add(plannedUnit);
                         }
                     }
-                    catch (Exception)
+                    catch (Exception ex)
                     {
+                        String msg = ex.Message;
                     }
                 }
             }

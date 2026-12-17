@@ -1,0 +1,22 @@
+﻿using System;
+using System.Xml.Serialization;
+using System.Collections.ObjectModel;
+
+namespace HamJet.Models.SystemModels.AVX3
+{
+    public class TargetedControlSet : RemoteControlSet
+    {
+        ////////////////////////////////////////////////////////////////////////
+        // Constructor
+        ////////////////////////////////////////////////////////////////////////
+        public TargetedControlSet()
+        {
+            // These are ALWAYS External
+            this.Form = "External";
+        }
+
+        ///////////////////////////////////////////////////////////////////////
+        // Public Routines
+        ///////////////////////////////////////////////////////////////////////
+    }
+}

@@ -40,19 +40,22 @@ public sealed class Supervisor
             {
                 break;
             }
-            foreach (PlannedProgram program in unit.Programs)
+            foreach (PlannedProgram program in unit.Programs.OrderBy(p => p.StartOrder))
             {
                 if (cancel.IsCancellationRequested)
                 {
                     break;
                 }
+                Console.WriteLine($"SortOrders: LastOrder={lastOrder}, Program={program.FullName}, StartOrder={program.StartOrder}");
                 if (useDelays && lastOrder != null && lastOrder != program.StartOrder)
                 {
+                    Console.WriteLine($"Waiting between same different StartOrders for {_settings.InterCategoryDelay} ms");
                     cancel.WaitHandle.WaitOne(_settings.InterCategoryDelay);
                 }
                 lastOrder = program.StartOrder;
                 if (Start(program) && useDelays)
                 {
+                    Console.WriteLine($"Delaying for {DelayFor(program.Type)} ms");
                     cancel.WaitHandle.WaitOne(DelayFor(program.Type));
                 }
             }

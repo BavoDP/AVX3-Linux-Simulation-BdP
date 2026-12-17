@@ -1,0 +1,25 @@
+﻿using System;
+using System.Xml.Serialization;
+
+namespace HamJet.Models.SystemModels.AVX3
+{
+    // Backup Input Unit
+    //
+    public class BIU : Unit
+    {
+        ///////////////////////////////////////////////////////////////////////
+        // Constructor
+        ///////////////////////////////////////////////////////////////////////
+        public BIU()
+        {
+            this.CANTermination = "Error";
+        }
+
+        ///////////////////////////////////////////////////////////////////////
+        // Exposed Data
+        ///////////////////////////////////////////////////////////////////////
+        [XmlElement( "CANTermination" )]
+        public string CANTermination { get; set; }
+
+    }
+}
