@@ -182,7 +182,7 @@ namespace HamJet::Comms::ISO11783
 
     private:
         /// True to turn debug messages on
-        static const bool _Trace = false;
+        static const bool _Trace = true;
 
         // Node identity data used to create a unique Node Name for Address Claim
         const AddressClaimNameData& _NameData;
