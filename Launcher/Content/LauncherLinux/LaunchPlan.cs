@@ -1,5 +1,4 @@
 using HamJet.Models.Simulation;
-using HamJet.Models.SystemModels.AVX3;
 using System.IO.Pipelines;
 using System.Security.Cryptography.X509Certificates;
 using System.Xml.Linq;
@@ -123,25 +122,6 @@ public static class LaunchPlan
                         }
                     }
                 }
-                //get the backup buses
-                var backupBuses = ele.Descendants("BackupBus").Where(b => b.HasElements).ToList();
-                foreach (XElement bubus in backupBuses)
-                {
-                    string backupBus = bubus.Element("ReferenceKey")?.Value ?? "No Backup Bus Found!";
-                    List<string> BackupBusUnits = bubus.Descendants("ReferenceKey").Where(u => u.Value != backupBus).Distinct().Select(u => u.Value).ToList();
-                    if (bubus.Element("PCU") != null) BackupBusUnits.Add(bubus.Element("PCU").Value);
-                    foreach (string bb in BackupBusUnits)
-                    {
-                        if (unitBusAndLines.ContainsKey(bb))
-                        {
-                            unitBusAndLines[bb].Add(backupBus);
-                        }
-                        else
-                        {
-                            unitBusAndLines.Add(bb, new List<string>() { backupBus });
-                        }
-                    }
-                }
                 //get the propulsionlines
                 var propulsionLineBuses = ele.Descendants("PropulsionLineBus").Where(b => b.HasElements).ToList();
                 foreach (XElement plbus in propulsionLineBuses)
@@ -158,6 +138,25 @@ public static class LaunchPlan
                         else
                         {
                             unitBusAndLines.Add(pb, new List<string>() { propulsionLineBus });
+                        }
+                    }
+                }
+                //get the backup buses
+                var backupBuses = ele.Descendants("BackupBus").Where(b => b.HasElements).ToList();
+                foreach (XElement bubus in backupBuses)
+                {
+                    string backupBus = bubus.Element("ReferenceKey")?.Value ?? "No Backup Bus Found!";
+                    List<string> BackupBusUnits = bubus.Descendants("ReferenceKey").Where(u => u.Value != backupBus).Distinct().Select(u => u.Value).ToList();
+                    if (bubus.Element("PCU") != null) BackupBusUnits.Add(bubus.Element("PCU").Value);
+                    foreach (string bb in BackupBusUnits)
+                    {
+                        if (unitBusAndLines.ContainsKey(bb))
+                        {
+                            unitBusAndLines[bb].Add(backupBus);
+                        }
+                        else
+                        {
+                            unitBusAndLines.Add(bb, new List<string>() { backupBus });
                         }
                     }
                 }

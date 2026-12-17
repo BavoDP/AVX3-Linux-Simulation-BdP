@@ -3,7 +3,6 @@ using System.Runtime.InteropServices;
 using System.Xml.Serialization;
 using HamJet.Models.Simulation;
 using LauncherLinux;
-using HamJet.Models.SystemModels.AVX3;
 using System.Xml.Linq;
 
 const string Usage = """

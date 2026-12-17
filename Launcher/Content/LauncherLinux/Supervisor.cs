@@ -86,7 +86,7 @@ public sealed class Supervisor
     private bool Start( PlannedProgram program )
     {
         string commandLine = program.CommandLine;
-        Console.WriteLine($"Starting {program.FullName} with: {commandLine}");
+        //Console.WriteLine($"Starting {program.FullName} with: {commandLine}");
         int space = commandLine.IndexOf( ' ' );
         string executable = ( space < 0 ? commandLine : commandLine[..space] ).Replace( '\\', '/' );
         if (executable == "dotnet")
@@ -95,13 +95,15 @@ public sealed class Supervisor
             int nextSpace = commandLine.IndexOf(' ', space + 1);
             executable = (nextSpace < 0 ? commandLine[(space + 1)..] : commandLine[..nextSpace]).Replace('\\', '/');
         }
-        Console.WriteLine($"Executable from command line {executable}");
+        //Console.WriteLine($"Executable from command line {executable}");
         string arguments = space < 0 ? string.Empty : commandLine[( space + 1 )..].Trim();
 
         string executableWithoutdotnet = executable;
         if(executableWithoutdotnet.StartsWith("dotnet "))
         {
             executableWithoutdotnet = executableWithoutdotnet.Substring(7);
+            executable = "dotnet";
+            arguments = executableWithoutdotnet + " " + arguments;
         }
         if (executableWithoutdotnet.Contains( '/' ) )
         {
@@ -116,11 +118,12 @@ public sealed class Supervisor
         {
             FileName = executable,
             Arguments = arguments,
+            WorkingDirectory = Path.GetDirectoryName(executableWithoutdotnet) ?? ".",
             UseShellExecute = false,
             RedirectStandardOutput = _logDirectory != null,
             RedirectStandardError = _logDirectory != null
         };
-        Console.WriteLine($"ProcessStartInfo {info.FileName} {info.Arguments}");
+        //Console.WriteLine($"ProcessStartInfo {info.FileName} {info.Arguments}");
 
         try
         {
