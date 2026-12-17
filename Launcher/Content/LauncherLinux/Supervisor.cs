@@ -17,14 +17,12 @@ public sealed class Supervisor
     public sealed record RunningProgram( PlannedProgram Program, Process Process );
 
     private readonly LauncherSettings _settings;
-    private readonly string _baseDirectory;
     private readonly string? _logDirectory;
     private readonly List<RunningProgram> _running = new();
 
-    public Supervisor( LauncherSettings settings, string baseDirectory, string? logDirectory )
+    public Supervisor( LauncherSettings settings, string? logDirectory )
     {
         _settings = settings;
-        _baseDirectory = baseDirectory;
         _logDirectory = logDirectory;
     }
 
@@ -32,26 +30,31 @@ public sealed class Supervisor
 
     public int AliveCount => _running.Count( r => !r.Process.HasExited );
 
-    public void StartAll( IReadOnlyList<PlannedProgram> programs, bool useDelays, CancellationToken cancel )
+    public void StartAll( IReadOnlyList<PlannedUnit> programs, bool useDelays, CancellationToken cancel )
     {
         int? lastOrder = null;
 
-        foreach ( PlannedProgram program in programs )
+        foreach (PlannedUnit unit in programs)
         {
-            if ( cancel.IsCancellationRequested )
+            if (cancel.IsCancellationRequested)
             {
                 break;
             }
-
-            if ( useDelays && lastOrder != null && lastOrder != program.StartOrder )
+            foreach (PlannedProgram program in unit.Programs)
             {
-                cancel.WaitHandle.WaitOne( _settings.InterCategoryDelay );
-            }
-            lastOrder = program.StartOrder;
-
-            if ( Start( program ) && useDelays )
-            {
-                cancel.WaitHandle.WaitOne( DelayFor( program.Type ) );
+                if (cancel.IsCancellationRequested)
+                {
+                    break;
+                }
+                if (useDelays && lastOrder != null && lastOrder != program.StartOrder)
+                {
+                    cancel.WaitHandle.WaitOne(_settings.InterCategoryDelay);
+                }
+                lastOrder = program.StartOrder;
+                if (Start(program) && useDelays)
+                {
+                    cancel.WaitHandle.WaitOne(DelayFor(program.Type));
+                }
             }
         }
     }
@@ -83,19 +86,28 @@ public sealed class Supervisor
     private bool Start( PlannedProgram program )
     {
         string commandLine = program.CommandLine;
+        Console.WriteLine($"Starting {program.FullName} with: {commandLine}");
         int space = commandLine.IndexOf( ' ' );
         string executable = ( space < 0 ? commandLine : commandLine[..space] ).Replace( '\\', '/' );
+        if (executable == "dotnet")
+        {
+            // If the command line starts with "dotnet", then the next token is the executable
+            int nextSpace = commandLine.IndexOf(' ', space + 1);
+            executable = (nextSpace < 0 ? commandLine[(space + 1)..] : commandLine[..nextSpace]).Replace('\\', '/');
+        }
+        Console.WriteLine($"Executable from command line {executable}");
         string arguments = space < 0 ? string.Empty : commandLine[( space + 1 )..].Trim();
 
-        string workingDirectory = _baseDirectory;
-        if ( executable.Contains( '/' ) )
+        string executableWithoutdotnet = executable;
+        if(executableWithoutdotnet.StartsWith("dotnet "))
         {
-            executable = Path.GetFullPath( executable, _baseDirectory );
-            workingDirectory = Path.GetDirectoryName( executable ) ?? _baseDirectory;
-
-            if ( !File.Exists( executable ) )
+            executableWithoutdotnet = executableWithoutdotnet.Substring(7);
+        }
+        if (executableWithoutdotnet.Contains( '/' ) )
+        {
+            if ( !File.Exists(executableWithoutdotnet) )
             {
-                Console.Error.WriteLine( $"FAILED  {program.FullName}: {executable} not found" );
+                Console.Error.WriteLine( $"FAILED  {program.FullName}: {executableWithoutdotnet} not found" );
                 return false;
             }
         }
@@ -104,11 +116,11 @@ public sealed class Supervisor
         {
             FileName = executable,
             Arguments = arguments,
-            WorkingDirectory = workingDirectory,
             UseShellExecute = false,
             RedirectStandardOutput = _logDirectory != null,
             RedirectStandardError = _logDirectory != null
         };
+        Console.WriteLine($"ProcessStartInfo {info.FileName} {info.Arguments}");
 
         try
         {

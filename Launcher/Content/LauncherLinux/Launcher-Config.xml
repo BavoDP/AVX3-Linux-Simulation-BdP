@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<group xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="Launcher-Config">
+	<group name="Config">
+		<AVX3PATH>/home/bavodepauw/apps/AVX3</AVX3PATH>
+		<NVPATH>/home/bavodepauw/apps/AVX3/NVSTORE/%%VESSEL%%</NVPATH>
+		<HWEMULATORSPATH>/home/bavodepauw/apps/AVX3HWEmulators</HWEMULATORSPATH>
+	</group>
+	<group name="Paths">
+		<program name="ACUBusGuardian" type="NodeApp">%%AVX3PATH%%/ACUBusGuardian -HW.nvstore=%%NVPATH%%/RingBus -pipe.CANCross=%%CAN_A%%</program>
+		<program name="ACUControl" type="NodeApp">%%AVX3PATH%%/ACUControl -HW.nvstore=%%NVPATH%%/RingBus</program>
+		<program name="ACUEmulator" type="HWEmulator">dotnet %%HWEMULATORSPATH%%/AVX3.ACUEmulatorConsole.dll</program>
+		<program name="BIUConsole" type="NodeApp">%%AVX3PATH%%/BIUConsole  -HW.nvstore=%%NVPATH%% -ID.unitmaturity=FieldReady -pipe.CANBackup=%%CAN_A%%</program>
+		<program name="BIUEmulator" type="HWEmulator">dotnet %%HWEMULATORSPATH%%/AVX3.BIUEmulatorConsole.dll</program>
+		<program name="CanBusEmulator" type="BusEmulator">%%CANBUSEMULATORPATH%%/CANBusEmulator</program> <!-- TODO figure these command line args out, some have -u -u and others have -p -u-->
+		<program name="CCUControl" type="NodeApp">%%AVX3PATH%%/CCUControl -HW.nvstore=%%NVPATH%%/RingBus -pipe.CANCrossBusCAN1=%%CAN_A%% -pipe.CANCrossBusCAN2=%%CAN_B%%</program>
+		<program name="CCUEmulator" type="HWEmulator">dotnet %%HWEMULATORSPATH%%/AVX3.CCUEmulatorConsole.dll</program>
+		<program name="CIUConsole" type="NodeApp">%%AVX3PATH%%/CIUConsole -HW.nvstore=%%NVPATH%%/RingBus -HW.MLX1Low=21780 -HW.MLX1Mid=32767 -HW.MLX1High=43754 -HW.MLX2Low=21780 -HW.MLX2Mid=32767 -HW.MLX2High=43754 -pipe.CANCross=%%CAN_A%%</program>
+		<program name="DLUEmulator" type="HWEmulator">dotnet %%HWEMULATORSPATH%%/AVX3.DLUEmulatorConsole.dll</program>
+		<program name="EIUEmulator" type="HWEmulator">dotnet %%HWEMULATORSPATH%%/AVX3.EIUEmulatorConsole.dll</program>
+		<program name="ESCUBusGuardian" type="NodeApp">%%AVX3PATH%%/ESCUBusGuardian -HW.nvstore=%%NVPATH%%/%%PLINELOCATION%%/PLineBus -pipe.CANCross=%%CAN_A%%</program>
+		<program name="ESCUControl" type="NodeApp">%%AVX3PATH%%/ESCUControl -pipe.CANNMEA_A=%%CAN_A%% -pipe.CANNMEA_B=%%CAN_B%%</program>
+		<program name="ESIUBusGuardian" type="NodeApp">%%AVX3PATH%%/ESIUBusGuardian -HW.nvstore=%%NVPATH%%/RingBus -pipe.CANCross=%%CAN_A%%</program>
+		<program name="ESIUControlInterface" type="NodeApp">%%AVX3PATH%%/ESIUControlInterface -HW.nvstore=%%NVPATH%%/RingBus -pipe.CANNMEA_A=%%CAN_A%%</program>
+		<program name="HIUEmulator" type="HWEmulator">dotnet %%HWEMULATORSPATH%%/AVX3.HIUEmulatorConsole.dll</program>
+		<program name="HRIUEmulator" type="HWEmulator">dotnet %%HWEMULATORSPATH%%/AVX3.HRIUEmulatorConsole.dll</program>
+		<program name="HRIURemoteInterface" type="NodeApp">%%AVX3PATH%%/HRIURemoteInterface -HW.nvstore=%%NVPATH%%/RingBus -pipe.CANCross=%%CAN_A%% -pipe.CANHandheldRemote=%%CAN_B%%</program>
+		<program name="HRJUConsole" type="NodeApp">%%AVX3PATH%%/HRJUConsole -HW.nvstore=%%NVPATH%%/RingBus -pipe.CANCross=%%CAN_A%%</program>
+		<program name="HRJUEmulator" type="HWEmulator">dotnet %%HWEMULATORSPATH%%/AVX3.HRJUEmulatorConsole.dll</program>
+		<program name="HWUEmulator" type="HWEmulator">dotnet %%HWEMULATORSPATH%%/AVX3.HIUEmulatorConsole.dll</program>
+		<program name="JCUControl" type="NodeApp">%%AVX3PATH%%/JCUControl -HW.nvstore=%%NVPATH%% -ID.unitmaturity=FieldReady -pipe.CANPropulsionLine=%%CAN_A%%</program>
+		<program name="JCUEmulator" type="HWEmulator">dotnet %%HWEMULATORSPATH%%/AVX3.JCUEmulatorConsole.dll</program>
+		<program name="LCULocalControl" type="NodeApp">%%AVX3PATH%%/LCULocalControl -HW.nvstore=%%NVPATH%% -ID.unitmaturity=FieldReady</program>
+		<program name="MBUConsole" type="NodeApp">%%AVX3PATH%%/MBUConsole -HW.nvstore=%%NVPATH%%/CrossBus0 -ID.unitmaturity=FieldReady -pipe.CANCross=%%CAN_A%%</program>
+		<program name="MBUEmulator" type="HWEmulator">dotnet %%HWEMULATORSPATH%%/AVX3.MBUEmulatorConsole.dll</program>
+		<program name="MJUEmulator" type="HWEmulator">dotnet %%HWEMULATORSPATH%%/AVX3.MJUEmulatorConsole.dll</program>
+		<program name="NTUMonitor" type="NodeApp">%%AVX3PATH%%/NTUMonitor -HW.nvstore=%%NVPATH%%/CrossBus0 -ID.unitmaturity=FieldReady -pipe.CANCross=%%CAN_A%% -pipe.CANExtension=%%CAN_B%%</program>
+		<program name="NTUEmulator" type="HWEmulator">dotnet %%HWEMULATORSPATH%%/AVX3.NTUEmulator</program>
+		<program name="PCUBackupControl" type="NodeApp">%%AVX3PATH%%/PCUBackupControl-v2 HW.nvstore=%%NVPATH%%/%%PLINELOCATION%%/PLineBus -ID.unitmaturity=FieldReady -pipe.CANBackup=%%CAN_A%%</program>
+		<program name="PCUPropulsionLine" type="NodeApp">%%AVX3PATH%%/PCUPropulsionLine -HW.nvstore=%%NVPATH%%/%%PLINELOCATION%%/PLineBus -ID.unitmaturity=FieldReady -pipe.CANSystemRing=%%CAN_A%% -pipe.CANPropulsionLine=%%CAN_B%%</program>
+		<program name="PCUEmulator" type="HWEmulator">dotnet %%HWEMULATORSPATH%%/AVX3.PCUEmulatorConsole.dll</program>
+		<program name="PLE" type="NodeApp">%%PLEPATH%%/PropulsionLineEmulator -HW.nvstore=%%NVPATH%%/PropulsionLineEmulators -ID.unitmaturity=FieldReady</program>
+		<program name="PLEEmulator" type="HWEmulator">dotnet %%PLEHWEMULATORSPATH%%/HamJet.PLEEmulatorConsole.dll</program>
+		<program name="SDUAPI" type="NodeApp">%%AVX3PATH%%/SDUAPI -HW.nvstore=%%NVPATH%%/CrossBus0 -ID.unitmaturity=FieldReady</program>
+		<program name="SDUConsole" type="NodeApp">%%AVX3PATH%%/SDUConsole -HW.nvstore=%%NVPATH%%/CrossBus0 -ID.unitmaturity=FieldReady -pipe.CANCross=%%CAN_A%%</program>
+		<program name="SDUDisplay" type="NodeApp">%%AVX3PATH%%/SDUDisplay -HW.nvstore=%%NVPATH%%/CrossBus0 -ID.unitmaturity=FieldReady</program>
+		<program name="SDUSupport" type="NodeApp">%%AVX3PATH%%/SDUSupport -HW.nvstore=%%NVPATH%%/CrossBus0 -ID.unitmaturity=FieldReady</program>
+		<program name="SDUEmulator" type="HWEmulator">dotnet %%HWEMULATORSPATH%%/AVX3.SDUEmulator</program>
+		<program name="SJUEmulator" type="HWEmulator">dotnet %%HWEMULATORSPATH%%/AVX3.SJUEmulatorConsole.dll</program>
+		<program name="xJUConsole" type="NodeApp">%%AVX3PATH%%/xJUConsole -HW.nvstore=%%NVPATH%%/CrossBus0 -ID.unitmaturity=FieldReady -pipe.CANCross=%%CAN_A%%</program>
+		<program name="VCUControl" type="NodeApp">%%AVX3PATH%%/VCUControl -HW.nvstore=%%NVPATH%%/RingBus -ID.unitmaturity=FieldReady -pipe.CANSystemRing=%%CAN_A%% -pipe.CANExtension=%%CAN_B%%</program>
+		<program name="VCUGateKeeper" type="NodeApp">%%AVX3PATH%%/VCUGateKeeper -HW.nvstore=%%NVPATH%%/RingBus -ID.unitmaturity=FieldReady -pipe.CANSystemRing1=%%CAN_A%% -pipe.CANSystemRing2=%%CAN_B%%</program>
+		<program name="VCUEmulator" type="HWEmulator">dotnet %%HWEMULATORSPATH%%/AVX3.VCUEmulatorConsole.dll</program>
+		<program name="XCIUBusGuardian" type="NodeApp">%%AVX3PATH%%/XCIUBusGuardian -HW.nvstore=%%NVPATH%%/CrossBus2 -ID.unitmaturity=FieldReady -pipe.CANCross=%%CAN_A%%</program>
+		<program name="XCIUControlInterface" type="NodeApp">%%AVX3PATH%%/XCIUControlInterface -HW.nvstore=%%NVPATH%%/CrossBus2 -ID.unitmaturity=FieldReady -pipe.CANNMEA_A=%%CAN_A%%</program>
+	</group>
+	<group name="Units">
+		<group name="ACU">
+			<program name="ACUControl">microinstance=0</program>
+			<program name="ACUBusGuardian">microinstance=0</program>
+			<program name="ACUBusGuardian">microinstance=1</program>
+			<program name="ACUEmulator"></program>
+		</group>
+		<group name="BIU">
+			<program name="BIUConsole">microinstance=0</program>
+			<program name="BIUEmulator"></program>
+		</group>
+		<group name="CCU">
+			<program name="CCUControl">microinstance=0</program>
+			<program name="CCUControl">microinstance=1</program>
+			<program name="CCUEmulator"></program>
+		</group>
+		<group name="DLU">
+			<program name="CIUConsole">microinstance=0</program>
+			<program name="CIUConsole">microinstance=1</program>
+			<program name="DLUEmulator"></program>
+		</group>
+		<group name="ESCU">
+			<program name="ESCUControl">microinstance=0</program>
+			<program name="ESCUBusGuardian">microinstance=0</program>
+			<program name="ESCUBusGuardian">microinstance=1</program>
+			<program name="EIUEmulator"></program>
+		</group>
+		<group name="ESIU">
+			<program name="ESIUControlInterface">microinstance=0</program>
+			<program name="ESIUBusGuardian">microinstance=0</program>
+			<program name="ESIUBusGuardian">microinstance=1</program>
+			<program name="EIUEmulator"></program>
+		</group>
+		<group name="HJU">
+			<program name="CIUConsole">microinstance=0</program>
+			<program name="CIUConsole">microinstance=1</program>
+			<program name="HIUEmulator"></program>
+		</group>
+		<group name="HRIU">
+			<program name="HRIURemoteInterface">microinstance=0</program>
+			<program name="HRIURemoteInterface">microinstance=1</program>
+			<program name="HRIUEmulator"></program>
+		</group>
+		<group name="HWU">
+			<program name="CIUConsole">microinstance=0</program>
+			<program name="CIUConsole">microinstance=1</program>
+			<program name="HIUEmulator"></program>
+		</group>
+		<group name="JCU">
+			<program name="JCUControl">microinstance=0</program>
+			<program name="JCUControl">microinstance=1</program>
+			<program name="JCUEmulator"></program>
+		</group>
+		<group name="LCU">
+			<program name="LCULocalControl">microinstance=0</program>
+		</group>
+		<group name="MBU">
+			<program name="MBUConsole">microinstance=0</program>
+			<program name="MBUConsole">microinstance=1</program>
+			<program name="MBUEmulator"></program>
+		</group>
+		<group name="MJU">
+			<program name="xJUConsole">microinstance=0</program>
+			<program name="xJUConsole">microinstance=1</program>
+			<program name="MJUEmulator"></program>
+		</group>
+		<group name="NTU">
+			<program name="NTUMonitor">microinstance=0</program>
+			<program name="NTUEmulator"></program>
+		</group>
+		<group name="PCU">
+			<program name="PCUBackupControl">microinstance=0</program>
+			<program name="PCUPropulsionLine">microinstance=0</program>
+			<program name="PCUPropulsionLine">microinstance=1</program>
+			<program name="PCUEmulator"></program>
+		</group>
+		<group name="PLE">
+			<program name="PLE">microinstance=0</program>
+			<program name="PLEEmulator"></program>
+		</group>
+		<group name="SDU">
+			<program name="SDUAPI">microinstance=0</program>
+			<program name="SDUConsole">microinstance=0</program>
+			<program name="SDUConsole">microinstance=1</program>
+			<program name="SDUDisplay"></program>
+			<program name="SDUSupport"></program>
+			<program name="SDUEmulator"></program>
+		</group>
+		<group name="SJU">
+			<program name="xJUConsole">microinstance=0</program>
+			<program name="xJUConsole">microinstance=1</program>
+			<program name="SJUEmulator"></program>
+		</group>
+		<group name="VCU">
+			<program name="VCUControl">microinstance=0</program>
+			<program name="VCUGateKeeper">microinstance=0</program>
+			<program name="VCUEmulator"></program>
+		</group>
+		<group name="XCIU">
+			<program name="XCIUControlInterface">microinstance=0</program>
+			<program name="XCIUBusGuardian">microinstance=0</program>
+			<program name="XCIUBusGuardian">microinstance=1</program>
+			<program name="EIUEmulator"></program>
+		</group>
+	</group>
+</group>

@@ -3,26 +3,18 @@ using System.Runtime.InteropServices;
 using System.Xml.Serialization;
 using HamJet.Models.Simulation;
 using LauncherLinux;
+using HamJet.Models.SystemModels.AVX3;
+using System.Xml.Linq;
 
 const string Usage = """
-    LauncherLinux - starts/stops the Linux simulators and emulators described by a SimGroups XML file
+    LauncherLinux - starts/stops the Linux simulators and emulators described by a Vessel XML file
 
     Usage:
-      LauncherLinux list   <config.xml> [filters] [--env "K=V ..."]    show what would be started
-      LauncherLinux start  <config.xml> [filters] [options]            start and supervise (Ctrl+C stops everything)
-      LauncherLinux stop                                                stop a running 'start'
-      LauncherLinux status                                              show what a running 'start' is running
-
-    Filters (values of one kind are ORed, different kinds are ANDed):
-      --group <name|A/B>   programs under a group with this name (or chain of groups)
-      --tag <tag>          programs whose own or any ancestor group's tags contain <tag>
-      --type <type>        NodeApp, HWEmulator, BusEmulator or DevTool
-
-    Options:
-      --env "K=V K2=V2"    user environment, overrides group environments (used for %%K%% substitution)
-      --base-dir <dir>     directory relative executables are resolved against (default: current directory)
-      --log-dir <dir>      write each program's output to <dir>/<name>.log instead of this console
-      --no-delay           don't wait between starting programs
+      LauncherLinux list   <vessel.xml>    show what would be started
+      LauncherLinux start  <vessel.xml>    start and supervise (Ctrl+C stops everything)
+      LauncherLinux stop                   stop a running 'start'
+      LauncherLinux status                 show what a running 'start' is running
+          
     """;
 
 if ( args.Length == 0 || args[0] is "-h" or "--help" or "help" )
@@ -67,8 +59,8 @@ static class Commands
 {
     public static int Run( string[] args, bool dryRun )
     {
-        string? pathXml = "Launcher-Paths.xml";
-        string? config = null;
+        string? pathXml = "Launcher-Config.xml";
+        string? vesselxml = null;
         string userEnvironment = string.Empty;
         string baseDirectory = Directory.GetCurrentDirectory();
         string? logDirectory = null;
@@ -96,66 +88,100 @@ static class Commands
                 case "--log-dir": logDirectory = Path.GetFullPath( Value() ); break;
                 case "--no-delay": useDelays = false; break;
                 default:
-                    if ( args[i].StartsWith( "--" ) || config != null )
+                    if ( args[i].StartsWith( "--" ) || vesselxml != null )
                     {
                         throw new ArgumentException( $"Unexpected argument '{args[i]}'" );
                     }
-                    config = args[i];
+                    vesselxml = args[i];
                     break;
             }
         }
 
-        List<PlannedProgram> paths = LaunchPlan.Build(Load(pathXml), selection, userEnvironment, baseDirectory);
+        List<ProgramPath> paths = LaunchPath.Build(Load(pathXml), "Paths");
         if (paths.Count == 0)
         {
-            Console.Error.WriteLine("Launcher-Paths.xml not found");
+            Console.Error.WriteLine("Launcher-Config.xml not found or contains no paths");
             return 1;
         }
 
-        if ( config == null )
+        List<ProgramUnit> units = LaunchPath.BuildUnits(Load(pathXml), "Units");
+        if (units.Count == 0)
         {
-            throw new ArgumentException( "No config file specified" );
+            Console.Error.WriteLine("Launcher-Config.xml not found or contains no units");
+            return 1;
         }
 
-        List<PlannedProgram> plan = LaunchPlan.Build(Load(config), selection, userEnvironment, baseDirectory);
-        if (plan.Count == 0)
+        if ( vesselxml == null )
         {
-            Console.Error.WriteLine("Nothing to start: no programs match.");
+            throw new ArgumentException( "No vessel xml file specified" );
+        }
+        
+        string VesselName = string.Empty;
+
+        List<PlannedUnit> vessel = LaunchPlan.Build(LoadLayoutMap(vesselxml), units, paths, ref VesselName);
+        if (vessel.Count == 0)
+        {
+            Console.Error.WriteLine("Unable to read Vessel xml file.");
             return 1;
         }
 
         if ( dryRun )
         {
-            foreach ( PlannedProgram program in plan )
+            Console.WriteLine($"Vessel: {VesselName}");
+            int numberOfPrograms = 0;
+            foreach ( PlannedUnit unit in vessel )
             {
-                Console.WriteLine( $"{program.Type,-11} {program.FullName}\n            {program.CommandLine}" );
+                Console.WriteLine($"Unit: {unit.Name}");
+                foreach (PlannedProgram program in unit.Programs)
+                {
+                    Console.WriteLine($"  Program: {program.Type,-11} {program.FullName,-30} {program.CommandLine}");
+                    numberOfPrograms++;
+                }
             }
-            Console.WriteLine( $"{plan.Count} program(s)" );
+            Console.WriteLine( $"{vessel.Count} unit(s), {numberOfPrograms} program(s)" );
             return 0;
         }
 
-        return Start( config, plan, baseDirectory, logDirectory, useDelays );
+        return Start( vesselxml, vessel, logDirectory, useDelays );
     }
 
-    private static ProgramGroupModel Load( string path )
+    private static XElement Load(string path)
     {
-        if ( !File.Exists( path ) )
+        if (!File.Exists(path))
         {
-            throw new FileNotFoundException( $"Config file not found: {path}" );
+            throw new FileNotFoundException($"Config file not found: {path}");
         }
 
         try
         {
-            using FileStream file = File.OpenRead( path );
-            return (ProgramGroupModel)new XmlSerializer( typeof( ProgramGroupModel ) ).Deserialize( file )!;
+            using FileStream file = File.OpenRead(path);
+            return XElement.Load(file);
         }
-        catch ( InvalidOperationException exception )
+        catch (InvalidOperationException exception)
         {
-            throw new InvalidOperationException( $"Unable to parse {path}: {exception.InnerException?.Message ?? exception.Message}" );
+            throw new InvalidOperationException($"Unable to parse {path}: {exception.InnerException?.Message ?? exception.Message}");
         }
     }
 
-    private static int Start( string config, List<PlannedProgram> plan, string baseDirectory, string? logDirectory, bool useDelays )
+    private static XElement LoadLayoutMap(string path)
+    {
+        if (!File.Exists(path))
+        {
+            throw new FileNotFoundException($"Vessel Layout xml file not found: {path}");
+        }
+
+        try
+        {
+            using FileStream file = File.OpenRead(path);
+            return XElement.Load(file);
+        }
+        catch (InvalidOperationException exception)
+        {
+            throw new InvalidOperationException($"Unable to parse {path}: {exception.InnerException?.Message ?? exception.Message}");
+        }
+    }
+
+    private static int Start( string config, List<PlannedUnit> plan, string? logDirectory, bool useDelays )
     {
         if ( LiveState() is { } existing )
         {
@@ -170,7 +196,7 @@ static class Commands
                 cancel.Cancel();
             } ) ).ToList();
 
-        var supervisor = new Supervisor( LauncherSettings.Load(), baseDirectory, logDirectory );
+        var supervisor = new Supervisor( LauncherSettings.Load(), logDirectory );
         using Process self = Process.GetCurrentProcess();
         var state = new LauncherState { LauncherPid = self.Id, LauncherStartUtc = self.StartTime.ToUniversalTime(), Config = Path.GetFullPath( config ) };
 
