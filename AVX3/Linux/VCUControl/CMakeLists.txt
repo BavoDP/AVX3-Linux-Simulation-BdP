@@ -55,6 +55,7 @@ add_library(VesselControlCommon STATIC
 target_link_libraries(VesselControlCommon PRIVATE
     AVX3Protocol
     AVX3Types
+    Common
     HJProtocol
     HJTypes
     ISO11783Protocol
