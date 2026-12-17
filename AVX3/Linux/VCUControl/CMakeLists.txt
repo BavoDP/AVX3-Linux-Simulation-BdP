@@ -48,7 +48,7 @@ add_library(VesselControlCommon STATIC
      ${AVX3_ROOT}/Content/VesselControlCommon/Source/VesselPowerDirector.cpp
      ${AVX3_ROOT}/Content/VesselControlCommon/Source/VesselStatusReporter.cpp
      ${AVX3_ROOT}/Content/VesselControlCommon/Source/Generated/BaseControlModeSTM.cpp
-     ${AVX3_ROOT}/Content/VesselControlCommon/Source/Generated/BaseParallelHybridPowerModeSTM.cpp
+     ${AVX3_ROOT}/Content/VesselControlCommon/Source/Generated/BaseParallelHybridVesselPowerModeSTM.cpp
      ${AVX3_ROOT}/Content/VesselControlCommon/Source/Generated/ElectricalSystemErrorDecoder.cpp
      ${AVX3_ROOT}/Content/VesselControlCommon/Source/Generated/ElectricalSystemNotificationDatabase.cpp
 )
@@ -66,7 +66,7 @@ target_link_libraries(VesselControlCommon PRIVATE
 add_executable(VCUControl 
      ${AVX3_ROOT}/Content/VCUControl/Source/Context.cpp
      ${AVX3_ROOT}/Content/VCUControl/Source/MainTask.cpp
-     ${AVX3_ROOT}/Content/VCUControl/Source/ParameterBackupStore.cpp
+     ${AVX3_ROOT}/Content/VCUControl/Source/ParametersBackupStore.cpp
      ${AVX3_ROOT}/Content/VCUControl/Source/RemoteModelManager.cpp
      ${AVX3_ROOT}/Content/VCUControl/Source/RemoteSourceManager.cpp
      ${AVX3_ROOT}/Content/VCUControl/Source/VCUControl.cpp
