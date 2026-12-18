@@ -10,9 +10,9 @@ include_directories(
 
 #BIUConsole
 add_executable(BIUConsole 
-     ${AVX3_ROOT}/Content/BIUConsole/Source/.cpp
-     ${AVX3_ROOT}/Content/BIUConsole/Source/.cpp
-     ${AVX3_ROOT}/Content/BIUConsole/Source/.cpp
+     ${AVX3_ROOT}/Content/BIUConsole/Source/BackupAvailabilityLamp.cpp
+     ${AVX3_ROOT}/Content/BIUConsole/Source/BackupGearboxLamp.cpp
+     ${AVX3_ROOT}/Content/BIUConsole/Source/BackupJetAxesLamp.cpp
      ${AVX3_ROOT}/Content/BIUConsole/Source/BIUConsole.cpp
      ${AVX3_ROOT}/Content/BIUConsole/Source/BIUConsoleFaultMonitor.cpp
      ${AVX3_ROOT}/Content/BIUConsole/Source/BIUConsoleButtonMonitor.cpp
