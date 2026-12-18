@@ -14,7 +14,6 @@ add_executable(CIUConsole
      ${AVX3_ROOT}/Content/CIUConsole/Source/CIUConsoleFaultMonitor.cpp
      ${AVX3_ROOT}/Content/CIUConsole/Source/CIUConsoleIndicatorMap.cpp
      ${AVX3_ROOT}/Content/CIUConsole/Source/CIUConsoleInputMap.cpp
-     ${AVX3_ROOT}/Content/CIUConsole/Source/CIUConsoleParameters.cpp
      ${AVX3_ROOT}/Content/CIUConsole/Source/CIUmainPowerMonitor.cpp
      ${AVX3_ROOT}/Content/CIUConsole/Source/CIUModelManager.cpp
      ${AVX3_ROOT}/Content/CIUConsole/Source/CIUSourceManager.cpp
