@@ -10,9 +10,6 @@ include_directories(
 
 #CIUConsole
 add_executable(CIUConsole 
-     ${AVX3_ROOT}/Content/CIUConsole/Source/BackupAvailabilityLamp.cpp
-     ${AVX3_ROOT}/Content/CIUConsole/Source/BackupGearboxLamp.cpp
-     ${AVX3_ROOT}/Content/CIUConsole/Source/BackupJetAxesLamp.cpp
      ${AVX3_ROOT}/Content/CIUConsole/Source/CIUConsole.cpp
      ${AVX3_ROOT}/Content/CIUConsole/Source/CIUConsoleFaultMonitor.cpp
      ${AVX3_ROOT}/Content/CIUConsole/Source/CIUConsoleButtonMonitor.cpp
