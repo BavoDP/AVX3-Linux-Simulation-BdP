@@ -676,12 +676,27 @@ target_link_libraries(HJFileSystem PRIVATE
     #TODO if needed
 #HJHAL
 add_library(HJHAL STATIC
+     ${AVX3_ROOT}/Platform/HJHAL/Source/AD575xAACDriver.cpp
+     ${AVX3_ROOT}/Platform/HJHAL/Source/AD7327ADCDriver.cpp
      ${AVX3_ROOT}/Platform/HJHAL/Source/ADCDriver.cpp
-     ${AVX3_ROOT}/Platform/HJHAL/Source/HAL.cpp
+     ${AVX3_ROOT}/Platform/HJHAL/Source/ADS1015ADCDriver.cpp
+     ${AVX3_ROOT}/Platform/HJHAL/Source/CANBridgedRingOverSocketDriver.cpp
      ${AVX3_ROOT}/Platform/HJHAL/Source/CANOverNILDriver.cpp
      ${AVX3_ROOT}/Platform/HJHAL/Source/CANOverSocketDriver.cpp
+     ${AVX3_ROOT}/Platform/HJHAL/Source/CHIMUMicroVRUDriver.cpp
+     ${AVX3_ROOT}/Platform/HJHAL/Source/FT810GraphicsDriver.cpp
+     ${AVX3_ROOT}/Platform/HJHAL/Source/GPSDriver.cpp
+     ${AVX3_ROOT}/Platform/HJHAL/Source/HAL.cpp
+     ${AVX3_ROOT}/Platform/HJHAL/Source/ISL28023ADCDriver.cpp
      ${AVX3_ROOT}/Platform/HJHAL/Source/NILOverUSARTDriver.cpp
+     ${AVX3_ROOT}/Platform/HJHAL/Source/PCA9532PWMGPIODriver.cpp
+     ${AVX3_ROOT}/Platform/HJHAL/Source/PGA116ADCDriver.cpp
+     ${AVX3_ROOT}/Platform/HJHAL/Source/RingDriver.cpp
+     ${AVX3_ROOT}/Platform/HJHAL/Source/TLC5971PWMDriver.cpp
+     ${AVX3_ROOT}/Platform/HJHAL/Source/TLE7242ConstantCurrentDriver.cpp
+     ${AVX3_ROOT}/Platform/HJHAL/Source/uPInternalFlashLayout.cpp
      ${AVX3_ROOT}/Platform/HJHAL/Source/USARTOverSocketDriver.cpp
+     ${AVX3_ROOT}/Platform/HJHAL/Source/XsensMTi2VRUDriver.cpp
      ${AVX3_ROOT}/Platform/HJHAL/Source/Extensions/LinuxAACDataHandler.cpp
      ${AVX3_ROOT}/Platform/HJHAL/Source/Extensions/LinuxAACDriver.cpp
      ${AVX3_ROOT}/Platform/HJHAL/Source/Extensions/LinuxAD7327ADCDriver.cpp
