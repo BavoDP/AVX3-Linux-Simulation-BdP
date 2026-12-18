@@ -40,7 +40,7 @@ public sealed class Supervisor
             {
                 break;
             }
-            foreach (PlannedProgram program in unit.Programs)
+            foreach (PlannedProgram program in unit.Programs.OrderBy(p => p.StartOrder))
             {
                 if (cancel.IsCancellationRequested)
                 {

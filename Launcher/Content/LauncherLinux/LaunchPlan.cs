@@ -208,7 +208,7 @@ public static class LaunchPlan
                                 if (string.IsNullOrEmpty(microinstance) == false) { increaseBusNumber = microinstance.Substring(1) != "0"; }
                                 if (programPath.Type == ProgramType.NodeApp)
                                 {
-                                    cmdLine += $" -HW.microinstance={microinstance.Substring(1)} -HW.unittype={unitName} -HW.unitinstance={unitInstance} -ID.unitguid={UnitGuid.ToString()} -ID.deviceid={"0"}";
+                                    cmdLine += $" -HW.microinstance={microinstance.Substring(1)} -HW.unittype={unitName} -HW.unitinstance={unitInstance} -ID.unitguid={UnitGuid.ToString()} -ID.deviceid={microinstance.Substring(1)}";
                                 }
                                 else if (programPath.Type == ProgramType.HWEmulator)
                                 {

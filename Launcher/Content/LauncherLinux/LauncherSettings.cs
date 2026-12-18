@@ -6,10 +6,10 @@ namespace LauncherLinux;
 // Same keys as the Win32 Launcher's appsettings.json (under "LauncherSettings")
 public sealed class LauncherSettings
 {
-    public int InterNodeAppDelay { get; set; } = 500;
-    public int InterHWEmulatorDelay { get; set; } = 500;
-    public int InterBusEmulatorDelay { get; set; } = 500;
-    public int InterDevToolDelay { get; set; } = 500;
+    public int InterNodeAppDelay { get; set; } = 1000;
+    public int InterHWEmulatorDelay { get; set; } = 1000;
+    public int InterBusEmulatorDelay { get; set; } = 1000;
+    public int InterDevToolDelay { get; set; } = 1000;
     public int InterCategoryDelay { get; set; } = 1000;
     public int StopTimeoutMs { get; set; } = 5000;
 
