@@ -450,11 +450,11 @@ namespace
         static char buffer[50];
         if ( Configuration::GetUInt( "HW", "microinstance" ) )
         {
-            sprintf_s( buffer, sizeof( buffer ), pformat, 'B' );
+            snprintf( buffer, sizeof( buffer ), pformat, 'B' );
         }
         else
         {
-            sprintf_s( buffer, sizeof( buffer ), pformat, 'A' );
+            snprintf( buffer, sizeof( buffer ), pformat, 'A' );
         }
         return buffer;
     }
@@ -462,43 +462,43 @@ namespace
     {
         const char* punit = "VCU";
         // PCU0.MicroLink ... etc.
-        sprintf_s( output, sizeof( output ), "%s%d.%s", punit, Configuration::GetUInt( "HW", "unitinstance" ), pinput );
+        snprintf( output, sizeof( output ), "%s%d.%s", punit, Configuration::GetUInt( "HW", "unitinstance" ), pinput );
     }
     void CreatePipeName( char* poutput, const int len, const char* pinput, const char* pdefaultPipeName, bool appendUnit )
     {
         if ( pinput == nullptr )
         {
-            strcpy_s( poutput, len, Comms::Pipe::BaseName );
+            strncpy( poutput, Comms::Pipe::BaseName, len );
             if ( appendUnit )
             {
-                sprintf_s( poutput, len, "%sVCU%u.", poutput, Configuration::GetUInt( "HW", "unitinstance" ) );
+                snprintf( poutput, len, "%sVCU%u.", poutput, Configuration::GetUInt( "HW", "unitinstance" ) );
             }
-            sprintf_s( poutput, len, "%s%s", poutput, pdefaultPipeName );
+            snprintf( poutput, len, "%s%s", poutput, pdefaultPipeName );
         }
         else
         {
             if ( pinput[0] != '\\' )
             {
                 // Use the default base name
-                strcpy_s( poutput, len, Comms::Pipe::BaseName );
+                strncpy( poutput, Comms::Pipe::BaseName, len );
             }
             else
             {
                 // The input string includes the base name
-                strcpy_s( poutput, len, RootPipeName );
+                strncpy( poutput, RootPipeName, len );
             }
             if ( appendUnit )
             {
-                sprintf_s( poutput, len, "%sVCU%u.", poutput, Configuration::GetUInt( "HW", "unitinstance" ) );
+                snprintf( poutput, len, "%sVCU%u.", poutput, Configuration::GetUInt( "HW", "unitinstance" ) );
             }
-            strcat_s( poutput, len, pinput );
+            strncat( poutput, pinput, len - strlen( poutput ) - 1 );
         }
         Diagnostics::Trace::WriteLine( "%s", poutput );
     }
     void CreateDataHandlerPipeName( char* poutput, const int len, const char* pdriverType )
     {
         // Note that the hard-coded parts of this string are generated from unit and micro fields of HAL.xml:
-        sprintf_s( poutput, len, "%sVCU%ugatekeeper%u.%s", Comms::Pipe::BaseName,
+        snprintf( poutput, len, "%sVCU%ugatekeeper%u.%s", Comms::Pipe::BaseName,
             Configuration::GetUInt( "HW", "unitinstance" ),
             Configuration::GetUInt( "HW", "microinstance" ),
             pdriverType );
@@ -507,14 +507,14 @@ namespace
     void CreatePipeDriverPipeName( char* poutput, const int len, const char* pname )
     {
         // Create a unique pipe name by appending the unit instance number to the pipe name specified
-        sprintf_s( poutput, len, "%s\\%s_%u", RootPipeName, pname,
+        snprintf( poutput, len, "%s\\%s_%u", RootPipeName, pname,
             Configuration::GetUInt( "HW", "unitinstance" ) );
         Diagnostics::Trace::WriteLine( "%s", poutput );
     }
     void CreateNVStoreFileName( char* poutput, const int len, const char* pname)
     {
         // Note that the hard-coded parts of this string are generated from unit and micro fields of HAL.xml:
-        sprintf_s( poutput, len, "%s\\VCU%u\\gatekeeper%u%s.bin", Configuration::Get( "HW", "nvstore", "", "." ),
+        snprintf( poutput, len, "%s\\VCU%u\\gatekeeper%u%s.bin", Configuration::Get( "HW", "nvstore", "", "." ),
             Configuration::GetUInt( "HW", "unitinstance" ),
             Configuration::GetUInt( "HW", "microinstance" ),
             pname );
