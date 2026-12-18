@@ -1,0 +1,90 @@
+cmake_minimum_required(VERSION 3.16)
+project(LCULocalControl VERSION 1.0 LANGUAGES CXX)
+
+include(${CMAKE_CURRENT_LIST_DIR}/../cmake/AVX3Common.cmake)
+
+#app specific include directories
+include_directories(
+    ${AVX3_ROOT}/Content/LCULocalControl/Source
+)
+
+#LCULocalControl
+add_executable(LCULocalControl 
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/Context.cpp
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/LCUJetSetupController.cpp
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/LCULocalControl.cpp
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/LCULocalControlAdjustmentsCache.cpp
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/LCULocalControlButtonMonitor.cpp
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/LCULocalControlFaultMonitor.cpp
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/LCULocalControlInputMap.cpp
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/LCULocalControlModelManager.cpp
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/LCULocalControlParameters.cpp
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/LCULocalControlSourceManager.cpp
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/LCUmainPowerMonitor.cpp
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/LocalAvailabilityManager.cpp
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/LocalDemandController.cpp
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/LocalDisplayManager.cpp
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/LocalNotificationController.cpp
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/LocalNotificationControllerData.cpp
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/LocalNotificationManager.cpp
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/MainTask.cpp
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/FunctionTriggers.cpp
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/LCULocalControlDiagnostics.cpp
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/LocalNotificationDatabase.cpp
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/LocalNotificationIDTextMap.cpp
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/NetworkPools-Win32.cpp
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/NetworkStack.cpp
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/PeriodicTriggers.cpp
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/PGCommandTriggers.cpp
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/PGComplexRequestTriggers.cpp
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/PGRequestTriggers.cpp
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/PGTriggers.cpp
+     ${AVX3_ROOT}/Content/Common/Source/AppHeader.cpp
+     ${AVX3_ROOT}/Content/Common/Source/ParameterManagerTemp.cpp
+     ${AVX3_ROOT}/Content/Common/Source/SoftwareVersionReporter.cpp
+
+     ${AVX3_ROOT}/Linux/Main/main.cpp
+
+     ${AVX3_ROOT}/Platform/HJConsoleApp/Source/LinuxCmdLineParser.cpp #created a copy as was very WIN32
+     ${AVX3_ROOT}/Platform/HJConsoleApp/Source/LinuxIniParser.cpp #created a copy as was very WIN32
+     ${AVX3_ROOT}/Platform/HJConsoleApp/Source/LinuxConfiguration.cpp #created a copy as was very WIN32
+
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/HAL-Linux.cpp #edited - not generated
+)
+target_precompile_headers(LCULocalControl PRIVATE 
+     ${AVX3_ROOT}/Content/Common/Interface/PCH.h
+)
+target_link_libraries(LCULocalControl PRIVATE
+    AVX3Calibration
+    AVX3MemoryStructures
+    AVX3NodeDataStore
+    AVX3NodeRecords
+    AVX3Population
+    AVX3Protocol
+    AVX3SystemModel
+    AVX3SystemTracking
+    AVX3Types
+    BaseProtocol
+    Common
+    HamRTime
+    HJDatalinkComms
+    HJDataUtilities
+    HJFileSystem
+    HJHAL
+    HJIdentity
+    HJNetworkComms
+    HJProtocol
+    HJThrustModels
+    HJTypes
+    IPCProtocol
+    ISO11783Comms
+    ISO11783Protocol
+    NMEA0183Protocol
+    NMEA0183Types
+    NMEA2000Comms
+    NMEA2000Protocol
+    NMEA2000Types
+    SystemModelBase
+    XCTypes
+)
+#target_link_options(LCULocalControl PRIVATE "-Wl,--unresolved-symbols=ignore-all")

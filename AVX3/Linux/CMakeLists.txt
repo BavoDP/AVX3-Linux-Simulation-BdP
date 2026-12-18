@@ -6,6 +6,7 @@ project(AVX3LinuxSimulators LANGUAGES CXX)
 
 add_subdirectory(BIUConsole)
 add_subdirectory(JCUControl)
+add_subdirectory(LCULocalControl)
 add_subdirectory(PCUBackupControl)
 add_subdirectory(PCUPropulsionLine)
 add_subdirectory(VCUControl)
