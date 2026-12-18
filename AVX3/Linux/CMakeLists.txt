@@ -5,6 +5,7 @@ cmake_minimum_required(VERSION 3.16)
 project(AVX3LinuxSimulators LANGUAGES CXX)
 
 add_subdirectory(JCUControl)
+add_subdirectory(PCUBackupControl)
 add_subdirectory(PCUPropulsionLine)
 add_subdirectory(VCUControl)
 add_subdirectory(VCUGateKeeper)
