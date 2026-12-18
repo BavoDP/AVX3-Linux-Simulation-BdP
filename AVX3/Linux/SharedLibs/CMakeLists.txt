@@ -294,6 +294,7 @@ target_link_libraries(AVX3SystemModel PRIVATE
     HJTypes
     ISO11783Protocol
     ISO11783Types
+    SystemModelBase
 )
 #AVX3SystemTracking
 add_library(AVX3SystemTracking STATIC
@@ -311,6 +312,7 @@ target_link_libraries(AVX3SystemTracking PRIVATE
     AVX3Types
     HamRTime
     ISO11783Protocol
+    SystemModelBase
 )
 #HJIdentity
 add_library(HJIdentity STATIC
@@ -465,6 +467,7 @@ target_link_libraries(Common PRIVATE
     ISO11783Types
     NMEA2000Protocol
     NMEA2000Types
+    SystemModelBase
     XCTypes
 )
 #target_link_options(Common PRIVATE "-Wl,--unresolved-symbols=ignore-all")
