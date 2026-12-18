@@ -685,7 +685,7 @@ add_library(HJHAL STATIC
      ${AVX3_ROOT}/Platform/HJHAL/Source/CANOverSocketDriver.cpp
      ${AVX3_ROOT}/Platform/HJHAL/Source/CHIMUMicroVRUDriver.cpp
      ${AVX3_ROOT}/Platform/HJHAL/Source/FT810GraphicsDriver.cpp
-     ${AVX3_ROOT}/Platform/HJHAL/Source/GPSDriver.cpp
+#     ${AVX3_ROOT}/Platform/HJHAL/Source/GPSDriver.cpp
      ${AVX3_ROOT}/Platform/HJHAL/Source/HAL.cpp
      ${AVX3_ROOT}/Platform/HJHAL/Source/ISL28023ADCDriver.cpp
      ${AVX3_ROOT}/Platform/HJHAL/Source/NILOverUSARTDriver.cpp
