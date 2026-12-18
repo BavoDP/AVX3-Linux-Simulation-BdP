@@ -12,7 +12,6 @@ include_directories(
 add_executable(CIUConsole 
      ${AVX3_ROOT}/Content/CIUConsole/Source/CIUConsole.cpp
      ${AVX3_ROOT}/Content/CIUConsole/Source/CIUConsoleFaultMonitor.cpp
-     ${AVX3_ROOT}/Content/CIUConsole/Source/CIUConsoleButtonMonitor.cpp
      ${AVX3_ROOT}/Content/CIUConsole/Source/CIUConsoleIndicatorMap.cpp
      ${AVX3_ROOT}/Content/CIUConsole/Source/CIUConsoleInputMap.cpp
      ${AVX3_ROOT}/Content/CIUConsole/Source/CIUConsoleParameters.cpp
