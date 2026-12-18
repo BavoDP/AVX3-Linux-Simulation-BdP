@@ -13,7 +13,7 @@ add_executable(LCULocalControl
      ${AVX3_ROOT}/Content/LCULocalControl/Source/Context.cpp
      ${AVX3_ROOT}/Content/LCULocalControl/Source/LCUJetSetupController.cpp
      ${AVX3_ROOT}/Content/LCULocalControl/Source/LCULocalControl.cpp
-     ${AVX3_ROOT}/Content/LCULocalControl/Source/LCULocalControlAdjustmentsCache.cpp
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/LCULocalControlAdjustmentsBackup.cpp
      ${AVX3_ROOT}/Content/LCULocalControl/Source/LCULocalControlButtonMonitor.cpp
      ${AVX3_ROOT}/Content/LCULocalControl/Source/LCULocalControlFaultMonitor.cpp
      ${AVX3_ROOT}/Content/LCULocalControl/Source/LCULocalControlInputMap.cpp
