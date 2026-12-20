@@ -463,20 +463,20 @@ void HAL::Init( Blocking::EventGroup* pEventGroup )
     }
     static LinuxRTCDriver rtc;
     _prtc = &rtc;
-    {
-        // External Graphic Drivers
-        if ( ( _pSPI[(uint32_t)HWMap::SPIPort::LCD] != nullptr ) &&
-            ( _pGPIO[GPIOGetDriverNum(HWMap::OutputPin::OutputLCD_LD_E)] != nullptr ) &&
-            ( _pGPIO[GPIOGetDriverNum(HWMap::OutputPin::OutputL_CS)] != nullptr ) &&
-            ( _pGPIO[GPIOGetDriverNum(HWMap::OutputPin::OutputLD_SHDN)] != nullptr ) )
-        {
-            static FT810GraphicsDriver ft810GraphicsDriver0( *_pSPI[(uint32_t)HWMap::SPIPort::LCD],
-                *_pGPIO[GPIOGetDriverNum(HWMap::OutputPin::OutputLCD_LD_E)], GPIOGetPinNum(HWMap::OutputPin::OutputLCD_LD_E),
-                *_pGPIO[GPIOGetDriverNum(HWMap::OutputPin::OutputL_CS)], GPIOGetPinNum(HWMap::OutputPin::OutputL_CS),
-                *_pGPIO[GPIOGetDriverNum(HWMap::OutputPin::OutputLD_SHDN)], GPIOGetPinNum(HWMap::OutputPin::OutputLD_SHDN) );
-            _pGraphic[(uint32_t)HWMap::GraphicPort::FT810] = &ft810GraphicsDriver0;
-        } //
-    }
+    //{
+    //    // External Graphic Drivers
+    //    if ( ( _pSPI[(uint32_t)HWMap::SPIPort::LCD] != nullptr ) &&
+    //        ( _pGPIO[GPIOGetDriverNum(HWMap::OutputPin::OutputLCD_LD_E)] != nullptr ) &&
+    //        ( _pGPIO[GPIOGetDriverNum(HWMap::OutputPin::OutputL_CS)] != nullptr ) &&
+    //        ( _pGPIO[GPIOGetDriverNum(HWMap::OutputPin::OutputLD_SHDN)] != nullptr ) )
+    //    {
+    //        static FT810GraphicsDriver ft810GraphicsDriver0( *_pSPI[(uint32_t)HWMap::SPIPort::LCD],
+    //            *_pGPIO[GPIOGetDriverNum(HWMap::OutputPin::OutputLCD_LD_E)], GPIOGetPinNum(HWMap::OutputPin::OutputLCD_LD_E),
+    //            *_pGPIO[GPIOGetDriverNum(HWMap::OutputPin::OutputL_CS)], GPIOGetPinNum(HWMap::OutputPin::OutputL_CS),
+    //            *_pGPIO[GPIOGetDriverNum(HWMap::OutputPin::OutputLD_SHDN)], GPIOGetPinNum(HWMap::OutputPin::OutputLD_SHDN) );
+    //        _pGraphic[(uint32_t)HWMap::GraphicPort::FT810] = &ft810GraphicsDriver0;
+    //    } //
+    //}
 }
 // Local Functions
 
