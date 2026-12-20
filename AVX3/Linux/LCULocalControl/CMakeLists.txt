@@ -16,6 +16,7 @@ add_executable(LCULocalControl
      ${AVX3_ROOT}/Content/LCULocalControl/Source/LCULocalControlAdjustmentsBackup.cpp
      ${AVX3_ROOT}/Content/LCULocalControl/Source/LCULocalControlButtonMonitor.cpp
      ${AVX3_ROOT}/Content/LCULocalControl/Source/LinuxLCULocalControlFaultMonitor.cpp #Linux version without GUI
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/LCULocalControlIndicatorMap.cpp
      ${AVX3_ROOT}/Content/LCULocalControl/Source/LCULocalControlInputMap.cpp
      ${AVX3_ROOT}/Content/LCULocalControl/Source/LCULocalControlModelManager.cpp
      ${AVX3_ROOT}/Content/LCULocalControl/Source/LCULocalControlParameters.cpp
@@ -23,9 +24,12 @@ add_executable(LCULocalControl
      ${AVX3_ROOT}/Content/LCULocalControl/Source/LCUmainPowerMonitor.cpp
      ${AVX3_ROOT}/Content/LCULocalControl/Source/LinuxLocalAvailabilityManager.cpp #Linux version without GUI
      ${AVX3_ROOT}/Content/LCULocalControl/Source/LocalDemandController.cpp
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/LocalGearboxLamp.cpp
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/LocalJetAxesLamp.cpp
      #${AVX3_ROOT}/Content/LCULocalControl/Source/LocalDisplayManager.cpp
      ${AVX3_ROOT}/Content/LCULocalControl/Source/LocalNotificationController.cpp
      ${AVX3_ROOT}/Content/LCULocalControl/Source/LocalNotificationControllerData.cpp
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/LocalPropulsionLineLamp.cpp
      ${AVX3_ROOT}/Content/LCULocalControl/Source/LinuxLocalNotificationManager.cpp #Linux version without GUI
      ${AVX3_ROOT}/Content/LCULocalControl/Source/MainTask.cpp
      ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/LinuxFunctionTriggers.cpp #Linux version without GUI
