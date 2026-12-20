@@ -91,6 +91,7 @@ public static class LaunchPlan
                 int UnitGuid = 90000;
                 int GuidIncrement = 10;
                 Dictionary<String, List<String>> unitBusAndLines = new Dictionary<string, List<string>>(); //buses and lines for each unit
+                Dictionary<String, List<String>> unitBackupBuses = new Dictionary<string, List<string>>(); //Backup buses and lines for each unit
 
                 //get all unique unit names
                 var refKeys = ele.Descendants("ReferenceKey").Distinct().ToList();
@@ -150,13 +151,13 @@ public static class LaunchPlan
                     if (bubus.Element("PCU") != null) BackupBusUnits.Add(bubus.Element("PCU").Value);
                     foreach (string bb in BackupBusUnits)
                     {
-                        if (unitBusAndLines.ContainsKey(bb))
+                        if (unitBackupBuses.ContainsKey(bb))
                         {
-                            unitBusAndLines[bb].Add(backupBus);
+                            unitBackupBuses[bb].Add(backupBus);
                         }
                         else
                         {
-                            unitBusAndLines.Add(bb, new List<string>() { backupBus });
+                            unitBackupBuses.Add(bb, new List<string>() { backupBus });
                         }
                     }
                 }
@@ -198,9 +199,9 @@ public static class LaunchPlan
                             //add the programs to the planned unit
                             foreach (ProgramPath program in programUnit.Programs)
                             {
-                                string cmdlineMicroInstance = String.IsNullOrEmpty(program.CommandLine) ? "" : program.CommandLine.Contains("microinstance=") ? program.CommandLine.Substring(program.CommandLine.IndexOf("microinstance="), program.CommandLine.Contains(" ") ? program.CommandLine.IndexOf(" ") : program.CommandLine.Length) : "";
+                                string cmdlineMicroInstance = String.IsNullOrEmpty(program.CommandLine) ? "" : program.CommandLine.Contains("microinstance=") ? program.CommandLine.Substring(program.CommandLine.IndexOf("microinstance="), 15) : "";
                                 string cmdlineDeviceId = String.IsNullOrEmpty(program.CommandLine) ? "" : program.CommandLine.Contains("deviceid=") ? program.CommandLine.Substring(program.CommandLine.IndexOf("deviceid="), 10) : "";
-                                string microinstance = String.IsNullOrEmpty(program.CommandLine) ? "" : "-" + program.CommandLine.Split('=')[1];
+                                string microinstance = String.IsNullOrEmpty(cmdlineMicroInstance) ? "" : "-" + cmdlineMicroInstance.Split('=')[1];
                                 string fullName = program.FullName + " (" + UnitGuid.ToString() + microinstance + ")";
                                 UnitGuid += GuidIncrement;
                                 //find the programPath in the paths
@@ -210,12 +211,13 @@ public static class LaunchPlan
                                 if (string.IsNullOrEmpty(microinstance) == false) { increaseBusNumber = microinstance.Substring(1) != "0"; }
                                 if (programPath.Type == ProgramType.NodeApp)
                                 {
-                                    string deviceId = microinstance.Substring(1);
+                                    string microinst = String.IsNullOrEmpty(microinstance) == false ? microinstance.Substring(1) : "0";
+                                    string deviceId = String.IsNullOrEmpty(microinstance) == false ? microinstance.Substring(1) : "0";
                                     if (cmdlineDeviceId.Contains("deviceid=") == true)
                                     {
                                         deviceId = cmdlineDeviceId.Split('=')[1];
                                     }
-                                    cmdLine += $" -HW.microinstance={microinstance.Substring(1)} -HW.unittype={unitName} -HW.unitinstance={unitInstance} -ID.unitguid={UnitGuid.ToString()} -ID.deviceid={deviceId}";
+                                    cmdLine += $" -HW.microinstance={microinst} -HW.unittype={unitName} -HW.unitinstance={unitInstance} -ID.unitguid={UnitGuid.ToString()} -ID.deviceid={deviceId}";
                                 }
                                 else if (programPath.Type == ProgramType.HWEmulator)
                                 {
@@ -259,6 +261,11 @@ public static class LaunchPlan
                                         }
                                         cmdLine = cmdLine.Replace("%%CAN_B%%", bus);
                                     }
+                                    if(cmdLine.Contains("%%CAN_BU%%") && unitBackupBuses.ContainsKey(unitNameFromLayout) && unitBackupBuses[unitNameFromLayout].Count > 0)
+                                    {
+                                        string backupBus = unitBackupBuses[unitNameFromLayout][0];
+                                        cmdLine = cmdLine.Replace("%%CAN_BU%%", backupBus);
+                                    }
                                 }
                                 cmdLine = cmdLine.Replace("%%AVX3PATH%%", LauncherConfig.AVX3Path);
                                 cmdLine = cmdLine.Replace("%%HWEMULATORSPATH%%", LauncherConfig.HWEMULATORSPath);
@@ -285,8 +292,9 @@ public static class LaunchPlan
                             result.Add(plannedUnit);
                         }
                     }
-                    catch (Exception)
+                    catch (Exception e)
                     {
+                        string msg = e.Message;
                     }
                 }
             }

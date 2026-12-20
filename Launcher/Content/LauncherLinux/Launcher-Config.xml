@@ -9,7 +9,7 @@
 		<program name="ACUBusGuardian" type="NodeApp">%%AVX3PATH%%/ACUBusGuardian -HW.nvstore=%%NVPATH%%/RingBus -pipe.CANCross=%%CAN_A%%</program>
 		<program name="ACUControl" type="NodeApp">%%AVX3PATH%%/ACUControl -HW.nvstore=%%NVPATH%%/RingBus</program>
 		<program name="ACUEmulator" type="HWEmulator">dotnet %%HWEMULATORSPATH%%/AVX3.ACUEmulatorConsole.dll</program>
-		<program name="BIUConsole" type="NodeApp">%%AVX3PATH%%/BIUConsole  -HW.nvstore=%%NVPATH%% -ID.unitmaturity=FieldReady -pipe.CANBackup=%%CAN_A%%</program>
+		<program name="BIUConsole" type="NodeApp">%%AVX3PATH%%/BIUConsole  -HW.nvstore=%%NVPATH%% -ID.unitmaturity=FieldReady -pipe.CANBackup=%%CAN_BU%%</program>
 		<program name="BIUEmulator" type="HWEmulator">dotnet %%HWEMULATORSPATH%%/AVX3.BIUEmulatorConsole.dll</program>
 		<program name="CanBusEmulator" type="BusEmulator">%%CANBUSEMULATORPATH%%/CANBusEmulator</program> <!-- TODO figure these command line args out, some have -u -u and others have -p -u-->
 		<program name="CCUControl" type="NodeApp">%%AVX3PATH%%/CCUControl -HW.nvstore=%%NVPATH%%/RingBus -pipe.CANCrossBusCAN1=%%CAN_A%% -pipe.CANCrossBusCAN2=%%CAN_B%%</program>
@@ -35,7 +35,7 @@
 		<program name="MJUEmulator" type="HWEmulator">dotnet %%HWEMULATORSPATH%%/AVX3.MJUEmulatorConsole.dll</program>
 		<program name="NTUMonitor" type="NodeApp">%%AVX3PATH%%/NTUMonitor -HW.nvstore=%%NVPATH%%/CrossBus0 -ID.unitmaturity=FieldReady -pipe.CANCross=%%CAN_A%% -pipe.CANExtension=%%CAN_B%%</program>
 		<program name="NTUEmulator" type="HWEmulator">dotnet %%HWEMULATORSPATH%%/AVX3.NTUEmulator</program>
-		<program name="PCUBackupControl" type="NodeApp">%%AVX3PATH%%/PCUBackupControl-v2 HW.nvstore=%%NVPATH%%/%%PLINELOCATION%%/PLineBus -ID.unitmaturity=FieldReady -pipe.CANBackup=%%CAN_A%%</program>
+		<program name="PCUBackupControl" type="NodeApp">%%AVX3PATH%%/PCUBackupControl HW.nvstore=%%NVPATH%%/%%PLINELOCATION%%/PLineBus -ID.unitmaturity=FieldReady -pipe.CANBackup=%%CAN_BU%%</program>
 		<program name="PCUPropulsionLine" type="NodeApp">%%AVX3PATH%%/PCUPropulsionLine -HW.nvstore=%%NVPATH%%/%%PLINELOCATION%%/PLineBus -ID.unitmaturity=FieldReady -pipe.CANSystemRing=%%CAN_A%% -pipe.CANPropulsionLine=%%CAN_B%%</program>
 		<program name="PCUEmulator" type="HWEmulator">dotnet %%HWEMULATORSPATH%%/AVX3.PCUEmulatorConsole.dll</program>
 		<program name="PLE" type="NodeApp">%%PLEPATH%%/PropulsionLineEmulator -HW.nvstore=%%NVPATH%%/PropulsionLineEmulators -ID.unitmaturity=FieldReady</program>
@@ -124,7 +124,7 @@
 			<program name="NTUEmulator"></program>
 		</group>
 		<group name="PCU">
-			<program name="PCUBackupControl">microinstance=0</program>
+			<program name="PCUBackupControl">microinstance=0 deviceid=2</program>
 			<program name="PCUPropulsionLine">microinstance=0</program>
 			<program name="PCUPropulsionLine">microinstance=1</program>
 			<program name="PCUEmulator"></program>
