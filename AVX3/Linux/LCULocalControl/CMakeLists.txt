@@ -28,7 +28,7 @@ add_executable(LCULocalControl
      ${AVX3_ROOT}/Content/LCULocalControl/Source/LocalNotificationControllerData.cpp
      ${AVX3_ROOT}/Content/LCULocalControl/Source/LinuxLocalNotificationManager.cpp #Linux version without GUI
      ${AVX3_ROOT}/Content/LCULocalControl/Source/MainTask.cpp
-     ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/FunctionTriggers.cpp
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/LinuxFunctionTriggers.cpp #Linux version without GUI
      ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/LCULocalControlDiagnostics.cpp
      ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/LocalNotificationDatabase.cpp
      ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/LocalNotificationIDTextMap.cpp
