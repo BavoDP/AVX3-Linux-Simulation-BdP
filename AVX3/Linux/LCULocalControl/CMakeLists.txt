@@ -43,6 +43,7 @@ add_executable(LCULocalControl
      ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/PGComplexRequestTriggers.cpp
      ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/PGRequestTriggers.cpp
      ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/PGTriggers.cpp
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/GUI/LocalSystemFaultTrackerConfiguration.cpp
      ${AVX3_ROOT}/Content/Common/Source/AppHeader.cpp
      ${AVX3_ROOT}/Content/Common/Source/ParameterManagerTemp.cpp
      ${AVX3_ROOT}/Content/Common/Source/SoftwareVersionReporter.cpp
