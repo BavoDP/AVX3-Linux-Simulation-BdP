@@ -52,7 +52,7 @@
 #include "HJHAL/CANOverNILDriver.h"
 #include "HJHAL/NILDriver.h"
 #include "HJHAL/NILOverUSARTDriver.h"
-#include "HJHAL/FT810GraphicsDriver.h"
+//#include "HJHAL/FT810GraphicsDriver.h"
 #include "HJHAL/Extensions/LinuxMulticastSocketDriver.h"
 
 
