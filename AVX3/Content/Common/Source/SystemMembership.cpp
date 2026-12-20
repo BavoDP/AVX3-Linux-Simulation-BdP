@@ -11,6 +11,7 @@
 #include "AVX3NodeDataStore/NodeDataManager.h"
 
 #include "HJTypes/Convert.h"
+#include <HJConsoleApp/Configuration.h>
 
 using namespace AVX3;
 using namespace HamJet::SystemAccess::AVX3;
@@ -244,7 +245,10 @@ bool SystemMembership::UpdateLeaderSystemKey( Key32 systemKey,
             }
             else
             {
-                Trace::WriteLineIf( _Trace, "%s: Need to fetch node data but leader is NULL!", __FUNCTION__ );
+                Trace::WriteLineIf(_Trace, "%s: [%s %u-%u] Need to fetch node data but leader is NULL!", __FUNCTION__,
+                    Configuration::GetExecutableName(),
+                    (uint32_t)NodeIdentity::UnitGUID(),
+                    (uint32_t)Node::NodeDataNodeNumber());
             }
         }
     }
