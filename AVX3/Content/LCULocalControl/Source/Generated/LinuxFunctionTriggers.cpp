@@ -99,13 +99,12 @@
 #include "../GUI/DiagnosticScreens/LocalDiagnosticsMonitor.h"
 #include "../GUI/LocalSystemFaultTrackerConfiguration.h"
 #include "../LCUJetSetupController.h"
-#include "../LCULocalControl.h"
-#include "../LocalAvailabilityManager.h"
+#include "../LinuxLCULocalControl.h"
+#include "../LinuxLocalAvailabilityManager.h"
 #include "../LocalDemandController.h"
-#include "../LocalDisplayManager.h"
 #include "../LocalJetAxesLamp.h"
 #include "../LocalNotificationController.h"
-#include "../LocalNotificationManager.h"
+#include "../LinuxLocalNotificationManager.h"
 
 #include "HamRTime/Diagnostics/Debug.h"
 
@@ -127,10 +126,10 @@
 // Class Implementation
 
 
-void AVX3::ActiveFaultListScreen::ActiveFaultListExitToUnitFaultList(HamJet::Types::HJTypes::GUID28 unitGUID, HamJet::Types::AVX3Types::UnitType unitType)
-{
-    ::AVX3::LocalDisplayManager::HandleActiveFaultListExitToUnitFaultList(unitGUID, unitType);
-}
+//void AVX3::ActiveFaultListScreen::ActiveFaultListExitToUnitFaultList(HamJet::Types::HJTypes::GUID28 unitGUID, HamJet::Types::AVX3Types::UnitType unitType)
+//{
+//    ::AVX3::LocalDisplayManager::HandleActiveFaultListExitToUnitFaultList(unitGUID, unitType);
+//}
 
 void AVX3::Adjustments::AdjustmentsInitialised()
 {
