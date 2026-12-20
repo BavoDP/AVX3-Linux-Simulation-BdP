@@ -23,7 +23,7 @@ add_executable(LCULocalControl
      ${AVX3_ROOT}/Content/LCULocalControl/Source/LCUmainPowerMonitor.cpp
      ${AVX3_ROOT}/Content/LCULocalControl/Source/LinuxLocalAvailabilityManager.cpp #Linux version without GUI
      ${AVX3_ROOT}/Content/LCULocalControl/Source/LocalDemandController.cpp
-     ${AVX3_ROOT}/Content/LCULocalControl/Source/LocalDisplayManager.cpp
+     #${AVX3_ROOT}/Content/LCULocalControl/Source/LocalDisplayManager.cpp
      ${AVX3_ROOT}/Content/LCULocalControl/Source/LocalNotificationController.cpp
      ${AVX3_ROOT}/Content/LCULocalControl/Source/LocalNotificationControllerData.cpp
      ${AVX3_ROOT}/Content/LCULocalControl/Source/LocalNotificationManager.cpp
