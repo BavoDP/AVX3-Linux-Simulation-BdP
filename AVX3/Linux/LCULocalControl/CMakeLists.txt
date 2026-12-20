@@ -34,7 +34,7 @@ add_executable(LCULocalControl
      ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/LocalNotificationIDTextMap.cpp
      ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/NetworkPools-Win32.cpp
      ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/NetworkStack.cpp
-     ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/PeriodicTriggers.cpp
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/LinuxPeriodicTriggers.cpp #Linux version without GUI
      ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/PGCommandTriggers.cpp
      ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/PGComplexRequestTriggers.cpp
      ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/PGRequestTriggers.cpp
