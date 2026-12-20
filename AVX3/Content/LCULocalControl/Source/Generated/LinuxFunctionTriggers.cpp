@@ -194,26 +194,26 @@ void AVX3::LCULocalControlButtonMonitor::ControlPanelGearboxButtonEvent(HamJet::
     ::AVX3::LocalDemandController::HandleControlPanelGearboxButtonEvent(buttonEvent);
 }
 
-void AVX3::LCULocalControlButtonMonitor::NavigateUpButtonEvent(HamJet::Types::HJTypes::ButtonEvent buttonEvent)
-{
-    ::AVX3::LocalDisplayManager::HandleNavigateUpButtonEvent(buttonEvent);
-}
-
-void AVX3::LCULocalControlButtonMonitor::NavigateDownButtonEvent(HamJet::Types::HJTypes::ButtonEvent buttonEvent)
-{
-    ::AVX3::LocalDisplayManager::HandleNavigateDownButtonEvent(buttonEvent);
-}
-
-void AVX3::LCULocalControlButtonMonitor::NavigateSelectButtonEvent(HamJet::Types::HJTypes::ButtonEvent buttonEvent)
-{
-    ::AVX3::LocalDisplayManager::HandleNavigateSelectButtonEvent(buttonEvent);
-}
-
-void AVX3::LCULocalControlButtonMonitor::NavigateEscapeButtonEvent(HamJet::Types::HJTypes::ButtonEvent buttonEvent)
-{
-    ::AVX3::LocalDisplayManager::HandleNavigateEscapeButtonEvent(buttonEvent);
-}
-
+//void AVX3::LCULocalControlButtonMonitor::NavigateUpButtonEvent(HamJet::Types::HJTypes::ButtonEvent buttonEvent)
+//{
+//    ::AVX3::LocalDisplayManager::HandleNavigateUpButtonEvent(buttonEvent);
+//}
+//
+//void AVX3::LCULocalControlButtonMonitor::NavigateDownButtonEvent(HamJet::Types::HJTypes::ButtonEvent buttonEvent)
+//{
+//    ::AVX3::LocalDisplayManager::HandleNavigateDownButtonEvent(buttonEvent);
+//}
+//
+//void AVX3::LCULocalControlButtonMonitor::NavigateSelectButtonEvent(HamJet::Types::HJTypes::ButtonEvent buttonEvent)
+//{
+//    ::AVX3::LocalDisplayManager::HandleNavigateSelectButtonEvent(buttonEvent);
+//}
+//
+//void AVX3::LCULocalControlButtonMonitor::NavigateEscapeButtonEvent(HamJet::Types::HJTypes::ButtonEvent buttonEvent)
+//{
+//    ::AVX3::LocalDisplayManager::HandleNavigateEscapeButtonEvent(buttonEvent);
+//}
+//
 void AVX3::LCULocalControlButtonMonitor::AlarmButtonEvent(HamJet::Types::HJTypes::ButtonEvent buttonEvent)
 {
     ::AVX3::LocalNotificationManager::HandleAlarmButtonEvent(buttonEvent);
@@ -303,7 +303,7 @@ void AVX3::Node::NewNodeRecordLoaded()
 {
     ::AVX3::DiagnosticsMonitor::HandleNewNodeRecordLoaded();
     ::AVX3::IlluminationManager::HandleNodeRecordLoaded();
-    ::AVX3::LocalDisplayManager::HandleNewNodeRecordLoaded();
+    //::AVX3::LocalDisplayManager::HandleNewNodeRecordLoaded();
     ::AVX3::LocalSystemFaultTrackerConfiguration::HandleNewNodeRecordLoaded();
     ::AVX3::PropulsionLineIndicationManager::HandleNodeRecordLoaded();
 }
@@ -351,7 +351,7 @@ void AVX3::NotificationScheduler::NotificationReactivated(const ScheduledNotific
 void AVX3::OperatingConditionSTM::StateChanged(const OperatingConditionSTM *psignallingSTM, State previous, State current)
 {
     ::AVX3::Indicator::HandleOperatingConditionChanged(psignallingSTM, previous, current);
-    ::AVX3::LocalDisplayManager::HandleOperatingConditionSTMStateChanged(psignallingSTM, previous, current);
+    //::AVX3::LocalDisplayManager::HandleOperatingConditionSTMStateChanged(psignallingSTM, previous, current);
     ::AVX3::LocalNotificationController::HandleOperatingConditionSTMStateChanged(psignallingSTM, previous, current);
     ::AVX3::LocalNotificationManager::HandleOperatingConditionSTMStateChanged(psignallingSTM, previous, current);
     ::AVX3::MainTask::HandleOperatingConditionSTMStateChanged(psignallingSTM, previous, current);
@@ -387,10 +387,10 @@ void AVX3::SystemModelManager::SystemModelUpdated()
     ::AVX3::LocalDemandController::HandleSystemModelUpdated();
 }
 
-void AVX3::UnitFaultListScreen::UnitFaultListExitToNodeFaultList(HamJet::Types::HJTypes::GUID28 unitGUID, HamJet::Types::AVX3Types::NodeType nodeType, HamJet::Types::HJTypes::NodeNumber nodeNumber, bool nodeIsRedundant)
-{
-    ::AVX3::LocalDisplayManager::HandleUnitFaultListExitToNodeFaultList(unitGUID, nodeType, nodeNumber, nodeIsRedundant);
-}
+//void AVX3::UnitFaultListScreen::UnitFaultListExitToNodeFaultList(HamJet::Types::HJTypes::GUID28 unitGUID, HamJet::Types::AVX3Types::NodeType nodeType, HamJet::Types::HJTypes::NodeNumber nodeNumber, bool nodeIsRedundant)
+//{
+//    ::AVX3::LocalDisplayManager::HandleUnitFaultListExitToNodeFaultList(unitGUID, nodeType, nodeNumber, nodeIsRedundant);
+//}
 
 void HamJet::Comms::ISO11783::AddressClaimSTM::StateChanged(const AddressClaimSTM *psignallingClaim, State previous, State current)
 {
@@ -575,18 +575,18 @@ void HamJet::Models::SystemModels::AVX3::DirectPropulsionController::DirectPropu
     (void)owner;
     (void)eventFlags;
 }
-
-void HamJet::Models::SystemModels::AVX3::DisplayController::DisplayButtonInputsUpdated(DisplayController &displayController, const SourceEvents &eventFlags)
-{
-    (void)displayController;
-    (void)eventFlags;
-}
-
-void HamJet::Models::SystemModels::AVX3::DisplayController::DisplayButtonAvailabilityUpdated(DisplayController &displayController, const SourceEvents &eventFlags)
-{
-    (void)displayController;
-    (void)eventFlags;
-}
+//
+//void HamJet::Models::SystemModels::AVX3::DisplayController::DisplayButtonInputsUpdated(DisplayController &displayController, const SourceEvents &eventFlags)
+//{
+//    (void)displayController;
+//    (void)eventFlags;
+//}
+//
+//void HamJet::Models::SystemModels::AVX3::DisplayController::DisplayButtonAvailabilityUpdated(DisplayController &displayController, const SourceEvents &eventFlags)
+//{
+//    (void)displayController;
+//    (void)eventFlags;
+//}
 
 void HamJet::Models::SystemModels::AVX3::ElectricMachineInterface::ElectricMachineFeedbackUpdated(ElectricMachineInterface &owner, const SourceEvents &eventFlags)
 {
