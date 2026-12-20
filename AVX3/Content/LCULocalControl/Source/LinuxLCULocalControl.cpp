@@ -203,18 +203,18 @@ namespace AVX3
         // -----------------------------------------------------------------------------
         // Initialise Local Display Manager
         // Need to configure the FT810 first...
-        FT810GraphicsDriver::FT810ScreenConfiguration config =
-        {
-            LCUmainPopulation::LCDWidth, LCUmainPopulation::LCDHeight,
-            LCUmainPopulation::LCDHCycle, LCUmainPopulation::LCDHOffset, LCUmainPopulation::LCDHSync0, LCUmainPopulation::LCDHSync1,
-            LCUmainPopulation::LCDVCycle, LCUmainPopulation::LCDVOffset, LCUmainPopulation::LCDVSync0, LCUmainPopulation::LCDVSync1,
-            LCUmainPopulation::LCDRGBSwizzle,
-            LCUmainPopulation::LCDPixelClockDivider, LCUmainPopulation::LCDPixelClockPolarity,
-            LCUmainPopulation::LCDBacklightOnDelay
-        };
-        auto* pft810Driver = static_cast<FT810GraphicsDriver*>( HAL::GraphicPort( HWMap::GraphicPort::FT810 ) );
-        pft810Driver->Configure( config );
-        LocalDisplayManager::Init( *pft810Driver, lcdBacklight );
+        //FT810GraphicsDriver::FT810ScreenConfiguration config =
+        //{
+        //    LCUmainPopulation::LCDWidth, LCUmainPopulation::LCDHeight,
+        //    LCUmainPopulation::LCDHCycle, LCUmainPopulation::LCDHOffset, LCUmainPopulation::LCDHSync0, LCUmainPopulation::LCDHSync1,
+        //    LCUmainPopulation::LCDVCycle, LCUmainPopulation::LCDVOffset, LCUmainPopulation::LCDVSync0, LCUmainPopulation::LCDVSync1,
+        //    LCUmainPopulation::LCDRGBSwizzle,
+        //    LCUmainPopulation::LCDPixelClockDivider, LCUmainPopulation::LCDPixelClockPolarity,
+        //    LCUmainPopulation::LCDBacklightOnDelay
+        //};
+        //auto* pft810Driver = static_cast<FT810GraphicsDriver*>( HAL::GraphicPort( HWMap::GraphicPort::FT810 ) );
+        //pft810Driver->Configure( config );
+        //LocalDisplayManager::Init( *pft810Driver, lcdBacklight );
 
         // -----------------------------------------------------------------------------
         // Initialise PWMFlusher
