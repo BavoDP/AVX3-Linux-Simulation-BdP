@@ -194,26 +194,26 @@ void AVX3::LCULocalControlButtonMonitor::ControlPanelGearboxButtonEvent(HamJet::
     ::AVX3::LocalDemandController::HandleControlPanelGearboxButtonEvent(buttonEvent);
 }
 
-//void AVX3::LCULocalControlButtonMonitor::NavigateUpButtonEvent(HamJet::Types::HJTypes::ButtonEvent buttonEvent)
-//{
+void AVX3::LCULocalControlButtonMonitor::NavigateUpButtonEvent(HamJet::Types::HJTypes::ButtonEvent buttonEvent)
+{
 //    ::AVX3::LocalDisplayManager::HandleNavigateUpButtonEvent(buttonEvent);
-//}
-//
-//void AVX3::LCULocalControlButtonMonitor::NavigateDownButtonEvent(HamJet::Types::HJTypes::ButtonEvent buttonEvent)
-//{
+}
+
+void AVX3::LCULocalControlButtonMonitor::NavigateDownButtonEvent(HamJet::Types::HJTypes::ButtonEvent buttonEvent)
+{
 //    ::AVX3::LocalDisplayManager::HandleNavigateDownButtonEvent(buttonEvent);
-//}
-//
-//void AVX3::LCULocalControlButtonMonitor::NavigateSelectButtonEvent(HamJet::Types::HJTypes::ButtonEvent buttonEvent)
-//{
+}
+
+void AVX3::LCULocalControlButtonMonitor::NavigateSelectButtonEvent(HamJet::Types::HJTypes::ButtonEvent buttonEvent)
+{
 //    ::AVX3::LocalDisplayManager::HandleNavigateSelectButtonEvent(buttonEvent);
-//}
-//
-//void AVX3::LCULocalControlButtonMonitor::NavigateEscapeButtonEvent(HamJet::Types::HJTypes::ButtonEvent buttonEvent)
-//{
+}
+
+void AVX3::LCULocalControlButtonMonitor::NavigateEscapeButtonEvent(HamJet::Types::HJTypes::ButtonEvent buttonEvent)
+{
 //    ::AVX3::LocalDisplayManager::HandleNavigateEscapeButtonEvent(buttonEvent);
-//}
-//
+}
+
 void AVX3::LCULocalControlButtonMonitor::AlarmButtonEvent(HamJet::Types::HJTypes::ButtonEvent buttonEvent)
 {
     ::AVX3::LocalNotificationManager::HandleAlarmButtonEvent(buttonEvent);
