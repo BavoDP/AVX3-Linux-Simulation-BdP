@@ -10,14 +10,21 @@ include_directories(
 
 #SDUConsole
 add_executable(SDUConsole 
+     ${AVX3_ROOT}/Content/SDUConsole/Source/AlarmLamp.cpp
      ${AVX3_ROOT}/Content/SDUConsole/Source/ConsoleModelManager.cpp
      ${AVX3_ROOT}/Content/SDUConsole/Source/ConsoleNotificationManager.cpp
      ${AVX3_ROOT}/Content/SDUConsole/Source/ConsoleSourceManager.cpp
      ${AVX3_ROOT}/Content/SDUConsole/Source/Context.cpp
+     ${AVX3_ROOT}/Content/SDUConsole/Source/IlluminationInputMonitor.cpp
+     ${AVX3_ROOT}/Content/SDUConsole/Source/InputAvailabilityLamp.cpp
+     ${AVX3_ROOT}/Content/SDUConsole/Source/InputAvailabilityManager.cpp
      ${AVX3_ROOT}/Content/SDUConsole/Source/MainTask.cpp
      ${AVX3_ROOT}/Content/SDUConsole/Source/SDUConsole.cpp
+     ${AVX3_ROOT}/Content/SDUConsole/Source/SDUConsoleButtonMonitor.cpp
      ${AVX3_ROOT}/Content/SDUConsole/Source/SDUConsoleFaultMonitor.cpp
      ${AVX3_ROOT}/Content/SDUConsole/Source/SDUConsoleFrameFilters.cpp
+     ${AVX3_ROOT}/Content/SDUConsole/Source/SDUConsoleIndicatorMap.cpp
+     ${AVX3_ROOT}/Content/SDUConsole/Source/SDUConsoleInputMap.cpp
      ${AVX3_ROOT}/Content/SDUConsole/Source/SDUConsoleParameters.cpp
      ${AVX3_ROOT}/Content/SDUConsole/Source/SDUmainPowerMonitor.cpp
      ${AVX3_ROOT}/Content/SDUConsole/Source/Generated/FunctionTriggers.cpp
