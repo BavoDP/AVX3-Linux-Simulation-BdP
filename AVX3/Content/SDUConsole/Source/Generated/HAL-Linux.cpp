@@ -31,9 +31,6 @@
 #include "HJDataUtilities/DataHelpers.h"
 
 
-#include "HJIPC/IPCDirectory.h"
-
-
 #include "HJHAL/Extensions/LinuxuPDriver.h"
 #include "HJHAL/Extensions/LinuxAACDriver.h"
 #include "HJHAL/Extensions/LinuxADCDriver.h"
