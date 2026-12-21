@@ -12,7 +12,6 @@ include_directories(
 add_executable(SDUAPI 
      ${AVX3_ROOT}/Content/SDUAPI/Source/APIModelManager.cpp
      ${AVX3_ROOT}/Content/SDUAPI/Source/APISourceManager.cpp
-     ${AVX3_ROOT}/Content/SDUAPI/Source/IlluminationInputMonitor.cpp
      ${AVX3_ROOT}/Content/SDUAPI/Source/AutopilotFeedbackActuatorCurrent.cpp
      ${AVX3_ROOT}/Content/SDUAPI/Source/AutopilotFeedbackActuatorFrequency.cpp
      ${AVX3_ROOT}/Content/SDUAPI/Source/AutopilotFeedbackActuatorPWM.cpp
