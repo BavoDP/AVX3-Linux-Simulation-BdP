@@ -1,16 +1,18 @@
 using System;
-using HamJet.MVVM.ViewModel;
+using System.Windows.Input;
+using AVX3.HWEmulators.ViewModel;
+using AVX3.SDUEmulator.Model;
 using HamJet.HWEmulation.Model;
 using HamJet.HWEmulation.ViewModel;
-using AVX3.HWEmulators.ViewModel;
 using HamJet.HWEmulation.ViewModel.HelperClasses;
+using HamJet.MVVM.ViewModel;
 
 namespace AVX3.SDUEmulator.ViewModel
 {
     public class SDUEmulatorViewModel : HWEmulatorViewModel
     {
-        private IPCInputManager _inputManager;
 
+        private readonly SDUEmulatorModel _model;
         ///////////////////////////////////////////////////////////////////////
         // Constructor
         ///////////////////////////////////////////////////////////////////////
@@ -18,37 +20,9 @@ namespace AVX3.SDUEmulator.ViewModel
                                      string guiDir, string nvStorePath,
                                      bool apOnDefault )
         {
-            string SDUmainHALFilePath = base.GetHALFilePath( "SDUmain" );
-            string SDUapiHALFilePath = base.GetHALFilePath( "SDUapi" );
-            string SDUcomHALFilePath = base.GetHALFilePath( "SDUcom" );
-
             try
             {
-                // SDUmain micro A
-                this.MainAMicro = new MicroViewModel( SDUmainHALFilePath, unitInstance, 0 );
-                this.MainAGreenStatusLED = new LEDViewModel( LEDColour.Green, this.MainAMicro.IOPin( "GPIOC", "LED_GREEN" ) );
-                this.MainARedStatusLED = new LEDViewModel( LEDColour.Red, this.MainAMicro.IOPin( "GPIOC", "LED_RED" ) );
-                this.MainAMicroAndInterfaces = new MicroAndInterfacesViewModel( this.MainAMicro );
-                this.MainAMicroAndInterfaces.AddLEDGroup( new StatusLampViewModel( "MicroStatus", this.MainAGreenStatusLED, this.MainARedStatusLED ) );
-                this.MainAMicroAndInterfaces.AddVoltageInput( new VoltageInputViewModel( "MON_5V", this.MainAMicro.ADCChannel( "ADC1", "MON_5V" ), 6.6, 3.3, 1000, 1000 ) );
-
-                // SDUmain micro B
-                this.MainBMicro = new MicroViewModel( SDUmainHALFilePath, unitInstance, 1 );
-                this.MainBGreenStatusLED = new LEDViewModel( LEDColour.Green, this.MainBMicro.IOPin( "GPIOC", "LED_GREEN" ) );
-                this.MainBRedStatusLED = new LEDViewModel( LEDColour.Red, this.MainBMicro.IOPin( "GPIOC", "LED_RED" ) );
-                this.MainBMicroAndInterfaces = new MicroAndInterfacesViewModel( this.MainBMicro );
-                this.MainBMicroAndInterfaces.AddLEDGroup( new StatusLampViewModel( "MicroStatus", this.MainBGreenStatusLED, this.MainBRedStatusLED ) );
-                this.MainBMicroAndInterfaces.AddVoltageInput( new VoltageInputViewModel( "MON_5V", this.MainBMicro.ADCChannel( "ADC1", "MON_5V" ), 6.6, 3.3, 1000, 1000 ) );
-
-                // SDUmain doesn't wire up these pins to anything
-                this.DummyANoReq = new GPIOChannel();
-                this.DummyBNoReq = new GPIOChannel();
-                this.SinkMultiplexer = new SinkMultiplexerViewModel( this.MainAMicro.IOPin( "GPIOE", "LED_REQ" ),
-                                                                     this.MainAMicro.IOPin( "GPIOE", "LED_CTRL" ),
-                                                                     this.DummyANoReq,
-                                                                     this.MainBMicro.IOPin( "GPIOE", "LED_REQ" ),
-                                                                     this.MainBMicro.IOPin( "GPIOE", "LED_CTRL" ),
-                                                                     this.DummyBNoReq );
+                _model = new SDUEmulatorModel( unitInstance, uiPipeName, guiDir, nvStorePath, apOnDefault );
 
                 // Buttons and indicators
                 var SoftButton1BTN = new SharedButtonViewModel( this.MainAMicro.ADCChannel( "ADC2", "BTN1" ),
@@ -106,35 +80,8 @@ namespace AVX3.SDUEmulator.ViewModel
                 var AlarmButtonLED = new PWMLEDViewModel( LEDColour.Red, this.MainAMicro.PWMChannel( "LED", "LED_BTN6" ) );
                 this.AlarmButton = new SharedDoubleLEDIlluminatedButtonViewModel( AlarmButtonBTN, new DoubleLEDLampViewModel( String.Empty, AlarmButtonLED, null ) );
 
-                this.AlarmLED = new PWMLEDViewModel( LEDColour.Red, this.MainAMicro.PWMChannel( "LED", "LED_BTN10" ) );
-
                 this.AlarmSounder = new SounderViewModel( LEDColour.Red, this.MainAMicro.IOPin( "GPIOD", "BEEP_EN" ),
                     this.MainAMicro.IOPin( "GPIOD", "BEEP_PWR_EN" ), this.MainAMicro.PWMChannel( "TIM4", "BEEP_VOL" ) );
-
-                // Link between SDUmain A and SDUmain B
-                this.MainAMainBUSARTLink = new USARTLinkViewModel( this.MainAMicro.USART( "USART3" ), this.MainBMicro.USART( "USART3" ) );
-
-                // SDUapi micro
-                this.APIMicro = new MicroViewModel( SDUapiHALFilePath, unitInstance, 0 );
-
-                this.APIGreenStatusLED = new LEDViewModel( LEDColour.Green, this.APIMicro.IOPin( "GPIOC", "LED_GREEN" ) );
-                this.APIRedStatusLED = new LEDViewModel( LEDColour.Red, this.APIMicro.IOPin( "GPIOC", "LED_RED" ) );
-
-                this.APIMicroAndInterfaces = new MicroAndInterfacesViewModel( this.APIMicro );
-                this.APIMicroAndInterfaces.AddLEDGroup( new StatusLampViewModel( "MicroStatus", this.APIGreenStatusLED, this.APIRedStatusLED ) );
-                this.APIMicroAndInterfaces.AddVoltageInput( new VoltageInputViewModel( "MON_5VC", this.APIMicro.ADCChannel( "ADC1", "MON_5VC" ), 6.6, 3.3, 1000, 1000 ) );
-
-                this.APIMainAUSARTLink = new USARTLinkViewModel( this.APIMicro.USART( "USART3" ), this.MainAMicro.USART( "UART4" ) );
-                this.APIMainBUSARTLink = new USARTLinkViewModel( this.APIMicro.USART( "UART4" ), this.MainBMicro.USART( "UART4" ) );
-
-                // SDUcom micro
-
-                this.COMMicro = new MicroViewModel( SDUcomHALFilePath, unitInstance, 0 );
-
-                this.COMMicroAndInterfaces = new MicroAndInterfacesViewModel( this.COMMicro );
-
-                this.COMMainAUSARTLink = new USARTLinkViewModel( this.COMMicro.USART( "CANA" ), this.MainAMicro.USART( "USART6" ) );
-                this.COMMainBUSARTLink = new USARTLinkViewModel( this.COMMicro.USART( "CANB" ), this.MainBMicro.USART( "USART6" ) );
 
                 // Autopilot Interface
                 this.AutopilotInterface = new AutopilotInterfaceViewModel( this.APIMicro.IOPin( "GPIOD", "AP_ON" ),
@@ -156,19 +103,18 @@ namespace AVX3.SDUEmulator.ViewModel
                     this.GUI = new GUIHostViewModel( unitInstance, guiDir, nvStorePath );
                 }
 
-                _inputManager = new IPCInputManager( uiPipeName );
-                _inputManager.Register( AutomationIdentifier.SDUSoftButton1Button, SoftButton1BTN );
-                _inputManager.Register( AutomationIdentifier.SDUSoftButton2Button, SoftButton2BTN );
-                _inputManager.Register( AutomationIdentifier.SDUSoftButton3Button, SoftButton3BTN );
-                _inputManager.Register( AutomationIdentifier.SDUSoftButton4Button, SoftButton4BTN );
-                _inputManager.Register( AutomationIdentifier.SDUSoftButton5Button, SoftButton5BTN );
-                _inputManager.Register( AutomationIdentifier.SDUNavUpButton, NavUpButtonBTN );
-                _inputManager.Register( AutomationIdentifier.SDUNavSelectButton, NavSelectButtonBTN );
-                _inputManager.Register( AutomationIdentifier.SDUNavDownButton, NavDownButtonBTN );
-                _inputManager.Register( AutomationIdentifier.SDUAlarmButton, AlarmButtonBTN );
+                _model.InputManager.Register( AutomationIdentifier.SDUSoftButton1Button, SoftButton1BTN );
+                _model.InputManager.Register( AutomationIdentifier.SDUSoftButton2Button, SoftButton2BTN );
+                _model.InputManager.Register( AutomationIdentifier.SDUSoftButton3Button, SoftButton3BTN );
+                _model.InputManager.Register( AutomationIdentifier.SDUSoftButton4Button, SoftButton4BTN );
+                _model.InputManager.Register( AutomationIdentifier.SDUSoftButton5Button, SoftButton5BTN );
+                _model.InputManager.Register( AutomationIdentifier.SDUNavUpButton, NavUpButtonBTN );
+                _model.InputManager.Register( AutomationIdentifier.SDUNavSelectButton, NavSelectButtonBTN );
+                _model.InputManager.Register( AutomationIdentifier.SDUNavDownButton, NavDownButtonBTN );
+                _model.InputManager.Register( AutomationIdentifier.SDUAlarmButton, AlarmButtonBTN );
 
-                _inputManager.Register( AutomationIdentifier.Autopilot_RUDDER_IN, this.AutopilotInterface.RUDDER_IN );
-                _inputManager.Register( AutomationIdentifier.Autopilot_RUDDER_OUT, this.AutopilotInterface.RUDDER_OUT );
+                _model.InputManager.Register( AutomationIdentifier.Autopilot_RUDDER_IN, this.AutopilotInterface.RUDDER_IN );
+                _model.InputManager.Register( AutomationIdentifier.Autopilot_RUDDER_OUT, this.AutopilotInterface.RUDDER_OUT );
             }
             catch ( Exception e )
             {
@@ -180,54 +126,49 @@ namespace AVX3.SDUEmulator.ViewModel
         ///////////////////////////////////////////////////////////////////////
         // Exposed Data
         ///////////////////////////////////////////////////////////////////////
-        public MicroViewModel MainAMicro { get; private set; }
+        public MicroViewModel MainAMicro => _model.MainAMicro;
 
-        public MicroViewModel MainBMicro { get; private set; }
+        public MicroViewModel MainBMicro => _model.MainBMicro;
 
-        public MicroViewModel APIMicro { get; private set; }
+        public MicroViewModel APIMicro => _model.APIMicro;
 
-        public MicroViewModel COMMicro { get; private set; }
-
-
-        private GPIOChannel DummyANoReq { get; set; }
-
-        private GPIOChannel DummyBNoReq { get; set; }
+        public MicroViewModel COMMicro => _model.COMMicro;
 
 
-        public SinkMultiplexerViewModel SinkMultiplexer { get; private set; }
+        public SinkMultiplexerViewModel SinkMultiplexer => _model.SinkMultiplexer;
 
 
-        public LEDViewModel MainAGreenStatusLED { get; private set; }
+        public LEDViewModel MainAGreenStatusLED => _model.MainAGreenStatusLED;
 
-        public LEDViewModel MainARedStatusLED { get; private set; }
+        public LEDViewModel MainARedStatusLED => _model.MainARedStatusLED;
 
-        public LEDViewModel MainBGreenStatusLED { get; private set; }
+        public LEDViewModel MainBGreenStatusLED => _model.MainBGreenStatusLED;
 
-        public LEDViewModel MainBRedStatusLED { get; private set; }
+        public LEDViewModel MainBRedStatusLED => _model.MainBRedStatusLED;
 
-        public LEDViewModel APIGreenStatusLED { get; private set; }
+        public LEDViewModel APIGreenStatusLED => _model.APIGreenStatusLED;
 
-        public LEDViewModel APIRedStatusLED { get; private set; }
-
-
-        public USARTLinkViewModel MainAMainBUSARTLink { get; private set; }
-
-        public USARTLinkViewModel APIMainAUSARTLink { get; private set; }
-
-        public USARTLinkViewModel APIMainBUSARTLink { get; private set; }
-
-        public USARTLinkViewModel COMMainAUSARTLink { get; private set; }
-
-        public USARTLinkViewModel COMMainBUSARTLink { get; private set; }
+        public LEDViewModel APIRedStatusLED => _model.APIRedStatusLED;
 
 
-        public MicroAndInterfacesViewModel MainAMicroAndInterfaces { get; private set; }
+        public USARTLinkViewModel MainAMainBUSARTLink => _model.MainAMainBUSARTLink;
 
-        public MicroAndInterfacesViewModel MainBMicroAndInterfaces { get; private set; }
+        public USARTLinkViewModel APIMainAUSARTLink => _model.APIMainAUSARTLink;
 
-        public MicroAndInterfacesViewModel APIMicroAndInterfaces { get; private set; }
+        public USARTLinkViewModel APIMainBUSARTLink => _model.APIMainBUSARTLink;
 
-        public MicroAndInterfacesViewModel COMMicroAndInterfaces { get; private set; }
+        public USARTLinkViewModel COMMainAUSARTLink => _model.COMMainAUSARTLink;
+
+        public USARTLinkViewModel COMMainBUSARTLink => _model.COMMainBUSARTLink;
+
+
+        public MicroAndInterfacesViewModel MainAMicroAndInterfaces => _model.MainAMicroAndInterfaces;
+
+        public MicroAndInterfacesViewModel MainBMicroAndInterfaces => _model.MainBMicroAndInterfaces;
+
+        public MicroAndInterfacesViewModel APIMicroAndInterfaces => _model.APIMicroAndInterfaces;
+
+        public MicroAndInterfacesViewModel COMMicroAndInterfaces => _model.COMMicroAndInterfaces;
 
 
         public SharedDoubleLEDIlluminatedButtonViewModel SoftButton1 { get; private set; }
@@ -249,7 +190,7 @@ namespace AVX3.SDUEmulator.ViewModel
         public SharedDoubleLEDIlluminatedButtonViewModel AlarmButton { get; private set; }
 
 
-        public PWMLEDViewModel AlarmLED { get; private set; }
+        public PWMLEDViewModel AlarmLED => _model.AlarmLED;
 
         public SounderViewModel AlarmSounder { get; private set; }
 
