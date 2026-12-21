@@ -69,8 +69,33 @@ public static class LaunchPlan
         return units;
     }
 
+    public class MinimusConfig
+    {
+        public string UnitName { get; set; } = string.Empty;
+        public string LayoutUnitName { get; set; } = string.Empty;
+        public string UnitInstance { get; set; } = string.Empty;
+        public string UnitGuid { get; set; } = string.Empty;
+    }
+
     private static void Walk(XElement layout, List<ProgramUnit> programunits, List<ProgramPath> paths, List<PlannedUnit> result, ref string VesselName)
     {
+
+        List<MinimusConfig> minimus = new List<MinimusConfig> {
+            new MinimusConfig(){ UnitName = "DLU0", LayoutUnitName = "DLU_27", UnitInstance = "0", UnitGuid = "80027" },
+            new MinimusConfig(){ UnitName = "HJU0", LayoutUnitName = "HJU_22", UnitInstance = "1", UnitGuid = "80022" },
+            new MinimusConfig(){ UnitName = "SDU0", LayoutUnitName = "SDU_24", UnitInstance = "2", UnitGuid = "80024" },
+            new MinimusConfig(){ UnitName = "VCU0", LayoutUnitName = "VCU_02", UnitInstance = "3", UnitGuid = "80002" },
+            new MinimusConfig(){ UnitName = "VCU1", LayoutUnitName = "VCU_03", UnitInstance = "4", UnitGuid = "80003" },
+            new MinimusConfig(){ UnitName = "PCU0", LayoutUnitName = "PCU_10", UnitInstance = "5", UnitGuid = "80010" },
+            new MinimusConfig(){ UnitName = "LCU0", LayoutUnitName = "LCU_14", UnitInstance = "5", UnitGuid = "80014" },
+            new MinimusConfig(){ UnitName = "JCU0", LayoutUnitName = "JCU_09", UnitInstance = "6", UnitGuid = "80009" },
+            new MinimusConfig(){ UnitName = "BIU0", LayoutUnitName = "BIU_20", UnitInstance = "7", UnitGuid = "80020" },
+            new MinimusConfig(){ UnitName = "PCU1", LayoutUnitName = "PCU_18", UnitInstance = "8", UnitGuid = "80018" },
+            new MinimusConfig(){ UnitName = "LCU1", LayoutUnitName = "LCU_19", UnitInstance = "8", UnitGuid = "80019" },
+            new MinimusConfig(){ UnitName = "JCU1", LayoutUnitName = "JCU_17", UnitInstance = "9", UnitGuid = "80017" },
+            new MinimusConfig(){ UnitName = "BIU1", LayoutUnitName = "BIU_21", UnitInstance = "10", UnitGuid = "80021" }
+        };
+
         VesselName = layout.Element("VesselName")?.Value.Replace(" ", "") ?? "No Vessel Name Found!";
         Dictionary<String, String> propLineLocations = new Dictionary<string, string>();
         foreach (XElement ele in layout.Elements())
@@ -79,7 +104,7 @@ public static class LaunchPlan
             {
                 //find the PropulsionLineLocation for the PCUs
                 var propLines = ele.Descendants("PropulsionLine").Where(pl => pl.HasElements).ToList();
-                foreach(XElement pl in propLines)
+                foreach (XElement pl in propLines)
                 {
                     string propLineLocation = pl.Element("Location")?.Value ?? "No Location Found!";
                     string unit = pl.Descendants("EngineInterface").FirstOrDefault()?.Element("ProviderReference")?.Value ?? "";
@@ -162,17 +187,20 @@ public static class LaunchPlan
                     }
                 }
 
-                //LCUs should get the unitinstance from the PCUs
-                string PCUUnitInstance = "";
-                foreach (XElement refkey in refKeys)
+                if (VesselName != "Minimus")
                 {
-                    if(refkey.Value.Contains("PCU"))
+                    //LCUs should get the unitinstance from the PCUs
+                    string PCUUnitInstance = "";
+                    foreach (XElement refkey in refKeys)
                     {
-                        PCUUnitInstance = refkey.Value.Split('_')[1];
-                    }
-                    if(refkey.Value.Contains("LCU") && string.IsNullOrEmpty(PCUUnitInstance) == false)
-                    {
+                        if (refkey.Value.Contains("PCU"))
+                        {
+                            PCUUnitInstance = refkey.Value.Split('_')[1];
+                        }
+                        if (refkey.Value.Contains("LCU") && string.IsNullOrEmpty(PCUUnitInstance) == false)
+                        {
                             refkey.Value = "LCU_" + PCUUnitInstance;
+                        }
                     }
                 }
 
@@ -192,15 +220,15 @@ public static class LaunchPlan
                             busRefs = unitXML.Descendants("BusReference").Select(b => b.Value).ToList();
                             if (unitXML.Element("CrossBus0") != null) busRefs.Add(unitXML.Element("CrossBus0").Value);
                             if (unitXML.Element("CrossBus1") != null) busRefs.Add(unitXML.Element("CrossBus1").Value);
-                            if(unitBusAndLines.ContainsKey(unitNameFromLayout) == false)
+                            if (unitBusAndLines.ContainsKey(unitNameFromLayout) == false)
                             {
                                 unitBusAndLines.Add(unitNameFromLayout, new List<string>());
                             }
-                            foreach(string bus in busRefs)
+                            foreach (string bus in busRefs)
                             {
                                 if (!unitBusAndLines[unitNameFromLayout].Contains(bus))
                                 {
-                                    unitBusAndLines[unitNameFromLayout].Insert(0,bus); //CrossBus0 should be first and it isn't in here so Insert instead of Add
+                                    unitBusAndLines[unitNameFromLayout].Insert(0, bus); //CrossBus0 should be first and it isn't in here so Insert instead of Add
                                 }
                             }
                         }
@@ -219,6 +247,15 @@ public static class LaunchPlan
                                 string microinstance = String.IsNullOrEmpty(cmdlineMicroInstance) ? "" : "-" + cmdlineMicroInstance.Split('=')[1];
                                 string fullName = program.FullName + " (" + UnitGuid.ToString() + microinstance + ")";
                                 UnitGuid += GuidIncrement;
+                                if (VesselName == "Minimus")
+                                {
+                                    MinimusConfig mc = minimus.FirstOrDefault(m => m.LayoutUnitName == unitNameFromLayout);
+                                    if (mc != null)
+                                    {
+                                        unitInstance = mc.UnitInstance;
+                                        UnitGuid = int.Parse(mc.UnitGuid);
+                                    }
+                                }
                                 //find the programPath in the paths
                                 ProgramPath programPath = (from ProgramPath pp in paths where pp.Name == program.Name select pp).FirstOrDefault();
                                 string cmdLine = programPath.CommandLine;
@@ -276,7 +313,7 @@ public static class LaunchPlan
                                         }
                                         cmdLine = cmdLine.Replace("%%CAN_B%%", bus);
                                     }
-                                    if(cmdLine.Contains("%%CAN_BU%%") && unitBackupBuses.ContainsKey(unitNameFromLayout) && unitBackupBuses[unitNameFromLayout].Count > 0)
+                                    if (cmdLine.Contains("%%CAN_BU%%") && unitBackupBuses.ContainsKey(unitNameFromLayout) && unitBackupBuses[unitNameFromLayout].Count > 0)
                                     {
                                         string backupBus = unitBackupBuses[unitNameFromLayout][0];
                                         cmdLine = cmdLine.Replace("%%CAN_BU%%", backupBus);
@@ -286,7 +323,7 @@ public static class LaunchPlan
                                 cmdLine = cmdLine.Replace("%%HWEMULATORSPATH%%", LauncherConfig.HWEMULATORSPath);
                                 cmdLine = cmdLine.Replace("%%NVPATH%%", LauncherConfig.NVPath);
                                 cmdLine = cmdLine.Replace("%%VESSEL%%", VesselName);
-                                if(propLineLocations.ContainsKey(refKey.Value) && cmdLine.Contains("%%PLINELOCATION%%"))
+                                if (propLineLocations.ContainsKey(refKey.Value) && cmdLine.Contains("%%PLINELOCATION%%"))
                                 {
                                     cmdLine = cmdLine.Replace("%%PLINELOCATION%%", propLineLocations[refKey.Value]);
                                 }

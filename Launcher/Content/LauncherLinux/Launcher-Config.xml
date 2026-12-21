@@ -35,7 +35,7 @@
 		<program name="MJUEmulator" type="HWEmulator">dotnet %%HWEMULATORSPATH%%/AVX3.MJUEmulatorConsole.dll</program>
 		<program name="NTUMonitor" type="NodeApp">%%AVX3PATH%%/NTUMonitor -HW.nvstore=%%NVPATH%%/CrossBus0 -ID.unitmaturity=FieldReady -pipe.CANCross=%%CAN_A%% -pipe.CANExtension=%%CAN_B%%</program>
 		<program name="NTUEmulator" type="HWEmulator">dotnet %%HWEMULATORSPATH%%/AVX3.NTUEmulator</program>
-		<program name="PCUBackupControl" type="NodeApp">%%AVX3PATH%%/PCUBackupControl HW.nvstore=%%NVPATH%%/%%PLINELOCATION%%/PLineBus -ID.unitmaturity=FieldReady -pipe.CANBackup=%%CAN_BU%%</program>
+		<program name="PCUBackupControl" type="NodeApp">%%AVX3PATH%%/PCUBackupControl -HW.nvstore=%%NVPATH%%/%%PLINELOCATION%%/PLineBus -ID.unitmaturity=FieldReady -pipe.CANBackup=%%CAN_BU%%</program>
 		<program name="PCUPropulsionLine" type="NodeApp">%%AVX3PATH%%/PCUPropulsionLine -HW.nvstore=%%NVPATH%%/%%PLINELOCATION%%/PLineBus -ID.unitmaturity=FieldReady -pipe.CANSystemRing=%%CAN_A%% -pipe.CANPropulsionLine=%%CAN_B%%</program>
 		<program name="PCUEmulator" type="HWEmulator">dotnet %%HWEMULATORSPATH%%/AVX3.PCUEmulatorConsole.dll</program>
 		<program name="PLE" type="NodeApp">%%PLEPATH%%/PropulsionLineEmulator -HW.nvstore=%%NVPATH%%/PropulsionLineEmulators -ID.unitmaturity=FieldReady</program>

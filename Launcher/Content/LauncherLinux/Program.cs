@@ -58,7 +58,7 @@ static class Commands
 {
     public static int Run( string[] args, bool dryRun )
     {
-        string? pathXml = "Launcher-Config.xml";
+        string? pathXml = "Launcher-Config-Minimus.xml";
         string? vesselxml = null;
         string userEnvironment = string.Empty;
         string baseDirectory = Directory.GetCurrentDirectory();
