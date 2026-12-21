@@ -575,18 +575,18 @@ void HamJet::Models::SystemModels::AVX3::DirectPropulsionController::DirectPropu
     (void)owner;
     (void)eventFlags;
 }
-//
-//void HamJet::Models::SystemModels::AVX3::DisplayController::DisplayButtonInputsUpdated(DisplayController &displayController, const SourceEvents &eventFlags)
-//{
+
+void HamJet::Models::SystemModels::AVX3::DisplayController::DisplayButtonInputsUpdated(DisplayController &displayController, const SourceEvents &eventFlags)
+{
 //    (void)displayController;
-//    (void)eventFlags;
-//}
-//
-//void HamJet::Models::SystemModels::AVX3::DisplayController::DisplayButtonAvailabilityUpdated(DisplayController &displayController, const SourceEvents &eventFlags)
-//{
+    (void)eventFlags;
+}
+
+void HamJet::Models::SystemModels::AVX3::DisplayController::DisplayButtonAvailabilityUpdated(DisplayController &displayController, const SourceEvents &eventFlags)
+{
 //    (void)displayController;
-//    (void)eventFlags;
-//}
+    (void)eventFlags;
+}
 
 void HamJet::Models::SystemModels::AVX3::ElectricMachineInterface::ElectricMachineFeedbackUpdated(ElectricMachineInterface &owner, const SourceEvents &eventFlags)
 {
