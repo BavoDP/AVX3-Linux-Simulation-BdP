@@ -531,7 +531,7 @@ add_library(AVX3Calibration STATIC
      ${AVX3_ROOT}/Platform/AVX3Calibration/Source/PCUmainCalibration.cpp
      ${AVX3_ROOT}/Platform/AVX3Calibration/Source/PCUmainV2Calibration.cpp
      ${AVX3_ROOT}/Platform/AVX3Calibration/Source/SDUapiCalibration.cpp
-     ${AVX3_ROOT}/Platform/AVX3Calibration/Source/SDUapiCalibration.cpp
+     ${AVX3_ROOT}/Platform/AVX3Calibration/Source/SDUmainCalibration.cpp
      ${AVX3_ROOT}/Platform/AVX3Calibration/Source/VCUgateCalibration.cpp
      ${AVX3_ROOT}/Platform/AVX3Calibration/Source/VCUmainCalibration.cpp
      ${AVX3_ROOT}/Platform/AVX3Calibration/Source/XIUmainCalibration.cpp
