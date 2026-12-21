@@ -162,6 +162,21 @@ public static class LaunchPlan
                     }
                 }
 
+                //LCUs should get the unitinstance from the PCUs
+                string PCUUnitInstance = "";
+                foreach (XElement refkey in refKeys)
+                {
+                    if(refkey.Value.Contains("PCU"))
+                    {
+                        PCUUnitInstance = refkey.Value.Split('_')[1];
+                    }
+                    if(refkey.Value.Contains("LCU") && string.IsNullOrEmpty(PCUUnitInstance) == false)
+                    {
+                            refkey.Value = "LCU_" + PCUUnitInstance;
+                    }
+                }
+
+
                 foreach (XElement refKey in refKeys)
                 {
                     try

@@ -491,7 +491,7 @@ namespace
         }
         else
         {
-            if ( pinput[0] != '\\' )
+            if ( pinput[0] != '/' )
             {
                 // Use the default base name
                 strncpy( poutput, Comms::Pipe::BaseName, len );
@@ -521,14 +521,14 @@ namespace
     void CreatePipeDriverPipeName( char* poutput, const int len, const char* pname )
     {
         // Create a unique pipe name by appending the unit instance number to the pipe name specified
-        snprintf( poutput, len, "%s\\%s_%u", RootPipeName, pname,
+        snprintf( poutput, len, "%s/%s_%u", RootPipeName, pname,
             Configuration::GetUInt( "HW", "unitinstance" ) );
         Diagnostics::Trace::WriteLine( "%s", poutput );
     }
     void CreateNVStoreFileName( char* poutput, const int len, const char* pname)
     {
         // Note that the hard-coded parts of this string are generated from unit and micro fields of HAL.xml:
-        snprintf( poutput, len, "%s\\PCU%u\\backup%u%s.bin", Configuration::Get( "HW", "nvstore", "", "." ),
+        snprintf( poutput, len, "%s/PCU%u/backup%u%s.bin", Configuration::Get( "HW", "nvstore", "", "." ),
             Configuration::GetUInt( "HW", "unitinstance" ),
             Configuration::GetUInt( "HW", "microinstance" ),
             pname );
