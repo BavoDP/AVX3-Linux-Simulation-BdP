@@ -21,7 +21,6 @@
 #include "../../../../Platform/HamRTime/Interface/HamRTime/Timing/TimerManager.h"
 #include "../../../Common/Interface/AdjustmentsBackup.h"
 #include "../../../Common/Interface/CommandTask.h"
-#include "../../../Common/Interface/DiagnosticsMonitor.h"
 #include "../../../Common/Interface/FaultMonitor.h"
 #include "../../../Common/Interface/IlluminationManager.h"
 #include "../../../Common/Interface/Indicator.h"
