@@ -48,7 +48,7 @@ add_executable(SDUDisplay
      ${AVX3_ROOT}/Content/SDUDisplay/Source/UnitReplacementProcedure.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/UnitReplacementStatusManager.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/WifiAccessPoint.cpp
-     ${AVX3_ROOT}/Content/SDUDisplay/Source/Win32BacklightIndicator.cpp
+     #${AVX3_ROOT}/Content/SDUDisplay/Source/Win32BacklightIndicator.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/Win32SDUcomPowerMonitor.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/Win32SplashScreenSelector.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/Win32SystemUpgradeController.cpp
