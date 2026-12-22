@@ -248,7 +248,7 @@ void AVX3::CommandTask::PGTrigger(const HamJet::Comms::ISO11783::PDU &pdu)
                 // Only pass the PG to Handlers if we can successfully unpack it (meaning it is a supported Size)
                 if ( parameterGroup.UnpackFromBytes( pdu.EncodedParameterGroup(), pdu.EncodedParameterGroupLength() ) )
                 {
-                    AVX3::DiagnosticsMonitor::HandleSoftwareVersionMessage(parameterGroup);
+                    //AVX3::DiagnosticsMonitor::HandleSoftwareVersionMessage(parameterGroup);
                 }
                 handled = true;
                 break;
@@ -968,7 +968,7 @@ void AVX3::CommandTask::PGTrigger(const HamJet::Comms::ISO11783::PDU &pdu)
                 // Only pass the PG to Handlers if we can successfully unpack it (meaning it is a supported Size)
                 if ( parameterGroup.UnpackFromBytes( pdu.EncodedParameterGroup(), pdu.EncodedParameterGroupLength() ) )
                 {
-                    AVX3::DiagnosticsMonitor::HandleValueDiagnosticMessage(parameterGroup);
+                    //AVX3::DiagnosticsMonitor::HandleValueDiagnosticMessage(parameterGroup);
                 }
                 handled = true;
                 break;
@@ -980,7 +980,7 @@ void AVX3::CommandTask::PGTrigger(const HamJet::Comms::ISO11783::PDU &pdu)
                 // Only pass the PG to Handlers if we can successfully unpack it (meaning it is a supported Size)
                 if ( parameterGroup.UnpackFromBytes( pdu.EncodedParameterGroup(), pdu.EncodedParameterGroupLength() ) )
                 {
-                    AVX3::DiagnosticsMonitor::HandleLevelDiagnosticMessage(parameterGroup);
+                    //AVX3::DiagnosticsMonitor::HandleLevelDiagnosticMessage(parameterGroup);
                 }
                 handled = true;
                 break;
@@ -992,7 +992,7 @@ void AVX3::CommandTask::PGTrigger(const HamJet::Comms::ISO11783::PDU &pdu)
                 // Only pass the PG to Handlers if we can successfully unpack it (meaning it is a supported Size)
                 if ( parameterGroup.UnpackFromBytes( pdu.EncodedParameterGroup(), pdu.EncodedParameterGroupLength() ) )
                 {
-                    AVX3::DiagnosticsMonitor::HandleLabelMessage(parameterGroup);
+                    //AVX3::DiagnosticsMonitor::HandleLabelMessage(parameterGroup);
                 }
                 handled = true;
                 break;
@@ -1004,7 +1004,7 @@ void AVX3::CommandTask::PGTrigger(const HamJet::Comms::ISO11783::PDU &pdu)
                 // Only pass the PG to Handlers if we can successfully unpack it (meaning it is a supported Size)
                 if ( parameterGroup.UnpackFromBytes( pdu.EncodedParameterGroup(), pdu.EncodedParameterGroupLength() ) )
                 {
-                    AVX3::DiagnosticsMonitor::HandleBootloaderVersionMessage(parameterGroup);
+                       //AVX3::DiagnosticsMonitor::HandleBootloaderVersionMessage(parameterGroup);
                 }
                 handled = true;
                 break;
@@ -1016,7 +1016,7 @@ void AVX3::CommandTask::PGTrigger(const HamJet::Comms::ISO11783::PDU &pdu)
                 // Only pass the PG to Handlers if we can successfully unpack it (meaning it is a supported Size)
                 if ( parameterGroup.UnpackFromBytes( pdu.EncodedParameterGroup(), pdu.EncodedParameterGroupLength() ) )
                 {
-                    AVX3::DiagnosticsMonitor::HandlePackageVersionMessage(parameterGroup);
+                    //AVX3::DiagnosticsMonitor::HandlePackageVersionMessage(parameterGroup);
                 }
                 handled = true;
                 break;
