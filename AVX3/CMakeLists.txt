@@ -4,6 +4,8 @@
 cmake_minimum_required(VERSION 3.16)
 project(AVX3LinuxSimulators LANGUAGES CXX)
 
+get_filename_component(AVX3_ROOT "${CMAKE_CURRENT_LIST_DIR}" ABSOLUTE)
+
 add_subdirectory(Content/BIUConsole)
 add_subdirectory(Content/CIUConsole)
 add_subdirectory(Content/JCUControl)
