@@ -122,25 +122,6 @@ namespace AVX3
         static const HamJet::RTE::Patterns::Function<bool> isOperational( &OperatingConditionManager::IsOperational );
         TimeServer::Init( isOperational );
 
-        // -----------------------------------------------------------------------------
-        // Initialise GUI Elements. Must Init Fault Tracker and GUIManager first.
-        // LatchFaults = ON
-        SystemFaultTracker::Init( DisplaySystemFaultTrackerConfiguration::FaultyNodeHeap() );
-
-        GUIManager::Init();
-
-        HamJet::Drivers::PipeDriver* pguiPipeDriver = HAL::PipePort( HamJet::Drivers::HWMap::PipePort::GUI );
-        if ( pguiPipeDriver != nullptr )
-        {
-            BaseGUIAttribute::Init( *pguiPipeDriver );
-        }
-        SplashScreenSelector::Init();
-        MainAreaManager::Init();
-
-        // -----------------------------------------------------------------------------
-        // Initialise WifiAccessPoint.
-        WifiAccessPoint::Init( Identity::NodeIdentity::UnitGUID(), NodeIdentity::UnitType() );
-        WifiAccessPoint::Configure();
     }
 
     void SDUDisplay::NetworkStackDependentInit()
