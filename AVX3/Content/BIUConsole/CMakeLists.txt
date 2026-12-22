@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.16)
 project(BIUConsole VERSION 1.0 LANGUAGES CXX)
 
-include(${CMAKE_CURRENT_LIST_DIR}/../cmake/AVX3Common.cmake)
+include(${CMAKE_CURRENT_LIST_DIR}/../../BuildTools/cmake/AVX3Common.cmake)
 
 #app specific include directories
 include_directories(
