@@ -95,7 +95,6 @@
 #include "../../../Common/Interface/TimeServer.h"
 #include "../../../Common/Interface/VesselIdentityManager.h"
 #include "../DisplayExpiryWatcher.h"
-#include "../DisplayNotificationManager.h"
 #include "../ElectricAndHybridButtonMonitor.h"
 #include "../Logger.h"
 #include "../RemoteBackupButtonMonitor.h"
@@ -180,13 +179,11 @@ void AVX3::LeadershipSTM::StateChanged(const LeadershipSTM *psignallingSTM, Stat
 
 void AVX3::Membership::LeaderFound()
 {
-    ::AVX3::DisplayNotificationManager::HandleLeaderFound();
     ::AVX3::FaultMonitor::HandleLeaderFound();
 }
 
 void AVX3::Membership::LeaderMissing()
 {
-    ::AVX3::DisplayNotificationManager::HandleLeaderMissing();
     ::AVX3::FaultMonitor::HandleLeaderMissing();
     ::AVX3::OperatingConditionManager::HandleLeaderMissing();
 }
@@ -277,7 +274,6 @@ void AVX3::NotificationScheduler::NotificationReactivated(const ScheduledNotific
 
 void AVX3::OperatingConditionSTM::StateChanged(const OperatingConditionSTM *psignallingSTM, State previous, State current)
 {
-    ::AVX3::DisplayNotificationManager::HandleOperatingConditionSTMStateChanged(psignallingSTM, previous, current);
     ::AVX3::Indicator::HandleOperatingConditionChanged(psignallingSTM, previous, current);
     ::AVX3::MainTask::HandleOperatingConditionSTMStateChanged(psignallingSTM, previous, current);
     ::AVX3::SDUJetSetupController::HandleOperatingConditionSTMStateChanged(psignallingSTM, previous, current);
@@ -285,7 +281,6 @@ void AVX3::OperatingConditionSTM::StateChanged(const OperatingConditionSTM *psig
 
 void AVX3::SDUDisplayInControlTracker::InControlStateChanged(bool isInControlNow)
 {
-    ::AVX3::DisplayNotificationManager::HandleInControlStateChanged(isInControlNow);
 }
 
 void AVX3::SDUDisplayParameters::NewParametersLoaded()
@@ -946,7 +941,6 @@ void HamJet::Models::SystemModels::AVX3::RemoteErrorController::RemoteErrorListU
 
 void HamJet::Models::SystemModels::AVX3::RemoteNotificationController::RemoteNotificationListUpdated(RemoteNotificationController &remoteNotificationController, const SourceEvents &eventFlags)
 {
-    ::AVX3::DisplayNotificationManager::HandleRemoteNotificationListUpdated(remoteNotificationController, eventFlags);
 }
 
 void HamJet::Models::SystemModels::AVX3::SharedGearboxInput::SharedGearboxInputUpdated(SharedGearboxInput &sharedGearboxInput, const SourceEvents &eventFlags)
