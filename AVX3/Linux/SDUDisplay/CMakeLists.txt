@@ -25,7 +25,7 @@ add_executable(SDUDisplay
      ${AVX3_ROOT}/Content/SDUDisplay/Source/RemoteBackupButtonMonitor.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/RemoteElectionMonitor.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/SDUcomPowerMonitor.cpp
-     ${AVX3_ROOT}/Content/SDUDisplay/Source/LinuxSDUDisplay.cpp
+     ${AVX3_ROOT}/Content/SDUDisplay/Source/LinuxSDUDisplay.cpp # Linux-(not really a stub)-stub
      ${AVX3_ROOT}/Content/SDUDisplay/Source/SDUDisplayAdjustmentsBackup.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/SDUDisplayFaultMonitor.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/SDUDisplayInControlTracker.cpp
@@ -64,8 +64,8 @@ add_executable(SDUDisplay
      ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/PGRequestTriggers.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/PGTriggers.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/SDUDisplayDiagnostics.cpp
-     ${AVX3_ROOT}/Content/SDUDisplay/Source/GUI/MainArea/MainAreaManager.cpp
-     ${AVX3_ROOT}/Content/SDUDisplay/Source/GUI/SoftkeyArea/SoftkeyAreaManager.cpp
+     #${AVX3_ROOT}/Content/SDUDisplay/Source/GUI/MainArea/MainAreaManager.cpp
+     #${AVX3_ROOT}/Content/SDUDisplay/Source/GUI/SoftkeyArea/SoftkeyAreaManager.cpp
     #  ${AVX3_ROOT}/Content/SDUDisplay/Source/GUI/DiagnosticScreens/LocalDiagnosticsMonitor.cpp
      ${AVX3_ROOT}/Content/Common/Source/AppHeader.cpp
      ${AVX3_ROOT}/Content/Common/Source/ParameterManagerTemp.cpp
