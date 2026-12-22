@@ -17,22 +17,10 @@ include_directories(
 
 #ACUBusGuardian
 add_executable(ACUBusGuardian 
-     ${AVX3_ROOT}/Content/ACUBusGuardian/Source/BackupAvailabilityLamp.cpp
-     ${AVX3_ROOT}/Content/ACUBusGuardian/Source/BackupGearboxLamp.cpp
-     ${AVX3_ROOT}/Content/ACUBusGuardian/Source/BackupJetAxesLamp.cpp
      ${AVX3_ROOT}/Content/ACUBusGuardian/Source/ACUBusGuardian.cpp
      ${AVX3_ROOT}/Content/ACUBusGuardian/Source/ACUBusGuardianFaultMonitor.cpp
-     ${AVX3_ROOT}/Content/ACUBusGuardian/Source/ACUBusGuardianButtonMonitor.cpp
-     ${AVX3_ROOT}/Content/ACUBusGuardian/Source/ACUBusGuardianIndicatorMap.cpp
-     ${AVX3_ROOT}/Content/ACUBusGuardian/Source/ACUBusGuardianInputMap.cpp
-     ${AVX3_ROOT}/Content/ACUBusGuardian/Source/ACUBusGuardianParameters.cpp
-     ${AVX3_ROOT}/Content/ACUBusGuardian/Source/BIUmainPowerMonitor.cpp
-     ${AVX3_ROOT}/Content/ACUBusGuardian/Source/BIUModelManager.cpp
+     ${AVX3_ROOT}/Content/ACUBusGuardian/Source/ACUmainPowerMonitor.cpp
      ${AVX3_ROOT}/Content/ACUBusGuardian/Source/MainTask.cpp
-     ${AVX3_ROOT}/Content/ACUBusGuardian/Source/PropulsionLineLamp.cpp
-     ${AVX3_ROOT}/Content/ACUBusGuardian/Source/TerminatorSetupManager.cpp
-     ${AVX3_ROOT}/Content/ACUBusGuardian/Source/TerminatorSetupSTM.cpp
-     ${AVX3_ROOT}/Content/ACUBusGuardian/Source/Generated/BaseTerminatorSetupSTM.cpp
      ${AVX3_ROOT}/Content/ACUBusGuardian/Source/Generated/ACUBusGuardianDiagnostics.cpp
      ${AVX3_ROOT}/Content/ACUBusGuardian/Source/Generated/FunctionTriggers.cpp
      ${AVX3_ROOT}/Content/ACUBusGuardian/Source/Generated/NetworkPools-Win32.cpp
@@ -52,7 +40,7 @@ add_executable(ACUBusGuardian
      ${AVX3_ROOT}/Platform/HJConsoleApp/Source/LinuxIniParser.cpp #created a copy as was very WIN32
      ${AVX3_ROOT}/Platform/HJConsoleApp/Source/LinuxConfiguration.cpp #created a copy as was very WIN32
 
-     ${AVX3_ROOT}/Content/ACUBusGuardian/Source/Generated/HAL-Linux.cpp #edited - not generated
+#     ${AVX3_ROOT}/Content/ACUBusGuardian/Source/Generated/HAL-Linux.cpp #edited - not generated
 )
 target_precompile_headers(ACUBusGuardian PRIVATE 
      ${AVX3_ROOT}/Content/Common/Interface/PCH.h
