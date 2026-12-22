@@ -47,7 +47,7 @@
 #include "HJHAL/USARTOverSocketDriver.h"
 #include "HJHAL/Extensions/NullUSARTDriver.h"
 #include "HJHAL/Extensions/LinuxPipeDriver.h"
-#include "HJHAL/Extensions/LinuxPipeToFileDriver.h"
+//#include "HJHAL/Extensions/LinuxPipeToFileDriver.h"
 #include "HJHAL/Extensions/LinuxNVDriver.h"
 
 
