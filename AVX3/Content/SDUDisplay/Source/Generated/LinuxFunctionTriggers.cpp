@@ -319,7 +319,6 @@ void AVX3::SystemMembership::AllRetrievedNodeDataLoaded()
 
 void AVX3::SystemModelManager::SystemModelUpdated()
 {
-    ::AVX3::AlignmentNotification::HandleSystemModelUpdated();
     ::AVX3::DisplayExpiryWatcher::HandleSystemModelUpdated();
     ::AVX3::ElectricAndHybridButtonMonitor::HandleSystemModelUpdated();
     ::AVX3::SDUDisplay::HandleSystemModelUpdated();
@@ -526,7 +525,6 @@ void HamJet::Models::SystemModels::AVX3::DisplayController::DisplayButtonAvailab
 
 void HamJet::Models::SystemModels::AVX3::ElectricMachineInterface::ElectricMachineFeedbackUpdated(ElectricMachineInterface &owner, const SourceEvents &eventFlags)
 {
-    ::AVX3::DisplayDiagnosticsMonitor::HandleElectricMachineFeedbackUpdated(owner, eventFlags);
 }
 
 void HamJet::Models::SystemModels::AVX3::ElectricalSystem::ElectricalSystemStatusUpdated(ElectricalSystem &electricalSystem, const SourceEvents &eventFlags)
@@ -535,7 +533,6 @@ void HamJet::Models::SystemModels::AVX3::ElectricalSystem::ElectricalSystemStatu
 
 void HamJet::Models::SystemModels::AVX3::ElectricalSystem::ShoreChargingLockCountUpdated(ElectricalSystem &electricalSystem, const SourceEvents &eventFlags)
 {
-    ::AVX3::DisplayDiagnosticsMonitor::HandleShoreChargingLockCountUpdated(electricalSystem, eventFlags);
 }
 
 void HamJet::Models::SystemModels::AVX3::ElectricalSystemController::ElectricalSystemDemandUpdated(ElectricalSystemController &electricalSystemController, const SourceEvents &eventFlags)
@@ -634,7 +631,6 @@ void HamJet::Models::SystemModels::AVX3::JetReverse::JetIndicationReverseFeedbac
 
 void HamJet::Models::SystemModels::AVX3::JetReverse::JetHydraulicOilSensorsUpdated(JetReverse &owner, const SourceEvents &eventFlags)
 {
-    ::AVX3::DisplayDiagnosticsMonitor::HandleJetHydraulicOilSensorsUpdated(owner, eventFlags);
 }
 
 void HamJet::Models::SystemModels::AVX3::JetSteering::JetControlSteeringFeedbackUpdated(JetSteering &owner, const SourceEvents &eventFlags)
@@ -651,7 +647,6 @@ void HamJet::Models::SystemModels::AVX3::JetSteering::JetIndicationSteeringFeedb
 
 void HamJet::Models::SystemModels::AVX3::JetSteering::JetBearingOilSensorsUpdated(JetSteering &owner, const SourceEvents &eventFlags)
 {
-    ::AVX3::DisplayDiagnosticsMonitor::HandleJetBearingOilSensorsUpdated(owner, eventFlags);
 }
 
 void HamJet::Models::SystemModels::AVX3::LocalDemandController::LocalPropulsionDemandUpdated(LocalDemandController &localDemandController, const SourceEvents &eventFlags)
@@ -772,12 +767,10 @@ void HamJet::Models::SystemModels::AVX3::PropulsionLine::DPInterfaceUpdated(Prop
 
 void HamJet::Models::SystemModels::AVX3::PropulsionLine::JetOperatingTimeUpdated(PropulsionLine &propulsionLine, const SourceEvents &eventFlags)
 {
-    ::AVX3::DisplayDiagnosticsMonitor::HandleJetOperatingTimeUpdated(propulsionLine, eventFlags);
 }
 
 void HamJet::Models::SystemModels::AVX3::PropulsionOutputController::PropulsionOutputUpdated(PropulsionOutputController &propulsionOutputController, const SourceEvents &eventFlags)
 {
-    ::AVX3::DisplayDiagnosticsMonitor::HandlePropulsionOutputUpdated(propulsionOutputController, eventFlags);
 }
 
 void HamJet::Models::SystemModels::AVX3::PropulsionOutputController::PowertrainOutputUpdated(PropulsionOutputController &propulsionOutputController, const SourceEvents &eventFlags)
@@ -786,12 +779,10 @@ void HamJet::Models::SystemModels::AVX3::PropulsionOutputController::PowertrainO
 
 void HamJet::Models::SystemModels::AVX3::PropulsionOutputController::PropulsionControlResponseUpdated(PropulsionOutputController &propulsionOutputController, const SourceEvents &eventFlags)
 {
-    ::AVX3::DisplayDiagnosticsMonitor::HandlePropulsionControlResponseUpdated(propulsionOutputController, eventFlags);
 }
 
 void HamJet::Models::SystemModels::AVX3::PropulsionOutputController::ElectricMachineOutputUpdated(PropulsionOutputController &propulsionOutputController, const SourceEvents &eventFlags)
 {
-    ::AVX3::DisplayDiagnosticsMonitor::HandleElectricMachineOutputUpdated(propulsionOutputController, eventFlags);
 }
 
 void HamJet::Models::SystemModels::AVX3::PropulsionOutputController::ExternalHybridOutputUpdated(PropulsionOutputController &propulsionOutputController, const SourceEvents &eventFlags)
@@ -860,8 +851,6 @@ void HamJet::Models::SystemModels::AVX3::RemoteController::VesselStatusUpdated(R
 
 void HamJet::Models::SystemModels::AVX3::RemoteController::InControlSetUpdated(RemoteController &remoteController, const SourceEvents &eventFlags)
 {
-    ::AVX3::AdvancedControllerModel::HandleInControlSetUpdated(remoteController, eventFlags);
-    ::AVX3::AlignmentNotification::HandleInControlSetUpdated(remoteController, eventFlags);
     ::AVX3::SDUDisplayInControlTracker::HandleInControlSetUpdated(remoteController, eventFlags);
 }
 
@@ -927,12 +916,10 @@ void HamJet::Models::SystemModels::AVX3::RemoteDemandController::RemoteBackupCon
 
 void HamJet::Models::SystemModels::AVX3::RemoteDemandController::RemoteGearboxDemandUpdated(RemoteDemandController &remoteDemandController, const SourceEvents &eventFlags)
 {
-    ::AVX3::DisplayDiagnosticsMonitor::HandleRemoteGearboxDemandUpdated(remoteDemandController, eventFlags);
 }
 
 void HamJet::Models::SystemModels::AVX3::RemoteDemandController::RemotePropulsionDemandUpdated(RemoteDemandController &remoteDemandController, const SourceEvents &eventFlags)
 {
-    ::AVX3::DisplayDiagnosticsMonitor::HandleRemotePropulsionDemandUpdated(remoteDemandController, eventFlags);
 }
 
 void HamJet::Models::SystemModels::AVX3::RemoteDemandController::RemoteBackupPropulsionDemandUpdated(RemoteDemandController &remoteDemandController, const SourceEvents &eventFlags)
@@ -976,7 +963,6 @@ void HamJet::Models::SystemModels::AVX3::StandardControlSet::StandardControlDual
 
 void HamJet::Models::SystemModels::AVX3::StandardControlSet::StandardControlSteeringInputUpdated(StandardControlSet &controlSet, const SourceEvents &eventFlags)
 {
-    ::AVX3::AlignmentNotification::HandleStandardControlSteeringInputUpdated(controlSet, eventFlags);
 }
 
 void HamJet::Models::SystemModels::AVX3::SupportInterface::WifiAccessPointUpdated(SupportInterface &supportInterface, const SourceEvents &eventFlags)
