@@ -41,7 +41,7 @@ add_executable(SDUDisplay
      ${AVX3_ROOT}/Content/SDUDisplay/Source/SupportOperationsController.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/SupportProcedure.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/SystemRecoveryProcedure.cpp
-     ${AVX3_ROOT}/Content/SDUDisplay/Source/SystemUpgradeController.cpp
+     #${AVX3_ROOT}/Content/SDUDisplay/Source/SystemUpgradeController.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/UnitReplacementDataBackupProcedure.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/UnitReplacementDescription.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/UnitReplacementProcedure.cpp
