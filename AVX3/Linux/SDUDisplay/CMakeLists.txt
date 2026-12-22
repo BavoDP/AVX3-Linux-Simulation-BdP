@@ -58,7 +58,7 @@ add_executable(SDUDisplay
      ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/LinuxFunctionTriggers.cpp #not generated -> needs to be
      ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/NetworkPools-Win32.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/NetworkStack.cpp
-     ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/PeriodicTriggers.cpp 
+     ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/LinuxPeriodicTriggers.cpp #not generated -> needs to be
      ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/PGCommandTriggers.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/PGComplexRequestTriggers.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/PGRequestTriggers.cpp

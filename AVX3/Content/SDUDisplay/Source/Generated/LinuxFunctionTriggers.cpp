@@ -450,7 +450,6 @@ void HamJet::Models::SystemModels::AVX3::AdvancedController::GPSPositionUpdated(
 
 void HamJet::Models::SystemModels::AVX3::AssociatedAlarmAckOrSilenceHMI::AssociatedAlarmAckOrSilenceButtonInputUpdated(AssociatedAlarmAckOrSilenceHMI &sender, const SourceEvents &eventFlags)
 {
-    ::AVX3::DisplayButtonManager::HandleAssociatedAlarmAckOrSilenceButtonInputUpdated(sender, eventFlags);
 }
 
 void HamJet::Models::SystemModels::AVX3::Autopilot::AutopilotInputsUpdated(Autopilot &autopilot, const SourceEvents &eventFlags)
