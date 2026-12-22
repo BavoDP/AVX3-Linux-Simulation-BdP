@@ -20,7 +20,7 @@ add_executable(SDUDisplay
      ${AVX3_ROOT}/Content/SDUDisplay/Source/ElectricAndHybridButtonMonitor.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/HybridSettingsModel.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/Logger.cpp
-     ${AVX3_ROOT}/Content/SDUDisplay/Source/MainTask.cpp
+     ${AVX3_ROOT}/Content/SDUDisplay/Source/MainTask-Linux.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/NTUCANTerminationController.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/RemoteBackupButtonMonitor.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/RemoteElectionMonitor.cpp

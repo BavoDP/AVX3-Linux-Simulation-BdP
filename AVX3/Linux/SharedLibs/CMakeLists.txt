@@ -198,7 +198,6 @@ target_link_libraries(NMEA2000Comms PRIVATE
 )
 #AVX3SystemModel
 add_library(AVX3SystemModel STATIC
-   #  ${AVX3_ROOT}/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Caster.cpp #split into the cpp for cmake to link correctly
      ${AVX3_ROOT}/Platform/AVX3SystemModel/Source/ElectricalSystemLookup.cpp
      ${AVX3_ROOT}/Platform/AVX3SystemModel/Source/PCH.cpp
      ${AVX3_ROOT}/Platform/AVX3SystemModel/Source/SystemModel.cpp
