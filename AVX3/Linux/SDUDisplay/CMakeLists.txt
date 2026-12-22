@@ -35,7 +35,7 @@ add_executable(SDUDisplay
      ${AVX3_ROOT}/Content/SDUDisplay/Source/SoftwareCompatibilityChecker.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/SoftwareUpdateProcedure.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/SoftwareUpdateSTM.cpp
-     ${AVX3_ROOT}/Content/SDUDisplay/Source/SplashScreenSelector.cpp
+     #${AVX3_ROOT}/Content/SDUDisplay/Source/SplashScreenSelector.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/StopSystemProcedure.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/SupportFunctionsLock.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/SupportOperationsController.cpp
