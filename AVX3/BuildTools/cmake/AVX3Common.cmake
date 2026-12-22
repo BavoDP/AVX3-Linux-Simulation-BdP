@@ -1,6 +1,5 @@
 # Common settings for the AVX3 Linux simulators. Include after project() in each app.
-get_filename_component(AVX3_LINUX_DIR "${CMAKE_CURRENT_LIST_DIR}/.." ABSOLUTE)
-get_filename_component(AVX3_ROOT "${AVX3_LINUX_DIR}/.." ABSOLUTE)
+get_filename_component(AVX3_ROOT "${CMAKE_CURRENT_LIST_DIR}" ABSOLUTE)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_BUILD_TYPE)
@@ -70,5 +69,6 @@ include_directories(
 
 # Shared libraries are defined once, even when several apps are built from one top-level project.
 if(NOT TARGET HamRTime)
-    add_subdirectory("${AVX3_LINUX_DIR}/SharedLibs" "${CMAKE_BINARY_DIR}/SharedLibs")
+    add_subdirectory("${AVX3_DIR}/Common")
+    add_subdirectory("${AVX3_DIR}/Platform")
 endif()
