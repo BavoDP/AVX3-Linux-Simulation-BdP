@@ -143,7 +143,6 @@ bool AVX3::CommandTask::CommandTick(uint32_t tickCount, uint32_t &tickID)
             }
             if ((counter % 100) == 18)
             {
-                AVX3::DiagnosticsMonitor::Tick();
             }
             if ((counter % 100) == 19)
             {
