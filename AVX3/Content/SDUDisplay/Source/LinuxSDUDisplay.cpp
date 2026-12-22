@@ -9,8 +9,6 @@
 #include "SDUDisplayAdjustmentsBackup.h"
 #include "SDUDisplayParameters.h"
 #include "SupportOperationsController.h"
-#include "DisplayButtonManager.h"
-#include "DisplayNotificationManager.h"
 #include "DisplaySourceManager.h"
 #include "DisplayExpiryWatcher.h"
 #include "WifiAccessPoint.h"
@@ -52,37 +50,6 @@ using namespace HamJet::Comms::Network;
 using namespace HamJet::Characteristics;
 using namespace HamJet::RTE;
 
-namespace
-{
-    AVX3::DisplayButtonManager::Function ToDisplayButtonFunction( HJTypes::PropulsionLineLocation location )
-    {
-        // NOTE - although this is very similar to the mapping in Button::ToFunction( location )
-        // they use different types ( Button::Function vs DisplayButtonManager::Function ) so can't be shared.
-        // We *could* use Button::Function instead here, but then SDUButtonManager would need a lot of checks
-        // that only valid entries are used as Button::Function describes all of the system's buttons, not just the SDU's.
-        using AVX3::DisplayButtonManager;
-        switch ( location )
-        {
-        case HJTypes::PropulsionLineLocation::PortOuter:
-            return DisplayButtonManager::Function::GearboxPortOuter;
-        case HJTypes::PropulsionLineLocation::PortInner:
-            return DisplayButtonManager::Function::GearboxPortInner;
-        case HJTypes::PropulsionLineLocation::Centre:
-            return DisplayButtonManager::Function::GearboxCentre;
-        case HJTypes::PropulsionLineLocation::StarboardInner:
-            return DisplayButtonManager::Function::GearboxStarboardInner;
-        case HJTypes::PropulsionLineLocation::StarboardOuter:
-            return DisplayButtonManager::Function::GearboxStarboardOuter;
-        case HJTypes::PropulsionLineLocation::CentrePort:
-        case HJTypes::PropulsionLineLocation::CentreStarboard:
-        default:
-            // Unknown or not supported location
-            _DEBUG_ASSERT_( false );
-            return DisplayButtonManager::Function::None;
-        }
-    }
-}
-
 namespace AVX3
 {
     // This has to be provided due to a weirdness in how C++11 handles constexpr strings
@@ -110,8 +77,6 @@ namespace AVX3
         Logger::Init( HAL::PipePort( HWMap::PipePort::EventLog ) );
 
         // -----------------------------------------------------------------------------
-        // Initialise the ButtonManager.
-        DisplayButtonManager::Init();
 
         // -----------------------------------------------------------------------------
         // Initialise Notifications
@@ -319,12 +284,12 @@ namespace AVX3
 
     void SDUDisplay::HandleSystemModelUpdated()
     {
-        // Clear/Release gearbox binding authority
-        for ( int32_t i = (int32_t)DisplayButtonManager::Button::SoftButton0;
-            i < (int32_t)DisplayButtonManager::Button::SoftButtonCount; i++ )
-        {
-            DisplayButtonManager::ReleaseAuthority( ( DisplayButtonManager::Button )i, DisplayButtonManager::Authority::Binding );
-        }
+        //// Clear/Release gearbox binding authority
+        //for ( int32_t i = (int32_t)DisplayButtonManager::Button::SoftButton0;
+        //    i < (int32_t)DisplayButtonManager::Button::SoftButtonCount; i++ )
+        //{
+        //    DisplayButtonManager::ReleaseAuthority( ( DisplayButtonManager::Button )i, DisplayButtonManager::Authority::Binding );
+        //}
 
         if ( !NodeRecordExists() )
         {
@@ -340,79 +305,79 @@ namespace AVX3
         if ( Context().LocalOperatingPositionIsFitted )
         {
             const auto role = Context().LocalOperatingPosition.Role;
-            if ( role == AVX3Types::OperatorHMIRole::Primary )
-            {
-                for ( uint_fast8_t i = 0; i < Binding().PropulsionLineCount; i++ )
-                {
-                    const auto& propulsionControllerData = Binding().PropulsionLine[i].PropulsionController;
+            //if ( role == AVX3Types::OperatorHMIRole::Primary )
+            //{
+            //    for ( uint_fast8_t i = 0; i < Binding().PropulsionLineCount; i++ )
+            //    {
+            //        const auto& propulsionControllerData = Binding().PropulsionLine[i].PropulsionController;
 
-                    if ( IsInRange( propulsionControllerData.ShaftEngagementSoftkey ) )
-                    {
-                        // The first button is used for SDUBackup/RemoteBackup if fitted. Should match with SDUConsole::HandleSystemModelUpdated()
-                        uint32_t index = propulsionControllerData.ShaftEngagementSoftkey + ( ( SDUDisplayParameters::SDUBackupIsFitted() ) ? 1 : 0 );
-                        if ( IsInRange( static_cast<AVX3Types::SoftkeyInstance>( index ) ) )
-                        {
-                            const auto button = static_cast<DisplayButtonManager::Button>( index );
-                            const auto function = ToDisplayButtonFunction( propulsionControllerData.Location );
-                            DisplayButtonManager::SetButtonFunction( button, function, DisplayButtonManager::Authority::Binding );
-                        }
-                        // else: The Node Record Data is invalid: it has requested a Shaft Engagement Softkey on the last button,
-                        // but SDUBackup is fitted, which if left unchecked would push this Function onto the NavUp button!
-                    }
-                    // else: No Button configured for this Propulsion-Line, don't Set any ButtonFunction
-                }
-            }
-            else if ( role == AVX3Types::OperatorHMIRole::PrimaryHybrid )
-            {
-                // Hybrid SDU buttons control Hybrid Mode, Gearbox buttons are left to the BIUs (Primary Hybrid)
-                // or the Primary SDU (Secondary Hybrid)
-                // For an automatic hybrid with all modes fitted, all five available softkeys are assigned to hybrid control.
-                // Must match the order of the equivalent code in SDUConsole.cpp
-                uint32_t index = 0;
-                if ( SDUDisplayParameters::HybridAutomaticModeIsFitted() )
-                {
-                    DisplayButtonManager::SetButtonFunction( static_cast<AVX3::DisplayButtonManager::Button>( index++ ),
-                                                             DisplayButtonManager::Function::HybridAutomatic, DisplayButtonManager::Authority::Binding );
-                }
+            //        if ( IsInRange( propulsionControllerData.ShaftEngagementSoftkey ) )
+            //        {
+            //            // The first button is used for SDUBackup/RemoteBackup if fitted. Should match with SDUConsole::HandleSystemModelUpdated()
+            //            uint32_t index = propulsionControllerData.ShaftEngagementSoftkey + ( ( SDUDisplayParameters::SDUBackupIsFitted() ) ? 1 : 0 );
+            //            if ( IsInRange( static_cast<AVX3Types::SoftkeyInstance>( index ) ) )
+            //            {
+            //                const auto button = static_cast<DisplayButtonManager::Button>( index );
+            //                const auto function = ToDisplayButtonFunction( propulsionControllerData.Location );
+            //                DisplayButtonManager::SetButtonFunction( button, function, DisplayButtonManager::Authority::Binding );
+            //            }
+            //            // else: The Node Record Data is invalid: it has requested a Shaft Engagement Softkey on the last button,
+            //            // but SDUBackup is fitted, which if left unchecked would push this Function onto the NavUp button!
+            //        }
+            //        // else: No Button configured for this Propulsion-Line, don't Set any ButtonFunction
+            //    }
+            //}
+            //else if ( role == AVX3Types::OperatorHMIRole::PrimaryHybrid )
+            //{
+            //    // Hybrid SDU buttons control Hybrid Mode, Gearbox buttons are left to the BIUs (Primary Hybrid)
+            //    // or the Primary SDU (Secondary Hybrid)
+            //    // For an automatic hybrid with all modes fitted, all five available softkeys are assigned to hybrid control.
+            //    // Must match the order of the equivalent code in SDUConsole.cpp
+            //    uint32_t index = 0;
+            //    if ( SDUDisplayParameters::HybridAutomaticModeIsFitted() )
+            //    {
+            //        DisplayButtonManager::SetButtonFunction( static_cast<AVX3::DisplayButtonManager::Button>( index++ ),
+            //                                                 DisplayButtonManager::Function::HybridAutomatic, DisplayButtonManager::Authority::Binding );
+            //    }
 
-                // Always fitted if Hybrid:
-                DisplayButtonManager::SetButtonFunction( static_cast<AVX3::DisplayButtonManager::Button>( index++ ),
-                                                         DisplayButtonManager::Function::HybridElectric, DisplayButtonManager::Authority::Binding );
+            //    // Always fitted if Hybrid:
+            //    DisplayButtonManager::SetButtonFunction( static_cast<AVX3::DisplayButtonManager::Button>( index++ ),
+            //                                             DisplayButtonManager::Function::HybridElectric, DisplayButtonManager::Authority::Binding );
 
-                if ( SDUDisplayParameters::HybridGenerationModeIsFitted() )
-                {
-                    DisplayButtonManager::SetButtonFunction( static_cast<AVX3::DisplayButtonManager::Button>( index++ ),
-                                                             DisplayButtonManager::Function::HybridGeneration, DisplayButtonManager::Authority::Binding );
-                }
+            //    if ( SDUDisplayParameters::HybridGenerationModeIsFitted() )
+            //    {
+            //        DisplayButtonManager::SetButtonFunction( static_cast<AVX3::DisplayButtonManager::Button>( index++ ),
+            //                                                 DisplayButtonManager::Function::HybridGeneration, DisplayButtonManager::Authority::Binding );
+            //    }
 
-                // Always fitted if Hybrid:
-                DisplayButtonManager::SetButtonFunction( static_cast<AVX3::DisplayButtonManager::Button>( index++ ),
-                                                         DisplayButtonManager::Function::HybridDiesel, DisplayButtonManager::Authority::Binding );
+            //    // Always fitted if Hybrid:
+            //    DisplayButtonManager::SetButtonFunction( static_cast<AVX3::DisplayButtonManager::Button>( index++ ),
+            //                                             DisplayButtonManager::Function::HybridDiesel, DisplayButtonManager::Authority::Binding );
 
-                if ( SDUDisplayParameters::HybridBoostModeIsFitted() )
-                {
-                    DisplayButtonManager::SetButtonFunction( static_cast<AVX3::DisplayButtonManager::Button>( index++ ),
-                                                             DisplayButtonManager::Function::HybridBoost, DisplayButtonManager::Authority::Binding );
-                }
-            }
-            else
-            {
-                // Should never happen, is guarded by a Node Record Content check
-                _DEBUG_ASSERT_( false );
-            }
+            //    if ( SDUDisplayParameters::HybridBoostModeIsFitted() )
+            //    {
+            //        DisplayButtonManager::SetButtonFunction( static_cast<AVX3::DisplayButtonManager::Button>( index++ ),
+            //                                                 DisplayButtonManager::Function::HybridBoost, DisplayButtonManager::Authority::Binding );
+            //    }
+            //}
+            //else
+            //{
+            //    // Should never happen, is guarded by a Node Record Content check
+            //    _DEBUG_ASSERT_( false );
+            //}
         }
         else
         {
             // Do nothing
         }
 
-        if ( Binding().AssociatedAlarmAckOrSilenceHMIIsFitted )
-        {
-            // We have an associated Alarm Ack Or Silence input
-            // We handle this as another button, which can also fire AlarmAcknowledge events
-            DisplayButtonManager::SetButtonFunction( DisplayButtonManager::Button::AssociatedAlarmButton,
-                                                     DisplayButtonManager::Function::AlarmAcknowledge, DisplayButtonManager::Authority::Binding );
-        }
+        //if ( Binding().AssociatedAlarmAckOrSilenceHMIIsFitted )
+        //{
+        //    // We have an associated Alarm Ack Or Silence input
+        //    // We handle this as another button, which can also fire AlarmAcknowledge events
+        //    DisplayButtonManager::SetButtonFunction( DisplayButtonManager::Button::AssociatedAlarmButton,
+        //                                             DisplayButtonManager::Function::AlarmAcknowledge, DisplayButtonManager::Authority::Binding );
+        //}
     }
 
     void SDUDisplay::HandleBootMessage( HamJet::Protocols::HJProtocol::BootMessage& message,
