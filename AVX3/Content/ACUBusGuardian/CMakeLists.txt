@@ -1,6 +1,8 @@
 cmake_minimum_required(VERSION 3.16)
 project(ACUBusGuardian VERSION 1.0 LANGUAGES CXX)
 
+find_program(MAKE_EXE NAMES gmake make)
+
 add_custom_target(run_external_make ALL
     COMMAND make -f ${AVX3_ROOT}/Content/ACUBusGuardian/GenerateCode.mk all
     COMMENT "Running code generation Makefile"

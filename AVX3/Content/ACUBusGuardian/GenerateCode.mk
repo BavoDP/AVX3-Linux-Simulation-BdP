@@ -2,8 +2,6 @@
 # Do all the Code Generation required for the project
 #
 
-@echo "GenerateCode.mk running ..."
-
 TOPDIR = ../../
 COMMONDIR = ../Common/
 SOURCEDIR = Source/
@@ -77,6 +75,7 @@ TRIGGERTIMESTAMPS := $(foreach file,$(TRIGGERS),$(TARGETDIR)$(file).trigger.ts)
 PGTRIGGERTIMESTAMPS := $(foreach file,$(PGTRIGGERS),$(TARGETDIR)$(file).pgtrigger.ts)
 
 all: Triggers HAL DIAGNOSTICS PARAMETERS NETWORK Version
+@echo "GenerateCode.mk running ..."
 
 # Triggers is dependent on DIAGNOSTICS (& PARAMETERS) because we need to generate the xxxDiagnostics.h file *before* running
 # Doxygen so that the diagnostic request handlers get hooked to the appropriate trigger.
