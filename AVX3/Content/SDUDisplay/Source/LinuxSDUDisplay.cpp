@@ -16,7 +16,7 @@
 #include "FaultMonitor.h"
 #include "Generated/HWMap.h"
 #include "Generated/NetworkMap.h"
-//#include "GUI/DisplaySystemFaultTrackerConfiguration.h"
+#include "OperatingConditionManager.h"
 //#include "GUI/GUIManager.h"
 //#include "GUI/IndicatorArea/IndicatorAreaManager.h"
 //#include "GUI/MainArea/MainAreaManager.h"
@@ -80,7 +80,7 @@ namespace AVX3
 
         // -----------------------------------------------------------------------------
         // Initialise Notifications
-        DisplayNotificationManager::Init();
+        //DisplayNotificationManager::Init();
 
         // -----------------------------------------------------------------------------
         // Initialise Time Server
