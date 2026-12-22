@@ -30,7 +30,7 @@ add_executable(SDUDisplay
      ${AVX3_ROOT}/Content/SDUDisplay/Source/SDUDisplayFaultMonitor.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/SDUDisplayInControlTracker.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/SDUDisplayParameters.cpp
-     ${AVX3_ROOT}/Content/SDUDisplay/Source/SDUDisplayStatusReporter.cpp
+     #${AVX3_ROOT}/Content/SDUDisplay/Source/SDUDisplayStatusReporter.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/SDUJetSetupController.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/SoftwareCompatibilityChecker.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/SoftwareUpdateProcedure.cpp
