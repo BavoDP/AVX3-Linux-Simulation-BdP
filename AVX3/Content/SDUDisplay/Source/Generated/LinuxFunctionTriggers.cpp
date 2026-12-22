@@ -82,7 +82,6 @@
 #include "../../../../Platform/AVX3SystemAccess/AVX3SystemTracking/Interface/AVX3SystemTracking/NodeTracker.h"
 #include "../../../../Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h"
 #include "../../../Common/Interface/AdjustmentsBackup.h"
-#include "../../../Common/Interface/DiagnosticsMonitor.h"
 #include "../../../Common/Interface/IlluminationManager.h"
 #include "../../../Common/Interface/Indicator.h"
 #include "../../../Common/Interface/JetSetupController.h"
@@ -226,7 +225,6 @@ void AVX3::NTUCANTerminationController::CANTerminationStateChanged()
 
 void AVX3::Node::NewNodeRecordLoaded()
 {
-    ::AVX3::DiagnosticsMonitor::HandleNewNodeRecordLoaded();
     ::AVX3::IlluminationManager::HandleNodeRecordLoaded();
     ::AVX3::RemoteIlluminationManager::HandleNodeRecordLoaded();
     ::AVX3::TimeServer::HandleNewNodeRecordLoaded();
@@ -336,7 +334,6 @@ void HamJet::Comms::ISO11783::AddressClaimSTM::SignalEmitted(const AddressClaimS
 void HamJet::Comms::NMEA2000::GroupFunction::DispatchError(GroupFunction *pfunction)
 {
     ::AVX3::AdjustmentsBackup::HandleRequestError(pfunction);
-    ::AVX3::DiagnosticsMonitor::HandleRequestError(pfunction);
     ::AVX3::JetSetupController::HandleGroupFunctionError(pfunction);
     ::AVX3::MeasurementsBackupManager::HandleRequestError(pfunction);
     ::HamJet::Repositories::System::AVX3Node::NodeDataManager::HandleRequestError(pfunction);
