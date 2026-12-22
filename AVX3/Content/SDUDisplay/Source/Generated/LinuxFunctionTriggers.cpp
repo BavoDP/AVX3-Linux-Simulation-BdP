@@ -156,19 +156,6 @@ void AVX3::FaultMonitor::NonCriticalFaultsHealed()
     ::AVX3::OperatingConditionManager::HandleNonCriticalFaultsHealed();
 }
 
-void AVX3::JetSetupProcedureListScreen::JetSetupProcedureListExitToJetSetup(SettingsModel::Measurement &selectedMeasurement)
-{
-    (void)selectedMeasurement;
-}
-
-void AVX3::JetSetupProcedureListScreen::JetSetupProcedureListExitToJetSetupSummary(SettingsModel::Measurement &selectedMeasurement)
-{
-    (void)selectedMeasurement;
-}
-
-void AVX3::JetSetupScreen::JetSetupScreenExit()
-{
-}
 
 void AVX3::LeadershipManager::LeadershipEstablished()
 {
@@ -189,16 +176,6 @@ void AVX3::LeadershipSTM::StateChanged(const LeadershipSTM *psignallingSTM, Stat
     (void)psignallingSTM;
     (void)previous;
     (void)current;
-}
-
-void AVX3::MainAreaSTM::StateChanged(State previous, State current)
-{
-    ::AVX3::MainAreaManager::HandleMainAreaSTMStateChanged(previous, current);
-}
-
-void AVX3::MainAreaSTM::SignalEmitted(Signal signal)
-{
-    ::AVX3::MainAreaManager::HandleMainAreaSTMSignal(signal);
 }
 
 void AVX3::Membership::LeaderFound()
@@ -248,7 +225,6 @@ void AVX3::Membership::SystemKeyUpdated(HamJet::Types::HJTypes::Key32 newKey)
 
 void AVX3::NTUCANTerminationController::CANTerminationStateChanged()
 {
-    ::AVX3::MainAreaManager::HandleCANTerminationStatusUpdated();
 }
 
 void AVX3::Node::NewNodeRecordLoaded()
@@ -303,7 +279,6 @@ void AVX3::OperatingConditionSTM::StateChanged(const OperatingConditionSTM *psig
 {
     ::AVX3::DisplayNotificationManager::HandleOperatingConditionSTMStateChanged(psignallingSTM, previous, current);
     ::AVX3::Indicator::HandleOperatingConditionChanged(psignallingSTM, previous, current);
-    ::AVX3::MainAreaManager::HandleOperatingConditionSTMStateChanged(psignallingSTM, previous, current);
     ::AVX3::MainTask::HandleOperatingConditionSTMStateChanged(psignallingSTM, previous, current);
     ::AVX3::SDUJetSetupController::HandleOperatingConditionSTMStateChanged(psignallingSTM, previous, current);
 }
@@ -315,8 +290,6 @@ void AVX3::SDUDisplayInControlTracker::InControlStateChanged(bool isInControlNow
 
 void AVX3::SDUDisplayParameters::NewParametersLoaded()
 {
-    ::AVX3::MainAreaManager::HandleNewParametersLoaded();
-    ::AVX3::NotInRemotePropulsionLineScreen::HandleNewParametersLoaded();
 }
 
 void AVX3::SystemFaultTracker::FaultyNodeUpdated(const FaultyNode &node)
@@ -349,15 +322,7 @@ void AVX3::SystemModelManager::SystemModelUpdated()
     ::AVX3::AlignmentNotification::HandleSystemModelUpdated();
     ::AVX3::DisplayExpiryWatcher::HandleSystemModelUpdated();
     ::AVX3::ElectricAndHybridButtonMonitor::HandleSystemModelUpdated();
-    ::AVX3::MainAreaManager::HandleSystemModelUpdated();
-    ::AVX3::NotInControlInputScreen::HandleSystemModelUpdated();
-    ::AVX3::PropulsionSettingsMenuScreen::HandleSystemModelUpdated();
-    ::AVX3::RemoteBackupConfirmationScreen::HandleSystemModelUpdated();
     ::AVX3::SDUDisplay::HandleSystemModelUpdated();
-    ::AVX3::SoftkeyAreaManager::HandleSystemModelUpdated();
-    ::AVX3::ThreeAxisInControlFeedbackScreen::HandleSystemModelUpdated();
-    ::AVX3::ThreeAxisNotInControlInputScreen::HandleSystemModelUpdated();
-    ::AVX3::UpdateRegistrationScreen::HandleSystemModelUpdated();
 }
 
 void AVX3::TimeServer::SystemTimeUpdated()
@@ -463,7 +428,6 @@ void HamJet::Models::SystemModels::AVX3::AdvancedController::AdvancedControlInpu
 
 void HamJet::Models::SystemModels::AVX3::AdvancedController::AdvancedControlSetpointStatusUpdated(AdvancedController &advancedController, const SourceEvents &eventFlags)
 {
-    ::AVX3::MainAreaManager::HandleAdvancedControlsSetpointStatusUpdated(advancedController, eventFlags);
 }
 
 void HamJet::Models::SystemModels::AVX3::AdvancedController::HeadingAndVelocityFeedbackUpdated(AdvancedController &advancedController, const SourceEvents &eventFlags)
@@ -503,7 +467,6 @@ void HamJet::Models::SystemModels::AVX3::Autopilot::AutopilotInputsUpdated(Autop
 
 void HamJet::Models::SystemModels::AVX3::AutopilotController::AutopilotStateUpdated(AutopilotController &autopilotController, const SourceEvents &eventFlags)
 {
-    ::AVX3::IndicatorAreaManager::HandleAutopilotStateUpdated(autopilotController, eventFlags);
 }
 
 void HamJet::Models::SystemModels::AVX3::AutopilotController::AutopilotFeedbackUpdated(AutopilotController &autopilotController, const SourceEvents &eventFlags)
@@ -568,7 +531,6 @@ void HamJet::Models::SystemModels::AVX3::ElectricMachineInterface::ElectricMachi
 
 void HamJet::Models::SystemModels::AVX3::ElectricalSystem::ElectricalSystemStatusUpdated(ElectricalSystem &electricalSystem, const SourceEvents &eventFlags)
 {
-    ::AVX3::MainAreaManager::HandleElectricalSystemStatusUpdated(electricalSystem, eventFlags);
 }
 
 void HamJet::Models::SystemModels::AVX3::ElectricalSystem::ShoreChargingLockCountUpdated(ElectricalSystem &electricalSystem, const SourceEvents &eventFlags)
@@ -596,12 +558,10 @@ void HamJet::Models::SystemModels::AVX3::ElectricalSystemErrorController::Electr
 
 void HamJet::Models::SystemModels::AVX3::EnergyStorageSystem::EnergyStorageSystemStatusUpdated(EnergyStorageSystem &ess, const SourceEvents &eventFlags)
 {
-    ::AVX3::MainAreaManager::HandleEnergyStorageSystemStatusUpdated(ess, eventFlags);
 }
 
 void HamJet::Models::SystemModels::AVX3::Engine::EngineStatusUpdated(Engine &engine, const SourceEvents &eventFlags)
 {
-    ::AVX3::NotInRemotePropulsionLineScreen::HandleEngineStatusUpdated(engine, eventFlags);
 }
 
 void HamJet::Models::SystemModels::AVX3::Engine::EngineSpeedUpdated(Engine &engine, const SourceEvents &eventFlags)
@@ -618,7 +578,6 @@ void HamJet::Models::SystemModels::AVX3::ExternalHybridControlInterface::Externa
 
 void HamJet::Models::SystemModels::AVX3::FFSController::FFSStatusUpdated(FFSController &ffsController, const SourceEvents &eventFlags)
 {
-    ::AVX3::IndicatorAreaManager::HandleFFSStatusUpdated(ffsController, eventFlags);
 }
 
 void HamJet::Models::SystemModels::AVX3::FFSController::FFSExternalInputUpdated(FFSController &ffsController, const SourceEvents &eventFlags)
@@ -641,7 +600,6 @@ void HamJet::Models::SystemModels::AVX3::FireFightingControlSet::FiFiThrottleInp
 
 void HamJet::Models::SystemModels::AVX3::Gearbox::ControlGearboxFeedbackUpdated(Gearbox &gearbox, const SourceEvents &eventFlags)
 {
-    ::AVX3::SoftkeyAreaManager::HandleControlGearboxFeedbackUpdated(gearbox, eventFlags);
 }
 
 void HamJet::Models::SystemModels::AVX3::Gearbox::GearboxShiftInhibitUpdated(Gearbox &gearbox, const SourceEvents &eventFlags)
@@ -770,16 +728,10 @@ void HamJet::Models::SystemModels::AVX3::PropulsionErrorController::BackupErrorL
 
 void HamJet::Models::SystemModels::AVX3::PropulsionLine::PropulsionLineModeUpdated(PropulsionLine &propulsionLine, const SourceEvents &eventFlags)
 {
-    ::AVX3::IndicatorAreaManager::HandlePropulsionLineModeUpdated(propulsionLine, eventFlags);
-    ::AVX3::MainAreaManager::HandlePropulsionLineModeUpdated(propulsionLine, eventFlags);
-    ::AVX3::NotInRemotePropulsionLineScreen::HandlePropulsionLineModeUpdated(propulsionLine, eventFlags);
-    ::AVX3::SoftkeyAreaManager::HandlePropulsionLineModeUpdated(propulsionLine, eventFlags);
 }
 
 void HamJet::Models::SystemModels::AVX3::PropulsionLine::IndicationFeedbackUpdated(PropulsionLine &propulsionLine, const SourceEvents &eventFlags)
 {
-    ::AVX3::DisplayDiagnosticsMonitor::HandleIndicationFeedbackUpdated(propulsionLine, eventFlags);
-    ::AVX3::RemoteBackupControlFeedbackScreen::HandleIndicationFeedbackUpdated(propulsionLine, eventFlags);
 }
 
 void HamJet::Models::SystemModels::AVX3::PropulsionLine::ControlThrottleFeedbackUpdated(PropulsionLine &propulsionLine, const SourceEvents &eventFlags)
@@ -830,7 +782,6 @@ void HamJet::Models::SystemModels::AVX3::PropulsionOutputController::PropulsionO
 
 void HamJet::Models::SystemModels::AVX3::PropulsionOutputController::PowertrainOutputUpdated(PropulsionOutputController &propulsionOutputController, const SourceEvents &eventFlags)
 {
-    ::AVX3::SoftkeyAreaManager::HandlePowertrainOutputUpdated(propulsionOutputController, eventFlags);
 }
 
 void HamJet::Models::SystemModels::AVX3::PropulsionOutputController::PropulsionControlResponseUpdated(PropulsionOutputController &propulsionOutputController, const SourceEvents &eventFlags)
@@ -905,18 +856,13 @@ void HamJet::Models::SystemModels::AVX3::RemoteController::RemoteElectricalSyste
 
 void HamJet::Models::SystemModels::AVX3::RemoteController::VesselStatusUpdated(RemoteController &remoteController, const SourceEvents &eventFlags)
 {
-    ::AVX3::RegistrationStatusScreen::HandleVesselStatusUpdated(remoteController, eventFlags);
-    ::AVX3::UpdateRegistrationScreen::HandleVesselStatusUpdated(remoteController, eventFlags);
 }
 
 void HamJet::Models::SystemModels::AVX3::RemoteController::InControlSetUpdated(RemoteController &remoteController, const SourceEvents &eventFlags)
 {
     ::AVX3::AdvancedControllerModel::HandleInControlSetUpdated(remoteController, eventFlags);
     ::AVX3::AlignmentNotification::HandleInControlSetUpdated(remoteController, eventFlags);
-    ::AVX3::NotInControlInputScreen::HandleInControlSetUpdated(remoteController, eventFlags);
     ::AVX3::SDUDisplayInControlTracker::HandleInControlSetUpdated(remoteController, eventFlags);
-    ::AVX3::ThreeAxisInControlFeedbackScreen::HandleInControlSetUpdated(remoteController, eventFlags);
-    ::AVX3::ThreeAxisNotInControlInputScreen::HandleInControlSetUpdated(remoteController, eventFlags);
 }
 
 void HamJet::Models::SystemModels::AVX3::RemoteController::DPxIsAllowedFlagsUpdated(RemoteController &remoteController, const SourceEvents &eventFlags)
@@ -946,10 +892,6 @@ void HamJet::Models::SystemModels::AVX3::RemoteController::LampTestsUpdated(Remo
 
 void HamJet::Models::SystemModels::AVX3::RemoteController::ControlModeAndActionUpdated(RemoteController &remoteController, const SourceEvents &eventFlags)
 {
-    ::AVX3::HeadingAndVelocityScreen::HandleControlModeAndActionUpdated(remoteController, eventFlags);
-    ::AVX3::SetPointTrackingScreen::HandleControlModeAndActionUpdated(remoteController, eventFlags);
-    ::AVX3::ThreeAxisInControlFeedbackScreen::HandleControlModeAndActionUpdated(remoteController, eventFlags);
-    ::AVX3::VirtualAnchorScreen::HandleControlModeAndActionUpdated(remoteController, eventFlags);
 }
 
 void HamJet::Models::SystemModels::AVX3::RemoteController::ControlMethodUpdated(RemoteController &remoteController, const SourceEvents &eventFlags)
@@ -1017,7 +959,6 @@ void HamJet::Models::SystemModels::AVX3::RemoteErrorController::RemoteErrorListU
 
 void HamJet::Models::SystemModels::AVX3::RemoteNotificationController::RemoteNotificationListUpdated(RemoteNotificationController &remoteNotificationController, const SourceEvents &eventFlags)
 {
-    ::AVX3::ActiveAlarmListScreen::HandleRemoteNotificationListUpdated(remoteNotificationController, eventFlags);
     ::AVX3::DisplayNotificationManager::HandleRemoteNotificationListUpdated(remoteNotificationController, eventFlags);
 }
 
