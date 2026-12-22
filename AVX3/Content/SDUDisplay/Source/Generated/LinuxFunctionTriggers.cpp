@@ -506,7 +506,6 @@ void HamJet::Models::SystemModels::AVX3::DirectPropulsionController::DirectPropu
 
 void HamJet::Models::SystemModels::AVX3::DisplayController::DisplayButtonInputsUpdated(DisplayController &displayController, const SourceEvents &eventFlags)
 {
-    ::AVX3::DisplayButtonManager::HandleDisplayButtonInputsUpdated(displayController, eventFlags);
     ::AVX3::DisplayExpiryWatcher::HandleDisplayButtonInputsUpdated(displayController, eventFlags);
     ::AVX3::RemoteBackupButtonMonitor::HandleDisplayButtonInputsUpdated(displayController, eventFlags);
 }

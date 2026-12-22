@@ -40,7 +40,6 @@
 #include "../RemoteBackupButtonMonitor.h"
 #include "../RemoteElectionMonitor.h"
 #include "../SDUDisplay.h"
-#include "../SDUDisplayStatusReporter.h"
 #include "../SDUcomPowerMonitor.h"
 #include "../SoftwareCompatibilityChecker.h"
 #include "../SupportFunctionsLock.h"
@@ -184,7 +183,6 @@ bool AVX3::CommandTask::CommandTick(uint32_t tickCount, uint32_t &tickID)
             }
             if ((counter % 100) == 29)
             {
-                AVX3::SDUDisplayStatusReporter::Tick();
             }
             if ((counter % 100) == 30)
             {
