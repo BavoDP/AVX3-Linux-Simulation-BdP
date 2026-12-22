@@ -268,8 +268,6 @@ namespace AVX3
                                                           return esInterface.ElectricalSystem.Configuration.ShoreChargingIsFitted;
                                                       } );
 
-            MainAreaManager::Configure( binding.PropulsionLineCount, binding.ThreeAxisControlSetCount, shoreChargingIsFitted );
-
             // PENDING CAP: Potentially temporary. We'll have another look at this soon.
             // Enable if we are the local time master in a single remote controller system
             MeasurementsBackupManager::Enable( ( binding.RemoteControllerCount == 1 ) &&
@@ -290,11 +288,8 @@ namespace AVX3
         {
             TimeServer::SetOrder( HJTypes::TimeSourceOrder::None );
 
-            MainAreaManager::Configure( 0, 0, false );
-
             MeasurementsBackupManager::Enable( false );
 
-            SplashScreenSelector::SelectScreen( false, false );
         }
     }
 
@@ -489,40 +484,6 @@ namespace AVX3
             }
         }
 
-        if ( enableWifi )
-        {
-            // Enable WiFi with a fixed passkey
-            if ( WifiAccessPoint::DemandingEnabled() )
-            {
-                // A user is already turning on/has turned on WiFi. Don't reconfigure it.
-            }
-            else
-            {
-                if ( !useRandomKey )
-                {
-                    // Create a fixed passkey from the lowest 5 digits of the GUID
-                    char passkey[6];
-                    uint32_t guid = static_cast<uint32_t>( HamJet::Characteristics::Identity::NodeIdentity::UnitGUID() );
-                    HamJet::RTE::Utilities::StringHelper::Format( passkey, 6, "%05u", guid % 100000 );
-                    WifiAccessPoint::Configure( nullptr, passkey );
-                }
-
-                // We need to unlock the WiFi to start it: this is a bit of a kludge but it's
-                // better to have the kludge here than in the WifiAccessPoint code.
-                SupportFunctionsLock::Unlock( HJTypes::FourDigitPIN::NotFitted );
-                WifiAccessPoint::Start();
-                // Starting the Lock timer won't really do much for security:
-                // someone turning on WiFi through this mechanism doesn't need the PIN anyway
-                // However if it gets left running afterwards we might as well keep the behaviour the same to avoid confusion.
-                SupportFunctionsLock::StartLockTimer();
-            }
-
-            if ( showSupportScreen )
-            {
-                MainAreaManager::SetExternalProgrammingIsInProgress( true );
-            }
-        }
-
     }
 
     void SDUDisplay::HandleAreaIlluminationUpdated( RemoteController& remoteController, const SourceEvents& eventFlags )
@@ -547,8 +508,6 @@ namespace AVX3
         {
             _checkForProgrammingTimer.Stop();
             DisplayExpiryWatcher::RebootingForProgramming( false );
-            WifiAccessPoint::Stop();
-            MainAreaManager::SetExternalProgrammingIsInProgress( false );
         }
     }
 
