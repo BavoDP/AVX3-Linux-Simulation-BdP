@@ -105,15 +105,12 @@ bool AVX3::CommandTask::CommandTick(uint32_t tickCount, uint32_t &tickID)
             }
             if ((counter % 50) == 6)
             {
-                AVX3::HeadingAndVelocityScreen::Update();
             }
             if ((counter % 50) == 7)
             {
-                AVX3::InControlFeedbackScreen::UpdateFeedback();
             }
             if ((counter % 50) == 8)
             {
-                AVX3::NotInControlInputScreen::UpdateInputs();
             }
             if ((counter % 50) == 9)
             {
