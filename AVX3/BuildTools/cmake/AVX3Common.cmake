@@ -70,6 +70,6 @@ include_directories(
 # Shared libraries are defined once, even when several apps are built from one top-level project.
 if(NOT TARGET HamRTime)
     message(STATUS "AVX3_ROOT = ${AVX3_ROOT}")
-    add_subdirectory(${AVX3_ROOT}/Common)
+    add_subdirectory(${AVX3_ROOT}/Content/Common)
     add_subdirectory(${AVX3_ROOT}/Platform)
 endif()
