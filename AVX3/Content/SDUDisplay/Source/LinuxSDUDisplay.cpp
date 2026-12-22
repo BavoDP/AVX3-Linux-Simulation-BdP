@@ -8,7 +8,7 @@
 #include "SDUcomPowerMonitor.h"
 #include "SDUDisplayAdjustmentsBackup.h"
 #include "SDUDisplayParameters.h"
-#include "SplashScreenSelector.h"
+#include "SupportOperationsController.h"
 #include "DisplayButtonManager.h"
 #include "DisplayNotificationManager.h"
 #include "DisplaySourceManager.h"
