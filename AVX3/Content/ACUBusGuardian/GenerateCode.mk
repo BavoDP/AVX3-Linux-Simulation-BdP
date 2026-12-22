@@ -2,6 +2,8 @@
 # Do all the Code Generation required for the project
 #
 
+@echo "GenerateCode.mk running ..."
+
 TOPDIR = ../../
 COMMONDIR = ../Common/
 SOURCEDIR = Source/
