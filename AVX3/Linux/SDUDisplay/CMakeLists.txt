@@ -11,7 +11,7 @@ include_directories(
 #SDUDisplay
 add_executable(SDUDisplay 
      ${AVX3_ROOT}/Content/SDUDisplay/Source/Context.cpp
-     ${AVX3_ROOT}/Content/SDUDisplay/Source/DisplayButtonManager.cpp
+    # ${AVX3_ROOT}/Content/SDUDisplay/Source/DisplayButtonManager.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/DisplayExpiryWatcher.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/DisplayModelManager.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/DisplayNotificationData.cpp
