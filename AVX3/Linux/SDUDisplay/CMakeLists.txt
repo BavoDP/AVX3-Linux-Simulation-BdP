@@ -10,7 +10,6 @@ include_directories(
 
 #SDUDisplay
 add_executable(SDUDisplay 
-     ${AVX3_ROOT}/Content/SDUDisplay/Source/BacklightIndicator.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/Context.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/DisplayButtonManager.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/DisplayExpiryWatcher.cpp
@@ -26,7 +25,7 @@ add_executable(SDUDisplay
      ${AVX3_ROOT}/Content/SDUDisplay/Source/RemoteBackupButtonMonitor.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/RemoteElectionMonitor.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/SDUcomPowerMonitor.cpp
-     ${AVX3_ROOT}/Content/SDUDisplay/Source/SDUDisplay.cpp
+     ${AVX3_ROOT}/Content/SDUDisplay/Source/LinuxSDUDisplay.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/SDUDisplayAdjustmentsBackup.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/SDUDisplayFaultMonitor.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/SDUDisplayInControlTracker.cpp
