@@ -353,9 +353,8 @@ namespace
     void CreateNVStoreFileName( char* poutput, const int len, const char* pname)
     {
         // Note that the hard-coded parts of this string are generated from unit and micro fields of HAL.xml:
-        sprintf( poutput, "%s/SDU%u/com_%u%s.bin", Configuration::Get( "HW", "nvstore", "", "." ),
+        sprintf( poutput, "%s/SDU%u/SDUDisplay%s.bin", Configuration::Get( "HW", "nvstore", "", "." ),
             Configuration::GetUInt( "HW", "unitinstance" ),
-            Configuration::GetUInt( "HW", "microinstance" ),
             pname );
         Diagnostics::Trace::WriteLine( "%s", poutput );
     }
