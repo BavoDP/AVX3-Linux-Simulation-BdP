@@ -49,7 +49,7 @@ add_executable(LCULocalControl
      ${AVX3_ROOT}/Content/Common/Source/ParameterManagerTemp.cpp
      ${AVX3_ROOT}/Content/Common/Source/SoftwareVersionReporter.cpp
 
-     ${AVX3_ROOT}/Linux/Main/main.cpp
+     ${AVX3_ROOT}/Content/Common/Source/main.cpp
 
      ${AVX3_ROOT}/Platform/HJConsoleApp/Source/LinuxCmdLineParser.cpp #created a copy as was very WIN32
      ${AVX3_ROOT}/Platform/HJConsoleApp/Source/LinuxIniParser.cpp #created a copy as was very WIN32
