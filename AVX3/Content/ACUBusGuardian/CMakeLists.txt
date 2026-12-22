@@ -19,7 +19,7 @@ include_directories(
 add_executable(ACUBusGuardian 
      ${AVX3_ROOT}/Content/ACUBusGuardian/Source/ACUBusGuardian.cpp
      ${AVX3_ROOT}/Content/ACUBusGuardian/Source/ACUBusGuardianFaultMonitor.cpp
-     ${AVX3_ROOT}/Content/ACUBusGuardian/Source/ACUmainPowerMonitor.cpp
+     ${AVX3_ROOT}/Content/Common/Source/ACUmainPowerMonitor.cpp
      ${AVX3_ROOT}/Content/ACUBusGuardian/Source/MainTask.cpp
      ${AVX3_ROOT}/Content/ACUBusGuardian/Source/Generated/ACUBusGuardianDiagnostics.cpp
      ${AVX3_ROOT}/Content/ACUBusGuardian/Source/Generated/FunctionTriggers.cpp
