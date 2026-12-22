@@ -205,7 +205,7 @@ static class Commands
             supervisor.StartAll( plan, useDelays, cancel.Token );
             Record( state, supervisor );
 
-            Console.WriteLine( $"{supervisor.AliveCount} program(s) running. Ctrl+C (or 'LauncherLinux stop') stops them all." );
+            Console.WriteLine( $"{supervisor.AliveCount} program(s) running. Ctrl+C in this terminal (or 'dotnet LauncherLinux.dll stop' in another terminal) stops them all." );
 
             var reported = new HashSet<int>();
             while ( !cancel.IsCancellationRequested && supervisor.AliveCount > 0 )
