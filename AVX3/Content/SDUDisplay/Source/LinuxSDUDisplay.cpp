@@ -282,7 +282,6 @@ namespace AVX3
             // For now, the only EHX exclusive feature we know about here in the SDU is Electrical System Start/Stop, so we'll use that as a heuristic.
             //
             // We could resolve both of these PENDINGs and allow for future extension by exposing the Splash Screen selection in the Node Record directly.
-            SplashScreenSelector::SelectScreen( Configuration().Vessel.SDUBackupIsFitted, Configuration().ElectricalSystem.StopIsFitted );
         }
         else
         {
@@ -499,7 +498,6 @@ namespace AVX3
         bool vesselIndicationIsEnabled = remoteController.VesselIndicationIsEnabled().Value( true );
 
         // If Indication is DISABLED - that means we *DO* want NVIS colours
-        SplashScreenSelector::SelectColours( !vesselIndicationIsEnabled );
     }
 
     void SDUDisplay::Tick()
