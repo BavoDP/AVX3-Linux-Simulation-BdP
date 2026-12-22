@@ -62,7 +62,7 @@ add_executable(SDUDisplay
      ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/PGCommandTriggers.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/PGComplexRequestTriggers.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/PGRequestTriggers.cpp
-     ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/PGTriggers.cpp
+     ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/LinuxPGTriggers.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/SDUDisplayDiagnostics.cpp
      #${AVX3_ROOT}/Content/SDUDisplay/Source/GUI/MainArea/MainAreaManager.cpp
      #${AVX3_ROOT}/Content/SDUDisplay/Source/GUI/SoftkeyArea/SoftkeyAreaManager.cpp
