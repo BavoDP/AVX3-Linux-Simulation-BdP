@@ -155,7 +155,7 @@ const uint32_t HAL::_nsockets = 1;
 SocketDriver* HAL::_pSocket[HAL::_nsockets];
 namespace
 {
-    const char* RootPipeName = "\\\\.\\pipe";
+    const char* RootPipeName = "//./pipe";
     // Local Functions
     char* PlaceAB( const char* pformat );
     void BuildChannelName( char (&output)[50], const char* pinput );

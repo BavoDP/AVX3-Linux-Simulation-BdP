@@ -149,7 +149,7 @@ SocketDriver* HAL::_pSocket[1];    // Really '0' but we can't have a zero-size a
 
 namespace
 {
-    const char* RootPipeName = "\\\\.\\pipe";
+    const char* RootPipeName = "//./pipe";
     // Local Functions
     char* PlaceAB( const char* pformat );
     void BuildChannelName( char (&output)[50], const char* pinput );
