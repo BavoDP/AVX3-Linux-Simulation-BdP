@@ -229,11 +229,12 @@ void HAL::Init( Blocking::EventGroup* pEventGroup )
         _pCAN[(uint32_t)HWMap::CANPort::MainBMicroLink] = &canOverNIL2;
     }
     {
-        // Linux NV Drivers
-        //static LinuxNVDriver storage(131072, "/mnt/small/SDUDisplayStorage");
-
-
-        //_pNV[(uint32_t)HWMap::NVPort::Storage] = &storage;
+         // Linux NV Drivers
+         char nvStoreFileName[MAX_PATH];
+         // Simulated MB85RSxxx FRAM driver
+         CreateNVStoreFileName(nvStoreFileName, MAX_PATH, "Storage");
+         static LinuxNVDriver storage(131072, nvStoreFileName);
+         _pNV[(uint32_t)HWMap::NVPort::Storage] = &storage;
     }
     {
         //// Linux Pipe Drivers
