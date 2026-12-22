@@ -55,7 +55,7 @@ add_executable(SDUDisplay
      ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/BaseMainAreaSTM.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/BaseSoftwareUpdateSTM.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/DisplayNotificationDatabase.cpp
-     ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/FunctionTriggers.cpp
+     ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/LinuxFunctionTriggers.cpp #not generated -> needs to be
      ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/NetworkPools-Win32.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/NetworkStack.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/PeriodicTriggers.cpp 
