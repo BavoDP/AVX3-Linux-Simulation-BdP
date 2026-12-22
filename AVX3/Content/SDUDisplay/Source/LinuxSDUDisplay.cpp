@@ -32,6 +32,7 @@
 #include "NodeIdentity.h"
 #include "RemoteIlluminationManager.h"
 #include "SystemFaultTracker.h"
+#include "GUI/DisplaySystemFaultTrackerConfiguration.h"
 #include "TimeServer.h"
 #include "VesselIdentityManager.h"
 #include "MeasurementsBackupManager.h"
@@ -77,6 +78,7 @@ namespace AVX3
         Logger::Init( HAL::PipePort( HWMap::PipePort::EventLog ) );
 
         // -----------------------------------------------------------------------------
+        SystemFaultTracker::Init(DisplaySystemFaultTrackerConfiguration::FaultyNodeHeap());
 
         // -----------------------------------------------------------------------------
         // Initialise Notifications
