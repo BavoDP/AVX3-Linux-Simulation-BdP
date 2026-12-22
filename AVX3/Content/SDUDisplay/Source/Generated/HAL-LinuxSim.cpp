@@ -230,25 +230,24 @@ void HAL::Init( Blocking::EventGroup* pEventGroup )
     }
     {
         // Linux NV Drivers
-        char nvStoreFileName[MAX_PATH];
-        // Simulated Native NV driver
-        CreateNVStoreFileName(nvStoreFileName, MAX_PATH, "\\mnt\\small\\SDUDisplayStorage");
-        static LinuxNVDriver storage(131072, nvStoreFileName);
-        _pNV[(uint32_t)HWMap::NVPort::Storage] = &storage;
+        //static LinuxNVDriver storage(131072, "/mnt/small/SDUDisplayStorage");
+
+
+        //_pNV[(uint32_t)HWMap::NVPort::Storage] = &storage;
     }
     {
-        // Linux Pipe Drivers
-        // The connection to the GUI process.
-        char pipeDriverPipeName[MAX_PATH];
-        CreatePipeDriverPipeName(pipeDriverPipeName, MAX_PATH, "gui_pipe" );
-        static Blocking::Event gui_piperx = pEventGroup->MakeEvent();
-        static LinuxPipeDriver gui_pipe(pipeDriverPipeName, &gui_piperx, HamJet::RTE::Comms::ClientPipe::ReadMode::ByteMode);
-        // The connection to the Event Logger process.
-        char pipeDriverFileName[MAX_PATH];
-        CreateNVStoreFileName(pipeDriverFileName, MAX_PATH, "\\tmp\\hj\\eventLoggerCtl" );
-        static LinuxPipeToFileDriver eventloggerctl(pipeDriverFileName);
-        _pPipe[(uint32_t)HWMap::PipePort::GUI] = &gui_pipe;
-        _pPipe[(uint32_t)HWMap::PipePort::EventLog] = &eventloggerctl;
+        //// Linux Pipe Drivers
+        //// The connection to the GUI process.
+        //char pipeDriverPipeName[MAX_PATH];
+        //CreatePipeDriverPipeName(pipeDriverPipeName, MAX_PATH, "gui_pipe" );
+        //static Blocking::Event gui_piperx = pEventGroup->MakeEvent();
+        //static LinuxPipeDriver gui_pipe(pipeDriverPipeName, &gui_piperx, HamJet::RTE::Comms::ClientPipe::ReadMode::ByteMode);
+        //// The connection to the Event Logger process.
+        //char pipeDriverFileName[MAX_PATH];
+        //CreateNVStoreFileName(pipeDriverFileName, MAX_PATH, "\\tmp\\hj\\eventLoggerCtl" );
+        //static LinuxPipeToFileDriver eventloggerctl(pipeDriverFileName);
+        //_pPipe[(uint32_t)HWMap::PipePort::GUI] = &gui_pipe;
+        //_pPipe[(uint32_t)HWMap::PipePort::EventLog] = &eventloggerctl;
     }
     static LinuxRTCDriver rtc;
     _prtc = &rtc;
