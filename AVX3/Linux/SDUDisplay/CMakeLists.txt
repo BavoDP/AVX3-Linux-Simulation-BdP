@@ -66,7 +66,7 @@ add_executable(SDUDisplay
      ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/PGTriggers.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/SDUDisplayDiagnostics.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/GUI/MainArea/MainAreaManager.cpp
-     ${AVX3_ROOT}/Content/SDUDisplay/Source/GUI/SoftKeyArea/SoftKeyAreaManager.cpp
+     ${AVX3_ROOT}/Content/SDUDisplay/Source/GUI/SoftkeyArea/SoftkeyAreaManager.cpp
     #  ${AVX3_ROOT}/Content/SDUDisplay/Source/GUI/DiagnosticScreens/LocalDiagnosticsMonitor.cpp
      ${AVX3_ROOT}/Content/Common/Source/AppHeader.cpp
      ${AVX3_ROOT}/Content/Common/Source/ParameterManagerTemp.cpp
