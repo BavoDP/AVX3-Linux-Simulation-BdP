@@ -27,7 +27,7 @@ namespace RTE {
 namespace Comms
 {
 
-    /// Maps a Windows-style pipe name (\\.\pipe\HJ.xyz) to the Unix domain socket path used by .NET named pipes
+    /// Maps a Windows-style pipe name (/\\./\pipe\HJ.xyz) to the Unix domain socket path used by .NET named pipes
     /// ($TMPDIR or /tmp, then "CoreFxPipe_<name>"), so that this pipe interoperates with the .NET HW emulators.
     inline std::string SocketPathFor(const char* name)
     {
