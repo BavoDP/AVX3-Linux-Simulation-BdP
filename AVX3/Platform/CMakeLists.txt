@@ -1,5 +1,17 @@
 # Libraries shared by the AVX3 Linux simulators. Added through cmake/AVX3Common.cmake.
 
+# file generation
+find_program(MAKE_EXE NAMES gmake make)
+
+add_custom_target(run_external_make ALL
+    COMMAND make -w -f ${AVX3_ROOT}/Platform/HJTypes/HJTypes-CodeGen.mk all
+    PYTHON=python3 DOXYGEN=doxygen
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+    COMMENT "Running code generation Makefile for HJTypes"
+)
+
+
+
 #Libraries
 
 #HamRTime
@@ -75,11 +87,16 @@ target_precompile_headers(HamRTime PRIVATE
      ${AVX3_ROOT}/Platform/HamRTime/Source/PCH.h
 )
 #HJTYpes
+set(HJTYPES_GENERATED_SOURCES
+    ${AVX3_ROOT}/Platform/HJTypes/Source/Generated/Types.cpp
+)
+set_source_files_properties(${HJTYPES_GENERATED_SOURCES} PROPERTIES GENERATED TRUE)
 add_library(HJTypes STATIC
     ${AVX3_ROOT}/Platform/HJTypes/Source/Convert.cpp
     ${AVX3_ROOT}/Platform/HJTypes/Source/Utilities.cpp
     ${AVX3_ROOT}/Platform/HJTypes/Source/Generated/Types.cpp
 )
+add_dependencies(HJTypes run_external_make)
 #HJDataUtilities
 add_library(HJDataUtilities STATIC
      ${AVX3_ROOT}/Platform/HJDataUtilities/Source/Packer.cpp
