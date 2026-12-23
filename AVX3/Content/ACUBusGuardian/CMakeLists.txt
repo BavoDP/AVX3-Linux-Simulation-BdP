@@ -5,8 +5,8 @@ find_program(MAKE_EXE NAMES gmake make)
 
 add_custom_target(run_external_make ALL
     COMMAND make -w -f ${AVX3_ROOT}/Content/ACUBusGuardian/GenerateCode.mk all
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
     PYTHON = python3
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
     COMMENT "Running code generation Makefile"
 )
 
