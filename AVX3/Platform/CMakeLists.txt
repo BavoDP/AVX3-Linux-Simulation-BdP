@@ -3,7 +3,7 @@
 # file generation
 find_program(MAKE_EXE NAMES gmake make)
 
-add_custom_target(run_external_make ALL
+add_custom_target(HJTypes_run_external_make ALL
     COMMAND make -w -f ${AVX3_ROOT}/Platform/HJTypes/HJTypes-CodeGen.mk all
     PYTHON=python3 DOXYGEN=doxygen
     WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
@@ -96,7 +96,7 @@ add_library(HJTypes STATIC
     ${AVX3_ROOT}/Platform/HJTypes/Source/Utilities.cpp
     ${AVX3_ROOT}/Platform/HJTypes/Source/Generated/Types.cpp
 )
-add_dependencies(HJTypes run_external_make)
+add_dependencies(HJTypes HJTypes_run_external_make)
 #HJDataUtilities
 add_library(HJDataUtilities STATIC
      ${AVX3_ROOT}/Platform/HJDataUtilities/Source/Packer.cpp
