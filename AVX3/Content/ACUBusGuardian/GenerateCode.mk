@@ -80,7 +80,7 @@ all: Triggers HAL DIAGNOSTICS PARAMETERS NETWORK Version
 # Triggers is dependent on DIAGNOSTICS (& PARAMETERS) because we need to generate the xxxDiagnostics.h file *before* running
 # Doxygen so that the diagnostic request handlers get hooked to the appropriate trigger.
 Triggers: DIAGNOSTICS PARAMETERS $(TARGETDIR)Attributes.xml $(TRIGGERTIMESTAMPS) $(PGTRIGGERTIMESTAMPS)
-HAL: $(TARGETDIR)HAL-STM32F4xx.cpp $(TARGETDIR)HAL-Win32.cpp $(TARGETDIR)HWMap.h
+HAL: $(TARGETDIR)HAL-STM32F4xx.cpp $(TARGETDIR)HAL-Win32.cpp $(TARGETDIR)HAL-LinuxSim.cpp $(TARGETDIR)HWMap.h
 DIAGNOSTICS: $(TARGETDIR)$(NODENAME)Diagnostics.h $(TARGETDIR)$(NODENAME)Diagnostics.cpp
 PARAMETERS: $(TARGETDIR)Parameters.h $(TARGETDIR)Parameters.cpp
 NETWORK: $(TARGETDIR)NetworkMap.h $(TARGETDIR)NetworkStack.cpp $(TARGETDIR)NetworkPools-Win32.cpp $(TARGETDIR)NetworkPools-STM32.cpp

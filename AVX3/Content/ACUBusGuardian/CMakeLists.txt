@@ -30,6 +30,7 @@ set(ACU_GENERATED_SOURCES
     ${AVX3_ROOT}/Content/ACUBusGuardian/Source/Generated/PGComplexRequestTriggers.cpp
     ${AVX3_ROOT}/Content/ACUBusGuardian/Source/Generated/PGRequestTriggers.cpp
     ${AVX3_ROOT}/Content/ACUBusGuardian/Source/Generated/PGTriggers.cpp
+    ${AVX3_ROOT}/Content/ACUBusGuardian/Source/Generated/HAL-LinuxSim.cpp
 )
 set_source_files_properties(${ACU_GENERATED_SOURCES} PROPERTIES GENERATED TRUE)
 add_executable(ACUBusGuardian 
@@ -56,7 +57,7 @@ add_executable(ACUBusGuardian
      ${AVX3_ROOT}/Platform/HJConsoleApp/Source/LinuxIniParser.cpp #created a copy as was very WIN32
      ${AVX3_ROOT}/Platform/HJConsoleApp/Source/LinuxConfiguration.cpp #created a copy as was very WIN32
 
-#     ${AVX3_ROOT}/Content/ACUBusGuardian/Source/Generated/HAL-Linux.cpp #edited - not generated
+     ${AVX3_ROOT}/Content/ACUBusGuardian/Source/Generated/HAL-LinuxSim.cpp #generated now
 )
 target_precompile_headers(ACUBusGuardian PRIVATE 
      ${AVX3_ROOT}/Content/Common/Interface/PCH.h
