@@ -1,0 +1,507 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1DanfossElectricMachineInterface" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::DanfossElectricMachineInterface</compoundname>
+    <basecompoundref refid="classAVX3_1_1ElectricMachineInterface" prot="public" virt="non-virtual">AVX3::ElectricMachineInterface</basecompoundref>
+    <includes refid="DanfossElectricMachineInterface_8h" local="no">DanfossElectricMachineInterface.h</includes>
+    <innerclass refid="classAVX3_1_1DanfossElectricMachineInterface_1_1GlitchFilter" prot="private">AVX3::DanfossElectricMachineInterface::GlitchFilter</innerclass>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classAVX3_1_1DanfossElectricMachineInterface_1ab2f7cfd28036fe1912f4caf479363c85" prot="private" static="no">
+        <type>uint8_t</type>
+        <definition>using AVX3::DanfossElectricMachineInterface::PulseTimeTickCountU8 =  uint8_t</definition>
+        <argsstring></argsstring>
+        <name>PulseTimeTickCountU8</name>
+        <qualifiedname>AVX3::DanfossElectricMachineInterface::PulseTimeTickCountU8</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/DanfossElectricMachineInterface.h" line="47" column="5" bodyfile="Source/DanfossElectricMachineInterface.h" bodystart="47" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1DanfossElectricMachineInterface_1a7193d6dbd3ba5e3ea7a98f1d40b54a91" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::DanfossElectricMachineInterface::_RCSRequestControlToggleTime</definition>
+        <argsstring></argsstring>
+        <name>_RCSRequestControlToggleTime</name>
+        <qualifiedname>AVX3::DanfossElectricMachineInterface::_RCSRequestControlToggleTime</qualifiedname>
+        <initializer>= 1000</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/DanfossElectricMachineInterface.h" line="40" column="31" bodyfile="Source/DanfossElectricMachineInterface.h" bodystart="40" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1DanfossElectricMachineInterface_1a74e5a7e0c0dcbb1b5480675103e11591" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::DanfossElectricMachineInterface::_ForceReferencesZeroAfterChangeMs</definition>
+        <argsstring></argsstring>
+        <name>_ForceReferencesZeroAfterChangeMs</name>
+        <qualifiedname>AVX3::DanfossElectricMachineInterface::_ForceReferencesZeroAfterChangeMs</qualifiedname>
+        <initializer>= 500</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/DanfossElectricMachineInterface.h" line="41" column="31" bodyfile="Source/DanfossElectricMachineInterface.h" bodystart="41" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1DanfossElectricMachineInterface_1a9b97b69f31edc67a1ff9d36650245acd" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>PulseTimeTickCountU8</type>
+        <definition>PulseTimeTickCountU8 AVX3::DanfossElectricMachineInterface::_PulseTimeInTicks</definition>
+        <argsstring></argsstring>
+        <name>_PulseTimeInTicks</name>
+        <qualifiedname>AVX3::DanfossElectricMachineInterface::_PulseTimeInTicks</qualifiedname>
+        <initializer>= ( _RCSRequestControlToggleTime / <ref refid="classAVX3_1_1ElectricMachineInterface_1a6e2afec4d49376f8ca1e568415d96b0e" kindref="member">ExpectedTickRate</ref> )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/DanfossElectricMachineInterface.h" line="49" column="43" bodyfile="Source/DanfossElectricMachineInterface.h" bodystart="49" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1DanfossElectricMachineInterface_1a66dc8a776f9235789f492ecb1d6141a6" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::DanfossElectricMachineInterface::_PulseInactiveTimeMs</definition>
+        <argsstring></argsstring>
+        <name>_PulseInactiveTimeMs</name>
+        <qualifiedname>AVX3::DanfossElectricMachineInterface::_PulseInactiveTimeMs</qualifiedname>
+        <initializer>= 1000</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/DanfossElectricMachineInterface.h" line="52" column="31" bodyfile="Source/DanfossElectricMachineInterface.h" bodystart="52" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1DanfossElectricMachineInterface_1a99051276ea6307f1b3c0b3530faf2267" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::DanfossElectricMachineInterface::_MillisecondsPerLiveCounterIncrement</definition>
+        <argsstring></argsstring>
+        <name>_MillisecondsPerLiveCounterIncrement</name>
+        <qualifiedname>AVX3::DanfossElectricMachineInterface::_MillisecondsPerLiveCounterIncrement</qualifiedname>
+        <initializer>= 500</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/DanfossElectricMachineInterface.h" line="54" column="31" bodyfile="Source/DanfossElectricMachineInterface.h" bodystart="54" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1DanfossElectricMachineInterface_1a4e5577f322bc79c0600c4fdf24ac26b5" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::DanfossElectricMachineInterface::_TicksPerLiveCounterIncrement</definition>
+        <argsstring></argsstring>
+        <name>_TicksPerLiveCounterIncrement</name>
+        <qualifiedname>AVX3::DanfossElectricMachineInterface::_TicksPerLiveCounterIncrement</qualifiedname>
+        <initializer>= ( _MillisecondsPerLiveCounterIncrement / <ref refid="classAVX3_1_1ElectricMachineInterface_1a6e2afec4d49376f8ca1e568415d96b0e" kindref="member">ExpectedTickRate</ref> )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/DanfossElectricMachineInterface.h" line="55" column="31" bodyfile="Source/DanfossElectricMachineInterface.h" bodystart="55" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1DanfossElectricMachineInterface_1aa41959e3bdfd6a10f36d47951526a45d" prot="private" static="no" mutable="no">
+        <type>GlitchFilter&lt; HamJet::Types::HJTypes::RPMBipolar &gt;</type>
+        <definition>GlitchFilter&lt;HamJet::Types::HJTypes::RPMBipolar&gt; AVX3::DanfossElectricMachineInterface::_rpmFeedback</definition>
+        <argsstring></argsstring>
+        <name>_rpmFeedback</name>
+        <qualifiedname>AVX3::DanfossElectricMachineInterface::_rpmFeedback</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/DanfossElectricMachineInterface.h" line="113" column="18" bodyfile="Source/DanfossElectricMachineInterface.h" bodystart="113" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1DanfossElectricMachineInterface_1a54be5f6538156824efa94bdfeb2fa630" prot="private" static="no" mutable="no">
+        <type>GlitchFilter&lt; HamJet::Types::HJTypes::PowerUltraHighBipolar &gt;</type>
+        <definition>GlitchFilter&lt;HamJet::Types::HJTypes::PowerUltraHighBipolar&gt; AVX3::DanfossElectricMachineInterface::_powerFeedback</definition>
+        <argsstring></argsstring>
+        <name>_powerFeedback</name>
+        <qualifiedname>AVX3::DanfossElectricMachineInterface::_powerFeedback</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/DanfossElectricMachineInterface.h" line="114" column="18" bodyfile="Source/DanfossElectricMachineInterface.h" bodystart="114" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1DanfossElectricMachineInterface_1a47f066b7a4c5e0f632d2b1ad2af03ae1" prot="private" static="no" mutable="no">
+        <type>GlitchFilter&lt; HamJet::Types::HJTypes::TorqueBipolar &gt;</type>
+        <definition>GlitchFilter&lt;HamJet::Types::HJTypes::TorqueBipolar&gt; AVX3::DanfossElectricMachineInterface::_torqueFeedback</definition>
+        <argsstring></argsstring>
+        <name>_torqueFeedback</name>
+        <qualifiedname>AVX3::DanfossElectricMachineInterface::_torqueFeedback</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/DanfossElectricMachineInterface.h" line="115" column="18" bodyfile="Source/DanfossElectricMachineInterface.h" bodystart="115" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1DanfossElectricMachineInterface_1adfe964c96c40b08871f84e3157620055" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Timing_1_1ExpiryTimer" kindref="compound">HamJet::RTE::Timing::ExpiryTimer</ref></type>
+        <definition>HamJet::RTE::Timing::ExpiryTimer AVX3::DanfossElectricMachineInterface::_forceReferencesZeroTimer</definition>
+        <argsstring></argsstring>
+        <name>_forceReferencesZeroTimer</name>
+        <qualifiedname>AVX3::DanfossElectricMachineInterface::_forceReferencesZeroTimer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/DanfossElectricMachineInterface.h" line="117" column="38" bodyfile="Source/DanfossElectricMachineInterface.h" bodystart="117" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1DanfossElectricMachineInterface_1a62624a90aeeb3f14bf5e24518eb6014f" prot="private" static="no" mutable="no">
+        <type>HamJet::Types::HJTypes::ElectricMachineMode</type>
+        <definition>HamJet::Types::HJTypes::ElectricMachineMode AVX3::DanfossElectricMachineInterface::_lastKnownMode</definition>
+        <argsstring></argsstring>
+        <name>_lastKnownMode</name>
+        <qualifiedname>AVX3::DanfossElectricMachineInterface::_lastKnownMode</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/DanfossElectricMachineInterface.h" line="118" column="49" bodyfile="Source/DanfossElectricMachineInterface.h" bodystart="118" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1DanfossElectricMachineInterface_1aedf1e87ba2b8407b110bb0de0ab5a293" prot="private" static="no" mutable="no">
+        <type><ref refid="structAVX3_1_1RepeatingPulsedOutput" kindref="compound">RepeatingPulsedOutput</ref>&lt; PulseTimeTickCountU8 &gt;</type>
+        <definition>RepeatingPulsedOutput&lt;PulseTimeTickCountU8&gt; AVX3::DanfossElectricMachineInterface::_remoteControlRequest</definition>
+        <argsstring></argsstring>
+        <name>_remoteControlRequest</name>
+        <qualifiedname>AVX3::DanfossElectricMachineInterface::_remoteControlRequest</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/DanfossElectricMachineInterface.h" line="120" column="27" bodyfile="Source/DanfossElectricMachineInterface.h" bodystart="120" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1DanfossElectricMachineInterface_1a1e044b5cb014c0f50ca8fb12912464f0" prot="private" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::DanfossElectricMachineInterface::_tickCounter</definition>
+        <argsstring></argsstring>
+        <name>_tickCounter</name>
+        <qualifiedname>AVX3::DanfossElectricMachineInterface::_tickCounter</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/DanfossElectricMachineInterface.h" line="122" column="14" bodyfile="Source/DanfossElectricMachineInterface.h" bodystart="122" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1DanfossElectricMachineInterface_1a0772bed88a1b2986dad1a0b554df0941" prot="private" static="no" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t AVX3::DanfossElectricMachineInterface::_liveCounter</definition>
+        <argsstring></argsstring>
+        <name>_liveCounter</name>
+        <qualifiedname>AVX3::DanfossElectricMachineInterface::_liveCounter</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/DanfossElectricMachineInterface.h" line="123" column="14" bodyfile="Source/DanfossElectricMachineInterface.h" bodystart="123" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classAVX3_1_1DanfossElectricMachineInterface_1a9e8fe5ea2b91d2171a7f9219d2fe427e" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::DanfossElectricMachineInterface::DanfossElectricMachineInterface</definition>
+        <argsstring>(HamJet::Types::HJTypes::PropulsionLineLocation location)</argsstring>
+        <name>DanfossElectricMachineInterface</name>
+        <qualifiedname>AVX3::DanfossElectricMachineInterface::DanfossElectricMachineInterface</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::PropulsionLineLocation</type>
+          <declname>location</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/DanfossElectricMachineInterface.h" line="23" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1DanfossElectricMachineInterface_1a3bae896540e6b4465a0594d53803677f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::DanfossElectricMachineInterface::~DanfossElectricMachineInterface</definition>
+        <argsstring>() override=default</argsstring>
+        <name>~DanfossElectricMachineInterface</name>
+        <qualifiedname>AVX3::DanfossElectricMachineInterface::~DanfossElectricMachineInterface</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/DanfossElectricMachineInterface.h" line="24" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1DanfossElectricMachineInterface_1a447dc4931494e6a33ae1c70c894bab4a" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void AVX3::DanfossElectricMachineInterface::Tick</definition>
+        <argsstring>() override</argsstring>
+        <name>Tick</name>
+        <qualifiedname>AVX3::DanfossElectricMachineInterface::Tick</qualifiedname>
+        <reimplements refid="classAVX3_1_1ElectricMachineInterface_1a3f2a86ce30c4cb3077b780baf5ccbe98">Tick</reimplements>
+        <briefdescription>
+<para>Tick the interface This should be called every 100 ms by the owner of the interface. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/DanfossElectricMachineInterface.h" line="26" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1DanfossElectricMachineInterface_1a645f13e311a59c41e09362c673ef904d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool AVX3::DanfossElectricMachineInterface::PropulsionPowerLimitIsActive</definition>
+        <argsstring>() const override</argsstring>
+        <name>PropulsionPowerLimitIsActive</name>
+        <qualifiedname>AVX3::DanfossElectricMachineInterface::PropulsionPowerLimitIsActive</qualifiedname>
+        <reimplements refid="classAVX3_1_1ElectricMachineInterface_1ace706b47097e32380b5b46f72000128d">PropulsionPowerLimitIsActive</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/DanfossElectricMachineInterface.h" line="28" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1DanfossElectricMachineInterface_1a5058e1cd82345403fccb9f8a7a4b535e" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool AVX3::DanfossElectricMachineInterface::SetElectricMachineOutput</definition>
+        <argsstring>(HamJet::Types::HJTypes::ElectricMachineMode &amp;mode, HamJet::Types::HJTypes::RPMBipolar rpm, HamJet::Types::HJTypes::PowerUltraHighBipolar power, HamJet::Types::HJTypes::TorqueBipolar torque) override</argsstring>
+        <name>SetElectricMachineOutput</name>
+        <qualifiedname>AVX3::DanfossElectricMachineInterface::SetElectricMachineOutput</qualifiedname>
+        <reimplements refid="classAVX3_1_1ElectricMachineInterface_1aacfda635cea56a0f64d9f39882c8a825">SetElectricMachineOutput</reimplements>
+        <param>
+          <type>HamJet::Types::HJTypes::ElectricMachineMode &amp;</type>
+          <declname>mode</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::RPMBipolar</type>
+          <declname>rpm</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::PowerUltraHighBipolar</type>
+          <declname>power</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::TorqueBipolar</type>
+          <declname>torque</declname>
+        </param>
+        <briefdescription>
+<para>Determines and applies the appropriate output mode and corresponding reference values( RPM, Power, Torque ) to the electric propulsion line, based on system readiness and current feedback. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>mode</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Desired electric machine mode. May be modified to Off if conditions are not met </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>rpm</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>RPM demand </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>power</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Power demand </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>torque</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Torque demand</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>true if the output was successfully set; false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/DanfossElectricMachineInterface.h" line="31" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1DanfossElectricMachineInterface_1ab33e22ddc27de2a22629c0dbcad11b73" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void AVX3::DanfossElectricMachineInterface::PopulateElectricMachineFeedback</definition>
+        <argsstring>(HamJet::Protocols::AVX3Protocol::ElectricMachineFeedback &amp;message) override</argsstring>
+        <name>PopulateElectricMachineFeedback</name>
+        <qualifiedname>AVX3::DanfossElectricMachineInterface::PopulateElectricMachineFeedback</qualifiedname>
+        <reimplements refid="classAVX3_1_1ElectricMachineInterface_1a925d536a22928fe11f04b63465e276ea">PopulateElectricMachineFeedback</reimplements>
+        <param>
+          <type><ref refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ElectricMachineFeedback" kindref="compound">HamJet::Protocols::AVX3Protocol::ElectricMachineFeedback</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/DanfossElectricMachineInterface.h" line="36" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classAVX3_1_1DanfossElectricMachineInterface_1aaabd039c1af466259c6c5e938475d5f4" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AVX3::DanfossElectricMachineInterface::ShouldForceReferencesZero</definition>
+        <argsstring>(const HamJet::Types::HJTypes::ElectricMachineMode modeFeedback)</argsstring>
+        <name>ShouldForceReferencesZero</name>
+        <qualifiedname>AVX3::DanfossElectricMachineInterface::ShouldForceReferencesZero</qualifiedname>
+        <param>
+          <type>const HamJet::Types::HJTypes::ElectricMachineMode</type>
+          <declname>modeFeedback</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/DanfossElectricMachineInterface.h" line="57" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1DanfossElectricMachineInterface_1a9f30ed2daa2c57b14562a658ec906549" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::DanfossElectricMachineInterface::SetRCSStart</definition>
+        <argsstring>(HamJet::Models::System::DanfossECS::ElectricPropulsionLine &amp;pline, bool wantStart)</argsstring>
+        <name>SetRCSStart</name>
+        <qualifiedname>AVX3::DanfossElectricMachineInterface::SetRCSStart</qualifiedname>
+        <param>
+          <type>HamJet::Models::System::DanfossECS::ElectricPropulsionLine &amp;</type>
+          <declname>pline</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>wantStart</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/DanfossElectricMachineInterface.h" line="58" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1DanfossElectricMachineInterface_1a7ade52f026e5f656983c805e0566ee17" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::DanfossElectricMachineInterface::UpdateRemoteControlRequest</definition>
+        <argsstring>(const HamJet::Models::System::DanfossECS::ElectricPropulsionLine &amp;electricPropulsionLine, bool requestControl)</argsstring>
+        <name>UpdateRemoteControlRequest</name>
+        <qualifiedname>AVX3::DanfossElectricMachineInterface::UpdateRemoteControlRequest</qualifiedname>
+        <param>
+          <type>const HamJet::Models::System::DanfossECS::ElectricPropulsionLine &amp;</type>
+          <declname>electricPropulsionLine</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>requestControl</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/DanfossElectricMachineInterface.h" line="61" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>AVX3::DanfossElectricMachineInterface</label>
+        <link refid="classAVX3_1_1DanfossElectricMachineInterface"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AVX3::ElectricMachineInterface</label>
+        <link refid="classAVX3_1_1ElectricMachineInterface"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>AVX3::DanfossElectricMachineInterface</label>
+        <link refid="classAVX3_1_1DanfossElectricMachineInterface"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AVX3::ElectricMachineInterface</label>
+        <link refid="classAVX3_1_1ElectricMachineInterface"/>
+      </node>
+    </collaborationgraph>
+    <location file="Source/DanfossElectricMachineInterface.h" line="20" column="1" bodyfile="Source/DanfossElectricMachineInterface.h" bodystart="21" bodyend="124"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1DanfossElectricMachineInterface_1a74e5a7e0c0dcbb1b5480675103e11591" prot="private" virt="non-virtual"><scope>AVX3::DanfossElectricMachineInterface</scope><name>_ForceReferencesZeroAfterChangeMs</name></member>
+      <member refid="classAVX3_1_1DanfossElectricMachineInterface_1adfe964c96c40b08871f84e3157620055" prot="private" virt="non-virtual"><scope>AVX3::DanfossElectricMachineInterface</scope><name>_forceReferencesZeroTimer</name></member>
+      <member refid="classAVX3_1_1DanfossElectricMachineInterface_1a62624a90aeeb3f14bf5e24518eb6014f" prot="private" virt="non-virtual"><scope>AVX3::DanfossElectricMachineInterface</scope><name>_lastKnownMode</name></member>
+      <member refid="classAVX3_1_1DanfossElectricMachineInterface_1a0772bed88a1b2986dad1a0b554df0941" prot="private" virt="non-virtual"><scope>AVX3::DanfossElectricMachineInterface</scope><name>_liveCounter</name></member>
+      <member refid="classAVX3_1_1ElectricMachineInterface_1acfde71c52d976ccfd024733ab756fe1d" prot="protected" virt="non-virtual"><scope>AVX3::DanfossElectricMachineInterface</scope><name>_location</name></member>
+      <member refid="classAVX3_1_1DanfossElectricMachineInterface_1a99051276ea6307f1b3c0b3530faf2267" prot="private" virt="non-virtual"><scope>AVX3::DanfossElectricMachineInterface</scope><name>_MillisecondsPerLiveCounterIncrement</name></member>
+      <member refid="classAVX3_1_1DanfossElectricMachineInterface_1a54be5f6538156824efa94bdfeb2fa630" prot="private" virt="non-virtual"><scope>AVX3::DanfossElectricMachineInterface</scope><name>_powerFeedback</name></member>
+      <member refid="classAVX3_1_1DanfossElectricMachineInterface_1a66dc8a776f9235789f492ecb1d6141a6" prot="private" virt="non-virtual"><scope>AVX3::DanfossElectricMachineInterface</scope><name>_PulseInactiveTimeMs</name></member>
+      <member refid="classAVX3_1_1DanfossElectricMachineInterface_1a9b97b69f31edc67a1ff9d36650245acd" prot="private" virt="non-virtual"><scope>AVX3::DanfossElectricMachineInterface</scope><name>_PulseTimeInTicks</name></member>
+      <member refid="classAVX3_1_1DanfossElectricMachineInterface_1a7193d6dbd3ba5e3ea7a98f1d40b54a91" prot="private" virt="non-virtual"><scope>AVX3::DanfossElectricMachineInterface</scope><name>_RCSRequestControlToggleTime</name></member>
+      <member refid="classAVX3_1_1DanfossElectricMachineInterface_1aedf1e87ba2b8407b110bb0de0ab5a293" prot="private" virt="non-virtual"><scope>AVX3::DanfossElectricMachineInterface</scope><name>_remoteControlRequest</name></member>
+      <member refid="classAVX3_1_1DanfossElectricMachineInterface_1aa41959e3bdfd6a10f36d47951526a45d" prot="private" virt="non-virtual"><scope>AVX3::DanfossElectricMachineInterface</scope><name>_rpmFeedback</name></member>
+      <member refid="classAVX3_1_1DanfossElectricMachineInterface_1a1e044b5cb014c0f50ca8fb12912464f0" prot="private" virt="non-virtual"><scope>AVX3::DanfossElectricMachineInterface</scope><name>_tickCounter</name></member>
+      <member refid="classAVX3_1_1DanfossElectricMachineInterface_1a4e5577f322bc79c0600c4fdf24ac26b5" prot="private" virt="non-virtual"><scope>AVX3::DanfossElectricMachineInterface</scope><name>_TicksPerLiveCounterIncrement</name></member>
+      <member refid="classAVX3_1_1DanfossElectricMachineInterface_1a47f066b7a4c5e0f632d2b1ad2af03ae1" prot="private" virt="non-virtual"><scope>AVX3::DanfossElectricMachineInterface</scope><name>_torqueFeedback</name></member>
+      <member refid="classAVX3_1_1DanfossElectricMachineInterface_1a9e8fe5ea2b91d2171a7f9219d2fe427e" prot="public" virt="non-virtual"><scope>AVX3::DanfossElectricMachineInterface</scope><name>DanfossElectricMachineInterface</name></member>
+      <member refid="classAVX3_1_1ElectricMachineInterface_1a4ad216a43d4a8aaf78339a70bad25a24" prot="public" virt="non-virtual"><scope>AVX3::DanfossElectricMachineInterface</scope><name>ElectricMachineInterface</name></member>
+      <member refid="classAVX3_1_1ElectricMachineInterface_1a6e2afec4d49376f8ca1e568415d96b0e" prot="public" virt="non-virtual"><scope>AVX3::DanfossElectricMachineInterface</scope><name>ExpectedTickRate</name></member>
+      <member refid="classAVX3_1_1ElectricMachineInterface_1a0eaf98acedc279197e29f81dcb66047c" prot="public" virt="non-virtual"><scope>AVX3::DanfossElectricMachineInterface</scope><name>Location</name></member>
+      <member refid="classAVX3_1_1DanfossElectricMachineInterface_1ab33e22ddc27de2a22629c0dbcad11b73" prot="public" virt="virtual"><scope>AVX3::DanfossElectricMachineInterface</scope><name>PopulateElectricMachineFeedback</name></member>
+      <member refid="classAVX3_1_1DanfossElectricMachineInterface_1a645f13e311a59c41e09362c673ef904d" prot="public" virt="virtual"><scope>AVX3::DanfossElectricMachineInterface</scope><name>PropulsionPowerLimitIsActive</name></member>
+      <member refid="classAVX3_1_1DanfossElectricMachineInterface_1ab2f7cfd28036fe1912f4caf479363c85" prot="private" virt="non-virtual"><scope>AVX3::DanfossElectricMachineInterface</scope><name>PulseTimeTickCountU8</name></member>
+      <member refid="classAVX3_1_1DanfossElectricMachineInterface_1a5058e1cd82345403fccb9f8a7a4b535e" prot="public" virt="virtual"><scope>AVX3::DanfossElectricMachineInterface</scope><name>SetElectricMachineOutput</name></member>
+      <member refid="classAVX3_1_1DanfossElectricMachineInterface_1a9f30ed2daa2c57b14562a658ec906549" prot="private" virt="non-virtual"><scope>AVX3::DanfossElectricMachineInterface</scope><name>SetRCSStart</name></member>
+      <member refid="classAVX3_1_1DanfossElectricMachineInterface_1aaabd039c1af466259c6c5e938475d5f4" prot="private" virt="non-virtual"><scope>AVX3::DanfossElectricMachineInterface</scope><name>ShouldForceReferencesZero</name></member>
+      <member refid="classAVX3_1_1DanfossElectricMachineInterface_1a447dc4931494e6a33ae1c70c894bab4a" prot="public" virt="virtual"><scope>AVX3::DanfossElectricMachineInterface</scope><name>Tick</name></member>
+      <member refid="classAVX3_1_1DanfossElectricMachineInterface_1a7ade52f026e5f656983c805e0566ee17" prot="private" virt="non-virtual"><scope>AVX3::DanfossElectricMachineInterface</scope><name>UpdateRemoteControlRequest</name></member>
+      <member refid="classAVX3_1_1DanfossElectricMachineInterface_1a3bae896540e6b4465a0594d53803677f" prot="public" virt="non-virtual"><scope>AVX3::DanfossElectricMachineInterface</scope><name>~DanfossElectricMachineInterface</name></member>
+      <member refid="classAVX3_1_1ElectricMachineInterface_1a6510cdf1fc71d636de0d46ea22525496" prot="public" virt="virtual"><scope>AVX3::DanfossElectricMachineInterface</scope><name>~ElectricMachineInterface</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

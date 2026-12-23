@@ -1,0 +1,119 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1TargetedControlSetProcessor" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::TargetedControlSetProcessor</compoundname>
+    <includes refid="TargetedControlSetProcessor_8h" local="no">TargetedControlSetProcessor.h</includes>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1TargetedControlSetProcessor_1ad62346f8083ee207f4b97db4ccb14dfc" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>float</type>
+        <definition>float AVX3::TargetedControlSetProcessor::_IdleRPMInPercentage</definition>
+        <argsstring></argsstring>
+        <name>_IdleRPMInPercentage</name>
+        <qualifiedname>AVX3::TargetedControlSetProcessor::_IdleRPMInPercentage</qualifiedname>
+        <initializer>= 25.0f</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/TargetedControlSetProcessor.h" line="38" column="32" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/TargetedControlSetProcessor.h" bodystart="38" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1TargetedControlSetProcessor_1a54d06ca4e2e121c242551d84262f81d6" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::TargetedControlSetProcessor::_ZeroSpeed</definition>
+        <argsstring></argsstring>
+        <name>_ZeroSpeed</name>
+        <qualifiedname>AVX3::TargetedControlSetProcessor::_ZeroSpeed</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::PercentageBipolar&gt;( 0 )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/TargetedControlSetProcessor.h" line="42" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/TargetedControlSetProcessor.h" bodystart="42" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classAVX3_1_1TargetedControlSetProcessor_1a417d5839cd0fc8596f503207c222564b" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::TargetedControlSetProcessor::UpdateDemandMessage</definition>
+        <argsstring>(HamJet::Protocols::AVX3Protocol::RemotePropulsionDemand &amp;message, const HamJet::Models::SystemModels::AVX3::PropulsionLine &amp;propulsionLine, const ControlSetProcessorData::TargetedControlSet &amp;controlSetData)</argsstring>
+        <name>UpdateDemandMessage</name>
+        <qualifiedname>AVX3::TargetedControlSetProcessor::UpdateDemandMessage</qualifiedname>
+        <param>
+          <type><ref refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1RemotePropulsionDemand" kindref="compound">HamJet::Protocols::AVX3Protocol::RemotePropulsionDemand</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1PropulsionLine" kindref="compound">HamJet::Models::SystemModels::AVX3::PropulsionLine</ref> &amp;</type>
+          <declname>propulsionLine</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structAVX3_1_1ControlSetProcessorData_1_1TargetedControlSet" kindref="compound">ControlSetProcessorData::TargetedControlSet</ref> &amp;</type>
+          <declname>controlSetData</declname>
+        </param>
+        <briefdescription>
+<para>Update a RemotePropulsionDemand message for a given Target from a Targeted Control Set. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Will return false and not update the message if bad arguments are given. Does not handle Ramping or Gearboxes at all, it only populates RequestingRemote, Steering, Reverse and Throttle.</para>
+<para><simplesect kind="return"><para>whether the message was updated successfully. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/TargetedControlSetProcessor.h" line="27" column="21"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classAVX3_1_1TargetedControlSetProcessor_1a51a5fd35aeb8c1e5b0212d3ac872686a" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::PercentageUnipolar</type>
+        <definition>static HamJet::Types::HJTypes::PercentageUnipolar AVX3::TargetedControlSetProcessor::MinimumThrottle</definition>
+        <argsstring>()</argsstring>
+        <name>MinimumThrottle</name>
+        <qualifiedname>AVX3::TargetedControlSetProcessor::MinimumThrottle</qualifiedname>
+        <briefdescription>
+<para>Get the current Minimum Throttle according to the Idle Adjustment. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/TargetedControlSetProcessor.h" line="33" column="59"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1TargetedControlSetProcessor_1aab917bb77ad90df27da3472d3d868d9b" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::PercentageUnipolar</type>
+        <definition>static HamJet::Types::HJTypes::PercentageUnipolar AVX3::TargetedControlSetProcessor::AdjustThrottleDemand</definition>
+        <argsstring>(HamJet::Types::HJTypes::PercentageUnipolar demand)</argsstring>
+        <name>AdjustThrottleDemand</name>
+        <qualifiedname>AVX3::TargetedControlSetProcessor::AdjustThrottleDemand</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::PercentageUnipolar</type>
+          <declname>demand</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/TargetedControlSetProcessor.h" line="34" column="59"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/TargetedControlSetProcessor.h" line="18" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/TargetedControlSetProcessor.h" bodystart="19" bodyend="44"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1TargetedControlSetProcessor_1ad62346f8083ee207f4b97db4ccb14dfc" prot="private" virt="non-virtual"><scope>AVX3::TargetedControlSetProcessor</scope><name>_IdleRPMInPercentage</name></member>
+      <member refid="classAVX3_1_1TargetedControlSetProcessor_1a54d06ca4e2e121c242551d84262f81d6" prot="private" virt="non-virtual"><scope>AVX3::TargetedControlSetProcessor</scope><name>_ZeroSpeed</name></member>
+      <member refid="classAVX3_1_1TargetedControlSetProcessor_1aab917bb77ad90df27da3472d3d868d9b" prot="private" virt="non-virtual"><scope>AVX3::TargetedControlSetProcessor</scope><name>AdjustThrottleDemand</name></member>
+      <member refid="classAVX3_1_1TargetedControlSetProcessor_1a51a5fd35aeb8c1e5b0212d3ac872686a" prot="private" virt="non-virtual"><scope>AVX3::TargetedControlSetProcessor</scope><name>MinimumThrottle</name></member>
+      <member refid="classAVX3_1_1TargetedControlSetProcessor_1a417d5839cd0fc8596f503207c222564b" prot="public" virt="non-virtual"><scope>AVX3::TargetedControlSetProcessor</scope><name>UpdateDemandMessage</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,342 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1PWMIndicator" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::PWMIndicator</compoundname>
+    <basecompoundref refid="classAVX3_1_1AdjustableIndicator" prot="public" virt="non-virtual">AVX3::AdjustableIndicator</basecompoundref>
+    <derivedcompoundref refid="classAVX3_1_1TrackbarIndicator" prot="public" virt="non-virtual">AVX3::TrackbarIndicator</derivedcompoundref>
+    <includes refid="PWMIndicator_8h" local="no">PWMIndicator.h</includes>
+    <innerclass refid="structAVX3_1_1PWMIndicator_1_1PWM" prot="protected">AVX3::PWMIndicator::PWM</innerclass>
+    <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1PWMIndicator_1ac3a57b459f0d0cdd14b782bee3b4d3b2" prot="protected" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Collections_1_1List" kindref="compound">HamJet::RTE::Collections::List</ref>&lt; <ref refid="structAVX3_1_1PWMIndicator_1_1PWM" kindref="compound">PWM</ref> &gt;</type>
+        <definition>HamJet::RTE::Collections::List&lt;PWM&gt; AVX3::PWMIndicator::_pwms</definition>
+        <argsstring></argsstring>
+        <name>_pwms</name>
+        <qualifiedname>AVX3::PWMIndicator::_pwms</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PWMIndicator.h" line="79" column="40" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PWMIndicator.h" bodystart="79" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classAVX3_1_1PWMIndicator_1a1751f6912b8f708c2d4f95e4c5f80d90" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::PWMIndicator::PWMIndicator</definition>
+        <argsstring>()</argsstring>
+        <name>PWMIndicator</name>
+        <qualifiedname>AVX3::PWMIndicator::PWMIndicator</qualifiedname>
+        <briefdescription>
+<para>Create a dummy <ref refid="classAVX3_1_1PWMIndicator" kindref="compound">PWMIndicator</ref> - only good for a placeholder... </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PWMIndicator.h" line="21" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1PWMIndicator_1a8600fe3c3888f5cd92378d4186a73dbc" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::PWMIndicator::PWMIndicator</definition>
+        <argsstring>(HamJet::Drivers::HWMap::PWMChannel pwm, bool alwaysEnabled=false)</argsstring>
+        <name>PWMIndicator</name>
+        <qualifiedname>AVX3::PWMIndicator::PWMIndicator</qualifiedname>
+        <param>
+          <type>HamJet::Drivers::HWMap::PWMChannel</type>
+          <declname>pwm</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>alwaysEnabled</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+<para>Create a <ref refid="classAVX3_1_1PWMIndicator" kindref="compound">PWMIndicator</ref> to wrap a single <ref refid="structAVX3_1_1PWMIndicator_1_1PWM" kindref="compound">PWM</ref> channel, with output varying between 0 and UINT16_MAX. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PWMIndicator.h" line="25" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1PWMIndicator_1a120f7c149bb84d359754cd686667e909" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::PWMIndicator::PWMIndicator</definition>
+        <argsstring>(HamJet::Drivers::HWMap::PWMChannel pwm, uint16_t calibratedLevelMax, uint16_t calibratedLevelMin, bool alwaysEnabled=false)</argsstring>
+        <name>PWMIndicator</name>
+        <qualifiedname>AVX3::PWMIndicator::PWMIndicator</qualifiedname>
+        <param>
+          <type>HamJet::Drivers::HWMap::PWMChannel</type>
+          <declname>pwm</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>calibratedLevelMax</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>calibratedLevelMin</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>alwaysEnabled</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+<para>Create a <ref refid="classAVX3_1_1PWMIndicator" kindref="compound">PWMIndicator</ref> to wrap a single <ref refid="structAVX3_1_1PWMIndicator_1_1PWM" kindref="compound">PWM</ref> channel, with calibrated output. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PWMIndicator.h" line="29" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1PWMIndicator_1abd4cc1cbb4a15890cd7e297ad041656a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::PWMIndicator::PWMIndicator</definition>
+        <argsstring>(const HamJet::Drivers::HWMap::PWMChannel *pwms, uint8_t npwms, uint16_t calibratedLevelMax, uint16_t calibratedLevelMin, bool alwaysEnabled=false)</argsstring>
+        <name>PWMIndicator</name>
+        <qualifiedname>AVX3::PWMIndicator::PWMIndicator</qualifiedname>
+        <param>
+          <type>const HamJet::Drivers::HWMap::PWMChannel *</type>
+          <declname>pwms</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>npwms</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>calibratedLevelMax</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>calibratedLevelMin</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>alwaysEnabled</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+<para>Create a <ref refid="classAVX3_1_1PWMIndicator" kindref="compound">PWMIndicator</ref> to wrap a list of <ref refid="structAVX3_1_1PWMIndicator_1_1PWM" kindref="compound">PWM</ref> channels with calibrated output. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PWMIndicator.h" line="34" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1PWMIndicator_1ab3d645679f651d3c055c3c4438f64587" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::PWMIndicator::PWMIndicator</definition>
+        <argsstring>(const HamJet::Drivers::HWMap::PWMChannel *pwms, uint8_t npwms, uint16_t *pcalibratedLevelsMax, uint16_t *pcalibratedLevelsMin, bool alwaysEnabled=false)</argsstring>
+        <name>PWMIndicator</name>
+        <qualifiedname>AVX3::PWMIndicator::PWMIndicator</qualifiedname>
+        <param>
+          <type>const HamJet::Drivers::HWMap::PWMChannel *</type>
+          <declname>pwms</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>npwms</declname>
+        </param>
+        <param>
+          <type>uint16_t *</type>
+          <declname>pcalibratedLevelsMax</declname>
+        </param>
+        <param>
+          <type>uint16_t *</type>
+          <declname>pcalibratedLevelsMin</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>alwaysEnabled</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+<para>Create a <ref refid="classAVX3_1_1PWMIndicator" kindref="compound">PWMIndicator</ref> to wrap a list of n PWN channels with n parallel levels. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PWMIndicator.h" line="39" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1PWMIndicator_1aeace922f5986e37b6bc8347aac3d27ae" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void AVX3::PWMIndicator::Init</definition>
+        <argsstring>() override</argsstring>
+        <name>Init</name>
+        <qualifiedname>AVX3::PWMIndicator::Init</qualifiedname>
+        <reimplements refid="classAVX3_1_1AdjustableIndicator_1ac845f4927d39bff5476fa33320ca0b2d">Init</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classAVX3_1_1AdjustableIndicator_1ac845f4927d39bff5476fa33320ca0b2d" kindref="member">AdjustableIndicator::Init</ref></para>
+</simplesect>
+In the case of a <ref refid="classAVX3_1_1PWMIndicator" kindref="compound">PWMIndicator</ref> this sets the level to default. This way classes that only use the <ref refid="classAVX3_1_1Indicator" kindref="compound">Indicator</ref> interface can still use PWMIndicators as binary on/off indicators. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PWMIndicator.h" line="47" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1PWMIndicator_1ac014cd541fce3b369b73f80cbc3b2df7" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void AVX3::PWMIndicator::SetState</definition>
+        <argsstring>(bool active) override</argsstring>
+        <name>SetState</name>
+        <qualifiedname>AVX3::PWMIndicator::SetState</qualifiedname>
+        <reimplements refid="classAVX3_1_1Indicator_1a81a589a46b07b4a6c4be122859d08ee1">SetState</reimplements>
+        <reimplementedby refid="classAVX3_1_1TrackbarIndicator_1a916960cc679e32b5159bfef5e38c0a97">SetState</reimplementedby>
+        <param>
+          <type>bool</type>
+          <declname>active</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classAVX3_1_1Indicator_1a81a589a46b07b4a6c4be122859d08ee1" kindref="member">Indicator::SetState</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PWMIndicator.h" line="51" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1PWMIndicator_1a3f5196ec2408e5994b131d03e1760579" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void AVX3::PWMIndicator::SetLevel</definition>
+        <argsstring>(uint16_t level, bool calibrated, bool ramped) override</argsstring>
+        <name>SetLevel</name>
+        <qualifiedname>AVX3::PWMIndicator::SetLevel</qualifiedname>
+        <reimplements refid="classAVX3_1_1AdjustableIndicator_1a6f87451310beadc2e5dfda3a565d3e43">SetLevel</reimplements>
+        <param>
+          <type>uint16_t</type>
+          <declname>level</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>calibrated</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>ramped</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classAVX3_1_1AdjustableIndicator_1a6f87451310beadc2e5dfda3a565d3e43" kindref="member">AdjustableIndicator::SetLevel</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PWMIndicator.h" line="55" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1PWMIndicator_1a4a5780098d6f02be7547ccb6e257b0f2" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void AVX3::PWMIndicator::TickRamp</definition>
+        <argsstring>() override</argsstring>
+        <name>TickRamp</name>
+        <qualifiedname>AVX3::PWMIndicator::TickRamp</qualifiedname>
+        <reimplements refid="classAVX3_1_1AdjustableIndicator_1a7676775b23149fad8f24b33faa4309c9">TickRamp</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classAVX3_1_1AdjustableIndicator_1a7676775b23149fad8f24b33faa4309c9" kindref="member">AdjustableIndicator::TickRamp</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PWMIndicator.h" line="59" column="14"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>AVX3::AdjustableIndicator</label>
+        <link refid="classAVX3_1_1AdjustableIndicator"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>AVX3::Indicator</label>
+        <link refid="classAVX3_1_1Indicator"/>
+      </node>
+      <node id="1">
+        <label>AVX3::PWMIndicator</label>
+        <link refid="classAVX3_1_1PWMIndicator"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>AVX3::TrackbarIndicator</label>
+        <link refid="classAVX3_1_1TrackbarIndicator"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>AVX3::AdjustableIndicator</label>
+        <link refid="classAVX3_1_1AdjustableIndicator"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>AVX3::Indicator</label>
+        <link refid="classAVX3_1_1Indicator"/>
+      </node>
+      <node id="1">
+        <label>AVX3::PWMIndicator</label>
+        <link refid="classAVX3_1_1PWMIndicator"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>_pwms</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>HamJet::RTE::Collections::BaseList</label>
+        <link refid="classHamJet_1_1RTE_1_1Collections_1_1BaseList"/>
+      </node>
+      <node id="4">
+        <label>HamJet::RTE::Collections::List&lt; AVX3::PWMIndicator::PWM &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Collections_1_1List"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PWMIndicator.h" line="16" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PWMIndicator.h" bodystart="17" bodyend="81"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1Indicator_1a743d57a1962c9956aa7468888837f135" prot="protected" virt="non-virtual"><scope>AVX3::PWMIndicator</scope><name>_alwaysEnabled</name></member>
+      <member refid="classAVX3_1_1Indicator_1a69f830ab28636ca605abd80884bc72fc" prot="protected" virt="non-virtual"><scope>AVX3::PWMIndicator</scope><name>_indicationIsEnabled</name></member>
+      <member refid="classAVX3_1_1Indicator_1ae64b20b1732ff2ef57efbeece3ff67f8" prot="protected" virt="non-virtual"><scope>AVX3::PWMIndicator</scope><name>_isLocked</name></member>
+      <member refid="classAVX3_1_1PWMIndicator_1ac3a57b459f0d0cdd14b782bee3b4d3b2" prot="protected" virt="non-virtual"><scope>AVX3::PWMIndicator</scope><name>_pwms</name></member>
+      <member refid="classAVX3_1_1AdjustableIndicator_1a8971262d3826405dda55a552500a1a15" prot="public" virt="non-virtual"><scope>AVX3::PWMIndicator</scope><name>AdjustableIndicator</name></member>
+      <member refid="classAVX3_1_1AdjustableIndicator_1a1437b4b091e9d63884c964040da1555f" prot="protected" virt="non-virtual"><scope>AVX3::PWMIndicator</scope><name>CalibrateLevel</name></member>
+      <member refid="classAVX3_1_1Indicator_1a2322790be70a86ad9f6c95c673313b02" prot="public" virt="non-virtual"><scope>AVX3::PWMIndicator</scope><name>EnableIndication</name></member>
+      <member refid="classAVX3_1_1Indicator_1a411eb23a8adc54d8d25bea0e01379cce" prot="public" virt="non-virtual"><scope>AVX3::PWMIndicator</scope><name>HandleOperatingConditionChanged</name></member>
+      <member refid="classAVX3_1_1Indicator_1a7e4f6ff07199a5ba64ba2a4b4d153a64" prot="public" virt="non-virtual"><scope>AVX3::PWMIndicator</scope><name>IndicationIsEnabled</name></member>
+      <member refid="classAVX3_1_1Indicator_1a95d2750908745da57f3c4630f9ba019d" prot="public" virt="non-virtual"><scope>AVX3::PWMIndicator</scope><name>Indicator</name></member>
+      <member refid="classAVX3_1_1PWMIndicator_1aeace922f5986e37b6bc8347aac3d27ae" prot="public" virt="virtual"><scope>AVX3::PWMIndicator</scope><name>Init</name></member>
+      <member refid="classAVX3_1_1PWMIndicator_1a1751f6912b8f708c2d4f95e4c5f80d90" prot="public" virt="non-virtual"><scope>AVX3::PWMIndicator</scope><name>PWMIndicator</name></member>
+      <member refid="classAVX3_1_1PWMIndicator_1a8600fe3c3888f5cd92378d4186a73dbc" prot="public" virt="non-virtual"><scope>AVX3::PWMIndicator</scope><name>PWMIndicator</name></member>
+      <member refid="classAVX3_1_1PWMIndicator_1a120f7c149bb84d359754cd686667e909" prot="public" virt="non-virtual"><scope>AVX3::PWMIndicator</scope><name>PWMIndicator</name></member>
+      <member refid="classAVX3_1_1PWMIndicator_1abd4cc1cbb4a15890cd7e297ad041656a" prot="public" virt="non-virtual"><scope>AVX3::PWMIndicator</scope><name>PWMIndicator</name></member>
+      <member refid="classAVX3_1_1PWMIndicator_1ab3d645679f651d3c055c3c4438f64587" prot="public" virt="non-virtual"><scope>AVX3::PWMIndicator</scope><name>PWMIndicator</name></member>
+      <member refid="classAVX3_1_1Indicator_1a86d7f70e9103cc04f7446fc293c8a68c" prot="public" virt="non-virtual"><scope>AVX3::PWMIndicator</scope><name>Set</name></member>
+      <member refid="classAVX3_1_1PWMIndicator_1a3f5196ec2408e5994b131d03e1760579" prot="public" virt="virtual"><scope>AVX3::PWMIndicator</scope><name>SetLevel</name></member>
+      <member refid="classAVX3_1_1PWMIndicator_1ac014cd541fce3b369b73f80cbc3b2df7" prot="public" virt="virtual"><scope>AVX3::PWMIndicator</scope><name>SetState</name></member>
+      <member refid="classAVX3_1_1PWMIndicator_1a4a5780098d6f02be7547ccb6e257b0f2" prot="public" virt="virtual"><scope>AVX3::PWMIndicator</scope><name>TickRamp</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

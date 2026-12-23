@@ -1,0 +1,56 @@
+## Template for the NodeRecordSizes json file.
+## This emits a json file containing a nested array structure that describes the size of
+## each field in the NodeRecord.
+## For anything with a `count`, we assume the maximum value and multiply the size of all child fields by that count.
+## All optional elements are assumed to be fitted.
+## The format has been designed to be compatible with d3.js's `heirachy` tools: https://d3js.org/d3-hierarchy
+## See https://observablehq.com/d/69fce1fa3e615d7c for example usage
+##
+<%
+    import sys
+
+    doc = params['doc']
+    nodename = doc.noderecord.name
+    standardTypes = doc.types
+
+    optionMetadataBitCount = 1;
+%>
+{ "name": "NodeRecord",
+  "children": [
+% for section in doc.noderecord.sections:
+    ${InsertSection(section, 1)}${"," if not loop.last else ""}
+% endfor
+  ] }
+<%def name="InsertData(data, count)">
+    { "name": "${data.name}", "children": [
+% if data.count != None:
+<%    count = count * data.count %>
+        { "name": "Count", "value": ${data.countWidth/8} }${"," if len(data.fields) else ""}
+% elif data.option != "":
+        { "name": "Option", "value": ${optionMetadataBitCount/8} }${"," if len(data.fields) else ""}
+% endif
+        % for field in data.fields:
+            { "name": "${field.codename}", "value": ${field.width * count / 8} }${"," if not loop.last else ""}
+        % endfor
+        ] }
+</%def>
+<%def name="InsertSectionData(section, count, sectionsFollowing)">
+    % for data in section.datas:
+        ${InsertData(data, count)}${"," if not loop.last or sectionsFollowing else ""}
+    % endfor
+</%def>
+<%def name="InsertSection(section, count)" >
+{ "name": "${section.name}", "children": [
+% if section.count != None:
+<%    count = count * section.count %>
+        { "name": "Count", "value": ${section.countWidth/8} }${"," if len(section.sections) or len(section.datas) else ""}
+% elif section.option != "":
+        { "name": "Option", "value": ${optionMetadataBitCount/8} }${"," if len(section.sections) or len(section.datas) else ""}
+% endif
+        ${InsertSectionData(section, count, len(section.sections) > 0)}
+% for subsection in section.sections:
+        ${InsertSection(subsection, count)}${"," if not loop.last else ""}
+% endfor
+    ] }
+</%def>
+## Top Level Functions End Here

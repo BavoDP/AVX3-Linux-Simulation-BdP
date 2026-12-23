@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1RTE_1_1Collections_1_1BufferPool" kind="class" language="C++" prot="public">
+    <compoundname>HamJet::RTE::Collections::BufferPool</compoundname>
+    <basecompoundref refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT" prot="public" virt="non-virtual">HamJet::RTE::Collections::BaseBufferPoolT&lt; BufferT &gt;</basecompoundref>
+    <includes refid="BufferPool_8h" local="no">BufferPool.h</includes>
+    <templateparamlist>
+      <param>
+        <type>class BufferT</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1BufferPool_1aa9addd48505aa14c7189941ba05265ba" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::RTE::Collections::BufferPool&lt; BufferT &gt;::BufferPool</definition>
+        <argsstring>(uint32_t capacity)</argsstring>
+        <name>BufferPool</name>
+        <qualifiedname>HamJet::RTE::Collections::BufferPool::BufferPool</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>capacity</declname>
+        </param>
+        <briefdescription>
+<para>Create a new <ref refid="structHamJet_1_1RTE_1_1Collections_1_1Buffer" kindref="compound">Buffer</ref> Pool that can hold &apos;capacity&apos; items, with item storage allocated by the base class from the Heap. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/BufferPool.h" line="226" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/BufferPool.h" bodystart="226" bodyend="228"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A Pool of Buffers where instances can have varying capacities. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>BufferT is the type of the Buffers in the Pool. The capacity is set at creation time. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>HamJet::RTE::Collections::BaseBufferPoolT&lt; BufferT &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT"/>
+      </node>
+      <node id="1">
+        <label>HamJet::RTE::Collections::BufferPool&lt; BufferT &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Collections_1_1BufferPool"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>HamJet::RTE::Collections::BaseBufferPoolT&lt; BufferT &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>_reclaimer</edgelabel>
+        </childnode>
+      </node>
+      <node id="1">
+        <label>HamJet::RTE::Collections::BufferPool&lt; BufferT &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Collections_1_1BufferPool"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>HamJet::RTE::Patterns::Functor&lt; HamJet::RTE::Collections::BaseBufferPoolT, void, HamJet::RTE::Collections::Buffer &amp; &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Patterns_1_1Functor"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>HamJet::RTE::Patterns::IFunctor&lt; void, A ... &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Patterns_1_1IFunctor"/>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/BufferPool.h" line="221" column="1" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/BufferPool.h" bodystart="222" bodyend="229"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT_1a4d14531f56e29400d383666955892aeb" prot="protected" virt="non-virtual"><scope>HamJet::RTE::Collections::BufferPool</scope><name>_maxClaimedCount</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT_1a902aebd2c5850ced7f06ecb6c3963a06" prot="protected" virt="non-virtual"><scope>HamJet::RTE::Collections::BufferPool</scope><name>_reclaimer</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT_1adc7461119208aa2fbcd63780ae12d0d6" prot="protected" virt="non-virtual"><scope>HamJet::RTE::Collections::BufferPool</scope><name>_rejectedClaimCount</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT_1a3004bc0dc9855ecf43c5fac5c6050139" prot="protected" virt="non-virtual"><scope>HamJet::RTE::Collections::BufferPool</scope><name>BaseBufferPoolT</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT_1a42203d1c0c6dcb25ba5795d572400aa0" prot="protected" virt="non-virtual"><scope>HamJet::RTE::Collections::BufferPool</scope><name>BaseBufferPoolT</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT_1a4e2f5f7e717442cdb3230b84ecfb63a8" prot="protected" virt="non-virtual"><scope>HamJet::RTE::Collections::BufferPool</scope><name>BaseBufferPoolT</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT_1a441d544de730e5b0339239aa6d5b538c" prot="protected" virt="non-virtual"><scope>HamJet::RTE::Collections::BufferPool</scope><name>BaseBufferPoolT</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BufferPool_1aa9addd48505aa14c7189941ba05265ba" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::BufferPool</scope><name>BufferPool</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT_1a77dc9c9d56b19ed7e066f0024138e093" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::BufferPool</scope><name>Capacity</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT_1add26f0ab990b73036c5e2a958ca43d75" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::BufferPool</scope><name>Claim</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT_1a5e613638b98704908bfecee61d30cca6" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::BufferPool</scope><name>ClaimedCount</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT_1afb8efeb02987adc35e4eec9233a0e6ce" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::BufferPool</scope><name>Count</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT_1a2140b3bddc42701f065946060dbb8387" prot="public" virt="virtual"><scope>HamJet::RTE::Collections::BufferPool</scope><name>DisplayMetrics</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT_1abd0cee8a40759a7aa548923f9166527d" prot="protected" virt="non-virtual"><scope>HamJet::RTE::Collections::BufferPool</scope><name>InitialiseFreeBuffers</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT_1a92e386cd4225f0523eaa5ac7affd92b0" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::BufferPool</scope><name>MaxClaimedCount</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT_1a997add00f80b815f925fb0cff58775f4" prot="protected" virt="non-virtual"><scope>HamJet::RTE::Collections::BufferPool</scope><name>Reclaim</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT_1a664bf7ff2c2e88f41f16f063c8f58d62" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::BufferPool</scope><name>RejectedClaimCount</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT_1aafe795a7aaa619740d7bad82eacb6432" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::BufferPool</scope><name>ResetMaxClaimedCount</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT_1af67ea89e5016868dc26442e9ee375c62" prot="protected" virt="non-virtual"><scope>HamJet::RTE::Collections::BufferPool</scope><name>UpdateMaximum</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

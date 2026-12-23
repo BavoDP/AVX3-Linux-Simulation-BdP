@@ -1,0 +1,182 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1GPSStatusReporter" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::GPSStatusReporter</compoundname>
+    <includes refid="GPSStatusReporter_8h" local="no">GPSStatusReporter.h</includes>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1GPSStatusReporter_1a2d33819964c6709e8dbbb9b94e08ad67" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+        <definition>HamJet::Comms::Network::NetworkPortReference AVX3::GPSStatusReporter::_networkReference</definition>
+        <argsstring></argsstring>
+        <name>_networkReference</name>
+        <qualifiedname>AVX3::GPSStatusReporter::_networkReference</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/GPSStatusReporter.h" line="44" column="57" bodyfile="Source/GPSStatusReporter.h" bodystart="44" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1GPSStatusReporter_1ac13941206a73b252535a384d65794241" prot="private" static="yes" mutable="no">
+        <type><ref refid="classAVX3_1_1RateLimitedSender" kindref="compound">RateLimitedSender</ref></type>
+        <definition>RateLimitedSender AVX3::GPSStatusReporter::_statusSender</definition>
+        <argsstring></argsstring>
+        <name>_statusSender</name>
+        <qualifiedname>AVX3::GPSStatusReporter::_statusSender</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/GPSStatusReporter.h" line="46" column="30" bodyfile="Source/GPSStatusReporter.h" bodystart="46" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1GPSStatusReporter_1affc2ec03acfa123c8d4987e80ebece6b" prot="private" static="yes" mutable="no">
+        <type><ref refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1GPSStatus" kindref="compound">HamJet::Protocols::AVX3Protocol::GPSStatus</ref></type>
+        <definition>HamJet::Protocols::AVX3Protocol::GPSStatus AVX3::GPSStatusReporter::_gpsStatusMessage</definition>
+        <argsstring></argsstring>
+        <name>_gpsStatusMessage</name>
+        <qualifiedname>AVX3::GPSStatusReporter::_gpsStatusMessage</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/GPSStatusReporter.h" line="48" column="55" bodyfile="Source/GPSStatusReporter.h" bodystart="48" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classAVX3_1_1GPSStatusReporter_1af7ad93c878c71b1d356538a6ff8567d2" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::GPSStatusReporter::HandleAllInternalNetworksEstablished</definition>
+        <argsstring>(HamJet::Comms::Network::NetworkPortReference networkReference)</argsstring>
+        <name>HandleAllInternalNetworksEstablished</name>
+        <qualifiedname>AVX3::GPSStatusReporter::HandleAllInternalNetworksEstablished</qualifiedname>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+          <declname>networkReference</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(AllInternalNetworksEstablished, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/GPSStatusReporter.h" line="19" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GPSStatusReporter_1ac83208e09d1348b81539c4b6e6e6bb56" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::GPSStatusReporter::SendNextStatusMessage</definition>
+        <argsstring>()</argsstring>
+        <name>SendNextStatusMessage</name>
+        <qualifiedname>AVX3::GPSStatusReporter::SendNextStatusMessage</qualifiedname>
+        <briefdescription>
+<para>Send an GPSStatus message at the SlowUpdateRate. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 100)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/GPSStatusReporter.h" line="25" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GPSStatusReporter_1a65e3943a8a687762aecae1c97baf235e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::GPSStatusReporter::HandleLocalGPSStatusUpdated</definition>
+        <argsstring>(HamJet::Types::HJTypes::PositionFixStatus positionFixStatus, HamJet::Types::HJTypes::CountShorter satellites, HamJet::Types::HJTypes::PercentageLowShort hdop, HamJet::Types::HJTypes::TimeIntervalUltraHigh fixStatusTime, HamJet::Types::HJTypes::HeadingMode headingMode)</argsstring>
+        <name>HandleLocalGPSStatusUpdated</name>
+        <qualifiedname>AVX3::GPSStatusReporter::HandleLocalGPSStatusUpdated</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::PositionFixStatus</type>
+          <declname>positionFixStatus</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::CountShorter</type>
+          <declname>satellites</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::PercentageLowShort</type>
+          <declname>hdop</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::TimeIntervalUltraHigh</type>
+          <declname>fixStatusTime</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::HeadingMode</type>
+          <declname>headingMode</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(LocalGPSStatusUpdated, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/GPSStatusReporter.h" line="29" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classAVX3_1_1GPSStatusReporter_1a1db2f03ff0036f3ea822bdb84d5cc582" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::GPSStatusReporter::GPSStatusReporter</definition>
+        <argsstring>()</argsstring>
+        <name>GPSStatusReporter</name>
+        <qualifiedname>AVX3::GPSStatusReporter::GPSStatusReporter</qualifiedname>
+        <briefdescription>
+<para>Private constructor as this is a static class. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/GPSStatusReporter.h" line="38" column="5"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classAVX3_1_1GPSStatusReporter_1ac922113c2e4a14910809e22c720ad8fc" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::GPSStatusReporter::SendStatus</definition>
+        <argsstring>(bool changed)</argsstring>
+        <name>SendStatus</name>
+        <qualifiedname>AVX3::GPSStatusReporter::SendStatus</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>changed</declname>
+        </param>
+        <briefdescription>
+<para>Send the status message. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/GPSStatusReporter.h" line="42" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Source/GPSStatusReporter.h" line="14" column="1" bodyfile="Source/GPSStatusReporter.h" bodystart="15" bodyend="49"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1GPSStatusReporter_1affc2ec03acfa123c8d4987e80ebece6b" prot="private" virt="non-virtual"><scope>AVX3::GPSStatusReporter</scope><name>_gpsStatusMessage</name></member>
+      <member refid="classAVX3_1_1GPSStatusReporter_1a2d33819964c6709e8dbbb9b94e08ad67" prot="private" virt="non-virtual"><scope>AVX3::GPSStatusReporter</scope><name>_networkReference</name></member>
+      <member refid="classAVX3_1_1GPSStatusReporter_1ac13941206a73b252535a384d65794241" prot="private" virt="non-virtual"><scope>AVX3::GPSStatusReporter</scope><name>_statusSender</name></member>
+      <member refid="classAVX3_1_1GPSStatusReporter_1a1db2f03ff0036f3ea822bdb84d5cc582" prot="private" virt="non-virtual"><scope>AVX3::GPSStatusReporter</scope><name>GPSStatusReporter</name></member>
+      <member refid="classAVX3_1_1GPSStatusReporter_1af7ad93c878c71b1d356538a6ff8567d2" prot="public" virt="non-virtual"><scope>AVX3::GPSStatusReporter</scope><name>HandleAllInternalNetworksEstablished</name></member>
+      <member refid="classAVX3_1_1GPSStatusReporter_1a65e3943a8a687762aecae1c97baf235e" prot="public" virt="non-virtual"><scope>AVX3::GPSStatusReporter</scope><name>HandleLocalGPSStatusUpdated</name></member>
+      <member refid="classAVX3_1_1GPSStatusReporter_1ac83208e09d1348b81539c4b6e6e6bb56" prot="public" virt="non-virtual"><scope>AVX3::GPSStatusReporter</scope><name>SendNextStatusMessage</name></member>
+      <member refid="classAVX3_1_1GPSStatusReporter_1ac922113c2e4a14910809e22c720ad8fc" prot="private" virt="non-virtual"><scope>AVX3::GPSStatusReporter</scope><name>SendStatus</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

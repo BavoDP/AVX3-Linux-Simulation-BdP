@@ -1,0 +1,1615 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1XCPInputManager" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::XCPInputManager</compoundname>
+    <includes refid="XCPInputManager_8h" local="no">XCPInputManager.h</includes>
+    <innerclass refid="classAVX3_1_1XCPInputManager_1_1ControlInputTracker" prot="private">AVX3::XCPInputManager::ControlInputTracker</innerclass>
+    <sectiondef kind="private-type">
+      <memberdef kind="enum" id="classAVX3_1_1XCPInputManager_1a0b4caa0136c28d397d62ab552baed563" prot="private" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>ControlInputType</name>
+        <qualifiedname>AVX3::XCPInputManager::ControlInputType</qualifiedname>
+        <enumvalue id="classAVX3_1_1XCPInputManager_1a0b4caa0136c28d397d62ab552baed563a6adf97f83acf6453d4a6a4b1070f3754" prot="private">
+          <name>None</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1XCPInputManager_1a0b4caa0136c28d397d62ab552baed563aeb6d8ae6f20283755b339c0dc273988b" prot="private">
+          <name>Standard</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1XCPInputManager_1a0b4caa0136c28d397d62ab552baed563a1d0afc5fd2c2d894096595094fc591f3" prot="private">
+          <name>ThreeAxis</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1XCPInputManager_1a0b4caa0136c28d397d62ab552baed563a6cb56f4827c00aff037aa8f143b5affd" prot="private">
+          <name>Targeted</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1XCPInputManager_1a0b4caa0136c28d397d62ab552baed563a86c7801dd980a7a2449dad98e4d23fc2" prot="private">
+          <name>HeadingAndVelocity</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="229" column="9" bodyfile="Source/XCPInputManager.h" bodystart="230" bodyend="238"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classAVX3_1_1XCPInputManager_1a02723e680d0b4b11bc144b70b9066840" prot="private" static="no">
+        <type><ref refid="classAVX3_1_1ChangeDetectingVirtualButton" kindref="compound">ChangeDetectingVirtualButton</ref>&lt; HamJet::Types::HJTypes::GearboxState &gt;</type>
+        <definition>using AVX3::XCPInputManager::GearboxButtonInput =  ChangeDetectingVirtualButton&lt;HamJet::Types::HJTypes::GearboxState&gt;</definition>
+        <argsstring></argsstring>
+        <name>GearboxButtonInput</name>
+        <qualifiedname>AVX3::XCPInputManager::GearboxButtonInput</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="248" column="9" bodyfile="Source/XCPInputManager.h" bodystart="248" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classAVX3_1_1XCPInputManager_1ae4964ba4a3834b2b21eda7b7459cc132" prot="private" static="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Collections_1_1ReferenceVector" kindref="compound">HamJet::RTE::Collections::ReferenceVector</ref>&lt; ControlInputTracker, _TargetedTrackerCapacity &gt;</type>
+        <definition>using AVX3::XCPInputManager::TrackerVector =  HamJet::RTE::Collections::ReferenceVector&lt;ControlInputTracker, _TargetedTrackerCapacity&gt;</definition>
+        <argsstring></argsstring>
+        <name>TrackerVector</name>
+        <qualifiedname>AVX3::XCPInputManager::TrackerVector</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="394" column="9" bodyfile="Source/XCPInputManager.h" bodystart="394" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classAVX3_1_1XCPInputManager_1a3c684808dc502d7e9e0361a6484b6827" prot="private" static="no">
+        <type>HamJet::Types::HJTypes::SignalBipolar</type>
+        <definition>using AVX3::XCPInputManager::HamJetRampType =  HamJet::Types::HJTypes::SignalBipolar</definition>
+        <argsstring></argsstring>
+        <name>HamJetRampType</name>
+        <qualifiedname>AVX3::XCPInputManager::HamJetRampType</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="408" column="9" bodyfile="Source/XCPInputManager.h" bodystart="408" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classAVX3_1_1XCPInputManager_1af029d1199095033ade2aad84f7e9450d" prot="private" static="no">
+        <type>HamJet::Data::Utilities::RampableHamJetType&lt; HamJetRampType &gt;</type>
+        <definition>using AVX3::XCPInputManager::RampableVelocity =  HamJet::Data::Utilities::RampableHamJetType&lt;HamJetRampType&gt;</definition>
+        <argsstring></argsstring>
+        <name>RampableVelocity</name>
+        <qualifiedname>AVX3::XCPInputManager::RampableVelocity</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="409" column="9" bodyfile="Source/XCPInputManager.h" bodystart="409" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1a104b1f7aae46ad7145e03ace5ecafa23" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::XCPInputManager::_Trace</definition>
+        <argsstring></argsstring>
+        <name>_Trace</name>
+        <qualifiedname>AVX3::XCPInputManager::_Trace</qualifiedname>
+        <initializer>= true</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="205" column="31" bodyfile="Source/XCPInputManager.h" bodystart="205" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1a84cdd4b45319807cfa5633a14bca83ef" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::XCPInputManager::_externalControlStationIsFitted</definition>
+        <argsstring></argsstring>
+        <name>_externalControlStationIsFitted</name>
+        <qualifiedname>AVX3::XCPInputManager::_externalControlStationIsFitted</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="221" column="21" bodyfile="Source/XCPInputManager.h" bodystart="221" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1a878c1ecc75fc1858d897aa4fefc8f584" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::XCPInputManager::_navigationInControl</definition>
+        <argsstring></argsstring>
+        <name>_navigationInControl</name>
+        <qualifiedname>AVX3::XCPInputManager::_navigationInControl</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="223" column="21" bodyfile="Source/XCPInputManager.h" bodystart="223" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1a42efed356acf46bf3e0de4a0d56ec6d5" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::XCPInputManager::_threeAxisInControl</definition>
+        <argsstring></argsstring>
+        <name>_threeAxisInControl</name>
+        <qualifiedname>AVX3::XCPInputManager::_threeAxisInControl</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="224" column="21" bodyfile="Source/XCPInputManager.h" bodystart="224" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1afed952771aa02216df90ec52ba5e1c55" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::XCPInputManager::_targetedInControl</definition>
+        <argsstring></argsstring>
+        <name>_targetedInControl</name>
+        <qualifiedname>AVX3::XCPInputManager::_targetedInControl</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="225" column="21" bodyfile="Source/XCPInputManager.h" bodystart="225" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1aff3f9a9071c21b46b16a05081701d974" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::XCPInputManager::_standardInControl</definition>
+        <argsstring></argsstring>
+        <name>_standardInControl</name>
+        <qualifiedname>AVX3::XCPInputManager::_standardInControl</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="226" column="21" bodyfile="Source/XCPInputManager.h" bodystart="226" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1a1ed7126106def9b59c81e0fe14b9d7bb" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::XCPInputManager::_controlLocked</definition>
+        <argsstring></argsstring>
+        <name>_controlLocked</name>
+        <qualifiedname>AVX3::XCPInputManager::_controlLocked</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="227" column="21" bodyfile="Source/XCPInputManager.h" bodystart="227" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1aa316f233d0264422bd881eb6c91b3ffa" prot="private" static="yes" mutable="no">
+        <type>ControlInputType</type>
+        <definition>ControlInputType AVX3::XCPInputManager::_lastReceivedDemandType</definition>
+        <argsstring></argsstring>
+        <name>_lastReceivedDemandType</name>
+        <qualifiedname>AVX3::XCPInputManager::_lastReceivedDemandType</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="239" column="33" bodyfile="Source/XCPInputManager.h" bodystart="239" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1a64ef41944da00866870d31e62578574a" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::XCPInputManager::_TargetedTrackerCapacity</definition>
+        <argsstring></argsstring>
+        <name>_TargetedTrackerCapacity</name>
+        <qualifiedname>AVX3::XCPInputManager::_TargetedTrackerCapacity</qualifiedname>
+        <initializer>= <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SystemConstraints_1a263a6dba0477431be4a46234746c9b80" kindref="member">HamJet::Models::SystemModels::AVX3::SystemConstraints::MaximumPropulsionLines</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="242" column="35" bodyfile="Source/XCPInputManager.h" bodystart="242" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1a3d68b4a7ebfcb1e600fa13cefbfbaf96" prot="private" static="yes" mutable="no">
+        <type><ref refid="classAVX3_1_1VirtualButton" kindref="compound">VirtualButton</ref></type>
+        <definition>VirtualButton AVX3::XCPInputManager::_skButton</definition>
+        <argsstring></argsstring>
+        <name>_skButton</name>
+        <qualifiedname>AVX3::XCPInputManager::_skButton</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="245" column="30" bodyfile="Source/XCPInputManager.h" bodystart="245" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1a00216f820eeaef90c78135b01e69d2a2" prot="private" static="yes" mutable="no">
+        <type><ref refid="classAVX3_1_1VirtualButton" kindref="compound">VirtualButton</ref></type>
+        <definition>VirtualButton AVX3::XCPInputManager::_vaButton</definition>
+        <argsstring></argsstring>
+        <name>_vaButton</name>
+        <qualifiedname>AVX3::XCPInputManager::_vaButton</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="246" column="30" bodyfile="Source/XCPInputManager.h" bodystart="246" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1ac8c98a354934c4357d8719dfa20c63f8" prot="private" static="yes" mutable="no">
+        <type>HamJet::Models::System::PropulsionLineSpecific&lt; <ref refid="classAVX3_1_1ChangeDetectingVirtualButton" kindref="compound">GearboxButtonInput</ref> &gt;</type>
+        <definition>HamJet::Models::System::PropulsionLineSpecific&lt;GearboxButtonInput&gt; AVX3::XCPInputManager::_gearboxButtons</definition>
+        <argsstring></argsstring>
+        <name>_gearboxButtons</name>
+        <qualifiedname>AVX3::XCPInputManager::_gearboxButtons</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="249" column="63" bodyfile="Source/XCPInputManager.h" bodystart="249" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1a2cf2b05aa6615c66a1c2f79e8dd39120" prot="private" static="yes" mutable="no">
+        <type>HamJet::Models::System::PropulsionLineSpecific&lt; HamJet::Types::XCTypes::TransmissionGear &gt;</type>
+        <definition>HamJet::Models::System::PropulsionLineSpecific&lt;HamJet::Types::XCTypes::TransmissionGear&gt; AVX3::XCPInputManager::_gearboxRequestedStates</definition>
+        <argsstring></argsstring>
+        <name>_gearboxRequestedStates</name>
+        <qualifiedname>AVX3::XCPInputManager::_gearboxRequestedStates</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="250" column="63" bodyfile="Source/XCPInputManager.h" bodystart="250" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1a033bc4320bb412ef0ab71c522470e56d" prot="private" static="yes" mutable="no">
+        <type>HamJet::Models::System::PropulsionLineSpecific&lt; HamJet::Types::XCTypes::PercentageSingleSided &gt;</type>
+        <definition>HamJet::Models::System::PropulsionLineSpecific&lt;HamJet::Types::XCTypes::PercentageSingleSided&gt; AVX3::XCPInputManager::_engineRequestedThrottles</definition>
+        <argsstring></argsstring>
+        <name>_engineRequestedThrottles</name>
+        <qualifiedname>AVX3::XCPInputManager::_engineRequestedThrottles</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="251" column="63" bodyfile="Source/XCPInputManager.h" bodystart="251" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1a34a8feed9a68153502c3bcafa711b75a" prot="private" static="yes" mutable="no">
+        <type><ref refid="classAVX3_1_1RateLimitedSender" kindref="compound">RateLimitedSender</ref></type>
+        <definition>RateLimitedSender AVX3::XCPInputManager::_buttonSender</definition>
+        <argsstring></argsstring>
+        <name>_buttonSender</name>
+        <qualifiedname>AVX3::XCPInputManager::_buttonSender</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="253" column="34" bodyfile="Source/XCPInputManager.h" bodystart="253" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1a4264ed0d79698218b58ef5e6acfde2e3" prot="private" static="yes" mutable="no">
+        <type><ref refid="classAVX3_1_1RateLimitedSender" kindref="compound">RateLimitedSender</ref></type>
+        <definition>RateLimitedSender AVX3::XCPInputManager::_stationOverridesSender</definition>
+        <argsstring></argsstring>
+        <name>_stationOverridesSender</name>
+        <qualifiedname>AVX3::XCPInputManager::_stationOverridesSender</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="254" column="34" bodyfile="Source/XCPInputManager.h" bodystart="254" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1a9652ac2b6c05e2c80fe6806ed4477557" prot="private" static="yes" mutable="no">
+        <type>ControlInputTracker</type>
+        <definition>ControlInputTracker AVX3::XCPInputManager::_standardControlInput</definition>
+        <argsstring></argsstring>
+        <name>_standardControlInput</name>
+        <qualifiedname>AVX3::XCPInputManager::_standardControlInput</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="382" column="36" bodyfile="Source/XCPInputManager.h" bodystart="382" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1aa6466de967bcc4601f33ee3462cb7cf6" prot="private" static="yes" mutable="no">
+        <type>ControlInputTracker</type>
+        <definition>ControlInputTracker AVX3::XCPInputManager::_throttleControlInput</definition>
+        <argsstring></argsstring>
+        <name>_throttleControlInput</name>
+        <qualifiedname>AVX3::XCPInputManager::_throttleControlInput</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="383" column="36" bodyfile="Source/XCPInputManager.h" bodystart="383" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1aca6bbe8061aee43158bb17c848885562" prot="private" static="yes" mutable="no">
+        <type>ControlInputTracker</type>
+        <definition>ControlInputTracker AVX3::XCPInputManager::_navigationControlInput</definition>
+        <argsstring></argsstring>
+        <name>_navigationControlInput</name>
+        <qualifiedname>AVX3::XCPInputManager::_navigationControlInput</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="384" column="36" bodyfile="Source/XCPInputManager.h" bodystart="384" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1ab9d8b5de9edafc0477a5af7df752119d" prot="private" static="yes" mutable="no">
+        <type>ControlInputTracker</type>
+        <definition>ControlInputTracker AVX3::XCPInputManager::_vesselThrustInput</definition>
+        <argsstring></argsstring>
+        <name>_vesselThrustInput</name>
+        <qualifiedname>AVX3::XCPInputManager::_vesselThrustInput</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="385" column="36" bodyfile="Source/XCPInputManager.h" bodystart="385" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1ad5b744b9d789e60a01a9ca4741662b25" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::XCPInputManager::_RequiredTargetedInputTrackerHeapSize</definition>
+        <argsstring></argsstring>
+        <name>_RequiredTargetedInputTrackerHeapSize</name>
+        <qualifiedname>AVX3::XCPInputManager::_RequiredTargetedInputTrackerHeapSize</qualifiedname>
+        <initializer>= sizeof( ControlInputTracker ) * _TargetedTrackerCapacity</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="390" column="35" bodyfile="Source/XCPInputManager.h" bodystart="390" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1a836d6dc468e45ac83387dbbba5e5cd40" prot="private" static="yes" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t AVX3::XCPInputManager::_targetedInputTrackerMemory[_RequiredTargetedInputTrackerHeapSize]</definition>
+        <argsstring>[_RequiredTargetedInputTrackerHeapSize]</argsstring>
+        <name>_targetedInputTrackerMemory</name>
+        <qualifiedname>AVX3::XCPInputManager::_targetedInputTrackerMemory</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="391" column="24" bodyfile="Source/XCPInputManager.h" bodystart="391" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1a89bc5853bcd76b4b8a949045808a8f86" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Memory_1_1Heap" kindref="compound">HamJet::RTE::Memory::Heap</ref></type>
+        <definition>HamJet::RTE::Memory::Heap AVX3::XCPInputManager::_targetedInputTrackerHeap</definition>
+        <argsstring></argsstring>
+        <name>_targetedInputTrackerHeap</name>
+        <qualifiedname>AVX3::XCPInputManager::_targetedInputTrackerHeap</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="392" column="42" bodyfile="Source/XCPInputManager.h" bodystart="392" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1a9fcaf8dbc90ef022c022d71860b1b4dc" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Collections_1_1ReferenceVector" kindref="compound">TrackerVector</ref></type>
+        <definition>TrackerVector AVX3::XCPInputManager::_perJetInput</definition>
+        <argsstring></argsstring>
+        <name>_perJetInput</name>
+        <qualifiedname>AVX3::XCPInputManager::_perJetInput</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="395" column="30" bodyfile="Source/XCPInputManager.h" bodystart="395" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1ab107377aa025ca90d1eb821607949979" prot="private" static="yes" mutable="no">
+        <type>ControlInputTracker *</type>
+        <definition>ControlInputTracker* AVX3::XCPInputManager::_ptargetedTakeControlInput</definition>
+        <argsstring></argsstring>
+        <name>_ptargetedTakeControlInput</name>
+        <qualifiedname>AVX3::XCPInputManager::_ptargetedTakeControlInput</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="397" column="36" bodyfile="Source/XCPInputManager.h" bodystart="397" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1a38cd04341e749523374ba12825f40f4c" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Utilities_1_1ChangeDetector" kindref="compound">HamJet::RTE::Utilities::ChangeDetector</ref>&lt; bool &gt;</type>
+        <definition>HamJet::RTE::Utilities::ChangeDetector&lt;bool&gt; AVX3::XCPInputManager::_externalTakeControlTracker</definition>
+        <argsstring></argsstring>
+        <name>_externalTakeControlTracker</name>
+        <qualifiedname>AVX3::XCPInputManager::_externalTakeControlTracker</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="399" column="55" bodyfile="Source/XCPInputManager.h" bodystart="399" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1af67f82c8d578bf62b429296e64af3c88" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Utilities_1_1ChangeDetector" kindref="compound">HamJet::RTE::Utilities::ChangeDetector</ref>&lt; bool &gt;</type>
+        <definition>HamJet::RTE::Utilities::ChangeDetector&lt;bool&gt; AVX3::XCPInputManager::_externalLockControlTracker</definition>
+        <argsstring></argsstring>
+        <name>_externalLockControlTracker</name>
+        <qualifiedname>AVX3::XCPInputManager::_externalLockControlTracker</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="400" column="55" bodyfile="Source/XCPInputManager.h" bodystart="400" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1a08ae5273c4422320f2ac161613fade2d" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Utilities_1_1ChangeDetector" kindref="compound">HamJet::RTE::Utilities::ChangeDetector</ref>&lt; bool &gt;</type>
+        <definition>HamJet::RTE::Utilities::ChangeDetector&lt;bool&gt; AVX3::XCPInputManager::_externalSKTracker</definition>
+        <argsstring></argsstring>
+        <name>_externalSKTracker</name>
+        <qualifiedname>AVX3::XCPInputManager::_externalSKTracker</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="401" column="55" bodyfile="Source/XCPInputManager.h" bodystart="401" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1a9ffd813798b6d51bd90f69b7a5cb14a3" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Utilities_1_1ChangeDetector" kindref="compound">HamJet::RTE::Utilities::ChangeDetector</ref>&lt; bool &gt;</type>
+        <definition>HamJet::RTE::Utilities::ChangeDetector&lt;bool&gt; AVX3::XCPInputManager::_externalVATracker</definition>
+        <argsstring></argsstring>
+        <name>_externalVATracker</name>
+        <qualifiedname>AVX3::XCPInputManager::_externalVATracker</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="402" column="55" bodyfile="Source/XCPInputManager.h" bodystart="402" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1a51aa7f5a42884298b8e4f86502c1bb2f" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Utilities_1_1ChangeDetector" kindref="compound">HamJet::RTE::Utilities::ChangeDetector</ref>&lt; bool &gt;</type>
+        <definition>HamJet::RTE::Utilities::ChangeDetector&lt;bool&gt; AVX3::XCPInputManager::_externalAutopilotAllowedTracker</definition>
+        <argsstring></argsstring>
+        <name>_externalAutopilotAllowedTracker</name>
+        <qualifiedname>AVX3::XCPInputManager::_externalAutopilotAllowedTracker</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="403" column="55" bodyfile="Source/XCPInputManager.h" bodystart="403" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1a88ce225ccab9ca8d46c41089250dd5c4" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Utilities_1_1ChangeDetector" kindref="compound">HamJet::RTE::Utilities::ChangeDetector</ref>&lt; HamJet::Types::HJTypes::PercentageShort &gt;</type>
+        <definition>HamJet::RTE::Utilities::ChangeDetector&lt;HamJet::Types::HJTypes::PercentageShort&gt; AVX3::XCPInputManager::_externalIdleRPMTracker</definition>
+        <argsstring></argsstring>
+        <name>_externalIdleRPMTracker</name>
+        <qualifiedname>AVX3::XCPInputManager::_externalIdleRPMTracker</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="404" column="55" bodyfile="Source/XCPInputManager.h" bodystart="404" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1a4f476fdc63eb97b18f2996491f892c91" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::XCPInputManager::_stationOverridesChanged</definition>
+        <argsstring></argsstring>
+        <name>_stationOverridesChanged</name>
+        <qualifiedname>AVX3::XCPInputManager::_stationOverridesChanged</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="405" column="21" bodyfile="Source/XCPInputManager.h" bodystart="405" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1ab5e2fa8c4cdb2b5bca11ba42ea8de482" prot="private" static="yes" mutable="no">
+        <type>RampableVelocity</type>
+        <definition>RampableVelocity AVX3::XCPInputManager::_velocityRamp</definition>
+        <argsstring></argsstring>
+        <name>_velocityRamp</name>
+        <qualifiedname>AVX3::XCPInputManager::_velocityRamp</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="411" column="33" bodyfile="Source/XCPInputManager.h" bodystart="411" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1ad6c2c894eacdd9a7e7200e516e1e7b73" prot="private" static="yes" mutable="no">
+        <type>HamJetRampType</type>
+        <definition>HamJetRampType AVX3::XCPInputManager::_currentVelocity</definition>
+        <argsstring></argsstring>
+        <name>_currentVelocity</name>
+        <qualifiedname>AVX3::XCPInputManager::_currentVelocity</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="413" column="31" bodyfile="Source/XCPInputManager.h" bodystart="413" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1a9b83b5566f048841ceba420f56d87a41" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Timing_1_1ExpiryTimer" kindref="compound">HamJet::RTE::Timing::ExpiryTimer</ref></type>
+        <definition>HamJet::RTE::Timing::ExpiryTimer AVX3::XCPInputManager::_navigationControlInputTimer</definition>
+        <argsstring></argsstring>
+        <name>_navigationControlInputTimer</name>
+        <qualifiedname>AVX3::XCPInputManager::_navigationControlInputTimer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="414" column="49" bodyfile="Source/XCPInputManager.h" bodystart="414" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1a5a50705c53b017cecb903dce9b9bf85e" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Timing_1_1ExpiryTimer" kindref="compound">HamJet::RTE::Timing::ExpiryTimer</ref></type>
+        <definition>HamJet::RTE::Timing::ExpiryTimer AVX3::XCPInputManager::_vesselInputTimer</definition>
+        <argsstring></argsstring>
+        <name>_vesselInputTimer</name>
+        <qualifiedname>AVX3::XCPInputManager::_vesselInputTimer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="415" column="49" bodyfile="Source/XCPInputManager.h" bodystart="415" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1a7e3fd62ccf2a0fc620ddd4ff1f48cf47" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Timing_1_1ExpiryTimer" kindref="compound">HamJet::RTE::Timing::ExpiryTimer</ref></type>
+        <definition>HamJet::RTE::Timing::ExpiryTimer AVX3::XCPInputManager::_targetedInputTimer</definition>
+        <argsstring></argsstring>
+        <name>_targetedInputTimer</name>
+        <qualifiedname>AVX3::XCPInputManager::_targetedInputTimer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="416" column="49" bodyfile="Source/XCPInputManager.h" bodystart="416" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1a1fb95259d06bbc297e6b5e4f01103f95" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::XCPInputManager::_InputTimerExpiryTime</definition>
+        <argsstring></argsstring>
+        <name>_InputTimerExpiryTime</name>
+        <qualifiedname>AVX3::XCPInputManager::_InputTimerExpiryTime</qualifiedname>
+        <initializer>= 450</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="419" column="35" bodyfile="Source/XCPInputManager.h" bodystart="419" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1ad4cd66b0daf092056b955dc49dbbe617" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Timing_1_1ExpiryTimer" kindref="compound">HamJet::RTE::Timing::ExpiryTimer</ref></type>
+        <definition>HamJet::RTE::Timing::ExpiryTimer AVX3::XCPInputManager::_transferDemandTimer</definition>
+        <argsstring></argsstring>
+        <name>_transferDemandTimer</name>
+        <qualifiedname>AVX3::XCPInputManager::_transferDemandTimer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="421" column="49" bodyfile="Source/XCPInputManager.h" bodystart="421" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1af850e376b93eb9bb5bfdfd4330fdf23f" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Timing_1_1ExpiryTimer" kindref="compound">HamJet::RTE::Timing::ExpiryTimer</ref></type>
+        <definition>HamJet::RTE::Timing::ExpiryTimer AVX3::XCPInputManager::_jetAnchorDemandTimer</definition>
+        <argsstring></argsstring>
+        <name>_jetAnchorDemandTimer</name>
+        <qualifiedname>AVX3::XCPInputManager::_jetAnchorDemandTimer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="422" column="49" bodyfile="Source/XCPInputManager.h" bodystart="422" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1a45456105a31736f32cf1d09e15401fa8" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Timing_1_1ExpiryTimer" kindref="compound">HamJet::RTE::Timing::ExpiryTimer</ref></type>
+        <definition>HamJet::RTE::Timing::ExpiryTimer AVX3::XCPInputManager::_initialDemandGraceTimer</definition>
+        <argsstring></argsstring>
+        <name>_initialDemandGraceTimer</name>
+        <qualifiedname>AVX3::XCPInputManager::_initialDemandGraceTimer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="423" column="49" bodyfile="Source/XCPInputManager.h" bodystart="423" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPInputManager_1a47b3858fe2355a96c08e6b7d55d4c362" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::XCPInputManager::_InitialDemandLostGraceTime</definition>
+        <argsstring></argsstring>
+        <name>_InitialDemandLostGraceTime</name>
+        <qualifiedname>AVX3::XCPInputManager::_InitialDemandLostGraceTime</qualifiedname>
+        <initializer>= 5000</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="425" column="35" bodyfile="Source/XCPInputManager.h" bodystart="425" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classAVX3_1_1XCPInputManager_1af9b3e8b46e125f2c9c57c8f8904480b2" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPInputManager::HandleSystemModelUpdated</definition>
+        <argsstring>()</argsstring>
+        <name>HandleSystemModelUpdated</name>
+        <qualifiedname>AVX3::XCPInputManager::HandleSystemModelUpdated</qualifiedname>
+        <briefdescription>
+<para>Handle the System Model being updated by an attempt to load a NodeRecord. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(SystemModelUpdated, Function) </title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="65" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPInputManager_1a0052c4a33817c59c2fa614fa390dbdf4" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPInputManager::HandleOperatingConditionSTMStateChanged</definition>
+        <argsstring>(const OperatingConditionSTM *psignallingSTM, OperatingConditionSTM::State previous, OperatingConditionSTM::State current)</argsstring>
+        <name>HandleOperatingConditionSTMStateChanged</name>
+        <qualifiedname>AVX3::XCPInputManager::HandleOperatingConditionSTMStateChanged</qualifiedname>
+        <param>
+          <type>const <ref refid="classAVX3_1_1OperatingConditionSTM" kindref="compound">OperatingConditionSTM</ref> *</type>
+          <declname>psignallingSTM</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceAVX3_1a1e48b683fd29f5a6725aefd9d2d61335" kindref="member">OperatingConditionSTM::State</ref></type>
+          <declname>previous</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceAVX3_1a1e48b683fd29f5a6725aefd9d2d61335" kindref="member">OperatingConditionSTM::State</ref></type>
+          <declname>current</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(OperatingConditionSTMStateChanged, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="69" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPInputManager_1a28783513449c74a34aecc8c9f8fc8b24" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPInputManager::HandleVesselThrustDemand</definition>
+        <argsstring>(const HamJet::Protocols::XCProtocol::VesselThrustDemand &amp;message, HamJet::Comms::Network::NetworkPortReference sourceNetwork)</argsstring>
+        <name>HandleVesselThrustDemand</name>
+        <qualifiedname>AVX3::XCPInputManager::HandleVesselThrustDemand</qualifiedname>
+        <param>
+          <type>const HamJet::Protocols::XCProtocol::VesselThrustDemand &amp;</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+          <declname>sourceNetwork</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandPG, HamJet::Protocols::XCProtocol::PGNumber::PGNVesselThrustDemand)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="75" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPInputManager_1a461d4b8315eaa424c5ea014a2d21d1f1" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPInputManager::HandleSteeringDemand</definition>
+        <argsstring>(const HamJet::Protocols::XCProtocol::WaterjetSteeringDemand &amp;message, HamJet::Comms::Network::NetworkPortReference sourceNetwork)</argsstring>
+        <name>HandleSteeringDemand</name>
+        <qualifiedname>AVX3::XCPInputManager::HandleSteeringDemand</qualifiedname>
+        <param>
+          <type>const HamJet::Protocols::XCProtocol::WaterjetSteeringDemand &amp;</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+          <declname>sourceNetwork</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandPG, HamJet::Protocols::XCProtocol::PGNumber::PGNWaterjetSteeringDemand)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="79" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPInputManager_1a35419f2341c90a5f352ebc8654d73f05" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPInputManager::HandleReverseDemand</definition>
+        <argsstring>(const HamJet::Protocols::XCProtocol::WaterjetReverseDemand &amp;message, HamJet::Comms::Network::NetworkPortReference sourceNetwork)</argsstring>
+        <name>HandleReverseDemand</name>
+        <qualifiedname>AVX3::XCPInputManager::HandleReverseDemand</qualifiedname>
+        <param>
+          <type>const HamJet::Protocols::XCProtocol::WaterjetReverseDemand &amp;</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+          <declname>sourceNetwork</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandPG, HamJet::Protocols::XCProtocol::PGNumber::PGNWaterjetReverseDemand)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="83" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPInputManager_1aa28dc029efbc29dab756750ed4b81f3d" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPInputManager::HandleEngineDemand</definition>
+        <argsstring>(const HamJet::Protocols::XCProtocol::EngineDemand &amp;message, HamJet::Comms::Network::NetworkPortReference sourceNetwork)</argsstring>
+        <name>HandleEngineDemand</name>
+        <qualifiedname>AVX3::XCPInputManager::HandleEngineDemand</qualifiedname>
+        <param>
+          <type>const HamJet::Protocols::XCProtocol::EngineDemand &amp;</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+          <declname>sourceNetwork</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandPG, HamJet::Protocols::XCProtocol::PGNumber::PGNEngineDemand)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="87" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPInputManager_1ac41d9286a8a828a4685afc041b4fb91d" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPInputManager::HandleTransmissionDemand</definition>
+        <argsstring>(const HamJet::Protocols::XCProtocol::TransmissionDemand &amp;message, HamJet::Comms::Network::NetworkPortReference sourceNetwork)</argsstring>
+        <name>HandleTransmissionDemand</name>
+        <qualifiedname>AVX3::XCPInputManager::HandleTransmissionDemand</qualifiedname>
+        <param>
+          <type>const HamJet::Protocols::XCProtocol::TransmissionDemand &amp;</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+          <declname>sourceNetwork</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandPG, HamJet::Protocols::XCProtocol::PGNumber::PGNTransmissionDemand)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="91" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPInputManager_1ac94237ca2dd1b5fd338404be8fcdddfe" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPInputManager::HandleTransferDemand</definition>
+        <argsstring>(const HamJet::Protocols::XCProtocol::TransferDemand &amp;message, HamJet::Comms::Network::NetworkPortReference sourceNetwork)</argsstring>
+        <name>HandleTransferDemand</name>
+        <qualifiedname>AVX3::XCPInputManager::HandleTransferDemand</qualifiedname>
+        <param>
+          <type>const HamJet::Protocols::XCProtocol::TransferDemand &amp;</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+          <declname>sourceNetwork</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandPG, HamJet::Protocols::XCProtocol::PGNumber::PGNTransferDemand)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="95" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPInputManager_1a85c6b2ccd423e3f775346d4e07cf8fe1" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPInputManager::HandleAdvancedControlsDemand</definition>
+        <argsstring>(const HamJet::Protocols::XCProtocol::AdvancedControlDemand &amp;message, HamJet::Comms::Network::NetworkPortReference sourceNetwork)</argsstring>
+        <name>HandleAdvancedControlsDemand</name>
+        <qualifiedname>AVX3::XCPInputManager::HandleAdvancedControlsDemand</qualifiedname>
+        <param>
+          <type>const HamJet::Protocols::XCProtocol::AdvancedControlDemand &amp;</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+          <declname>sourceNetwork</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandPG, HamJet::Protocols::XCProtocol::PGNumber::PGNAdvancedControlDemand)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="99" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPInputManager_1a9a60955fc9fb1dd3c8f2182a44e43f5c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPInputManager::HandleIdleRPMDemand</definition>
+        <argsstring>(const HamJet::Protocols::XCProtocol::IdleRPMDemand &amp;message, HamJet::Comms::Network::NetworkPortReference sourceNetwork)</argsstring>
+        <name>HandleIdleRPMDemand</name>
+        <qualifiedname>AVX3::XCPInputManager::HandleIdleRPMDemand</qualifiedname>
+        <param>
+          <type>const HamJet::Protocols::XCProtocol::IdleRPMDemand &amp;</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+          <declname>sourceNetwork</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandPG, HamJet::Protocols::XCProtocol::PGNumber::PGNIdleRPMDemand)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="103" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPInputManager_1af0c5f1da14788aaa01e5344071e64816" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPInputManager::HandleVesselHeadingAndVelocityDemand</definition>
+        <argsstring>(const HamJet::Protocols::XCProtocol::VesselHeadingAndVelocityDemand &amp;message, HamJet::Comms::Network::NetworkPortReference sourceNetwork)</argsstring>
+        <name>HandleVesselHeadingAndVelocityDemand</name>
+        <qualifiedname>AVX3::XCPInputManager::HandleVesselHeadingAndVelocityDemand</qualifiedname>
+        <param>
+          <type>const HamJet::Protocols::XCProtocol::VesselHeadingAndVelocityDemand &amp;</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+          <declname>sourceNetwork</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandPG, HamJet::Protocols::XCProtocol::PGNumber::PGNVesselHeadingAndVelocityDemand)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="107" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPInputManager_1ae48032e3ac9e48079124ad05b115259f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPInputManager::HandleVesselHeadingAndSurgeThrustDemand</definition>
+        <argsstring>(const HamJet::Protocols::XCProtocol::VesselHeadingAndSurgeThrustDemand &amp;message, HamJet::Comms::Network::NetworkPortReference sourceNetwork)</argsstring>
+        <name>HandleVesselHeadingAndSurgeThrustDemand</name>
+        <qualifiedname>AVX3::XCPInputManager::HandleVesselHeadingAndSurgeThrustDemand</qualifiedname>
+        <param>
+          <type>const HamJet::Protocols::XCProtocol::VesselHeadingAndSurgeThrustDemand &amp;</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+          <declname>sourceNetwork</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandPG, HamJet::Protocols::XCProtocol::PGNumber::PGNVesselHeadingAndSurgeThrustDemand)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="111" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPInputManager_1a7c0c79e0e0b270eb56c02e9dfa6cf7e6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPInputManager::HandleVesselYawThrustAndVelocityDemand</definition>
+        <argsstring>(const HamJet::Protocols::XCProtocol::VesselYawThrustAndVelocityDemand &amp;message, HamJet::Comms::Network::NetworkPortReference sourceNetwork)</argsstring>
+        <name>HandleVesselYawThrustAndVelocityDemand</name>
+        <qualifiedname>AVX3::XCPInputManager::HandleVesselYawThrustAndVelocityDemand</qualifiedname>
+        <param>
+          <type>const HamJet::Protocols::XCProtocol::VesselYawThrustAndVelocityDemand &amp;</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+          <declname>sourceNetwork</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandPG, HamJet::Protocols::XCProtocol::PGNumber::PGNVesselYawThrustAndVelocityDemand)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="115" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPInputManager_1a13829c58e3d7cb4e7ce7fb674739aaa0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPInputManager::TickControlInputs</definition>
+        <argsstring>()</argsstring>
+        <name>TickControlInputs</name>
+        <qualifiedname>AVX3::XCPInputManager::TickControlInputs</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 100)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="122" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPInputManager_1ab5ae590f5fec233f6e8274753913c8f6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPInputManager::TickButtonInputs</definition>
+        <argsstring>()</argsstring>
+        <name>TickButtonInputs</name>
+        <qualifiedname>AVX3::XCPInputManager::TickButtonInputs</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 100)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="125" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPInputManager_1a28063dcab93082229c422a7b92d5625e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPInputManager::TickStationOverrides</definition>
+        <argsstring>()</argsstring>
+        <name>TickStationOverrides</name>
+        <qualifiedname>AVX3::XCPInputManager::TickStationOverrides</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 100)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="128" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPInputManager_1af1a9c62fa14bd07b65284eeb2b488312" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPInputManager::HandleFeedbackSync</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::RemoteController &amp;remoteController)</argsstring>
+        <name>HandleFeedbackSync</name>
+        <qualifiedname>AVX3::XCPInputManager::HandleFeedbackSync</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteController" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteController</ref> &amp;</type>
+          <declname>remoteController</declname>
+        </param>
+        <briefdescription>
+<para>When In-Control, we send Control <ref refid="classAVX3_1_1Input" kindref="compound">Input</ref> messages immediately on receipt of a FeedbackSync message. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(FeedbackSync, Function) </title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="132" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPInputManager_1af10ae449d7f1860a2604c99d4002189c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPInputManager::HandleInControlSetUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::RemoteController &amp;remoteController, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleInControlSetUpdated</name>
+        <qualifiedname>AVX3::XCPInputManager::HandleInControlSetUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteController" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteController</ref> &amp;</type>
+          <declname>remoteController</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+<para>Handle when the In-Control Set source is updated or expires, etc. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(InControlSetUpdated, Function) </title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="139" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPInputManager_1acac1a8ee337e1cb8e97ee311a81f2b34" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPInputManager::HandleControlTransferLockedUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::RemoteController &amp;remoteController, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleControlTransferLockedUpdated</name>
+        <qualifiedname>AVX3::XCPInputManager::HandleControlTransferLockedUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteController" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteController</ref> &amp;</type>
+          <declname>remoteController</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+<para>Handle when the Control Transfer Locked source is updated or expires, etc. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(ControlTransferLockedUpdated, Function) </title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="144" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPInputManager_1aa0015e828cb243562a3ed66a48dffb3f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPInputManager::HandleHeadingAndVelocityFeedbackUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::AdvancedController &amp;advancedController, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleHeadingAndVelocityFeedbackUpdated</name>
+        <qualifiedname>AVX3::XCPInputManager::HandleHeadingAndVelocityFeedbackUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1AdvancedController" kindref="compound">HamJet::Models::SystemModels::AVX3::AdvancedController</ref> &amp;</type>
+          <declname>advancedController</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+<para>Handle when the Vessel Velocity Feedback source is updated or expires, etc. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Required for Surge Acceleration Limiting</para>
+<para><simplesect kind="par"><title>Attribute: Handler(HeadingAndVelocityFeedbackUpdated, Function) </title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="151" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPInputManager_1a350c50f0097ce985d70b6aabd25c4a53" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPInputManager::HandleCommandStationUpdated</definition>
+        <argsstring>(HamJet::Models::System::Transfluid::CommandStation &amp;updatee, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleCommandStationUpdated</name>
+        <qualifiedname>AVX3::XCPInputManager::HandleCommandStationUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1System_1_1Transfluid_1_1CommandStation" kindref="compound">HamJet::Models::System::Transfluid::CommandStation</ref> &amp;</type>
+          <declname>updatee</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+<para>Handle when the Sources of the Transfluid Command Station are updated or expired, etc. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandStationUpdated, Function) </title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="156" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPInputManager_1a049e8d8d646de76eb53af3f2b91d5993" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::XCPInputManager::ExternalControlStationIsFitted</definition>
+        <argsstring>()</argsstring>
+        <name>ExternalControlStationIsFitted</name>
+        <qualifiedname>AVX3::XCPInputManager::ExternalControlStationIsFitted</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="160" column="21" bodyfile="Source/XCPInputManager.h" bodystart="160" bodyend="160"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPInputManager_1acb826eb8333e1e21e6e9343ac65201e1" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::XCTypes::TransmissionGear</type>
+        <definition>static HamJet::Types::XCTypes::TransmissionGear AVX3::XCPInputManager::RequestedGearboxState</definition>
+        <argsstring>(HamJet::Types::HJTypes::PropulsionLineLocation location)</argsstring>
+        <name>RequestedGearboxState</name>
+        <qualifiedname>AVX3::XCPInputManager::RequestedGearboxState</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::PropulsionLineLocation</type>
+          <declname>location</declname>
+        </param>
+        <briefdescription>
+<para>Report the Gearbox State currently being requested by the XCP-side. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="166" column="57"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPInputManager_1a139248f303e2e2ca4bf779031cf263bb" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::XCTypes::PercentageSingleSided</type>
+        <definition>static HamJet::Types::XCTypes::PercentageSingleSided AVX3::XCPInputManager::RequestedEngineThrottle</definition>
+        <argsstring>(HamJet::Types::HJTypes::PropulsionLineLocation location)</argsstring>
+        <name>RequestedEngineThrottle</name>
+        <qualifiedname>AVX3::XCPInputManager::RequestedEngineThrottle</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::PropulsionLineLocation</type>
+          <declname>location</declname>
+        </param>
+        <briefdescription>
+<para>Report the Engine Throttle currently being requested by the XCP-side. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="170" column="62"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPInputManager_1a1c9ab38d4bc6a448cb92ea8510daa0ef" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::XCPInputManager::TransferDemandWillBeDenied</definition>
+        <argsstring>()</argsstring>
+        <name>TransferDemandWillBeDenied</name>
+        <qualifiedname>AVX3::XCPInputManager::TransferDemandWillBeDenied</qualifiedname>
+        <briefdescription>
+<para>Check if there are any weird things stopping a Transfer to the incoming demand. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="174" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPInputManager_1a3cc68a561e5c81d68a0a4da9d176a173" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::XCPInputManager::DemandIsInRange</definition>
+        <argsstring>()</argsstring>
+        <name>DemandIsInRange</name>
+        <qualifiedname>AVX3::XCPInputManager::DemandIsInRange</qualifiedname>
+        <briefdescription>
+<para>Check if the demand currently being received is In-Range. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="178" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPInputManager_1abde73973db8b095fbd4cc55b61188f14" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::XCPInputManager::DemandAtZeroSpeedIdleOrCentred</definition>
+        <argsstring>()</argsstring>
+        <name>DemandAtZeroSpeedIdleOrCentred</name>
+        <qualifiedname>AVX3::XCPInputManager::DemandAtZeroSpeedIdleOrCentred</qualifiedname>
+        <briefdescription>
+<para>Check if the currently selected demand is at Zero-Speed+Idle for Targeted control OR is Centered for Three-Axis control. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="182" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPInputManager_1aacc357735e436900d9293b594390adbd" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::XCPInputManager::DemandMatchesFeedback</definition>
+        <argsstring>(HamJet::Types::XCTypes::TransferDetail &amp;detail)</argsstring>
+        <name>DemandMatchesFeedback</name>
+        <qualifiedname>AVX3::XCPInputManager::DemandMatchesFeedback</qualifiedname>
+        <param>
+          <type>HamJet::Types::XCTypes::TransferDetail &amp;</type>
+          <declname>detail</declname>
+        </param>
+        <briefdescription>
+<para>Check if the Demand currently being provided matches the current Feedback. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Also provides detail about the &apos;match&apos; (if any). NOTE If the selected demand is Three-Axis this will always return false - Three-Axis demand can never be &apos;Matched&apos;. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="188" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPInputManager_1ac440a09461cbf8c585508b06189b545c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::XCPInputManager::AnyControlSignalLost</definition>
+        <argsstring>()</argsstring>
+        <name>AnyControlSignalLost</name>
+        <qualifiedname>AVX3::XCPInputManager::AnyControlSignalLost</qualifiedname>
+        <briefdescription>
+<para>Check if we have not seen a valid (&quot;in-range&quot;) demand signal for ANY one or more of the control surfaces for &gt;= &apos;Control Lost Expiry Time&apos;. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="192" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPInputManager_1a8557c33ef7f67bc893e19aee234bf55f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::XCPInputManager::EngineDemandIsExpired</definition>
+        <argsstring>(HamJet::Protocols::ISO11783Protocol::Address xcpAddress)</argsstring>
+        <name>EngineDemandIsExpired</name>
+        <qualifiedname>AVX3::XCPInputManager::EngineDemandIsExpired</qualifiedname>
+        <param>
+          <type>HamJet::Protocols::ISO11783Protocol::Address</type>
+          <declname>xcpAddress</declname>
+        </param>
+        <briefdescription>
+<para>Check if the &apos;Targeted&apos; Engine Demand has expired. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Will only be true if we are currently in &apos;Targeted&apos; Control (SRT). If we are in Thrust or Navigation Control this returns &apos;false&apos; (not expected so not expired). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="198" column="21"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classAVX3_1_1XCPInputManager_1a511f9251755b9327ac75fff64509bb09" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::XCPInputManager::XCPInputManager</definition>
+        <argsstring>()=delete</argsstring>
+        <name>XCPInputManager</name>
+        <qualifiedname>AVX3::XCPInputManager::XCPInputManager</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="202" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPInputManager_1a33d224bab0db509d198226a43da57754" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::XCPInputManager::~XCPInputManager</definition>
+        <argsstring>()=default</argsstring>
+        <name>~XCPInputManager</name>
+        <qualifiedname>AVX3::XCPInputManager::~XCPInputManager</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="203" column="9"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classAVX3_1_1XCPInputManager_1a1775937ead584d41f938caf66dfc03a0" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPInputManager::UpdateTransmissionDemand</definition>
+        <argsstring>(uint_fast8_t instance, HamJet::Types::XCTypes::TransmissionGear requestedGear)</argsstring>
+        <name>UpdateTransmissionDemand</name>
+        <qualifiedname>AVX3::XCPInputManager::UpdateTransmissionDemand</qualifiedname>
+        <param>
+          <type>uint_fast8_t</type>
+          <declname>instance</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::XCTypes::TransmissionGear</type>
+          <declname>requestedGear</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="208" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPInputManager_1a87d4a90048b97c7e3d156eb9e45b0efc" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPInputManager::UpdateTransmissionDemand</definition>
+        <argsstring>(HamJet::Types::HJTypes::PropulsionLineLocation location, HamJet::Types::HJTypes::GearboxState requestedState)</argsstring>
+        <name>UpdateTransmissionDemand</name>
+        <qualifiedname>AVX3::XCPInputManager::UpdateTransmissionDemand</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::PropulsionLineLocation</type>
+          <declname>location</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::GearboxState</type>
+          <declname>requestedState</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="209" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPInputManager_1a9253d7253303f992a8a69254e1c19583" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPInputManager::UpdateEngineDemand</definition>
+        <argsstring>(uint_fast8_t instance, HamJet::Types::XCTypes::PercentageSingleSided requestedThrottle)</argsstring>
+        <name>UpdateEngineDemand</name>
+        <qualifiedname>AVX3::XCPInputManager::UpdateEngineDemand</qualifiedname>
+        <param>
+          <type>uint_fast8_t</type>
+          <declname>instance</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::XCTypes::PercentageSingleSided</type>
+          <declname>requestedThrottle</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="210" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPInputManager_1afa893ef1405012f3bf1be5143d58515a" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint_fast8_t</type>
+        <definition>static uint_fast8_t AVX3::XCPInputManager::ToGearboxButtonIndex</definition>
+        <argsstring>(HamJet::Types::HJTypes::PropulsionLineLocation location)</argsstring>
+        <name>ToGearboxButtonIndex</name>
+        <qualifiedname>AVX3::XCPInputManager::ToGearboxButtonIndex</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::PropulsionLineLocation</type>
+          <declname>location</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="211" column="29"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPInputManager_1acdd7f074e275c05430bcf6856bca4955" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::AVX3Types::BoundButtonFunction</type>
+        <definition>static HamJet::Types::AVX3Types::BoundButtonFunction AVX3::XCPInputManager::ToGearboxButtonFunction</definition>
+        <argsstring>(HamJet::Types::HJTypes::PropulsionLineLocation location)</argsstring>
+        <name>ToGearboxButtonFunction</name>
+        <qualifiedname>AVX3::XCPInputManager::ToGearboxButtonFunction</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::PropulsionLineLocation</type>
+          <declname>location</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="212" column="62"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPInputManager_1ad275d1ad1589cd2e1b57ade4755312b4" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPInputManager::UpdateNavigationVelocityInputViaRamp</definition>
+        <argsstring>(HamJet::Types::HJTypes::SignalBipolar *pstartValue, HamJet::Types::HJTypes::SignalBipolar *ptargetValue, bool rampOn)</argsstring>
+        <name>UpdateNavigationVelocityInputViaRamp</name>
+        <qualifiedname>AVX3::XCPInputManager::UpdateNavigationVelocityInputViaRamp</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::SignalBipolar *</type>
+          <declname>pstartValue</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::SignalBipolar *</type>
+          <declname>ptargetValue</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>rampOn</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPInputManager.h" line="217" column="21"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Manages the XCP messages that come IN from the J1939/ISO11783 External Network. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Source/XCPInputManager.h" line="59" column="5" bodyfile="Source/XCPInputManager.h" bodystart="60" bodyend="427"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1XCPInputManager_1a34a8feed9a68153502c3bcafa711b75a" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_buttonSender</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a1ed7126106def9b59c81e0fe14b9d7bb" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_controlLocked</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1ad6c2c894eacdd9a7e7200e516e1e7b73" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_currentVelocity</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a033bc4320bb412ef0ab71c522470e56d" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_engineRequestedThrottles</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a51aa7f5a42884298b8e4f86502c1bb2f" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_externalAutopilotAllowedTracker</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a84cdd4b45319807cfa5633a14bca83ef" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_externalControlStationIsFitted</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a88ce225ccab9ca8d46c41089250dd5c4" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_externalIdleRPMTracker</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1af67f82c8d578bf62b429296e64af3c88" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_externalLockControlTracker</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a08ae5273c4422320f2ac161613fade2d" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_externalSKTracker</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a38cd04341e749523374ba12825f40f4c" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_externalTakeControlTracker</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a9ffd813798b6d51bd90f69b7a5cb14a3" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_externalVATracker</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1ac8c98a354934c4357d8719dfa20c63f8" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_gearboxButtons</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a2cf2b05aa6615c66a1c2f79e8dd39120" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_gearboxRequestedStates</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a45456105a31736f32cf1d09e15401fa8" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_initialDemandGraceTimer</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a47b3858fe2355a96c08e6b7d55d4c362" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_InitialDemandLostGraceTime</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a1fb95259d06bbc297e6b5e4f01103f95" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_InputTimerExpiryTime</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1af850e376b93eb9bb5bfdfd4330fdf23f" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_jetAnchorDemandTimer</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1aa316f233d0264422bd881eb6c91b3ffa" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_lastReceivedDemandType</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1aca6bbe8061aee43158bb17c848885562" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_navigationControlInput</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a9b83b5566f048841ceba420f56d87a41" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_navigationControlInputTimer</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a878c1ecc75fc1858d897aa4fefc8f584" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_navigationInControl</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a9fcaf8dbc90ef022c022d71860b1b4dc" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_perJetInput</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1ab107377aa025ca90d1eb821607949979" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_ptargetedTakeControlInput</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1ad5b744b9d789e60a01a9ca4741662b25" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_RequiredTargetedInputTrackerHeapSize</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a3d68b4a7ebfcb1e600fa13cefbfbaf96" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_skButton</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a9652ac2b6c05e2c80fe6806ed4477557" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_standardControlInput</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1aff3f9a9071c21b46b16a05081701d974" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_standardInControl</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a4f476fdc63eb97b18f2996491f892c91" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_stationOverridesChanged</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a4264ed0d79698218b58ef5e6acfde2e3" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_stationOverridesSender</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1afed952771aa02216df90ec52ba5e1c55" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_targetedInControl</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a7e3fd62ccf2a0fc620ddd4ff1f48cf47" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_targetedInputTimer</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a89bc5853bcd76b4b8a949045808a8f86" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_targetedInputTrackerHeap</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a836d6dc468e45ac83387dbbba5e5cd40" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_targetedInputTrackerMemory</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a64ef41944da00866870d31e62578574a" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_TargetedTrackerCapacity</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a42efed356acf46bf3e0de4a0d56ec6d5" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_threeAxisInControl</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1aa6466de967bcc4601f33ee3462cb7cf6" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_throttleControlInput</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a104b1f7aae46ad7145e03ace5ecafa23" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_Trace</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1ad4cd66b0daf092056b955dc49dbbe617" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_transferDemandTimer</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a00216f820eeaef90c78135b01e69d2a2" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_vaButton</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1ab5e2fa8c4cdb2b5bca11ba42ea8de482" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_velocityRamp</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a5a50705c53b017cecb903dce9b9bf85e" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_vesselInputTimer</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1ab9d8b5de9edafc0477a5af7df752119d" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>_vesselThrustInput</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1ac440a09461cbf8c585508b06189b545c" prot="public" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>AnyControlSignalLost</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a0b4caa0136c28d397d62ab552baed563" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>ControlInputType</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1abde73973db8b095fbd4cc55b61188f14" prot="public" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>DemandAtZeroSpeedIdleOrCentred</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a3cc68a561e5c81d68a0a4da9d176a173" prot="public" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>DemandIsInRange</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1aacc357735e436900d9293b594390adbd" prot="public" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>DemandMatchesFeedback</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a8557c33ef7f67bc893e19aee234bf55f" prot="public" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>EngineDemandIsExpired</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a049e8d8d646de76eb53af3f2b91d5993" prot="public" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>ExternalControlStationIsFitted</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a02723e680d0b4b11bc144b70b9066840" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>GearboxButtonInput</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a3c684808dc502d7e9e0361a6484b6827" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>HamJetRampType</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a85c6b2ccd423e3f775346d4e07cf8fe1" prot="public" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>HandleAdvancedControlsDemand</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a350c50f0097ce985d70b6aabd25c4a53" prot="public" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>HandleCommandStationUpdated</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1acac1a8ee337e1cb8e97ee311a81f2b34" prot="public" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>HandleControlTransferLockedUpdated</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1aa28dc029efbc29dab756750ed4b81f3d" prot="public" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>HandleEngineDemand</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1af1a9c62fa14bd07b65284eeb2b488312" prot="public" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>HandleFeedbackSync</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1aa0015e828cb243562a3ed66a48dffb3f" prot="public" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>HandleHeadingAndVelocityFeedbackUpdated</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a9a60955fc9fb1dd3c8f2182a44e43f5c" prot="public" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>HandleIdleRPMDemand</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1af10ae449d7f1860a2604c99d4002189c" prot="public" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>HandleInControlSetUpdated</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a0052c4a33817c59c2fa614fa390dbdf4" prot="public" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>HandleOperatingConditionSTMStateChanged</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a35419f2341c90a5f352ebc8654d73f05" prot="public" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>HandleReverseDemand</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a461d4b8315eaa424c5ea014a2d21d1f1" prot="public" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>HandleSteeringDemand</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1af9b3e8b46e125f2c9c57c8f8904480b2" prot="public" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>HandleSystemModelUpdated</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1ac94237ca2dd1b5fd338404be8fcdddfe" prot="public" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>HandleTransferDemand</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1ac41d9286a8a828a4685afc041b4fb91d" prot="public" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>HandleTransmissionDemand</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1ae48032e3ac9e48079124ad05b115259f" prot="public" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>HandleVesselHeadingAndSurgeThrustDemand</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1af0c5f1da14788aaa01e5344071e64816" prot="public" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>HandleVesselHeadingAndVelocityDemand</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a28783513449c74a34aecc8c9f8fc8b24" prot="public" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>HandleVesselThrustDemand</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a7c0c79e0e0b270eb56c02e9dfa6cf7e6" prot="public" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>HandleVesselYawThrustAndVelocityDemand</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1af029d1199095033ade2aad84f7e9450d" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>RampableVelocity</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a139248f303e2e2ca4bf779031cf263bb" prot="public" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>RequestedEngineThrottle</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1acb826eb8333e1e21e6e9343ac65201e1" prot="public" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>RequestedGearboxState</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1ab5ae590f5fec233f6e8274753913c8f6" prot="public" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>TickButtonInputs</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a13829c58e3d7cb4e7ce7fb674739aaa0" prot="public" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>TickControlInputs</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a28063dcab93082229c422a7b92d5625e" prot="public" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>TickStationOverrides</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1acdd7f074e275c05430bcf6856bca4955" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>ToGearboxButtonFunction</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1afa893ef1405012f3bf1be5143d58515a" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>ToGearboxButtonIndex</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1ae4964ba4a3834b2b21eda7b7459cc132" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>TrackerVector</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a1c9ab38d4bc6a448cb92ea8510daa0ef" prot="public" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>TransferDemandWillBeDenied</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a9253d7253303f992a8a69254e1c19583" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>UpdateEngineDemand</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1ad275d1ad1589cd2e1b57ade4755312b4" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>UpdateNavigationVelocityInputViaRamp</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a1775937ead584d41f938caf66dfc03a0" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>UpdateTransmissionDemand</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a87d4a90048b97c7e3d156eb9e45b0efc" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>UpdateTransmissionDemand</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a511f9251755b9327ac75fff64509bb09" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>XCPInputManager</name></member>
+      <member refid="classAVX3_1_1XCPInputManager_1a33d224bab0db509d198226a43da57754" prot="private" virt="non-virtual"><scope>AVX3::XCPInputManager</scope><name>~XCPInputManager</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

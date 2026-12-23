@@ -1,0 +1,282 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1Drivers_1_1IMUDriver" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>HamJet::Drivers::IMUDriver</compoundname>
+    <basecompoundref refid="classHamJet_1_1Drivers_1_1IMUDriverDiagnostics" prot="public" virt="non-virtual">HamJet::Drivers::IMUDriverDiagnostics</basecompoundref>
+    <derivedcompoundref refid="classHamJet_1_1Drivers_1_1VRUDriver" prot="public" virt="non-virtual">HamJet::Drivers::VRUDriver</derivedcompoundref>
+    <includes refid="IMUDriver_8h" local="no">IMUDriver.h</includes>
+    <innerclass refid="structHamJet_1_1Drivers_1_1IMUDriver_1_1EulerAngles" prot="public">HamJet::Drivers::IMUDriver::EulerAngles</innerclass>
+    <innerclass refid="structHamJet_1_1Drivers_1_1IMUDriver_1_1VesselAxes" prot="public">HamJet::Drivers::IMUDriver::VesselAxes</innerclass>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1IMUDriver_1a4c07c28f887f4789c029a4b0744b93bc" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool HamJet::Drivers::IMUDriver::IsValid</definition>
+        <argsstring>(EulerAngles MyEulerAngles)</argsstring>
+        <name>IsValid</name>
+        <qualifiedname>HamJet::Drivers::IMUDriver::IsValid</qualifiedname>
+        <param>
+          <type><ref refid="structHamJet_1_1Drivers_1_1IMUDriver_1_1EulerAngles" kindref="compound">EulerAngles</ref></type>
+          <declname>MyEulerAngles</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/IMUDriver.h" line="42" column="21" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/IMUDriver.h" bodystart="42" bodyend="44"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1IMUDriver_1a4908e7bda3817d51fbc0b7e618b004a6" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool HamJet::Drivers::IMUDriver::IsValid</definition>
+        <argsstring>(VesselAxes MyVesselAxes)</argsstring>
+        <name>IsValid</name>
+        <qualifiedname>HamJet::Drivers::IMUDriver::IsValid</qualifiedname>
+        <param>
+          <type><ref refid="structHamJet_1_1Drivers_1_1IMUDriver_1_1VesselAxes" kindref="compound">VesselAxes</ref></type>
+          <declname>MyVesselAxes</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/IMUDriver.h" line="57" column="21" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/IMUDriver.h" bodystart="57" bodyend="59"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1IMUDriver_1ab5533b6a1f13a7e946e51fd4d96b0131" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void HamJet::Drivers::IMUDriver::SetOrientation</definition>
+        <argsstring>(const HamJet::RTE::Math::Quaternion &amp;orientation)=0</argsstring>
+        <name>SetOrientation</name>
+        <qualifiedname>HamJet::Drivers::IMUDriver::SetOrientation</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1CHIMUMicroVRUDriver_1aacebd29a54ac80ff3c3756932d7cd39c">SetOrientation</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1Win32VRUDriver_1a698300bf6e8ab856c47ae5fdcea402e3">SetOrientation</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1XsensMTi2VRUDriver_1a2775a24798432e58b300fa10273f0aef">SetOrientation</reimplementedby>
+        <param>
+          <type>const <ref refid="structHamJet_1_1RTE_1_1Math_1_1Quaternion" kindref="compound">HamJet::RTE::Math::Quaternion</ref> &amp;</type>
+          <declname>orientation</declname>
+        </param>
+        <briefdescription>
+<para>Specify the orientation of the IMU with respect to the Vessel. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This sets up the driver to provide measurements relative to the vessel axes. May be supported by the device or the driver.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>orientation</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Quaternion to rotate the vessel axes to the IMU sensor&apos;s native body axes. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/IMUDriver.h" line="68" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1IMUDriver_1a9ffb830e42c91ae774d9b99e13d89efd" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool HamJet::Drivers::IMUDriver::HasData</definition>
+        <argsstring>() const =0</argsstring>
+        <name>HasData</name>
+        <qualifiedname>HamJet::Drivers::IMUDriver::HasData</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1CHIMUMicroVRUDriver_1a9e7ea0234559cd58d9f39ec6b39d71be">HasData</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1Win32VRUDriver_1a38ce8d0f77d043491d7d245a1a6b2f78">HasData</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1XsensMTi2VRUDriver_1a38535f54622b9087c052ea432fa2565e">HasData</reimplementedby>
+        <briefdescription>
+<para>Check whether the driver has data available. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This is not a guarantee that the Data is valid. It is not required to check this before accessing data. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/IMUDriver.h" line="74" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1IMUDriver_1af7c600d7009b37cc91787009ba09c0e2" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void HamJet::Drivers::IMUDriver::UpdateAll</definition>
+        <argsstring>()=0</argsstring>
+        <name>UpdateAll</name>
+        <qualifiedname>HamJet::Drivers::IMUDriver::UpdateAll</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1CHIMUMicroVRUDriver_1a2087b9f6220eda59e373360168f32018">UpdateAll</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1Win32VRUDriver_1a2835c435bec1cd45a2480fe1a854a80c">UpdateAll</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1XsensMTi2VRUDriver_1ad0126229b33d4fd40ace6ff8e3f4c222">UpdateAll</reimplementedby>
+        <briefdescription>
+<para>Send a request to the IMU to report the latest data. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/IMUDriver.h" line="78" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1IMUDriver_1a18b363490c9a8567d1e409d9eb49da6e" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void HamJet::Drivers::IMUDriver::UpdateAngularVelocity</definition>
+        <argsstring>()=0</argsstring>
+        <name>UpdateAngularVelocity</name>
+        <qualifiedname>HamJet::Drivers::IMUDriver::UpdateAngularVelocity</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1CHIMUMicroVRUDriver_1a0d4f3366032056b823a138c3fbf169af">UpdateAngularVelocity</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1Win32VRUDriver_1a8d82886e18f0e1a818fceffb373116be">UpdateAngularVelocity</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1XsensMTi2VRUDriver_1a7a4ae678b3374142664331e90eb28bca">UpdateAngularVelocity</reimplementedby>
+        <briefdescription>
+<para>Send a request to the IMU to report the latest angular velocity data. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/IMUDriver.h" line="82" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1IMUDriver_1adbb17cd428307023664061216b7e6a03" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool HamJet::Drivers::IMUDriver::ReadAngularVelocity</definition>
+        <argsstring>(EulerAngles &amp;velocity)=0</argsstring>
+        <name>ReadAngularVelocity</name>
+        <qualifiedname>HamJet::Drivers::IMUDriver::ReadAngularVelocity</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1CHIMUMicroVRUDriver_1a905c0cb8745314de66e625448270c007">ReadAngularVelocity</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1Win32VRUDriver_1a488e3d6c9a70069a2b92518a7374c267">ReadAngularVelocity</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1XsensMTi2VRUDriver_1a8c3e2aab37a40edf051a81a0f2e40415">ReadAngularVelocity</reimplementedby>
+        <param>
+          <type><ref refid="structHamJet_1_1Drivers_1_1IMUDriver_1_1EulerAngles" kindref="compound">EulerAngles</ref> &amp;</type>
+          <declname>velocity</declname>
+        </param>
+        <briefdescription>
+<para>Get the angular velocity reported by the IMU (f&apos;(Roll), f&apos;(Pitch), f&apos;(Yaw)) Relative to the vessel axes, with +Roll being to Starboard, +Pitch being Bow Down, +Yaw being to Starboard Units are rad/s Returns true if the angular velocity was set correctly, false otherwise. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If it returns false, the velocity will not be modified.</para>
+<para>PENDING: Check sign conventions we want to use </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/IMUDriver.h" line="92" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1IMUDriver_1a76b41bc223cc13c650c06046aee05e17" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void HamJet::Drivers::IMUDriver::UpdateAcceleration</definition>
+        <argsstring>()=0</argsstring>
+        <name>UpdateAcceleration</name>
+        <qualifiedname>HamJet::Drivers::IMUDriver::UpdateAcceleration</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1CHIMUMicroVRUDriver_1aabfce11468c7e6998ca75f913b4fbb64">UpdateAcceleration</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1Win32VRUDriver_1a5d0d63c19d5c852124824565d4f15af2">UpdateAcceleration</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1XsensMTi2VRUDriver_1af17909907a4f087af931e8c1659e54ec">UpdateAcceleration</reimplementedby>
+        <briefdescription>
+<para>Send a request to the IMU to report the latest acceleration data. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/IMUDriver.h" line="96" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1IMUDriver_1a025141dd10f9792e6addb22a4101fe95" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool HamJet::Drivers::IMUDriver::ReadAcceleration</definition>
+        <argsstring>(VesselAxes &amp;acceleration)=0</argsstring>
+        <name>ReadAcceleration</name>
+        <qualifiedname>HamJet::Drivers::IMUDriver::ReadAcceleration</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1CHIMUMicroVRUDriver_1adeab92ae1b7638af5c0b1efe344d50ab">ReadAcceleration</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1Win32VRUDriver_1a565238fa2a24358c4fa4e705660b3512">ReadAcceleration</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1XsensMTi2VRUDriver_1a63c2a9c126836f4a2aa0d5180e02a4c4">ReadAcceleration</reimplementedby>
+        <param>
+          <type><ref refid="structHamJet_1_1Drivers_1_1IMUDriver_1_1VesselAxes" kindref="compound">VesselAxes</ref> &amp;</type>
+          <declname>acceleration</declname>
+        </param>
+        <briefdescription>
+<para>Get the acceleration reported by the IMU (f&quot;(X), f&quot;(Y), f"(Z)) Relative to the vessel axes, with +X (Surge) being Ahead, +Y (Sway) being Starboard, +Z (Heave) being Down. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Units are m/s^2 Returns true if the acceleration was set correctly, false otherwise. If it returns false, the acceleration will not be modified. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/IMUDriver.h" line="104" column="22"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Generic IMU driver interface. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>The actual implementation is made available elsewhere. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="4">
+        <label>HamJet::Drivers::CHIMUMicroVRUDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1CHIMUMicroVRUDriver"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>HamJet::Drivers::IMUDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1IMUDriver"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>HamJet::Drivers::IMUDriverDiagnostics</label>
+        <link refid="classHamJet_1_1Drivers_1_1IMUDriverDiagnostics"/>
+      </node>
+      <node id="3">
+        <label>HamJet::Drivers::VRUDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1VRUDriver"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>HamJet::Drivers::Win32VRUDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1Win32VRUDriver"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>HamJet::Drivers::XsensMTi2VRUDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1XsensMTi2VRUDriver"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>HamJet::Drivers::IMUDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1IMUDriver"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>HamJet::Drivers::IMUDriverDiagnostics</label>
+        <link refid="classHamJet_1_1Drivers_1_1IMUDriverDiagnostics"/>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/IMUDriver.h" line="26" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/IMUDriver.h" bodystart="27" bodyend="108"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1Drivers_1_1IMUDriverDiagnostics_1a395b45925114e2d1bdd2f734c8e7064c" prot="public" virt="virtual"><scope>HamJet::Drivers::IMUDriver</scope><name>AccelerationX</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1IMUDriverDiagnostics_1add6b3f8fcba5d1d43545a37c751f42e5" prot="public" virt="virtual"><scope>HamJet::Drivers::IMUDriver</scope><name>AccelerationY</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1IMUDriverDiagnostics_1a38fb8300f4e4c3580025031bc8d07815" prot="public" virt="virtual"><scope>HamJet::Drivers::IMUDriver</scope><name>AccelerationZ</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1IMUDriver_1a9ffb830e42c91ae774d9b99e13d89efd" prot="public" virt="pure-virtual"><scope>HamJet::Drivers::IMUDriver</scope><name>HasData</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1IMUDriverDiagnostics_1a6e6b436ca2f46b12c4f1d1847b291ede" prot="public" virt="non-virtual"><scope>HamJet::Drivers::IMUDriver</scope><name>IMUDriverDiagnostics</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1IMUDriver_1a4c07c28f887f4789c029a4b0744b93bc" prot="public" virt="non-virtual"><scope>HamJet::Drivers::IMUDriver</scope><name>IsValid</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1IMUDriver_1a4908e7bda3817d51fbc0b7e618b004a6" prot="public" virt="non-virtual"><scope>HamJet::Drivers::IMUDriver</scope><name>IsValid</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1IMUDriverDiagnostics_1af8a5ee9c906f635ec6b32cc30d983c91" prot="public" virt="virtual"><scope>HamJet::Drivers::IMUDriver</scope><name>PitchAngle</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1IMUDriverDiagnostics_1a82d97c5057ff32614685e6c6c0c5c848" prot="public" virt="virtual"><scope>HamJet::Drivers::IMUDriver</scope><name>PitchVelocity</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1IMUDriver_1a025141dd10f9792e6addb22a4101fe95" prot="public" virt="pure-virtual"><scope>HamJet::Drivers::IMUDriver</scope><name>ReadAcceleration</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1IMUDriver_1adbb17cd428307023664061216b7e6a03" prot="public" virt="pure-virtual"><scope>HamJet::Drivers::IMUDriver</scope><name>ReadAngularVelocity</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1IMUDriverDiagnostics_1ad65b57b045351c3d9dccaa2233593471" prot="public" virt="virtual"><scope>HamJet::Drivers::IMUDriver</scope><name>RollAngle</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1IMUDriverDiagnostics_1a45c1c05916b62da20546372c5d6b0309" prot="public" virt="virtual"><scope>HamJet::Drivers::IMUDriver</scope><name>RollVelocity</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1IMUDriver_1ab5533b6a1f13a7e946e51fd4d96b0131" prot="public" virt="pure-virtual"><scope>HamJet::Drivers::IMUDriver</scope><name>SetOrientation</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1IMUDriverDiagnostics_1a1957ee257423cc63ed288ea8fe11338b" prot="public" virt="virtual"><scope>HamJet::Drivers::IMUDriver</scope><name>Status</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1IMUDriver_1a76b41bc223cc13c650c06046aee05e17" prot="public" virt="pure-virtual"><scope>HamJet::Drivers::IMUDriver</scope><name>UpdateAcceleration</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1IMUDriver_1af7c600d7009b37cc91787009ba09c0e2" prot="public" virt="pure-virtual"><scope>HamJet::Drivers::IMUDriver</scope><name>UpdateAll</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1IMUDriver_1a18b363490c9a8567d1e409d9eb49da6e" prot="public" virt="pure-virtual"><scope>HamJet::Drivers::IMUDriver</scope><name>UpdateAngularVelocity</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1IMUDriverDiagnostics_1a15f3df1f1f788f4318ef2d38af946713" prot="public" virt="virtual"><scope>HamJet::Drivers::IMUDriver</scope><name>UpdatesPerSecond</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1IMUDriverDiagnostics_1abd157190b3d27b739fa8edd27dd5f4c0" prot="public" virt="virtual"><scope>HamJet::Drivers::IMUDriver</scope><name>YawAngle</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1IMUDriverDiagnostics_1acce241d22129056301646306d9d720b3" prot="public" virt="virtual"><scope>HamJet::Drivers::IMUDriver</scope><name>YawVelocity</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

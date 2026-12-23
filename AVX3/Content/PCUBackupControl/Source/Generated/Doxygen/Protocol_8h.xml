@@ -1,0 +1,1958 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="Protocol_8h" kind="file" language="C++">
+    <compoundname>Protocol.h</compoundname>
+    <includes refid="Blob_8h" local="yes">HamRTime/Collections/Blob.h</includes>
+    <includes local="yes">HJDataUtilities/IPackable.h</includes>
+    <includes local="yes">HJDataUtilities/BaseTypes.h</includes>
+    <includes refid="PGN_8h" local="yes">AVX3Protocol/PGN.h</includes>
+    <includes local="yes">BaseProtocol/IParameterGroup.h</includes>
+    <includes local="yes">BaseProtocol/BaseParameterPairs.h</includes>
+    <includes local="yes">AVX3Types/Types.h</includes>
+    <includes local="yes">HJTypes/Types.h</includes>
+    <includes local="yes">XCTypes/Types.h</includes>
+    <includes local="yes">NMEA0183Types/Types.h</includes>
+    <includes refid="ProtocolDefinitions_8h" local="yes">AVX3Protocol/ProtocolDefinitions.h</includes>
+    <includedby refid="BackupMembership_8h" local="yes">C:/Development/AVX3Linux/AVX3/Content/Common/Interface/BackupMembership.h</includedby>
+    <includedby refid="BusStatus_8h" local="yes">C:/Development/AVX3Linux/AVX3/Content/Common/Interface/BusStatus.h</includedby>
+    <includedby refid="ElectionMonitor_8h" local="yes">C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ElectionMonitor.h</includedby>
+    <includedby refid="Leadership_8h" local="yes">C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Leadership.h</includedby>
+    <includedby refid="Membership_8h" local="yes">C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Membership.h</includedby>
+    <includedby refid="PCH_8h" local="yes">C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PCH.h</includedby>
+    <includedby refid="PCHTest_8h" local="yes">C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PCHTest.h</includedby>
+    <includedby refid="Pacemaker_8h" local="yes">C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Pacemaker.h</includedby>
+    <includedby refid="PropulsionLineMembership_8h" local="yes">C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PropulsionLineMembership.h</includedby>
+    <includedby refid="RemoteMembership_8h" local="yes">C:/Development/AVX3Linux/AVX3/Content/Common/Interface/RemoteMembership.h</includedby>
+    <includedby refid="StatusLamp_8h" local="yes">C:/Development/AVX3Linux/AVX3/Content/Common/Interface/StatusLamp.h</includedby>
+    <includedby refid="VesselIdentityManager_8h" local="yes">C:/Development/AVX3Linux/AVX3/Content/Common/Interface/VesselIdentityManager.h</includedby>
+    <includedby refid="VesselOrPropulsionLineMembership_8h" local="yes">C:/Development/AVX3Linux/AVX3/Content/Common/Interface/VesselOrPropulsionLineMembership.h</includedby>
+    <includedby refid="CumulativeRegistrationUpdateData_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3NodeDataStore/Interface/AVX3NodeDataStore/CumulativeRegistrationUpdateData.h</includedby>
+    <includedby refid="NodeDataManager_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3NodeDataStore/Interface/AVX3NodeDataStore/NodeDataManager.h</includedby>
+    <includedby refid="NodeDataStorage_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3NodeDataStore/Interface/AVX3NodeDataStore/NodeDataStorage.h</includedby>
+    <includedby refid="NodeTracker_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemAccess/AVX3SystemTracking/Interface/AVX3SystemTracking/NodeTracker.h</includedby>
+    <includedby refid="AdvancedController_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/AdvancedController.h</includedby>
+    <includedby refid="BackupControlSet_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/Area/BackupControlSet.h</includedby>
+    <includedby refid="EngineerHMI_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/Area/EngineerHMI.h</includedby>
+    <includedby refid="FireFightingControlSet_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/Area/FireFightingControlSet.h</includedby>
+    <includedby refid="NavigationControlSet_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/Area/NavigationControlSet.h</includedby>
+    <includedby refid="OperatorHMI_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/Area/OperatorHMI.h</includedby>
+    <includedby refid="SharedGearboxInput_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/Area/SharedGearboxInput.h</includedby>
+    <includedby refid="StandardControlSet_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/Area/StandardControlSet.h</includedby>
+    <includedby refid="TargetedControlSet_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/Area/TargetedControlSet.h</includedby>
+    <includedby refid="ThreeAxisControlSet_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/Area/ThreeAxisControlSet.h</includedby>
+    <includedby refid="UserHMI_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/Area/UserHMI.h</includedby>
+    <includedby refid="AssociatedAlarmAckOrSilenceHMI_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/AssociatedAlarmAckOrSilenceHMI.h</includedby>
+    <includedby refid="Autopilot_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/Autopilot.h</includedby>
+    <includedby refid="AutopilotController_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/AutopilotController.h</includedby>
+    <includedby refid="DisplayController_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/DisplayController.h</includedby>
+    <includedby refid="ElectricalSystemController_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/ElectricalSystemController.h</includedby>
+    <includedby refid="ElectricalSystemErrorController_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/ElectricalSystemErrorController.h</includedby>
+    <includedby refid="ElectricalSystem_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/ExternalInterfaces/ElectricalSystem.h</includedby>
+    <includedby refid="ElectricalSystemInterface_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/ExternalInterfaces/ElectricalSystemInterface.h</includedby>
+    <includedby refid="EnergyStorageSystem_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/ExternalInterfaces/EnergyStorageSystem.h</includedby>
+    <includedby refid="SupportInterface_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/ExternalInterfaces/SupportInterface.h</includedby>
+    <includedby refid="NotificationIndicator_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/NotificationIndicator.h</includedby>
+    <includedby refid="Platform_2AVX3SystemModel_2Interface_2AVX3SystemModel_2Layout_2PropulsionLine_2BackupDemandController_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/PropulsionLine/BackupDemandController.h</includedby>
+    <includedby refid="DirectPropulsionController_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/PropulsionLine/DirectPropulsionController.h</includedby>
+    <includedby refid="ElectricMachineInterface_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/PropulsionLine/ElectricMachineInterface.h</includedby>
+    <includedby refid="Engine_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/PropulsionLine/Engine.h</includedby>
+    <includedby refid="ExternalHybridControlInterface_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/PropulsionLine/ExternalHybridControlInterface.h</includedby>
+    <includedby refid="FFSController_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/PropulsionLine/FFSController.h</includedby>
+    <includedby refid="Gearbox_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/PropulsionLine/Gearbox.h</includedby>
+    <includedby refid="IOExpander_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/PropulsionLine/IOExpander.h</includedby>
+    <includedby refid="JetReverse_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/PropulsionLine/JetReverse.h</includedby>
+    <includedby refid="JetSteering_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/PropulsionLine/JetSteering.h</includedby>
+    <includedby refid="LocalDemandController_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/PropulsionLine/LocalDemandController.h</includedby>
+    <includedby refid="PropulsionErrorController_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/PropulsionLine/PropulsionErrorController.h</includedby>
+    <includedby refid="PropulsionLine_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/PropulsionLine/PropulsionLine.h</includedby>
+    <includedby refid="PropulsionOutputController_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/PropulsionLine/PropulsionOutputController.h</includedby>
+    <includedby refid="RemoteController_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/RemoteController.h</includedby>
+    <includedby refid="RemoteDemandController_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/RemoteDemandController.h</includedby>
+    <includedby refid="RemoteErrorController_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/RemoteErrorController.h</includedby>
+    <includedby refid="RemoteNetworkExtender_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/RemoteNetworkExtender.h</includedby>
+    <includedby refid="RemoteNotificationController_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/RemoteNotificationController.h</includedby>
+    <includedby refid="UnitMonitor_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/UnitMonitor.h</includedby>
+    <includedby refid="VesselIOExpander_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/VesselIOExpander.h</includedby>
+    <includedby refid="SystemConstraints_8h" local="yes">C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/SystemConstraints.h</includedby>
+    <includedby refid="BackupAvailabilityManager_8h" local="yes">Source/BackupAvailabilityManager.h</includedby>
+    <includedby refid="Content_2PCUBackupControl_2Source_2BackupDemandController_8h" local="yes">Source/BackupDemandController.h</includedby>
+    <includedby refid="BackupErrorControllerData_8h" local="yes">Source/BackupErrorControllerData.h</includedby>
+    <includedby refid="BackupIndicationController_8h" local="yes">Source/BackupIndicationController.h</includedby>
+    <includedby refid="BackupSourceManager_8h" local="yes">Source/BackupSourceManager.h</includedby>
+    <includedby refid="FrameTunnelManager_8h" local="yes">Source/FrameTunnelManager.h</includedby>
+    <includedby refid="PCUBackupControlDiagnostics_8h" local="yes">Source/Generated/PCUBackupControlDiagnostics.h</includedby>
+    <incdepgraph>
+      <node id="9">
+        <label>AVX3Types/Types.h</label>
+      </node>
+      <node id="8">
+        <label>BaseProtocol/BaseParameterPairs.h</label>
+      </node>
+      <node id="7">
+        <label>BaseProtocol/IParameterGroup.h</label>
+      </node>
+      <node id="6">
+        <label>AVX3Protocol/PGN.h</label>
+        <link refid="PGN_8h"/>
+      </node>
+      <node id="1">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3Protocol/Interface/AVX3Protocol/Protocol.h</label>
+        <link refid="Protocol_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>AVX3Protocol/ProtocolDefinitions.h</label>
+        <link refid="ProtocolDefinitions_8h"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>HamRTime/Collections/Blob.h</label>
+        <link refid="Blob_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>HJDataUtilities/BaseTypes.h</label>
+      </node>
+      <node id="4">
+        <label>HJDataUtilities/IPackable.h</label>
+      </node>
+      <node id="10">
+        <label>HJTypes/Types.h</label>
+      </node>
+      <node id="12">
+        <label>NMEA0183Types/Types.h</label>
+      </node>
+      <node id="11">
+        <label>XCTypes/Types.h</label>
+      </node>
+      <node id="3">
+        <label>stdint.h</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="2">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/BackupMembership.h</label>
+        <link refid="BackupMembership_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/BusStatus.h</label>
+        <link refid="BusStatus_8h"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="142">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Context.h</label>
+        <link refid="Context_8h"/>
+        <childnode refid="42" relation="include">
+        </childnode>
+      </node>
+      <node id="55">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Cyclers.h</label>
+        <link refid="Cyclers_8h"/>
+        <childnode refid="42" relation="include">
+        </childnode>
+      </node>
+      <node id="41">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/DiagnosticItem.h</label>
+        <link refid="DiagnosticItem_8h"/>
+      </node>
+      <node id="8">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ElectionMonitor.h</label>
+        <link refid="ElectionMonitor_8h"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="126">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ElectricalSystemSubCode.h</label>
+        <link refid="ElectricalSystemSubCode_8h"/>
+        <childnode refid="55" relation="include">
+        </childnode>
+      </node>
+      <node id="27">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ErrorController.h</label>
+        <link refid="ErrorController_8h"/>
+      </node>
+      <node id="28">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ErrorControllerData.h</label>
+        <link refid="ErrorControllerData_8h"/>
+        <childnode refid="29" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Leadership.h</label>
+        <link refid="Leadership_8h"/>
+      </node>
+      <node id="31">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/MainTask.h</label>
+        <link refid="MainTask_8h"/>
+      </node>
+      <node id="9">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ManualMembership.h</label>
+        <link refid="ManualMembership_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Membership.h</label>
+        <link refid="Membership_8h"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/MembershipManager.h</label>
+        <link refid="MembershipManager_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="30">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Node.h</label>
+        <link refid="Content_2Common_2Interface_2Node_8h"/>
+        <childnode refid="31" relation="include">
+        </childnode>
+      </node>
+      <node id="125">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Notification.h</label>
+        <link refid="Notification_8h"/>
+        <childnode refid="126" relation="include">
+        </childnode>
+        <childnode refid="127" relation="include">
+        </childnode>
+        <childnode refid="42" relation="include">
+        </childnode>
+        <childnode refid="129" relation="include">
+        </childnode>
+        <childnode refid="130" relation="include">
+        </childnode>
+      </node>
+      <node id="127">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/NotificationController.h</label>
+        <link refid="NotificationController_8h"/>
+        <childnode refid="128" relation="include">
+        </childnode>
+      </node>
+      <node id="148">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/NotificationData.h</label>
+        <link refid="NotificationData_8h"/>
+        <childnode refid="149" relation="include">
+        </childnode>
+        <childnode refid="152" relation="include">
+        </childnode>
+        <childnode refid="150" relation="include">
+        </childnode>
+        <childnode refid="153" relation="include">
+        </childnode>
+      </node>
+      <node id="42">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/NotificationDataUtilities.h</label>
+        <link refid="NotificationDataUtilities_8h"/>
+      </node>
+      <node id="149">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/NotificationDatabase.h</label>
+        <link refid="NotificationDatabase_8h"/>
+        <childnode refid="130" relation="include">
+        </childnode>
+        <childnode refid="150" relation="include">
+        </childnode>
+        <childnode refid="151" relation="include">
+        </childnode>
+      </node>
+      <node id="129">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/NotificationGenerator.h</label>
+        <link refid="NotificationGenerator_8h"/>
+        <childnode refid="127" relation="include">
+        </childnode>
+      </node>
+      <node id="130">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/NotificationScheduler.h</label>
+        <link refid="NotificationScheduler_8h"/>
+      </node>
+      <node id="4">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PCH.h</label>
+        <link refid="PCH_8h"/>
+      </node>
+      <node id="5">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PCHTest.h</label>
+        <link refid="PCHTest_8h"/>
+      </node>
+      <node id="19">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Pacemaker.h</label>
+        <link refid="Pacemaker_8h"/>
+      </node>
+      <node id="12">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PrivateMembership.h</label>
+        <link refid="PrivateMembership_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="14">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PropulsionLineMembership.h</label>
+        <link refid="PropulsionLineMembership_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="139">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/RecordedAddressesReporter.h</label>
+        <link refid="RecordedAddressesReporter_8h"/>
+        <childnode refid="39" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/RemoteMembership.h</label>
+        <link refid="RemoteMembership_8h"/>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+      </node>
+      <node id="152">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ScheduledNotification.h</label>
+        <link refid="ScheduledNotification_8h"/>
+        <childnode refid="130" relation="include">
+        </childnode>
+      </node>
+      <node id="150">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/SounderNotificationDatabase.h</label>
+        <link refid="SounderNotificationDatabase_8h"/>
+      </node>
+      <node id="20">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/StatusLamp.h</label>
+        <link refid="StatusLamp_8h"/>
+      </node>
+      <node id="153">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/SummaryNotificationData.h</label>
+        <link refid="SummaryNotificationData_8h"/>
+        <childnode refid="151" relation="include">
+        </childnode>
+      </node>
+      <node id="151">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/SummaryNotificationDatabase.h</label>
+        <link refid="SummaryNotificationDatabase_8h"/>
+      </node>
+      <node id="17">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/SupportMembership.h</label>
+        <link refid="SupportMembership_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/SystemMembership.h</label>
+        <link refid="SystemMembership_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+      </node>
+      <node id="37">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/SystemModelManager.h</label>
+        <link refid="SystemModelManager_8h"/>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="38" relation="include">
+        </childnode>
+      </node>
+      <node id="21">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/VesselIdentityManager.h</label>
+        <link refid="VesselIdentityManager_8h"/>
+      </node>
+      <node id="18">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/VesselMembership.h</label>
+        <link refid="VesselMembership_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="15">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/VesselOrPropulsionLineMembership.h</label>
+        <link refid="VesselOrPropulsionLineMembership_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="50">
+        <label>Source/BackupAvailabilityManager.h</label>
+        <link refid="BackupAvailabilityManager_8h"/>
+      </node>
+      <node id="48">
+        <label>Source/BackupDemandController.h</label>
+        <link refid="Content_2PCUBackupControl_2Source_2BackupDemandController_8h"/>
+      </node>
+      <node id="29">
+        <label>Source/BackupErrorControllerData.h</label>
+        <link refid="BackupErrorControllerData_8h"/>
+      </node>
+      <node id="49">
+        <label>Source/BackupIndex.h</label>
+        <link refid="BackupIndex_8h"/>
+        <childnode refid="50" relation="include">
+        </childnode>
+        <childnode refid="48" relation="include">
+        </childnode>
+        <childnode refid="51" relation="include">
+        </childnode>
+      </node>
+      <node id="51">
+        <label>Source/BackupIndicationController.h</label>
+        <link refid="BackupIndicationController_8h"/>
+      </node>
+      <node id="38">
+        <label>Source/BackupModelManager.h</label>
+        <link refid="BackupModelManager_8h"/>
+        <childnode refid="39" relation="include">
+        </childnode>
+      </node>
+      <node id="128">
+        <label>Source/BackupNotificationController.h</label>
+        <link refid="BackupNotificationController_8h"/>
+      </node>
+      <node id="158">
+        <label>Source/BackupSourceManager.h</label>
+        <link refid="BackupSourceManager_8h"/>
+      </node>
+      <node id="159">
+        <label>Source/FrameTunnelManager.h</label>
+        <link refid="FrameTunnelManager_8h"/>
+      </node>
+      <node id="52">
+        <label>Source/Generated/PCUBackupControlDiagnostics.h</label>
+        <link refid="PCUBackupControlDiagnostics_8h"/>
+        <childnode refid="39" relation="include">
+        </childnode>
+      </node>
+      <node id="39">
+        <label>Source/PCUBackupControl.h</label>
+        <link refid="PCUBackupControl_8h"/>
+      </node>
+      <node id="7">
+        <label>Source/PCUBackupControlUnitMonitor.h</label>
+        <link refid="PCUBackupControlUnitMonitor_8h"/>
+      </node>
+      <node id="22">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3NodeDataStore/Interface/AVX3NodeDataStore/CumulativeRegistrationUpdateData.h</label>
+        <link refid="CumulativeRegistrationUpdateData_8h"/>
+        <childnode refid="23" relation="include">
+        </childnode>
+      </node>
+      <node id="140">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3NodeDataStore/Interface/AVX3NodeDataStore/MemberMap.h</label>
+        <link refid="MemberMap_8h"/>
+        <childnode refid="25" relation="include">
+        </childnode>
+      </node>
+      <node id="25">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3NodeDataStore/Interface/AVX3NodeDataStore/NodeDataManager.h</label>
+        <link refid="NodeDataManager_8h"/>
+      </node>
+      <node id="23">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3NodeDataStore/Interface/AVX3NodeDataStore/NodeDataStorage.h</label>
+        <link refid="NodeDataStorage_8h"/>
+        <childnode refid="24" relation="include">
+        </childnode>
+      </node>
+      <node id="24">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3NodeDataStore/Interface/AVX3NodeDataStore/NodeRecord.h</label>
+        <link refid="NodeRecord_8h"/>
+        <childnode refid="25" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3Protocol/Interface/AVX3Protocol/Protocol.h</label>
+        <link refid="Protocol_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="33" relation="include">
+        </childnode>
+        <childnode refid="53" relation="include">
+        </childnode>
+        <childnode refid="77" relation="include">
+        </childnode>
+        <childnode refid="79" relation="include">
+        </childnode>
+        <childnode refid="80" relation="include">
+        </childnode>
+        <childnode refid="82" relation="include">
+        </childnode>
+        <childnode refid="83" relation="include">
+        </childnode>
+        <childnode refid="84" relation="include">
+        </childnode>
+        <childnode refid="85" relation="include">
+        </childnode>
+        <childnode refid="86" relation="include">
+        </childnode>
+        <childnode refid="87" relation="include">
+        </childnode>
+        <childnode refid="88" relation="include">
+        </childnode>
+        <childnode refid="89" relation="include">
+        </childnode>
+        <childnode refid="90" relation="include">
+        </childnode>
+        <childnode refid="91" relation="include">
+        </childnode>
+        <childnode refid="92" relation="include">
+        </childnode>
+        <childnode refid="93" relation="include">
+        </childnode>
+        <childnode refid="96" relation="include">
+        </childnode>
+        <childnode refid="94" relation="include">
+        </childnode>
+        <childnode refid="97" relation="include">
+        </childnode>
+        <childnode refid="98" relation="include">
+        </childnode>
+        <childnode refid="99" relation="include">
+        </childnode>
+        <childnode refid="100" relation="include">
+        </childnode>
+        <childnode refid="101" relation="include">
+        </childnode>
+        <childnode refid="103" relation="include">
+        </childnode>
+        <childnode refid="104" relation="include">
+        </childnode>
+        <childnode refid="105" relation="include">
+        </childnode>
+        <childnode refid="106" relation="include">
+        </childnode>
+        <childnode refid="107" relation="include">
+        </childnode>
+        <childnode refid="108" relation="include">
+        </childnode>
+        <childnode refid="110" relation="include">
+        </childnode>
+        <childnode refid="114" relation="include">
+        </childnode>
+        <childnode refid="115" relation="include">
+        </childnode>
+        <childnode refid="117" relation="include">
+        </childnode>
+        <childnode refid="118" relation="include">
+        </childnode>
+        <childnode refid="121" relation="include">
+        </childnode>
+        <childnode refid="122" relation="include">
+        </childnode>
+        <childnode refid="123" relation="include">
+        </childnode>
+        <childnode refid="132" relation="include">
+        </childnode>
+        <childnode refid="133" relation="include">
+        </childnode>
+        <childnode refid="124" relation="include">
+        </childnode>
+        <childnode refid="136" relation="include">
+        </childnode>
+        <childnode refid="137" relation="include">
+        </childnode>
+        <childnode refid="138" relation="include">
+        </childnode>
+        <childnode refid="50" relation="include">
+        </childnode>
+        <childnode refid="48" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+        <childnode refid="51" relation="include">
+        </childnode>
+        <childnode refid="158" relation="include">
+        </childnode>
+        <childnode refid="159" relation="include">
+        </childnode>
+        <childnode refid="52" relation="include">
+        </childnode>
+      </node>
+      <node id="57">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemAccess/AVX3SystemTracking/Interface/AVX3SystemTracking/BackupFaultCache.h</label>
+        <link refid="BackupFaultCache_8h"/>
+        <childnode refid="29" relation="include">
+        </childnode>
+      </node>
+      <node id="58">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemAccess/AVX3SystemTracking/Interface/AVX3SystemTracking/CombinedPropulsionLineFaultCache.h</label>
+        <link refid="CombinedPropulsionLineFaultCache_8h"/>
+      </node>
+      <node id="56">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemAccess/AVX3SystemTracking/Interface/AVX3SystemTracking/FaultCache.h</label>
+        <link refid="FaultCache_8h"/>
+        <childnode refid="57" relation="include">
+        </childnode>
+        <childnode refid="58" relation="include">
+        </childnode>
+        <childnode refid="59" relation="include">
+        </childnode>
+        <childnode refid="60" relation="include">
+        </childnode>
+      </node>
+      <node id="32">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemAccess/AVX3SystemTracking/Interface/AVX3SystemTracking/GroupMemberNodeTracker.h</label>
+        <link refid="GroupMemberNodeTracker_8h"/>
+      </node>
+      <node id="26">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemAccess/AVX3SystemTracking/Interface/AVX3SystemTracking/NodeTracker.h</label>
+        <link refid="NodeTracker_8h"/>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+      </node>
+      <node id="59">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemAccess/AVX3SystemTracking/Interface/AVX3SystemTracking/PropulsionLineFaultCache.h</label>
+        <link refid="PropulsionLineFaultCache_8h"/>
+      </node>
+      <node id="60">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemAccess/AVX3SystemTracking/Interface/AVX3SystemTracking/RemoteFaultCache.h</label>
+        <link refid="RemoteFaultCache_8h"/>
+      </node>
+      <node id="35">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Caster.h</label>
+        <link refid="Caster_8h"/>
+        <childnode refid="27" relation="include">
+        </childnode>
+      </node>
+      <node id="43">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/ElectricalSystemLookup.h</label>
+        <link refid="ElectricalSystemLookup_8h"/>
+      </node>
+      <node id="33">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/AdvancedController.h</label>
+        <link refid="AdvancedController_8h"/>
+        <childnode refid="34" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="61">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/Area/Area.h</label>
+        <link refid="Area_8h"/>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="53">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/Area/BackupControlSet.h</label>
+        <link refid="BackupControlSet_8h"/>
+        <childnode refid="54" relation="include">
+        </childnode>
+        <childnode refid="62" relation="include">
+        </childnode>
+        <childnode refid="50" relation="include">
+        </childnode>
+        <childnode refid="49" relation="include">
+        </childnode>
+      </node>
+      <node id="54">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/Area/ControlStation.h</label>
+        <link refid="ControlStation_8h"/>
+        <childnode refid="55" relation="include">
+        </childnode>
+        <childnode refid="56" relation="include">
+        </childnode>
+        <childnode refid="61" relation="include">
+        </childnode>
+        <childnode refid="62" relation="include">
+        </childnode>
+        <childnode refid="63" relation="include">
+        </childnode>
+        <childnode refid="68" relation="include">
+        </childnode>
+        <childnode refid="69" relation="include">
+        </childnode>
+        <childnode refid="70" relation="include">
+        </childnode>
+        <childnode refid="71" relation="include">
+        </childnode>
+        <childnode refid="72" relation="include">
+        </childnode>
+        <childnode refid="73" relation="include">
+        </childnode>
+        <childnode refid="74" relation="include">
+        </childnode>
+        <childnode refid="75" relation="include">
+        </childnode>
+        <childnode refid="76" relation="include">
+        </childnode>
+      </node>
+      <node id="144">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/Area/DualInput.h</label>
+        <link refid="DualInput_8h"/>
+        <childnode refid="84" relation="include">
+        </childnode>
+        <childnode refid="64" relation="include">
+        </childnode>
+      </node>
+      <node id="77">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/Area/EngineerHMI.h</label>
+        <link refid="EngineerHMI_8h"/>
+        <childnode refid="78" relation="include">
+        </childnode>
+        <childnode refid="74" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="78">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/Area/EngineeringStation.h</label>
+        <link refid="EngineeringStation_8h"/>
+        <childnode refid="61" relation="include">
+        </childnode>
+      </node>
+      <node id="79">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/Area/FireFightingControlSet.h</label>
+        <link refid="FireFightingControlSet_8h"/>
+        <childnode refid="54" relation="include">
+        </childnode>
+        <childnode refid="70" relation="include">
+        </childnode>
+      </node>
+      <node id="80">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/Area/NavigationControlSet.h</label>
+        <link refid="NavigationControlSet_8h"/>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="81" relation="include">
+        </childnode>
+      </node>
+      <node id="81">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/Area/OperatingPosition.h</label>
+        <link refid="OperatingPosition_8h"/>
+        <childnode refid="54" relation="include">
+        </childnode>
+      </node>
+      <node id="82">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/Area/OperatorHMI.h</label>
+        <link refid="OperatorHMI_8h"/>
+        <childnode refid="81" relation="include">
+        </childnode>
+      </node>
+      <node id="145">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/Area/RemoteControlSet.h</label>
+        <link refid="RemoteControlSet_8h"/>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="80" relation="include">
+        </childnode>
+        <childnode refid="84" relation="include">
+        </childnode>
+        <childnode refid="85" relation="include">
+        </childnode>
+        <childnode refid="86" relation="include">
+        </childnode>
+      </node>
+      <node id="83">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/Area/SharedGearboxInput.h</label>
+        <link refid="SharedGearboxInput_8h"/>
+        <childnode refid="54" relation="include">
+        </childnode>
+      </node>
+      <node id="84">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/Area/StandardControlSet.h</label>
+        <link refid="StandardControlSet_8h"/>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="81" relation="include">
+        </childnode>
+        <childnode refid="75" relation="include">
+        </childnode>
+        <childnode refid="50" relation="include">
+        </childnode>
+      </node>
+      <node id="85">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/Area/TargetedControlSet.h</label>
+        <link refid="TargetedControlSet_8h"/>
+        <childnode refid="81" relation="include">
+        </childnode>
+      </node>
+      <node id="86">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/Area/ThreeAxisControlSet.h</label>
+        <link refid="ThreeAxisControlSet_8h"/>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="81" relation="include">
+        </childnode>
+        <childnode refid="71" relation="include">
+        </childnode>
+        <childnode refid="72" relation="include">
+        </childnode>
+        <childnode refid="73" relation="include">
+        </childnode>
+      </node>
+      <node id="87">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/Area/UserHMI.h</label>
+        <link refid="UserHMI_8h"/>
+        <childnode refid="77" relation="include">
+        </childnode>
+        <childnode refid="82" relation="include">
+        </childnode>
+      </node>
+      <node id="88">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/AssociatedAlarmAckOrSilenceHMI.h</label>
+        <link refid="AssociatedAlarmAckOrSilenceHMI_8h"/>
+        <childnode refid="68" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="89">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/Autopilot.h</label>
+        <link refid="Autopilot_8h"/>
+        <childnode refid="74" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="90">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/AutopilotController.h</label>
+        <link refid="AutopilotController_8h"/>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="44">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/Checks/FireFightingControlSetCheck.h</label>
+        <link refid="FireFightingControlSetCheck_8h"/>
+      </node>
+      <node id="45">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/Checks/OperatorHMICheck.h</label>
+        <link refid="OperatorHMICheck_8h"/>
+      </node>
+      <node id="46">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/Checks/PropulsionLineCheck.h</label>
+        <link refid="PropulsionLineCheck_8h"/>
+      </node>
+      <node id="47">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/Checks/RemoteControlSetCheck.h</label>
+        <link refid="RemoteControlSetCheck_8h"/>
+      </node>
+      <node id="112">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/CombinedUnitMonitor.h</label>
+        <link refid="CombinedUnitMonitor_8h"/>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="141">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/ControlSetContext.h</label>
+        <link refid="ControlSetContext_8h"/>
+        <childnode refid="142" relation="include">
+        </childnode>
+        <childnode refid="122" relation="include">
+        </childnode>
+        <childnode refid="143" relation="include">
+        </childnode>
+      </node>
+      <node id="134">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/CrossBusUnitMonitor.h</label>
+        <link refid="CrossBusUnitMonitor_8h"/>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="91">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/DisplayController.h</label>
+        <link refid="DisplayController_8h"/>
+        <childnode refid="74" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="92">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/ElectricalSystemController.h</label>
+        <link refid="ElectricalSystemController_8h"/>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="93">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/ElectricalSystemErrorController.h</label>
+        <link refid="ElectricalSystemErrorController_8h"/>
+        <childnode refid="94" relation="include">
+        </childnode>
+      </node>
+      <node id="96">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/ExternalInterfaces/ElectricalSystem.h</label>
+        <link refid="ElectricalSystem_8h"/>
+        <childnode refid="43" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="94">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/ExternalInterfaces/ElectricalSystemInterface.h</label>
+        <link refid="ElectricalSystemInterface_8h"/>
+        <childnode refid="95" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="97">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/ExternalInterfaces/EnergyStorageSystem.h</label>
+        <link refid="EnergyStorageSystem_8h"/>
+        <childnode refid="43" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="98">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/ExternalInterfaces/SupportInterface.h</label>
+        <link refid="SupportInterface_8h"/>
+        <childnode refid="54" relation="include">
+        </childnode>
+        <childnode refid="78" relation="include">
+        </childnode>
+        <childnode refid="74" relation="include">
+        </childnode>
+      </node>
+      <node id="99">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/NotificationIndicator.h</label>
+        <link refid="NotificationIndicator_8h"/>
+        <childnode refid="74" relation="include">
+        </childnode>
+      </node>
+      <node id="100">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/PropulsionLine/BackupDemandController.h</label>
+        <link refid="Platform_2AVX3SystemModel_2Interface_2AVX3SystemModel_2Layout_2PropulsionLine_2BackupDemandController_8h"/>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="119">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/PropulsionLine/BackupUnitMonitor.h</label>
+        <link refid="BackupUnitMonitor_8h"/>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="101">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/PropulsionLine/DirectPropulsionController.h</label>
+        <link refid="DirectPropulsionController_8h"/>
+        <childnode refid="102" relation="include">
+        </childnode>
+      </node>
+      <node id="103">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/PropulsionLine/ElectricMachineInterface.h</label>
+        <link refid="ElectricMachineInterface_8h"/>
+        <childnode refid="95" relation="include">
+        </childnode>
+      </node>
+      <node id="104">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/PropulsionLine/Engine.h</label>
+        <link refid="Engine_8h"/>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="105">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/PropulsionLine/ExternalHybridControlInterface.h</label>
+        <link refid="ExternalHybridControlInterface_8h"/>
+        <childnode refid="68" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="106">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/PropulsionLine/FFSController.h</label>
+        <link refid="FFSController_8h"/>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="107">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/PropulsionLine/Gearbox.h</label>
+        <link refid="Gearbox_8h"/>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="108">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/PropulsionLine/IOExpander.h</label>
+        <link refid="IOExpander_8h"/>
+        <childnode refid="109" relation="include">
+        </childnode>
+      </node>
+      <node id="110">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/PropulsionLine/JetReverse.h</label>
+        <link refid="JetReverse_8h"/>
+        <childnode refid="111" relation="include">
+        </childnode>
+        <childnode refid="113" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="114">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/PropulsionLine/JetSteering.h</label>
+        <link refid="JetSteering_8h"/>
+        <childnode refid="111" relation="include">
+        </childnode>
+        <childnode refid="113" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="115">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/PropulsionLine/LocalDemandController.h</label>
+        <link refid="LocalDemandController_8h"/>
+        <childnode refid="116" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="117">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/PropulsionLine/PropulsionErrorController.h</label>
+        <link refid="PropulsionErrorController_8h"/>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="118">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/PropulsionLine/PropulsionLine.h</label>
+        <link refid="PropulsionLine_8h"/>
+        <childnode refid="119" relation="include">
+        </childnode>
+        <childnode refid="107" relation="include">
+        </childnode>
+        <childnode refid="120" relation="include">
+        </childnode>
+        <childnode refid="121" relation="include">
+        </childnode>
+        <childnode refid="111" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+        <childnode refid="50" relation="include">
+        </childnode>
+      </node>
+      <node id="120">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/PropulsionLine/PropulsionLineUnitMonitor.h</label>
+        <link refid="PropulsionLineUnitMonitor_8h"/>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="121">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/PropulsionLine/PropulsionOutputController.h</label>
+        <link refid="PropulsionOutputController_8h"/>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="122">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/RemoteController.h</label>
+        <link refid="RemoteController_8h"/>
+        <childnode refid="112" relation="include">
+        </childnode>
+        <childnode refid="96" relation="include">
+        </childnode>
+        <childnode refid="123" relation="include">
+        </childnode>
+        <childnode refid="124" relation="include">
+        </childnode>
+        <childnode refid="131" relation="include">
+        </childnode>
+        <childnode refid="111" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+        <childnode refid="50" relation="include">
+        </childnode>
+      </node>
+      <node id="123">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/RemoteDemandController.h</label>
+        <link refid="RemoteDemandController_8h"/>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="132">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/RemoteErrorController.h</label>
+        <link refid="RemoteErrorController_8h"/>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="133">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/RemoteNetworkExtender.h</label>
+        <link refid="RemoteNetworkExtender_8h"/>
+        <childnode refid="134" relation="include">
+        </childnode>
+        <childnode refid="135" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="124">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/RemoteNotificationController.h</label>
+        <link refid="RemoteNotificationController_8h"/>
+        <childnode refid="125" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="131">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/RemoteUnitMonitor.h</label>
+        <link refid="RemoteUnitMonitor_8h"/>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="143">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/Source/AutoSource.h</label>
+        <link refid="AutoSource_8h"/>
+        <childnode refid="33" relation="include">
+        </childnode>
+        <childnode refid="53" relation="include">
+        </childnode>
+        <childnode refid="144" relation="include">
+        </childnode>
+        <childnode refid="79" relation="include">
+        </childnode>
+        <childnode refid="80" relation="include">
+        </childnode>
+        <childnode refid="145" relation="include">
+        </childnode>
+        <childnode refid="83" relation="include">
+        </childnode>
+        <childnode refid="84" relation="include">
+        </childnode>
+        <childnode refid="85" relation="include">
+        </childnode>
+        <childnode refid="86" relation="include">
+        </childnode>
+        <childnode refid="87" relation="include">
+        </childnode>
+        <childnode refid="88" relation="include">
+        </childnode>
+        <childnode refid="89" relation="include">
+        </childnode>
+        <childnode refid="90" relation="include">
+        </childnode>
+        <childnode refid="91" relation="include">
+        </childnode>
+        <childnode refid="92" relation="include">
+        </childnode>
+        <childnode refid="96" relation="include">
+        </childnode>
+        <childnode refid="97" relation="include">
+        </childnode>
+        <childnode refid="98" relation="include">
+        </childnode>
+        <childnode refid="99" relation="include">
+        </childnode>
+        <childnode refid="100" relation="include">
+        </childnode>
+        <childnode refid="101" relation="include">
+        </childnode>
+        <childnode refid="103" relation="include">
+        </childnode>
+        <childnode refid="104" relation="include">
+        </childnode>
+        <childnode refid="105" relation="include">
+        </childnode>
+        <childnode refid="106" relation="include">
+        </childnode>
+        <childnode refid="107" relation="include">
+        </childnode>
+        <childnode refid="108" relation="include">
+        </childnode>
+        <childnode refid="110" relation="include">
+        </childnode>
+        <childnode refid="114" relation="include">
+        </childnode>
+        <childnode refid="115" relation="include">
+        </childnode>
+        <childnode refid="118" relation="include">
+        </childnode>
+        <childnode refid="121" relation="include">
+        </childnode>
+        <childnode refid="122" relation="include">
+        </childnode>
+        <childnode refid="123" relation="include">
+        </childnode>
+        <childnode refid="146" relation="include">
+        </childnode>
+        <childnode refid="137" relation="include">
+        </childnode>
+      </node>
+      <node id="146">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/Source/ListSource.h</label>
+        <link refid="ListSource_8h"/>
+        <childnode refid="130" relation="include">
+        </childnode>
+        <childnode refid="93" relation="include">
+        </childnode>
+        <childnode refid="117" relation="include">
+        </childnode>
+        <childnode refid="118" relation="include">
+        </childnode>
+        <childnode refid="132" relation="include">
+        </childnode>
+        <childnode refid="124" relation="include">
+        </childnode>
+        <childnode refid="147" relation="include">
+        </childnode>
+        <childnode refid="136" relation="include">
+        </childnode>
+      </node>
+      <node id="147">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/Source/ListSourceItems.h</label>
+        <link refid="ListSourceItems_8h"/>
+        <childnode refid="55" relation="include">
+        </childnode>
+        <childnode refid="125" relation="include">
+        </childnode>
+        <childnode refid="148" relation="include">
+        </childnode>
+        <childnode refid="93" relation="include">
+        </childnode>
+        <childnode refid="117" relation="include">
+        </childnode>
+        <childnode refid="132" relation="include">
+        </childnode>
+        <childnode refid="124" relation="include">
+        </childnode>
+        <childnode refid="136" relation="include">
+        </childnode>
+      </node>
+      <node id="155">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/Source/ManualSource.h</label>
+        <link refid="ManualSource_8h"/>
+      </node>
+      <node id="154">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/Source/UpdatableSource.h</label>
+        <link refid="UpdatableSource_8h"/>
+        <childnode refid="143" relation="include">
+        </childnode>
+        <childnode refid="155" relation="include">
+        </childnode>
+      </node>
+      <node id="136">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/UnitMonitor.h</label>
+        <link refid="UnitMonitor_8h"/>
+        <childnode refid="112" relation="include">
+        </childnode>
+        <childnode refid="134" relation="include">
+        </childnode>
+        <childnode refid="119" relation="include">
+        </childnode>
+        <childnode refid="120" relation="include">
+        </childnode>
+        <childnode refid="131" relation="include">
+        </childnode>
+      </node>
+      <node id="137">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Layout/VesselIOExpander.h</label>
+        <link refid="VesselIOExpander_8h"/>
+        <childnode refid="74" relation="include">
+        </childnode>
+      </node>
+      <node id="34">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Physical/Units/AdvancedControlUnit.h</label>
+        <link refid="AdvancedControlUnit_8h"/>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+      </node>
+      <node id="62">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Physical/Units/BackupInputUnit.h</label>
+        <link refid="BackupInputUnit_8h"/>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+      </node>
+      <node id="111">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Physical/Units/CombinedControlUnit.h</label>
+        <link refid="CombinedControlUnit_8h"/>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="112" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+      </node>
+      <node id="63">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Physical/Units/ControlInputUnit.h</label>
+        <link refid="ControlInputUnit_8h"/>
+        <childnode refid="64" relation="include">
+        </childnode>
+        <childnode refid="65" relation="include">
+        </childnode>
+        <childnode refid="66" relation="include">
+        </childnode>
+        <childnode refid="67" relation="include">
+        </childnode>
+      </node>
+      <node id="102">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Physical/Units/DirectPropulsionInterfaceUnit.h</label>
+        <link refid="DirectPropulsionInterfaceUnit_8h"/>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+      </node>
+      <node id="64">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Physical/Units/DualLeverUnit.h</label>
+        <link refid="DualLeverUnit_8h"/>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+      </node>
+      <node id="95">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Physical/Units/ElectricalSystemInterfaceUnit.h</label>
+        <link refid="ElectricalSystemInterfaceUnit_8h"/>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+      </node>
+      <node id="68">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Physical/Units/ExternalControlInterfaceUnit.h</label>
+        <link refid="ExternalControlInterfaceUnit_8h"/>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+      </node>
+      <node id="69">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Physical/Units/ExternalInterfaceUnit.h</label>
+        <link refid="ExternalInterfaceUnit_8h"/>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+      </node>
+      <node id="70">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Physical/Units/FireFightingControlUnit.h</label>
+        <link refid="FireFightingControlUnit_8h"/>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+      </node>
+      <node id="71">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Physical/Units/HandheldRemoteInterfaceUnit.h</label>
+        <link refid="HandheldRemoteInterfaceUnit_8h"/>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+      </node>
+      <node id="156">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Physical/Units/HandheldRemoteJoystickUnit.h</label>
+        <link refid="HandheldRemoteJoystickUnit_8h"/>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+      </node>
+      <node id="65">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Physical/Units/HelmJoystickUnit.h</label>
+        <link refid="HelmJoystickUnit_8h"/>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+      </node>
+      <node id="66">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Physical/Units/HelmTillerUnit.h</label>
+        <link refid="HelmTillerUnit_8h"/>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+      </node>
+      <node id="67">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Physical/Units/HelmWheelUnit.h</label>
+        <link refid="HelmWheelUnit_8h"/>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+      </node>
+      <node id="113">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Physical/Units/JetControlUnit.h</label>
+        <link refid="JetControlUnit_8h"/>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+      </node>
+      <node id="116">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Physical/Units/LocalControlUnit.h</label>
+        <link refid="LocalControlUnit_8h"/>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+      </node>
+      <node id="72">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Physical/Units/ManoeuvringJoystickUnit.h</label>
+        <link refid="ManoeuvringJoystickUnit_8h"/>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+      </node>
+      <node id="73">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Physical/Units/MouseBoatUnit.h</label>
+        <link refid="MouseBoatUnit_8h"/>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+      </node>
+      <node id="135">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Physical/Units/NetworkTeeUnit.h</label>
+        <link refid="NetworkTeeUnit_8h"/>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="134" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+      </node>
+      <node id="109">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Physical/Units/PropulsionControlExpansionUnit.h</label>
+        <link refid="PropulsionControlExpansionUnit_8h"/>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+      </node>
+      <node id="74">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Physical/Units/StationDisplayUnit.h</label>
+        <link refid="StationDisplayUnit_8h"/>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+      </node>
+      <node id="75">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Physical/Units/SteeringJoystickUnit.h</label>
+        <link refid="SteeringJoystickUnit_8h"/>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+      </node>
+      <node id="157">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Physical/Units/SupportToolUnit.h</label>
+        <link refid="SupportToolUnit_8h"/>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+      </node>
+      <node id="76">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/Physical/Units/VoyageDataRecorderInterfaceUnit.h</label>
+        <link refid="VoyageDataRecorderInterfaceUnit_8h"/>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+      </node>
+      <node id="138">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/SystemConstraints.h</label>
+        <link refid="SystemConstraints_8h"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="139" relation="include">
+        </childnode>
+        <childnode refid="140" relation="include">
+        </childnode>
+        <childnode refid="56" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+        <childnode refid="43" relation="include">
+        </childnode>
+        <childnode refid="61" relation="include">
+        </childnode>
+        <childnode refid="54" relation="include">
+        </childnode>
+        <childnode refid="78" relation="include">
+        </childnode>
+        <childnode refid="82" relation="include">
+        </childnode>
+        <childnode refid="112" relation="include">
+        </childnode>
+        <childnode refid="141" relation="include">
+        </childnode>
+        <childnode refid="134" relation="include">
+        </childnode>
+        <childnode refid="119" relation="include">
+        </childnode>
+        <childnode refid="120" relation="include">
+        </childnode>
+        <childnode refid="131" relation="include">
+        </childnode>
+        <childnode refid="154" relation="include">
+        </childnode>
+        <childnode refid="111" relation="include">
+        </childnode>
+        <childnode refid="156" relation="include">
+        </childnode>
+        <childnode refid="135" relation="include">
+        </childnode>
+        <childnode refid="157" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+        <childnode refid="48" relation="include">
+        </childnode>
+        <childnode refid="49" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="40">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/SystemModel.h</label>
+        <link refid="SystemModel_8h"/>
+        <childnode refid="41" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="42" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="37" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="43" relation="include">
+        </childnode>
+        <childnode refid="44" relation="include">
+        </childnode>
+        <childnode refid="45" relation="include">
+        </childnode>
+        <childnode refid="46" relation="include">
+        </childnode>
+        <childnode refid="47" relation="include">
+        </childnode>
+        <childnode refid="48" relation="include">
+        </childnode>
+        <childnode refid="49" relation="include">
+        </childnode>
+        <childnode refid="51" relation="include">
+        </childnode>
+        <childnode refid="52" relation="include">
+        </childnode>
+      </node>
+      <node id="36">
+        <label>C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h</label>
+        <link refid="UnitHeap_8h"/>
+        <childnode refid="37" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1DEPRECATEDControlSync" prot="public">HamJet::Protocols::AVX3Protocol::DEPRECATEDControlSync</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1DEPRECATEDControlSyncParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::DEPRECATEDControlSyncParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1DEPRECATEDPropulsionLineOutput" prot="public">HamJet::Protocols::AVX3Protocol::DEPRECATEDPropulsionLineOutput</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1BackupPropulsionDemand" prot="public">HamJet::Protocols::AVX3Protocol::BackupPropulsionDemand</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1RemotePropulsionDemand" prot="public">HamJet::Protocols::AVX3Protocol::RemotePropulsionDemand</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1RemotePropulsionDemandParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::RemotePropulsionDemandParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1DEPRECATEDPropulsionControlFeedback" prot="public">HamJet::Protocols::AVX3Protocol::DEPRECATEDPropulsionControlFeedback</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1DEPRECATEDPropulsionIndicationFeedback" prot="public">HamJet::Protocols::AVX3Protocol::DEPRECATEDPropulsionIndicationFeedback</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1DEPRECATEDJetFeedback" prot="public">HamJet::Protocols::AVX3Protocol::DEPRECATEDJetFeedback</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ControlInput" prot="public">HamJet::Protocols::AVX3Protocol::ControlInput</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1DEPRECATEDRemoteButtonInput" prot="public">HamJet::Protocols::AVX3Protocol::DEPRECATEDRemoteButtonInput</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1AutopilotInput" prot="public">HamJet::Protocols::AVX3Protocol::AutopilotInput</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1AutopilotFeedback" prot="public">HamJet::Protocols::AVX3Protocol::AutopilotFeedback</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1DEPRECATEDRemotePropulsionVectorDemand" prot="public">HamJet::Protocols::AVX3Protocol::DEPRECATEDRemotePropulsionVectorDemand</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1DEPRECATEDPropulsionVectorControlFeedback" prot="public">HamJet::Protocols::AVX3Protocol::DEPRECATEDPropulsionVectorControlFeedback</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1VesselVectorControlCapability" prot="public">HamJet::Protocols::AVX3Protocol::VesselVectorControlCapability</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1VesselVectorFeedback" prot="public">HamJet::Protocols::AVX3Protocol::VesselVectorFeedback</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1VesselControlInput" prot="public">HamJet::Protocols::AVX3Protocol::VesselControlInput</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1VesselVelocityFeedback" prot="public">HamJet::Protocols::AVX3Protocol::VesselVelocityFeedback</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1VesselAccelerationFeedback" prot="public">HamJet::Protocols::AVX3Protocol::VesselAccelerationFeedback</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1LocalPropulsionDemand" prot="public">HamJet::Protocols::AVX3Protocol::LocalPropulsionDemand</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1LampTest" prot="public">HamJet::Protocols::AVX3Protocol::LampTest</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1LampTestParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::LampTestParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ControlSync" prot="public">HamJet::Protocols::AVX3Protocol::ControlSync</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1ControlSyncParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::ControlSyncParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1RemoteButtonInput" prot="public">HamJet::Protocols::AVX3Protocol::RemoteButtonInput</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1NorthEastVelocity" prot="public">HamJet::Protocols::AVX3Protocol::NorthEastVelocity</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1RollPitchYawAngles" prot="public">HamJet::Protocols::AVX3Protocol::RollPitchYawAngles</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1RollPitchYawVelocities" prot="public">HamJet::Protocols::AVX3Protocol::RollPitchYawVelocities</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1GeographicCoordinates" prot="public">HamJet::Protocols::AVX3Protocol::GeographicCoordinates</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1RemoteBackupButtonInput" prot="public">HamJet::Protocols::AVX3Protocol::RemoteBackupButtonInput</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ElectricMachineOutput" prot="public">HamJet::Protocols::AVX3Protocol::ElectricMachineOutput</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1ElectricMachineOutputParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::ElectricMachineOutputParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ElectricMachineFeedback" prot="public">HamJet::Protocols::AVX3Protocol::ElectricMachineFeedback</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1PropulsionIndicationFeedback" prot="public">HamJet::Protocols::AVX3Protocol::PropulsionIndicationFeedback</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1PropulsionControlFeedback" prot="public">HamJet::Protocols::AVX3Protocol::PropulsionControlFeedback</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1PropulsionVectorControlFeedback" prot="public">HamJet::Protocols::AVX3Protocol::PropulsionVectorControlFeedback</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1AreaIllumination" prot="public">HamJet::Protocols::AVX3Protocol::AreaIllumination</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1DEPRECATEDAlertIndication" prot="public">HamJet::Protocols::AVX3Protocol::DEPRECATEDAlertIndication</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1IlluminationInput" prot="public">HamJet::Protocols::AVX3Protocol::IlluminationInput</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1RemoteAvailabilityIndication" prot="public">HamJet::Protocols::AVX3Protocol::RemoteAvailabilityIndication</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1LampTestIndication" prot="public">HamJet::Protocols::AVX3Protocol::LampTestIndication</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1AlertIndication" prot="public">HamJet::Protocols::AVX3Protocol::AlertIndication</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1PropulsionLineCounters" prot="public">HamJet::Protocols::AVX3Protocol::PropulsionLineCounters</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1PropulsionLineCountersParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::PropulsionLineCountersParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ElectricalSystemCounters" prot="public">HamJet::Protocols::AVX3Protocol::ElectricalSystemCounters</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1ElectricalSystemCountersParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::ElectricalSystemCountersParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1DEPRECATEDLinearPropulsionLineOutput" prot="public">HamJet::Protocols::AVX3Protocol::DEPRECATEDLinearPropulsionLineOutput</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1RemoteElectricalSystemDemand" prot="public">HamJet::Protocols::AVX3Protocol::RemoteElectricalSystemDemand</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1LinearJetFeedback" prot="public">HamJet::Protocols::AVX3Protocol::LinearJetFeedback</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1VesselParameterStatus" prot="public">HamJet::Protocols::AVX3Protocol::VesselParameterStatus</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1VesselParameterStatusParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::VesselParameterStatusParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1OperatorHMIButtonInput" prot="public">HamJet::Protocols::AVX3Protocol::OperatorHMIButtonInput</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1PropulsionControlResponse" prot="public">HamJet::Protocols::AVX3Protocol::PropulsionControlResponse</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1HybridButtonInput" prot="public">HamJet::Protocols::AVX3Protocol::HybridButtonInput</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ExternalHybridOutput" prot="public">HamJet::Protocols::AVX3Protocol::ExternalHybridOutput</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ExternalHybridFeedback" prot="public">HamJet::Protocols::AVX3Protocol::ExternalHybridFeedback</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1BowThrusterDemand" prot="public">HamJet::Protocols::AVX3Protocol::BowThrusterDemand</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1BowThrusterFeedback" prot="public">HamJet::Protocols::AVX3Protocol::BowThrusterFeedback</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1BowThrusterSensorStatus" prot="public">HamJet::Protocols::AVX3Protocol::BowThrusterSensorStatus</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1FiFiDemand" prot="public">HamJet::Protocols::AVX3Protocol::FiFiDemand</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1SecondaryControlInput" prot="public">HamJet::Protocols::AVX3Protocol::SecondaryControlInput</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1LinearPropulsionLineOutput" prot="public">HamJet::Protocols::AVX3Protocol::LinearPropulsionLineOutput</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1PowertrainOutput" prot="public">HamJet::Protocols::AVX3Protocol::PowertrainOutput</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1Heartbeat" prot="public">HamJet::Protocols::AVX3Protocol::Heartbeat</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1PropulsionLineStatus" prot="public">HamJet::Protocols::AVX3Protocol::PropulsionLineStatus</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1SDUDisplayStatus" prot="public">HamJet::Protocols::AVX3Protocol::SDUDisplayStatus</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1JetOilStatus" prot="public">HamJet::Protocols::AVX3Protocol::JetOilStatus</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1SupplyStatus" prot="public">HamJet::Protocols::AVX3Protocol::SupplyStatus</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1DEPRECATEDSystemCredentials" prot="public">HamJet::Protocols::AVX3Protocol::DEPRECATEDSystemCredentials</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1LocalUnitIdentity" prot="public">HamJet::Protocols::AVX3Protocol::LocalUnitIdentity</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1LeadershipStatus" prot="public">HamJet::Protocols::AVX3Protocol::LeadershipStatus</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1DEPRECATEDVesselControlStatus" prot="public">HamJet::Protocols::AVX3Protocol::DEPRECATEDVesselControlStatus</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1AdvancedControlsSetpointStatus" prot="public">HamJet::Protocols::AVX3Protocol::AdvancedControlsSetpointStatus</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1GPSStatus" prot="public">HamJet::Protocols::AVX3Protocol::GPSStatus</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1AdvancedControlsLinearRateVesselControllerDetails" prot="public">HamJet::Protocols::AVX3Protocol::AdvancedControlsLinearRateVesselControllerDetails</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1AdvancedControlsAngularRateVesselControllerDetails" prot="public">HamJet::Protocols::AVX3Protocol::AdvancedControlsAngularRateVesselControllerDetails</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1SystemTime" prot="public">HamJet::Protocols::AVX3Protocol::SystemTime</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1VesselStatus" prot="public">HamJet::Protocols::AVX3Protocol::VesselStatus</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1SystemCredentials" prot="public">HamJet::Protocols::AVX3Protocol::SystemCredentials</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1VesselControlStatus" prot="public">HamJet::Protocols::AVX3Protocol::VesselControlStatus</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1DEPRECATEDEnergyStorageSystemStatus" prot="public">HamJet::Protocols::AVX3Protocol::DEPRECATEDEnergyStorageSystemStatus</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ElectricalSystemStatus" prot="public">HamJet::Protocols::AVX3Protocol::ElectricalSystemStatus</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1EnergyStorageSystemStatus" prot="public">HamJet::Protocols::AVX3Protocol::EnergyStorageSystemStatus</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1PROVISIONALThrottleControllerDetails" prot="public">HamJet::Protocols::AVX3Protocol::PROVISIONALThrottleControllerDetails</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ParametersBackupStatus" prot="public">HamJet::Protocols::AVX3Protocol::ParametersBackupStatus</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1IndicatedNotification" prot="public">HamJet::Protocols::AVX3Protocol::IndicatedNotification</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1FFSStatus" prot="public">HamJet::Protocols::AVX3Protocol::FFSStatus</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1DirectPropulsionControlInputStatus" prot="public">HamJet::Protocols::AVX3Protocol::DirectPropulsionControlInputStatus</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1DirectPropulsionControlOutputStatus" prot="public">HamJet::Protocols::AVX3Protocol::DirectPropulsionControlOutputStatus</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1RemotePropulsionVectorDemand" prot="public">HamJet::Protocols::AVX3Protocol::RemotePropulsionVectorDemand</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ElectricAndHybridButtonInput" prot="public">HamJet::Protocols::AVX3Protocol::ElectricAndHybridButtonInput</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1HybridModeLimits" prot="public">HamJet::Protocols::AVX3Protocol::HybridModeLimits</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1PowertrainLimits" prot="public">HamJet::Protocols::AVX3Protocol::PowertrainLimits</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1AlarmReset" prot="public">HamJet::Protocols::AVX3Protocol::AlarmReset</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ElectricalSystemOperation" prot="public">HamJet::Protocols::AVX3Protocol::ElectricalSystemOperation</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1VesselExtendedDigitalInput" prot="public">HamJet::Protocols::AVX3Protocol::VesselExtendedDigitalInput</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1BackupButtonInput" prot="public">HamJet::Protocols::AVX3Protocol::BackupButtonInput</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1PropulsionLineIndication" prot="public">HamJet::Protocols::AVX3Protocol::PropulsionLineIndication</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1DEPRECATEDBackupAvailabilityIndication" prot="public">HamJet::Protocols::AVX3Protocol::DEPRECATEDBackupAvailabilityIndication</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1JetAxesIndication" prot="public">HamJet::Protocols::AVX3Protocol::JetAxesIndication</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1DEPRECATEDGearboxIndication" prot="public">HamJet::Protocols::AVX3Protocol::DEPRECATEDGearboxIndication</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1BackupAvailabilityIndication" prot="public">HamJet::Protocols::AVX3Protocol::BackupAvailabilityIndication</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1GearboxIndication" prot="public">HamJet::Protocols::AVX3Protocol::GearboxIndication</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1RemoteJoystickIndication" prot="public">HamJet::Protocols::AVX3Protocol::RemoteJoystickIndication</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1PropulsionLineExtendedOutput" prot="public">HamJet::Protocols::AVX3Protocol::PropulsionLineExtendedOutput</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1PropulsionLineExtendedDigitalInput" prot="public">HamJet::Protocols::AVX3Protocol::PropulsionLineExtendedDigitalInput</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1PropulsionLineExtendedAnalogInput" prot="public">HamJet::Protocols::AVX3Protocol::PropulsionLineExtendedAnalogInput</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1DirectPropulsionControlDemand" prot="public">HamJet::Protocols::AVX3Protocol::DirectPropulsionControlDemand</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1DirectPropulsionControlFeedback" prot="public">HamJet::Protocols::AVX3Protocol::DirectPropulsionControlFeedback</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1PropulsionControlSync" prot="public">HamJet::Protocols::AVX3Protocol::PropulsionControlSync</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1AdjustmentsRecordStatus" prot="public">HamJet::Protocols::AVX3Protocol::AdjustmentsRecordStatus</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1AdjustmentsRecordPage" prot="public">HamJet::Protocols::AVX3Protocol::AdjustmentsRecordPage</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1AdjustmentItem" prot="public">HamJet::Protocols::AVX3Protocol::AdjustmentItem</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1AdjustmentItemParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::AdjustmentItemParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1MeasurementsStatus" prot="public">HamJet::Protocols::AVX3Protocol::MeasurementsStatus</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1UnitContext" prot="public">HamJet::Protocols::AVX3Protocol::UnitContext</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1StationOverrides" prot="public">HamJet::Protocols::AVX3Protocol::StationOverrides</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1NodeFaults" prot="public">HamJet::Protocols::AVX3Protocol::NodeFaults</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1RemoteErrorPage" prot="public">HamJet::Protocols::AVX3Protocol::RemoteErrorPage</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1DEPRECATEDPropulsionLineErrorPage" prot="public">HamJet::Protocols::AVX3Protocol::DEPRECATEDPropulsionLineErrorPage</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1BackupErrorPage" prot="public">HamJet::Protocols::AVX3Protocol::BackupErrorPage</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1DEPRECATEDNotification" prot="public">HamJet::Protocols::AVX3Protocol::DEPRECATEDNotification</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1DEPRECATEDAlarmAcknowledge" prot="public">HamJet::Protocols::AVX3Protocol::DEPRECATEDAlarmAcknowledge</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1DEPRECATED2Notification" prot="public">HamJet::Protocols::AVX3Protocol::DEPRECATED2Notification</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1DEPRECATED2AlarmAcknowledge" prot="public">HamJet::Protocols::AVX3Protocol::DEPRECATED2AlarmAcknowledge</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1UnitStatus" prot="public">HamJet::Protocols::AVX3Protocol::UnitStatus</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1DEPRECATEDElectricalSystemErrorPage" prot="public">HamJet::Protocols::AVX3Protocol::DEPRECATEDElectricalSystemErrorPage</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ExtendedNodeFaults" prot="public">HamJet::Protocols::AVX3Protocol::ExtendedNodeFaults</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1PropulsionLineErrorPage" prot="public">HamJet::Protocols::AVX3Protocol::PropulsionLineErrorPage</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1Notification" prot="public">HamJet::Protocols::AVX3Protocol::Notification</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1AlarmAcknowledge" prot="public">HamJet::Protocols::AVX3Protocol::AlarmAcknowledge</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ElectricalSystemErrorPage" prot="public">HamJet::Protocols::AVX3Protocol::ElectricalSystemErrorPage</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1JetSetupCurrentOutput" prot="public">HamJet::Protocols::AVX3Protocol::JetSetupCurrentOutput</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1JetSetupCurrentOutputParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::JetSetupCurrentOutputParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1JetSetupGearboxOutput" prot="public">HamJet::Protocols::AVX3Protocol::JetSetupGearboxOutput</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1JetSetupGearboxOutputParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::JetSetupGearboxOutputParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1SetupMuxRequest" prot="public">HamJet::Protocols::AVX3Protocol::SetupMuxRequest</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1SetupMuxRequestParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::SetupMuxRequestParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1PropulsionLineSetupThrottleOutput" prot="public">HamJet::Protocols::AVX3Protocol::PropulsionLineSetupThrottleOutput</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1PropulsionLineSetupThrottleOutputParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::PropulsionLineSetupThrottleOutputParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1AdvancedControlSetupVelocityInput" prot="public">HamJet::Protocols::AVX3Protocol::AdvancedControlSetupVelocityInput</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1AdvancedControlSetupVelocityInputParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::AdvancedControlSetupVelocityInputParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1AdvancedControlSetupThrustInput" prot="public">HamJet::Protocols::AVX3Protocol::AdvancedControlSetupThrustInput</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1AdvancedControlSetupThrustInputParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::AdvancedControlSetupThrustInputParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1AdvancedControlSetupPositionInput" prot="public">HamJet::Protocols::AVX3Protocol::AdvancedControlSetupPositionInput</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1AdvancedControlSetupPositionInputParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::AdvancedControlSetupPositionInputParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1AdvancedControlSetupThrustAndYawVelocityInput" prot="public">HamJet::Protocols::AVX3Protocol::AdvancedControlSetupThrustAndYawVelocityInput</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1AdvancedControlSetupThrustAndYawVelocityInputParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::AdvancedControlSetupThrustAndYawVelocityInputParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ThreeAxisControlSetupControlInput" prot="public">HamJet::Protocols::AVX3Protocol::ThreeAxisControlSetupControlInput</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1ThreeAxisControlSetupControlInputParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::ThreeAxisControlSetupControlInputParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1Registration" prot="public">HamJet::Protocols::AVX3Protocol::Registration</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1RegistrationParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::RegistrationParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1UnitReplacementStatus" prot="public">HamJet::Protocols::AVX3Protocol::UnitReplacementStatus</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1RegistrationUpdateData" prot="public">HamJet::Protocols::AVX3Protocol::RegistrationUpdateData</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1RegistrationUpdateDataParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::RegistrationUpdateDataParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1JetSetup" prot="public">HamJet::Protocols::AVX3Protocol::JetSetup</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1JetSetupParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::JetSetupParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ElectricalSystemControlOutput" prot="public">HamJet::Protocols::AVX3Protocol::ElectricalSystemControlOutput</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1ElectricalSystemControlOutputParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::ElectricalSystemControlOutputParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ElectricalSystemParametersOutput" prot="public">HamJet::Protocols::AVX3Protocol::ElectricalSystemParametersOutput</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1ElectricalSystemParametersOutputParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::ElectricalSystemParametersOutputParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1SourceDiagnostic" prot="public">HamJet::Protocols::AVX3Protocol::SourceDiagnostic</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1SourceDiagnosticParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::SourceDiagnosticParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1JetSetupShaftEngagementOutput" prot="public">HamJet::Protocols::AVX3Protocol::JetSetupShaftEngagementOutput</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1JetSetupShaftEngagementOutputParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::JetSetupShaftEngagementOutputParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1DirectPropulsionControlSetup" prot="public">HamJet::Protocols::AVX3Protocol::DirectPropulsionControlSetup</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1DirectPropulsionControlSetupParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::DirectPropulsionControlSetupParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ElectricalSystemSeriesHybridOutput" prot="public">HamJet::Protocols::AVX3Protocol::ElectricalSystemSeriesHybridOutput</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1ElectricalSystemSeriesHybridOutputParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::ElectricalSystemSeriesHybridOutputParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ShoreChargingInterfaceOverrides" prot="public">HamJet::Protocols::AVX3Protocol::ShoreChargingInterfaceOverrides</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1ShoreChargingInterfaceOverridesParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::ShoreChargingInterfaceOverridesParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ElectricalSystemModuleManualControlOutput" prot="public">HamJet::Protocols::AVX3Protocol::ElectricalSystemModuleManualControlOutput</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1ElectricalSystemModuleManualControlOutputParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::ElectricalSystemModuleManualControlOutputParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ElectricalSystemErrorOverrides" prot="public">HamJet::Protocols::AVX3Protocol::ElectricalSystemErrorOverrides</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1ElectricalSystemErrorOverridesParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::ElectricalSystemErrorOverridesParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1JetAxisPosition" prot="public">HamJet::Protocols::AVX3Protocol::JetAxisPosition</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1JetAxisEndStops" prot="public">HamJet::Protocols::AVX3Protocol::JetAxisEndStops</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1JetAxisIDeadband" prot="public">HamJet::Protocols::AVX3Protocol::JetAxisIDeadband</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1JetCharacteristics" prot="public">HamJet::Protocols::AVX3Protocol::JetCharacteristics</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1JetAxisResponse" prot="public">HamJet::Protocols::AVX3Protocol::JetAxisResponse</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1JetAxisRamp" prot="public">HamJet::Protocols::AVX3Protocol::JetAxisRamp</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ThrottleRamp" prot="public">HamJet::Protocols::AVX3Protocol::ThrottleRamp</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1VesselWidePropulsionLineControl" prot="public">HamJet::Protocols::AVX3Protocol::VesselWidePropulsionLineControl</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1PropulsionLineControl" prot="public">HamJet::Protocols::AVX3Protocol::PropulsionLineControl</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1GearboxRatios" prot="public">HamJet::Protocols::AVX3Protocol::GearboxRatios</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ThrottleControl" prot="public">HamJet::Protocols::AVX3Protocol::ThrottleControl</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1GearboxInterface" prot="public">HamJet::Protocols::AVX3Protocol::GearboxInterface</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1GearboxInterlocks" prot="public">HamJet::Protocols::AVX3Protocol::GearboxInterlocks</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ThrottleInterface" prot="public">HamJet::Protocols::AVX3Protocol::ThrottleInterface</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1HydraulicOilLevel" prot="public">HamJet::Protocols::AVX3Protocol::HydraulicOilLevel</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1BearingOilLevel" prot="public">HamJet::Protocols::AVX3Protocol::BearingOilLevel</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1HydraulicOilTemperature" prot="public">HamJet::Protocols::AVX3Protocol::HydraulicOilTemperature</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1BearingOilTemperature" prot="public">HamJet::Protocols::AVX3Protocol::BearingOilTemperature</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1HydraulicOilPressure" prot="public">HamJet::Protocols::AVX3Protocol::HydraulicOilPressure</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1BearingOilPressure" prot="public">HamJet::Protocols::AVX3Protocol::BearingOilPressure</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1CombinedControlSensorInput" prot="public">HamJet::Protocols::AVX3Protocol::CombinedControlSensorInput</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1JetInterface" prot="public">HamJet::Protocols::AVX3Protocol::JetInterface</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1PropulsionLineStateDetection" prot="public">HamJet::Protocols::AVX3Protocol::PropulsionLineStateDetection</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1StandardControl" prot="public">HamJet::Protocols::AVX3Protocol::StandardControl</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ThreeAxisControl" prot="public">HamJet::Protocols::AVX3Protocol::ThreeAxisControl</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ThreeAxisInput" prot="public">HamJet::Protocols::AVX3Protocol::ThreeAxisInput</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1GearboxControl" prot="public">HamJet::Protocols::AVX3Protocol::GearboxControl</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1VesselControl" prot="public">HamJet::Protocols::AVX3Protocol::VesselControl</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1JetOffset" prot="public">HamJet::Protocols::AVX3Protocol::JetOffset</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1EmergencyDisengage" prot="public">HamJet::Protocols::AVX3Protocol::EmergencyDisengage</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1Sounder" prot="public">HamJet::Protocols::AVX3Protocol::Sounder</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1PropulsionLineRelay" prot="public">HamJet::Protocols::AVX3Protocol::PropulsionLineRelay</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1AutopilotInterface" prot="public">HamJet::Protocols::AVX3Protocol::AutopilotInterface</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1AnalogueOutput" prot="public">HamJet::Protocols::AVX3Protocol::AnalogueOutput</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1LogFiltering" prot="public">HamJet::Protocols::AVX3Protocol::LogFiltering</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1DisplayHMI" prot="public">HamJet::Protocols::AVX3Protocol::DisplayHMI</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1VoyageDataRecorderInterface" prot="public">HamJet::Protocols::AVX3Protocol::VoyageDataRecorderInterface</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ExternalControlAddressing" prot="public">HamJet::Protocols::AVX3Protocol::ExternalControlAddressing</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1ExternalControlAddressingParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::ExternalControlAddressingParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1AdvancedControllerInterface" prot="public">HamJet::Protocols::AVX3Protocol::AdvancedControllerInterface</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1AdvancedControl" prot="public">HamJet::Protocols::AVX3Protocol::AdvancedControl</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1AdvancedControlVesselThrustEnvelope" prot="public">HamJet::Protocols::AVX3Protocol::AdvancedControlVesselThrustEnvelope</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1AdvancedControlGain" prot="public">HamJet::Protocols::AVX3Protocol::AdvancedControlGain</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ThrottleResponse" prot="public">HamJet::Protocols::AVX3Protocol::ThrottleResponse</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1AdvancedControlJetThrustEnvelope" prot="public">HamJet::Protocols::AVX3Protocol::AdvancedControlJetThrustEnvelope</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1EngineInterface" prot="public">HamJet::Protocols::AVX3Protocol::EngineInterface</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1PropulsionControllerJetAxisSetup" prot="public">HamJet::Protocols::AVX3Protocol::PropulsionControllerJetAxisSetup</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1HybridPropulsion" prot="public">HamJet::Protocols::AVX3Protocol::HybridPropulsion</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1EngineStartStop" prot="public">HamJet::Protocols::AVX3Protocol::EngineStartStop</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1HybridPowerCurve" prot="public">HamJet::Protocols::AVX3Protocol::HybridPowerCurve</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ThrottleLeverCurve" prot="public">HamJet::Protocols::AVX3Protocol::ThrottleLeverCurve</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1EthernetInterface" prot="public">HamJet::Protocols::AVX3Protocol::EthernetInterface</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ElectricalControlSystem" prot="public">HamJet::Protocols::AVX3Protocol::ElectricalControlSystem</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1BatterySystemController" prot="public">HamJet::Protocols::AVX3Protocol::BatterySystemController</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1BatteryChargeLevel" prot="public">HamJet::Protocols::AVX3Protocol::BatteryChargeLevel</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1DCLink" prot="public">HamJet::Protocols::AVX3Protocol::DCLink</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1EngineRPMController" prot="public">HamJet::Protocols::AVX3Protocol::EngineRPMController</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ExternalElectricControlAddressing" prot="public">HamJet::Protocols::AVX3Protocol::ExternalElectricControlAddressing</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1ExternalElectricControlAddressingParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::ExternalElectricControlAddressingParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1StaticCavitationProtection" prot="public">HamJet::Protocols::AVX3Protocol::StaticCavitationProtection</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1AuxiliaryClutch" prot="public">HamJet::Protocols::AVX3Protocol::AuxiliaryClutch</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1InternalCombustionPowertrain" prot="public">HamJet::Protocols::AVX3Protocol::InternalCombustionPowertrain</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1RPMLimits" prot="public">HamJet::Protocols::AVX3Protocol::RPMLimits</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1BowThrusterInterface" prot="public">HamJet::Protocols::AVX3Protocol::BowThrusterInterface</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1BowThrusterCurrent" prot="public">HamJet::Protocols::AVX3Protocol::BowThrusterCurrent</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1BowThrusterControl" prot="public">HamJet::Protocols::AVX3Protocol::BowThrusterControl</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1BowThrusterOffset" prot="public">HamJet::Protocols::AVX3Protocol::BowThrusterOffset</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1VectorControlBowThrusterThrustEnvelope" prot="public">HamJet::Protocols::AVX3Protocol::VectorControlBowThrusterThrustEnvelope</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1xJUInput" prot="public">HamJet::Protocols::AVX3Protocol::xJUInput</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ShaftBrake" prot="public">HamJet::Protocols::AVX3Protocol::ShaftBrake</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ShoreChargingInterface" prot="public">HamJet::Protocols::AVX3Protocol::ShoreChargingInterface</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1AutomaticGearboxControl" prot="public">HamJet::Protocols::AVX3Protocol::AutomaticGearboxControl</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ExtendedInputOutput" prot="public">HamJet::Protocols::AVX3Protocol::ExtendedInputOutput</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ExtendedAnalogIOConfig" prot="public">HamJet::Protocols::AVX3Protocol::ExtendedAnalogIOConfig</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1FFSInterface" prot="public">HamJet::Protocols::AVX3Protocol::FFSInterface</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1VesselFiFiControl" prot="public">HamJet::Protocols::AVX3Protocol::VesselFiFiControl</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1FiFiControlSetThrottleControl" prot="public">HamJet::Protocols::AVX3Protocol::FiFiControlSetThrottleControl</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1DPInterfaceCalibration" prot="public">HamJet::Protocols::AVX3Protocol::DPInterfaceCalibration</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1DPInterfaceCalibrationParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::DPInterfaceCalibrationParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1DPIUIOConfig" prot="public">HamJet::Protocols::AVX3Protocol::DPIUIOConfig</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ElectricalSystemInterface" prot="public">HamJet::Protocols::AVX3Protocol::ElectricalSystemInterface</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1DirectPropulsionControl" prot="public">HamJet::Protocols::AVX3Protocol::DirectPropulsionControl</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1GensetControl" prot="public">HamJet::Protocols::AVX3Protocol::GensetControl</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1EHDUAddressing" prot="public">HamJet::Protocols::AVX3Protocol::EHDUAddressing</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1EnergyStorageSystemMonitoring" prot="public">HamJet::Protocols::AVX3Protocol::EnergyStorageSystemMonitoring</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ExternalInterface" prot="public">HamJet::Protocols::AVX3Protocol::ExternalInterface</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1PhysicalProperties" prot="public">HamJet::Protocols::AVX3Protocol::PhysicalProperties</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1AdjustmentsRecord" prot="public">HamJet::Protocols::AVX3Protocol::AdjustmentsRecord</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ParameterFile" prot="public">HamJet::Protocols::AVX3Protocol::ParameterFile</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1ParameterFileParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::ParameterFileParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1RecordedAddresses" prot="public">HamJet::Protocols::AVX3Protocol::RecordedAddresses</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1RecordedAddressesParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::RecordedAddressesParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1NodeRecord" prot="public">HamJet::Protocols::AVX3Protocol::NodeRecord</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1NodeRecordParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::NodeRecordParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1MemberList" prot="public">HamJet::Protocols::AVX3Protocol::MemberList</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1MemberListParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::MemberListParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1JetSetupAxisMeasurements" prot="public">HamJet::Protocols::AVX3Protocol::JetSetupAxisMeasurements</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1JetSetupAxisMeasurementsParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::JetSetupAxisMeasurementsParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1SoftwareVersion" prot="public">HamJet::Protocols::AVX3Protocol::SoftwareVersion</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1VesselIdentity" prot="public">HamJet::Protocols::AVX3Protocol::VesselIdentity</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1VesselIdentityParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::VesselIdentityParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1EngineSetupThrottleResponseMeasurements" prot="public">HamJet::Protocols::AVX3Protocol::EngineSetupThrottleResponseMeasurements</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1EngineSetupThrottleResponseMeasurementsParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::EngineSetupThrottleResponseMeasurementsParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1VesselThrustAllocationEnvelope" prot="public">HamJet::Protocols::AVX3Protocol::VesselThrustAllocationEnvelope</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1VesselThrustAllocationEnvelopeParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::VesselThrustAllocationEnvelopeParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1MaximumVelocityMeasurements" prot="public">HamJet::Protocols::AVX3Protocol::MaximumVelocityMeasurements</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1MaximumVelocityMeasurementsParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::MaximumVelocityMeasurementsParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1JetThrustEnvelope" prot="public">HamJet::Protocols::AVX3Protocol::JetThrustEnvelope</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1JetThrustEnvelopeParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::JetThrustEnvelopeParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ThreeAxisControlSwayMeasurements" prot="public">HamJet::Protocols::AVX3Protocol::ThreeAxisControlSwayMeasurements</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1ThreeAxisControlSwayMeasurementsParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::ThreeAxisControlSwayMeasurementsParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1AxisControllerCoefficients" prot="public">HamJet::Protocols::AVX3Protocol::AxisControllerCoefficients</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1AxisControllerCoefficientsParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::AxisControllerCoefficientsParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1JetAxisControllerPositionParameters" prot="public">HamJet::Protocols::AVX3Protocol::JetAxisControllerPositionParameters</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1JetAxisControllerPositionParametersParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::JetAxisControllerPositionParametersParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1GPSCharacteristics" prot="public">HamJet::Protocols::AVX3Protocol::GPSCharacteristics</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1GPSCharacteristicsParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::GPSCharacteristicsParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ThreeAxisControlThrottleMeasurements" prot="public">HamJet::Protocols::AVX3Protocol::ThreeAxisControlThrottleMeasurements</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1ThreeAxisControlThrottleMeasurementsParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::ThreeAxisControlThrottleMeasurementsParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1SourceDiagnosticRange" prot="public">HamJet::Protocols::AVX3Protocol::SourceDiagnosticRange</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1SourceDiagnosticRangeParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::SourceDiagnosticRangeParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1MissingUnitList" prot="public">HamJet::Protocols::AVX3Protocol::MissingUnitList</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1UnexpectedUnitList" prot="public">HamJet::Protocols::AVX3Protocol::UnexpectedUnitList</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1MovedUnitList" prot="public">HamJet::Protocols::AVX3Protocol::MovedUnitList</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1UnitReplacementConfirmationList" prot="public">HamJet::Protocols::AVX3Protocol::UnitReplacementConfirmationList</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1MemberMap" prot="public">HamJet::Protocols::AVX3Protocol::MemberMap</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1MemberMapParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::MemberMapParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1CumulativeRegistrationUpdateData" prot="public">HamJet::Protocols::AVX3Protocol::CumulativeRegistrationUpdateData</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1CumulativeRegistrationUpdateDataParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::CumulativeRegistrationUpdateDataParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1SupportOperationsSync" prot="public">HamJet::Protocols::AVX3Protocol::SupportOperationsSync</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1VesselKinematicsMeasurements" prot="public">HamJet::Protocols::AVX3Protocol::VesselKinematicsMeasurements</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1VesselKinematicsMeasurementsParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::VesselKinematicsMeasurementsParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1PropulsionLineThrottleMeasurements" prot="public">HamJet::Protocols::AVX3Protocol::PropulsionLineThrottleMeasurements</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1PropulsionLineThrottleMeasurementsParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::PropulsionLineThrottleMeasurementsParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1VesselThrottleMeasurements" prot="public">HamJet::Protocols::AVX3Protocol::VesselThrottleMeasurements</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1VesselThrottleMeasurementsParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::VesselThrottleMeasurementsParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1EngineSetupThrottleControllerCoefficients" prot="public">HamJet::Protocols::AVX3Protocol::EngineSetupThrottleControllerCoefficients</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1EngineSetupThrottleControllerCoefficientsParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::EngineSetupThrottleControllerCoefficientsParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1PropulsionLineSetupAxisMeasurements" prot="public">HamJet::Protocols::AVX3Protocol::PropulsionLineSetupAxisMeasurements</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1PropulsionLineSetupAxisMeasurementsParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::PropulsionLineSetupAxisMeasurementsParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1StaticCavitationProtectionMeasurements" prot="public">HamJet::Protocols::AVX3Protocol::StaticCavitationProtectionMeasurements</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1StaticCavitationProtectionMeasurementsParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::StaticCavitationProtectionMeasurementsParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1BowThrusterThrustEnvelope" prot="public">HamJet::Protocols::AVX3Protocol::BowThrusterThrustEnvelope</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1BowThrusterThrustEnvelopeParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::BowThrusterThrustEnvelopeParameterPairs</innerclass>
+    <innerclass refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1DPInterfaceCalibrationMeasurements" prot="public">HamJet::Protocols::AVX3Protocol::DPInterfaceCalibrationMeasurements</innerclass>
+    <innerclass refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1DPInterfaceCalibrationMeasurementsParameterPairs" prot="public">HamJet::Protocols::AVX3Protocol::DPInterfaceCalibrationMeasurementsParameterPairs</innerclass>
+    <innernamespace refid="namespaceHamJet">HamJet</innernamespace>
+    <innernamespace refid="namespaceHamJet_1_1Protocols">HamJet::Protocols</innernamespace>
+    <innernamespace refid="namespaceHamJet_1_1Protocols_1_1AVX3Protocol">HamJet::Protocols::AVX3Protocol</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3Protocol/Interface/AVX3Protocol/Protocol.h"/>
+  </compounddef>
+</doxygen>

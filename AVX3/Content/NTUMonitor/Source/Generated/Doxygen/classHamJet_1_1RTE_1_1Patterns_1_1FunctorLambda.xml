@@ -1,0 +1,119 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1RTE_1_1Patterns_1_1FunctorLambda" kind="class" language="C++" prot="public">
+    <compoundname>HamJet::RTE::Patterns::FunctorLambda</compoundname>
+    <basecompoundref refid="classHamJet_1_1RTE_1_1Patterns_1_1IFunctor" prot="public" virt="non-virtual">HamJet::RTE::Patterns::IFunctor&lt; R, A ... &gt;</basecompoundref>
+    <includes refid="Functor_8h" local="no">Functor.h</includes>
+    <templateparamlist>
+      <param>
+        <type>typename T</type>
+      </param>
+      <param>
+        <type>typename R</type>
+      </param>
+      <param>
+        <type>typename ...</type>
+        <declname>A</declname>
+        <defname>A</defname>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1RTE_1_1Patterns_1_1FunctorLambda_1afe626a84185bc2316e963ea37228022e" prot="private" static="no" mutable="no">
+        <type>T *</type>
+        <definition>T* HamJet::RTE::Patterns::FunctorLambda&lt; T, R, A &gt;::_pinstance</definition>
+        <argsstring></argsstring>
+        <name>_pinstance</name>
+        <qualifiedname>HamJet::RTE::Patterns::FunctorLambda::_pinstance</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Patterns/Functor.h" line="137" column="11" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Patterns/Functor.h" bodystart="137" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Patterns_1_1FunctorLambda_1a3aaf4454450a4e72a0b8cedf1a3e10ae" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::RTE::Patterns::FunctorLambda&lt; T, R, A &gt;::FunctorLambda</definition>
+        <argsstring>(T *pinstance)</argsstring>
+        <name>FunctorLambda</name>
+        <qualifiedname>HamJet::RTE::Patterns::FunctorLambda::FunctorLambda</qualifiedname>
+        <param>
+          <type>T *</type>
+          <declname>pinstance</declname>
+        </param>
+        <briefdescription>
+<para>Create a new functor that will call the given instance. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Patterns/Functor.h" line="127" column="9" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Patterns/Functor.h" bodystart="127" bodyend="127"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Patterns_1_1FunctorLambda_1a48af7984309d640eaff4472bac1ae365" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>R</type>
+        <definition>R HamJet::RTE::Patterns::FunctorLambda&lt; T, R, A &gt;::operator()</definition>
+        <argsstring>(A ... args) const override</argsstring>
+        <name>operator()</name>
+        <qualifiedname>HamJet::RTE::Patterns::FunctorLambda::operator()</qualifiedname>
+        <reimplements refid="classHamJet_1_1RTE_1_1Patterns_1_1IFunctor_1ad1bcfcc5532c934ea7ac2c3c4e225a46">operator()</reimplements>
+        <param>
+          <type>A ...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Patterns/Functor.h" line="129" column="11" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Patterns/Functor.h" bodystart="129" bodyend="129"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A functor for use with a lambda, or any other object implementing operator(). </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Lambdas without captures have an explicit conversion to a function pointer so can be used with <ref refid="classHamJet_1_1RTE_1_1Patterns_1_1Function" kindref="compound">Function</ref>, but those with captures do not; this class can be used instead.</para>
+<para>To use:<itemizedlist>
+<listitem><para>Say you have a lambda myLambda which takes two arguments and returns void: auto myLambda = [&amp;varA, &amp;varB] (uint32_t a, uint8_b){ varA = a; varB = b; };</para>
+</listitem><listitem><para>Create the functor using fun = FunctorLambda&lt;decltype(myLambda), void, uint32_t , uint8_t&gt;(&amp;myLambda);</para>
+</listitem><listitem><para>Invoke using fun(a, b) </para>
+</listitem></itemizedlist>
+</para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>HamJet::RTE::Patterns::FunctorLambda&lt; T, R, A &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Patterns_1_1FunctorLambda"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>HamJet::RTE::Patterns::IFunctor&lt; R, A ... &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Patterns_1_1IFunctor"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>HamJet::RTE::Patterns::FunctorLambda&lt; T, R, A &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Patterns_1_1FunctorLambda"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>HamJet::RTE::Patterns::IFunctor&lt; R, A ... &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Patterns_1_1IFunctor"/>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Patterns/Functor.h" line="122" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Patterns/Functor.h" bodystart="123" bodyend="138"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1RTE_1_1Patterns_1_1FunctorLambda_1afe626a84185bc2316e963ea37228022e" prot="private" virt="non-virtual"><scope>HamJet::RTE::Patterns::FunctorLambda</scope><name>_pinstance</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Patterns_1_1FunctorLambda_1a3aaf4454450a4e72a0b8cedf1a3e10ae" prot="public" virt="non-virtual"><scope>HamJet::RTE::Patterns::FunctorLambda</scope><name>FunctorLambda</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Patterns_1_1FunctorLambda_1a48af7984309d640eaff4472bac1ae365" prot="public" virt="virtual"><scope>HamJet::RTE::Patterns::FunctorLambda</scope><name>operator()</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

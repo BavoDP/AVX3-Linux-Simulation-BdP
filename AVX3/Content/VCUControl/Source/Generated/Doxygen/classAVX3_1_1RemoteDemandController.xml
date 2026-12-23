@@ -1,0 +1,906 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1RemoteDemandController" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::RemoteDemandController</compoundname>
+    <includes refid="Content_2VesselControlCommon_2Interface_2RemoteDemandController_8h" local="no">RemoteDemandController.h</includes>
+    <innerclass refid="structAVX3_1_1RemoteDemandController_1_1PropulsionLineData" prot="private">AVX3::RemoteDemandController::PropulsionLineData</innerclass>
+    <innerclass refid="structAVX3_1_1RemoteDemandController_1_1RampControls" prot="private">AVX3::RemoteDemandController::RampControls</innerclass>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1RemoteDemandController_1a1bc93e704b175af7d6610716a732565d" prot="private" static="yes" mutable="no">
+        <type>const bool</type>
+        <definition>const bool AVX3::RemoteDemandController::_Trace</definition>
+        <argsstring></argsstring>
+        <name>_Trace</name>
+        <qualifiedname>AVX3::RemoteDemandController::_Trace</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+<para>True to turn on Debug messages. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="177" column="23" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" bodystart="177" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1RemoteDemandController_1a8ce11b1eeb9ea23a9c4edc560066d366" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+        <definition>HamJet::Comms::Network::NetworkPortReference AVX3::RemoteDemandController::_systemNetwork0Reference</definition>
+        <argsstring></argsstring>
+        <name>_systemNetwork0Reference</name>
+        <qualifiedname>AVX3::RemoteDemandController::_systemNetwork0Reference</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="227" column="57" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" bodystart="227" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1RemoteDemandController_1a3b7e359b1dec7eea5ff7b19911159e39" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+        <definition>HamJet::Comms::Network::NetworkPortReference AVX3::RemoteDemandController::_systemNetwork1Reference</definition>
+        <argsstring></argsstring>
+        <name>_systemNetwork1Reference</name>
+        <qualifiedname>AVX3::RemoteDemandController::_systemNetwork1Reference</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="228" column="57" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" bodystart="228" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1RemoteDemandController_1ad92cf6eba5473afbe626d1dd6451d5f2" prot="private" static="yes" mutable="no">
+        <type>HamJet::Models::System::PropulsionLineSpecific&lt; PropulsionLineData &gt;</type>
+        <definition>HamJet::Models::System::PropulsionLineSpecific&lt;PropulsionLineData&gt; AVX3::RemoteDemandController::_propulsionLines</definition>
+        <argsstring></argsstring>
+        <name>_propulsionLines</name>
+        <qualifiedname>AVX3::RemoteDemandController::_propulsionLines</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="248" column="66" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" bodystart="248" bodyend="248"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1RemoteDemandController_1a8a0164cfe245ef1d6ef1b5e9614be1cc" prot="private" static="yes" mutable="no">
+        <type>HamJet::Models::System::PropulsionLineSpecific&lt; bool &gt;</type>
+        <definition>HamJet::Models::System::PropulsionLineSpecific&lt;bool&gt; AVX3::RemoteDemandController::_remoteBackupControllerIsActive</definition>
+        <argsstring></argsstring>
+        <name>_remoteBackupControllerIsActive</name>
+        <qualifiedname>AVX3::RemoteDemandController::_remoteBackupControllerIsActive</qualifiedname>
+        <initializer>{ false }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="252" column="66" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" bodystart="252" bodyend="252"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1RemoteDemandController_1a3046f260e6bbae82748bf9ac2f3d2661" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteControlSet</ref> *</type>
+        <definition>HamJet::Models::SystemModels::AVX3::RemoteControlSet* AVX3::RemoteDemandController::_plastInControlSet</definition>
+        <argsstring></argsstring>
+        <name>_plastInControlSet</name>
+        <qualifiedname>AVX3::RemoteDemandController::_plastInControlSet</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="255" column="65" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" bodystart="255" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1RemoteDemandController_1a2ed5463442f467ee259cb5ec8461259a" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1AdvancedController" kindref="compound">HamJet::Models::SystemModels::AVX3::AdvancedController</ref> *</type>
+        <definition>HamJet::Models::SystemModels::AVX3::AdvancedController* AVX3::RemoteDemandController::_pactiveAdvancedController</definition>
+        <argsstring></argsstring>
+        <name>_pactiveAdvancedController</name>
+        <qualifiedname>AVX3::RemoteDemandController::_pactiveAdvancedController</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="256" column="67" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" bodystart="256" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1RemoteDemandController_1aa2888d0b461c78bda8827bcf87a72529" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::RemoteDemandController::_autopilotEngaged</definition>
+        <argsstring></argsstring>
+        <name>_autopilotEngaged</name>
+        <qualifiedname>AVX3::RemoteDemandController::_autopilotEngaged</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="258" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" bodystart="258" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1RemoteDemandController_1afc16dc3bc14e9b88b43c301954fd0e35" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::RemoteDemandController::_isSingleJetSystem</definition>
+        <argsstring></argsstring>
+        <name>_isSingleJetSystem</name>
+        <qualifiedname>AVX3::RemoteDemandController::_isSingleJetSystem</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="260" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" bodystart="260" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1RemoteDemandController_1a7d727165a1a000d2cc1d9c035bca7430" prot="private" static="yes" mutable="no">
+        <type>HamJet::Types::HJTypes::SignalBipolar</type>
+        <definition>HamJet::Types::HJTypes::SignalBipolar AVX3::RemoteDemandController::_remoteSteeringInput</definition>
+        <argsstring></argsstring>
+        <name>_remoteSteeringInput</name>
+        <qualifiedname>AVX3::RemoteDemandController::_remoteSteeringInput</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="261" column="50" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" bodystart="261" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1RemoteDemandController_1a5d612436af796f627ef237206215193c" prot="private" static="yes" mutable="no">
+        <type><ref refid="structAVX3_1_1ControlSetProcessorData_1_1ThreeAxisControlSet" kindref="compound">ControlSetProcessorData::ThreeAxisControlSet</ref></type>
+        <definition>ControlSetProcessorData::ThreeAxisControlSet AVX3::RemoteDemandController::_threeAxisSetupControlInput</definition>
+        <argsstring></argsstring>
+        <name>_threeAxisSetupControlInput</name>
+        <qualifiedname>AVX3::RemoteDemandController::_threeAxisSetupControlInput</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="264" column="57" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" bodystart="264" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1RemoteDemandController_1ae4cbd0ad62ea0ea065b46d2bae1096cf" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::RemoteDemandController::_ThreeAxisControlSetupInputMaxExpiryTime</definition>
+        <argsstring></argsstring>
+        <name>_ThreeAxisControlSetupInputMaxExpiryTime</name>
+        <qualifiedname>AVX3::RemoteDemandController::_ThreeAxisControlSetupInputMaxExpiryTime</qualifiedname>
+        <initializer>= 3000</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="268" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" bodystart="268" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1RemoteDemandController_1a0ad959ece09e943f71b7c3fdb466b61f" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Timing_1_1ExpiryTimer" kindref="compound">HamJet::RTE::Timing::ExpiryTimer</ref></type>
+        <definition>HamJet::RTE::Timing::ExpiryTimer AVX3::RemoteDemandController::_threeAxisControlSetupInputExpiry</definition>
+        <argsstring></argsstring>
+        <name>_threeAxisControlSetupInputExpiry</name>
+        <qualifiedname>AVX3::RemoteDemandController::_threeAxisControlSetupInputExpiry</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="269" column="45" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" bodystart="269" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classAVX3_1_1RemoteDemandController_1abea210aabb88a67e7f7fdf0300b67e30" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::RemoteDemandController::HandleSystemNetwork0Established</definition>
+        <argsstring>(HamJet::Comms::Network::NetworkPortReference networkReference)</argsstring>
+        <name>HandleSystemNetwork0Established</name>
+        <qualifiedname>AVX3::RemoteDemandController::HandleSystemNetwork0Established</qualifiedname>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+          <declname>networkReference</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(SystemNetwork0Established, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="34" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1RemoteDemandController_1adcdd14ac1518a5d23a5372f133a8e7bc" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::RemoteDemandController::HandleSystemNetwork1Established</definition>
+        <argsstring>(HamJet::Comms::Network::NetworkPortReference networkReference)</argsstring>
+        <name>HandleSystemNetwork1Established</name>
+        <qualifiedname>AVX3::RemoteDemandController::HandleSystemNetwork1Established</qualifiedname>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+          <declname>networkReference</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(SystemNetwork1Established, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="38" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1RemoteDemandController_1aad922252041c04e56f024df9b09296b7" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::RemoteDemandController::IsSynchronised</definition>
+        <argsstring>()</argsstring>
+        <name>IsSynchronised</name>
+        <qualifiedname>AVX3::RemoteDemandController::IsSynchronised</qualifiedname>
+        <briefdescription>
+<para>Check if the Peer <ref refid="classAVX3_1_1RemoteDemandController" kindref="compound">RemoteDemandController</ref> is Synchronised with us when it comes to SRT/XY Demands. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="42" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1RemoteDemandController_1abf5c227491aad5ea5f7a65e63ede8a20" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::RemoteDemandController::CheckThreeAxisControlSetupCommandState</definition>
+        <argsstring>()</argsstring>
+        <name>CheckThreeAxisControlSetupCommandState</name>
+        <qualifiedname>AVX3::RemoteDemandController::CheckThreeAxisControlSetupCommandState</qualifiedname>
+        <briefdescription>
+<para>Monitor the Three <ref refid="classAVX3_1_1Axis" kindref="compound">Axis</ref> Control Setup <ref refid="classAVX3_1_1Input" kindref="compound">Input</ref> expiries every 100ms via the main SystemTick loop so that the command can be cleared and stopped when the timer expires. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 100)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="49" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1RemoteDemandController_1a35e5ac6c7563bd824d2089f4db08f26c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::RemoteDemandController::HandleSystemModelUpdated</definition>
+        <argsstring>()</argsstring>
+        <name>HandleSystemModelUpdated</name>
+        <qualifiedname>AVX3::RemoteDemandController::HandleSystemModelUpdated</qualifiedname>
+        <briefdescription>
+<para>Handle the System Model being updated. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(SystemModelUpdated, Function )</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="55" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1RemoteDemandController_1a93789d6ef185619430a5b4c6b3499ac0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::RemoteDemandController::HandleDemandSync</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::RemoteController &amp;remoteController)</argsstring>
+        <name>HandleDemandSync</name>
+        <qualifiedname>AVX3::RemoteDemandController::HandleDemandSync</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteController" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteController</ref> &amp;</type>
+          <declname>remoteController</declname>
+        </param>
+        <briefdescription>
+<para>This should be triggered from both the local and the Peer <ref refid="classAVX3_1_1RemoteDemandController" kindref="compound">RemoteDemandController</ref>, whichever is Leading. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>In the case of Active/Stand-down, this will be both. If we&apos;re Leading this function will ignore the Peer.</para>
+<para><simplesect kind="par"><title>Attribute: Handler(DemandSync, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="62" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1RemoteDemandController_1a2aacbdd4645fa22aa662704f39ff8559" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::RemoteDemandController::HandleFeedbackSync</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::RemoteController &amp;remoteController)</argsstring>
+        <name>HandleFeedbackSync</name>
+        <qualifiedname>AVX3::RemoteDemandController::HandleFeedbackSync</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteController" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteController</ref> &amp;</type>
+          <declname>remoteController</declname>
+        </param>
+        <briefdescription>
+<para>This should be triggered from both the local and the Peer <ref refid="classAVX3_1_1RemoteDemandController" kindref="compound">RemoteDemandController</ref>, whichever is Leading. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>In the case of Active/Stand-down, this will be both. If we&apos;re Leading this function will ignore the Peer.</para>
+<para><simplesect kind="par"><title>Attribute: Handler(FeedbackSync, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="69" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1RemoteDemandController_1aa76ae99f0008899fc4c0651643d09c13" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::RemoteDemandController::HandleFiFiDemandUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::RemoteDemandController &amp;remoteDemandController, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleFiFiDemandUpdated</name>
+        <qualifiedname>AVX3::RemoteDemandController::HandleFiFiDemandUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteDemandController" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteDemandController</ref> &amp;</type>
+          <declname>remoteDemandController</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(FiFiDemandUpdated, Function )</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="73" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1RemoteDemandController_1ae07cc0ed4454aecac4bb3b4eaa413d88" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::RemoteDemandController::HandleSharedGearboxInputUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::SharedGearboxInput &amp;sharedGearboxInput, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleSharedGearboxInputUpdated</name>
+        <qualifiedname>AVX3::RemoteDemandController::HandleSharedGearboxInputUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SharedGearboxInput" kindref="compound">HamJet::Models::SystemModels::AVX3::SharedGearboxInput</ref> &amp;</type>
+          <declname>sharedGearboxInput</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(SharedGearboxInputUpdated, Function)</title><para></para>
+</simplesect>
+Handle shared gearbox button update. Used to update the gearbox state machine for a particular PLine after a button press on a BIU. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="81" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1RemoteDemandController_1ac85078f03fb821819fa8692cd0603262" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::RemoteDemandController::HandleRemoteGearboxInputUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::OperatorHMI &amp;operatorHMI, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleRemoteGearboxInputUpdated</name>
+        <qualifiedname>AVX3::RemoteDemandController::HandleRemoteGearboxInputUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1OperatorHMI" kindref="compound">HamJet::Models::SystemModels::AVX3::OperatorHMI</ref> &amp;</type>
+          <declname>operatorHMI</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(RemoteGearboxInputUpdated, Function)</title><para></para>
+</simplesect>
+Handle remote gearbox button update. Used to update the gearbox state machines after button press(es) on an SDU. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="89" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1RemoteDemandController_1a6167b85399abe93e6833db795db14478" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::RemoteDemandController::HandleControlShaftEngagementFeedbackUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::PropulsionLine &amp;propulsionLine, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleControlShaftEngagementFeedbackUpdated</name>
+        <qualifiedname>AVX3::RemoteDemandController::HandleControlShaftEngagementFeedbackUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1PropulsionLine" kindref="compound">HamJet::Models::SystemModels::AVX3::PropulsionLine</ref> &amp;</type>
+          <declname>propulsionLine</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(ControlShaftEngagementFeedbackUpdated, Function)</title><para></para>
+</simplesect>
+Used to update the gearbox state machine for a particular PLine with the gearbox&apos;s current feedback, and to force Neutral when the PCU requests it. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="97" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1RemoteDemandController_1a5d14490fb9a5b7c2624a7749a1004826" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::RemoteDemandController::HandlePowertrainOutputUpdated</definition>
+        <argsstring>(const HamJet::Models::SystemModels::AVX3::PropulsionOutputController &amp;propulsionOutputController, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandlePowertrainOutputUpdated</name>
+        <qualifiedname>AVX3::RemoteDemandController::HandlePowertrainOutputUpdated</qualifiedname>
+        <param>
+          <type>const <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1PropulsionOutputController" kindref="compound">HamJet::Models::SystemModels::AVX3::PropulsionOutputController</ref> &amp;</type>
+          <declname>propulsionOutputController</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+<para>Handle PowertrainOutputUpdated function. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Used to force the gearbox state machine for a particular PLine to align with the gearbox&apos;s current output, when we&apos;re not in Remote.</para>
+<para><simplesect kind="par"><title>Attribute: Handler(PowertrainOutputUpdated, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="107" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1RemoteDemandController_1a64152a0c1a8143ae59d9b054a32f2609" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::RemoteDemandController::HandleRemoteGearboxDemandUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::RemoteDemandController &amp;remoteDemandController, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleRemoteGearboxDemandUpdated</name>
+        <qualifiedname>AVX3::RemoteDemandController::HandleRemoteGearboxDemandUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteDemandController" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteDemandController</ref> &amp;</type>
+          <declname>remoteDemandController</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(RemoteGearboxDemandUpdated, Function)</title><para></para>
+</simplesect>
+Used to synchronise the gearbox state machine with the Active Leader VCU when we&apos;re in Standby </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="114" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1RemoteDemandController_1a4e4602f6834686576d4c0a46baa91c05" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::RemoteDemandController::HandleAdvancedControlsInputUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::AdvancedController &amp;advancedController, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleAdvancedControlsInputUpdated</name>
+        <qualifiedname>AVX3::RemoteDemandController::HandleAdvancedControlsInputUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1AdvancedController" kindref="compound">HamJet::Models::SystemModels::AVX3::AdvancedController</ref> &amp;</type>
+          <declname>advancedController</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(AdvancedControlInputUpdated, Function)</title><para></para>
+</simplesect>
+Used to determine which is the active advanced controller </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="121" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1RemoteDemandController_1a3e6419d4809b9c20bc2514bbaf7d6eef" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::RemoteDemandController::HandlePropulsionLineModeUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::PropulsionLine &amp;propulsionLine, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandlePropulsionLineModeUpdated</name>
+        <qualifiedname>AVX3::RemoteDemandController::HandlePropulsionLineModeUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1PropulsionLine" kindref="compound">HamJet::Models::SystemModels::AVX3::PropulsionLine</ref> &amp;</type>
+          <declname>propulsionLine</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(PropulsionLineModeUpdated, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="126" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1RemoteDemandController_1ae268309abaa51d08b974f49528bf44ce" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::RemoteDemandController::HandleRemotePropulsionDemandCommand</definition>
+        <argsstring>(const HamJet::Protocols::AVX3Protocol::RemotePropulsionDemandParameterPairs &amp;fields, HamJet::Protocols::NMEA2000Protocol::AcknowledgeGroupFunction &amp;ack)</argsstring>
+        <name>HandleRemotePropulsionDemandCommand</name>
+        <qualifiedname>AVX3::RemoteDemandController::HandleRemotePropulsionDemandCommand</qualifiedname>
+        <param>
+          <type>const <ref refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1RemotePropulsionDemandParameterPairs" kindref="compound">HamJet::Protocols::AVX3Protocol::RemotePropulsionDemandParameterPairs</ref> &amp;</type>
+          <declname>fields</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::NMEA2000Protocol::AcknowledgeGroupFunction &amp;</type>
+          <declname>ack</declname>
+        </param>
+        <briefdescription>
+<para>Manually control the Remote Demand. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Currently only the Gearbox Demand can be controlled. Only obeyed by the <ref refid="classAVX3_1_1VCUControl" kindref="compound">VCUControl</ref> when &apos;Overridden&apos;. Only commands to set the Gearbox state to Neutral or Drive are permitted (not Back-flush). The commanded state is passed to the Gearbox Demand State Machine as normal, so commands requiring a disallowed or inhibited transition will not be effected.</para>
+<para><simplesect kind="par"><title>Attribute: Handler(ComplexCommand, HamJet::Protocols::AVX3Protocol::PGNumber::PGNRemotePropulsionDemand)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="137" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1RemoteDemandController_1a457f1463ce0e7e69e680ce59cbf1bfa7" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::RemoteDemandController::HandleThreeAxisControlSetupControlInputCommand</definition>
+        <argsstring>(const HamJet::Protocols::AVX3Protocol::ThreeAxisControlSetupControlInputParameterPairs &amp;fields, HamJet::Protocols::NMEA2000Protocol::AcknowledgeGroupFunction &amp;ack)</argsstring>
+        <name>HandleThreeAxisControlSetupControlInputCommand</name>
+        <qualifiedname>AVX3::RemoteDemandController::HandleThreeAxisControlSetupControlInputCommand</qualifiedname>
+        <param>
+          <type>const <ref refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1ThreeAxisControlSetupControlInputParameterPairs" kindref="compound">HamJet::Protocols::AVX3Protocol::ThreeAxisControlSetupControlInputParameterPairs</ref> &amp;</type>
+          <declname>fields</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::NMEA2000Protocol::AcknowledgeGroupFunction &amp;</type>
+          <declname>ack</declname>
+        </param>
+        <briefdescription>
+<para>Manually control the Three <ref refid="classAVX3_1_1Axis" kindref="compound">Axis</ref> Control <ref refid="classAVX3_1_1Input" kindref="compound">Input</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Only obeyed by the <ref refid="classAVX3_1_1VCUControl" kindref="compound">VCUControl</ref> when <ref refid="classAVX3_1_1ControlModeSTM" kindref="compound">ControlModeSTM</ref> is in Thrust External <ref refid="classAVX3_1_1Input" kindref="compound">Input</ref> Control Mode.</para>
+<para><simplesect kind="par"><title>Attribute: Handler(ComplexCommand, HamJet::Protocols::AVX3Protocol::PGNumber::PGNThreeAxisControlSetupControlInput)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="145" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1RemoteDemandController_1ac1925d07b87a2db06a599f56e56878c3" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::RemoteDemandController::Tick</definition>
+        <argsstring>()</argsstring>
+        <name>Tick</name>
+        <qualifiedname>AVX3::RemoteDemandController::Tick</qualifiedname>
+        <briefdescription>
+<para>Tick the gearbox state machines along. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Required so that the ExpiryTimers are checked.</para>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 100)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="153" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1RemoteDemandController_1a1d0a37d6d792ab5d0158ec09f00c247a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::RemoteDemandController::HandleControlModeSTMStateChanged</definition>
+        <argsstring>(ControlModeSTM::State previous, ControlModeSTM::State current)</argsstring>
+        <name>HandleControlModeSTMStateChanged</name>
+        <qualifiedname>AVX3::RemoteDemandController::HandleControlModeSTMStateChanged</qualifiedname>
+        <param>
+          <type><ref refid="namespaceAVX3_1aa9aae09df4080120758d60ceaa6dc1b7" kindref="member">ControlModeSTM::State</ref></type>
+          <declname>previous</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceAVX3_1aa9aae09df4080120758d60ceaa6dc1b7" kindref="member">ControlModeSTM::State</ref></type>
+          <declname>current</declname>
+        </param>
+        <briefdescription>
+<para>Handle <ref refid="classAVX3_1_1ControlModeSTM" kindref="compound">ControlModeSTM</ref> State Change. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(ControlModeSTMStateChanged, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="159" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1RemoteDemandController_1aa3fc39e73c243b5759ed0dbc2c3106ee" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::RemoteDemandController::SetSingleJetSystem</definition>
+        <argsstring>(bool isSingleJetSystem)</argsstring>
+        <name>SetSingleJetSystem</name>
+        <qualifiedname>AVX3::RemoteDemandController::SetSingleJetSystem</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>isSingleJetSystem</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="161" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" bodystart="161" bodyend="161"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1RemoteDemandController_1a03ae0ecbb308ca4af8453ae9ee214fae" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::SignalBipolar</type>
+        <definition>static HamJet::Types::HJTypes::SignalBipolar AVX3::RemoteDemandController::RemoteSteeringInput</definition>
+        <argsstring>()</argsstring>
+        <name>RemoteSteeringInput</name>
+        <qualifiedname>AVX3::RemoteDemandController::RemoteSteeringInput</qualifiedname>
+        <briefdescription>
+<para>The last used Steering <ref refid="classAVX3_1_1Input" kindref="compound">Input</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Set to Not Fitted when there is nothing In Control or the Control Set is not Standard. Set to follow the Autopilot <ref refid="classAVX3_1_1Input" kindref="compound">Input</ref> when the Autopilot is engaged. Does not include any <ref refid="classAVX3_1_1Adjustments" kindref="compound">Adjustments</ref> or Parameters (such as Dead Ahead or Helm Curve) But it does include input conditioning (such as Dead-band, if applicable) </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="169" column="50" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" bodystart="169" bodyend="169"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1RemoteDemandController_1a990699dfeacaf7899231f786a6c739f6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::RemoteDemandController::HandleFiFiThrottleIdleRequested</definition>
+        <argsstring>(HamJet::Types::HJTypes::PropulsionLineLocation location)</argsstring>
+        <name>HandleFiFiThrottleIdleRequested</name>
+        <qualifiedname>AVX3::RemoteDemandController::HandleFiFiThrottleIdleRequested</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::PropulsionLineLocation</type>
+          <declname>location</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(FiFiThrottleIdleRequested, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="173" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classAVX3_1_1RemoteDemandController_1aa3874d73f3153c2c30350afd55dd1fe7" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::RemoteDemandController::RemoteDemandController</definition>
+        <argsstring>()=delete</argsstring>
+        <name>RemoteDemandController</name>
+        <qualifiedname>AVX3::RemoteDemandController::RemoteDemandController</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="187" column="5"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classAVX3_1_1RemoteDemandController_1a7baa097806e49676965fed5097c87143" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::RemoteDemandController::SetUpPropulsionLines</definition>
+        <argsstring>()</argsstring>
+        <name>SetUpPropulsionLines</name>
+        <qualifiedname>AVX3::RemoteDemandController::SetUpPropulsionLines</qualifiedname>
+        <briefdescription>
+<para>Set up Propulsion Lines and Ramps from System Model data. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="191" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1RemoteDemandController_1a551f258cc6a66266fe2ca346dd901747" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::RemoteDemandController::ClearAndStopLastThreeAxisControlSetupCommand</definition>
+        <argsstring>()</argsstring>
+        <name>ClearAndStopLastThreeAxisControlSetupCommand</name>
+        <qualifiedname>AVX3::RemoteDemandController::ClearAndStopLastThreeAxisControlSetupCommand</qualifiedname>
+        <briefdescription>
+<para>Clear the last command value and stop the Three <ref refid="classAVX3_1_1Axis" kindref="compound">Axis</ref> Control Setup command timer. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Should be called once a command expires, and &apos;Thrust With External <ref refid="classAVX3_1_1Input" kindref="compound">Input</ref>&apos; is exited. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="196" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1RemoteDemandController_1a0d98de1402b4741de1eb43f63d301a5f" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::RemoteDemandController::UpdateDemandMessageFromControlSetProcessorData</definition>
+        <argsstring>(HamJet::Protocols::AVX3Protocol::RemotePropulsionDemand &amp;message, const HamJet::Models::SystemModels::AVX3::PropulsionLine &amp;propulsionLine, ControlSetProcessorData::StandardControlSet &amp;standardControlSet, ControlSetProcessorData::ThreeAxisControlSet &amp;threeAxisControlSet, ControlSetProcessorData::TargetedControlSet &amp;targetedControlSet, ControlSetProcessorData::PropulsionLineSummary &amp;propulsionLineSummary)</argsstring>
+        <name>UpdateDemandMessageFromControlSetProcessorData</name>
+        <qualifiedname>AVX3::RemoteDemandController::UpdateDemandMessageFromControlSetProcessorData</qualifiedname>
+        <param>
+          <type><ref refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1RemotePropulsionDemand" kindref="compound">HamJet::Protocols::AVX3Protocol::RemotePropulsionDemand</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1PropulsionLine" kindref="compound">HamJet::Models::SystemModels::AVX3::PropulsionLine</ref> &amp;</type>
+          <declname>propulsionLine</declname>
+        </param>
+        <param>
+          <type><ref refid="structAVX3_1_1ControlSetProcessorData_1_1StandardControlSet" kindref="compound">ControlSetProcessorData::StandardControlSet</ref> &amp;</type>
+          <declname>standardControlSet</declname>
+        </param>
+        <param>
+          <type><ref refid="structAVX3_1_1ControlSetProcessorData_1_1ThreeAxisControlSet" kindref="compound">ControlSetProcessorData::ThreeAxisControlSet</ref> &amp;</type>
+          <declname>threeAxisControlSet</declname>
+        </param>
+        <param>
+          <type><ref refid="structAVX3_1_1ControlSetProcessorData_1_1TargetedControlSet" kindref="compound">ControlSetProcessorData::TargetedControlSet</ref> &amp;</type>
+          <declname>targetedControlSet</declname>
+        </param>
+        <param>
+          <type><ref refid="structAVX3_1_1ControlSetProcessorData_1_1PropulsionLineSummary" kindref="compound">ControlSetProcessorData::PropulsionLineSummary</ref> &amp;</type>
+          <declname>propulsionLineSummary</declname>
+        </param>
+        <briefdescription>
+<para>Update a RemotePropulsionDemand message for a given Propulsion-Line from a set of ControlSetProcessor data. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Assumes that the arguments have been checked already. Does not handle Ramping or Gearboxes at all, it only populates RequestingRemote, Steering, Reverse and Throttle.</para>
+<para>Returns whether the message could be populated from the given data. If premoteControlSet is nullptr or not supported, it will return false. In this case the message will not be modified. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="205" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1RemoteDemandController_1ad38d5f5320378e2bcc646a1579604346" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::RemoteDemandController::SendRemotePropulsionDemands</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::SystemModel &amp;systemModel, HamJet::Models::SystemModels::AVX3::RemoteControlSet *pinControlSet)</argsstring>
+        <name>SendRemotePropulsionDemands</name>
+        <qualifiedname>AVX3::RemoteDemandController::SendRemotePropulsionDemands</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SystemModel" kindref="compound">HamJet::Models::SystemModels::AVX3::SystemModel</ref> &amp;</type>
+          <declname>systemModel</declname>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteControlSet</ref> *</type>
+          <declname>pinControlSet</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="212" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1RemoteDemandController_1ac0525c325ca11eda99c09134926f72a4" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::RemoteDemandController::SendRemotePropulsionVectorDemands</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::SystemModel &amp;systemModel)</argsstring>
+        <name>SendRemotePropulsionVectorDemands</name>
+        <qualifiedname>AVX3::RemoteDemandController::SendRemotePropulsionVectorDemands</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SystemModel" kindref="compound">HamJet::Models::SystemModels::AVX3::SystemModel</ref> &amp;</type>
+          <declname>systemModel</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="215" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1RemoteDemandController_1af3efb1f862d555637f998a7bb0b6d8df" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::RemoteDemandController::FiFiOverrideThrottleIfApplicable</definition>
+        <argsstring>(const HamJet::Models::SystemModels::AVX3::PropulsionLine &amp;propulsionLine, RampControl&lt; HamJet::Types::HJTypes::PercentageUnipolar &gt; &amp;throttleRamp, HamJet::Types::HJTypes::PercentageShortishisher &amp;throttle, HamJet::Types::HJTypes::PercentageUnipolar idleThrottle)</argsstring>
+        <name>FiFiOverrideThrottleIfApplicable</name>
+        <qualifiedname>AVX3::RemoteDemandController::FiFiOverrideThrottleIfApplicable</qualifiedname>
+        <param>
+          <type>const <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1PropulsionLine" kindref="compound">HamJet::Models::SystemModels::AVX3::PropulsionLine</ref> &amp;</type>
+          <declname>propulsionLine</declname>
+        </param>
+        <param>
+          <type><ref refid="classAVX3_1_1RampControl" kindref="compound">RampControl</ref>&lt; HamJet::Types::HJTypes::PercentageUnipolar &gt; &amp;</type>
+          <declname>throttleRamp</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::PercentageShortishisher &amp;</type>
+          <declname>throttle</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::PercentageUnipolar</type>
+          <declname>idleThrottle</declname>
+        </param>
+        <briefdescription>
+<para>Overrides the throttle for FiFi control if applicable Return true if throttle is being overridden. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Otherwise, false. This also handles the ramping of the throttle. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="221" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" line="29" column="1" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/RemoteDemandController.h" bodystart="30" bodyend="271"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1RemoteDemandController_1aa2888d0b461c78bda8827bcf87a72529" prot="private" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>_autopilotEngaged</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1afc16dc3bc14e9b88b43c301954fd0e35" prot="private" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>_isSingleJetSystem</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1a2ed5463442f467ee259cb5ec8461259a" prot="private" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>_pactiveAdvancedController</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1a3046f260e6bbae82748bf9ac2f3d2661" prot="private" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>_plastInControlSet</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1ad92cf6eba5473afbe626d1dd6451d5f2" prot="private" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>_propulsionLines</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1a8a0164cfe245ef1d6ef1b5e9614be1cc" prot="private" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>_remoteBackupControllerIsActive</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1a7d727165a1a000d2cc1d9c035bca7430" prot="private" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>_remoteSteeringInput</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1a8ce11b1eeb9ea23a9c4edc560066d366" prot="private" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>_systemNetwork0Reference</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1a3b7e359b1dec7eea5ff7b19911159e39" prot="private" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>_systemNetwork1Reference</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1a0ad959ece09e943f71b7c3fdb466b61f" prot="private" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>_threeAxisControlSetupInputExpiry</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1ae4cbd0ad62ea0ea065b46d2bae1096cf" prot="private" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>_ThreeAxisControlSetupInputMaxExpiryTime</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1a5d612436af796f627ef237206215193c" prot="private" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>_threeAxisSetupControlInput</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1a1bc93e704b175af7d6610716a732565d" prot="private" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>_Trace</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1abf5c227491aad5ea5f7a65e63ede8a20" prot="public" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>CheckThreeAxisControlSetupCommandState</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1a551f258cc6a66266fe2ca346dd901747" prot="private" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>ClearAndStopLastThreeAxisControlSetupCommand</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1af3efb1f862d555637f998a7bb0b6d8df" prot="private" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>FiFiOverrideThrottleIfApplicable</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1a4e4602f6834686576d4c0a46baa91c05" prot="public" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>HandleAdvancedControlsInputUpdated</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1a1d0a37d6d792ab5d0158ec09f00c247a" prot="public" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>HandleControlModeSTMStateChanged</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1a6167b85399abe93e6833db795db14478" prot="public" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>HandleControlShaftEngagementFeedbackUpdated</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1a93789d6ef185619430a5b4c6b3499ac0" prot="public" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>HandleDemandSync</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1a2aacbdd4645fa22aa662704f39ff8559" prot="public" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>HandleFeedbackSync</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1aa76ae99f0008899fc4c0651643d09c13" prot="public" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>HandleFiFiDemandUpdated</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1a990699dfeacaf7899231f786a6c739f6" prot="public" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>HandleFiFiThrottleIdleRequested</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1a5d14490fb9a5b7c2624a7749a1004826" prot="public" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>HandlePowertrainOutputUpdated</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1a3e6419d4809b9c20bc2514bbaf7d6eef" prot="public" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>HandlePropulsionLineModeUpdated</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1a64152a0c1a8143ae59d9b054a32f2609" prot="public" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>HandleRemoteGearboxDemandUpdated</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1ac85078f03fb821819fa8692cd0603262" prot="public" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>HandleRemoteGearboxInputUpdated</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1ae268309abaa51d08b974f49528bf44ce" prot="public" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>HandleRemotePropulsionDemandCommand</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1ae07cc0ed4454aecac4bb3b4eaa413d88" prot="public" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>HandleSharedGearboxInputUpdated</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1a35e5ac6c7563bd824d2089f4db08f26c" prot="public" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>HandleSystemModelUpdated</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1abea210aabb88a67e7f7fdf0300b67e30" prot="public" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>HandleSystemNetwork0Established</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1adcdd14ac1518a5d23a5372f133a8e7bc" prot="public" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>HandleSystemNetwork1Established</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1a457f1463ce0e7e69e680ce59cbf1bfa7" prot="public" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>HandleThreeAxisControlSetupControlInputCommand</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1aad922252041c04e56f024df9b09296b7" prot="public" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>IsSynchronised</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1aa3874d73f3153c2c30350afd55dd1fe7" prot="private" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>RemoteDemandController</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1a03ae0ecbb308ca4af8453ae9ee214fae" prot="public" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>RemoteSteeringInput</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1ad38d5f5320378e2bcc646a1579604346" prot="private" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>SendRemotePropulsionDemands</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1ac0525c325ca11eda99c09134926f72a4" prot="private" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>SendRemotePropulsionVectorDemands</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1aa3fc39e73c243b5759ed0dbc2c3106ee" prot="public" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>SetSingleJetSystem</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1a7baa097806e49676965fed5097c87143" prot="private" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>SetUpPropulsionLines</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1ac1925d07b87a2db06a599f56e56878c3" prot="public" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>Tick</name></member>
+      <member refid="classAVX3_1_1RemoteDemandController_1a0d98de1402b4741de1eb43f63d301a5f" prot="private" virt="non-virtual"><scope>AVX3::RemoteDemandController</scope><name>UpdateDemandMessageFromControlSetProcessorData</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

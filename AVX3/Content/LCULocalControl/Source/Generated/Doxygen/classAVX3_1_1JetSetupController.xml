@@ -1,0 +1,837 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1JetSetupController" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::JetSetupController</compoundname>
+    <includes refid="JetSetupController_8h" local="no">JetSetupController.h</includes>
+    <innerclass refid="structAVX3_1_1JetSetupController_1_1DeadbandMeasurement" prot="public">AVX3::JetSetupController::DeadbandMeasurement</innerclass>
+    <innerclass refid="structAVX3_1_1JetSetupController_1_1PositionMeasurement" prot="public">AVX3::JetSetupController::PositionMeasurement</innerclass>
+    <sectiondef kind="public-type">
+      <memberdef kind="enum" id="classAVX3_1_1JetSetupController_1a4cac3969588860da1b42de88b5ccf79b" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>JetSetupStageState</name>
+        <qualifiedname>AVX3::JetSetupController::JetSetupStageState</qualifiedname>
+        <enumvalue id="classAVX3_1_1JetSetupController_1a4cac3969588860da1b42de88b5ccf79ba08ec0d713c987e135dc7640ed998f4c6" prot="public">
+          <name>EnteringSetup</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1JetSetupController_1a4cac3969588860da1b42de88b5ccf79bae7d31fc0602fb2ede144d18cdffd816b" prot="public">
+          <name>Ready</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1JetSetupController_1a4cac3969588860da1b42de88b5ccf79ba0a2e3a864aca55c5e0e9cc3b8bd16cdc" prot="public">
+          <name>RequestDrive</name>
+          <initializer>= 2</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1JetSetupController_1a4cac3969588860da1b42de88b5ccf79ba7a81a5757503e5e09d09e7e8a19140c9" prot="public">
+          <name>MeasuringIDeadband</name>
+          <initializer>= 3</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1JetSetupController_1a4cac3969588860da1b42de88b5ccf79ba555a8cebfe37b02108499f1e9705738f" prot="public">
+          <name>MeasuringEndStops</name>
+          <initializer>= 4</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1JetSetupController_1a4cac3969588860da1b42de88b5ccf79baa20ddccbb6f808ec42cd66323e6c6061" prot="public">
+          <name>Finish</name>
+          <initializer>= 5</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="21" column="9" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" bodystart="22" bodyend="31"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1JetSetupController_1a1305833b4ec02f604fb15d2b81767abc" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::JetSetupController::AxisCount</definition>
+        <argsstring></argsstring>
+        <name>AxisCount</name>
+        <qualifiedname>AVX3::JetSetupController::AxisCount</qualifiedname>
+        <initializer>= 2</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="53" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" bodystart="53" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1JetSetupController_1a07ebcba2a9d3ca9c12b5b54310f56f85" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::JetSetupController::_Trace</definition>
+        <argsstring></argsstring>
+        <name>_Trace</name>
+        <qualifiedname>AVX3::JetSetupController::_Trace</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="133" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" bodystart="133" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetSetupController_1ac561fb6e1675a70fd135040d67e9acc8" prot="private" static="yes" mutable="no">
+        <type>float</type>
+        <definition>float AVX3::JetSetupController::_positionFeedback0</definition>
+        <argsstring></argsstring>
+        <name>_positionFeedback0</name>
+        <qualifiedname>AVX3::JetSetupController::_positionFeedback0</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="155" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" bodystart="155" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetSetupController_1af1b2a08ecc1fd81e5b2cde14d8221ac2" prot="private" static="yes" mutable="no">
+        <type>float</type>
+        <definition>float AVX3::JetSetupController::_positionFeedback1</definition>
+        <argsstring></argsstring>
+        <name>_positionFeedback1</name>
+        <qualifiedname>AVX3::JetSetupController::_positionFeedback1</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="156" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" bodystart="156" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetSetupController_1a3ae369680b8a94e331cd72476da0d7b5" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1Comms_1_1NMEA2000_1_1Commander" kindref="compound">HamJet::Comms::NMEA2000::Commander</ref></type>
+        <definition>HamJet::Comms::NMEA2000::Commander AVX3::JetSetupController::_commander</definition>
+        <argsstring></argsstring>
+        <name>_commander</name>
+        <qualifiedname>AVX3::JetSetupController::_commander</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="159" column="51" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" bodystart="159" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetSetupController_1a61fc2f0b773166e382522659ee4172da" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1JetSetupParameterPairs" kindref="compound">HamJet::Protocols::AVX3Protocol::JetSetupParameterPairs</ref></type>
+        <definition>HamJet::Protocols::AVX3Protocol::JetSetupParameterPairs AVX3::JetSetupController::_jetSetupFields</definition>
+        <argsstring></argsstring>
+        <name>_jetSetupFields</name>
+        <qualifiedname>AVX3::JetSetupController::_jetSetupFields</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="160" column="72" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" bodystart="160" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetSetupController_1a4638ce0a69f0d0996d3c91a34a709256" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1JetSetupShaftEngagementOutputParameterPairs" kindref="compound">HamJet::Protocols::AVX3Protocol::JetSetupShaftEngagementOutputParameterPairs</ref></type>
+        <definition>HamJet::Protocols::AVX3Protocol::JetSetupShaftEngagementOutputParameterPairs AVX3::JetSetupController::_jetSetupShaftEngagementFields</definition>
+        <argsstring></argsstring>
+        <name>_jetSetupShaftEngagementFields</name>
+        <qualifiedname>AVX3::JetSetupController::_jetSetupShaftEngagementFields</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="161" column="93" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" bodystart="161" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetSetupController_1a1b5c27e03ba3d17b411662f103621cf1" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1Comms_1_1NMEA2000_1_1Requestor" kindref="compound">HamJet::Comms::NMEA2000::Requestor</ref></type>
+        <definition>HamJet::Comms::NMEA2000::Requestor AVX3::JetSetupController::_requestorA</definition>
+        <argsstring></argsstring>
+        <name>_requestorA</name>
+        <qualifiedname>AVX3::JetSetupController::_requestorA</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="164" column="51" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" bodystart="164" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetSetupController_1ade71f7bc8cac52387accfcdb4b9f477c" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1Comms_1_1NMEA2000_1_1Requestor" kindref="compound">HamJet::Comms::NMEA2000::Requestor</ref></type>
+        <definition>HamJet::Comms::NMEA2000::Requestor AVX3::JetSetupController::_requestorB</definition>
+        <argsstring></argsstring>
+        <name>_requestorB</name>
+        <qualifiedname>AVX3::JetSetupController::_requestorB</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="165" column="51" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" bodystart="165" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetSetupController_1a0d7e30bbf2ab0cedfbb5529dafb57dff" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1JetSetupAxisMeasurementsParameterPairs" kindref="compound">HamJet::Protocols::AVX3Protocol::JetSetupAxisMeasurementsParameterPairs</ref></type>
+        <definition>HamJet::Protocols::AVX3Protocol::JetSetupAxisMeasurementsParameterPairs AVX3::JetSetupController::_jetSetupAxisMeasurementsFields</definition>
+        <argsstring></argsstring>
+        <name>_jetSetupAxisMeasurementsFields</name>
+        <qualifiedname>AVX3::JetSetupController::_jetSetupAxisMeasurementsFields</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="166" column="88" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" bodystart="166" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetSetupController_1ab302979dd94fbc3993e4147f175c9682" prot="private" static="yes" mutable="no">
+        <type><ref refid="structAVX3_1_1JetSetupController_1_1PositionMeasurement" kindref="compound">PositionMeasurement</ref></type>
+        <definition>PositionMeasurement AVX3::JetSetupController::_node0Position[AxisCount]</definition>
+        <argsstring>[AxisCount]</argsstring>
+        <name>_node0Position</name>
+        <qualifiedname>AVX3::JetSetupController::_node0Position</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="169" column="36" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" bodystart="169" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetSetupController_1afb10cc293bfb4ea2d4881327050f3704" prot="private" static="yes" mutable="no">
+        <type><ref refid="structAVX3_1_1JetSetupController_1_1PositionMeasurement" kindref="compound">PositionMeasurement</ref></type>
+        <definition>PositionMeasurement AVX3::JetSetupController::_node1Position[AxisCount]</definition>
+        <argsstring>[AxisCount]</argsstring>
+        <name>_node1Position</name>
+        <qualifiedname>AVX3::JetSetupController::_node1Position</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="170" column="36" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" bodystart="170" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetSetupController_1a0207e50eafaa28ac8bf0d53292a51c90" prot="private" static="yes" mutable="no">
+        <type><ref refid="structAVX3_1_1JetSetupController_1_1DeadbandMeasurement" kindref="compound">DeadbandMeasurement</ref></type>
+        <definition>DeadbandMeasurement AVX3::JetSetupController::_node0Deadband[AxisCount]</definition>
+        <argsstring>[AxisCount]</argsstring>
+        <name>_node0Deadband</name>
+        <qualifiedname>AVX3::JetSetupController::_node0Deadband</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="171" column="36" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" bodystart="171" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetSetupController_1af2aaf065fccae787e618a7c4561c0319" prot="private" static="yes" mutable="no">
+        <type>HamJet::Types::HJTypes::PropulsionLineLocation</type>
+        <definition>HamJet::Types::HJTypes::PropulsionLineLocation AVX3::JetSetupController::_stageLocation</definition>
+        <argsstring></argsstring>
+        <name>_stageLocation</name>
+        <qualifiedname>AVX3::JetSetupController::_stageLocation</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="174" column="63" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" bodystart="174" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetSetupController_1a207c34dae5fa102c2887506096557567" prot="private" static="yes" mutable="no">
+        <type>HamJet::Types::HJTypes::JetAxis</type>
+        <definition>HamJet::Types::HJTypes::JetAxis AVX3::JetSetupController::_stageAxis</definition>
+        <argsstring></argsstring>
+        <name>_stageAxis</name>
+        <qualifiedname>AVX3::JetSetupController::_stageAxis</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="175" column="48" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" bodystart="175" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetSetupController_1a0d5c69d18a61acde3e0b595791645606" prot="private" static="yes" mutable="no">
+        <type><ref refid="classAVX3_1_1JetSetupController_1a4cac3969588860da1b42de88b5ccf79b" kindref="member">JetSetupStageState</ref></type>
+        <definition>JetSetupStageState AVX3::JetSetupController::_state</definition>
+        <argsstring></argsstring>
+        <name>_state</name>
+        <qualifiedname>AVX3::JetSetupController::_state</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="176" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" bodystart="176" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetSetupController_1a1bdaa3b3f3a627b59878321728a73679" prot="private" static="yes" mutable="no">
+        <type>HamJet::Types::AVX3Types::JetSetupResult</type>
+        <definition>HamJet::Types::AVX3Types::JetSetupResult AVX3::JetSetupController::_result</definition>
+        <argsstring></argsstring>
+        <name>_result</name>
+        <qualifiedname>AVX3::JetSetupController::_result</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="177" column="57" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" bodystart="177" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classAVX3_1_1JetSetupController_1afaa472d91df18aac79e4e8b65ada71c0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::JetSetupController::Tick</definition>
+        <argsstring>()</argsstring>
+        <name>Tick</name>
+        <qualifiedname>AVX3::JetSetupController::Tick</qualifiedname>
+        <briefdescription>
+<para>Tick the <ref refid="classAVX3_1_1JetSetupController" kindref="compound">JetSetupController</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="57" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetSetupController_1a8e1184852212d99ee45d9c4a92b8eca3" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::JetSetupController::SetStage</definition>
+        <argsstring>(HamJet::Types::HJTypes::PropulsionLineLocation location, HamJet::Types::HJTypes::JetAxis axis)</argsstring>
+        <name>SetStage</name>
+        <qualifiedname>AVX3::JetSetupController::SetStage</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::PropulsionLineLocation</type>
+          <declname>location</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::JetAxis</type>
+          <declname>axis</declname>
+        </param>
+        <briefdescription>
+<para>Set the current measurement stage ( location + axis) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="61" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetSetupController_1af49dfbe129c79c62557045c3584ca4cf" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::JetSetupController::SetStateReady</definition>
+        <argsstring>()</argsstring>
+        <name>SetStateReady</name>
+        <qualifiedname>AVX3::JetSetupController::SetStateReady</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="64" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetSetupController_1ae83c09efd31a0175a59be1d8057185f4" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::JetSetupController::SetStateEnteringSetup</definition>
+        <argsstring>()</argsstring>
+        <name>SetStateEnteringSetup</name>
+        <qualifiedname>AVX3::JetSetupController::SetStateEnteringSetup</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="65" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetSetupController_1a425b73064b51ee5f346455f1f2c542f7" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::JetSetupController::StartJetSetup</definition>
+        <argsstring>()</argsstring>
+        <name>StartJetSetup</name>
+        <qualifiedname>AVX3::JetSetupController::StartJetSetup</qualifiedname>
+        <briefdescription>
+<para>Start the Jet Setup process. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="70" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetSetupController_1a92d91ba62d6e9bf01e0b6a1a9a738abf" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::JetSetupController::CancelJetSetup</definition>
+        <argsstring>()</argsstring>
+        <name>CancelJetSetup</name>
+        <qualifiedname>AVX3::JetSetupController::CancelJetSetup</qualifiedname>
+        <briefdescription>
+<para>Cancel the Jet Setup process. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="74" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetSetupController_1a56f95b6900849b00780ea595971a72f0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::JetSetupController::Abort</definition>
+        <argsstring>()</argsstring>
+        <name>Abort</name>
+        <qualifiedname>AVX3::JetSetupController::Abort</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="76" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetSetupController_1aff8bff30e3dc32e365f724f46aa8d0a2" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::JetSetupController::HandleJetSetupMessage</definition>
+        <argsstring>(const HamJet::Protocols::AVX3Protocol::JetSetup &amp;message, HamJet::Comms::Network::NetworkPortReference sourceNetwork, HamJet::Protocols::ISO11783Protocol::Address sourceAddress)</argsstring>
+        <name>HandleJetSetupMessage</name>
+        <qualifiedname>AVX3::JetSetupController::HandleJetSetupMessage</qualifiedname>
+        <param>
+          <type>const <ref refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1JetSetup" kindref="compound">HamJet::Protocols::AVX3Protocol::JetSetup</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+          <declname>sourceNetwork</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::ISO11783Protocol::Address</type>
+          <declname>sourceAddress</declname>
+        </param>
+        <briefdescription>
+<para>Handle Jet Setup parameter group messages. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandPG, HamJet::Protocols::AVX3Protocol::PGNumber::PGNJetSetup)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="82" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetSetupController_1a5ed59940bd8308c356f39181b586e0c1" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::JetSetupController::HandleGroupFunctionSuccess</definition>
+        <argsstring>(HamJet::Comms::NMEA2000::GroupFunction *pfunction)</argsstring>
+        <name>HandleGroupFunctionSuccess</name>
+        <qualifiedname>AVX3::JetSetupController::HandleGroupFunctionSuccess</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction" kindref="compound">HamJet::Comms::NMEA2000::GroupFunction</ref> *</type>
+          <declname>pfunction</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(GroupFunctionSuccess, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="88" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetSetupController_1ad98e390b0de0085092034323634661af" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::JetSetupController::HandleGroupFunctionError</definition>
+        <argsstring>(HamJet::Comms::NMEA2000::GroupFunction *pfunction)</argsstring>
+        <name>HandleGroupFunctionError</name>
+        <qualifiedname>AVX3::JetSetupController::HandleGroupFunctionError</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction" kindref="compound">HamJet::Comms::NMEA2000::GroupFunction</ref> *</type>
+          <declname>pfunction</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(GroupFunctionError, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="92" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetSetupController_1aec35c54699ee00e2065e978b0c9a4ee4" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::JetSetupController::HandleJetSetupAxisMeasurements</definition>
+        <argsstring>(const HamJet::Protocols::AVX3Protocol::JetSetupAxisMeasurements &amp;message, HamJet::Comms::Network::NetworkPortReference sourceNetwork, HamJet::Protocols::ISO11783Protocol::Address sourceAddress)</argsstring>
+        <name>HandleJetSetupAxisMeasurements</name>
+        <qualifiedname>AVX3::JetSetupController::HandleJetSetupAxisMeasurements</qualifiedname>
+        <param>
+          <type>const <ref refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1JetSetupAxisMeasurements" kindref="compound">HamJet::Protocols::AVX3Protocol::JetSetupAxisMeasurements</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+          <declname>sourceNetwork</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::ISO11783Protocol::Address</type>
+          <declname>sourceAddress</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandPG, HamJet::Protocols::AVX3Protocol::PGNumber::PGNJetSetupAxisMeasurements)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="96" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetSetupController_1acbbc6cf73ea7ebd4c952171f89945602" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>static float AVX3::JetSetupController::PositionFeedback0</definition>
+        <argsstring>()</argsstring>
+        <name>PositionFeedback0</name>
+        <qualifiedname>AVX3::JetSetupController::PositionFeedback0</qualifiedname>
+        <briefdescription>
+<para>The last received position feedbacks. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="102" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" bodystart="102" bodyend="102"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetSetupController_1a6d426049dc41414ce6c5c1cfb0915de7" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>static float AVX3::JetSetupController::PositionFeedback1</definition>
+        <argsstring>()</argsstring>
+        <name>PositionFeedback1</name>
+        <qualifiedname>AVX3::JetSetupController::PositionFeedback1</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="103" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" bodystart="103" bodyend="103"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetSetupController_1a49b1226a7bd89f2cd98e34b5ebb1df9b" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::JetSetupController::RequestJetAxisMeasurements</definition>
+        <argsstring>(HamJet::Types::HJTypes::JetAxis axis)</argsstring>
+        <name>RequestJetAxisMeasurements</name>
+        <qualifiedname>AVX3::JetSetupController::RequestJetAxisMeasurements</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::JetAxis</type>
+          <declname>axis</declname>
+        </param>
+        <briefdescription>
+<para>Request jet axis measurements on the given axis on both networks. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Returns false if it is unable to kick-off the request </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="109" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetSetupController_1ac1d259016f6031f2a4fd3b65d15e3b40" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structAVX3_1_1JetSetupController_1_1PositionMeasurement" kindref="compound">PositionMeasurement</ref></type>
+        <definition>static PositionMeasurement AVX3::JetSetupController::Node0Position</definition>
+        <argsstring>(HamJet::Types::HJTypes::JetAxis axis)</argsstring>
+        <name>Node0Position</name>
+        <qualifiedname>AVX3::JetSetupController::Node0Position</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::JetAxis</type>
+          <declname>axis</declname>
+        </param>
+        <briefdescription>
+<para>Measurements. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="113" column="36"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetSetupController_1a775563d762fccd7b11fa6de0efc3fcfa" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structAVX3_1_1JetSetupController_1_1PositionMeasurement" kindref="compound">PositionMeasurement</ref></type>
+        <definition>static PositionMeasurement AVX3::JetSetupController::Node1Position</definition>
+        <argsstring>(HamJet::Types::HJTypes::JetAxis axis)</argsstring>
+        <name>Node1Position</name>
+        <qualifiedname>AVX3::JetSetupController::Node1Position</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::JetAxis</type>
+          <declname>axis</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="114" column="36"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetSetupController_1aacff1af06ef24f36d2897ac0c7dd9aa2" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structAVX3_1_1JetSetupController_1_1DeadbandMeasurement" kindref="compound">DeadbandMeasurement</ref></type>
+        <definition>static DeadbandMeasurement AVX3::JetSetupController::Node0Deadband</definition>
+        <argsstring>(HamJet::Types::HJTypes::JetAxis axis)</argsstring>
+        <name>Node0Deadband</name>
+        <qualifiedname>AVX3::JetSetupController::Node0Deadband</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::JetAxis</type>
+          <declname>axis</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="115" column="36"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetSetupController_1a5fa1be8721b445d98d0a3522e1a5e59d" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classAVX3_1_1JetSetupController_1a4cac3969588860da1b42de88b5ccf79b" kindref="member">JetSetupStageState</ref></type>
+        <definition>static JetSetupStageState AVX3::JetSetupController::State</definition>
+        <argsstring>()</argsstring>
+        <name>State</name>
+        <qualifiedname>AVX3::JetSetupController::State</qualifiedname>
+        <briefdescription>
+<para>State of the selected jet setup stage. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="119" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" bodystart="119" bodyend="119"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetSetupController_1a5858396f925b3119a962ad6b1cfc3956" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>HamJet::Types::AVX3Types::JetSetupResult</type>
+        <definition>static HamJet::Types::AVX3Types::JetSetupResult AVX3::JetSetupController::Result</definition>
+        <argsstring>()</argsstring>
+        <name>Result</name>
+        <qualifiedname>AVX3::JetSetupController::Result</qualifiedname>
+        <briefdescription>
+<para>Result of the last commanded Jet Setup procedure Note that AVX3Types::JetSetupResult has an aligned SDUGUIType, which is used to Display text on the SDU These must remain aligned. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="125" column="57" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" bodystart="125" bodyend="125"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetSetupController_1a77ce9220c4ed3a8663b678059062e604" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1PropulsionLine" kindref="compound">HamJet::Models::SystemModels::AVX3::PropulsionLine</ref> *</type>
+        <definition>static HamJet::Models::SystemModels::AVX3::PropulsionLine * AVX3::JetSetupController::GetPropulsionLine</definition>
+        <argsstring>(HamJet::Types::HJTypes::PropulsionLineLocation location)</argsstring>
+        <name>GetPropulsionLine</name>
+        <qualifiedname>AVX3::JetSetupController::GetPropulsionLine</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::PropulsionLineLocation</type>
+          <declname>location</declname>
+        </param>
+        <briefdescription>
+<para>This is not implemented in the .cpp, as this is the common implementation class. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>You will find implementations in <ref refid="classAVX3_1_1LCUJetSetupController" kindref="compound">LCUJetSetupController</ref> and SDUJetSetupController </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="130" column="67"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classAVX3_1_1JetSetupController_1a82a0b6e6c1c30f030360dd72543767f9" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::JetSetupController::JetSetupController</definition>
+        <argsstring>()=delete</argsstring>
+        <name>JetSetupController</name>
+        <qualifiedname>AVX3::JetSetupController::JetSetupController</qualifiedname>
+        <briefdescription>
+<para>Private deleted constructor and destructor as static class. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="136" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetSetupController_1a3472f63925494ef2361866f33504349d" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::JetSetupController::~JetSetupController</definition>
+        <argsstring>()=delete</argsstring>
+        <name>~JetSetupController</name>
+        <qualifiedname>AVX3::JetSetupController::~JetSetupController</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="137" column="9"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classAVX3_1_1JetSetupController_1aaf7fc4292b9ece067f1824212fba740a" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::JetSetupController::CommandToDrive</definition>
+        <argsstring>()</argsstring>
+        <name>CommandToDrive</name>
+        <qualifiedname>AVX3::JetSetupController::CommandToDrive</qualifiedname>
+        <briefdescription>
+<para>Command the PCU to change gear into drive. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="141" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetSetupController_1a57a92eee9cd5183da206e0c9629c336c" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::JetSetupController::CommandJetSetup</definition>
+        <argsstring>(HamJet::Types::AVX3Types::JetSetupMeasurement measurement)</argsstring>
+        <name>CommandJetSetup</name>
+        <qualifiedname>AVX3::JetSetupController::CommandJetSetup</qualifiedname>
+        <param>
+          <type>HamJet::Types::AVX3Types::JetSetupMeasurement</type>
+          <declname>measurement</declname>
+        </param>
+        <briefdescription>
+<para>Command a JetSetup measurement. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="145" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetSetupController_1a1e982bc5c4306204a84b2059a83221ef" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::JetSetupController::CommandMuxOwningPropulsionControllerNode</definition>
+        <argsstring>(HamJet::Protocols::BaseProtocol::BaseParameterPairs *pparameterPairs, HamJet::Protocols::AVX3Protocol::PGNumber pgNumber)</argsstring>
+        <name>CommandMuxOwningPropulsionControllerNode</name>
+        <qualifiedname>AVX3::JetSetupController::CommandMuxOwningPropulsionControllerNode</qualifiedname>
+        <param>
+          <type>HamJet::Protocols::BaseProtocol::BaseParameterPairs *</type>
+          <declname>pparameterPairs</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Protocols_1_1AVX3Protocol_1a7c9227c8dcc3745094f09adfb5af914d" kindref="member">HamJet::Protocols::AVX3Protocol::PGNumber</ref></type>
+          <declname>pgNumber</declname>
+        </param>
+        <briefdescription>
+<para>Send a command to the Mux owning Propulsion Controller node. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="149" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetSetupController_1a22fab85b93513f6cda8b27ae8e9e7fb5" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::JetSetupController::HandleJetShaftEngaged</definition>
+        <argsstring>()</argsstring>
+        <name>HandleJetShaftEngaged</name>
+        <qualifiedname>AVX3::JetSetupController::HandleJetShaftEngaged</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="152" column="21"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" line="17" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/JetSetupController.h" bodystart="18" bodyend="178"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1JetSetupController_1a3ae369680b8a94e331cd72476da0d7b5" prot="private" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>_commander</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1a0d7e30bbf2ab0cedfbb5529dafb57dff" prot="private" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>_jetSetupAxisMeasurementsFields</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1a61fc2f0b773166e382522659ee4172da" prot="private" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>_jetSetupFields</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1a4638ce0a69f0d0996d3c91a34a709256" prot="private" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>_jetSetupShaftEngagementFields</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1a0207e50eafaa28ac8bf0d53292a51c90" prot="private" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>_node0Deadband</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1ab302979dd94fbc3993e4147f175c9682" prot="private" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>_node0Position</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1afb10cc293bfb4ea2d4881327050f3704" prot="private" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>_node1Position</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1ac561fb6e1675a70fd135040d67e9acc8" prot="private" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>_positionFeedback0</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1af1b2a08ecc1fd81e5b2cde14d8221ac2" prot="private" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>_positionFeedback1</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1a1b5c27e03ba3d17b411662f103621cf1" prot="private" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>_requestorA</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1ade71f7bc8cac52387accfcdb4b9f477c" prot="private" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>_requestorB</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1a1bdaa3b3f3a627b59878321728a73679" prot="private" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>_result</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1a207c34dae5fa102c2887506096557567" prot="private" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>_stageAxis</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1af2aaf065fccae787e618a7c4561c0319" prot="private" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>_stageLocation</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1a0d5c69d18a61acde3e0b595791645606" prot="private" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>_state</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1a07ebcba2a9d3ca9c12b5b54310f56f85" prot="private" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>_Trace</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1a56f95b6900849b00780ea595971a72f0" prot="public" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>Abort</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1a1305833b4ec02f604fb15d2b81767abc" prot="public" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>AxisCount</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1a92d91ba62d6e9bf01e0b6a1a9a738abf" prot="public" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>CancelJetSetup</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1a57a92eee9cd5183da206e0c9629c336c" prot="private" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>CommandJetSetup</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1a1e982bc5c4306204a84b2059a83221ef" prot="private" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>CommandMuxOwningPropulsionControllerNode</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1aaf7fc4292b9ece067f1824212fba740a" prot="private" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>CommandToDrive</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1a77ce9220c4ed3a8663b678059062e604" prot="public" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>GetPropulsionLine</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1ad98e390b0de0085092034323634661af" prot="public" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>HandleGroupFunctionError</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1a5ed59940bd8308c356f39181b586e0c1" prot="public" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>HandleGroupFunctionSuccess</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1aec35c54699ee00e2065e978b0c9a4ee4" prot="public" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>HandleJetSetupAxisMeasurements</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1aff8bff30e3dc32e365f724f46aa8d0a2" prot="public" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>HandleJetSetupMessage</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1a22fab85b93513f6cda8b27ae8e9e7fb5" prot="private" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>HandleJetShaftEngaged</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1a82a0b6e6c1c30f030360dd72543767f9" prot="private" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>JetSetupController</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1a4cac3969588860da1b42de88b5ccf79b" prot="public" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>JetSetupStageState</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1aacff1af06ef24f36d2897ac0c7dd9aa2" prot="public" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>Node0Deadband</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1ac1d259016f6031f2a4fd3b65d15e3b40" prot="public" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>Node0Position</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1a775563d762fccd7b11fa6de0efc3fcfa" prot="public" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>Node1Position</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1acbbc6cf73ea7ebd4c952171f89945602" prot="public" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>PositionFeedback0</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1a6d426049dc41414ce6c5c1cfb0915de7" prot="public" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>PositionFeedback1</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1a49b1226a7bd89f2cd98e34b5ebb1df9b" prot="public" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>RequestJetAxisMeasurements</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1a5858396f925b3119a962ad6b1cfc3956" prot="public" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>Result</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1a8e1184852212d99ee45d9c4a92b8eca3" prot="public" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>SetStage</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1ae83c09efd31a0175a59be1d8057185f4" prot="public" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>SetStateEnteringSetup</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1af49dfbe129c79c62557045c3584ca4cf" prot="public" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>SetStateReady</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1a425b73064b51ee5f346455f1f2c542f7" prot="public" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>StartJetSetup</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1a5fa1be8721b445d98d0a3522e1a5e59d" prot="public" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>State</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1afaa472d91df18aac79e4e8b65ada71c0" prot="public" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>Tick</name></member>
+      <member refid="classAVX3_1_1JetSetupController_1a3472f63925494ef2361866f33504349d" prot="private" virt="non-virtual"><scope>AVX3::JetSetupController</scope><name>~JetSetupController</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

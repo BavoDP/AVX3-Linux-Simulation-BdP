@@ -1,0 +1,695 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient" kind="class" language="C++" prot="public">
+    <compoundname>HamJet::Comms::Internet::lwIPTCPClient</compoundname>
+    <basecompoundref refid="classHamJet_1_1Comms_1_1Internet_1_1TCPClient" prot="public" virt="non-virtual">HamJet::Comms::Internet::TCPClient</basecompoundref>
+    <includes refid="lwIPTCPClient_8h" local="no">lwIPTCPClient.h</includes>
+    <innerclass refid="structHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1_1TransferItem" prot="private">HamJet::Comms::Internet::lwIPTCPClient::TransferItem</innerclass>
+    <sectiondef kind="private-type">
+      <memberdef kind="enum" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a05cb07e4b115bfb498363b740ad2ea05" prot="private" static="no" strong="yes">
+        <type>uint32_t</type>
+        <name>ConnectionStatus</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPTCPClient::ConnectionStatus</qualifiedname>
+        <enumvalue id="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a05cb07e4b115bfb498363b740ad2ea05a4075072d219e061ca0f3124f8fbef463" prot="private">
+          <name>NotConnected</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a05cb07e4b115bfb498363b740ad2ea05ae321c53b354930ba96f0243e652df458" prot="private">
+          <name>Connecting</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a05cb07e4b115bfb498363b740ad2ea05a2ec0d16e4ca169baedb9b2d50ec5c6d7" prot="private">
+          <name>Connected</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a05cb07e4b115bfb498363b740ad2ea05a45b44887fa260823ee6ee4c0914b5411" prot="private">
+          <name>RemoteDisconnected</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a05cb07e4b115bfb498363b740ad2ea05a79ff2a4b6a1ed929aed296a560f18425" prot="private">
+          <name>LocalDisconnected</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a05cb07e4b115bfb498363b740ad2ea05a183b62c7f067711f9c5a54913c054617" prot="private">
+          <name>Dead</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" line="117" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" bodystart="118" bodyend="125"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a17fbd21e0827957d0cd4fe6a26537fad" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Comms::Internet::lwIPTCPClient::_SendTimeout</definition>
+        <argsstring></argsstring>
+        <name>_SendTimeout</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPTCPClient::_SendTimeout</qualifiedname>
+        <initializer>= 1000</initializer>
+        <briefdescription>
+<para>Send timeout. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>AFAICT lwIP doesn&apos;t do anything if no ACK is received for sent data... it&apos;s up to us to do that. This is important because otherwise half-open connections can go undetected, e.g. if the remote crashes or a cable is unplugged, we would be blindly unaware. Currently the send timeout is our only way of detecting half-open connections. This is fine for the <ref refid="namespaceHamJet_1_1Comms_1_1Modbus" kindref="compound">Modbus</ref> TCP CLient use-case because we&apos;re sending frequently. It may cause issues for applications where we play the role of server because if we don&apos;t receive anything from the client we&apos;d never try and send so would never close half-open connections, even though the client may attempt to re-connect. This could be handled at application level by closing server connections if nothing is received from the client for a certain length of time (this is how http works). See <ulink url="https://www.codeproject.com/Articles/37490/Detection-of-Half-Open-Dropped-TCP-IP-Socket-Conne">https://www.codeproject.com/Articles/37490/Detection-of-Half-Open-Dropped-TCP-IP-Socket-Conne</ulink> for a good writeup on half-open connections PENDING - May need to tune this time </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" line="115" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" bodystart="115" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1ae5a9bdc8baba165c3ef0d8ac09b00f16" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Comms::Internet::lwIPTCPClient::_MaxSendItems</definition>
+        <argsstring></argsstring>
+        <name>_MaxSendItems</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPTCPClient::_MaxSendItems</qualifiedname>
+        <initializer>= 10</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" line="151" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" bodystart="151" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a7749e24a36f1dba7a24a8690e5066a10" prot="private" static="no" mutable="no">
+        <type>tcp_pcb *</type>
+        <definition>tcp_pcb* HamJet::Comms::Internet::lwIPTCPClient::_ppcb</definition>
+        <argsstring></argsstring>
+        <name>_ppcb</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPTCPClient::_ppcb</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" line="143" column="13" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" bodystart="143" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a439e98d3cd245e8b1186d9c9435bf75d" prot="private" static="no" mutable="no">
+        <type>ConnectionStatus</type>
+        <definition>ConnectionStatus HamJet::Comms::Internet::lwIPTCPClient::_state</definition>
+        <argsstring></argsstring>
+        <name>_state</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPTCPClient::_state</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" line="144" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" bodystart="144" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a55460a714e9b5a89df2fb1fe48475462" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool HamJet::Comms::Internet::lwIPTCPClient::_allowReconnect</definition>
+        <argsstring></argsstring>
+        <name>_allowReconnect</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPTCPClient::_allowReconnect</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" line="146" column="10" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" bodystart="146" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1ab9dc24c45ea43c86fde197799d5db748" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool HamJet::Comms::Internet::lwIPTCPClient::_localDisconnectPending</definition>
+        <argsstring></argsstring>
+        <name>_localDisconnectPending</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPTCPClient::_localDisconnectPending</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" line="147" column="10" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" bodystart="147" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1acf0dfb78354326d8752c97e728756014" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool HamJet::Comms::Internet::lwIPTCPClient::_closeNeeded</definition>
+        <argsstring></argsstring>
+        <name>_closeNeeded</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPTCPClient::_closeNeeded</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" line="148" column="10" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" bodystart="148" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1aae02ac9f2a8249fb8e5d8cf55797eaa3" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool HamJet::Comms::Internet::lwIPTCPClient::_abortNeeded</definition>
+        <argsstring></argsstring>
+        <name>_abortNeeded</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPTCPClient::_abortNeeded</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" line="149" column="10" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" bodystart="149" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a33c029cc55df9cfb7617bb5ffa2086f8" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Collections_1_1MinQueue" kindref="compound">HamJet::RTE::Collections::MinQueue</ref>&lt; TransferItem, _MaxSendItems &gt;</type>
+        <definition>HamJet::RTE::Collections::MinQueue&lt;TransferItem, _MaxSendItems&gt; HamJet::Comms::Internet::lwIPTCPClient::_sendQueue</definition>
+        <argsstring></argsstring>
+        <name>_sendQueue</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPTCPClient::_sendQueue</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" line="152" column="40" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" bodystart="152" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a0a151f5a3edb012011408b7f4e9fb680" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::Comms::Internet::lwIPTCPClient::lwIPTCPClient</definition>
+        <argsstring>(TCPSocket remoteSocket, DataSentHandler *pdataSentHandler, DataReceivedHandler *pdataReceivedHandler)</argsstring>
+        <name>lwIPTCPClient</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPTCPClient::lwIPTCPClient</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Comms_1_1Internet_1_1TCPSocket" kindref="compound">TCPSocket</ref></type>
+          <declname>remoteSocket</declname>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1Comms_1_1Internet_1_1TCPClient_1a4ce7c334628f3f84176681812c40cbbc" kindref="member">DataSentHandler</ref> *</type>
+          <declname>pdataSentHandler</declname>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1Comms_1_1Internet_1_1TCPClient_1addfc8b04eed686da3f0510992e2a3077" kindref="member">DataReceivedHandler</ref> *</type>
+          <declname>pdataReceivedHandler</declname>
+        </param>
+        <briefdescription>
+<para>Create a new <ref refid="classHamJet_1_1Comms_1_1Internet_1_1TCPClient" kindref="compound">TCPClient</ref> to connect to a remote server (see above) Do not call directly - use <ref refid="classHamJet_1_1Comms_1_1Internet_1_1TCPService" kindref="compound">TCPService</ref> to create clients! </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" line="37" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" bodystart="37" bodyend="45"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a33a8315acd4bf28749fe9fcd62566a5d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::Comms::Internet::lwIPTCPClient::lwIPTCPClient</definition>
+        <argsstring>(tcp_pcb *ppcb, TCPSocket remoteSocket, DataSentHandler *pdataSentHandler, DataReceivedHandler *pdataReceivedHandler, ClientDisconnectedHandler *pclientDisconnectedHandler)</argsstring>
+        <name>lwIPTCPClient</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPTCPClient::lwIPTCPClient</qualifiedname>
+        <param>
+          <type>tcp_pcb *</type>
+          <declname>ppcb</declname>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1Comms_1_1Internet_1_1TCPSocket" kindref="compound">TCPSocket</ref></type>
+          <declname>remoteSocket</declname>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1Comms_1_1Internet_1_1TCPClient_1a4ce7c334628f3f84176681812c40cbbc" kindref="member">DataSentHandler</ref> *</type>
+          <declname>pdataSentHandler</declname>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1Comms_1_1Internet_1_1TCPClient_1addfc8b04eed686da3f0510992e2a3077" kindref="member">DataReceivedHandler</ref> *</type>
+          <declname>pdataReceivedHandler</declname>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1Comms_1_1Internet_1_1TCPClient_1a0c555f6c261fa87fbd1206342f2ec13b" kindref="member">ClientDisconnectedHandler</ref> *</type>
+          <declname>pclientDisconnectedHandler</declname>
+        </param>
+        <briefdescription>
+<para>Create a new <ref refid="classHamJet_1_1Comms_1_1Internet_1_1TCPClient" kindref="compound">TCPClient</ref> in response to a connection from a remote client (see above) Do not call directly - use <ref refid="classHamJet_1_1Comms_1_1Internet_1_1TCPService" kindref="compound">TCPService</ref> to create clients! </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" line="50" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" bodystart="50" bodyend="59"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a52c44c27bc446fe720a8cfe671c6dcd4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::Comms::Internet::lwIPTCPClient::~lwIPTCPClient</definition>
+        <argsstring>() override</argsstring>
+        <name>~lwIPTCPClient</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPTCPClient::~lwIPTCPClient</qualifiedname>
+        <briefdescription>
+<para>Destructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" line="62" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" bodystart="62" bodyend="65"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a93a8ba754972af38a3ff282ffabfb658" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="ErrorNo_8h_1ab953c509ebed17f413898dff3bd07248" kindref="member">ErrorNo</ref></type>
+        <definition>ErrorNo HamJet::Comms::Internet::lwIPTCPClient::Send</definition>
+        <argsstring>(uint8_t *pdata, uint16_t dataLength) override</argsstring>
+        <name>Send</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPTCPClient::Send</qualifiedname>
+        <reimplements refid="classHamJet_1_1Comms_1_1Internet_1_1TCPClient_1a98f497e8de5db4b371a04cf20d17d1d8">Send</reimplements>
+        <param>
+          <type>uint8_t *</type>
+          <declname>pdata</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>dataLength</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classHamJet_1_1Comms_1_1Internet_1_1TCPClient_1a98f497e8de5db4b371a04cf20d17d1d8" kindref="member">TCPClient::Send</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" line="69" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1ae490608e194f0e2be536f1dcc597179d" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Comms::Internet::lwIPTCPClient::BytesCanSend</definition>
+        <argsstring>() override</argsstring>
+        <name>BytesCanSend</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPTCPClient::BytesCanSend</qualifiedname>
+        <reimplements refid="classHamJet_1_1Comms_1_1Internet_1_1TCPClient_1a24925b35a2e4d652f9d6094d2257c47e">BytesCanSend</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classHamJet_1_1Comms_1_1Internet_1_1TCPClient_1a24925b35a2e4d652f9d6094d2257c47e" kindref="member">TCPClient::BytesCanSend</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" line="73" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a9f6306ea1d6bdd99bcc255cf350872e6" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void HamJet::Comms::Internet::lwIPTCPClient::Close</definition>
+        <argsstring>() override</argsstring>
+        <name>Close</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPTCPClient::Close</qualifiedname>
+        <reimplements refid="classHamJet_1_1Comms_1_1Internet_1_1TCPClient_1a2b057d6c7b3bc10b9fa129f9d7327b19">Close</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classHamJet_1_1Comms_1_1Internet_1_1TCPClient_1a2b057d6c7b3bc10b9fa129f9d7327b19" kindref="member">TCPClient::Close</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" line="77" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1ab38f6cf7201ace3add029690c8a56dbf" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void HamJet::Comms::Internet::lwIPTCPClient::Abort</definition>
+        <argsstring>() override</argsstring>
+        <name>Abort</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPTCPClient::Abort</qualifiedname>
+        <reimplements refid="classHamJet_1_1Comms_1_1Internet_1_1TCPClient_1a299e361039a9c7b9cb0bff3db7ad18aa">Abort</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classHamJet_1_1Comms_1_1Internet_1_1TCPClient_1a299e361039a9c7b9cb0bff3db7ad18aa" kindref="member">TCPClient::Abort</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" line="81" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a3448d1d12626e3d8f802ce1087558111" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Comms::Internet::lwIPTCPClient::Tick</definition>
+        <argsstring>()</argsstring>
+        <name>Tick</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPTCPClient::Tick</qualifiedname>
+        <briefdescription>
+<para>Tick the client lwIP does provide a &apos;tcp_poll&apos; method that we could use instead of this but that has at most 0.5 s resolution, and I can&apos;t see any advantage in using that over the normal <ref refid="namespaceAVX3" kindref="compound">AVX3</ref> tick method. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" line="88" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a4d2082db6edfef9187eec4911c4643cf" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool HamJet::Comms::Internet::lwIPTCPClient::IsDead</definition>
+        <argsstring>()</argsstring>
+        <name>IsDead</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPTCPClient::IsDead</qualifiedname>
+        <briefdescription>
+<para>Indicate that this Client is dead, i.e. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>can be de-allocated The assumption is that all resources have been freed if this is true </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" line="94" column="10" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" bodystart="94" bodyend="94"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a23305e6921bd80b59a6a1e40b4b6bcb4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>err_t</type>
+        <definition>err_t HamJet::Comms::Internet::lwIPTCPClient::lwIPConnectedCallback</definition>
+        <argsstring>(tcp_pcb *ppcb, err_t err)</argsstring>
+        <name>lwIPConnectedCallback</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPTCPClient::lwIPConnectedCallback</qualifiedname>
+        <param>
+          <type>tcp_pcb *</type>
+          <declname>ppcb</declname>
+        </param>
+        <param>
+          <type>err_t</type>
+          <declname>err</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" line="156" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a59c5a66ada4097e515eac40168f4eb92" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Comms::Internet::lwIPTCPClient::lwIPErrorCallback</definition>
+        <argsstring>(err_t err)</argsstring>
+        <name>lwIPErrorCallback</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPTCPClient::lwIPErrorCallback</qualifiedname>
+        <param>
+          <type>err_t</type>
+          <declname>err</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" line="157" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a216f8f85b2f919b266c1fb2c0d07036d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>err_t</type>
+        <definition>err_t HamJet::Comms::Internet::lwIPTCPClient::lwIPSentCallback</definition>
+        <argsstring>(tcp_pcb *ppcb, uint16_t len)</argsstring>
+        <name>lwIPSentCallback</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPTCPClient::lwIPSentCallback</qualifiedname>
+        <param>
+          <type>tcp_pcb *</type>
+          <declname>ppcb</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" line="158" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a160e2d72ffb0f93c78ec2bc912bed089" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>err_t</type>
+        <definition>err_t HamJet::Comms::Internet::lwIPTCPClient::lwIPReceiveCallback</definition>
+        <argsstring>(tcp_pcb *pPCB, pbuf *ppbuf, err_t err)</argsstring>
+        <name>lwIPReceiveCallback</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPTCPClient::lwIPReceiveCallback</qualifiedname>
+        <param>
+          <type>tcp_pcb *</type>
+          <declname>pPCB</declname>
+        </param>
+        <param>
+          <type>pbuf *</type>
+          <declname>ppbuf</declname>
+        </param>
+        <param>
+          <type>err_t</type>
+          <declname>err</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" line="159" column="11"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a5ebc496c82b79e6dc2444edb00265b8c" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Comms::Internet::lwIPTCPClient::CreatePCB</definition>
+        <argsstring>()</argsstring>
+        <name>CreatePCB</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPTCPClient::CreatePCB</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" line="134" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1afc74b06f5277c1653c5ca2bca5121b2a" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Comms::Internet::lwIPTCPClient::SetPCBCallbacks</definition>
+        <argsstring>()</argsstring>
+        <name>SetPCBCallbacks</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPTCPClient::SetPCBCallbacks</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" line="135" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a21b25cb76b00e4c08832c92a4366ad8f" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Comms::Internet::lwIPTCPClient::ClearPCBCallbacks</definition>
+        <argsstring>()</argsstring>
+        <name>ClearPCBCallbacks</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPTCPClient::ClearPCBCallbacks</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" line="136" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1ae6b9709b7fff5a663e2a9478828fe018" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Comms::Internet::lwIPTCPClient::HandleRemoteDisconnect</definition>
+        <argsstring>()</argsstring>
+        <name>HandleRemoteDisconnect</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPTCPClient::HandleRemoteDisconnect</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" line="137" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1ad0543a85363d2378def299ed404d9050" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Comms::Internet::lwIPTCPClient::HandleLocalDisconnect</definition>
+        <argsstring>()</argsstring>
+        <name>HandleLocalDisconnect</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPTCPClient::HandleLocalDisconnect</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" line="138" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1ab5dfffc937fc492c56d0c5cd47acda97" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Comms::Internet::lwIPTCPClient::HandleConnectionAborted</definition>
+        <argsstring>(ErrorNo error)</argsstring>
+        <name>HandleConnectionAborted</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPTCPClient::HandleConnectionAborted</qualifiedname>
+        <param>
+          <type><ref refid="ErrorNo_8h_1ab953c509ebed17f413898dff3bd07248" kindref="member">ErrorNo</ref></type>
+          <declname>error</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" line="139" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a6232fc8039fe26431e3b3130b348e1bf" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Comms::Internet::lwIPTCPClient::TryLocalDisconnect</definition>
+        <argsstring>()</argsstring>
+        <name>TryLocalDisconnect</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPTCPClient::TryLocalDisconnect</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" line="140" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a0ee648e8fb69d9518d43ceb70d25acdf" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Comms::Internet::lwIPTCPClient::DoAbort</definition>
+        <argsstring>()</argsstring>
+        <name>DoAbort</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPTCPClient::DoAbort</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" line="141" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>HamJet::Comms::Internet::TCPClient</label>
+        <link refid="classHamJet_1_1Comms_1_1Internet_1_1TCPClient"/>
+      </node>
+      <node id="1">
+        <label>HamJet::Comms::Internet::lwIPTCPClient</label>
+        <link refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>HamJet::Comms::Internet::TCPClient</label>
+        <link refid="classHamJet_1_1Comms_1_1Internet_1_1TCPClient"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>_remoteSocket</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>_pdataReceivedHandler</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>_pdataSentHandler</edgelabel>
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>_pclientDisconnectedHandler</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>HamJet::Comms::Internet::TCPSocket</label>
+        <link refid="classHamJet_1_1Comms_1_1Internet_1_1TCPSocket"/>
+      </node>
+      <node id="1">
+        <label>HamJet::Comms::Internet::lwIPTCPClient</label>
+        <link refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>HamJet::RTE::Patterns::IFunctor&lt; void, TCPClient *, bool &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Patterns_1_1IFunctor"/>
+      </node>
+      <node id="5">
+        <label>HamJet::RTE::Patterns::IFunctor&lt; void, const TCPSocket &amp;, uint8_t *, ErrorNo &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Patterns_1_1IFunctor"/>
+      </node>
+      <node id="4">
+        <label>HamJet::RTE::Patterns::IFunctor&lt; void, const TCPSocket &amp;, uint8_t *, uint32_t &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Patterns_1_1IFunctor"/>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" line="31" column="1" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPTCPClient.h" bodystart="32" bodyend="161"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1aae02ac9f2a8249fb8e5d8cf55797eaa3" prot="private" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>_abortNeeded</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a55460a714e9b5a89df2fb1fe48475462" prot="private" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>_allowReconnect</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1acf0dfb78354326d8752c97e728756014" prot="private" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>_closeNeeded</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1ab9dc24c45ea43c86fde197799d5db748" prot="private" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>_localDisconnectPending</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1ae5a9bdc8baba165c3ef0d8ac09b00f16" prot="private" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>_MaxSendItems</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1TCPClient_1a3285c254e0e002c5f256d19303be7a4d" prot="protected" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>_pclientDisconnectedHandler</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1TCPClient_1af79ea594f90186dcdae1a5cf7b0769fd" prot="protected" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>_pdataReceivedHandler</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1TCPClient_1a9dff7903b429d4e3786ec0923560642a" prot="protected" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>_pdataSentHandler</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a7749e24a36f1dba7a24a8690e5066a10" prot="private" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>_ppcb</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1TCPClient_1a4cf3c9b193172b872cd5bd44f3ec3637" prot="protected" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>_remoteSocket</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a33c029cc55df9cfb7617bb5ffa2086f8" prot="private" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>_sendQueue</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a17fbd21e0827957d0cd4fe6a26537fad" prot="private" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>_SendTimeout</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a439e98d3cd245e8b1186d9c9435bf75d" prot="private" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>_state</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1ab38f6cf7201ace3add029690c8a56dbf" prot="public" virt="virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>Abort</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1ae490608e194f0e2be536f1dcc597179d" prot="public" virt="virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>BytesCanSend</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a21b25cb76b00e4c08832c92a4366ad8f" prot="private" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>ClearPCBCallbacks</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1TCPClient_1a0c555f6c261fa87fbd1206342f2ec13b" prot="public" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>ClientDisconnectedHandler</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a9f6306ea1d6bdd99bcc255cf350872e6" prot="public" virt="virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>Close</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a05cb07e4b115bfb498363b740ad2ea05" prot="private" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>ConnectionStatus</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a5ebc496c82b79e6dc2444edb00265b8c" prot="private" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>CreatePCB</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1TCPClient_1addfc8b04eed686da3f0510992e2a3077" prot="public" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>DataReceivedHandler</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1TCPClient_1a4ce7c334628f3f84176681812c40cbbc" prot="public" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>DataSentHandler</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a0ee648e8fb69d9518d43ceb70d25acdf" prot="private" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>DoAbort</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1ab5dfffc937fc492c56d0c5cd47acda97" prot="private" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>HandleConnectionAborted</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1ad0543a85363d2378def299ed404d9050" prot="private" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>HandleLocalDisconnect</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1ae6b9709b7fff5a663e2a9478828fe018" prot="private" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>HandleRemoteDisconnect</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a4d2082db6edfef9187eec4911c4643cf" prot="public" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>IsDead</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a23305e6921bd80b59a6a1e40b4b6bcb4" prot="public" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>lwIPConnectedCallback</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a59c5a66ada4097e515eac40168f4eb92" prot="public" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>lwIPErrorCallback</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a160e2d72ffb0f93c78ec2bc912bed089" prot="public" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>lwIPReceiveCallback</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a216f8f85b2f919b266c1fb2c0d07036d" prot="public" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>lwIPSentCallback</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a0a151f5a3edb012011408b7f4e9fb680" prot="public" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>lwIPTCPClient</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a33a8315acd4bf28749fe9fcd62566a5d" prot="public" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>lwIPTCPClient</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1TCPClient_1a047d52baf6f24a093e4b3101b548e70e" prot="public" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>RemoteSocket</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a93a8ba754972af38a3ff282ffabfb658" prot="public" virt="virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>Send</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1afc74b06f5277c1653c5ca2bca5121b2a" prot="private" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>SetPCBCallbacks</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1TCPClient_1a869d89a31bdf4263d0380cfdac645275" prot="protected" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>TCPClient</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a3448d1d12626e3d8f802ce1087558111" prot="public" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>Tick</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a6232fc8039fe26431e3b3130b348e1bf" prot="private" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>TryLocalDisconnect</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPTCPClient_1a52c44c27bc446fe720a8cfe671c6dcd4" prot="public" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>~lwIPTCPClient</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1TCPClient_1a3a2c4a52f34c8dab1e6094f92a496f14" prot="public" virt="virtual"><scope>HamJet::Comms::Internet::lwIPTCPClient</scope><name>~TCPClient</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

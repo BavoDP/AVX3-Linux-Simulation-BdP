@@ -1,0 +1,446 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1EnergyStorageSystemManager" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>AVX3::EnergyStorageSystemManager</compoundname>
+    <basecompoundref refid="classAVX3_1_1EnergyStorageSystemManagerDiagnostics" prot="public" virt="non-virtual">AVX3::EnergyStorageSystemManagerDiagnostics</basecompoundref>
+    <derivedcompoundref refid="classAVX3_1_1CorvusEnergyStorageSystemManager" prot="public" virt="non-virtual">AVX3::CorvusEnergyStorageSystemManager</derivedcompoundref>
+    <derivedcompoundref refid="classAVX3_1_1XCPEnergyStorageSystemManager" prot="public" virt="non-virtual">AVX3::XCPEnergyStorageSystemManager</derivedcompoundref>
+    <includes refid="EnergyStorageSystemManager_8h" local="no">EnergyStorageSystemManager.h</includes>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1EnergyStorageSystemManager_1a4da419396dac1f255c5fb2c81645d8ae" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::EnergyStorageSystemManager::ExpectedTickRate</definition>
+        <argsstring></argsstring>
+        <name>ExpectedTickRate</name>
+        <qualifiedname>AVX3::EnergyStorageSystemManager::ExpectedTickRate</qualifiedname>
+        <initializer>= 100</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/EnergyStorageSystemManager.h" line="38" column="31" bodyfile="Source/EnergyStorageSystemManager.h" bodystart="38" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classAVX3_1_1EnergyStorageSystemManager_1aa85f574d792a7e2d929d86dccb81a270" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="namespaceAVX3_1af93ef964b89b1cb7def0cb3e1ac1c773" kindref="member">ExternalSystemInterface</ref></type>
+        <definition>virtual ExternalSystemInterface AVX3::EnergyStorageSystemManager::ExternalCommunicationInterface</definition>
+        <argsstring>() const =0</argsstring>
+        <name>ExternalCommunicationInterface</name>
+        <qualifiedname>AVX3::EnergyStorageSystemManager::ExternalCommunicationInterface</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1CorvusEnergyStorageSystemManager_1a2d5cb9e18a78f3a3d24bef508499cb2b">ExternalCommunicationInterface</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1XCPEnergyStorageSystemManager_1aef0f389831c0c1bc97c99a64da49bdf8">ExternalCommunicationInterface</reimplementedby>
+        <briefdescription>
+<para>The interface used for communicating with the External System. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/EnergyStorageSystemManager.h" line="42" column="37"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EnergyStorageSystemManager_1ae7bd314c6187c8fcfcb100704dc9d087" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>HamJet::Types::HJTypes::ElectricalSystemScope</type>
+        <definition>virtual HamJet::Types::HJTypes::ElectricalSystemScope AVX3::EnergyStorageSystemManager::Scope</definition>
+        <argsstring>() const =0</argsstring>
+        <name>Scope</name>
+        <qualifiedname>AVX3::EnergyStorageSystemManager::Scope</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1CorvusEnergyStorageSystemManager_1a83baf3780e304aed1849bce9cc4c1787">Scope</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1XCPEnergyStorageSystemManager_1a79a2adc6a83104955ccebacc6633924d">Scope</reimplementedby>
+        <briefdescription>
+<para>The Scope of the EnergyStorage System managed by this manager. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/EnergyStorageSystemManager.h" line="46" column="59"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EnergyStorageSystemManager_1a6a524a2288e72202b9fed4ee5de4ad8b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>HamJet::Types::HJTypes::Discrete</type>
+        <definition>virtual HamJet::Types::HJTypes::Discrete AVX3::EnergyStorageSystemManager::ConnectionState</definition>
+        <argsstring>() const =0</argsstring>
+        <name>ConnectionState</name>
+        <qualifiedname>AVX3::EnergyStorageSystemManager::ConnectionState</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1CorvusEnergyStorageSystemManager_1aaa0939d2bfa15b232c49312bc87c2904">ConnectionState</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1XCPEnergyStorageSystemManager_1aa72b039c4d51c86687e00cc3f38cd286">ConnectionState</reimplementedby>
+        <briefdescription>
+<para>The current state of the ESS. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Returns Discrete::On if any strings are connected. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/EnergyStorageSystemManager.h" line="50" column="46"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EnergyStorageSystemManager_1a2faebc87f31b214847942a8ffc587d85" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>HamJet::Types::HJTypes::Signal</type>
+        <definition>virtual HamJet::Types::HJTypes::Signal AVX3::EnergyStorageSystemManager::StateOfCharge</definition>
+        <argsstring>() const =0</argsstring>
+        <name>StateOfCharge</name>
+        <qualifiedname>AVX3::EnergyStorageSystemManager::StateOfCharge</qualifiedname>
+        <reimplements refid="classAVX3_1_1EnergyStorageSystemManagerDiagnostics_1aafacda4d7a930d82c8d03bb2db96724f">StateOfCharge</reimplements>
+        <reimplementedby refid="classAVX3_1_1CorvusEnergyStorageSystemManager_1a288f73ea883c4682cb217117528d08d3">StateOfCharge</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1XCPEnergyStorageSystemManager_1a86c781132c4248ad691462203e17b273">StateOfCharge</reimplementedby>
+        <briefdescription>
+<para>The estimated state of charge as reported by the ESS. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Reported as a <emphasis>User Facing SoC</emphasis>, i.e., scaled so that the battery strings are limited to operate within the range defined by the battery limit parameters. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/EnergyStorageSystemManager.h" line="55" column="44"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EnergyStorageSystemManager_1a1dd16f1e445be24af75d82d721835c8b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>HamJet::Types::HJTypes::PowerUltraHighBipolar</type>
+        <definition>virtual HamJet::Types::HJTypes::PowerUltraHighBipolar AVX3::EnergyStorageSystemManager::Power</definition>
+        <argsstring>() const =0</argsstring>
+        <name>Power</name>
+        <qualifiedname>AVX3::EnergyStorageSystemManager::Power</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1CorvusEnergyStorageSystemManager_1a27e050721886f3e130138df008df0201">Power</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1XCPEnergyStorageSystemManager_1a63b9dced4c27aa5a3aebad5f62288101">Power</reimplementedby>
+        <briefdescription>
+<para>Returns the instantaneous power being discharged from the battery. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Positive indicates power into the DC-Link, negative indicates power into the battery. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/EnergyStorageSystemManager.h" line="60" column="59"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EnergyStorageSystemManager_1a86e2e89a51f112cc6bc2ba903e55caa2" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>HamJet::Types::HJTypes::EnergyStorageSystemStatus</type>
+        <definition>virtual HamJet::Types::HJTypes::EnergyStorageSystemStatus AVX3::EnergyStorageSystemManager::Status</definition>
+        <argsstring>() const =0</argsstring>
+        <name>Status</name>
+        <qualifiedname>AVX3::EnergyStorageSystemManager::Status</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1CorvusEnergyStorageSystemManager_1ac16ca06862833ba981df2864ca63ac00">Status</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1XCPEnergyStorageSystemManager_1a1acfdb7161421e8fcac7f412ee866291">Status</reimplementedby>
+        <briefdescription>
+<para>The high-level status of the Energy Storage System. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/EnergyStorageSystemManager.h" line="64" column="63"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EnergyStorageSystemManager_1aa95d81a74c75415c67670aee9efd37ab" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>HamJet::Types::HJTypes::TimeIntervalSuperHighShortish</type>
+        <definition>virtual HamJet::Types::HJTypes::TimeIntervalSuperHighShortish AVX3::EnergyStorageSystemManager::TimeRemainingAtCurrentDischargePower</definition>
+        <argsstring>() const =0</argsstring>
+        <name>TimeRemainingAtCurrentDischargePower</name>
+        <qualifiedname>AVX3::EnergyStorageSystemManager::TimeRemainingAtCurrentDischargePower</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1CorvusEnergyStorageSystemManager_1af88d86bbb81dca9ebbedecab2b85294b">TimeRemainingAtCurrentDischargePower</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1XCPEnergyStorageSystemManager_1ac0217aaf4b4dfc8206bf2cb1909dffb2">TimeRemainingAtCurrentDischargePower</reimplementedby>
+        <briefdescription>
+<para>Returns the time remaining on the battery system at the current discharge power. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Returns OutOfRangeHigh if the battery is charging. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/EnergyStorageSystemManager.h" line="69" column="67"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EnergyStorageSystemManager_1aff7f13ca5b2929ec1d52249f227d7592" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>HamJet::Types::HJTypes::Energy</type>
+        <definition>virtual HamJet::Types::HJTypes::Energy AVX3::EnergyStorageSystemManager::AvailableEnergy</definition>
+        <argsstring>() const =0</argsstring>
+        <name>AvailableEnergy</name>
+        <qualifiedname>AVX3::EnergyStorageSystemManager::AvailableEnergy</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1CorvusEnergyStorageSystemManager_1afdacfd986f1020ab0002e96484f95e05">AvailableEnergy</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1XCPEnergyStorageSystemManager_1a8f6b276eb558ae412808d4d1d92f9200">AvailableEnergy</reimplementedby>
+        <briefdescription>
+<para>Returns the estimated available energy for discharge by the ESS. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The returned energy value is a <emphasis>User Facing</emphasis> unit, as we assume each battery string is only discharged down to the lower battery limit. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/EnergyStorageSystemManager.h" line="74" column="44"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EnergyStorageSystemManager_1ab01eb58aa9da2c66c98df0ccd62858be" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::EnergyStorageSystemManager::EnergyStorageSystemHasFault</definition>
+        <argsstring>() const =0</argsstring>
+        <name>EnergyStorageSystemHasFault</name>
+        <qualifiedname>AVX3::EnergyStorageSystemManager::EnergyStorageSystemHasFault</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1CorvusEnergyStorageSystemManager_1a4aac8f36d37bc825bac9435423e95183">EnergyStorageSystemHasFault</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1XCPEnergyStorageSystemManager_1a805d339c85fb4a222b460e320b082de4">EnergyStorageSystemHasFault</reimplementedby>
+        <briefdescription>
+<para>Returns true if any element within the ESS is in a fault state This may include sub-systems such as the battery strings, controllers and battery stacks. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The presence of a fault does not necessarily indicate that the ability of the ESS to provide energy is compromised. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/EnergyStorageSystemManager.h" line="80" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EnergyStorageSystemManager_1aeaf4b22c939f8cd1cbcba6a40ec1d1de" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::EnergyStorageSystemManager::StatusIsDysfunctional</definition>
+        <argsstring>() const</argsstring>
+        <name>StatusIsDysfunctional</name>
+        <qualifiedname>AVX3::EnergyStorageSystemManager::StatusIsDysfunctional</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1XCPEnergyStorageSystemManager_1a4fe2e304fd5c8d5e0153611fcb648be8">StatusIsDysfunctional</reimplementedby>
+        <briefdescription>
+<para>Returns true if any of (DischargePower, StateOfCharge, Status) are Dysfunctional or !InRange. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This is used to trigger AlarmBatteryStatusLost. Currently it is only implemented for vessels with an XCP ESS. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/EnergyStorageSystemManager.h" line="85" column="18" bodyfile="Source/EnergyStorageSystemManager.h" bodystart="85" bodyend="85"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EnergyStorageSystemManager_1a28d8d4020fceee678d8a6b2ee4110caa" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::EnergyStorageSystemManager::HandleResetRequest</definition>
+        <argsstring>(const ResetRequest &amp;request)</argsstring>
+        <name>HandleResetRequest</name>
+        <qualifiedname>AVX3::EnergyStorageSystemManager::HandleResetRequest</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1CorvusEnergyStorageSystemManager_1a2c5d920ff5a698540814e87c4e7c763f">HandleResetRequest</reimplementedby>
+        <param>
+          <type>const <ref refid="structAVX3_1_1ResetRequest" kindref="compound">ResetRequest</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <briefdescription>
+<para>Handle a reset request Returns true if the request was handled. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/EnergyStorageSystemManager.h" line="90" column="18" bodyfile="Source/EnergyStorageSystemManager.h" bodystart="90" bodyend="90"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EnergyStorageSystemManager_1a3d1f800751595350fea9dff318b75f6c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void AVX3::EnergyStorageSystemManager::Tick</definition>
+        <argsstring>()</argsstring>
+        <name>Tick</name>
+        <qualifiedname>AVX3::EnergyStorageSystemManager::Tick</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1CorvusEnergyStorageSystemManager_1a1d00b68220e5a7e25f363b15408699dc">Tick</reimplementedby>
+        <briefdescription>
+<para>Tick the <ref refid="classAVX3_1_1EnergyStorageSystemManager" kindref="compound">EnergyStorageSystemManager</ref> at 100ms. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Used to calculate values that are updated periodically, e.g., filtered quantities for display. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/EnergyStorageSystemManager.h" line="95" column="18" bodyfile="Source/EnergyStorageSystemManager.h" bodystart="95" bodyend="95"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EnergyStorageSystemManager_1a9e8d514668926b0f2e68551c3c9ccd60" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::EnergyStorageSystemManager::HasCommsToAnyBatterySystemController</definition>
+        <argsstring>() const =0</argsstring>
+        <name>HasCommsToAnyBatterySystemController</name>
+        <qualifiedname>AVX3::EnergyStorageSystemManager::HasCommsToAnyBatterySystemController</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1CorvusEnergyStorageSystemManager_1a5e5f6b709882c8bb286d9636b37ee7a1">HasCommsToAnyBatterySystemController</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1XCPEnergyStorageSystemManager_1a4702763cad9aa8d36c55f3eef402c2d2">HasCommsToAnyBatterySystemController</reimplementedby>
+        <briefdescription>
+<para>Returns true if there is communication to at least one Battery System Controller. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Will return true even if redundancy has been lost, and even if the BSC has timed out (in terms of updating heartbeat registers or similar), as long as we detect working communications to at least one controller </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/EnergyStorageSystemManager.h" line="101" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EnergyStorageSystemManager_1acf24990c871f0166efddfc25e99d2de6" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::EnergyStorageSystemManager::BatteryStringIsFlat</definition>
+        <argsstring>(uint32_t batteryStringIndex) const</argsstring>
+        <name>BatteryStringIsFlat</name>
+        <qualifiedname>AVX3::EnergyStorageSystemManager::BatteryStringIsFlat</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1CorvusEnergyStorageSystemManager_1a04ad020b3f00ece0a63cbd4b104f11d5">BatteryStringIsFlat</reimplementedby>
+        <param>
+          <type>uint32_t</type>
+          <declname>batteryStringIndex</declname>
+        </param>
+        <briefdescription>
+<para>Return true if the Battery String referred to by the cycler has SOC below the &quot;flat&quot; limit. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/EnergyStorageSystemManager.h" line="106" column="18" bodyfile="Source/EnergyStorageSystemManager.h" bodystart="106" bodyend="106"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EnergyStorageSystemManager_1a0c96ab7c9da190f617010aca45841c57" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::EnergyStorageSystemManager::BatteryStringIsDeadFlat</definition>
+        <argsstring>(uint32_t batteryStringIndex) const</argsstring>
+        <name>BatteryStringIsDeadFlat</name>
+        <qualifiedname>AVX3::EnergyStorageSystemManager::BatteryStringIsDeadFlat</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1CorvusEnergyStorageSystemManager_1ada227b4b30ddc73b84c1fc4a0b6170d8">BatteryStringIsDeadFlat</reimplementedby>
+        <param>
+          <type>uint32_t</type>
+          <declname>batteryStringIndex</declname>
+        </param>
+        <briefdescription>
+<para>Return true if the Battery String referred to by the cycler has SOC below the &quot;dead flat&quot; limit. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/EnergyStorageSystemManager.h" line="110" column="18" bodyfile="Source/EnergyStorageSystemManager.h" bodystart="110" bodyend="110"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EnergyStorageSystemManager_1a5797a2c82e0e49599dec263960f41bb4" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::EnergyStorageSystemManager::AnyConnectedBatteryStringIsFlat</definition>
+        <argsstring>() const</argsstring>
+        <name>AnyConnectedBatteryStringIsFlat</name>
+        <qualifiedname>AVX3::EnergyStorageSystemManager::AnyConnectedBatteryStringIsFlat</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1CorvusEnergyStorageSystemManager_1a1f5b50108ff4921abd93b95d9af3f50d">AnyConnectedBatteryStringIsFlat</reimplementedby>
+        <briefdescription>
+<para>Return true if any of the any connected Battery String has SOC at or below the &quot;flat&quot; limit. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/EnergyStorageSystemManager.h" line="114" column="18" bodyfile="Source/EnergyStorageSystemManager.h" bodystart="114" bodyend="114"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EnergyStorageSystemManager_1a4fdc9a1fa888e9908f422add95ed76f2" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::EnergyStorageSystemManager::AnyConnectedBatteryStringIsDeadFlat</definition>
+        <argsstring>() const</argsstring>
+        <name>AnyConnectedBatteryStringIsDeadFlat</name>
+        <qualifiedname>AVX3::EnergyStorageSystemManager::AnyConnectedBatteryStringIsDeadFlat</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1CorvusEnergyStorageSystemManager_1a02c7d1330cb9cea5e215e14e63a0bf45">AnyConnectedBatteryStringIsDeadFlat</reimplementedby>
+        <briefdescription>
+<para>Return true if any of the any connected Battery String has SOC at or below the &quot;dead flat&quot; limit. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/EnergyStorageSystemManager.h" line="118" column="18" bodyfile="Source/EnergyStorageSystemManager.h" bodystart="118" bodyend="118"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EnergyStorageSystemManager_1a48f00b1a1a94ed80338797227c3186e6" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::EnergyStorageSystemManager::AllConnectedBatteryStringsAreFull</definition>
+        <argsstring>() const</argsstring>
+        <name>AllConnectedBatteryStringsAreFull</name>
+        <qualifiedname>AVX3::EnergyStorageSystemManager::AllConnectedBatteryStringsAreFull</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1CorvusEnergyStorageSystemManager_1acddb130f708162d5ed4289bf20ca1bb9">AllConnectedBatteryStringsAreFull</reimplementedby>
+        <briefdescription>
+<para>Return true if any of the any connected Battery String has SOC at or above the &quot;full&quot; limit Returns true if no strings are connected! </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/EnergyStorageSystemManager.h" line="123" column="18" bodyfile="Source/EnergyStorageSystemManager.h" bodystart="123" bodyend="123"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EnergyStorageSystemManager_1a3d6d614c39202279b164e5cd94706917" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::EnergyStorageSystemManager::AnyBatteryStringInGroupIsDeadFlat</definition>
+        <argsstring>(uint32_t batteryStringGroupIndex) const</argsstring>
+        <name>AnyBatteryStringInGroupIsDeadFlat</name>
+        <qualifiedname>AVX3::EnergyStorageSystemManager::AnyBatteryStringInGroupIsDeadFlat</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1CorvusEnergyStorageSystemManager_1aadfa8d0f6710e9b25c0cd0e507f3bbd4">AnyBatteryStringInGroupIsDeadFlat</reimplementedby>
+        <param>
+          <type>uint32_t</type>
+          <declname>batteryStringGroupIndex</declname>
+        </param>
+        <briefdescription>
+<para>Return true if any of the Battery String in the specified Battery String Group has SOC at or below the &quot;dead flat&quot; limit. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/EnergyStorageSystemManager.h" line="128" column="18" bodyfile="Source/EnergyStorageSystemManager.h" bodystart="128" bodyend="128"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="3">
+        <label>AVX3::CorvusEnergyStorageSystemManager</label>
+        <link refid="classAVX3_1_1CorvusEnergyStorageSystemManager"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>AVX3::CorvusGen1EnergyStorageSystemManager</label>
+        <link refid="classAVX3_1_1CorvusGen1EnergyStorageSystemManager"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>AVX3::CorvusGen4EnergyStorageSystemManager</label>
+        <link refid="classAVX3_1_1CorvusGen4EnergyStorageSystemManager"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>AVX3::EnergyStorageSystemManager</label>
+        <link refid="classAVX3_1_1EnergyStorageSystemManager"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AVX3::EnergyStorageSystemManagerDiagnostics</label>
+        <link refid="classAVX3_1_1EnergyStorageSystemManagerDiagnostics"/>
+      </node>
+      <node id="6">
+        <label>AVX3::XCPEnergyStorageSystemManager</label>
+        <link refid="classAVX3_1_1XCPEnergyStorageSystemManager"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>AVX3::EnergyStorageSystemManager</label>
+        <link refid="classAVX3_1_1EnergyStorageSystemManager"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AVX3::EnergyStorageSystemManagerDiagnostics</label>
+        <link refid="classAVX3_1_1EnergyStorageSystemManagerDiagnostics"/>
+      </node>
+    </collaborationgraph>
+    <location file="Source/EnergyStorageSystemManager.h" line="35" column="1" bodyfile="Source/EnergyStorageSystemManager.h" bodystart="36" bodyend="129"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1EnergyStorageSystemManager_1a48f00b1a1a94ed80338797227c3186e6" prot="public" virt="virtual"><scope>AVX3::EnergyStorageSystemManager</scope><name>AllConnectedBatteryStringsAreFull</name></member>
+      <member refid="classAVX3_1_1EnergyStorageSystemManager_1a3d6d614c39202279b164e5cd94706917" prot="public" virt="virtual"><scope>AVX3::EnergyStorageSystemManager</scope><name>AnyBatteryStringInGroupIsDeadFlat</name></member>
+      <member refid="classAVX3_1_1EnergyStorageSystemManager_1a4fdc9a1fa888e9908f422add95ed76f2" prot="public" virt="virtual"><scope>AVX3::EnergyStorageSystemManager</scope><name>AnyConnectedBatteryStringIsDeadFlat</name></member>
+      <member refid="classAVX3_1_1EnergyStorageSystemManager_1a5797a2c82e0e49599dec263960f41bb4" prot="public" virt="virtual"><scope>AVX3::EnergyStorageSystemManager</scope><name>AnyConnectedBatteryStringIsFlat</name></member>
+      <member refid="classAVX3_1_1EnergyStorageSystemManager_1aff7f13ca5b2929ec1d52249f227d7592" prot="public" virt="pure-virtual"><scope>AVX3::EnergyStorageSystemManager</scope><name>AvailableEnergy</name></member>
+      <member refid="classAVX3_1_1EnergyStorageSystemManager_1a0c96ab7c9da190f617010aca45841c57" prot="public" virt="virtual"><scope>AVX3::EnergyStorageSystemManager</scope><name>BatteryStringIsDeadFlat</name></member>
+      <member refid="classAVX3_1_1EnergyStorageSystemManager_1acf24990c871f0166efddfc25e99d2de6" prot="public" virt="virtual"><scope>AVX3::EnergyStorageSystemManager</scope><name>BatteryStringIsFlat</name></member>
+      <member refid="classAVX3_1_1EnergyStorageSystemManager_1a6a524a2288e72202b9fed4ee5de4ad8b" prot="public" virt="pure-virtual"><scope>AVX3::EnergyStorageSystemManager</scope><name>ConnectionState</name></member>
+      <member refid="classAVX3_1_1EnergyStorageSystemManager_1ab01eb58aa9da2c66c98df0ccd62858be" prot="public" virt="pure-virtual"><scope>AVX3::EnergyStorageSystemManager</scope><name>EnergyStorageSystemHasFault</name></member>
+      <member refid="classAVX3_1_1EnergyStorageSystemManager_1a4da419396dac1f255c5fb2c81645d8ae" prot="public" virt="non-virtual"><scope>AVX3::EnergyStorageSystemManager</scope><name>ExpectedTickRate</name></member>
+      <member refid="classAVX3_1_1EnergyStorageSystemManager_1aa85f574d792a7e2d929d86dccb81a270" prot="public" virt="pure-virtual"><scope>AVX3::EnergyStorageSystemManager</scope><name>ExternalCommunicationInterface</name></member>
+      <member refid="classAVX3_1_1EnergyStorageSystemManager_1a28d8d4020fceee678d8a6b2ee4110caa" prot="public" virt="virtual"><scope>AVX3::EnergyStorageSystemManager</scope><name>HandleResetRequest</name></member>
+      <member refid="classAVX3_1_1EnergyStorageSystemManager_1a9e8d514668926b0f2e68551c3c9ccd60" prot="public" virt="pure-virtual"><scope>AVX3::EnergyStorageSystemManager</scope><name>HasCommsToAnyBatterySystemController</name></member>
+      <member refid="classAVX3_1_1EnergyStorageSystemManager_1a1dd16f1e445be24af75d82d721835c8b" prot="public" virt="pure-virtual"><scope>AVX3::EnergyStorageSystemManager</scope><name>Power</name></member>
+      <member refid="classAVX3_1_1EnergyStorageSystemManager_1ae7bd314c6187c8fcfcb100704dc9d087" prot="public" virt="pure-virtual"><scope>AVX3::EnergyStorageSystemManager</scope><name>Scope</name></member>
+      <member refid="classAVX3_1_1EnergyStorageSystemManager_1a2faebc87f31b214847942a8ffc587d85" prot="public" virt="pure-virtual"><scope>AVX3::EnergyStorageSystemManager</scope><name>StateOfCharge</name></member>
+      <member refid="classAVX3_1_1EnergyStorageSystemManager_1a86e2e89a51f112cc6bc2ba903e55caa2" prot="public" virt="pure-virtual"><scope>AVX3::EnergyStorageSystemManager</scope><name>Status</name></member>
+      <member refid="classAVX3_1_1EnergyStorageSystemManager_1aeaf4b22c939f8cd1cbcba6a40ec1d1de" prot="public" virt="virtual"><scope>AVX3::EnergyStorageSystemManager</scope><name>StatusIsDysfunctional</name></member>
+      <member refid="classAVX3_1_1EnergyStorageSystemManager_1a3d1f800751595350fea9dff318b75f6c" prot="public" virt="virtual"><scope>AVX3::EnergyStorageSystemManager</scope><name>Tick</name></member>
+      <member refid="classAVX3_1_1EnergyStorageSystemManager_1aa95d81a74c75415c67670aee9efd37ab" prot="public" virt="pure-virtual"><scope>AVX3::EnergyStorageSystemManager</scope><name>TimeRemainingAtCurrentDischargePower</name></member>
+      <member refid="classAVX3_1_1EnergyStorageSystemManagerDiagnostics_1ab11f3e516e20a45bdd1cf928b71d4fc4" prot="public" virt="virtual"><scope>AVX3::EnergyStorageSystemManager</scope><name>TimeToFullCharge</name></member>
+      <member refid="classAVX3_1_1EnergyStorageSystemManagerDiagnostics_1a02d9332fdbe9433eb47d87cbcd8a474e" prot="public" virt="virtual"><scope>AVX3::EnergyStorageSystemManager</scope><name>~EnergyStorageSystemManagerDiagnostics</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

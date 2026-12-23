@@ -1,0 +1,237 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1SoftwareUpdateProcedure" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::SoftwareUpdateProcedure</compoundname>
+    <basecompoundref refid="classAVX3_1_1SupportProcedure" prot="public" virt="non-virtual">AVX3::SupportProcedure</basecompoundref>
+    <includes refid="SoftwareUpdateProcedure_8h" local="no">SoftwareUpdateProcedure.h</includes>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1SoftwareUpdateProcedure_1a757806a68aaf51211d16d9a888a3a002" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint_fast8_t</type>
+        <definition>uint_fast8_t AVX3::SoftwareUpdateProcedure::_MaximumRetryCount</definition>
+        <argsstring></argsstring>
+        <name>_MaximumRetryCount</name>
+        <qualifiedname>AVX3::SoftwareUpdateProcedure::_MaximumRetryCount</qualifiedname>
+        <initializer>= 2</initializer>
+        <briefdescription>
+<para>Allowance for retries when programming a node. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This is in case the node needs to be reset to put it back in a known state </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SoftwareUpdateProcedure.h" line="42" column="39" bodyfile="Source/SoftwareUpdateProcedure.h" bodystart="42" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1SoftwareUpdateProcedure_1a8194cb4debea9957310b6b1160a26fe1" prot="private" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::SoftwareUpdateProcedure::_totalNodesToBeProgrammed</definition>
+        <argsstring></argsstring>
+        <name>_totalNodesToBeProgrammed</name>
+        <qualifiedname>AVX3::SoftwareUpdateProcedure::_totalNodesToBeProgrammed</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SoftwareUpdateProcedure.h" line="44" column="18" bodyfile="Source/SoftwareUpdateProcedure.h" bodystart="44" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1SoftwareUpdateProcedure_1a06ea64d1b8c1682f4dd72ba807e07621" prot="private" static="no" mutable="no">
+        <type>uint_fast8_t</type>
+        <definition>uint_fast8_t AVX3::SoftwareUpdateProcedure::_programNodeRetryCount</definition>
+        <argsstring></argsstring>
+        <name>_programNodeRetryCount</name>
+        <qualifiedname>AVX3::SoftwareUpdateProcedure::_programNodeRetryCount</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SoftwareUpdateProcedure.h" line="45" column="22" bodyfile="Source/SoftwareUpdateProcedure.h" bodystart="45" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1SoftwareUpdateProcedure_1aea983b3f585f88edf88cf9bb023d6e18" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Patterns_1_1Functor" kindref="compound">HamJet::RTE::Patterns::Functor</ref>&lt; <ref refid="classAVX3_1_1SoftwareUpdateProcedure" kindref="compound">SoftwareUpdateProcedure</ref>, void, SoftwareUpdateSTM::State &gt;</type>
+        <definition>HamJet::RTE::Patterns::Functor&lt;SoftwareUpdateProcedure, void, SoftwareUpdateSTM::State&gt; AVX3::SoftwareUpdateProcedure::_stageChangedCallback</definition>
+        <argsstring></argsstring>
+        <name>_stageChangedCallback</name>
+        <qualifiedname>AVX3::SoftwareUpdateProcedure::_stageChangedCallback</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SoftwareUpdateProcedure.h" line="47" column="40" bodyfile="Source/SoftwareUpdateProcedure.h" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1SoftwareUpdateProcedure_1aae2690105176f89d1d0a36c89f9f3a20" prot="private" static="no" mutable="no">
+        <type><ref refid="classAVX3_1_1SoftwareUpdateSTM" kindref="compound">SoftwareUpdateSTM</ref></type>
+        <definition>SoftwareUpdateSTM AVX3::SoftwareUpdateProcedure::_softwareUpdateSTM</definition>
+        <argsstring></argsstring>
+        <name>_softwareUpdateSTM</name>
+        <qualifiedname>AVX3::SoftwareUpdateProcedure::_softwareUpdateSTM</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SoftwareUpdateProcedure.h" line="48" column="27" bodyfile="Source/SoftwareUpdateProcedure.h" bodystart="48" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classAVX3_1_1SoftwareUpdateProcedure_1a133bdb530f10a5b2311f1c60aed4ce7d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::SoftwareUpdateProcedure::SoftwareUpdateProcedure</definition>
+        <argsstring>()</argsstring>
+        <name>SoftwareUpdateProcedure</name>
+        <qualifiedname>AVX3::SoftwareUpdateProcedure::SoftwareUpdateProcedure</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SoftwareUpdateProcedure.h" line="20" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1SoftwareUpdateProcedure_1a38af70d2932f4813878794fac4cc0f9a" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void AVX3::SoftwareUpdateProcedure::Start</definition>
+        <argsstring>() override</argsstring>
+        <name>Start</name>
+        <qualifiedname>AVX3::SoftwareUpdateProcedure::Start</qualifiedname>
+        <reimplements refid="classAVX3_1_1SupportProcedure_1a48cd75b991d114cd619e493aaaf7870a">Start</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classAVX3_1_1SupportProcedure_1a48cd75b991d114cd619e493aaaf7870a" kindref="member">SupportProcedure::Start</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SoftwareUpdateProcedure.h" line="24" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1SoftwareUpdateProcedure_1ac8503574627f5a8ef7d7fa030c6450bf" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void AVX3::SoftwareUpdateProcedure::Update</definition>
+        <argsstring>(const HamJet::Protocols::AVX3Protocol::SupportOperationsSync &amp;feedbackSync) override</argsstring>
+        <name>Update</name>
+        <qualifiedname>AVX3::SoftwareUpdateProcedure::Update</qualifiedname>
+        <reimplements refid="classAVX3_1_1SupportProcedure_1a9248d33eece0e4f3426cc9cc642588bf">Update</reimplements>
+        <param>
+          <type>const <ref refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1SupportOperationsSync" kindref="compound">HamJet::Protocols::AVX3Protocol::SupportOperationsSync</ref> &amp;</type>
+          <declname>feedbackSync</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classAVX3_1_1SupportProcedure_1a9248d33eece0e4f3426cc9cc642588bf" kindref="member">SupportProcedure::Update</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SoftwareUpdateProcedure.h" line="28" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1SoftwareUpdateProcedure_1acb03513753baf7ca6832ac4fda7a52e2" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type>HamJet::Types::HJTypes::PercentageShort</type>
+        <definition>HamJet::Types::HJTypes::PercentageShort AVX3::SoftwareUpdateProcedure::Progress</definition>
+        <argsstring>() const override</argsstring>
+        <name>Progress</name>
+        <qualifiedname>AVX3::SoftwareUpdateProcedure::Progress</qualifiedname>
+        <reimplements refid="classAVX3_1_1SupportProcedure_1ad24c06a329e3bcbc887e92618eda12d7">Progress</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classAVX3_1_1SupportProcedure_1ad24c06a329e3bcbc887e92618eda12d7" kindref="member">SupportProcedure::Progress</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SoftwareUpdateProcedure.h" line="32" column="49"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classAVX3_1_1SoftwareUpdateProcedure_1acb4e56a0eb9cc4c57886564ffc24b05e" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::SoftwareUpdateProcedure::HandleSoftwareUpdateSTMStateChanged</definition>
+        <argsstring>(SoftwareUpdateSTM::State state)</argsstring>
+        <name>HandleSoftwareUpdateSTMStateChanged</name>
+        <qualifiedname>AVX3::SoftwareUpdateProcedure::HandleSoftwareUpdateSTMStateChanged</qualifiedname>
+        <param>
+          <type>SoftwareUpdateSTM::State</type>
+          <declname>state</declname>
+        </param>
+        <briefdescription>
+<para>Callback handler for state machine state changed. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SoftwareUpdateProcedure.h" line="38" column="14"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>AVX3::SoftwareUpdateProcedure</label>
+        <link refid="classAVX3_1_1SoftwareUpdateProcedure"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AVX3::SupportProcedure</label>
+        <link refid="classAVX3_1_1SupportProcedure"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>AVX3::SoftwareUpdateProcedure</label>
+        <link refid="classAVX3_1_1SoftwareUpdateProcedure"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AVX3::SupportProcedure</label>
+        <link refid="classAVX3_1_1SupportProcedure"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>_timer</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>HamJet::RTE::Timing::ExpiryTimer</label>
+        <link refid="classHamJet_1_1RTE_1_1Timing_1_1ExpiryTimer"/>
+      </node>
+    </collaborationgraph>
+    <location file="Source/SoftwareUpdateProcedure.h" line="17" column="5" bodyfile="Source/SoftwareUpdateProcedure.h" bodystart="18" bodyend="49"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1SupportProcedure_1a20bc8767c28a67c533ab082dba58ba95" prot="protected" virt="non-virtual"><scope>AVX3::SoftwareUpdateProcedure</scope><name>_IdentifyAndProgramNodeTimeout</name></member>
+      <member refid="classAVX3_1_1SoftwareUpdateProcedure_1a757806a68aaf51211d16d9a888a3a002" prot="private" virt="non-virtual"><scope>AVX3::SoftwareUpdateProcedure</scope><name>_MaximumRetryCount</name></member>
+      <member refid="classAVX3_1_1SoftwareUpdateProcedure_1a06ea64d1b8c1682f4dd72ba807e07621" prot="private" virt="non-virtual"><scope>AVX3::SoftwareUpdateProcedure</scope><name>_programNodeRetryCount</name></member>
+      <member refid="classAVX3_1_1SupportProcedure_1a016fb5ed869a385adec0bb4f21faa67d" prot="protected" virt="non-virtual"><scope>AVX3::SoftwareUpdateProcedure</scope><name>_progress</name></member>
+      <member refid="classAVX3_1_1SoftwareUpdateProcedure_1aae2690105176f89d1d0a36c89f9f3a20" prot="private" virt="non-virtual"><scope>AVX3::SoftwareUpdateProcedure</scope><name>_softwareUpdateSTM</name></member>
+      <member refid="classAVX3_1_1SoftwareUpdateProcedure_1aea983b3f585f88edf88cf9bb023d6e18" prot="private" virt="non-virtual"><scope>AVX3::SoftwareUpdateProcedure</scope><name>_stageChangedCallback</name></member>
+      <member refid="classAVX3_1_1SupportProcedure_1a0b0799d47939abd6b471fd27b4f5d098" prot="protected" virt="non-virtual"><scope>AVX3::SoftwareUpdateProcedure</scope><name>_timer</name></member>
+      <member refid="classAVX3_1_1SoftwareUpdateProcedure_1a8194cb4debea9957310b6b1160a26fe1" prot="private" virt="non-virtual"><scope>AVX3::SoftwareUpdateProcedure</scope><name>_totalNodesToBeProgrammed</name></member>
+      <member refid="classAVX3_1_1SupportProcedure_1ad3e3ea521125194c785814a4f5a94331" prot="protected" virt="non-virtual"><scope>AVX3::SoftwareUpdateProcedure</scope><name>_WaitForSystemCredentialSynchronisationPerNodeTimeout</name></member>
+      <member refid="classAVX3_1_1SoftwareUpdateProcedure_1acb4e56a0eb9cc4c57886564ffc24b05e" prot="private" virt="non-virtual"><scope>AVX3::SoftwareUpdateProcedure</scope><name>HandleSoftwareUpdateSTMStateChanged</name></member>
+      <member refid="classAVX3_1_1SupportProcedure_1a75a2699802f6ad2ac105403a75632f4c" prot="public" virt="non-virtual"><scope>AVX3::SoftwareUpdateProcedure</scope><name>Operation</name></member>
+      <member refid="classAVX3_1_1SoftwareUpdateProcedure_1acb03513753baf7ca6832ac4fda7a52e2" prot="public" virt="virtual"><scope>AVX3::SoftwareUpdateProcedure</scope><name>Progress</name></member>
+      <member refid="classAVX3_1_1SoftwareUpdateProcedure_1a133bdb530f10a5b2311f1c60aed4ce7d" prot="public" virt="non-virtual"><scope>AVX3::SoftwareUpdateProcedure</scope><name>SoftwareUpdateProcedure</name></member>
+      <member refid="classAVX3_1_1SoftwareUpdateProcedure_1a38af70d2932f4813878794fac4cc0f9a" prot="public" virt="virtual"><scope>AVX3::SoftwareUpdateProcedure</scope><name>Start</name></member>
+      <member refid="classAVX3_1_1SupportProcedure_1a40f7c70c9614d1c1ff243d974a3a9174" prot="protected" virt="non-virtual"><scope>AVX3::SoftwareUpdateProcedure</scope><name>StartOperation</name></member>
+      <member refid="classAVX3_1_1SupportProcedure_1aaf780875f75f4693772dddc086b6bfb5" prot="public" virt="non-virtual"><scope>AVX3::SoftwareUpdateProcedure</scope><name>SupportProcedure</name></member>
+      <member refid="classAVX3_1_1SupportProcedure_1a6a5308fc72a5a4d9a3bac5c65482d0a6" prot="public" virt="non-virtual"><scope>AVX3::SoftwareUpdateProcedure</scope><name>Tick</name></member>
+      <member refid="classAVX3_1_1SoftwareUpdateProcedure_1ac8503574627f5a8ef7d7fa030c6450bf" prot="public" virt="virtual"><scope>AVX3::SoftwareUpdateProcedure</scope><name>Update</name></member>
+      <member refid="classAVX3_1_1SupportProcedure_1ac7ccba671765015e9716a4a41c370def" prot="public" virt="virtual"><scope>AVX3::SoftwareUpdateProcedure</scope><name>~SupportProcedure</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

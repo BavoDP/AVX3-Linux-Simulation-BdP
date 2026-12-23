@@ -1,0 +1,215 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1SDUDisplayStatusReporter" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::SDUDisplayStatusReporter</compoundname>
+    <includes refid="SDUDisplayStatusReporter_8h" local="no">SDUDisplayStatusReporter.h</includes>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1SDUDisplayStatusReporter_1a21f06cd0a22914fa471981474f224c39" prot="private" static="yes" mutable="no">
+        <type><ref refid="classAVX3_1_1RateLimitedSender" kindref="compound">RateLimitedSender</ref></type>
+        <definition>RateLimitedSender AVX3::SDUDisplayStatusReporter::_statusSender</definition>
+        <argsstring></argsstring>
+        <name>_statusSender</name>
+        <qualifiedname>AVX3::SDUDisplayStatusReporter::_statusSender</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SDUDisplayStatusReporter.h" line="57" column="30" bodyfile="Source/SDUDisplayStatusReporter.h" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1SDUDisplayStatusReporter_1a58955d5aad6cdfacff7fb11457de2e95" prot="private" static="yes" mutable="no">
+        <type><ref refid="classAVX3_1_1RateLimitedSender" kindref="compound">RateLimitedSender</ref></type>
+        <definition>RateLimitedSender AVX3::SDUDisplayStatusReporter::_indicatedNotificationSender</definition>
+        <argsstring></argsstring>
+        <name>_indicatedNotificationSender</name>
+        <qualifiedname>AVX3::SDUDisplayStatusReporter::_indicatedNotificationSender</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SDUDisplayStatusReporter.h" line="58" column="30" bodyfile="Source/SDUDisplayStatusReporter.h" bodystart="58" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1SDUDisplayStatusReporter_1a84570d5fc7c7d3161a64ccbd45df7273" prot="private" static="yes" mutable="no">
+        <type>uint_fast8_t</type>
+        <definition>uint_fast8_t AVX3::SDUDisplayStatusReporter::_notificationSequenceNumber</definition>
+        <argsstring></argsstring>
+        <name>_notificationSequenceNumber</name>
+        <qualifiedname>AVX3::SDUDisplayStatusReporter::_notificationSequenceNumber</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SDUDisplayStatusReporter.h" line="59" column="25" bodyfile="Source/SDUDisplayStatusReporter.h" bodystart="59" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1SDUDisplayStatusReporter_1a96fbcd6a29e91c81748996116af7baf3" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint_fast8_t</type>
+        <definition>uint_fast8_t AVX3::SDUDisplayStatusReporter::_MaxNotificationSequenceNumber</definition>
+        <argsstring></argsstring>
+        <name>_MaxNotificationSequenceNumber</name>
+        <qualifiedname>AVX3::SDUDisplayStatusReporter::_MaxNotificationSequenceNumber</qualifiedname>
+        <initializer>= <ref refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1IndicatedNotification_1a22bed559ebbfd84bd96dc8f4d46de69c" kindref="member">HamJet::Protocols::AVX3Protocol::IndicatedNotification::MaxSequenceNumber</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SDUDisplayStatusReporter.h" line="60" column="35" bodyfile="Source/SDUDisplayStatusReporter.h" bodystart="60" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classAVX3_1_1SDUDisplayStatusReporter_1ab07f02ff1ad5f51af0cccb9f069d008e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::SDUDisplayStatusReporter::Tick</definition>
+        <argsstring>()</argsstring>
+        <name>Tick</name>
+        <qualifiedname>AVX3::SDUDisplayStatusReporter::Tick</qualifiedname>
+        <briefdescription>
+<para>Send an <ref refid="classAVX3_1_1SDUDisplay" kindref="compound">SDUDisplay</ref> Status and Indicated <ref refid="structAVX3_1_1Notification" kindref="compound">Notification</ref> Messages at the SlowUpdateRate. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 100)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SDUDisplayStatusReporter.h" line="23" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1SDUDisplayStatusReporter_1aeb65f9fcd23a7e62b44fa7d1ba724caf" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::SDUDisplayStatusReporter::HandleButtonAvailabilityChanged</definition>
+        <argsstring>()</argsstring>
+        <name>HandleButtonAvailabilityChanged</name>
+        <qualifiedname>AVX3::SDUDisplayStatusReporter::HandleButtonAvailabilityChanged</qualifiedname>
+        <briefdescription>
+<para>Handle ButtonAvailabilityChanged. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(ButtonAvailabilityChanged, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SDUDisplayStatusReporter.h" line="29" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1SDUDisplayStatusReporter_1a65b60bcb7a20fa894b074843f3411ab0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::SDUDisplayStatusReporter::HandleIndicatedNotificationChanged</definition>
+        <argsstring>()</argsstring>
+        <name>HandleIndicatedNotificationChanged</name>
+        <qualifiedname>AVX3::SDUDisplayStatusReporter::HandleIndicatedNotificationChanged</qualifiedname>
+        <briefdescription>
+<para>Handle IndicatedNotificationChanged. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(IndicatedNotificationChanged, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SDUDisplayStatusReporter.h" line="35" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1SDUDisplayStatusReporter_1ab2988e894dc325eb622f8d19eb905536" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::SDUDisplayStatusReporter::HandleMainAreaScreenChanged</definition>
+        <argsstring>()</argsstring>
+        <name>HandleMainAreaScreenChanged</name>
+        <qualifiedname>AVX3::SDUDisplayStatusReporter::HandleMainAreaScreenChanged</qualifiedname>
+        <briefdescription>
+<para>Handle MainAreaScreenChanged. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(MainAreaScreenChanged, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SDUDisplayStatusReporter.h" line="41" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classAVX3_1_1SDUDisplayStatusReporter_1a48e3c247bdd15679737f903cd731d50f" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::SDUDisplayStatusReporter::SDUDisplayStatusReporter</definition>
+        <argsstring>()</argsstring>
+        <name>SDUDisplayStatusReporter</name>
+        <qualifiedname>AVX3::SDUDisplayStatusReporter::SDUDisplayStatusReporter</qualifiedname>
+        <briefdescription>
+<para>Private constructor as this is a static class. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SDUDisplayStatusReporter.h" line="47" column="5"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classAVX3_1_1SDUDisplayStatusReporter_1a775b951d9a2023f19247a0cc63929158" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::SDUDisplayStatusReporter::SendStatus</definition>
+        <argsstring>(bool changed)</argsstring>
+        <name>SendStatus</name>
+        <qualifiedname>AVX3::SDUDisplayStatusReporter::SendStatus</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>changed</declname>
+        </param>
+        <briefdescription>
+<para>Send the status message every 1 second or on change. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SDUDisplayStatusReporter.h" line="51" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1SDUDisplayStatusReporter_1a7036f0ec74a9dd9d00e2714323865ae9" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::SDUDisplayStatusReporter::SendIndicatedNotification</definition>
+        <argsstring>(bool changed)</argsstring>
+        <name>SendIndicatedNotification</name>
+        <qualifiedname>AVX3::SDUDisplayStatusReporter::SendIndicatedNotification</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>changed</declname>
+        </param>
+        <briefdescription>
+<para>Send the status message every 1 second or on change. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SDUDisplayStatusReporter.h" line="55" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Source/SDUDisplayStatusReporter.h" line="15" column="1" bodyfile="Source/SDUDisplayStatusReporter.h" bodystart="16" bodyend="61"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1SDUDisplayStatusReporter_1a58955d5aad6cdfacff7fb11457de2e95" prot="private" virt="non-virtual"><scope>AVX3::SDUDisplayStatusReporter</scope><name>_indicatedNotificationSender</name></member>
+      <member refid="classAVX3_1_1SDUDisplayStatusReporter_1a96fbcd6a29e91c81748996116af7baf3" prot="private" virt="non-virtual"><scope>AVX3::SDUDisplayStatusReporter</scope><name>_MaxNotificationSequenceNumber</name></member>
+      <member refid="classAVX3_1_1SDUDisplayStatusReporter_1a84570d5fc7c7d3161a64ccbd45df7273" prot="private" virt="non-virtual"><scope>AVX3::SDUDisplayStatusReporter</scope><name>_notificationSequenceNumber</name></member>
+      <member refid="classAVX3_1_1SDUDisplayStatusReporter_1a21f06cd0a22914fa471981474f224c39" prot="private" virt="non-virtual"><scope>AVX3::SDUDisplayStatusReporter</scope><name>_statusSender</name></member>
+      <member refid="classAVX3_1_1SDUDisplayStatusReporter_1aeb65f9fcd23a7e62b44fa7d1ba724caf" prot="public" virt="non-virtual"><scope>AVX3::SDUDisplayStatusReporter</scope><name>HandleButtonAvailabilityChanged</name></member>
+      <member refid="classAVX3_1_1SDUDisplayStatusReporter_1a65b60bcb7a20fa894b074843f3411ab0" prot="public" virt="non-virtual"><scope>AVX3::SDUDisplayStatusReporter</scope><name>HandleIndicatedNotificationChanged</name></member>
+      <member refid="classAVX3_1_1SDUDisplayStatusReporter_1ab2988e894dc325eb622f8d19eb905536" prot="public" virt="non-virtual"><scope>AVX3::SDUDisplayStatusReporter</scope><name>HandleMainAreaScreenChanged</name></member>
+      <member refid="classAVX3_1_1SDUDisplayStatusReporter_1a48e3c247bdd15679737f903cd731d50f" prot="private" virt="non-virtual"><scope>AVX3::SDUDisplayStatusReporter</scope><name>SDUDisplayStatusReporter</name></member>
+      <member refid="classAVX3_1_1SDUDisplayStatusReporter_1a7036f0ec74a9dd9d00e2714323865ae9" prot="private" virt="non-virtual"><scope>AVX3::SDUDisplayStatusReporter</scope><name>SendIndicatedNotification</name></member>
+      <member refid="classAVX3_1_1SDUDisplayStatusReporter_1a775b951d9a2023f19247a0cc63929158" prot="private" virt="non-virtual"><scope>AVX3::SDUDisplayStatusReporter</scope><name>SendStatus</name></member>
+      <member refid="classAVX3_1_1SDUDisplayStatusReporter_1ab07f02ff1ad5f51af0cccb9f069d008e" prot="public" virt="non-virtual"><scope>AVX3::SDUDisplayStatusReporter</scope><name>Tick</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,472 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1FindMovementSTM" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::FindMovementSTM</compoundname>
+    <basecompoundref refid="classAVX3_1_1BaseFindMovementSTM" prot="public" virt="non-virtual">AVX3::BaseFindMovementSTM</basecompoundref>
+    <basecompoundref refid="classAVX3_1_1JetSetupBase" prot="public" virt="non-virtual">AVX3::JetSetupBase</basecompoundref>
+    <includes refid="FindMovementSTM_8h" local="no">FindMovementSTM.h</includes>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1FindMovementSTM_1a87b7f0a4b5c474cdef36de37479d3970" prot="private" static="yes" mutable="no">
+        <type>const bool</type>
+        <definition>const bool AVX3::FindMovementSTM::_Trace</definition>
+        <argsstring></argsstring>
+        <name>_Trace</name>
+        <qualifiedname>AVX3::FindMovementSTM::_Trace</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+<para>True to turn debug/trace messages on. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/FindMovementSTM.h" line="70" column="27" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/FindMovementSTM.h" bodystart="70" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1FindMovementSTM_1a37551e291d0ea8af49d2c561455d2444" prot="private" static="yes" mutable="no">
+        <type>const uint_fast16_t</type>
+        <definition>const uint_fast16_t AVX3::FindMovementSTM::_WaitForStopTimeInMillisecond</definition>
+        <argsstring></argsstring>
+        <name>_WaitForStopTimeInMillisecond</name>
+        <qualifiedname>AVX3::FindMovementSTM::_WaitForStopTimeInMillisecond</qualifiedname>
+        <initializer>= 1000</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/FindMovementSTM.h" line="72" column="36" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/FindMovementSTM.h" bodystart="72" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1FindMovementSTM_1a7d720e005eb2355621071842266c2fd0" prot="private" static="yes" mutable="no">
+        <type>const uint_fast8_t</type>
+        <definition>const uint_fast8_t AVX3::FindMovementSTM::_TooFarFromMiddleThreshold</definition>
+        <argsstring></argsstring>
+        <name>_TooFarFromMiddleThreshold</name>
+        <qualifiedname>AVX3::FindMovementSTM::_TooFarFromMiddleThreshold</qualifiedname>
+        <initializer>= 10</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/FindMovementSTM.h" line="73" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/FindMovementSTM.h" bodystart="73" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1FindMovementSTM_1a21b52ad7b637cda737097228759442bb" prot="private" static="no" mutable="no">
+        <type>HamJet::Types::HJTypes::CurrentBipolar</type>
+        <definition>HamJet::Types::HJTypes::CurrentBipolar AVX3::FindMovementSTM::_current</definition>
+        <argsstring></argsstring>
+        <name>_current</name>
+        <qualifiedname>AVX3::FindMovementSTM::_current</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/FindMovementSTM.h" line="76" column="48" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/FindMovementSTM.h" bodystart="76" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1FindMovementSTM_1ad7ab6518bb948e8c8a707351a6ca1134" prot="private" static="no" mutable="no">
+        <type>HamJet::Types::HJTypes::CurrentBipolar</type>
+        <definition>HamJet::Types::HJTypes::CurrentBipolar AVX3::FindMovementSTM::_stepSize</definition>
+        <argsstring></argsstring>
+        <name>_stepSize</name>
+        <qualifiedname>AVX3::FindMovementSTM::_stepSize</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/FindMovementSTM.h" line="77" column="48" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/FindMovementSTM.h" bodystart="77" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1FindMovementSTM_1a5262b81a1f57e050ffe255f740e13ce9" prot="private" static="no" mutable="no">
+        <type>HamJet::Types::HJTypes::TimeInterval</type>
+        <definition>HamJet::Types::HJTypes::TimeInterval AVX3::FindMovementSTM::_pulseTime</definition>
+        <argsstring></argsstring>
+        <name>_pulseTime</name>
+        <qualifiedname>AVX3::FindMovementSTM::_pulseTime</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/FindMovementSTM.h" line="78" column="46" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/FindMovementSTM.h" bodystart="78" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1FindMovementSTM_1afbd77dd97bc356f40e09924514f0b7a9" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Patterns_1_1Functor" kindref="compound">HamJet::RTE::Patterns::Functor</ref>&lt; <ref refid="classAVX3_1_1FindMovementSTM" kindref="compound">FindMovementSTM</ref>, void &gt;</type>
+        <definition>HamJet::RTE::Patterns::Functor&lt;FindMovementSTM, void&gt; AVX3::FindMovementSTM::_waitForStopCallback</definition>
+        <argsstring></argsstring>
+        <name>_waitForStopCallback</name>
+        <qualifiedname>AVX3::FindMovementSTM::_waitForStopCallback</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/FindMovementSTM.h" line="80" column="40" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/FindMovementSTM.h" bodystart="80" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1FindMovementSTM_1a0472685c16714f5388be730752efded6" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Timing_1_1Timer" kindref="compound">HamJet::RTE::Timing::Timer</ref></type>
+        <definition>HamJet::RTE::Timing::Timer AVX3::FindMovementSTM::_waitForStopTimer</definition>
+        <argsstring></argsstring>
+        <name>_waitForStopTimer</name>
+        <qualifiedname>AVX3::FindMovementSTM::_waitForStopTimer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/FindMovementSTM.h" line="81" column="36" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/FindMovementSTM.h" bodystart="81" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1FindMovementSTM_1a936dc838d5645cbeeef52b247695e846" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::FindMovementSTM::_noMovementAndMaximumCurrentReached</definition>
+        <argsstring></argsstring>
+        <name>_noMovementAndMaximumCurrentReached</name>
+        <qualifiedname>AVX3::FindMovementSTM::_noMovementAndMaximumCurrentReached</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/FindMovementSTM.h" line="83" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/FindMovementSTM.h" bodystart="83" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classAVX3_1_1FindMovementSTM_1ac3cb1dc02d6bdc816d1b8e117b442724" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::FindMovementSTM::FindMovementSTM</definition>
+        <argsstring>(const HamJet::Types::HJTypes::JetAxis &amp;axis, JetSetupResultCallback &amp;resultCallback)</argsstring>
+        <name>FindMovementSTM</name>
+        <qualifiedname>AVX3::FindMovementSTM::FindMovementSTM</qualifiedname>
+        <param>
+          <type>const HamJet::Types::HJTypes::JetAxis &amp;</type>
+          <declname>axis</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceAVX3_1ae26becb3ae115e3823d6a4e7778992db" kindref="member">JetSetupResultCallback</ref> &amp;</type>
+          <declname>resultCallback</declname>
+        </param>
+        <briefdescription>
+<para>see constructor for <ref refid="classAVX3_1_1JetSetupBase" kindref="compound">JetSetupBase</ref> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/FindMovementSTM.h" line="30" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1FindMovementSTM_1a3f64e61fa0663c672b55c9221fa4d2ae" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::FindMovementSTM::StartStep</definition>
+        <argsstring>(HamJet::Types::HJTypes::CurrentBipolar startingCurrent, HamJet::Types::HJTypes::CurrentBipolar stepSize, HamJet::Types::HJTypes::TimeInterval pulseTime)</argsstring>
+        <name>StartStep</name>
+        <qualifiedname>AVX3::FindMovementSTM::StartStep</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::CurrentBipolar</type>
+          <declname>startingCurrent</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::CurrentBipolar</type>
+          <declname>stepSize</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::TimeInterval</type>
+          <declname>pulseTime</declname>
+        </param>
+        <briefdescription>
+<para>Start the state machine with the given configuration. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/FindMovementSTM.h" line="34" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1FindMovementSTM_1a112bec55dba15ceb46067ee6b0d23826" prot="public" static="no" const="no" explicit="no" inline="no" final="yes" virt="virtual">
+        <type>void</type>
+        <definition>void AVX3::FindMovementSTM::ReportResult</definition>
+        <argsstring>() final</argsstring>
+        <name>ReportResult</name>
+        <qualifiedname>AVX3::FindMovementSTM::ReportResult</qualifiedname>
+        <reimplements refid="classAVX3_1_1BaseFindMovementSTM_1a02cb616472fb1fcccdc6002f07d96256">ReportResult</reimplements>
+        <briefdescription>
+<para>Report step result to the parent. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/FindMovementSTM.h" line="40" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1FindMovementSTM_1adbe37c60fbde03a68e206e242ec7a557" prot="public" static="no" const="no" explicit="no" inline="no" final="yes" virt="virtual">
+        <type>void</type>
+        <definition>void AVX3::FindMovementSTM::ApplyCurrentPulse</definition>
+        <argsstring>() final</argsstring>
+        <name>ApplyCurrentPulse</name>
+        <qualifiedname>AVX3::FindMovementSTM::ApplyCurrentPulse</qualifiedname>
+        <reimplements refid="classAVX3_1_1BaseFindMovementSTM_1a5f317e51a92396f2642fd48392bfe380">ApplyCurrentPulse</reimplements>
+        <briefdescription>
+<para>Apply the current pulse. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/FindMovementSTM.h" line="44" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1FindMovementSTM_1afd231d5d8f20ff8a6fb306b202cc5b92" prot="public" static="no" const="no" explicit="no" inline="no" final="yes" virt="virtual">
+        <type>void</type>
+        <definition>void AVX3::FindMovementSTM::StepCurrent</definition>
+        <argsstring>() final</argsstring>
+        <name>StepCurrent</name>
+        <qualifiedname>AVX3::FindMovementSTM::StepCurrent</qualifiedname>
+        <reimplements refid="classAVX3_1_1BaseFindMovementSTM_1a0485cbf733b23d4118240a53d07f7c61">StepCurrent</reimplements>
+        <briefdescription>
+<para>Step the current by one step size. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Limited at maximum current. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/FindMovementSTM.h" line="48" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1FindMovementSTM_1a791bfabfff7df743ccb1e836f2f2bcba" prot="public" static="no" const="no" explicit="no" inline="no" final="yes" virt="virtual">
+        <type>void</type>
+        <definition>void AVX3::FindMovementSTM::WaitForStop</definition>
+        <argsstring>() final</argsstring>
+        <name>WaitForStop</name>
+        <qualifiedname>AVX3::FindMovementSTM::WaitForStop</qualifiedname>
+        <reimplements refid="classAVX3_1_1BaseFindMovementSTM_1a853e1099a005da2ab301b466a4673c44">WaitForStop</reimplements>
+        <briefdescription>
+<para>Record the sensor position. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/FindMovementSTM.h" line="52" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1FindMovementSTM_1a47a69e7f87e7dfbc16bdc9cab61e5e3b" prot="public" static="no" const="no" explicit="no" inline="no" final="yes" virt="virtual">
+        <type>void</type>
+        <definition>void AVX3::FindMovementSTM::StopAxis</definition>
+        <argsstring>() final</argsstring>
+        <name>StopAxis</name>
+        <qualifiedname>AVX3::FindMovementSTM::StopAxis</qualifiedname>
+        <reimplements refid="classAVX3_1_1BaseFindMovementSTM_1a3c4385717acd31cdcafc99eac9350720">StopAxis</reimplements>
+        <briefdescription>
+<para>Stop the jet axis. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/FindMovementSTM.h" line="56" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1FindMovementSTM_1a40683eb8a139d736167dd0c1f895fdaf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::FindMovementSTM::CheckTooFarFromMiddle</definition>
+        <argsstring>(HamJet::Types::HJTypes::Ratio position, HamJet::Types::HJTypes::Ratio low, HamJet::Types::HJTypes::Ratio high)</argsstring>
+        <name>CheckTooFarFromMiddle</name>
+        <qualifiedname>AVX3::FindMovementSTM::CheckTooFarFromMiddle</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::Ratio</type>
+          <declname>position</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::Ratio</type>
+          <declname>low</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::Ratio</type>
+          <declname>high</declname>
+        </param>
+        <briefdescription>
+<para>Check if the jet axis is too far from the middle ( within 10% of the span to each end ). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/FindMovementSTM.h" line="60" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1FindMovementSTM_1a5f44d96910a74f90e1f9d5de449f0e40" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::FindMovementSTM::FailedWrongDirection</definition>
+        <argsstring>()</argsstring>
+        <name>FailedWrongDirection</name>
+        <qualifiedname>AVX3::FindMovementSTM::FailedWrongDirection</qualifiedname>
+        <briefdescription>
+<para>Failed because of wrong movement direction detected. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/FindMovementSTM.h" line="66" column="14"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classAVX3_1_1FindMovementSTM_1aa9f08ca85f944d1067bec6087aefe7ce" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::FindMovementSTM::Changed</definition>
+        <argsstring>(State previous, State current) const override</argsstring>
+        <name>Changed</name>
+        <qualifiedname>AVX3::FindMovementSTM::Changed</qualifiedname>
+        <param>
+          <type><ref refid="namespaceAVX3_1a8820eb00c959aeb6ee79e045ab065478" kindref="member">State</ref></type>
+          <declname>previous</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceAVX3_1a8820eb00c959aeb6ee79e045ab065478" kindref="member">State</ref></type>
+          <declname>current</declname>
+        </param>
+        <briefdescription>
+<para>Notify of state machine changes - required by our standard state machine implementation. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/FindMovementSTM.h" line="86" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1FindMovementSTM_1a0ca5edf149f736218d381c65fab5f5d2" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::FindMovementSTM::Emit</definition>
+        <argsstring>(Signal signal) const override</argsstring>
+        <name>Emit</name>
+        <qualifiedname>AVX3::FindMovementSTM::Emit</qualifiedname>
+        <param>
+          <type><ref refid="namespaceAVX3_1aaab8ddfe863e4ccc1ddcf248d728b6f1" kindref="member">Signal</ref></type>
+          <declname>signal</declname>
+        </param>
+        <briefdescription>
+<para>IStateMachine Emit() function implementation. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/FindMovementSTM.h" line="90" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/FindMovementSTM.h" bodystart="90" bodyend="90"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>AVX3::BaseFindMovementSTM</label>
+        <link refid="classAVX3_1_1BaseFindMovementSTM"/>
+        <childnode refid="3" relation="protected-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>AVX3::FindMovementSTM</label>
+        <link refid="classAVX3_1_1FindMovementSTM"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>AVX3::JetSetupBase</label>
+        <link refid="classAVX3_1_1JetSetupBase"/>
+      </node>
+      <node id="3">
+        <label>HamJet::RTE::Patterns::IStateMachine&lt; _FindMovementSTMState, _FindMovementSTMSignal &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Patterns_1_1IStateMachine"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>AVX3::BaseFindMovementSTM</label>
+        <link refid="classAVX3_1_1BaseFindMovementSTM"/>
+        <childnode refid="3" relation="protected-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>AVX3::FindMovementSTM</label>
+        <link refid="classAVX3_1_1FindMovementSTM"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>AVX3::JetSetupBase</label>
+        <link refid="classAVX3_1_1JetSetupBase"/>
+        <childnode refid="5" relation="usage">
+          <edgelabel>_resultCallback</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>HamJet::RTE::Patterns::IFunctor&lt; R, A &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Patterns_1_1IFunctor"/>
+      </node>
+      <node id="3">
+        <label>HamJet::RTE::Patterns::IStateMachine&lt; _FindMovementSTMState, _FindMovementSTMSignal &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Patterns_1_1IStateMachine"/>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/FindMovementSTM.h" line="24" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/FindMovementSTM.h" bodystart="25" bodyend="91"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1JetSetupBase_1a60a0fc3c2e539cee532a6e11162957fb" prot="protected" virt="non-virtual"><scope>AVX3::FindMovementSTM</scope><name>_axis</name></member>
+      <member refid="classAVX3_1_1FindMovementSTM_1a21b52ad7b637cda737097228759442bb" prot="private" virt="non-virtual"><scope>AVX3::FindMovementSTM</scope><name>_current</name></member>
+      <member refid="classAVX3_1_1FindMovementSTM_1a936dc838d5645cbeeef52b247695e846" prot="private" virt="non-virtual"><scope>AVX3::FindMovementSTM</scope><name>_noMovementAndMaximumCurrentReached</name></member>
+      <member refid="classAVX3_1_1BaseFindMovementSTM_1a15959d4e8bf735a15ceef9575dcb4a0f" prot="protected" virt="non-virtual"><scope>AVX3::FindMovementSTM</scope><name>_Power2States</name></member>
+      <member refid="classAVX3_1_1FindMovementSTM_1a5262b81a1f57e050ffe255f740e13ce9" prot="private" virt="non-virtual"><scope>AVX3::FindMovementSTM</scope><name>_pulseTime</name></member>
+      <member refid="classAVX3_1_1JetSetupBase_1a7b430fbec1bc716e7763e113a2b46043" prot="protected" virt="non-virtual"><scope>AVX3::FindMovementSTM</scope><name>_result</name></member>
+      <member refid="classAVX3_1_1JetSetupBase_1a8ec1317077005bb54bd647319e37f2e5" prot="protected" virt="non-virtual"><scope>AVX3::FindMovementSTM</scope><name>_resultCallback</name></member>
+      <member refid="classAVX3_1_1BaseFindMovementSTM_1ae9a1dcde9099978db5eff2455f8ab45d" prot="protected" virt="non-virtual"><scope>AVX3::FindMovementSTM</scope><name>_state</name></member>
+      <member refid="classAVX3_1_1FindMovementSTM_1ad7ab6518bb948e8c8a707351a6ca1134" prot="private" virt="non-virtual"><scope>AVX3::FindMovementSTM</scope><name>_stepSize</name></member>
+      <member refid="classAVX3_1_1FindMovementSTM_1a7d720e005eb2355621071842266c2fd0" prot="private" virt="non-virtual"><scope>AVX3::FindMovementSTM</scope><name>_TooFarFromMiddleThreshold</name></member>
+      <member refid="classAVX3_1_1FindMovementSTM_1a87b7f0a4b5c474cdef36de37479d3970" prot="private" virt="non-virtual"><scope>AVX3::FindMovementSTM</scope><name>_Trace</name></member>
+      <member refid="classAVX3_1_1FindMovementSTM_1afbd77dd97bc356f40e09924514f0b7a9" prot="private" virt="non-virtual"><scope>AVX3::FindMovementSTM</scope><name>_waitForStopCallback</name></member>
+      <member refid="classAVX3_1_1FindMovementSTM_1a37551e291d0ea8af49d2c561455d2444" prot="private" virt="non-virtual"><scope>AVX3::FindMovementSTM</scope><name>_WaitForStopTimeInMillisecond</name></member>
+      <member refid="classAVX3_1_1FindMovementSTM_1a0472685c16714f5388be730752efded6" prot="private" virt="non-virtual"><scope>AVX3::FindMovementSTM</scope><name>_waitForStopTimer</name></member>
+      <member refid="classAVX3_1_1FindMovementSTM_1adbe37c60fbde03a68e206e242ec7a557" prot="public" virt="virtual"><scope>AVX3::FindMovementSTM</scope><name>ApplyCurrentPulse</name></member>
+      <member refid="classAVX3_1_1BaseFindMovementSTM_1a364dd0f0f2328b86f94f5736b3f7e02b" prot="public" virt="non-virtual"><scope>AVX3::FindMovementSTM</scope><name>Cancelled</name></member>
+      <member refid="classAVX3_1_1FindMovementSTM_1aa9f08ca85f944d1067bec6087aefe7ce" prot="private" virt="non-virtual"><scope>AVX3::FindMovementSTM</scope><name>Changed</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Patterns_1_1IStateMachine_1aeed750496b33bb00253ce08d9f712757" prot="public" virt="pure-virtual" ambiguityscope="AVX3::BaseFindMovementSTM::"><scope>AVX3::FindMovementSTM</scope><name>Changed</name></member>
+      <member refid="classAVX3_1_1FindMovementSTM_1a40683eb8a139d736167dd0c1f895fdaf" prot="public" virt="non-virtual"><scope>AVX3::FindMovementSTM</scope><name>CheckTooFarFromMiddle</name></member>
+      <member refid="classAVX3_1_1BaseFindMovementSTM_1aeb25568b24a3ef63e5b9bebf64772cb6" prot="public" virt="non-virtual"><scope>AVX3::FindMovementSTM</scope><name>CurrentTimeout</name></member>
+      <member refid="classAVX3_1_1FindMovementSTM_1a0ca5edf149f736218d381c65fab5f5d2" prot="private" virt="non-virtual"><scope>AVX3::FindMovementSTM</scope><name>Emit</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Patterns_1_1IStateMachine_1a5ab28c861c59858724489d6b48b87f9d" prot="public" virt="pure-virtual" ambiguityscope="AVX3::BaseFindMovementSTM::"><scope>AVX3::FindMovementSTM</scope><name>Emit</name></member>
+      <member refid="classAVX3_1_1BaseFindMovementSTM_1a3b44bedbb52678ceefe0ace54159faca" prot="protected" virt="non-virtual"><scope>AVX3::FindMovementSTM</scope><name>EnterFrom</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Patterns_1_1IStateMachine_1a65a62067798bf1bc9e2ce71bd2f21703" prot="protected" virt="pure-virtual" ambiguityscope="HamJet::RTE::Patterns::IStateMachine&lt; _FindMovementSTMState, _FindMovementSTMSignal &gt;::"><scope>AVX3::FindMovementSTM</scope><name>EnterFrom</name></member>
+      <member refid="classAVX3_1_1BaseFindMovementSTM_1a54c0a7139ea7d2828d6f2561ab1916d0" prot="protected" virt="non-virtual"><scope>AVX3::FindMovementSTM</scope><name>ExitTo</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Patterns_1_1IStateMachine_1a062592de91bc9a2edbef59da2f029bf9" prot="protected" virt="pure-virtual" ambiguityscope="HamJet::RTE::Patterns::IStateMachine&lt; _FindMovementSTMState, _FindMovementSTMSignal &gt;::"><scope>AVX3::FindMovementSTM</scope><name>ExitTo</name></member>
+      <member refid="classAVX3_1_1BaseFindMovementSTM_1ab479d8397dc9b5d8c0686004438205a3" prot="public" virt="non-virtual"><scope>AVX3::FindMovementSTM</scope><name>Failed</name></member>
+      <member refid="classAVX3_1_1FindMovementSTM_1a5f44d96910a74f90e1f9d5de449f0e40" prot="public" virt="non-virtual"><scope>AVX3::FindMovementSTM</scope><name>FailedWrongDirection</name></member>
+      <member refid="classAVX3_1_1FindMovementSTM_1ac3cb1dc02d6bdc816d1b8e117b442724" prot="public" virt="non-virtual"><scope>AVX3::FindMovementSTM</scope><name>FindMovementSTM</name></member>
+      <member refid="classAVX3_1_1BaseFindMovementSTM_1ae735f13dce59dfdb223835cc0255d4f6" prot="public" virt="virtual"><scope>AVX3::FindMovementSTM</scope><name>GetState</name></member>
+      <member refid="classAVX3_1_1BaseFindMovementSTM_1a8a839953b20c055603ef595040fd8435" prot="public" virt="non-virtual"><scope>AVX3::FindMovementSTM</scope><name>InNotRunning</name></member>
+      <member refid="classAVX3_1_1BaseFindMovementSTM_1a5476562838d93f96bfa38bfa3e95ab29" prot="public" virt="non-virtual"><scope>AVX3::FindMovementSTM</scope><name>InRunning</name></member>
+      <member refid="classAVX3_1_1JetSetupBase_1af61faaca18557e93d799420ed11f2a97" prot="public" virt="non-virtual"><scope>AVX3::FindMovementSTM</scope><name>JetSetupBase</name></member>
+      <member refid="classAVX3_1_1BaseFindMovementSTM_1a6e9bdfbdf67f827870c78477b06f0fda" prot="public" virt="non-virtual"><scope>AVX3::FindMovementSTM</scope><name>Moved</name></member>
+      <member refid="classAVX3_1_1FindMovementSTM_1a112bec55dba15ceb46067ee6b0d23826" prot="public" virt="virtual"><scope>AVX3::FindMovementSTM</scope><name>ReportResult</name></member>
+      <member refid="classAVX3_1_1BaseFindMovementSTM_1ac0e7f008c101e7a449b3b74bd53241b9" prot="protected" virt="non-virtual"><scope>AVX3::FindMovementSTM</scope><name>SetState</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Patterns_1_1IStateMachine_1a2796bef0de7c10f82c04fd60280eaca8" prot="protected" virt="pure-virtual" ambiguityscope="HamJet::RTE::Patterns::IStateMachine&lt; _FindMovementSTMState, _FindMovementSTMSignal &gt;::"><scope>AVX3::FindMovementSTM</scope><name>SetState</name></member>
+      <member refid="classAVX3_1_1BaseFindMovementSTM_1a50fee3ffa2ba99d57b7db5e4a4e305b6" prot="public" virt="non-virtual"><scope>AVX3::FindMovementSTM</scope><name>Signal</name></member>
+      <member refid="classAVX3_1_1BaseFindMovementSTM_1aee252dfb46292793dc01b69508a08903" prot="public" virt="non-virtual"><scope>AVX3::FindMovementSTM</scope><name>Start</name></member>
+      <member refid="classAVX3_1_1BaseFindMovementSTM_1a0644baee23fa123356407cdb623b4885" prot="protected" virt="virtual"><scope>AVX3::FindMovementSTM</scope><name>StartMachine</name></member>
+      <member refid="classAVX3_1_1FindMovementSTM_1a3f64e61fa0663c672b55c9221fa4d2ae" prot="public" virt="non-virtual"><scope>AVX3::FindMovementSTM</scope><name>StartStep</name></member>
+      <member refid="classAVX3_1_1BaseFindMovementSTM_1adc4176dc83c34c4dd534a6e29b6fb6da" prot="public" virt="non-virtual"><scope>AVX3::FindMovementSTM</scope><name>State</name></member>
+      <member refid="classAVX3_1_1FindMovementSTM_1afd231d5d8f20ff8a6fb306b202cc5b92" prot="public" virt="virtual"><scope>AVX3::FindMovementSTM</scope><name>StepCurrent</name></member>
+      <member refid="classAVX3_1_1FindMovementSTM_1a47a69e7f87e7dfbc16bdc9cab61e5e3b" prot="public" virt="virtual"><scope>AVX3::FindMovementSTM</scope><name>StopAxis</name></member>
+      <member refid="classAVX3_1_1BaseFindMovementSTM_1ace28581540d7e3797bb36b7faa382f8a" prot="public" virt="non-virtual"><scope>AVX3::FindMovementSTM</scope><name>Stopped</name></member>
+      <member refid="classAVX3_1_1BaseFindMovementSTM_1a7dddeb91161bc9acb7a86dbfca8410e6" prot="public" virt="non-virtual"><scope>AVX3::FindMovementSTM</scope><name>SubstateOfNotRunning</name></member>
+      <member refid="classAVX3_1_1BaseFindMovementSTM_1a9fea69a2107240ea56820ddad33e6b49" prot="public" virt="non-virtual"><scope>AVX3::FindMovementSTM</scope><name>SubstateOfRunning</name></member>
+      <member refid="classAVX3_1_1FindMovementSTM_1a791bfabfff7df743ccb1e836f2f2bcba" prot="public" virt="virtual"><scope>AVX3::FindMovementSTM</scope><name>WaitForStop</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

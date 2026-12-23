@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1RTE_1_1Threading_1_1Mutex" kind="class" language="C++" prot="public">
+    <compoundname>HamJet::RTE::Threading::Mutex</compoundname>
+    <includes refid="Mutex_8h" local="no">Mutex.h</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1RTE_1_1Threading_1_1Mutex_1ae58dc8b801e142e6897aa1d4c9345b79" prot="private" static="no" mutable="no">
+        <type>void *</type>
+        <definition>void* HamJet::RTE::Threading::Mutex::_handle</definition>
+        <argsstring></argsstring>
+        <name>_handle</name>
+        <qualifiedname>HamJet::RTE::Threading::Mutex::_handle</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Threading/Mutex.h" line="47" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Threading/Mutex.h" bodystart="47" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Threading_1_1Mutex_1a8de0763ef83f38e6599a6e88817f9015" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::RTE::Threading::Mutex::Lock</definition>
+        <argsstring>()</argsstring>
+        <name>Lock</name>
+        <qualifiedname>HamJet::RTE::Threading::Mutex::Lock</qualifiedname>
+        <briefdescription>
+<para>Takes a lock on the <ref refid="classHamJet_1_1RTE_1_1Threading_1_1Mutex" kindref="compound">Mutex</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This method will block the current thread until the <ref refid="classHamJet_1_1RTE_1_1Threading_1_1Mutex" kindref="compound">Mutex</ref> is available </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Threading/Mutex.h" line="32" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Threading_1_1Mutex_1a7203146e786b3a2ef89ccec16b71f942" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::RTE::Threading::Mutex::Unlock</definition>
+        <argsstring>()</argsstring>
+        <name>Unlock</name>
+        <qualifiedname>HamJet::RTE::Threading::Mutex::Unlock</qualifiedname>
+        <briefdescription>
+<para>Releases the <ref refid="classHamJet_1_1RTE_1_1Threading_1_1Mutex" kindref="compound">Mutex</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>May unblock another thread waiting on this <ref refid="classHamJet_1_1RTE_1_1Threading_1_1Mutex" kindref="compound">Mutex</ref>. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Threading/Mutex.h" line="36" column="14"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Threading_1_1Mutex_1ad790b4fd3ee982f1a981c0a044da5e97" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classHamJet_1_1RTE_1_1Threading_1_1Mutex" kindref="compound">Mutex</ref> &amp;</type>
+        <definition>static Mutex &amp; HamJet::RTE::Threading::Mutex::Global</definition>
+        <argsstring>()</argsstring>
+        <name>Global</name>
+        <qualifiedname>HamJet::RTE::Threading::Mutex::Global</qualifiedname>
+        <briefdescription>
+<para>Returns a pointer to the Global <ref refid="classHamJet_1_1RTE_1_1Threading_1_1Mutex" kindref="compound">Mutex</ref> the Global <ref refid="classHamJet_1_1RTE_1_1Threading_1_1Mutex" kindref="compound">Mutex</ref> is a convenience to serialise access to many items By convention we don&apos;t hold the Global <ref refid="classHamJet_1_1RTE_1_1Threading_1_1Mutex" kindref="compound">Mutex</ref> for long - if you need to hold a <ref refid="classHamJet_1_1RTE_1_1Threading_1_1Mutex" kindref="compound">Mutex</ref> for a long-running operation, use your own local <ref refid="classHamJet_1_1RTE_1_1Threading_1_1Mutex" kindref="compound">Mutex</ref> so as not to block other, shorter-running operations. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Threading/Mutex.h" line="43" column="22"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The <ref refid="classHamJet_1_1RTE_1_1Threading_1_1Mutex" kindref="compound">Mutex</ref> is cross platform and is used to serialise access to objects shared across threads. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>It cannot be used from an interrupt context. The <ref refid="classHamJet_1_1RTE_1_1Threading_1_1Mutex" kindref="compound">Mutex</ref> may be locked multiple times by the same thread, but the call to <ref refid="classHamJet_1_1RTE_1_1Threading_1_1Mutex_1a8de0763ef83f38e6599a6e88817f9015" kindref="member">Lock()</ref> and <ref refid="classHamJet_1_1RTE_1_1Threading_1_1Mutex_1a7203146e786b3a2ef89ccec16b71f942" kindref="member">Unlock()</ref> <emphasis>must</emphasis> match. It is recommended to use <ref refid="classHamJet_1_1RTE_1_1Threading_1_1AutoLock" kindref="compound">AutoLock</ref> to manage <ref refid="classHamJet_1_1RTE_1_1Threading_1_1Mutex_1a8de0763ef83f38e6599a6e88817f9015" kindref="member">Lock()</ref> and <ref refid="classHamJet_1_1RTE_1_1Threading_1_1Mutex_1a7203146e786b3a2ef89ccec16b71f942" kindref="member">Unlock()</ref> calls. </para>
+    </detaileddescription>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Threading/Mutex.h" line="23" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Threading/Mutex.h" bodystart="24" bodyend="48"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1RTE_1_1Threading_1_1Mutex_1ae58dc8b801e142e6897aa1d4c9345b79" prot="private" virt="non-virtual"><scope>HamJet::RTE::Threading::Mutex</scope><name>_handle</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Threading_1_1Mutex_1ad790b4fd3ee982f1a981c0a044da5e97" prot="public" virt="non-virtual"><scope>HamJet::RTE::Threading::Mutex</scope><name>Global</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Threading_1_1Mutex_1a8de0763ef83f38e6599a6e88817f9015" prot="public" virt="non-virtual"><scope>HamJet::RTE::Threading::Mutex</scope><name>Lock</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Threading_1_1Mutex_1a7203146e786b3a2ef89ccec16b71f942" prot="public" virt="non-virtual"><scope>HamJet::RTE::Threading::Mutex</scope><name>Unlock</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

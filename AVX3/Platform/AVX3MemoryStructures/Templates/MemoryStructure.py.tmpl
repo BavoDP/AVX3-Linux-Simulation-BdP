@@ -1,0 +1,219 @@
+#####################################################################
+## Template for the Memory Structure Python implementation.
+#####################################################################
+<% import sys %>\
+<% import os %>\
+<% import MemoryStructureModel %>\
+<% from StandardTypes import Types as StandardTypes %>\
+<% doc = params['doc'] %>\
+<% datadocs = params['datadocs'] %>\
+<% memorystructure = doc.memorystructure %>\
+#####################################################################
+## FILE HEADER BLOCK
+""" Python implementation of Data Structure for program (Flash) memory used by Bootloader/HJProgrammer and Applications.
+% for line in memorystructure.comment.splitlines():
+    ${line.strip()}
+% endfor
+
+    Automagically generated - Do not edit!
+
+    Generator:
+        ${params['helpers'].standardise_gen_path(sys.argv[0])}
+    XML Model:
+        ${params['helpers'].standardise_gen_path(params['model'].__file__)}
+    Generator Command Line:
+        ${' '.join(sys.argv[1:])}
+
+"""
+#####################################################################
+## FUNCTIONS
+<%
+    def isFloat(s):
+        try:
+            float(s)
+            return True
+        except ValueError:
+            pass
+        return False
+
+    def isInteger(s):
+        try:
+            int(s)
+            return True
+        except ValueError:
+            pass
+        return False
+
+    def generateStructFormat(fields, endpadding, includeFill = False, prefix = ''):
+        formatLookup = {'bool' : 'B', 'uint8_t' : 'B', 'int8_t' : 'b', 'uint16_t' : 'H', 'int16_t' : 'h', 'uint32_t' : 'L', 'int32_t' : 'l' }
+        padValue = 'b' if includeFill else 'x'
+
+        result = prefix
+        for field in fields:
+            if isinstance( field, MemoryStructureModel.Pad ) or isinstance( field, MemoryStructureModel.Fill ):
+                result += (padValue * field.count) + ' '
+            else:
+                if field.type in StandardTypes:
+                    result += formatLookup[field.type]
+                else:
+                    try:
+                        result += formatLookup[field.typedetails['datatype']]
+                    except KeyError:
+                        print( field.typedetails )
+        if endpadding is not None:
+            assert type(endpadding) is MemoryStructureModel.Pad, "Non-PAD field in end-padding!!! WTF??"
+            result += ' ' + (padValue * endpadding.count)
+        return result
+
+    def generateStructFields(fields, includeFill = False):
+        result = ()
+        for field in fields:
+            if isinstance( field, MemoryStructureModel.Pad ) or isinstance( field, MemoryStructureModel.Fill ):
+                if includeFill:
+                    result += ("'FILL'",) * field.count
+            else:
+                result += ("'%s'" % field.codename,)
+        return result
+%>\
+##
+##
+#### Write Field Packer / Unpacker ####
+##
+<%def name="writePackerUnpacker( isPacker )">\
+<%  prefix = 'pack' if isPacker else 'unpack' %>\
+<%  structPrefix = 'BBHLLL' if isPacker else '2xHLLL' %>\
+<%  fieldPrefix = " 'formatMinor', 'formatMajor'," if isPacker else "" %>\
+    ${prefix}_formats = {
+<% structFormat = generateStructFormat(memorystructure.fields, memorystructure.fieldsendpadding, isPacker, structPrefix) %>\
+        ( ${memorystructure.format.major}, 0 ) : '${structFormat}',
+% for extension in memorystructure.extensions:
+<%  structFormat += generateStructFormat(extension.fields, extension.endpadding, isPacker) %>\
+        ( ${memorystructure.format.major}, ${extension.version} ) : '${structFormat}',
+% endfor
+    }
+    ${prefix}_fields = {
+<% structFields = generateStructFields(memorystructure.fields, isPacker) %>\
+        ( ${memorystructure.format.major}, 0 ) : (${fieldPrefix} 'length', 'crcValue', 'crcEndAddress', 'baseAddress',
+% for count in range(0, int((len(structFields) + 3) / 4)):
+                     ${', '.join(structFields[count * 4:count * 4 + 4])},
+% endfor
+% if isPacker:
+    % if memorystructure.fieldsendpadding is not None:
+                    # Extra fill so that CRC is over a multiple of 32 bits
+                     ${"'FILL', " * memorystructure.fieldsendpadding.count}
+<% structFields += ("'FILL'",) * memorystructure.fieldsendpadding.count %>\
+    %else:
+                    # No extra fill required - already a multiple of 32 bits!
+    % endif
+% endif
+                   ),
+% for extension in memorystructure.extensions:
+        ( ${memorystructure.format.major}, ${extension.version} ) : (${fieldPrefix} 'length', 'crcValue', 'crcEndAddress', 'baseAddress',
+    % for count in range(0, int((len(structFields) + 3) / 4)):
+                     ${', '.join(structFields[count * 4:count * 4 + 4])},
+    % endfor
+                    # Extension ${memorystructure.format.major}.${extension.version}
+<%  extendedFields = generateStructFields(extension.fields, isPacker) %>\
+    % for count in range(0, int((len(extendedFields) + 3) / 4)):
+                     ${', '.join(extendedFields[count * 4:count * 4 + 4])},
+    % endfor
+<%  structFields += extendedFields %>\
+    % if isPacker:
+                    # Extra fill so that CRC is over a multiple of 32 bits
+        % if extension.endpadding is not None:                    
+                     ${"'FILL', " * extension.endpadding.count}
+<%      structFields += ("'FILL'",) * extension.endpadding.count %>\
+        % else:
+                    # None required!
+        % endif
+    % endif
+                   ),
+% endfor
+    }
+</%def>\
+##
+##
+#### Write Field Default Value ####
+##
+<%def name="writeDefaultValue( field )">\
+    % if not isinstance( field, MemoryStructureModel.Pad ) and not isinstance( field, MemoryStructureModel.Fill ):
+        % if field.type in StandardTypes:
+<%          default = field.default %>\
+        % else:
+            % if isInteger( field.default ) or isFloat( field.default ):
+<%              default = field.default %>\
+            %else:
+<%              pytype = field.typedetails['pyDefault'].split( '(' )[0] %>\
+<%              default = pytype + '.' + field.default + '.value' %>\
+            % endif
+        % endif
+        '${field.codename}'${' ' * (48 - len(field.codename))}: ${default},
+    % endif
+</%def>\
+##
+##
+#####################################################################
+## START OF GENERATED CODE
+from ...AVX3HardwareTableStructure import AVX3HardwareTableStructure
+% for datadoc in datadocs:
+from ${datadoc.codemodel.name}.Source.Generated.${datadoc.codemodel.name} import Types as ${datadoc.codemodel.name}
+% endfor
+
+
+class ${memorystructure.codename}(AVX3HardwareTableStructure):
+    """ ${memorystructure.comment.splitlines()[0]}
+% for line in memorystructure.comment.splitlines()[1:]:
+        ${line.strip()}
+% endfor
+    """
+
+    # Format:    ( Major, Minor )
+    DEFAULT_FORMAT = ( ${memorystructure.format.major}, ${memorystructure.format.minor} )
+
+#####################################################################
+## PACKING / UNPACKING
+${writePackerUnpacker( True )}\
+
+    # For now, we assume 'Format' consists of two 8-bit values at the START of the data.
+    # It is pulled out first and thus is not part of the unpack formats.
+    # Just note that this is an ASSUMPTION and may change later...
+${writePackerUnpacker( False )}\
+
+#####################################################################
+## SETTABLE FIELDS
+<% fields = generateStructFields(memorystructure.fields) %>\
+    settable_fields = (
+        'crcValue',
+        'format',       # Yes, 'format' IS over-ridable
+% for count in range(0, int((len(fields) + 3) / 4)):
+        ${', '.join(fields[count * 4:count * 4 + 4])},
+% endfor
+% for extension in memorystructure.extensions:
+<%  fields = generateStructFields(extension.fields) %>\
+        # Extension ${memorystructure.format.major}.${extension.version}
+    % for count in range(0, int((len(fields) + 3) / 4)):
+        ${', '.join(fields[count * 4:count * 4 + 4])},
+    % endfor
+% endfor
+    )
+
+#####################################################################
+## DEFAULTS
+    defaults = {
+        'crcValue'${' ' * (48 - len('crcValue'))}: 0xFFFFFFFF,
+% for field in memorystructure.fields:
+${writeDefaultValue( field )}\
+% endfor
+% for extension in memorystructure.extensions:
+        # Extension ${memorystructure.format.major}.${extension.version}
+    % for field in extension.fields:
+${writeDefaultValue( field )}\
+    % endfor
+% endfor
+    }
+
+#####################################################################
+## BOILERPLATE
+    def __init__(self, byte_order, address, data=None, verify=False):
+        super().__init__(byte_order, address, data, verify)
+

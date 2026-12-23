@@ -1,0 +1,548 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1TransfluidSystemModelManager" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::TransfluidSystemModelManager</compoundname>
+    <basecompoundref refid="classHamJet_1_1RTE_1_1Patterns_1_1Highlander" prot="public" virt="non-virtual">HamJet::RTE::Patterns::Highlander&lt; TransfluidSystemModelManager &gt;</basecompoundref>
+    <includes refid="TransfluidSystemModelManager_8h" local="no">TransfluidSystemModelManager.h</includes>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1TransfluidSystemModelManager_1a992caa04f65945806b058c00910635ce" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::TransfluidSystemModelManager::_Trace</definition>
+        <argsstring></argsstring>
+        <name>_Trace</name>
+        <qualifiedname>AVX3::TransfluidSystemModelManager::_Trace</qualifiedname>
+        <initializer>= true</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidSystemModelManager.h" line="76" column="27" bodyfile="Source/TransfluidSystemModelManager.h" bodystart="76" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1TransfluidSystemModelManager_1ae65ce6da5103fa37d3a520e1aa09fce7" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::TransfluidSystemModelManager::_MaximumHybridPropulsionLineHeapSize</definition>
+        <argsstring></argsstring>
+        <name>_MaximumHybridPropulsionLineHeapSize</name>
+        <qualifiedname>AVX3::TransfluidSystemModelManager::_MaximumHybridPropulsionLineHeapSize</qualifiedname>
+        <initializer>=
+        sizeof( <ref refid="classHamJet_1_1Models_1_1System_1_1Transfluid_1_1HybridPropulsionLine" kindref="compound">HamJet::Models::System::Transfluid::HybridPropulsionLine</ref> ) * <ref refid="classHamJet_1_1Models_1_1System_1_1Transfluid_1_1SystemConstraints_1a6901a85c83647433b8f0ee9681f5b203" kindref="member">HamJet::Models::System::Transfluid::SystemConstraints::MaximumHybridPropulsionLines</ref></initializer>
+        <briefdescription>
+<para>Model Item Heap Sizing Helpers. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The Model Item Source Owner Heap for a given inheriting class can be sized by summing the sizes below for all of the required items in the particular model. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidSystemModelManager.h" line="103" column="31" bodyfile="Source/TransfluidSystemModelManager.h" bodystart="103" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1TransfluidSystemModelManager_1ab2fa8856574b393104ccd5a2c70a7968" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::TransfluidSystemModelManager::_MaximumCommandStationHeapSize</definition>
+        <argsstring></argsstring>
+        <name>_MaximumCommandStationHeapSize</name>
+        <qualifiedname>AVX3::TransfluidSystemModelManager::_MaximumCommandStationHeapSize</qualifiedname>
+        <initializer>=
+        sizeof( <ref refid="classHamJet_1_1Models_1_1System_1_1Transfluid_1_1CommandStation" kindref="compound">HamJet::Models::System::Transfluid::CommandStation</ref> ) * <ref refid="classHamJet_1_1Models_1_1System_1_1Transfluid_1_1SystemConstraints_1a2b3c78acf59d3f1fee8d04a6f14e7ecc" kindref="member">HamJet::Models::System::Transfluid::SystemConstraints::MaximumCommandStations</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidSystemModelManager.h" line="106" column="31" bodyfile="Source/TransfluidSystemModelManager.h" bodystart="106" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1TransfluidSystemModelManager_1aa907634f127c953481e3d254cf916d4e" prot="private" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t AVX3::TransfluidSystemModelManager::_RequiredSizeOfModelItemHeap</definition>
+        <argsstring></argsstring>
+        <name>_RequiredSizeOfModelItemHeap</name>
+        <qualifiedname>AVX3::TransfluidSystemModelManager::_RequiredSizeOfModelItemHeap</qualifiedname>
+        <initializer>= _MaximumHybridPropulsionLineHeapSize +
+                                                         _MaximumCommandStationHeapSize</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidSystemModelManager.h" line="111" column="27" bodyfile="Source/TransfluidSystemModelManager.h" bodystart="111" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1TransfluidSystemModelManager_1ae21423b44310a8a7866d7d2a4a26615d" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Memory_1_1Heap" kindref="compound">HamJet::RTE::Memory::Heap</ref></type>
+        <definition>HamJet::RTE::Memory::Heap AVX3::TransfluidSystemModelManager::_modelItemHeap</definition>
+        <argsstring></argsstring>
+        <name>_modelItemHeap</name>
+        <qualifiedname>AVX3::TransfluidSystemModelManager::_modelItemHeap</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidSystemModelManager.h" line="110" column="31" bodyfile="Source/TransfluidSystemModelManager.h" bodystart="110" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1TransfluidSystemModelManager_1a004fcaf41485a29cc10f28f8b0dd2ced" prot="private" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t AVX3::TransfluidSystemModelManager::_modelItemMemory[_RequiredSizeOfModelItemHeap]</definition>
+        <argsstring>[_RequiredSizeOfModelItemHeap]</argsstring>
+        <name>_modelItemMemory</name>
+        <qualifiedname>AVX3::TransfluidSystemModelManager::_modelItemMemory</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidSystemModelManager.h" line="113" column="13" bodyfile="Source/TransfluidSystemModelManager.h" bodystart="113" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1TransfluidSystemModelManager_1a54a4db8adfc1178f289632f8cebf2193" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1Models_1_1System_1_1Transfluid_1_1TransfluidSystemModel" kindref="compound">HamJet::Models::System::Transfluid::TransfluidSystemModel</ref></type>
+        <definition>HamJet::Models::System::Transfluid::TransfluidSystemModel AVX3::TransfluidSystemModelManager::_theModel</definition>
+        <argsstring></argsstring>
+        <name>_theModel</name>
+        <qualifiedname>AVX3::TransfluidSystemModelManager::_theModel</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidSystemModelManager.h" line="115" column="63" bodyfile="Source/TransfluidSystemModelManager.h" bodystart="115" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1TransfluidSystemModelManager_1aa2ecfd3662fe0278057431f0ac323933" prot="private" static="no" mutable="no">
+        <type>HamJet::Types::HJTypes::DiagnosticCode</type>
+        <definition>HamJet::Types::HJTypes::DiagnosticCode AVX3::TransfluidSystemModelManager::_dysfunctionalSourceID</definition>
+        <argsstring></argsstring>
+        <name>_dysfunctionalSourceID</name>
+        <qualifiedname>AVX3::TransfluidSystemModelManager::_dysfunctionalSourceID</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidSystemModelManager.h" line="117" column="44" bodyfile="Source/TransfluidSystemModelManager.h" bodystart="117" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classAVX3_1_1TransfluidSystemModelManager_1a1a8b766ced1c280752d6ca5a854a444a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::TransfluidSystemModelManager::TransfluidSystemModelManager</definition>
+        <argsstring>()</argsstring>
+        <name>TransfluidSystemModelManager</name>
+        <qualifiedname>AVX3::TransfluidSystemModelManager::TransfluidSystemModelManager</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidSystemModelManager.h" line="22" column="5" bodyfile="Source/TransfluidSystemModelManager.h" bodystart="22" bodyend="24"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1TransfluidSystemModelManager_1a68b284e8ed122f727390a2b7730d6a6d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::TransfluidSystemModelManager::UpdateSystemModel</definition>
+        <argsstring>()</argsstring>
+        <name>UpdateSystemModel</name>
+        <qualifiedname>AVX3::TransfluidSystemModelManager::UpdateSystemModel</qualifiedname>
+        <briefdescription>
+<para>(Re)Build the SystemModel </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidSystemModelManager.h" line="42" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1TransfluidSystemModelManager_1a54082fcd70d0b49d78814b4689e21371" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AVX3::TransfluidSystemModelManager::LostFunctionality</definition>
+        <argsstring>()</argsstring>
+        <name>LostFunctionality</name>
+        <qualifiedname>AVX3::TransfluidSystemModelManager::LostFunctionality</qualifiedname>
+        <briefdescription>
+<para>Check if any sources in this Model have lost functionality. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidSystemModelManager.h" line="46" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1TransfluidSystemModelManager_1a751ebe9d036dd9d18798f87922e9c74d" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AVX3::TransfluidSystemModelManager::FailedToAcquire</definition>
+        <argsstring>() const</argsstring>
+        <name>FailedToAcquire</name>
+        <qualifiedname>AVX3::TransfluidSystemModelManager::FailedToAcquire</qualifiedname>
+        <briefdescription>
+<para>Check all of the Heaps we own to see if any have failed to acquire. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidSystemModelManager.h" line="50" column="10" bodyfile="Source/TransfluidSystemModelManager.h" bodystart="50" bodyend="53"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1TransfluidSystemModelManager_1ad07e5140e538fffcb6840e72da81b604" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classHamJet_1_1Models_1_1System_1_1Transfluid_1_1TransfluidSystemModel" kindref="compound">HamJet::Models::System::Transfluid::TransfluidSystemModel</ref> &amp;</type>
+        <definition>HamJet::Models::System::Transfluid::TransfluidSystemModel &amp; AVX3::TransfluidSystemModelManager::SystemModel</definition>
+        <argsstring>()</argsstring>
+        <name>SystemModel</name>
+        <qualifiedname>AVX3::TransfluidSystemModelManager::SystemModel</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidSystemModelManager.h" line="55" column="63" bodyfile="Source/TransfluidSystemModelManager.h" bodystart="55" bodyend="55"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classAVX3_1_1TransfluidSystemModelManager_1ad74a7692f76d118bf10ab38b78024e3d" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::TransfluidSystemModelManager::Tick</definition>
+        <argsstring>()</argsstring>
+        <name>Tick</name>
+        <qualifiedname>AVX3::TransfluidSystemModelManager::Tick</qualifiedname>
+        <briefdescription>
+<para>Tick the model belonging to this Manager. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Used to expire sources. Ticked at ModelTickPeriod rate.</para>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 100)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidSystemModelManager.h" line="32" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1TransfluidSystemModelManager_1ab042d8e9e8b391872582628f808ed929" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::TransfluidSystemModelManager::HandleNewParametersLoaded</definition>
+        <argsstring>()</argsstring>
+        <name>HandleNewParametersLoaded</name>
+        <qualifiedname>AVX3::TransfluidSystemModelManager::HandleNewParametersLoaded</qualifiedname>
+        <briefdescription>
+<para>Handle new parameters being loaded - calls <ref refid="classAVX3_1_1TransfluidSystemModelManager_1a68b284e8ed122f727390a2b7730d6a6d" kindref="member">UpdateSystemModel()</ref> </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(NewParametersLoaded, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidSystemModelManager.h" line="38" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1TransfluidSystemModelManager_1ae7befee8516253d25ff4ee71a128004d" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::TransfluidSystemModelManager::HandleMessage</definition>
+        <argsstring>(const HamJet::Protocols::TransfluidProtocol::DrivetrainControl &amp;message)</argsstring>
+        <name>HandleMessage</name>
+        <qualifiedname>AVX3::TransfluidSystemModelManager::HandleMessage</qualifiedname>
+        <param>
+          <type>const HamJet::Protocols::TransfluidProtocol::DrivetrainControl &amp;</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+<para>Message Handlers: </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandPG, HamJet::Protocols::TransfluidProtocol::PGNumber::PGNDrivetrainControl)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidSystemModelManager.h" line="61" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1TransfluidSystemModelManager_1ad57a823e610b5975a4a02f7b57a9ceb5" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::TransfluidSystemModelManager::HandleMessage</definition>
+        <argsstring>(const HamJet::Protocols::TransfluidProtocol::DrivetrainControlRequestTF &amp;message)</argsstring>
+        <name>HandleMessage</name>
+        <qualifiedname>AVX3::TransfluidSystemModelManager::HandleMessage</qualifiedname>
+        <param>
+          <type>const HamJet::Protocols::TransfluidProtocol::DrivetrainControlRequestTF &amp;</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandPG, HamJet::Protocols::TransfluidProtocol::PGNumber::PGNDrivetrainControlRequestTF)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidSystemModelManager.h" line="63" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1TransfluidSystemModelManager_1abaca8b148cc7f80cf17810d9045f3da5" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::TransfluidSystemModelManager::HandleMessage</definition>
+        <argsstring>(const HamJet::Protocols::TransfluidProtocol::DrivetrainControlRequestHJ &amp;message)</argsstring>
+        <name>HandleMessage</name>
+        <qualifiedname>AVX3::TransfluidSystemModelManager::HandleMessage</qualifiedname>
+        <param>
+          <type>const HamJet::Protocols::TransfluidProtocol::DrivetrainControlRequestHJ &amp;</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandPG, HamJet::Protocols::TransfluidProtocol::PGNumber::PGNDrivetrainControlRequestHJ)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidSystemModelManager.h" line="65" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1TransfluidSystemModelManager_1a39efad69a8fcedd79dcac96752849e20" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::TransfluidSystemModelManager::HandleMessage</definition>
+        <argsstring>(const HamJet::Protocols::TransfluidProtocol::ControlFeedbackPort &amp;message)</argsstring>
+        <name>HandleMessage</name>
+        <qualifiedname>AVX3::TransfluidSystemModelManager::HandleMessage</qualifiedname>
+        <param>
+          <type>const HamJet::Protocols::TransfluidProtocol::ControlFeedbackPort &amp;</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandPG, HamJet::Protocols::TransfluidProtocol::PGNumber::PGNControlFeedbackPort)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidSystemModelManager.h" line="67" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1TransfluidSystemModelManager_1a7e671beada5e4bf687dc714206cbdacd" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::TransfluidSystemModelManager::HandleMessage</definition>
+        <argsstring>(const HamJet::Protocols::TransfluidProtocol::ControlFeedbackStarboard &amp;message)</argsstring>
+        <name>HandleMessage</name>
+        <qualifiedname>AVX3::TransfluidSystemModelManager::HandleMessage</qualifiedname>
+        <param>
+          <type>const HamJet::Protocols::TransfluidProtocol::ControlFeedbackStarboard &amp;</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandPG, HamJet::Protocols::TransfluidProtocol::PGNumber::PGNControlFeedbackStarboard)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidSystemModelManager.h" line="69" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1TransfluidSystemModelManager_1a01a2b13bf053026b7d88adea59d96357" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::TransfluidSystemModelManager::HandleMessage</definition>
+        <argsstring>(const HamJet::Protocols::TransfluidProtocol::ThrottleAttenuationPort &amp;message)</argsstring>
+        <name>HandleMessage</name>
+        <qualifiedname>AVX3::TransfluidSystemModelManager::HandleMessage</qualifiedname>
+        <param>
+          <type>const HamJet::Protocols::TransfluidProtocol::ThrottleAttenuationPort &amp;</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandPG, HamJet::Protocols::TransfluidProtocol::PGNumber::PGNThrottleAttenuationPort)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidSystemModelManager.h" line="71" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1TransfluidSystemModelManager_1ab9765440c6c639e47ff8a2c81bfdfeaa" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::TransfluidSystemModelManager::HandleMessage</definition>
+        <argsstring>(const HamJet::Protocols::TransfluidProtocol::ThrottleAttenuationStarboard &amp;message)</argsstring>
+        <name>HandleMessage</name>
+        <qualifiedname>AVX3::TransfluidSystemModelManager::HandleMessage</qualifiedname>
+        <param>
+          <type>const HamJet::Protocols::TransfluidProtocol::ThrottleAttenuationStarboard &amp;</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandPG, HamJet::Protocols::TransfluidProtocol::PGNumber::PGNThrottleAttenuationStarboard)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidSystemModelManager.h" line="73" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classAVX3_1_1TransfluidSystemModelManager_1a5c5e1d6245c083394a09570d3f1cb4c4" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::TransfluidSystemModelManager::ClearModel</definition>
+        <argsstring>()</argsstring>
+        <name>ClearModel</name>
+        <qualifiedname>AVX3::TransfluidSystemModelManager::ClearModel</qualifiedname>
+        <briefdescription>
+<para>Clear the contained model, and reclaim everything it acquired back into the model item heap. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Doesn&apos;t have to do anything else - everything is constructed from new every time. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidSystemModelManager.h" line="81" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1TransfluidSystemModelManager_1a5bda46d2db66d872259c20019f6da729" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::TransfluidSystemModelManager::BuildSystemModel</definition>
+        <argsstring>()</argsstring>
+        <name>BuildSystemModel</name>
+        <qualifiedname>AVX3::TransfluidSystemModelManager::BuildSystemModel</qualifiedname>
+        <briefdescription>
+<para>Build a model of a control system from Binding Data. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Protected so inheriting classes can decide whether to build directly, or from a Trigger. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidSystemModelManager.h" line="86" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1TransfluidSystemModelManager_1aca01b6f481303df5fd28b0033801a4be" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classHamJet_1_1Models_1_1System_1_1Transfluid_1_1HybridPropulsionLine" kindref="compound">HamJet::Models::System::Transfluid::HybridPropulsionLine</ref> *</type>
+        <definition>HamJet::Models::System::Transfluid::HybridPropulsionLine * AVX3::TransfluidSystemModelManager::BuildHybridPropulsionLine</definition>
+        <argsstring>(uint32_t index)</argsstring>
+        <name>BuildHybridPropulsionLine</name>
+        <qualifiedname>AVX3::TransfluidSystemModelManager::BuildHybridPropulsionLine</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidSystemModelManager.h" line="88" column="62"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1TransfluidSystemModelManager_1a0b56bf742a13fe3860102b915f6bdba2" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classHamJet_1_1Models_1_1System_1_1Transfluid_1_1CommandStation" kindref="compound">HamJet::Models::System::Transfluid::CommandStation</ref> *</type>
+        <definition>HamJet::Models::System::Transfluid::CommandStation * AVX3::TransfluidSystemModelManager::BuildCommandStation</definition>
+        <argsstring>(uint32_t index)</argsstring>
+        <name>BuildCommandStation</name>
+        <qualifiedname>AVX3::TransfluidSystemModelManager::BuildCommandStation</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidSystemModelManager.h" line="89" column="56"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classAVX3_1_1TransfluidSystemModelManager_1a806d4bcc6a8d5cf2897727a4fb2bc4b3" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::TransfluidSystemModelManager::TransfluidSystemModelUpdated</definition>
+        <argsstring>()</argsstring>
+        <name>TransfluidSystemModelUpdated</name>
+        <qualifiedname>AVX3::TransfluidSystemModelManager::TransfluidSystemModelUpdated</qualifiedname>
+        <briefdescription>
+<para>Notify other classes that the System Model this class manages has been updated. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Trigger(TransfluidSystemModelUpdated, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidSystemModelManager.h" line="96" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>AVX3::TransfluidSystemModelManager</label>
+        <link refid="classAVX3_1_1TransfluidSystemModelManager"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>HamJet::RTE::Patterns::Highlander&lt; TransfluidSystemModelManager &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Patterns_1_1Highlander"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>AVX3::TransfluidSystemModelManager</label>
+        <link refid="classAVX3_1_1TransfluidSystemModelManager"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>HamJet::RTE::Patterns::Highlander&lt; TransfluidSystemModelManager &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Patterns_1_1Highlander"/>
+      </node>
+    </collaborationgraph>
+    <location file="Source/TransfluidSystemModelManager.h" line="19" column="1" bodyfile="Source/TransfluidSystemModelManager.h" bodystart="20" bodyend="119"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1TransfluidSystemModelManager_1aa2ecfd3662fe0278057431f0ac323933" prot="private" virt="non-virtual"><scope>AVX3::TransfluidSystemModelManager</scope><name>_dysfunctionalSourceID</name></member>
+      <member refid="classAVX3_1_1TransfluidSystemModelManager_1ab2fa8856574b393104ccd5a2c70a7968" prot="private" virt="non-virtual"><scope>AVX3::TransfluidSystemModelManager</scope><name>_MaximumCommandStationHeapSize</name></member>
+      <member refid="classAVX3_1_1TransfluidSystemModelManager_1ae65ce6da5103fa37d3a520e1aa09fce7" prot="private" virt="non-virtual"><scope>AVX3::TransfluidSystemModelManager</scope><name>_MaximumHybridPropulsionLineHeapSize</name></member>
+      <member refid="classAVX3_1_1TransfluidSystemModelManager_1ae21423b44310a8a7866d7d2a4a26615d" prot="private" virt="non-virtual"><scope>AVX3::TransfluidSystemModelManager</scope><name>_modelItemHeap</name></member>
+      <member refid="classAVX3_1_1TransfluidSystemModelManager_1a004fcaf41485a29cc10f28f8b0dd2ced" prot="private" virt="non-virtual"><scope>AVX3::TransfluidSystemModelManager</scope><name>_modelItemMemory</name></member>
+      <member refid="classAVX3_1_1TransfluidSystemModelManager_1aa907634f127c953481e3d254cf916d4e" prot="private" virt="non-virtual"><scope>AVX3::TransfluidSystemModelManager</scope><name>_RequiredSizeOfModelItemHeap</name></member>
+      <member refid="classAVX3_1_1TransfluidSystemModelManager_1a54a4db8adfc1178f289632f8cebf2193" prot="private" virt="non-virtual"><scope>AVX3::TransfluidSystemModelManager</scope><name>_theModel</name></member>
+      <member refid="classAVX3_1_1TransfluidSystemModelManager_1a992caa04f65945806b058c00910635ce" prot="private" virt="non-virtual"><scope>AVX3::TransfluidSystemModelManager</scope><name>_Trace</name></member>
+      <member refid="classAVX3_1_1TransfluidSystemModelManager_1a0b56bf742a13fe3860102b915f6bdba2" prot="private" virt="non-virtual"><scope>AVX3::TransfluidSystemModelManager</scope><name>BuildCommandStation</name></member>
+      <member refid="classAVX3_1_1TransfluidSystemModelManager_1aca01b6f481303df5fd28b0033801a4be" prot="private" virt="non-virtual"><scope>AVX3::TransfluidSystemModelManager</scope><name>BuildHybridPropulsionLine</name></member>
+      <member refid="classAVX3_1_1TransfluidSystemModelManager_1a5bda46d2db66d872259c20019f6da729" prot="private" virt="non-virtual"><scope>AVX3::TransfluidSystemModelManager</scope><name>BuildSystemModel</name></member>
+      <member refid="classAVX3_1_1TransfluidSystemModelManager_1a5c5e1d6245c083394a09570d3f1cb4c4" prot="private" virt="non-virtual"><scope>AVX3::TransfluidSystemModelManager</scope><name>ClearModel</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Patterns_1_1Highlander_1a41afd84aa2602a37a58503ca42f99368" prot="public" virt="non-virtual"><scope>AVX3::TransfluidSystemModelManager</scope><name>Exists</name></member>
+      <member refid="classAVX3_1_1TransfluidSystemModelManager_1a751ebe9d036dd9d18798f87922e9c74d" prot="public" virt="non-virtual"><scope>AVX3::TransfluidSystemModelManager</scope><name>FailedToAcquire</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Patterns_1_1Highlander_1a4e8c239c5b6becb2c62cbcec959981d3" prot="public" virt="non-virtual"><scope>AVX3::TransfluidSystemModelManager</scope><name>GetInstance</name></member>
+      <member refid="classAVX3_1_1TransfluidSystemModelManager_1ae7befee8516253d25ff4ee71a128004d" prot="public" virt="non-virtual"><scope>AVX3::TransfluidSystemModelManager</scope><name>HandleMessage</name></member>
+      <member refid="classAVX3_1_1TransfluidSystemModelManager_1ad57a823e610b5975a4a02f7b57a9ceb5" prot="public" virt="non-virtual"><scope>AVX3::TransfluidSystemModelManager</scope><name>HandleMessage</name></member>
+      <member refid="classAVX3_1_1TransfluidSystemModelManager_1abaca8b148cc7f80cf17810d9045f3da5" prot="public" virt="non-virtual"><scope>AVX3::TransfluidSystemModelManager</scope><name>HandleMessage</name></member>
+      <member refid="classAVX3_1_1TransfluidSystemModelManager_1a39efad69a8fcedd79dcac96752849e20" prot="public" virt="non-virtual"><scope>AVX3::TransfluidSystemModelManager</scope><name>HandleMessage</name></member>
+      <member refid="classAVX3_1_1TransfluidSystemModelManager_1a7e671beada5e4bf687dc714206cbdacd" prot="public" virt="non-virtual"><scope>AVX3::TransfluidSystemModelManager</scope><name>HandleMessage</name></member>
+      <member refid="classAVX3_1_1TransfluidSystemModelManager_1a01a2b13bf053026b7d88adea59d96357" prot="public" virt="non-virtual"><scope>AVX3::TransfluidSystemModelManager</scope><name>HandleMessage</name></member>
+      <member refid="classAVX3_1_1TransfluidSystemModelManager_1ab9765440c6c639e47ff8a2c81bfdfeaa" prot="public" virt="non-virtual"><scope>AVX3::TransfluidSystemModelManager</scope><name>HandleMessage</name></member>
+      <member refid="classAVX3_1_1TransfluidSystemModelManager_1ab042d8e9e8b391872582628f808ed929" prot="public" virt="non-virtual"><scope>AVX3::TransfluidSystemModelManager</scope><name>HandleNewParametersLoaded</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Patterns_1_1Highlander_1a2514e290af88518bcd0f313ebba8cc33" prot="public" virt="non-virtual"><scope>AVX3::TransfluidSystemModelManager</scope><name>Highlander</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Patterns_1_1Highlander_1ab3b6c517d0a5201f048d441cc907fb63" prot="public" virt="non-virtual"><scope>AVX3::TransfluidSystemModelManager</scope><name>Instance</name></member>
+      <member refid="classAVX3_1_1TransfluidSystemModelManager_1a54082fcd70d0b49d78814b4689e21371" prot="public" virt="non-virtual"><scope>AVX3::TransfluidSystemModelManager</scope><name>LostFunctionality</name></member>
+      <member refid="classAVX3_1_1TransfluidSystemModelManager_1ad07e5140e538fffcb6840e72da81b604" prot="public" virt="non-virtual"><scope>AVX3::TransfluidSystemModelManager</scope><name>SystemModel</name></member>
+      <member refid="classAVX3_1_1TransfluidSystemModelManager_1ad74a7692f76d118bf10ab38b78024e3d" prot="public" virt="non-virtual"><scope>AVX3::TransfluidSystemModelManager</scope><name>Tick</name></member>
+      <member refid="classAVX3_1_1TransfluidSystemModelManager_1a1a8b766ced1c280752d6ca5a854a444a" prot="public" virt="non-virtual"><scope>AVX3::TransfluidSystemModelManager</scope><name>TransfluidSystemModelManager</name></member>
+      <member refid="classAVX3_1_1TransfluidSystemModelManager_1a806d4bcc6a8d5cf2897727a4fb2bc4b3" prot="private" virt="non-virtual"><scope>AVX3::TransfluidSystemModelManager</scope><name>TransfluidSystemModelUpdated</name></member>
+      <member refid="classAVX3_1_1TransfluidSystemModelManager_1a68b284e8ed122f727390a2b7730d6a6d" prot="public" virt="non-virtual"><scope>AVX3::TransfluidSystemModelManager</scope><name>UpdateSystemModel</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Patterns_1_1Highlander_1a1755e618352db23e9c9383d680217254" prot="public" virt="non-virtual"><scope>AVX3::TransfluidSystemModelManager</scope><name>~Highlander</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

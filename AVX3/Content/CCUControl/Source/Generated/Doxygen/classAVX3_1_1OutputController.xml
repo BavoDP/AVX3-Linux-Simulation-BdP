@@ -1,0 +1,1595 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1OutputController" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::OutputController</compoundname>
+    <derivedcompoundref refid="classAVX3_1_1DieselOnlyOutputController" prot="public" virt="non-virtual">AVX3::DieselOnlyOutputController</derivedcompoundref>
+    <derivedcompoundref refid="classAVX3_1_1ElectricOnlyOutputController" prot="public" virt="non-virtual">AVX3::ElectricOnlyOutputController</derivedcompoundref>
+    <derivedcompoundref refid="classAVX3_1_1ExternalHybridOutputController" prot="public" virt="non-virtual">AVX3::ExternalHybridOutputController</derivedcompoundref>
+    <derivedcompoundref refid="classAVX3_1_1ParallelHybridOutputController" prot="public" virt="non-virtual">AVX3::ParallelHybridOutputController</derivedcompoundref>
+    <includes refid="OutputController_8h" local="no">OutputController.h</includes>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1OutputController_1a7bf5d8e2883779c352c6495dff65eaf4" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::OutputController::ExpectedUpdatePeriod</definition>
+        <argsstring></argsstring>
+        <name>ExpectedUpdatePeriod</name>
+        <qualifiedname>AVX3::OutputController::ExpectedUpdatePeriod</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::TimeInterval&gt;( 0.1 )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="77" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="77" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1OutputController_1ab4b253c622bac2e068131b8ee55b354e" prot="protected" static="yes" constexpr="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::OutputController::_Trace</definition>
+        <argsstring></argsstring>
+        <name>_Trace</name>
+        <qualifiedname>AVX3::OutputController::_Trace</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+<para>True to enable extended Debug/Trace message output. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="450" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="450" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1OutputController_1a4e38fc8dadbb0d4baa8820f868892e66" prot="protected" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteController" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteController</ref> *</type>
+        <definition>HamJet::Models::SystemModels::AVX3::RemoteController* AVX3::OutputController::_pleadingRemoteController</definition>
+        <argsstring></argsstring>
+        <name>_pleadingRemoteController</name>
+        <qualifiedname>AVX3::OutputController::_pleadingRemoteController</qualifiedname>
+        <initializer>= nullptr</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="485" column="76" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="485" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1OutputController_1ae420b4b2dd84180d876990be0ee6e388" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::OutputController::_GearShiftFailedReportCount</definition>
+        <argsstring></argsstring>
+        <name>_GearShiftFailedReportCount</name>
+        <qualifiedname>AVX3::OutputController::_GearShiftFailedReportCount</qualifiedname>
+        <initializer>= 5</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="489" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="489" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1OutputController_1ad4c6b48cfd9ea5182b368a2720562a65" prot="private" static="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::OutputController::_failedToEngageGearboxCountout</definition>
+        <argsstring></argsstring>
+        <name>_failedToEngageGearboxCountout</name>
+        <qualifiedname>AVX3::OutputController::_failedToEngageGearboxCountout</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="490" column="32" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="490" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1OutputController_1a3a7dbb6bf7bf415bdab0bddf09987a07" prot="private" static="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::OutputController::_failedToDisengageGearboxCountout</definition>
+        <argsstring></argsstring>
+        <name>_failedToDisengageGearboxCountout</name>
+        <qualifiedname>AVX3::OutputController::_failedToDisengageGearboxCountout</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="491" column="32" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="491" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1OutputController_1a1667e05cd49185b2bb39aeb0e53d2f5e" prot="private" static="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::OutputController::_failedToEngageAuxiliarlyClutchCountout</definition>
+        <argsstring></argsstring>
+        <name>_failedToEngageAuxiliarlyClutchCountout</name>
+        <qualifiedname>AVX3::OutputController::_failedToEngageAuxiliarlyClutchCountout</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="492" column="32" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="492" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1OutputController_1a50c44a8430dd113fea6983343035c1a9" prot="private" static="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::OutputController::_failedToDisengageAuxiliarlyClutchCountout</definition>
+        <argsstring></argsstring>
+        <name>_failedToDisengageAuxiliarlyClutchCountout</name>
+        <qualifiedname>AVX3::OutputController::_failedToDisengageAuxiliarlyClutchCountout</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="493" column="32" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="493" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a441e247db1f7bf609a5fa493c5fa8a2b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::OutputController::OutputController</definition>
+        <argsstring>()</argsstring>
+        <name>OutputController</name>
+        <qualifiedname>AVX3::OutputController::OutputController</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="31" column="9" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="31" bodyend="35"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a4c42e85167ee982c3a67082b025b2961" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual AVX3::OutputController::~OutputController</definition>
+        <argsstring>()=default</argsstring>
+        <name>~OutputController</name>
+        <qualifiedname>AVX3::OutputController::~OutputController</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="37" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1ad8211844f842453e59e9867b8cf30f70" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void AVX3::OutputController::Start</definition>
+        <argsstring>()</argsstring>
+        <name>Start</name>
+        <qualifiedname>AVX3::OutputController::Start</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1a07fd4c0a6a15c7daacc444650953c514">Start</reimplementedby>
+        <briefdescription>
+<para>An Output Controller that implements HandlePowerModeSTMStateChanged must Start their STM using this function, and NOT the constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Anything else that may fire a trigger may be done here too. If Start is called in the constructor: 1) If the STM takes a this pointer it is invalid to access it before the constructor ends 2) The PowerModeSTMStateChanged trigger will fire before the constructor ends, which means it can&apos;t be routed to the handler! </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="46" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="46" bodyend="47"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a4cef32e065f52430086938119c8ab2dc" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void AVX3::OutputController::HandleMeasurementsUpdated</definition>
+        <argsstring>()</argsstring>
+        <name>HandleMeasurementsUpdated</name>
+        <qualifiedname>AVX3::OutputController::HandleMeasurementsUpdated</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1ad5460c401b5c47027b984a0f546b4ce7">HandleMeasurementsUpdated</reimplementedby>
+        <briefdescription>
+<para>Handle <ref refid="classAVX3_1_1Measurements" kindref="compound">Measurements</ref> being updated - should be called by the building (static) class. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="51" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="51" bodyend="52"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a888fded55c846167aaeeeb89b4458763" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void AVX3::OutputController::HandleSystemModelUpdated</definition>
+        <argsstring>()</argsstring>
+        <name>HandleSystemModelUpdated</name>
+        <qualifiedname>AVX3::OutputController::HandleSystemModelUpdated</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1ExternalHybridOutputController_1a694ade0266e477ff5895b2d54d822114">HandleSystemModelUpdated</reimplementedby>
+        <briefdescription>
+<para>Handle the System Model being updated - should be called by the building (static) class. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>ALSO the inheriting classes MUST call this base implementation explicitly if they override this function. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="57" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="57" bodyend="61"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a43f30ae622800d226f05956b44e36718" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void AVX3::OutputController::Update</definition>
+        <argsstring>(Protected&lt; LinearThrottle &gt; throttleOutput, Protected&lt; JetShaftRPM &gt; shaftSpeedOutput, HamJet::Types::AVX3Types::PropulsionLineMode propulsionLineMode, HamJet::Types::HJTypes::GearboxState shaftEngagementOutput, ZeroThrustElectricStop::AtZeroThrust atZeroThrust, bool isExpectedUpdate)</argsstring>
+        <name>Update</name>
+        <qualifiedname>AVX3::OutputController::Update</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DieselOnlyOutputController_1a8a6eb21478241665cad12f6ecf9c75a4">Update</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ElectricOnlyOutputController_1a55378c35e1280d519026400f256dec3a">Update</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ExternalHybridOutputController_1aca3e770476c48fd0f6a7672921e04069">Update</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1aefc7cfbd932a3a9436d31490c41a042e">Update</reimplementedby>
+        <param>
+          <type><ref refid="structAVX3_1_1Protected" kindref="compound">Protected</ref>&lt; <ref refid="structAVX3_1_1LinearThrottle" kindref="compound">LinearThrottle</ref> &gt;</type>
+          <declname>throttleOutput</declname>
+        </param>
+        <param>
+          <type><ref refid="structAVX3_1_1Protected" kindref="compound">Protected</ref>&lt; <ref refid="structAVX3_1_1JetShaftRPM" kindref="compound">JetShaftRPM</ref> &gt;</type>
+          <declname>shaftSpeedOutput</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::AVX3Types::PropulsionLineMode</type>
+          <declname>propulsionLineMode</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::GearboxState</type>
+          <declname>shaftEngagementOutput</declname>
+        </param>
+        <param>
+          <type><ref refid="classAVX3_1_1ZeroThrustElectricStop_1a2411abf5ca236085975d27abccdbc521" kindref="member">ZeroThrustElectricStop::AtZeroThrust</ref></type>
+          <declname>atZeroThrust</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>isExpectedUpdate</declname>
+        </param>
+        <briefdescription>
+<para>Some Output Controllers currently depend on being Updated at (and only at) the <computeroutput>ExpectedUpdatePeriod</computeroutput> to keep working as designed. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Others do not mind being called as frequently as possible. To satisfy the former kind while avoiding any unnecessary processing lag for the latter kind, this function may be called as often as desired, however isExpectedUpdate must be set appropriately whether the <computeroutput>Update</computeroutput> is occurring due to an event that occurs periodically at the <computeroutput>ExpectedUpdatePeriod</computeroutput>, or otherwise. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="69" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="69" bodyend="75"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a6682658eab278c37b4bc6b00e9771da9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void AVX3::OutputController::HandlePowerModeSTMStateChanged</definition>
+        <argsstring>(HamJet::Types::AVX3Types::PropulsionLinePowerMode previous, HamJet::Types::AVX3Types::PropulsionLinePowerMode current)</argsstring>
+        <name>HandlePowerModeSTMStateChanged</name>
+        <qualifiedname>AVX3::OutputController::HandlePowerModeSTMStateChanged</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1aa60775e365e11f8678c6fcbeb9cc2d6e">HandlePowerModeSTMStateChanged</reimplementedby>
+        <param>
+          <type>HamJet::Types::AVX3Types::PropulsionLinePowerMode</type>
+          <declname>previous</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::AVX3Types::PropulsionLinePowerMode</type>
+          <declname>current</declname>
+        </param>
+        <briefdescription>
+<para>Handle Propulsion-Line Power Mode state machine changes - should be called by the owned StateMachine on its Parent <ref refid="classAVX3_1_1OutputController" kindref="compound">OutputController</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Most Output Controllers will include a Power Mode state machine of some kind. Since there can be only one we can force them all to provide the same Trigger signature.</para>
+<para>This does NOT use the FunctionTrigger code-generation: At present, it doesn&apos;t work to define two Triggers with the same name (even with a different signature). Only one actually gets properly generated and the other is silently ignored. To boot, the STM is owned by an Output Controller will usually already have a reference, so it can just call this function directly.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>previous</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The previous state of the running Propulsion-Line Power Mode state machine (as a PropulsionLinePowerMode). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>current</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The current state of the running Propulsion-Line Power Mode state machine (as a PropulsionLinePowerMode). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="90" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="90" bodyend="92"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1ab879e08332919fd5394ea30ce66faad0" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void AVX3::OutputController::HandlePropulsionLineModeUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::PropulsionLine &amp;propulsionLine, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandlePropulsionLineModeUpdated</name>
+        <qualifiedname>AVX3::OutputController::HandlePropulsionLineModeUpdated</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1ae6988ef6f468fb2e862cba225bea71dc">HandlePropulsionLineModeUpdated</reimplementedby>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1PropulsionLine" kindref="compound">HamJet::Models::SystemModels::AVX3::PropulsionLine</ref> &amp;</type>
+          <declname>propulsionLine</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+<para>Handle Propulsion-Line Mode Updated - Used for synchronising to the peer when in stand-down. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="96" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="96" bodyend="98"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1ae6b0a1817c6e43d2453684b6afe9d8d8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void AVX3::OutputController::HandleElectricMachineFeedbackUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::ElectricMachineInterface &amp;owner, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleElectricMachineFeedbackUpdated</name>
+        <qualifiedname>AVX3::OutputController::HandleElectricMachineFeedbackUpdated</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1ElectricOnlyOutputController_1a85d72c9692fad6cf38846a00bb7912d2">HandleElectricMachineFeedbackUpdated</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1ada920c6ab5fcff8e31d65f18a9632bcc">HandleElectricMachineFeedbackUpdated</reimplementedby>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1ElectricMachineInterface" kindref="compound">HamJet::Models::SystemModels::AVX3::ElectricMachineInterface</ref> &amp;</type>
+          <declname>owner</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+<para>Handle Updates from the Electric Machine via the System Model. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="102" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="102" bodyend="104"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1aeaca513f749e27648ae7026d71f4bef9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void AVX3::OutputController::HandleStoppedActive</definition>
+        <argsstring>()</argsstring>
+        <name>HandleStoppedActive</name>
+        <qualifiedname>AVX3::OutputController::HandleStoppedActive</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1a50147d9932ed687de2fa3e81961f0b59">HandleStoppedActive</reimplementedby>
+        <briefdescription>
+<para>Handle the Operating Condition being Stopped. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="108" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="108" bodyend="109"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a696bd0d654954a4e3c1c79091b2bf333" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>HamJet::Types::HJTypes::GearboxState</type>
+        <definition>virtual HamJet::Types::HJTypes::GearboxState AVX3::OutputController::PhysicalGearboxOutput</definition>
+        <argsstring>() const</argsstring>
+        <name>PhysicalGearboxOutput</name>
+        <qualifiedname>AVX3::OutputController::PhysicalGearboxOutput</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DieselOnlyOutputController_1af6d905aff0bf05a5260f5e3e4de46446">PhysicalGearboxOutput</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ElectricOnlyOutputController_1a74642e2241bc5a94ac14b626d4e21407">PhysicalGearboxOutput</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ExternalHybridOutputController_1a97fc703fbe3252efb71e0deaeb39bb88">PhysicalGearboxOutput</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1a3aef274f4af18e65d7f4f77fc2b48590">PhysicalGearboxOutput</reimplementedby>
+        <briefdescription>
+<para>The current physical Gearbox output For hybrid vessels in Electric-only mode this may differ from the Shaft Engagement output. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="114" column="54" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="114" bodyend="117"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a86aca8630bed61e245f5e5495a0b2881" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>HamJet::Types::HJTypes::GearboxState</type>
+        <definition>virtual HamJet::Types::HJTypes::GearboxState AVX3::OutputController::ShaftEngagementFeedback</definition>
+        <argsstring>() const</argsstring>
+        <name>ShaftEngagementFeedback</name>
+        <qualifiedname>AVX3::OutputController::ShaftEngagementFeedback</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DieselOnlyOutputController_1a59a54ef50e4c67b1b60be7f073e8c477">ShaftEngagementFeedback</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ElectricOnlyOutputController_1aae53ba31d632dd99d6b01c2562260000">ShaftEngagementFeedback</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ExternalHybridOutputController_1a994e0d00e77fb056bf49e9dbe136757a">ShaftEngagementFeedback</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1a72a76fad4098cf658fd8144de8f2e1f7">ShaftEngagementFeedback</reimplementedby>
+        <briefdescription>
+<para>The current effective Shaft Engagement feedback to report. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This is here as in Electric-only mode we need to report the demand (&quot;virtual&quot; gearbox state) rather than the actual gearbox state. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="122" column="54" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="122" bodyend="125"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a94236ae06e574dcf6664978d5fc10cd6" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::OutputController::GearboxEngageInterlock</definition>
+        <argsstring>() const</argsstring>
+        <name>GearboxEngageInterlock</name>
+        <qualifiedname>AVX3::OutputController::GearboxEngageInterlock</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1a739474006325cb8c3ae63b1effc63ea1">GearboxEngageInterlock</reimplementedby>
+        <briefdescription>
+<para>Gearbox Engage Interlock - the Gearbox can NEVER be engaged if this is set, and it needs to be disengaged immediately if so. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Note it is not necessary to call this method for determining whether to inhibit a shift - use GearboxShiftInhibit for that.</para>
+<para>Interlock = disallow being in a particular state, including forcing a transition out of that state if necessary </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="133" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="133" bodyend="136"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a61117b38ad1f3748e20c474d6453595e" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::OutputController::GearboxShiftInhibit</definition>
+        <argsstring>(HamJet::Types::HJTypes::GearboxState toState) const</argsstring>
+        <name>GearboxShiftInhibit</name>
+        <qualifiedname>AVX3::OutputController::GearboxShiftInhibit</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DieselOnlyOutputController_1a89bb38cdfeb7bc3614d79840596a2947">GearboxShiftInhibit</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1acb657ffe0fdf8a909abedbbdf8175810">GearboxShiftInhibit</reimplementedby>
+        <param>
+          <type>HamJet::Types::HJTypes::GearboxState</type>
+          <declname>toState</declname>
+        </param>
+        <briefdescription>
+<para>Inhibit a gear shift, based on the state of the transmission. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This should only prevent changing the gearbox state, and does not require immediate disengagement unlike the Gearbox Engage Interlock.</para>
+<para>Inhibit = disallow an event such as a state transition </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="144" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="144" bodyend="147"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1ab215ce54ed680d25828690e7d75e66b9" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::OutputController::ShiftWouldBeInhibited</definition>
+        <argsstring>() const</argsstring>
+        <name>ShiftWouldBeInhibited</name>
+        <qualifiedname>AVX3::OutputController::ShiftWouldBeInhibited</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DieselOnlyOutputController_1ac70ebb281d49e47ece474f74ec9f9c2e">ShiftWouldBeInhibited</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ElectricOnlyOutputController_1a48b95fc76cbb91b41fc066fbd7a7f9f7">ShiftWouldBeInhibited</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ExternalHybridOutputController_1af5f6474c39f7cac8e6957a60ef8eb5c0">ShiftWouldBeInhibited</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1a0aea45a52077e6c98154c73ed255b19e">ShiftWouldBeInhibited</reimplementedby>
+        <briefdescription>
+<para>This function determines whether a shift to Shaft-Engagement would be inhibited based on the current propulsion-line configuration and state: For diesel-only vessels: Returns the same result as GearboxManager::ShiftInhibit. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>For electric and hybrid vessels: Uses either <ref refid="classAVX3_1_1GearboxManager" kindref="compound">GearboxManager</ref> or the Electric Machine emulated gearbox, <simplesect kind="return"><para>true if the shift would be inhibited, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="154" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="154" bodyend="157"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a52d8a7593b8b2944695f03b6f76d3a87" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>uint32_t</type>
+        <definition>virtual uint32_t AVX3::OutputController::ElectricEmulatedGearboxShiftInhibitCount</definition>
+        <argsstring>()</argsstring>
+        <name>ElectricEmulatedGearboxShiftInhibitCount</name>
+        <qualifiedname>AVX3::OutputController::ElectricEmulatedGearboxShiftInhibitCount</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1ElectricOnlyOutputController_1aad48dfa49814ec18021ca5c2286acfed">ElectricEmulatedGearboxShiftInhibitCount</reimplementedby>
+        <briefdescription>
+<para>This is here as in Electric-only mode , we dont have physical gearbox we need to count no of times virtual gearbox got inhibited. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="162" column="26" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="162" bodyend="165"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a1c93193d0e89922d643c2c82865090f9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::OutputController::IsForcingNeutral</definition>
+        <argsstring>()</argsstring>
+        <name>IsForcingNeutral</name>
+        <qualifiedname>AVX3::OutputController::IsForcingNeutral</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DieselOnlyOutputController_1af4f183a527dbd1e6386e24434993b687">IsForcingNeutral</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ElectricOnlyOutputController_1a9d8a80d2c3ee926b56aedbc910e8aa3d">IsForcingNeutral</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ExternalHybridOutputController_1a5f833ba0b3a4e45aafa360e753a42aea">IsForcingNeutral</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1a9a57de96d3583d0f86b908bc1780dae9">IsForcingNeutral</reimplementedby>
+        <briefdescription>
+<para>When the Output Controller forces (or is forced to set) the Shaft Engagement to Neutral, the Propulsion Output Controller needs to trigger a Force Neutral to cause the Remote Demand to follow up, to avoid <ulink url="http://hamctl/trac/ticket/8154">http://hamctl/trac/ticket/8154</ulink>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Also, when the FFS is &apos;Active&apos; in Non-Shared or Pump Station Mode the Gearbox is forced to Neutral and held there. While we can&apos;t activate the FFS in anything BUT Neutral - we can be in &apos;Auto-Neutral&apos; if this is a Boost Jet. So this is also used to force the Remote Demand to be Neutral and not &apos;Auto-Neutral&apos;.</para>
+<para>This is one-shot, and calling this method may reset internal state, so only call it if you&apos;re actually going to action it! </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="177" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="177" bodyend="180"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1aa3e171a11e04e7989a597dee9562c86e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::OutputController::IsRequestingThrottleShutdown</definition>
+        <argsstring>()</argsstring>
+        <name>IsRequestingThrottleShutdown</name>
+        <qualifiedname>AVX3::OutputController::IsRequestingThrottleShutdown</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1ElectricOnlyOutputController_1a8dacb3485c08a72667fbfe55f2a8d6d3">IsRequestingThrottleShutdown</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ExternalHybridOutputController_1a7cc90139bb827cbbad2e3165e55ead1f">IsRequestingThrottleShutdown</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1a0c206a505e6df2d36d3421fc43a4a7b4">IsRequestingThrottleShutdown</reimplementedby>
+        <briefdescription>
+<para>True when the Output Controller needs to trigger a Throttle Shutdown. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Use this rather than &quot;Mode() == Failsafe&quot; as was done previously as that was causing Throttle Shutdown to be missed in some cases if the internal state machine advanced before anything had actioned the Throttle Shutdown. This is may or may not be one-shot, and calling this method may reset internal state, so only call it if you&apos;re actually going to action it! </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="189" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="189" bodyend="192"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1aac893849211a86b0d60d71493d0efbd6" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::OutputController::ExpectJetShaftRotation</definition>
+        <argsstring>() const</argsstring>
+        <name>ExpectJetShaftRotation</name>
+        <qualifiedname>AVX3::OutputController::ExpectJetShaftRotation</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DieselOnlyOutputController_1abad61fd2af49a58808b4195690c92c97">ExpectJetShaftRotation</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ElectricOnlyOutputController_1af07dc2385d53e951b2df5887ee77f3e7">ExpectJetShaftRotation</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ExternalHybridOutputController_1a104f1c81d85332e1788765bae634400c">ExpectJetShaftRotation</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1a3784b61464beaa870ea26f39a2ebb250">ExpectJetShaftRotation</reimplementedby>
+        <briefdescription>
+<para>An Output Controller should expect Jet Shaft rotation when there is no Gearbox, or when a Gearbox is engaged, and/or an Electric Machine or other system is attempting to engage the shaft. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="197" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="197" bodyend="200"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1acad4ccc2ff335da12e86c67acfbbdea8" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::OutputController::ExpectForwardJetShaftRotation</definition>
+        <argsstring>() const</argsstring>
+        <name>ExpectForwardJetShaftRotation</name>
+        <qualifiedname>AVX3::OutputController::ExpectForwardJetShaftRotation</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DieselOnlyOutputController_1a970b01a7bb33b443e6586eb7f9d7d0e7">ExpectForwardJetShaftRotation</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ElectricOnlyOutputController_1adcc551226ee4c706f1c7af1c39ce5d29">ExpectForwardJetShaftRotation</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ExternalHybridOutputController_1ae299b2ccba645de4fbd2dad29a56ac27">ExpectForwardJetShaftRotation</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1a470e70386c77b8337aa7fa9bef671c08">ExpectForwardJetShaftRotation</reimplementedby>
+        <briefdescription>
+<para>Similar to ExpectJetShaftRotation, with the additional constraint that the shaft engagement is in the forwards direction. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This is because thrust and hydraulic pressure should not be expected when in Backflush, even though the shaft will be rotating. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="205" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="205" bodyend="208"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a2b8daf51b963ab4e3856c3a371513fbf" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::OutputController::HasShaftEngagementControl</definition>
+        <argsstring>() const</argsstring>
+        <name>HasShaftEngagementControl</name>
+        <qualifiedname>AVX3::OutputController::HasShaftEngagementControl</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DieselOnlyOutputController_1a5fdb707b7f4312c3a94b4d59c85b5263">HasShaftEngagementControl</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ElectricOnlyOutputController_1a3380f2532e04160c2884fb35ce1f4d9d">HasShaftEngagementControl</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ExternalHybridOutputController_1a64933d0189a46a450793e8f4bbc0d546">HasShaftEngagementControl</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1aef5689af6f0278cc22025754ef43f57f">HasShaftEngagementControl</reimplementedby>
+        <briefdescription>
+<para>An Output Controller will have Shaft Engagement Control if there is a Gearbox Fitted, and/or if an Electric Machine or other system can be used to engage/disengage the shaft. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This is intended to be a reflection of the physical configuration of the powertrain, and is not intended to represent a dynamic condition such a loss of control due to a fault. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="214" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="214" bodyend="217"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a31954e942ae2a3eb449d0ab0aee87144" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::OutputController::IsInElectric</definition>
+        <argsstring>() const</argsstring>
+        <name>IsInElectric</name>
+        <qualifiedname>AVX3::OutputController::IsInElectric</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1ElectricOnlyOutputController_1a3838836f261a9c9ecb24028abbd6a1a4">IsInElectric</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ExternalHybridOutputController_1a8038bb135952f5e8d46bc4fa42a76165">IsInElectric</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1a77f37b0a171400d2c8fff47641d17216">IsInElectric</reimplementedby>
+        <briefdescription>
+<para>An Output Controller may be using an Electric Machine (if it has one) to drive the shaft. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Note that this does not mean that the Shaft is actually engaged, just that if it were to be engaged, it would be an Electric Machine doing it. This may be always true (for a full Electric), always false (for a Diesel Only), or dynamic (for a Hybrid). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="224" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="224" bodyend="227"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a958c3a80a5762b988148120e35ba8fe9" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::OutputController::ElectricMachineIsInLocal</definition>
+        <argsstring>() const</argsstring>
+        <name>ElectricMachineIsInLocal</name>
+        <qualifiedname>AVX3::OutputController::ElectricMachineIsInLocal</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1ElectricOnlyOutputController_1a9ac581f31a60de8a5d34330b5a5449f1">ElectricMachineIsInLocal</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1aaf50cc2fc1e558778b4dd16980d95d07">ElectricMachineIsInLocal</reimplementedby>
+        <briefdescription>
+<para>If an Output Controller is controlling a Powertrain with an Electric Machine fitted, is it reporting that it is under its own Local control? </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Note that this is different to an AVX Propulsion Line being in Local, and is instead similar to the Engine In Local signal. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="233" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="233" bodyend="236"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a94262f65647ab9c9fc56c736cb760421" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>HamJet::Types::AVX3Types::GearboxControlStatus</type>
+        <definition>virtual HamJet::Types::AVX3Types::GearboxControlStatus AVX3::OutputController::ShaftEngagementControlStatus</definition>
+        <argsstring>(HamJet::Types::AVX3Types::PropulsionLineMode mode) const</argsstring>
+        <name>ShaftEngagementControlStatus</name>
+        <qualifiedname>AVX3::OutputController::ShaftEngagementControlStatus</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1ElectricOnlyOutputController_1a65f3cb8472e082324d2b6636708d7b55">ShaftEngagementControlStatus</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1ab787b1ada439648ee1c63ff27c5c0927">ShaftEngagementControlStatus</reimplementedby>
+        <param>
+          <type>HamJet::Types::AVX3Types::PropulsionLineMode</type>
+          <declname>mode</declname>
+        </param>
+        <briefdescription>
+<para>Depending on the configuration of the Powertrain it may be impossible or inadvisable to control shaft engagement in certain circumstances, such as when the Electric Machine is in Local or control of a component is Lost. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This check does not include other checks that would be duplicated across multiple Output Controller implementations, check the call site. This is intended to be a final check, assuming that higher-level or common concerns have already been taken care of. The intent is for this to also deal with any Parameters so that the caller does not need to worry about them. Therefore, if adding Parameters for this, check the other Output Controllers to make sure implementation parity is kept. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="245" column="64" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="245" bodyend="248"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a5a56aaa877933852ac65e48d1ac87cd6" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="structAVX3_1_1JetShaftRPM" kindref="compound">JetShaftRPM</ref></type>
+        <definition>virtual JetShaftRPM AVX3::OutputController::ThrottleOutputToShaftRPM</definition>
+        <argsstring>(LinearThrottle throttle) const</argsstring>
+        <name>ThrottleOutputToShaftRPM</name>
+        <qualifiedname>AVX3::OutputController::ThrottleOutputToShaftRPM</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DieselOnlyOutputController_1aedbaa4c3d271d69d37d9e3d58c8d4478">ThrottleOutputToShaftRPM</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ElectricOnlyOutputController_1a6425bdf9d4469b71560ef18e09b46423">ThrottleOutputToShaftRPM</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ExternalHybridOutputController_1ac57f7a4f9815b377c4cade6a7c0e76ad">ThrottleOutputToShaftRPM</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1a70f3046ee7a74bc6fff8ccd6182a718a">ThrottleOutputToShaftRPM</reimplementedby>
+        <param>
+          <type><ref refid="structAVX3_1_1LinearThrottle" kindref="compound">LinearThrottle</ref></type>
+          <declname>throttle</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="250" column="29" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="250" bodyend="253"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1ae3649ba8b0968c36bda5c4d7db98e01b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="structAVX3_1_1LinearThrottle" kindref="compound">LinearThrottle</ref></type>
+        <definition>virtual LinearThrottle AVX3::OutputController::ShaftRPMToThrottleOutput</definition>
+        <argsstring>(JetShaftRPM shaftSpeed) const</argsstring>
+        <name>ShaftRPMToThrottleOutput</name>
+        <qualifiedname>AVX3::OutputController::ShaftRPMToThrottleOutput</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DieselOnlyOutputController_1a8950716d5f781e47ae50e116e44b403a">ShaftRPMToThrottleOutput</reimplementedby>
+        <param>
+          <type><ref refid="structAVX3_1_1JetShaftRPM" kindref="compound">JetShaftRPM</ref></type>
+          <declname>shaftSpeed</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="255" column="32" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="255" bodyend="258"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a13719bc280747784cfaf7ed76494eea5" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::OutputController::UsesEngineThrottle</definition>
+        <argsstring>() const</argsstring>
+        <name>UsesEngineThrottle</name>
+        <qualifiedname>AVX3::OutputController::UsesEngineThrottle</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1ElectricOnlyOutputController_1a63d558dd56839165747db0af0bf198b2">UsesEngineThrottle</reimplementedby>
+        <briefdescription>
+<para>Does the Output Controller use engine throttle? </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This may be used for determining whether a throttle calibration is valid. Hybrid Output Controllers should return true if they use engine throttle in any mode. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="264" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="264" bodyend="267"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a00f1df351e174340037559e05942260e" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="structAVX3_1_1LinearThrottle" kindref="compound">LinearThrottle</ref></type>
+        <definition>virtual LinearThrottle AVX3::OutputController::ThrottleOutput</definition>
+        <argsstring>() const</argsstring>
+        <name>ThrottleOutput</name>
+        <qualifiedname>AVX3::OutputController::ThrottleOutput</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DieselOnlyOutputController_1aeef6e7ae1c1e23bfa4978c8f06b839b1">ThrottleOutput</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ElectricOnlyOutputController_1ae290afa42790ff802b6a70e50a9d456f">ThrottleOutput</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ExternalHybridOutputController_1af56a5819920300f0dc3821f4b7fb636c">ThrottleOutput</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1a54b6fa29d6e8bbb4e6a6b7c2e3166895">ThrottleOutput</reimplementedby>
+        <briefdescription>
+<para>The current linear throttle output, after applying any limits. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>In most cases this will be the same as the input throttle output, but may be limited during a transition, or if throttle output is higher than what is allowed in the current mode. Also, in electric, below the &quot;ThrottleForIdenticalDieselAndElectricRPM&quot; percentage this will be lower than the input linear throttle if the electric Idle is lower, as this is ALWAYS the output as a percentage from Diesel Idle to Max (clamping at zero when below Diesel Idle). NOTE it is NOT the throttle to be applied to the Diesel engine - use <ref refid="classAVX3_1_1OutputController_1a94d796ed9670892a95ccdf010907467b" kindref="member">EngineThrottleOutput()</ref> to determine that. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="277" column="32" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="277" bodyend="280"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1ae754c9fd2c226652f2a9ca1d67933d8f" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="structAVX3_1_1JetShaftRPM" kindref="compound">JetShaftRPM</ref></type>
+        <definition>virtual JetShaftRPM AVX3::OutputController::JetShaftSpeedOutput</definition>
+        <argsstring>() const</argsstring>
+        <name>JetShaftSpeedOutput</name>
+        <qualifiedname>AVX3::OutputController::JetShaftSpeedOutput</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1ElectricOnlyOutputController_1aef9858ee374af3ebac8339ab99dd4660">JetShaftSpeedOutput</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1a97dae4dcc8945ed31f465c63f2c0bbe8">JetShaftSpeedOutput</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="283" column="29" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="283" bodyend="286"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a94d796ed9670892a95ccdf010907467b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="structAVX3_1_1PhysicalThrottle" kindref="compound">PhysicalThrottle</ref></type>
+        <definition>virtual PhysicalThrottle AVX3::OutputController::EngineThrottleOutput</definition>
+        <argsstring>() const</argsstring>
+        <name>EngineThrottleOutput</name>
+        <qualifiedname>AVX3::OutputController::EngineThrottleOutput</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DieselOnlyOutputController_1a08c3711ad458f0155fc6285b8befe378">EngineThrottleOutput</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ExternalHybridOutputController_1a9498a57740ab641296d51fa3251d4ec7">EngineThrottleOutput</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1a3ef83aabf3f0641bdec9871ec3f66952">EngineThrottleOutput</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="288" column="34" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="288" bodyend="291"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1af09d247ab1547b0ffec3a73715f9ea6e" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>HamJet::Types::HJTypes::Signal</type>
+        <definition>virtual HamJet::Types::HJTypes::Signal AVX3::OutputController::ThrottleFeedback</definition>
+        <argsstring>() const</argsstring>
+        <name>ThrottleFeedback</name>
+        <qualifiedname>AVX3::OutputController::ThrottleFeedback</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DieselOnlyOutputController_1a2cd49be5d2aa534705e6141840de9c48">ThrottleFeedback</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ElectricOnlyOutputController_1a57c730b82ad7e36371c68b74c40b9b69">ThrottleFeedback</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ExternalHybridOutputController_1aa3274e90c3bb4cb4f912c07570cb7068">ThrottleFeedback</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1a4cfa8bf781d8332df94cfa82537ce662">ThrottleFeedback</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="293" column="48" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="293" bodyend="296"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1ad01493e3956eca83187fe588ff419d03" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>std::optional&lt; <ref refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1PROVISIONALThrottleControllerDetails" kindref="compound">HamJet::Protocols::AVX3Protocol::PROVISIONALThrottleControllerDetails</ref> &gt;</type>
+        <definition>virtual std::optional&lt; HamJet::Protocols::AVX3Protocol::PROVISIONALThrottleControllerDetails &gt; AVX3::OutputController::ThrottleControllerDetails</definition>
+        <argsstring>() const</argsstring>
+        <name>ThrottleControllerDetails</name>
+        <qualifiedname>AVX3::OutputController::ThrottleControllerDetails</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1a3d9f3a6187965db3931ce82afa9a89d8">ThrottleControllerDetails</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="298" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="298" bodyend="301"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a81c9b46c8f4db0f69ec6796927855193" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>std::optional&lt; HamJet::Types::HJTypes::Discrete &gt;</type>
+        <definition>virtual std::optional&lt; HamJet::Types::HJTypes::Discrete &gt; AVX3::OutputController::AuxiliaryClutchOutput</definition>
+        <argsstring>() const</argsstring>
+        <name>AuxiliaryClutchOutput</name>
+        <qualifiedname>AVX3::OutputController::AuxiliaryClutchOutput</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1a3dcfba4a81267db2024ec0434afe4975">AuxiliaryClutchOutput</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="303" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="303" bodyend="306"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a4b4c07ee757c6dc24a237700c68cae55" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>HamJet::Types::HJTypes::PowerUltraHighBipolar</type>
+        <definition>virtual HamJet::Types::HJTypes::PowerUltraHighBipolar AVX3::OutputController::ElectricMachinePower</definition>
+        <argsstring>() const</argsstring>
+        <name>ElectricMachinePower</name>
+        <qualifiedname>AVX3::OutputController::ElectricMachinePower</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1ElectricOnlyOutputController_1a3a91ad3da98002d403df7f654e024688">ElectricMachinePower</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1a21efe5851855b141a77b0ada068c3d72">ElectricMachinePower</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="308" column="63" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="308" bodyend="311"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a797700add60af0ce33b2837a600e80aa" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>HamJet::Types::HJTypes::RPMBipolar</type>
+        <definition>virtual HamJet::Types::HJTypes::RPMBipolar AVX3::OutputController::ElectricMachineRPM</definition>
+        <argsstring>() const</argsstring>
+        <name>ElectricMachineRPM</name>
+        <qualifiedname>AVX3::OutputController::ElectricMachineRPM</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1ElectricOnlyOutputController_1aab9be6ca2dd90e50fe0e7f8757b184ed">ElectricMachineRPM</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1a1d31b0b1846f06ae8961c047398203c7">ElectricMachineRPM</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="312" column="52" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="312" bodyend="315"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a14fc0df8246b7884fcbcb3e62830b0dd" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>HamJet::Types::HJTypes::RPM</type>
+        <definition>virtual HamJet::Types::HJTypes::RPM AVX3::OutputController::PropulsionRPMFeedback</definition>
+        <argsstring>() const</argsstring>
+        <name>PropulsionRPMFeedback</name>
+        <qualifiedname>AVX3::OutputController::PropulsionRPMFeedback</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DieselOnlyOutputController_1af4e27504b61fc63de7c774110ed16a88">PropulsionRPMFeedback</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ElectricOnlyOutputController_1aa8bfca566a83368c3736903296222f57">PropulsionRPMFeedback</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ExternalHybridOutputController_1a0f849d71e11d9b17f43d929bfcc85a92">PropulsionRPMFeedback</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1a3648ca8886b1d3b3f38f2cc2d6dd1e2e">PropulsionRPMFeedback</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="316" column="45" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="316" bodyend="319"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a71011e2e400b58b5641c6ffc314f862b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>HamJet::Types::HJTypes::TorqueBipolar</type>
+        <definition>virtual HamJet::Types::HJTypes::TorqueBipolar AVX3::OutputController::ElectricMachineTorque</definition>
+        <argsstring>() const</argsstring>
+        <name>ElectricMachineTorque</name>
+        <qualifiedname>AVX3::OutputController::ElectricMachineTorque</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1a801f4959f19dceb5260e293878de7c7f">ElectricMachineTorque</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="320" column="55" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="320" bodyend="323"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a6b50ab20b177e38469ce354183d65878" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>HamJet::Types::HJTypes::ElectricMachineMode</type>
+        <definition>virtual HamJet::Types::HJTypes::ElectricMachineMode AVX3::OutputController::ElectricMachineMode</definition>
+        <argsstring>() const</argsstring>
+        <name>ElectricMachineMode</name>
+        <qualifiedname>AVX3::OutputController::ElectricMachineMode</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1ElectricOnlyOutputController_1ab84b2aba899a64028e866066b79da4d8">ElectricMachineMode</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1acf603cd4b9ab2984be033f304b4e0998">ElectricMachineMode</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="324" column="61" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="324" bodyend="327"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a5aef760a03f92bd4a902e92444d8fb3b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>HamJet::Types::AVX3Types::PropulsionLinePowerMode</type>
+        <definition>virtual HamJet::Types::AVX3Types::PropulsionLinePowerMode AVX3::OutputController::PowerMode</definition>
+        <argsstring>() const</argsstring>
+        <name>PowerMode</name>
+        <qualifiedname>AVX3::OutputController::PowerMode</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DieselOnlyOutputController_1aa5468c4463ca6686bc4bd94e078f5582">PowerMode</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ElectricOnlyOutputController_1a2e4cbd27ea44df7c2ed1985663ce9ad4">PowerMode</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ExternalHybridOutputController_1ae4c1e451bac1010ebfc1eec7c835e68f">PowerMode</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1ae32a9623256dd82998f68c57962aac98">PowerMode</reimplementedby>
+        <briefdescription>
+<para>Current Propulsion-Line power mode. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Don&apos;t use this for detecting if a Throttle Shutdown is needed as you might miss it - use IsRequestingThrottleShutdown instead. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="333" column="67" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="333" bodyend="336"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1ab7003c18cb19d6c92efeb2e2fea32739" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>uint8_t</type>
+        <definition>virtual uint8_t AVX3::OutputController::PowerModeSequence</definition>
+        <argsstring>() const</argsstring>
+        <name>PowerModeSequence</name>
+        <qualifiedname>AVX3::OutputController::PowerModeSequence</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1ExternalHybridOutputController_1a33a9ff52857d621465529bce60336597">PowerModeSequence</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="338" column="25" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="338" bodyend="341"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a40e5fbc184564c813c475601e8a435af" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::OutputController::PowerModeIsLocked</definition>
+        <argsstring>() const</argsstring>
+        <name>PowerModeIsLocked</name>
+        <qualifiedname>AVX3::OutputController::PowerModeIsLocked</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1ExternalHybridOutputController_1aaa40ddad719cc40dc761efc08376f9b4">PowerModeIsLocked</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1af1dffb03d5c38972514749a54145b795">PowerModeIsLocked</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="343" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="343" bodyend="343"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a96a6afe96130fbb15251a3bc8d685343" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::OutputController::ZeroThrustElectricStopIsActive</definition>
+        <argsstring>() const</argsstring>
+        <name>ZeroThrustElectricStopIsActive</name>
+        <qualifiedname>AVX3::OutputController::ZeroThrustElectricStopIsActive</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1ElectricOnlyOutputController_1aab39c2fa879ea6fba6d4eff99565a3e8">ZeroThrustElectricStopIsActive</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1a9a17d1fefc9d3851eb0e2a139b850874">ZeroThrustElectricStopIsActive</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="345" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="345" bodyend="345"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a40b08d150be27b00006b00508b7dc0a7" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>struct <ref refid="structAVX3_1_1UpcomingEvent" kindref="compound">UpcomingEvent</ref></type>
+        <definition>virtual struct UpcomingEvent AVX3::OutputController::UpcomingEvent</definition>
+        <argsstring>() const</argsstring>
+        <name>UpcomingEvent</name>
+        <qualifiedname>AVX3::OutputController::UpcomingEvent</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1ElectricOnlyOutputController_1a27b8d7fb6caf8eca24d2ac34fe67a48c">UpcomingEvent</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1a3e2efbb00c83b1ef793ca851b4ea442f">UpcomingEvent</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="347" column="36" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="347" bodyend="347"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1aa5f273e0ce924bdff8bee553a6ec345b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::OutputController::DieselIsAvailable</definition>
+        <argsstring>() const</argsstring>
+        <name>DieselIsAvailable</name>
+        <qualifiedname>AVX3::OutputController::DieselIsAvailable</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1ExternalHybridOutputController_1a4f894d4e6934295a3e1c478519587092">DieselIsAvailable</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1a6f9091110e473f0aea19fa9b85d3d57c">DieselIsAvailable</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="349" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="349" bodyend="349"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a4af63fcb979f5757ba30c7f28ca14ed6" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::OutputController::ElectricIsAvailable</definition>
+        <argsstring>() const</argsstring>
+        <name>ElectricIsAvailable</name>
+        <qualifiedname>AVX3::OutputController::ElectricIsAvailable</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1ElectricOnlyOutputController_1ac1088166c865a51eb8ce9750e33b86c2">ElectricIsAvailable</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ExternalHybridOutputController_1ae9fa83952e7da62cd325dc86c6436152">ElectricIsAvailable</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1a39d235bbb26b00a57ca321e92ca9d7ce">ElectricIsAvailable</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="350" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="350" bodyend="350"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a9fc52ca97374a5271b80d1ccab98ac0a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::OutputController::GenerationIsAvailable</definition>
+        <argsstring>() const</argsstring>
+        <name>GenerationIsAvailable</name>
+        <qualifiedname>AVX3::OutputController::GenerationIsAvailable</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1ExternalHybridOutputController_1ad590c4855cdf19fcd28ab46a901054af">GenerationIsAvailable</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1a7e176c2f70c6bb06892a50240ded1b26">GenerationIsAvailable</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="351" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="351" bodyend="351"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a5f7bb0923ad32314607efef6609204f4" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::OutputController::BoostIsAvailable</definition>
+        <argsstring>() const</argsstring>
+        <name>BoostIsAvailable</name>
+        <qualifiedname>AVX3::OutputController::BoostIsAvailable</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1ExternalHybridOutputController_1a3709cd389f8a4bc0e87db4c8257b8a6b">BoostIsAvailable</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1a8465600442781bf47c88c2ac5c5122c6">BoostIsAvailable</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="352" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="352" bodyend="352"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1ac0b2fac79aedf26b90c2e19a30b2a1cc" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::OutputController::AllowGearShiftAtSpeed</definition>
+        <argsstring>() const</argsstring>
+        <name>AllowGearShiftAtSpeed</name>
+        <qualifiedname>AVX3::OutputController::AllowGearShiftAtSpeed</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1ae9187087a30b67a178750669d4a0b5f0">AllowGearShiftAtSpeed</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="354" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="354" bodyend="354"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1acef8b25dfffc923d5fdc63131d0ce296" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::OutputController::ThrottleIsUnderElectricControl</definition>
+        <argsstring>() const</argsstring>
+        <name>ThrottleIsUnderElectricControl</name>
+        <qualifiedname>AVX3::OutputController::ThrottleIsUnderElectricControl</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1ElectricOnlyOutputController_1a000ce6cf1dd55ddf2db1dd3c256d0005">ThrottleIsUnderElectricControl</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1a3ee989d39d3a38455d04284bfffce747">ThrottleIsUnderElectricControl</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="355" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="355" bodyend="355"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a03525dd6cd09e7c200a2dca472e2a5ab" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::OutputController::ForceEngineIdleOnEntryToBackupOrLocal</definition>
+        <argsstring>() const</argsstring>
+        <name>ForceEngineIdleOnEntryToBackupOrLocal</name>
+        <qualifiedname>AVX3::OutputController::ForceEngineIdleOnEntryToBackupOrLocal</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1a813819ce966b058beedf3397130b02a3">ForceEngineIdleOnEntryToBackupOrLocal</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="359" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="359" bodyend="359"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1afe3631e308bf43797ce8b10edf79d7da" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::OutputController::InternalCombustionAndElectricMachineRPMControlConflictIsPresent</definition>
+        <argsstring>() const</argsstring>
+        <name>InternalCombustionAndElectricMachineRPMControlConflictIsPresent</name>
+        <qualifiedname>AVX3::OutputController::InternalCombustionAndElectricMachineRPMControlConflictIsPresent</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1addc07b71127455bf616feb0631da5309">InternalCombustionAndElectricMachineRPMControlConflictIsPresent</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="360" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="360" bodyend="360"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a3e34de51609a78fc32977d1005c5558f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>HamJet::Types::HJTypes::PercentageShort</type>
+        <definition>virtual HamJet::Types::HJTypes::PercentageShort AVX3::OutputController::ElectricThrottleContribution</definition>
+        <argsstring>()</argsstring>
+        <name>ElectricThrottleContribution</name>
+        <qualifiedname>AVX3::OutputController::ElectricThrottleContribution</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1ElectricOnlyOutputController_1ad2afd08e6cdc808c48ff6beaebdc4b23">ElectricThrottleContribution</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ExternalHybridOutputController_1ada08e19c266cbb30c1f3e755daa12445">ElectricThrottleContribution</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1a00c0982960a7c82e17ccea65a03fc824">ElectricThrottleContribution</reimplementedby>
+        <briefdescription>
+<para>What percentage the electric machine is contributing to the throttle? </para>
+        </briefdescription>
+        <detaileddescription>
+<para>In torque or power mode it is based on the fraction of shaft power contributed by the electric machine </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="364" column="57" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="364" bodyend="367"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1ad3c0a348f59909e563d1ffa8d2dfa4dc" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::OutputController::ShouldForceIncDecIdle</definition>
+        <argsstring>() const</argsstring>
+        <name>ShouldForceIncDecIdle</name>
+        <qualifiedname>AVX3::OutputController::ShouldForceIncDecIdle</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1ElectricOnlyOutputController_1a4516c3d753c05b49ac1a965e698a26cb">ShouldForceIncDecIdle</reimplementedby>
+        <briefdescription>
+<para>If true, the throttle output will be forced to idle when operating from an Inc/Dec control (local or backup). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="371" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="371" bodyend="371"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a1458d796dc340db6be54e60b2af115d4" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void AVX3::OutputController::UpdateHybridPowerModeLimits</definition>
+        <argsstring>(HamJet::Types::HJTypes::RPM &amp;maxElectricRPM, HamJet::Types::HJTypes::RPM &amp;maxDieselRPM, HamJet::Types::HJTypes::RPM &amp;maxGenerationRPM, HamJet::Types::HJTypes::RPM &amp;maxBoostRPM, HamJet::Types::HJTypes::RPMUnipolarCoarse &amp;maximumGenerationPowerRPM) const</argsstring>
+        <name>UpdateHybridPowerModeLimits</name>
+        <qualifiedname>AVX3::OutputController::UpdateHybridPowerModeLimits</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1ElectricOnlyOutputController_1afd9049a924885d3898919ca5c9106174">UpdateHybridPowerModeLimits</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1a2d2a22d27a2044d7a6669ec20d091ee4">UpdateHybridPowerModeLimits</reimplementedby>
+        <param>
+          <type>HamJet::Types::HJTypes::RPM &amp;</type>
+          <declname>maxElectricRPM</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::RPM &amp;</type>
+          <declname>maxDieselRPM</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::RPM &amp;</type>
+          <declname>maxGenerationRPM</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::RPM &amp;</type>
+          <declname>maxBoostRPM</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::RPMUnipolarCoarse &amp;</type>
+          <declname>maximumGenerationPowerRPM</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="373" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="373" bodyend="377"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a01d046735a5faff466fd6d0e89c00824" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="structAVX3_1_1JetShaftRPM" kindref="compound">JetShaftRPM</ref></type>
+        <definition>virtual JetShaftRPM AVX3::OutputController::IdleRPM</definition>
+        <argsstring>(const LinearThrottle &amp;minimumThrottle) const</argsstring>
+        <name>IdleRPM</name>
+        <qualifiedname>AVX3::OutputController::IdleRPM</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1ElectricOnlyOutputController_1a679177b3c254f8ab43c9523218dd5b18">IdleRPM</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1a9049dac9b4608f6cab14e1ed15a11943">IdleRPM</reimplementedby>
+        <param>
+          <type>const <ref refid="structAVX3_1_1LinearThrottle" kindref="compound">LinearThrottle</ref> &amp;</type>
+          <declname>minimumThrottle</declname>
+        </param>
+        <briefdescription>
+<para>The minimumThrottle provided must take into account any Idle Adjust / Idle Jack / Gain etc. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>See <ulink url="http://hamctl/trac/ticket/10372">http://hamctl/trac/ticket/10372</ulink></para>
+<para>Returns the RPM (at the Jet Shaft) this powertrain is configured to deliver at the minimum throttle, based on the current Power Mode. It does not necessarily represent the RPM that will be achieved or even demanded: Ramps, limits, component faults or local control are not included in this calculation.</para>
+<para>This is used only to provide indication of the Idle RPM to the user, rather than having any control function. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="388" column="29" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="388" bodyend="391"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1ad053661f148cb9ee72a96ca65e75ed98" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::OutputController::PowerLimitIsActive</definition>
+        <argsstring>() const</argsstring>
+        <name>PowerLimitIsActive</name>
+        <qualifiedname>AVX3::OutputController::PowerLimitIsActive</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1ElectricOnlyOutputController_1af9b16638b3a4117280211c93088cc8f7">PowerLimitIsActive</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridOutputController_1a36cd58e772177fb77849ffadd6f0fbb3">PowerLimitIsActive</reimplementedby>
+        <briefdescription>
+<para>Indicates that the propulsion is currently power limited. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This means that the Propulsion-Line RPM may not be fully following up, and is presented as indication to the user instead of an Alarm. <ulink url="http://hamctl/trac/ticket/10557">http://hamctl/trac/ticket/10557</ulink></para>
+<para>By default, detecting Power Limits is not implemented, and this returns false. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="399" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="399" bodyend="399"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1aa155ee2ffc2500582f396519370aab15" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::OutputController::GearboxHasFailedToEngage</definition>
+        <argsstring>()</argsstring>
+        <name>GearboxHasFailedToEngage</name>
+        <qualifiedname>AVX3::OutputController::GearboxHasFailedToEngage</qualifiedname>
+        <briefdescription>
+<para>State of the &quot;Hybrid Transition Failed To Engage Gearbox&quot; <ref refid="structAVX3_1_1Error" kindref="compound">Error</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="405" column="21" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="405" bodyend="405"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1ad53f5c75a180fd38366abd002879b6be" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::OutputController::GearboxHasFailedToDisengage</definition>
+        <argsstring>()</argsstring>
+        <name>GearboxHasFailedToDisengage</name>
+        <qualifiedname>AVX3::OutputController::GearboxHasFailedToDisengage</qualifiedname>
+        <briefdescription>
+<para>State of the &quot;Hybrid Transition Failed To Disengage Gearbox&quot; <ref refid="structAVX3_1_1Error" kindref="compound">Error</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="409" column="21" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="409" bodyend="409"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1ab5559bae61280e472c3128db987c7f2e" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::OutputController::AuxiliaryClutchHasFailedToEngage</definition>
+        <argsstring>()</argsstring>
+        <name>AuxiliaryClutchHasFailedToEngage</name>
+        <qualifiedname>AVX3::OutputController::AuxiliaryClutchHasFailedToEngage</qualifiedname>
+        <briefdescription>
+<para>State of the &quot;Hybrid Transition Failed To Engage Auxiliary Clutch&quot; <ref refid="structAVX3_1_1Error" kindref="compound">Error</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="413" column="21" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="413" bodyend="413"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a5d1204f3895011154b1d291e30b318d0" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::OutputController::AuxiliaryClutchHasFailedToDisengage</definition>
+        <argsstring>()</argsstring>
+        <name>AuxiliaryClutchHasFailedToDisengage</name>
+        <qualifiedname>AVX3::OutputController::AuxiliaryClutchHasFailedToDisengage</qualifiedname>
+        <briefdescription>
+<para>State of the &quot;Hybrid Transition Failed To Disengage Auxiliary Clutch&quot; <ref refid="structAVX3_1_1Error" kindref="compound">Error</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="417" column="21" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="417" bodyend="417"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a693498c7bc7105bf75cf784b5ed96882" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::OutputController::HandleTransitionFailedToEngageGearbox</definition>
+        <argsstring>()</argsstring>
+        <name>HandleTransitionFailedToEngageGearbox</name>
+        <qualifiedname>AVX3::OutputController::HandleTransitionFailedToEngageGearbox</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(TransitionFailedToEngageGearbox, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="420" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a11f00955af9a9e2cb5b3c68286ac6058" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::OutputController::HandleTransitionFailedToDisengageGearbox</definition>
+        <argsstring>()</argsstring>
+        <name>HandleTransitionFailedToDisengageGearbox</name>
+        <qualifiedname>AVX3::OutputController::HandleTransitionFailedToDisengageGearbox</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(TransitionFailedToDisengageGearbox, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="423" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a265138931498ea789a60d0b449a964d2" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::OutputController::HandleTransitionFailedToEngageAuxiliaryClutch</definition>
+        <argsstring>()</argsstring>
+        <name>HandleTransitionFailedToEngageAuxiliaryClutch</name>
+        <qualifiedname>AVX3::OutputController::HandleTransitionFailedToEngageAuxiliaryClutch</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(TransitionFailedToEngageAuxiliaryClutch, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="426" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1aa91bcb6ab2c16d52484278b8224b565e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::OutputController::HandleTransitionFailedToDisengageAuxiliaryClutch</definition>
+        <argsstring>()</argsstring>
+        <name>HandleTransitionFailedToDisengageAuxiliaryClutch</name>
+        <qualifiedname>AVX3::OutputController::HandleTransitionFailedToDisengageAuxiliaryClutch</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(TransitionFailedToDisengageAuxiliaryClutch, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="429" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a5c26a605b4f19edc6a8782f1adc8c477" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::OutputController::HandleVesselPowerModeUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::RemoteController &amp;remoteController, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleVesselPowerModeUpdated</name>
+        <qualifiedname>AVX3::OutputController::HandleVesselPowerModeUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteController" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteController</ref> &amp;</type>
+          <declname>remoteController</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+<para>Handle Vessel Power Mode Updated - Used to latch onto the active Leader for Vessel Power Mode and Power Mode Sequence. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(VesselPowerModeUpdated, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="435" column="21" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="435" bodyend="446"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-static-func">
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a0f4c55f47c0000ea17c4784a4c772221" prot="protected" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>HamJet::Types::AVX3Types::VesselPowerMode</type>
+        <definition>static HamJet::Types::AVX3Types::VesselPowerMode AVX3::OutputController::VesselPowerMode</definition>
+        <argsstring>()</argsstring>
+        <name>VesselPowerMode</name>
+        <qualifiedname>AVX3::OutputController::VesselPowerMode</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="452" column="58" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="452" bodyend="459"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1abf2a72c538f82223ceb880998dad1b36" prot="protected" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>uint8_t</type>
+        <definition>static uint8_t AVX3::OutputController::VesselPowerModeSequence</definition>
+        <argsstring>()</argsstring>
+        <name>VesselPowerModeSequence</name>
+        <qualifiedname>AVX3::OutputController::VesselPowerModeSequence</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="461" column="24" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="461" bodyend="468"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1a7e6a6991272c57532387a75781c53aae" prot="protected" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::OutputController::InHybridAutomatic</definition>
+        <argsstring>()</argsstring>
+        <name>InHybridAutomatic</name>
+        <qualifiedname>AVX3::OutputController::InHybridAutomatic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="470" column="21" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="470" bodyend="477"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-func">
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1aebf8338c72452874e7f8ea4cc12ceb99" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::OutputController::ElectricMachineIsInLocalChanged</definition>
+        <argsstring>()</argsstring>
+        <name>ElectricMachineIsInLocalChanged</name>
+        <qualifiedname>AVX3::OutputController::ElectricMachineIsInLocalChanged</qualifiedname>
+        <briefdescription>
+<para>Should be called by each Output Controller when the Electric Machine In Local changes. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Trigger(ElectricMachineIsInLocalChanged, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="483" column="14"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classAVX3_1_1OutputController_1ab85e398d33d412010ea3c93351b0fcef" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::OutputController::UpdateAndCheckCountout</definition>
+        <argsstring>(uint32_t &amp;countout)</argsstring>
+        <name>UpdateAndCheckCountout</name>
+        <qualifiedname>AVX3::OutputController::UpdateAndCheckCountout</qualifiedname>
+        <param>
+          <type>uint32_t &amp;</type>
+          <declname>countout</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="495" column="21"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>AVX3::DieselOnlyOutputController</label>
+        <link refid="classAVX3_1_1DieselOnlyOutputController"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>AVX3::ElectricOnlyOutputController</label>
+        <link refid="classAVX3_1_1ElectricOnlyOutputController"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>AVX3::ExternalHybridOutputController</label>
+        <link refid="classAVX3_1_1ExternalHybridOutputController"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>AVX3::OutputController</label>
+        <link refid="classAVX3_1_1OutputController"/>
+      </node>
+      <node id="5">
+        <label>AVX3::ParallelHybridOutputController</label>
+        <link refid="classAVX3_1_1ParallelHybridOutputController"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>AVX3::OutputController</label>
+        <link refid="classAVX3_1_1OutputController"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>_pleadingRemoteController</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>HamJet::Models::System::ITickingSystemFunction</label>
+      </node>
+      <node id="4">
+        <label>HamJet::Models::SystemModels::AVX3::ISystemFunction</label>
+        <link refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1ISystemFunction"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>HamJet::Models::SystemModels::AVX3::RemoteController</label>
+        <link refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteController"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>SystemFunction</label>
+        <link refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1GenericSystemFunction"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" line="28" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputController.h" bodystart="29" bodyend="496"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1OutputController_1a50c44a8430dd113fea6983343035c1a9" prot="private" virt="non-virtual"><scope>AVX3::OutputController</scope><name>_failedToDisengageAuxiliarlyClutchCountout</name></member>
+      <member refid="classAVX3_1_1OutputController_1a3a7dbb6bf7bf415bdab0bddf09987a07" prot="private" virt="non-virtual"><scope>AVX3::OutputController</scope><name>_failedToDisengageGearboxCountout</name></member>
+      <member refid="classAVX3_1_1OutputController_1a1667e05cd49185b2bb39aeb0e53d2f5e" prot="private" virt="non-virtual"><scope>AVX3::OutputController</scope><name>_failedToEngageAuxiliarlyClutchCountout</name></member>
+      <member refid="classAVX3_1_1OutputController_1ad4c6b48cfd9ea5182b368a2720562a65" prot="private" virt="non-virtual"><scope>AVX3::OutputController</scope><name>_failedToEngageGearboxCountout</name></member>
+      <member refid="classAVX3_1_1OutputController_1ae420b4b2dd84180d876990be0ee6e388" prot="private" virt="non-virtual"><scope>AVX3::OutputController</scope><name>_GearShiftFailedReportCount</name></member>
+      <member refid="classAVX3_1_1OutputController_1a4e38fc8dadbb0d4baa8820f868892e66" prot="protected" virt="non-virtual"><scope>AVX3::OutputController</scope><name>_pleadingRemoteController</name></member>
+      <member refid="classAVX3_1_1OutputController_1ab4b253c622bac2e068131b8ee55b354e" prot="protected" virt="non-virtual"><scope>AVX3::OutputController</scope><name>_Trace</name></member>
+      <member refid="classAVX3_1_1OutputController_1ac0b2fac79aedf26b90c2e19a30b2a1cc" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>AllowGearShiftAtSpeed</name></member>
+      <member refid="classAVX3_1_1OutputController_1a5d1204f3895011154b1d291e30b318d0" prot="public" virt="non-virtual"><scope>AVX3::OutputController</scope><name>AuxiliaryClutchHasFailedToDisengage</name></member>
+      <member refid="classAVX3_1_1OutputController_1ab5559bae61280e472c3128db987c7f2e" prot="public" virt="non-virtual"><scope>AVX3::OutputController</scope><name>AuxiliaryClutchHasFailedToEngage</name></member>
+      <member refid="classAVX3_1_1OutputController_1a81c9b46c8f4db0f69ec6796927855193" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>AuxiliaryClutchOutput</name></member>
+      <member refid="classAVX3_1_1OutputController_1a5f7bb0923ad32314607efef6609204f4" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>BoostIsAvailable</name></member>
+      <member refid="classAVX3_1_1OutputController_1aa5f273e0ce924bdff8bee553a6ec345b" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>DieselIsAvailable</name></member>
+      <member refid="classAVX3_1_1OutputController_1a52d8a7593b8b2944695f03b6f76d3a87" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>ElectricEmulatedGearboxShiftInhibitCount</name></member>
+      <member refid="classAVX3_1_1OutputController_1a4af63fcb979f5757ba30c7f28ca14ed6" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>ElectricIsAvailable</name></member>
+      <member refid="classAVX3_1_1OutputController_1a958c3a80a5762b988148120e35ba8fe9" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>ElectricMachineIsInLocal</name></member>
+      <member refid="classAVX3_1_1OutputController_1aebf8338c72452874e7f8ea4cc12ceb99" prot="protected" virt="non-virtual"><scope>AVX3::OutputController</scope><name>ElectricMachineIsInLocalChanged</name></member>
+      <member refid="classAVX3_1_1OutputController_1a6b50ab20b177e38469ce354183d65878" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>ElectricMachineMode</name></member>
+      <member refid="classAVX3_1_1OutputController_1a4b4c07ee757c6dc24a237700c68cae55" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>ElectricMachinePower</name></member>
+      <member refid="classAVX3_1_1OutputController_1a797700add60af0ce33b2837a600e80aa" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>ElectricMachineRPM</name></member>
+      <member refid="classAVX3_1_1OutputController_1a71011e2e400b58b5641c6ffc314f862b" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>ElectricMachineTorque</name></member>
+      <member refid="classAVX3_1_1OutputController_1a3e34de51609a78fc32977d1005c5558f" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>ElectricThrottleContribution</name></member>
+      <member refid="classAVX3_1_1OutputController_1a94d796ed9670892a95ccdf010907467b" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>EngineThrottleOutput</name></member>
+      <member refid="classAVX3_1_1OutputController_1a7bf5d8e2883779c352c6495dff65eaf4" prot="public" virt="non-virtual"><scope>AVX3::OutputController</scope><name>ExpectedUpdatePeriod</name></member>
+      <member refid="classAVX3_1_1OutputController_1acad4ccc2ff335da12e86c67acfbbdea8" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>ExpectForwardJetShaftRotation</name></member>
+      <member refid="classAVX3_1_1OutputController_1aac893849211a86b0d60d71493d0efbd6" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>ExpectJetShaftRotation</name></member>
+      <member refid="classAVX3_1_1OutputController_1a03525dd6cd09e7c200a2dca472e2a5ab" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>ForceEngineIdleOnEntryToBackupOrLocal</name></member>
+      <member refid="classAVX3_1_1OutputController_1a94236ae06e574dcf6664978d5fc10cd6" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>GearboxEngageInterlock</name></member>
+      <member refid="classAVX3_1_1OutputController_1ad53f5c75a180fd38366abd002879b6be" prot="public" virt="non-virtual"><scope>AVX3::OutputController</scope><name>GearboxHasFailedToDisengage</name></member>
+      <member refid="classAVX3_1_1OutputController_1aa155ee2ffc2500582f396519370aab15" prot="public" virt="non-virtual"><scope>AVX3::OutputController</scope><name>GearboxHasFailedToEngage</name></member>
+      <member refid="classAVX3_1_1OutputController_1a61117b38ad1f3748e20c474d6453595e" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>GearboxShiftInhibit</name></member>
+      <member refid="classAVX3_1_1OutputController_1a9fc52ca97374a5271b80d1ccab98ac0a" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>GenerationIsAvailable</name></member>
+      <member refid="classAVX3_1_1OutputController_1ae6b0a1817c6e43d2453684b6afe9d8d8" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>HandleElectricMachineFeedbackUpdated</name></member>
+      <member refid="classAVX3_1_1OutputController_1a4cef32e065f52430086938119c8ab2dc" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>HandleMeasurementsUpdated</name></member>
+      <member refid="classAVX3_1_1OutputController_1a6682658eab278c37b4bc6b00e9771da9" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>HandlePowerModeSTMStateChanged</name></member>
+      <member refid="classAVX3_1_1OutputController_1ab879e08332919fd5394ea30ce66faad0" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>HandlePropulsionLineModeUpdated</name></member>
+      <member refid="classAVX3_1_1OutputController_1aeaca513f749e27648ae7026d71f4bef9" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>HandleStoppedActive</name></member>
+      <member refid="classAVX3_1_1OutputController_1a888fded55c846167aaeeeb89b4458763" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>HandleSystemModelUpdated</name></member>
+      <member refid="classAVX3_1_1OutputController_1aa91bcb6ab2c16d52484278b8224b565e" prot="public" virt="non-virtual"><scope>AVX3::OutputController</scope><name>HandleTransitionFailedToDisengageAuxiliaryClutch</name></member>
+      <member refid="classAVX3_1_1OutputController_1a11f00955af9a9e2cb5b3c68286ac6058" prot="public" virt="non-virtual"><scope>AVX3::OutputController</scope><name>HandleTransitionFailedToDisengageGearbox</name></member>
+      <member refid="classAVX3_1_1OutputController_1a265138931498ea789a60d0b449a964d2" prot="public" virt="non-virtual"><scope>AVX3::OutputController</scope><name>HandleTransitionFailedToEngageAuxiliaryClutch</name></member>
+      <member refid="classAVX3_1_1OutputController_1a693498c7bc7105bf75cf784b5ed96882" prot="public" virt="non-virtual"><scope>AVX3::OutputController</scope><name>HandleTransitionFailedToEngageGearbox</name></member>
+      <member refid="classAVX3_1_1OutputController_1a5c26a605b4f19edc6a8782f1adc8c477" prot="public" virt="non-virtual"><scope>AVX3::OutputController</scope><name>HandleVesselPowerModeUpdated</name></member>
+      <member refid="classAVX3_1_1OutputController_1a2b8daf51b963ab4e3856c3a371513fbf" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>HasShaftEngagementControl</name></member>
+      <member refid="classAVX3_1_1OutputController_1a01d046735a5faff466fd6d0e89c00824" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>IdleRPM</name></member>
+      <member refid="classAVX3_1_1OutputController_1a7e6a6991272c57532387a75781c53aae" prot="protected" virt="non-virtual"><scope>AVX3::OutputController</scope><name>InHybridAutomatic</name></member>
+      <member refid="classAVX3_1_1OutputController_1afe3631e308bf43797ce8b10edf79d7da" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>InternalCombustionAndElectricMachineRPMControlConflictIsPresent</name></member>
+      <member refid="classAVX3_1_1OutputController_1a1c93193d0e89922d643c2c82865090f9" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>IsForcingNeutral</name></member>
+      <member refid="classAVX3_1_1OutputController_1a31954e942ae2a3eb449d0ab0aee87144" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>IsInElectric</name></member>
+      <member refid="classAVX3_1_1OutputController_1aa3e171a11e04e7989a597dee9562c86e" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>IsRequestingThrottleShutdown</name></member>
+      <member refid="classAVX3_1_1OutputController_1ae754c9fd2c226652f2a9ca1d67933d8f" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>JetShaftSpeedOutput</name></member>
+      <member refid="classAVX3_1_1OutputController_1a441e247db1f7bf609a5fa493c5fa8a2b" prot="public" virt="non-virtual"><scope>AVX3::OutputController</scope><name>OutputController</name></member>
+      <member refid="classAVX3_1_1OutputController_1a696bd0d654954a4e3c1c79091b2bf333" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>PhysicalGearboxOutput</name></member>
+      <member refid="classAVX3_1_1OutputController_1ad053661f148cb9ee72a96ca65e75ed98" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>PowerLimitIsActive</name></member>
+      <member refid="classAVX3_1_1OutputController_1a5aef760a03f92bd4a902e92444d8fb3b" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>PowerMode</name></member>
+      <member refid="classAVX3_1_1OutputController_1a40e5fbc184564c813c475601e8a435af" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>PowerModeIsLocked</name></member>
+      <member refid="classAVX3_1_1OutputController_1ab7003c18cb19d6c92efeb2e2fea32739" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>PowerModeSequence</name></member>
+      <member refid="classAVX3_1_1OutputController_1a14fc0df8246b7884fcbcb3e62830b0dd" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>PropulsionRPMFeedback</name></member>
+      <member refid="classAVX3_1_1OutputController_1a94262f65647ab9c9fc56c736cb760421" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>ShaftEngagementControlStatus</name></member>
+      <member refid="classAVX3_1_1OutputController_1a86aca8630bed61e245f5e5495a0b2881" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>ShaftEngagementFeedback</name></member>
+      <member refid="classAVX3_1_1OutputController_1ae3649ba8b0968c36bda5c4d7db98e01b" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>ShaftRPMToThrottleOutput</name></member>
+      <member refid="classAVX3_1_1OutputController_1ab215ce54ed680d25828690e7d75e66b9" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>ShiftWouldBeInhibited</name></member>
+      <member refid="classAVX3_1_1OutputController_1ad3c0a348f59909e563d1ffa8d2dfa4dc" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>ShouldForceIncDecIdle</name></member>
+      <member refid="classAVX3_1_1OutputController_1ad8211844f842453e59e9867b8cf30f70" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>Start</name></member>
+      <member refid="classAVX3_1_1OutputController_1ad01493e3956eca83187fe588ff419d03" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>ThrottleControllerDetails</name></member>
+      <member refid="classAVX3_1_1OutputController_1af09d247ab1547b0ffec3a73715f9ea6e" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>ThrottleFeedback</name></member>
+      <member refid="classAVX3_1_1OutputController_1acef8b25dfffc923d5fdc63131d0ce296" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>ThrottleIsUnderElectricControl</name></member>
+      <member refid="classAVX3_1_1OutputController_1a00f1df351e174340037559e05942260e" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>ThrottleOutput</name></member>
+      <member refid="classAVX3_1_1OutputController_1a5a56aaa877933852ac65e48d1ac87cd6" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>ThrottleOutputToShaftRPM</name></member>
+      <member refid="classAVX3_1_1OutputController_1a40b08d150be27b00006b00508b7dc0a7" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>UpcomingEvent</name></member>
+      <member refid="classAVX3_1_1OutputController_1a43f30ae622800d226f05956b44e36718" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>Update</name></member>
+      <member refid="classAVX3_1_1OutputController_1ab85e398d33d412010ea3c93351b0fcef" prot="private" virt="non-virtual"><scope>AVX3::OutputController</scope><name>UpdateAndCheckCountout</name></member>
+      <member refid="classAVX3_1_1OutputController_1a1458d796dc340db6be54e60b2af115d4" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>UpdateHybridPowerModeLimits</name></member>
+      <member refid="classAVX3_1_1OutputController_1a13719bc280747784cfaf7ed76494eea5" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>UsesEngineThrottle</name></member>
+      <member refid="classAVX3_1_1OutputController_1a0f4c55f47c0000ea17c4784a4c772221" prot="protected" virt="non-virtual"><scope>AVX3::OutputController</scope><name>VesselPowerMode</name></member>
+      <member refid="classAVX3_1_1OutputController_1abf2a72c538f82223ceb880998dad1b36" prot="protected" virt="non-virtual"><scope>AVX3::OutputController</scope><name>VesselPowerModeSequence</name></member>
+      <member refid="classAVX3_1_1OutputController_1a96a6afe96130fbb15251a3bc8d685343" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>ZeroThrustElectricStopIsActive</name></member>
+      <member refid="classAVX3_1_1OutputController_1a4c42e85167ee982c3a67082b025b2961" prot="public" virt="virtual"><scope>AVX3::OutputController</scope><name>~OutputController</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,1605 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1JetAxisSupervisorSTM" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::JetAxisSupervisorSTM</compoundname>
+    <basecompoundref refid="classAVX3_1_1BaseJetAxisSupervisorSTM" prot="public" virt="non-virtual">AVX3::BaseJetAxisSupervisorSTM</basecompoundref>
+    <includes refid="JetAxisSupervisorSTM_8h" local="no">JetAxisSupervisorSTM.h</includes>
+    <innerclass refid="structAVX3_1_1JetAxisSupervisorSTM_1_1HALInterface" prot="public">AVX3::JetAxisSupervisorSTM::HALInterface</innerclass>
+    <innerclass refid="structAVX3_1_1JetAxisSupervisorSTM_1_1SensorInterface" prot="public">AVX3::JetAxisSupervisorSTM::SensorInterface</innerclass>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classAVX3_1_1JetAxisSupervisorSTM_1a4fd865f336447545c850d2d857ca3128" prot="public" static="no">
+        <type>HamJet::Data::Utilities::OneWayLookup&lt; HamJet::Types::HJTypes::Ratio, HamJet::Types::HJTypes::Position, 15 &gt;</type>
+        <definition>using AVX3::JetAxisSupervisorSTM::SensorLinearityLookup =  HamJet::Data::Utilities::OneWayLookup&lt;
+            HamJet::Types::HJTypes::Ratio,
+            HamJet::Types::HJTypes::Position,
+            15&gt;</definition>
+        <argsstring></argsstring>
+        <name>SensorLinearityLookup</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::SensorLinearityLookup</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="75" column="9" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="75" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classAVX3_1_1JetAxisSupervisorSTM_1ac3c79c7c10729f5d67c91899e51d065b" prot="public" static="no">
+        <type><ref refid="namespaceHamJet_1_1RTE_1_1Collections_1a2ec4642782833524320d5a815e5dfaba" kindref="member">HamJet::RTE::Collections::Flags16</ref>&lt; HamJet::Types::AVX3Types::AxisSupervisorFailedFlagID &gt;</type>
+        <definition>using AVX3::JetAxisSupervisorSTM::FailedFaultFlags =  HamJet::RTE::Collections::Flags16&lt;HamJet::Types::AVX3Types::AxisSupervisorFailedFlagID&gt;</definition>
+        <argsstring></argsstring>
+        <name>FailedFaultFlags</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::FailedFaultFlags</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="202" column="9" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="202" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classAVX3_1_1JetAxisSupervisorSTM_1addd1bf46190725e2750f4c9efa4b8a09" prot="public" static="no">
+        <type><ref refid="namespaceHamJet_1_1RTE_1_1Collections_1a2ec4642782833524320d5a815e5dfaba" kindref="member">HamJet::RTE::Collections::Flags16</ref>&lt; HamJet::Types::AVX3Types::AxisSupervisorDegradedFlagID &gt;</type>
+        <definition>using AVX3::JetAxisSupervisorSTM::DegradedFaultFlags =  HamJet::RTE::Collections::Flags16&lt;HamJet::Types::AVX3Types::AxisSupervisorDegradedFlagID&gt;</definition>
+        <argsstring></argsstring>
+        <name>DegradedFaultFlags</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::DegradedFaultFlags</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="203" column="9" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="203" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1a686097059e76ce0c3d7567540d643555" prot="public" static="no" mutable="no">
+        <type><ref refid="classAVX3_1_1JetAxisController" kindref="compound">JetAxisController</ref></type>
+        <definition>JetAxisController AVX3::JetAxisSupervisorSTM::Controller</definition>
+        <argsstring></argsstring>
+        <name>Controller</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::Controller</qualifiedname>
+        <briefdescription>
+<para>The actual hydraulic controller. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Public for access by Settings and Diagnostics. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="103" column="27" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="103" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1a3a3bf0383624d533061b26edb1e46cca" prot="public" static="no" mutable="no">
+        <type>HamJet::Types::HJTypes::PercentageUnipolar</type>
+        <definition>HamJet::Types::HJTypes::PercentageUnipolar AVX3::JetAxisSupervisorSTM::AxisOutput</definition>
+        <argsstring></argsstring>
+        <name>AxisOutput</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::AxisOutput</qualifiedname>
+        <briefdescription>
+<para>Output. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="152" column="52" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="152" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1aa15c44336a0e8fffa46d22e4a681c81b" prot="public" static="no" mutable="no">
+        <type>HamJet::Types::HJTypes::Ratio</type>
+        <definition>HamJet::Types::HJTypes::Ratio AVX3::JetAxisSupervisorSTM::SensorValue</definition>
+        <argsstring></argsstring>
+        <name>SensorValue</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::SensorValue</qualifiedname>
+        <briefdescription>
+<para>Field value of the position sensor (ratiometric) The sensor range is greater than the axis range (hydraulic cylinder length) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="156" column="39" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="156" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1a18a764f2f297cae7101000e4439ffdda" prot="public" static="no" mutable="no">
+        <type>HamJet::Types::HJTypes::Signal</type>
+        <definition>HamJet::Types::HJTypes::Signal AVX3::JetAxisSupervisorSTM::AxisFeedback</definition>
+        <argsstring></argsstring>
+        <name>AxisFeedback</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::AxisFeedback</qualifiedname>
+        <briefdescription>
+<para>SensorValue converted to axis position. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="159" column="40" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="159" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1a38cd07aa5cb2c8017927a121246af762" prot="public" static="no" mutable="no">
+        <type>HamJet::Types::HJTypes::Ratio</type>
+        <definition>HamJet::Types::HJTypes::Ratio AVX3::JetAxisSupervisorSTM::Low</definition>
+        <argsstring></argsstring>
+        <name>Low</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::Low</qualifiedname>
+        <briefdescription>
+<para>The low limit for the position sensor as a field value (SensorValue) Defines hard to port or bucket fully down. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="174" column="39" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="174" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1a23a9473480bffdf8be47b23a26f848ab" prot="public" static="no" mutable="no">
+        <type>HamJet::Types::HJTypes::Ratio</type>
+        <definition>HamJet::Types::HJTypes::Ratio AVX3::JetAxisSupervisorSTM::High</definition>
+        <argsstring></argsstring>
+        <name>High</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::High</qualifiedname>
+        <briefdescription>
+<para>The high limit for the position sensor as a field value (SensorValue) Defines hard to starboard or bucket fully up. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="177" column="39" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="177" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1a549f7fd8e6e44bd481ed8b3836d711be" prot="public" static="no" mutable="no">
+        <type>HamJet::Types::HJTypes::PercentageLowShort</type>
+        <definition>HamJet::Types::HJTypes::PercentageLowShort AVX3::JetAxisSupervisorSTM::ErrorThreshold</definition>
+        <argsstring></argsstring>
+        <name>ErrorThreshold</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::ErrorThreshold</qualifiedname>
+        <briefdescription>
+<para>The margin of PV error within which the hydraulic controller is considered to have achieved position. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Expressed as a percentage of the <ref refid="classAVX3_1_1Axis" kindref="compound">Axis</ref> span. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="181" column="52" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="181" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1a2d9a46b1dc63fe7b1b6fce1e610ab021" prot="public" static="no" mutable="no">
+        <type>HamJet::Types::HJTypes::TimeIntervalShort</type>
+        <definition>HamJet::Types::HJTypes::TimeIntervalShort AVX3::JetAxisSupervisorSTM::GiveUpOnUnachievedPositionTime</definition>
+        <argsstring></argsstring>
+        <name>GiveUpOnUnachievedPositionTime</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::GiveUpOnUnachievedPositionTime</qualifiedname>
+        <briefdescription>
+<para>Time Interval to give up controlling if the set point hasn&apos;t been reached. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="185" column="51" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="185" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1a80b83b613da2b4436e0b492ba939c2d3" prot="public" static="no" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t AVX3::JetAxisSupervisorSTM::StuckTimeout</definition>
+        <argsstring></argsstring>
+        <name>StuckTimeout</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::StuckTimeout</qualifiedname>
+        <briefdescription>
+<para>Time in ms that the PV must move within. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Longer than this and it is &apos;stuck&apos; </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="189" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="189" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1a0ad7349b851da536de02c3cf7dbf1bd5" prot="private" static="yes" mutable="no">
+        <type>const bool</type>
+        <definition>const bool AVX3::JetAxisSupervisorSTM::_Trace</definition>
+        <argsstring></argsstring>
+        <name>_Trace</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::_Trace</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+<para>True to turn debug/trace messages on. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="272" column="27" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="272" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1ae51e56dceb566b1e179e3cb61718d5a8" prot="private" static="yes" mutable="no">
+        <type>const uint_fast16_t</type>
+        <definition>const uint_fast16_t AVX3::JetAxisSupervisorSTM::_RecoveryTime</definition>
+        <argsstring></argsstring>
+        <name>_RecoveryTime</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::_RecoveryTime</qualifiedname>
+        <initializer>= 2000</initializer>
+        <briefdescription>
+<para>Time to try and fix a disturbance before firing off the disturbed fault. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>PENDING: (CHL) Jet can move a long way in the wrong direction in this time </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="279" column="36" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="279" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1aaaabb596e687492cff313bccdffa1236" prot="private" static="yes" mutable="no">
+        <type>const uint_fast16_t</type>
+        <definition>const uint_fast16_t AVX3::JetAxisSupervisorSTM::_SettlementTime</definition>
+        <argsstring></argsstring>
+        <name>_SettlementTime</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::_SettlementTime</qualifiedname>
+        <initializer>= 1000</initializer>
+        <briefdescription>
+<para>Time to keep driving in the settling stage where the control is close enough. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="282" column="36" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="282" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1a466e2dc06742e0294ce90e7d61066abb" prot="private" static="yes" mutable="no">
+        <type>const uint_fast32_t</type>
+        <definition>const uint_fast32_t AVX3::JetAxisSupervisorSTM::_SPGrace</definition>
+        <argsstring></argsstring>
+        <name>_SPGrace</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::_SPGrace</qualifiedname>
+        <initializer>= 1000 * 5</initializer>
+        <briefdescription>
+<para>Maximum time between demand updates. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Past this we assume the sensor has failed and stop. PENDING: Not strictly needed as if the SP stops then the <ref refid="classAVX3_1_1Interpolator" kindref="compound">Interpolator</ref> will maintain the old value. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="288" column="36" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="288" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1a516103bba7c3eb62f19dd903f86b0110" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::JetAxisSupervisorSTM::_ChangedThreshold</definition>
+        <argsstring></argsstring>
+        <name>_ChangedThreshold</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::_ChangedThreshold</qualifiedname>
+        <initializer>= HamJet::Types::HJTypes::PercentageUnipolar::FromConstant( 1 )</initializer>
+        <briefdescription>
+<para>Amount the SP has to change to count as &apos;changed&apos;. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="291" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="291" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1af8d5ea24a9f628d6fd1fa9c48086a444" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::JetAxisSupervisorSTM::_MovedThreshold</definition>
+        <argsstring></argsstring>
+        <name>_MovedThreshold</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::_MovedThreshold</qualifiedname>
+        <initializer>= HamJet::Types::HJTypes::Position::FromConstant( 0.01 )</initializer>
+        <briefdescription>
+<para>Amount the PV has to change to count as &apos;moved&apos;. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="294" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="294" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1a1611e0b57e2f80c9718cfedee86b2085" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint_fast8_t</type>
+        <definition>uint_fast8_t AVX3::JetAxisSupervisorSTM::_EndstopMargin</definition>
+        <argsstring></argsstring>
+        <name>_EndstopMargin</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::_EndstopMargin</qualifiedname>
+        <initializer>= 5</initializer>
+        <briefdescription>
+<para>Margin in % of span that the PV can be past the end-stop limits before counting as an error. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="297" column="39" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="297" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1a45a14d4864cd709e0d286f95053e4fe3" prot="private" static="no" mutable="no">
+        <type><ref refid="classAVX3_1_1JetAxisSupervisorSTM_1ac3c79c7c10729f5d67c91899e51d065b" kindref="member">FailedFaultFlags</ref></type>
+        <definition>FailedFaultFlags AVX3::JetAxisSupervisorSTM::_failedFaults</definition>
+        <argsstring></argsstring>
+        <name>_failedFaults</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::_failedFaults</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="301" column="26" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="301" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1af00cd35a9fd397be8ca15a636dbfafb9" prot="private" static="no" mutable="no">
+        <type><ref refid="classAVX3_1_1JetAxisSupervisorSTM_1addd1bf46190725e2750f4c9efa4b8a09" kindref="member">DegradedFaultFlags</ref></type>
+        <definition>DegradedFaultFlags AVX3::JetAxisSupervisorSTM::_degradedFaults</definition>
+        <argsstring></argsstring>
+        <name>_degradedFaults</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::_degradedFaults</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="302" column="28" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="302" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1ac5007bbed528ecbb1a1baccbc0dd4600" prot="private" static="no" mutable="no">
+        <type><ref refid="classAVX3_1_1JetAxisSupervisorSTM_1ac3c79c7c10729f5d67c91899e51d065b" kindref="member">FailedFaultFlags</ref></type>
+        <definition>FailedFaultFlags AVX3::JetAxisSupervisorSTM::_disabledFailedFaults</definition>
+        <argsstring></argsstring>
+        <name>_disabledFailedFaults</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::_disabledFailedFaults</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="304" column="26" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="304" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1a11c5c165e70aa0e7322d2e62d0e3dcc1" prot="private" static="no" mutable="no">
+        <type><ref refid="classAVX3_1_1JetAxisSupervisorSTM_1addd1bf46190725e2750f4c9efa4b8a09" kindref="member">DegradedFaultFlags</ref></type>
+        <definition>DegradedFaultFlags AVX3::JetAxisSupervisorSTM::_disabledDegradedFaults</definition>
+        <argsstring></argsstring>
+        <name>_disabledDegradedFaults</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::_disabledDegradedFaults</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="305" column="28" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="305" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1a416b365795a9d967c3a2a215383b00e3" prot="private" static="no" mutable="no">
+        <type>HamJet::Types::HJTypes::Position</type>
+        <definition>HamJet::Types::HJTypes::Position AVX3::JetAxisSupervisorSTM::_atThreshold</definition>
+        <argsstring></argsstring>
+        <name>_atThreshold</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::_atThreshold</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="346" column="42" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="346" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1aa989ba071d46d42c1af0e7bbcffd4a3e" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::JetAxisSupervisorSTM::_isStuck</definition>
+        <argsstring></argsstring>
+        <name>_isStuck</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::_isStuck</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="349" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="349" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1acbb24018f657d25ebfeeec64313e7062" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::JetAxisSupervisorSTM::_spGood</definition>
+        <argsstring></argsstring>
+        <name>_spGood</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::_spGood</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="351" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="351" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1a49c94bba3342434a33d6aeb287c08f5b" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::JetAxisSupervisorSTM::_pvGood</definition>
+        <argsstring></argsstring>
+        <name>_pvGood</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::_pvGood</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="352" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="352" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1a2fc50f9fb2511114db85d3c51198744f" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::JetAxisSupervisorSTM::_hasHydraulicPower</definition>
+        <argsstring></argsstring>
+        <name>_hasHydraulicPower</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::_hasHydraulicPower</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="353" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="353" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1a9d5c3c65299d80d9489b8a0b0238e49f" prot="private" static="no" mutable="no">
+        <type>HamJet::Types::HJTypes::PercentageUnipolar</type>
+        <definition>HamJet::Types::HJTypes::PercentageUnipolar AVX3::JetAxisSupervisorSTM::_lastOutput</definition>
+        <argsstring></argsstring>
+        <name>_lastOutput</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::_lastOutput</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="355" column="52" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="355" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1a9798eef1599ee27edcde58f1a7d78915" prot="private" static="no" mutable="no">
+        <type>HamJet::Types::HJTypes::Position</type>
+        <definition>HamJet::Types::HJTypes::Position AVX3::JetAxisSupervisorSTM::_axisPV</definition>
+        <argsstring></argsstring>
+        <name>_axisPV</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::_axisPV</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="356" column="42" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="356" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1a61f1d32ee54492398c123041d5e627a2" prot="private" static="no" mutable="no">
+        <type>HamJet::Types::HJTypes::Position</type>
+        <definition>HamJet::Types::HJTypes::Position AVX3::JetAxisSupervisorSTM::_lastAxisPV</definition>
+        <argsstring></argsstring>
+        <name>_lastAxisPV</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::_lastAxisPV</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="357" column="42" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="357" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1a1e370dc5a28aabd111326e179be824f6" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Utilities_1_1ChangeDetector" kindref="compound">HamJet::RTE::Utilities::ChangeDetector</ref>&lt; bool &gt;</type>
+        <definition>HamJet::RTE::Utilities::ChangeDetector&lt;bool&gt; AVX3::JetAxisSupervisorSTM::_lastIsRamping</definition>
+        <argsstring></argsstring>
+        <name>_lastIsRamping</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::_lastIsRamping</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="358" column="48" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="358" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1a7a16f8a0c7814fbf68de35211df63ace" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::JetAxisSupervisorSTM::_configurationIsOk</definition>
+        <argsstring></argsstring>
+        <name>_configurationIsOk</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::_configurationIsOk</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="360" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="360" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1a60d312bc8f728722ca112ab352a0d1b7" prot="private" static="no" mutable="no">
+        <type><ref refid="classAVX3_1_1Interpolator" kindref="compound">Interpolator</ref></type>
+        <definition>Interpolator AVX3::JetAxisSupervisorSTM::_input</definition>
+        <argsstring></argsstring>
+        <name>_input</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::_input</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="363" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="363" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1a08d7785442318b8c320000045af02ef2" prot="private" static="no" mutable="no">
+        <type><ref refid="classAVX3_1_1RatiometricSensor" kindref="compound">RatiometricSensor</ref></type>
+        <definition>RatiometricSensor AVX3::JetAxisSupervisorSTM::_positionSensor</definition>
+        <argsstring></argsstring>
+        <name>_positionSensor</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::_positionSensor</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="365" column="27" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="365" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1aa0b3e195ee9f255574538ba66ee54262" prot="private" static="no" mutable="no">
+        <type><ref refid="classAVX3_1_1JetAxisSupervisorSTM_1a4fd865f336447545c850d2d857ca3128" kindref="member">SensorLinearityLookup</ref></type>
+        <definition>SensorLinearityLookup AVX3::JetAxisSupervisorSTM::_sensorLookup</definition>
+        <argsstring></argsstring>
+        <name>_sensorLookup</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::_sensorLookup</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="366" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="366" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1a1c92341d22718f414c0b33d3d24f268d" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Patterns_1_1Functor" kindref="compound">HamJet::RTE::Patterns::Functor</ref>&lt; <ref refid="classAVX3_1_1JetAxisSupervisorSTM" kindref="compound">JetAxisSupervisorSTM</ref>, void &gt;</type>
+        <definition>HamJet::RTE::Patterns::Functor&lt;JetAxisSupervisorSTM, void&gt; AVX3::JetAxisSupervisorSTM::_timerFunctor</definition>
+        <argsstring></argsstring>
+        <name>_timerFunctor</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::_timerFunctor</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="369" column="40" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="369" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1af2385ecff7c87ebb5f0136b0c54f3f42" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Timing_1_1Timer" kindref="compound">HamJet::RTE::Timing::Timer</ref></type>
+        <definition>HamJet::RTE::Timing::Timer AVX3::JetAxisSupervisorSTM::_timer</definition>
+        <argsstring></argsstring>
+        <name>_timer</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::_timer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="370" column="36" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="370" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1a3cc13ffa7e9350d0f111caaab38ac578" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Patterns_1_1Functor" kindref="compound">HamJet::RTE::Patterns::Functor</ref>&lt; <ref refid="classAVX3_1_1JetAxisSupervisorSTM" kindref="compound">JetAxisSupervisorSTM</ref>, void &gt;</type>
+        <definition>HamJet::RTE::Patterns::Functor&lt;JetAxisSupervisorSTM, void&gt; AVX3::JetAxisSupervisorSTM::_giveUpFunctor</definition>
+        <argsstring></argsstring>
+        <name>_giveUpFunctor</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::_giveUpFunctor</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="372" column="40" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="372" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1a4dd8f0231351fc4feba272bb0a41f6c0" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Timing_1_1Timer" kindref="compound">HamJet::RTE::Timing::Timer</ref></type>
+        <definition>HamJet::RTE::Timing::Timer AVX3::JetAxisSupervisorSTM::_giveUpTimer</definition>
+        <argsstring></argsstring>
+        <name>_giveUpTimer</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::_giveUpTimer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="373" column="36" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="373" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1a8f57eb5e2661ff9aaeb9e2443d6d9060" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Patterns_1_1Functor" kindref="compound">HamJet::RTE::Patterns::Functor</ref>&lt; <ref refid="classAVX3_1_1JetAxisSupervisorSTM" kindref="compound">JetAxisSupervisorSTM</ref>, void &gt;</type>
+        <definition>HamJet::RTE::Patterns::Functor&lt;JetAxisSupervisorSTM, void&gt; AVX3::JetAxisSupervisorSTM::_spFunctor</definition>
+        <argsstring></argsstring>
+        <name>_spFunctor</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::_spFunctor</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="375" column="40" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="375" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1JetAxisSupervisorSTM_1a6391e5f945c92f75799743f064686d37" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Timing_1_1Timer" kindref="compound">HamJet::RTE::Timing::Timer</ref></type>
+        <definition>HamJet::RTE::Timing::Timer AVX3::JetAxisSupervisorSTM::_spTimer</definition>
+        <argsstring></argsstring>
+        <name>_spTimer</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::_spTimer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="376" column="36" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="376" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classAVX3_1_1JetAxisSupervisorSTM_1a086484e72718e4f4ead926801ffc4b7b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class ::TestJetAxisSupervisor</definition>
+        <argsstring></argsstring>
+        <name>::TestJetAxisSupervisor</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::TestJetAxisSupervisor</qualifiedname>
+        <param>
+          <type>::TestJetAxisSupervisor</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="380" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="380" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1a87fc7df763c315221e158d5d0501aefa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::JetAxisSupervisorSTM::JetAxisSupervisorSTM</definition>
+        <argsstring>(const HALInterface &amp;hal, uint_fast8_t stepInterval)</argsstring>
+        <name>JetAxisSupervisorSTM</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::JetAxisSupervisorSTM</qualifiedname>
+        <param>
+          <type>const <ref refid="structAVX3_1_1JetAxisSupervisorSTM_1_1HALInterface" kindref="compound">HALInterface</ref> &amp;</type>
+          <declname>hal</declname>
+        </param>
+        <param>
+          <type>uint_fast8_t</type>
+          <declname>stepInterval</declname>
+        </param>
+        <briefdescription>
+<para>Create a new controller and set all of the parameters to decent defaults. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The controller must be initialised by calling <ref refid="namespaceAVX3_1a1e48b683fd29f5a6725aefd9d2d61335a95b19f7739b0b7ea7d6b07586be54f36" kindref="member">Init()</ref>. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="72" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1a71a16f693f041b34e742008c68956b68" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::JetAxisSupervisorSTM::Init</definition>
+        <argsstring>(const SensorInterface &amp;sense)</argsstring>
+        <name>Init</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::Init</qualifiedname>
+        <param>
+          <type>const <ref refid="structAVX3_1_1JetAxisSupervisorSTM_1_1SensorInterface" kindref="compound">SensorInterface</ref> &amp;</type>
+          <declname>sense</declname>
+        </param>
+        <briefdescription>
+<para>Called to initialise the controller. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Starts up the state machine. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="83" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1a5da17531479659c4f3e54105f24187d5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::JetAxisSupervisorSTM::SetSensorLookup</definition>
+        <argsstring>(const SensorLinearityLookup &amp;sensorLookup)</argsstring>
+        <name>SetSensorLookup</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::SetSensorLookup</qualifiedname>
+        <param>
+          <type>const <ref refid="classAVX3_1_1JetAxisSupervisorSTM_1a4fd865f336447545c850d2d857ca3128" kindref="member">SensorLinearityLookup</ref> &amp;</type>
+          <declname>sensorLookup</declname>
+        </param>
+        <briefdescription>
+<para>Copy the given <ref refid="classAVX3_1_1Sensor" kindref="compound">Sensor</ref> Lookup for use by this <ref refid="classAVX3_1_1Axis" kindref="compound">Axis</ref> Supervisor to linearise the feedback. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>NOTE: If the supplied Lookup is not valid; a default will be installed instead (to enable valid output during Binding / Set-up). <ref refid="classAVX3_1_1Sensor" kindref="compound">Sensor</ref> Lookup must be valid at all times so that JCUs ALWAYS send valid Feedback so they can be distinguished between Steering / Reverse / Both. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="90" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1a8f5293f5b17aec4fa9a5b6da8ed68ca1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::JetAxisSupervisorSTM::SetSensorPower12V</definition>
+        <argsstring>(bool select12V)</argsstring>
+        <name>SetSensorPower12V</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::SetSensorPower12V</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>select12V</declname>
+        </param>
+        <briefdescription>
+<para>Set sensor power 12V select. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="94" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1a6890265801c833ceea295360d0607aa0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::JetAxisSupervisorSTM::SetOperational</definition>
+        <argsstring>(bool operational)</argsstring>
+        <name>SetOperational</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::SetOperational</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>operational</declname>
+        </param>
+        <briefdescription>
+<para>Start/Stop the supervisor. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Named for the operating mode of the node. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="99" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1ad2b67f2328f9afdba0b841b737d50def" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AVX3::JetAxisSupervisorSTM::Step</definition>
+        <argsstring>(bool dummyStep=false)</argsstring>
+        <name>Step</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::Step</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>dummyStep</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+<para>Steps the position controller. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Expected to be called every &apos;Step Interval&apos; (specified in the constructor).</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>dummyStep</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>&apos;true&apos; to calculate everything, but bypass actually writing drive currents to the Constant Current device</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>&apos;true&apos; if the Position has &apos;moved&apos; and should trigger a re-send of Feedback. This may be due to an actual movement or a change of error state. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="116" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1a0c86f51fe961c22f299d493e1aa42ff8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::JetAxisSupervisorSTM::UpdateOutput</definition>
+        <argsstring>(HamJet::Types::HJTypes::PercentageUnipolar output, bool isRamping, bool isCommandedChange=false)</argsstring>
+        <name>UpdateOutput</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::UpdateOutput</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::PercentageUnipolar</type>
+          <declname>output</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>isRamping</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>isCommandedChange</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+<para>Update the supervisor with the latest Output value. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>SHOULD be called every 100ms MUST be called after ExitOpenLoop when transitioning out of Open-Loop control.<itemizedlist>
+<listitem><para>Calculates a new SP for the axis controller</para>
+</listitem><listitem><para>Generates any new events for the FSM</para>
+</listitem><listitem><para>After recovery from a fault the first Update will be ignored to stop unintended movement, UNLESS isAlwaysIntentional=true, which MUST be set if in a Closed-Loop Inc/Dec style of control, where all Output changes are always due to intentional user action. Without this, the first press after recovery from a fault, and subsequent button presses in the same direction would be ignored until the first press in the other direction! <ulink url="http://hamctl/trac/ticket/6102">http://hamctl/trac/ticket/6102</ulink> <ulink url="http://hamctl/trac/ticket/6492">http://hamctl/trac/ticket/6492</ulink> NOTE that a change in output will not be counted as &quot;Something Changed&quot; during a continuous &apos;Ramp&apos;. A change in the &quot;Is Ramping&quot; state is always counted as &quot;Something Changed&quot;. <ulink url="http://hamctl/trac/ticket/7921">http://hamctl/trac/ticket/7921</ulink> </para>
+</listitem></itemizedlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="134" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1a21c39b5729c7955a78e63ca529ff24a6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::JetAxisSupervisorSTM::UpdateHydraulicPowerState</definition>
+        <argsstring>(bool present)</argsstring>
+        <name>UpdateHydraulicPowerState</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::UpdateHydraulicPowerState</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>present</declname>
+        </param>
+        <briefdescription>
+<para>Update the supervisor with the current hydraulic power state from the PCUPropulsionLine. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Hydraulic power becoming &apos;present&apos; will kick the AxisSupervisor state machine into a new attempt to achieve position. This essentially just controls whether errors are raised when the jet doesn&apos;t move as we expect. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="141" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1a47171b8741991de5d4ec40a0e01cbf2f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::JetAxisSupervisorSTM::SetupCommandOutput</definition>
+        <argsstring>(HamJet::Types::HJTypes::PercentageUnipolar output)</argsstring>
+        <name>SetupCommandOutput</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::SetupCommandOutput</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::PercentageUnipolar</type>
+          <declname>output</declname>
+        </param>
+        <briefdescription>
+<para>Command to a position. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This is used in jet setup. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="145" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1adca1667e8606729ba65153588e1cac0f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::JetAxisSupervisorSTM::ExitJetSetupPositionCommand</definition>
+        <argsstring>()</argsstring>
+        <name>ExitJetSetupPositionCommand</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::ExitJetSetupPositionCommand</qualifiedname>
+        <briefdescription>
+<para>Exit the Jet Setup Position Command state. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="149" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1a2b872da371f04a7870f572249a2886e9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::JetAxisSupervisorSTM::ConfigurationUpdated</definition>
+        <argsstring>()</argsstring>
+        <name>ConfigurationUpdated</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::ConfigurationUpdated</qualifiedname>
+        <briefdescription>
+<para>Update our derived values when configuration values are updated. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="165" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1af808d7b4a26862e2a38b8e5a72de4c86" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AVX3::JetAxisSupervisorSTM::ConfigurationIsOk</definition>
+        <argsstring>() const</argsstring>
+        <name>ConfigurationIsOk</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::ConfigurationIsOk</qualifiedname>
+        <briefdescription>
+<para>ConfigurationIsOk property - indicates whether the configuration values of the <ref refid="classAVX3_1_1Axis" kindref="compound">Axis</ref> Supervisor are OK. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="169" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="169" bodyend="169"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1a9f553e087544005ad2b90ff64d73cae2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::JetAxisSupervisorSTM::SetConfigurationIsOk</definition>
+        <argsstring>(bool configurationIsOk)</argsstring>
+        <name>SetConfigurationIsOk</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::SetConfigurationIsOk</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>configurationIsOk</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="170" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="170" bodyend="170"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1a2173ab37189975ab2c0d40a351b8482c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AVX3::JetAxisSupervisorSTM::HasFault</definition>
+        <argsstring>() const</argsstring>
+        <name>HasFault</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::HasFault</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="199" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1ab67e847ca1603e335feba701721a6dc4" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classAVX3_1_1JetAxisSupervisorSTM_1ac3c79c7c10729f5d67c91899e51d065b" kindref="member">FailedFaultFlags</ref></type>
+        <definition>FailedFaultFlags AVX3::JetAxisSupervisorSTM::FailedFaults</definition>
+        <argsstring>() const</argsstring>
+        <name>FailedFaults</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::FailedFaults</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="204" column="26" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="204" bodyend="204"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1aeefdef71280f24f2fd3c633844edf321" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classAVX3_1_1JetAxisSupervisorSTM_1addd1bf46190725e2750f4c9efa4b8a09" kindref="member">DegradedFaultFlags</ref></type>
+        <definition>DegradedFaultFlags AVX3::JetAxisSupervisorSTM::DegradedFaults</definition>
+        <argsstring>() const</argsstring>
+        <name>DegradedFaults</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::DegradedFaults</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="205" column="28" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="205" bodyend="205"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1abe978d7a884cf4caa3ea562f0a5d0904" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AVX3::JetAxisSupervisorSTM::IsStuck</definition>
+        <argsstring>() const</argsstring>
+        <name>IsStuck</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::IsStuck</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="207" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="207" bodyend="211"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1a6f428ac77552fe713429eb50c39c7969" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AVX3::JetAxisSupervisorSTM::HasSensorFault</definition>
+        <argsstring>() const</argsstring>
+        <name>HasSensorFault</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::HasSensorFault</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="213" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="213" bodyend="220"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1a82c8768f84fdad79e4279225fc72843c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::JetAxisSupervisorSTM::DisableFault</definition>
+        <argsstring>(HamJet::Types::AVX3Types::AxisSupervisorFailedFlagID failedFlagID)</argsstring>
+        <name>DisableFault</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::DisableFault</qualifiedname>
+        <param>
+          <type>HamJet::Types::AVX3Types::AxisSupervisorFailedFlagID</type>
+          <declname>failedFlagID</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="222" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="222" bodyend="225"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1a0235fa5ea7b64491ff1dd233c4908d95" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::JetAxisSupervisorSTM::DisableFault</definition>
+        <argsstring>(HamJet::Types::AVX3Types::AxisSupervisorDegradedFlagID degradedFlagID)</argsstring>
+        <name>DisableFault</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::DisableFault</qualifiedname>
+        <param>
+          <type>HamJet::Types::AVX3Types::AxisSupervisorDegradedFlagID</type>
+          <declname>degradedFlagID</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="227" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="227" bodyend="230"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1a3d1f0660cbfbc6368b876d72cbce2b87" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::JetAxisSupervisorSTM::EnableFault</definition>
+        <argsstring>(HamJet::Types::AVX3Types::AxisSupervisorFailedFlagID failedFlagID, bool clearFault=true)</argsstring>
+        <name>EnableFault</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::EnableFault</qualifiedname>
+        <param>
+          <type>HamJet::Types::AVX3Types::AxisSupervisorFailedFlagID</type>
+          <declname>failedFlagID</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>clearFault</declname>
+          <defval>true</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="232" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="232" bodyend="239"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1a18abd232b3c3c9b614cf4f7263330f05" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::JetAxisSupervisorSTM::EnableFault</definition>
+        <argsstring>(HamJet::Types::AVX3Types::AxisSupervisorDegradedFlagID degradedFlagID, bool clearFault=true)</argsstring>
+        <name>EnableFault</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::EnableFault</qualifiedname>
+        <param>
+          <type>HamJet::Types::AVX3Types::AxisSupervisorDegradedFlagID</type>
+          <declname>degradedFlagID</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>clearFault</declname>
+          <defval>true</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="241" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="241" bodyend="248"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1adb884111134c5b69c292d31f563b6e94" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::JetAxisSupervisorSTM::SetSolenoidPolarityInversion</definition>
+        <argsstring>(HamJet::Types::HJTypes::Discrete solenoidPolarityInversion)</argsstring>
+        <name>SetSolenoidPolarityInversion</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::SetSolenoidPolarityInversion</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::Discrete</type>
+          <declname>solenoidPolarityInversion</declname>
+        </param>
+        <briefdescription>
+<para>Sets the polarity of the Solenoid Drive. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="251" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="251" bodyend="254"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1aac5fe26e618e5bb2b60ed0ba2e3872ad" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::Discrete</type>
+        <definition>HamJet::Types::HJTypes::Discrete AVX3::JetAxisSupervisorSTM::SolenoidPolarityInversion</definition>
+        <argsstring>()</argsstring>
+        <name>SolenoidPolarityInversion</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::SolenoidPolarityInversion</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="255" column="42" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="255" bodyend="255"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1a8c83aad69b807e0809a52dcbd5ab908e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::JetAxisSupervisorSTM::SetPositionSensorValueInversion</definition>
+        <argsstring>(HamJet::Types::HJTypes::Discrete positionSensorPolarityInversion)</argsstring>
+        <name>SetPositionSensorValueInversion</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::SetPositionSensorValueInversion</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::Discrete</type>
+          <declname>positionSensorPolarityInversion</declname>
+        </param>
+        <briefdescription>
+<para>Sets the polarity of the Position <ref refid="classAVX3_1_1Sensor" kindref="compound">Sensor</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="258" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="258" bodyend="261"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1a3d32d4b4d4f9dc5abbd014af9ed70b24" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::Discrete</type>
+        <definition>HamJet::Types::HJTypes::Discrete AVX3::JetAxisSupervisorSTM::PositionSensorValueInversion</definition>
+        <argsstring>()</argsstring>
+        <name>PositionSensorValueInversion</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::PositionSensorValueInversion</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="262" column="42" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="262" bodyend="262"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1ac9a2cc7f816122b0f97ad4a603496d88" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::JetAxisSupervisorSTM::CheckGood</definition>
+        <argsstring>()</argsstring>
+        <name>CheckGood</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::CheckGood</qualifiedname>
+        <briefdescription>
+<para>Called whenever SP or PV are set. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Kicks the state machine if both SP and PV are good. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="266" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1a8df55bce179616ded778114cd7563d2c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::Position</type>
+        <definition>HamJet::Types::HJTypes::Position AVX3::JetAxisSupervisorSTM::GetPositionFromSensorReading</definition>
+        <argsstring>(HamJet::Types::HJTypes::Ratio sensorReading)</argsstring>
+        <name>GetPositionFromSensorReading</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::GetPositionFromSensorReading</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::Ratio</type>
+          <declname>sensorReading</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="268" column="42"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1ab26b39de8c835538554faaec4b4a11d3" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::JetAxisSupervisorSTM::DetermineFaults</definition>
+        <argsstring>()</argsstring>
+        <name>DetermineFaults</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::DetermineFaults</qualifiedname>
+        <briefdescription>
+<para>Re-evaluate the complete set of Fault Flag Diagnostics for this supervisor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="311" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1ae9d817b50cb6185329926fde4363bbcb" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::JetAxisSupervisorSTM::Changed</definition>
+        <argsstring>(State previous, State current) const override</argsstring>
+        <name>Changed</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::Changed</qualifiedname>
+        <param>
+          <type><ref refid="namespaceAVX3_1af504952b76c29f2b65d8c3444fa8d268" kindref="member">State</ref></type>
+          <declname>previous</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceAVX3_1af504952b76c29f2b65d8c3444fa8d268" kindref="member">State</ref></type>
+          <declname>current</declname>
+        </param>
+        <briefdescription>
+<para>Notify of state machine changes - required by our standard state machine implementation. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Just used for tracing... </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="315" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1acb9ba51f9b447861e60df3420966d97c" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::JetAxisSupervisorSTM::Emit</definition>
+        <argsstring>(Signal signal) const override</argsstring>
+        <name>Emit</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::Emit</qualifiedname>
+        <param>
+          <type><ref refid="namespaceAVX3_1a7884846b63252edc5e779fe862d75bcc" kindref="member">Signal</ref></type>
+          <declname>signal</declname>
+        </param>
+        <briefdescription>
+<para>IStateMachine Emit() function implementation. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="318" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="318" bodyend="318"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1ac1c559ccbee4042992626a25d0488c0b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::JetAxisSupervisorSTM::SPTimeout</definition>
+        <argsstring>()</argsstring>
+        <name>SPTimeout</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::SPTimeout</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="320" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1a43b2e541c18a4689108c3ffaf50731d1" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AVX3::JetAxisSupervisorSTM::UpdateSensorValue</definition>
+        <argsstring>()</argsstring>
+        <name>UpdateSensorValue</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::UpdateSensorValue</qualifiedname>
+        <briefdescription>
+<para>Read the latest feedback value and updated controller. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><itemizedlist>
+<listitem><para>Updates the PV of the axis controller</para>
+</listitem><listitem><para>Calculates our normalised feedback value</para>
+</listitem><listitem><para>Generates any new events for the FSM Called by <ref refid="classAVX3_1_1JetAxisSupervisorSTM_1ad2b67f2328f9afdba0b841b737d50def" kindref="member">Step()</ref></para>
+</listitem></itemizedlist>
+</para>
+<para><simplesect kind="return"><para>&apos;true&apos; if the <ref refid="classAVX3_1_1Sensor" kindref="compound">Sensor</ref> has &apos;moved&apos; and should trigger a re-send of Feedback. This may be due to an actual movement or a change of error state. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="330" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1a75b5b06c5633b6b48f8efb8eec8c7f10" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool AVX3::JetAxisSupervisorSTM::PVGood</definition>
+        <argsstring>() override</argsstring>
+        <name>PVGood</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::PVGood</qualifiedname>
+        <reimplements refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1a3bafa0af87e86781da3459853dd7106e">PVGood</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="332" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1abdc2a5406d1f4cc06fa3bcd41ecf4520" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void AVX3::JetAxisSupervisorSTM::ClearStuckFault</definition>
+        <argsstring>() override</argsstring>
+        <name>ClearStuckFault</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::ClearStuckFault</qualifiedname>
+        <reimplements refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1adea3940e05a65cf795f006aa9a43c6eb">ClearStuckFault</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="334" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1af18f34ebbf98b7f4d5537f305732dfe9" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void AVX3::JetAxisSupervisorSTM::SetStuckFault</definition>
+        <argsstring>() override</argsstring>
+        <name>SetStuckFault</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::SetStuckFault</qualifiedname>
+        <reimplements refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1a8d8acb208f64823a70e918b598a1459b">SetStuckFault</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="335" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1a81a12068f4b1f22c25984e203563bd92" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void AVX3::JetAxisSupervisorSTM::StartController</definition>
+        <argsstring>() override</argsstring>
+        <name>StartController</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::StartController</qualifiedname>
+        <reimplements refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1a34247135c32e0635feaaaf52fe9db032">StartController</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="336" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1a98c8039ccbc0366f5671443b3e389c02" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void AVX3::JetAxisSupervisorSTM::StartSettlementTimer</definition>
+        <argsstring>() override</argsstring>
+        <name>StartSettlementTimer</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::StartSettlementTimer</qualifiedname>
+        <reimplements refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1aca8cc8998127c7eaa44d83801c86b32f">StartSettlementTimer</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="337" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1aed1eb4e250d58c65426a5778d093e611" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void AVX3::JetAxisSupervisorSTM::StartMovementTimer</definition>
+        <argsstring>() override</argsstring>
+        <name>StartMovementTimer</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::StartMovementTimer</qualifiedname>
+        <reimplements refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1a65b170027cae21c384835f9c2972df93">StartMovementTimer</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="338" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1a2ef4bf3ab55580d76333d0cdf636f835" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void AVX3::JetAxisSupervisorSTM::StartRecoveryTimer</definition>
+        <argsstring>() override</argsstring>
+        <name>StartRecoveryTimer</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::StartRecoveryTimer</qualifiedname>
+        <reimplements refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1a0724f034972e5717c777fd29d022eb02">StartRecoveryTimer</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="339" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1a455d266512b6367e7677f6772c161846" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void AVX3::JetAxisSupervisorSTM::StartRunTimer</definition>
+        <argsstring>() override</argsstring>
+        <name>StartRunTimer</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::StartRunTimer</qualifiedname>
+        <reimplements refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1ada0cdbacbf08508a428f248784b0a33d">StartRunTimer</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="340" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1a829170303f05a1189dffab29d09d3fa1" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void AVX3::JetAxisSupervisorSTM::StopController</definition>
+        <argsstring>() override</argsstring>
+        <name>StopController</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::StopController</qualifiedname>
+        <reimplements refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1a47f644513b2980089dae3fdfa13de234">StopController</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="341" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1JetAxisSupervisorSTM_1aa005a7989da0d700555e1fe19b4804cc" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void AVX3::JetAxisSupervisorSTM::StopSetpointTimer</definition>
+        <argsstring>() override</argsstring>
+        <name>StopSetpointTimer</name>
+        <qualifiedname>AVX3::JetAxisSupervisorSTM::StopSetpointTimer</qualifiedname>
+        <reimplements refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1a054adf20e5dadafba99dfaf78c515f10">StopSetpointTimer</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="342" column="14"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A supervisor for a position control loop that controls hydraulics. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>AVX3::BaseJetAxisSupervisorSTM</label>
+        <link refid="classAVX3_1_1BaseJetAxisSupervisorSTM"/>
+        <childnode refid="3" relation="protected-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>AVX3::JetAxisSupervisorSTM</label>
+        <link refid="classAVX3_1_1JetAxisSupervisorSTM"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>HamJet::RTE::Patterns::IStateMachine&lt; _JetAxisSupervisorSTMState, _JetAxisSupervisorSTMSignal &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Patterns_1_1IStateMachine"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>AVX3::BaseJetAxisSupervisorSTM</label>
+        <link refid="classAVX3_1_1BaseJetAxisSupervisorSTM"/>
+        <childnode refid="3" relation="protected-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>AVX3::JetAxisController</label>
+        <link refid="classAVX3_1_1JetAxisController"/>
+      </node>
+      <node id="1">
+        <label>AVX3::JetAxisSupervisorSTM</label>
+        <link refid="classAVX3_1_1JetAxisSupervisorSTM"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>Controller</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>HamJet::RTE::Patterns::IStateMachine&lt; _JetAxisSupervisorSTMState, _JetAxisSupervisorSTMSignal &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Patterns_1_1IStateMachine"/>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" line="44" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/JetAxisSupervisorSTM.h" bodystart="45" bodyend="381"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a086484e72718e4f4ead926801ffc4b7b" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>::TestJetAxisSupervisor</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a416b365795a9d967c3a2a215383b00e3" prot="private" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>_atThreshold</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a9798eef1599ee27edcde58f1a7d78915" prot="private" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>_axisPV</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a516103bba7c3eb62f19dd903f86b0110" prot="private" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>_ChangedThreshold</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a7a16f8a0c7814fbf68de35211df63ace" prot="private" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>_configurationIsOk</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1af00cd35a9fd397be8ca15a636dbfafb9" prot="private" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>_degradedFaults</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a11c5c165e70aa0e7322d2e62d0e3dcc1" prot="private" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>_disabledDegradedFaults</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1ac5007bbed528ecbb1a1baccbc0dd4600" prot="private" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>_disabledFailedFaults</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a1611e0b57e2f80c9718cfedee86b2085" prot="private" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>_EndstopMargin</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a45a14d4864cd709e0d286f95053e4fe3" prot="private" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>_failedFaults</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a3cc13ffa7e9350d0f111caaab38ac578" prot="private" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>_giveUpFunctor</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a4dd8f0231351fc4feba272bb0a41f6c0" prot="private" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>_giveUpTimer</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a2fc50f9fb2511114db85d3c51198744f" prot="private" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>_hasHydraulicPower</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a60d312bc8f728722ca112ab352a0d1b7" prot="private" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>_input</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1aa989ba071d46d42c1af0e7bbcffd4a3e" prot="private" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>_isStuck</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a61f1d32ee54492398c123041d5e627a2" prot="private" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>_lastAxisPV</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a1e370dc5a28aabd111326e179be824f6" prot="private" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>_lastIsRamping</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a9d5c3c65299d80d9489b8a0b0238e49f" prot="private" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>_lastOutput</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1af8d5ea24a9f628d6fd1fa9c48086a444" prot="private" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>_MovedThreshold</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a08d7785442318b8c320000045af02ef2" prot="private" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>_positionSensor</name></member>
+      <member refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1a877f4e677a6697262653b65511ffc85c" prot="protected" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>_Power2States</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a49c94bba3342434a33d6aeb287c08f5b" prot="private" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>_pvGood</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1ae51e56dceb566b1e179e3cb61718d5a8" prot="private" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>_RecoveryTime</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1aa0b3e195ee9f255574538ba66ee54262" prot="private" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>_sensorLookup</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1aaaabb596e687492cff313bccdffa1236" prot="private" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>_SettlementTime</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a8f57eb5e2661ff9aaeb9e2443d6d9060" prot="private" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>_spFunctor</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1acbb24018f657d25ebfeeec64313e7062" prot="private" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>_spGood</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a466e2dc06742e0294ce90e7d61066abb" prot="private" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>_SPGrace</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a6391e5f945c92f75799743f064686d37" prot="private" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>_spTimer</name></member>
+      <member refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1a5f674811f5175283bb2b4cd8e4617d62" prot="protected" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>_state</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1af2385ecff7c87ebb5f0136b0c54f3f42" prot="private" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>_timer</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a1c92341d22718f414c0b33d3d24f268d" prot="private" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>_timerFunctor</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a0ad7349b851da536de02c3cf7dbf1bd5" prot="private" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>_Trace</name></member>
+      <member refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1ad4973700db0394a4cfb7e05aee80b0c8" prot="protected" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>At</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a18a764f2f297cae7101000e4439ffdda" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>AxisFeedback</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a3a3bf0383624d533061b26edb1e46cca" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>AxisOutput</name></member>
+      <member refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1ae2e771b550303cde94837b7cc4b0b018" prot="protected" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>Bad</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1ae9d817b50cb6185329926fde4363bbcb" prot="private" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>Changed</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Patterns_1_1IStateMachine_1aeed750496b33bb00253ce08d9f712757" prot="public" virt="pure-virtual" ambiguityscope="AVX3::BaseJetAxisSupervisorSTM::"><scope>AVX3::JetAxisSupervisorSTM</scope><name>Changed</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1ac9a2cc7f816122b0f97ad4a603496d88" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>CheckGood</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1abdc2a5406d1f4cc06fa3bcd41ecf4520" prot="private" virt="virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>ClearStuckFault</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1af808d7b4a26862e2a38b8e5a72de4c86" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>ConfigurationIsOk</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a2b872da371f04a7870f572249a2886e9" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>ConfigurationUpdated</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a686097059e76ce0c3d7567540d643555" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>Controller</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1addd1bf46190725e2750f4c9efa4b8a09" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>DegradedFaultFlags</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1aeefdef71280f24f2fd3c633844edf321" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>DegradedFaults</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1ab26b39de8c835538554faaec4b4a11d3" prot="private" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>DetermineFaults</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a82c8768f84fdad79e4279225fc72843c" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>DisableFault</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a0235fa5ea7b64491ff1dd233c4908d95" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>DisableFault</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1acb9ba51f9b447861e60df3420966d97c" prot="private" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>Emit</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Patterns_1_1IStateMachine_1a5ab28c861c59858724489d6b48b87f9d" prot="public" virt="pure-virtual" ambiguityscope="AVX3::BaseJetAxisSupervisorSTM::"><scope>AVX3::JetAxisSupervisorSTM</scope><name>Emit</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a3d1f0660cbfbc6368b876d72cbce2b87" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>EnableFault</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a18abd232b3c3c9b614cf4f7263330f05" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>EnableFault</name></member>
+      <member refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1afcd09f9be106b45674c7d5596c9dba39" prot="protected" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>EnterFrom</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Patterns_1_1IStateMachine_1a65a62067798bf1bc9e2ce71bd2f21703" prot="protected" virt="pure-virtual" ambiguityscope="HamJet::RTE::Patterns::IStateMachine&lt; _JetAxisSupervisorSTMState, _JetAxisSupervisorSTMSignal &gt;::"><scope>AVX3::JetAxisSupervisorSTM</scope><name>EnterFrom</name></member>
+      <member refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1a756e1d495a0fea345b29aa770451b8d0" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>EnterOpenLoop</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a549f7fd8e6e44bd481ed8b3836d711be" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>ErrorThreshold</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1adca1667e8606729ba65153588e1cac0f" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>ExitJetSetupPositionCommand</name></member>
+      <member refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1a903439fd260b1844d060a9169700e1f6" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>ExitOpenLoop</name></member>
+      <member refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1a47093d7b2a98cfeaa38552cb12d77cbe" prot="protected" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>ExitTo</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Patterns_1_1IStateMachine_1a062592de91bc9a2edbef59da2f029bf9" prot="protected" virt="pure-virtual" ambiguityscope="HamJet::RTE::Patterns::IStateMachine&lt; _JetAxisSupervisorSTMState, _JetAxisSupervisorSTMSignal &gt;::"><scope>AVX3::JetAxisSupervisorSTM</scope><name>ExitTo</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1ac3c79c7c10729f5d67c91899e51d065b" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>FailedFaultFlags</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1ab67e847ca1603e335feba701721a6dc4" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>FailedFaults</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a8df55bce179616ded778114cd7563d2c" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>GetPositionFromSensorReading</name></member>
+      <member refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1abddaa7811e9c3ec0e71b1210ab36003c" prot="public" virt="virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>GetState</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a2d9a46b1dc63fe7b1b6fce1e610ab021" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>GiveUpOnUnachievedPositionTime</name></member>
+      <member refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1a068f952cab62f1c664e7c9755a50bc3d" prot="protected" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>Good</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a2173ab37189975ab2c0d40a351b8482c" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>HasFault</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a6f428ac77552fe713429eb50c39c7969" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>HasSensorFault</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a23a9473480bffdf8be47b23a26f848ab" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>High</name></member>
+      <member refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1a394a3fecdcd25c8398123605704f151e" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>InControlling</name></member>
+      <member refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1aebbaafeba3a329811e435f84d4c7bdd7" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>InDriving</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a71a16f693f041b34e742008c68956b68" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>Init</name></member>
+      <member refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1ad98dad2ffd2600202aecf0aa62ef78aa" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>InOff</name></member>
+      <member refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1ae96ff7dc1be5b2d345023e85c3343b3c" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>InOn</name></member>
+      <member refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1a003367e5b2b9b3570545f1f74789a41c" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>InRecovery</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1abe978d7a884cf4caa3ea562f0a5d0904" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>IsStuck</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a87fc7df763c315221e158d5d0501aefa" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>JetAxisSupervisorSTM</name></member>
+      <member refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1a0e2a7422a0749993dc271fe9ba73d363" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>JetSetupCommandToPosition</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a38cd07aa5cb2c8017927a121246af762" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>Low</name></member>
+      <member refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1a1141411c56ef90713aeb74cd382d4ed9" prot="protected" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>Moved</name></member>
+      <member refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1a4283b0f7a500820c5206dd3256dba8d8" prot="protected" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>NotAt</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a3d32d4b4d4f9dc5abbd014af9ed70b24" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>PositionSensorValueInversion</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a75b5b06c5633b6b48f8efb8eec8c7f10" prot="private" virt="virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>PVGood</name></member>
+      <member refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1ab1bf6bcf7f3cc1541c0b04423f7ff726" prot="protected" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>RunTimeout</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a4fd865f336447545c850d2d857ca3128" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>SensorLinearityLookup</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1aa15c44336a0e8fffa46d22e4a681c81b" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>SensorValue</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a9f553e087544005ad2b90ff64d73cae2" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>SetConfigurationIsOk</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a6890265801c833ceea295360d0607aa0" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>SetOperational</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a8c83aad69b807e0809a52dcbd5ab908e" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>SetPositionSensorValueInversion</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a5da17531479659c4f3e54105f24187d5" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>SetSensorLookup</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a8f5293f5b17aec4fa9a5b6da8ed68ca1" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>SetSensorPower12V</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1adb884111134c5b69c292d31f563b6e94" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>SetSolenoidPolarityInversion</name></member>
+      <member refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1abc0ebb020fd51d62eee371e1b7f72b2e" prot="protected" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>SetState</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Patterns_1_1IStateMachine_1a2796bef0de7c10f82c04fd60280eaca8" prot="protected" virt="pure-virtual" ambiguityscope="HamJet::RTE::Patterns::IStateMachine&lt; _JetAxisSupervisorSTMState, _JetAxisSupervisorSTMSignal &gt;::"><scope>AVX3::JetAxisSupervisorSTM</scope><name>SetState</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1af18f34ebbf98b7f4d5537f305732dfe9" prot="private" virt="virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>SetStuckFault</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a47171b8741991de5d4ec40a0e01cbf2f" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>SetupCommandOutput</name></member>
+      <member refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1a1bf7bdc2ccadc90136004f02c48991ca" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>Signal</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1aac5fe26e618e5bb2b60ed0ba2e3872ad" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>SolenoidPolarityInversion</name></member>
+      <member refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1ae56b15e2803a6dc5d9f47cfb1847de14" prot="protected" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>SomethingChanged</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1ac1c559ccbee4042992626a25d0488c0b" prot="private" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>SPTimeout</name></member>
+      <member refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1a7363aa1ff5f76d6e2f28995a642f2e4e" prot="protected" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>Start</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a81a12068f4b1f22c25984e203563bd92" prot="private" virt="virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>StartController</name></member>
+      <member refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1ac335287a1cd9343881a7e1be624d543d" prot="protected" virt="virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>StartMachine</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1aed1eb4e250d58c65426a5778d093e611" prot="private" virt="virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>StartMovementTimer</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a2ef4bf3ab55580d76333d0cdf636f835" prot="private" virt="virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>StartRecoveryTimer</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a455d266512b6367e7677f6772c161846" prot="private" virt="virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>StartRunTimer</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a98c8039ccbc0366f5671443b3e389c02" prot="private" virt="virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>StartSettlementTimer</name></member>
+      <member refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1a43590d3a5efada4d5dfcb262354fdcb9" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>State</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1ad2b67f2328f9afdba0b841b737d50def" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>Step</name></member>
+      <member refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1ad7b302093d3a50406d9a89658306a6ef" prot="protected" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>Stop</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a829170303f05a1189dffab29d09d3fa1" prot="private" virt="virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>StopController</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1aa005a7989da0d700555e1fe19b4804cc" prot="private" virt="virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>StopSetpointTimer</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a80b83b613da2b4436e0b492ba939c2d3" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>StuckTimeout</name></member>
+      <member refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1a2aeaf3b92c4a6e842259acea5ad5a5a8" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>SubstateOfControlling</name></member>
+      <member refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1a8cd369cb306b0e73b0b5566f101569f4" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>SubstateOfDriving</name></member>
+      <member refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1a4e110672bc7f61605ecfc15622f78ff2" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>SubstateOfOff</name></member>
+      <member refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1a2731df80517baaf98968687162bcb8a0" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>SubstateOfOn</name></member>
+      <member refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1a42e627c4bfd1d2bcf6f31ee92f72bfc9" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>SubstateOfRecovery</name></member>
+      <member refid="classAVX3_1_1BaseJetAxisSupervisorSTM_1a26f4f086d56b4a1ed0eeb1ad36f5b90c" prot="protected" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>Timeout</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a21c39b5729c7955a78e63ca529ff24a6" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>UpdateHydraulicPowerState</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a0c86f51fe961c22f299d493e1aa42ff8" prot="public" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>UpdateOutput</name></member>
+      <member refid="classAVX3_1_1JetAxisSupervisorSTM_1a43b2e541c18a4689108c3ffaf50731d1" prot="private" virt="non-virtual"><scope>AVX3::JetAxisSupervisorSTM</scope><name>UpdateSensorValue</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

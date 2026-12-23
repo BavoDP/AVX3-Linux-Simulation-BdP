@@ -1,0 +1,328 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1VesselPowerManager" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>AVX3::VesselPowerManager</compoundname>
+    <derivedcompoundref refid="classAVX3_1_1NonHybridVesselPowerManager" prot="public" virt="non-virtual">AVX3::NonHybridVesselPowerManager</derivedcompoundref>
+    <derivedcompoundref refid="classAVX3_1_1ParallelHybridVesselPowerManager" prot="public" virt="non-virtual">AVX3::ParallelHybridVesselPowerManager</derivedcompoundref>
+    <derivedcompoundref refid="classAVX3_1_1SeriesHybridVesselPowerManager" prot="public" virt="non-virtual">AVX3::SeriesHybridVesselPowerManager</derivedcompoundref>
+    <includes refid="VesselPowerManager_8h" local="no">VesselPowerManager.h</includes>
+    <innerclass refid="structAVX3_1_1VesselPowerManager_1_1PowerModeInputAvailability" prot="public">AVX3::VesselPowerManager::PowerModeInputAvailability</innerclass>
+    <sectiondef kind="public-type">
+      <memberdef kind="enum" id="classAVX3_1_1VesselPowerManager_1a57a221e6d0d0f59999e55e281c0d9f53" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>InputSource</name>
+        <qualifiedname>AVX3::VesselPowerManager::InputSource</qualifiedname>
+        <enumvalue id="classAVX3_1_1VesselPowerManager_1a57a221e6d0d0f59999e55e281c0d9f53a63da92d17f7233356a77aaa7483ea491" prot="public">
+          <name>OperatorPositionConsole</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1VesselPowerManager_1a57a221e6d0d0f59999e55e281c0d9f53a91469b7c5793779df4b5d5849ce94d55" prot="public">
+          <name>OperatorPositionDisplay</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1VesselPowerManager_1a57a221e6d0d0f59999e55e281c0d9f53a0a8d254bc53e7dc58ca642a18137d3fe" prot="public">
+          <name>Associated</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1VesselPowerManager_1a57a221e6d0d0f59999e55e281c0d9f53ae93f994f01c537c4e2f7d8528c3eb5e9" prot="public">
+          <name>Count</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1VesselPowerManager_1a57a221e6d0d0f59999e55e281c0d9f53a4bbb8f967da6d1a610596d7257179c2b" prot="public">
+          <name>Invalid</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/VesselPowerManager.h" line="18" column="9" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/VesselPowerManager.h" bodystart="19" bodyend="25"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classAVX3_1_1VesselPowerManager_1ae17804dd4b15bd7a3fdf31366bfb6201" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void AVX3::VesselPowerManager::UpdateESS</definition>
+        <argsstring>(HamJet::Types::HJTypes::EnergyStorageSystemStatus status, HamJet::Types::HJTypes::BatteryChargeLevel batteryLevel)=0</argsstring>
+        <name>UpdateESS</name>
+        <qualifiedname>AVX3::VesselPowerManager::UpdateESS</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1NonHybridVesselPowerManager_1a6fb4afb5f8e182d4e241ee07b46a47d1">UpdateESS</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridVesselPowerManager_1ad51b17d03cf9fc249ad40c0765df2bb2">UpdateESS</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1SeriesHybridVesselPowerManager_1a945d785b7bd9a6190810186082229919">UpdateESS</reimplementedby>
+        <param>
+          <type>HamJet::Types::HJTypes::EnergyStorageSystemStatus</type>
+          <declname>status</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::BatteryChargeLevel</type>
+          <declname>batteryLevel</declname>
+        </param>
+        <briefdescription>
+<para>Inform the Vessel Power Manager of the updated status of the Energy Storage System. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This can be used to condition availability or force Power Mode changes based on things like State Of Charge. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/VesselPowerManager.h" line="55" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselPowerManager_1ae545d5120347772bc53025cc027adf99" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void AVX3::VesselPowerManager::Tick</definition>
+        <argsstring>()=0</argsstring>
+        <name>Tick</name>
+        <qualifiedname>AVX3::VesselPowerManager::Tick</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1NonHybridVesselPowerManager_1a22545d98b969fe1bedcf5653944d3e86">Tick</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridVesselPowerManager_1a2b7b9865f941b8ffa066a7e2f35ad764">Tick</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1SeriesHybridVesselPowerManager_1a12d390fb2de68504812ad84bac2e6430">Tick</reimplementedby>
+        <briefdescription>
+<para>Tick the Vessel Power Manager to handle any time-dependent behaviour. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Expected to be ticked regularly at a &quot;fast enough&quot; rate, but there is no defined tick rate that any implementations depend on. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/VesselPowerManager.h" line="60" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselPowerManager_1a8d46f075dd6bcd050d54b941840d1f6a" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void AVX3::VesselPowerManager::HandleButtonInputs</definition>
+        <argsstring>(const HamJet::Models::SystemModels::AVX3::OperatorHMI &amp;operatorHMI, InputSource inputSource)=0</argsstring>
+        <name>HandleButtonInputs</name>
+        <qualifiedname>AVX3::VesselPowerManager::HandleButtonInputs</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1NonHybridVesselPowerManager_1a43137f25ac6b353e1ef326c7718c1a21">HandleButtonInputs</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridVesselPowerManager_1ab526276cfd2941d8b90adadd0d71ea10">HandleButtonInputs</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1SeriesHybridVesselPowerManager_1acab187f1444708dfbf08d6a30331e9a2">HandleButtonInputs</reimplementedby>
+        <param>
+          <type>const <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1OperatorHMI" kindref="compound">HamJet::Models::SystemModels::AVX3::OperatorHMI</ref> &amp;</type>
+          <declname>operatorHMI</declname>
+        </param>
+        <param>
+          <type><ref refid="classAVX3_1_1VesselPowerManager_1a57a221e6d0d0f59999e55e281c0d9f53" kindref="member">InputSource</ref></type>
+          <declname>inputSource</declname>
+        </param>
+        <briefdescription>
+<para>Handle any button inputs from the OperatorHMI. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The <ref refid="classAVX3_1_1VesselPowerManager_1a57a221e6d0d0f59999e55e281c0d9f53" kindref="member">InputSource</ref> is provided, so that multiple concurrent inputs can be handled. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/VesselPowerManager.h" line="64" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselPowerManager_1a62eb7f1ed10b22054ac15704aa2ea69b" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void AVX3::VesselPowerManager::SynchroniseToPeer</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::RemoteController &amp;remoteController)=0</argsstring>
+        <name>SynchroniseToPeer</name>
+        <qualifiedname>AVX3::VesselPowerManager::SynchroniseToPeer</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1NonHybridVesselPowerManager_1a01fbea20e306ef44d721f648cb2c0e62">SynchroniseToPeer</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridVesselPowerManager_1a458397d1a2482bb5ba698835b028f7bb">SynchroniseToPeer</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1SeriesHybridVesselPowerManager_1a6b9949eee54a3e0077c11197c1584629">SynchroniseToPeer</reimplementedby>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteController" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteController</ref> &amp;</type>
+          <declname>remoteController</declname>
+        </param>
+        <briefdescription>
+<para>The Vessel Power Manager is a dual-redundant, distributed System Function, so the Standby Peer must synchronise with the Leader. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/VesselPowerManager.h" line="69" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselPowerManager_1aa0e3b85ee51d043a72f4fc7cd61da1b7" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::VesselPowerManager::InAutomatic</definition>
+        <argsstring>() const =0</argsstring>
+        <name>InAutomatic</name>
+        <qualifiedname>AVX3::VesselPowerManager::InAutomatic</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1NonHybridVesselPowerManager_1a960fe9f3aac0eed06e97848d959e8554">InAutomatic</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridVesselPowerManager_1a5ddb4ea6f8b8f824221bb0bb4e64f8cc">InAutomatic</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1SeriesHybridVesselPowerManager_1aff1f2bcab0662b71ade04f430eb45520">InAutomatic</reimplementedby>
+        <briefdescription>
+<para>Returns whether the Power Mode a result of an Automatic selection (Parallel Hybrid only) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/VesselPowerManager.h" line="73" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselPowerManager_1a85036cb2004b316a0bba66ffe000dae5" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>HamJet::Types::AVX3Types::VesselPowerMode</type>
+        <definition>virtual HamJet::Types::AVX3Types::VesselPowerMode AVX3::VesselPowerManager::PowerMode</definition>
+        <argsstring>() const =0</argsstring>
+        <name>PowerMode</name>
+        <qualifiedname>AVX3::VesselPowerManager::PowerMode</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1NonHybridVesselPowerManager_1a51e9346a161d2ece561ccff0438db613">PowerMode</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridVesselPowerManager_1a75e779c3bb824277b3278459e5977436">PowerMode</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1SeriesHybridVesselPowerManager_1aaba5921523bfc8947d9002a717546295">PowerMode</reimplementedby>
+        <briefdescription>
+<para>Returns the currently selected Power Mode. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/VesselPowerManager.h" line="77" column="59"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselPowerManager_1aa21fed11d850ade60f303d7de194e1d7" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>uint8_t</type>
+        <definition>virtual uint8_t AVX3::VesselPowerManager::PowerModeSequence</definition>
+        <argsstring>() const =0</argsstring>
+        <name>PowerModeSequence</name>
+        <qualifiedname>AVX3::VesselPowerManager::PowerModeSequence</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1NonHybridVesselPowerManager_1a2716fe9e23216f40278caa665adeb9dc">PowerModeSequence</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridVesselPowerManager_1a4fb622bad766293a056be6ce5651e9a3">PowerModeSequence</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1SeriesHybridVesselPowerManager_1ade1474bb1ec8cdc5ff35a2f0868a8e2c">PowerModeSequence</reimplementedby>
+        <briefdescription>
+<para>Returns a sequence number for the Power Mode. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This can be used to signal a re-assertion of the same Power Mode. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/VesselPowerManager.h" line="81" column="25"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselPowerManager_1a2f91364b8b9b0d0813028f991b83d21d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="structAVX3_1_1VesselPowerManager_1_1PowerModeInputAvailability" kindref="compound">PowerModeInputAvailability</ref></type>
+        <definition>virtual PowerModeInputAvailability AVX3::VesselPowerManager::InputsAvailableToOperator</definition>
+        <argsstring>() const =0</argsstring>
+        <name>InputsAvailableToOperator</name>
+        <qualifiedname>AVX3::VesselPowerManager::InputsAvailableToOperator</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1NonHybridVesselPowerManager_1adf84a23d1ca267eb3b2928a87432523d">InputsAvailableToOperator</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridVesselPowerManager_1af6917d1496c292a397dd5b07b2cf5e50">InputsAvailableToOperator</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1SeriesHybridVesselPowerManager_1a25e8f8124995c088d0a78f3c44f14350">InputsAvailableToOperator</reimplementedby>
+        <briefdescription>
+<para>Returns a structure containing the availability of each Power Mode <ref refid="classAVX3_1_1Input" kindref="compound">Input</ref>, to the Operator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>An <ref refid="classAVX3_1_1Input" kindref="compound">Input</ref> may occasionally be available internally, but not to the Operator. <ref refid="classAVX3_1_1Button" kindref="compound">Button</ref> presses where the Mode is not available to the Operator will be ignored. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/VesselPowerManager.h" line="87" column="44"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselPowerManager_1a8bdd30b0b00b3c4a38948c6862f8ff41" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::VesselPowerManager::ConserveEnergyInThreeAxisControl</definition>
+        <argsstring>() const =0</argsstring>
+        <name>ConserveEnergyInThreeAxisControl</name>
+        <qualifiedname>AVX3::VesselPowerManager::ConserveEnergyInThreeAxisControl</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1NonHybridVesselPowerManager_1a0ec42e925037d8bffcf1468bebc33e0a">ConserveEnergyInThreeAxisControl</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1ParallelHybridVesselPowerManager_1a226ccf6e4abf42ac85a42ad48a11a740">ConserveEnergyInThreeAxisControl</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1SeriesHybridVesselPowerManager_1aa41ad35c9022107d725b7de250941338">ConserveEnergyInThreeAxisControl</reimplementedby>
+        <briefdescription>
+<para>Returns whether to conserve energy by not increasing the Idle RPM based on Gain when in Three <ref refid="classAVX3_1_1Axis" kindref="compound">Axis</ref> Control. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This is only the case when in Parallel Hybrid Electric, to save power, as there is otherwise no way to have Mode-dependent Gain. Other vessel types have no need for this, and can use Gain as originally designed. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/VesselPowerManager.h" line="93" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselPowerManager_1a71feecd89c89821f68504d743f3ea512" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>HamJet::Types::HJTypes::Discrete</type>
+        <definition>virtual HamJet::Types::HJTypes::Discrete AVX3::VesselPowerManager::BatteryDischargeIsAllowed</definition>
+        <argsstring>() const</argsstring>
+        <name>BatteryDischargeIsAllowed</name>
+        <qualifiedname>AVX3::VesselPowerManager::BatteryDischargeIsAllowed</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1SeriesHybridVesselPowerManager_1ae385f812f90785fddfd7fb89e7c4e731">BatteryDischargeIsAllowed</reimplementedby>
+        <briefdescription>
+<para>Returns whether Battery Discharge is Allowed. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This is only relevant for a Series Hybrid, so a default implementation of Not Fitted is provided. It will usually be Discrete::On for most Vessel Power Modes. Charging cannot be disallowed by AVX: The Electrical System must always be able to charge the batteries (except when the batteries are disconnected) to properly balance any power surplus. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/VesselPowerManager.h" line="101" column="50" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/VesselPowerManager.h" bodystart="101" bodyend="104"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselPowerManager_1adcb3ce3014c99a5e0afcd2415df72f09" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>HamJet::Types::AVX3Types::GensetContributionStrategy</type>
+        <definition>virtual HamJet::Types::AVX3Types::GensetContributionStrategy AVX3::VesselPowerManager::GensetContributionDemand</definition>
+        <argsstring>() const</argsstring>
+        <name>GensetContributionDemand</name>
+        <qualifiedname>AVX3::VesselPowerManager::GensetContributionDemand</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1SeriesHybridVesselPowerManager_1a90f4d120ed2155fa6b9a426f0ab2f51b">GensetContributionDemand</reimplementedby>
+        <briefdescription>
+<para>Returns the Genset Contribution Demand corresponding to the selected Vessel Power Mode. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This is only relevant for a Series Hybrid, so a default implementation of Not Fitted is provided. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/VesselPowerManager.h" line="109" column="70" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/VesselPowerManager.h" bodystart="109" bodyend="112"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>AVX3::NonHybridVesselPowerManager</label>
+        <link refid="classAVX3_1_1NonHybridVesselPowerManager"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>AVX3::ParallelHybridVesselPowerManager</label>
+        <link refid="classAVX3_1_1ParallelHybridVesselPowerManager"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>AVX3::SeriesHybridVesselPowerManager</label>
+        <link refid="classAVX3_1_1SeriesHybridVesselPowerManager"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>AVX3::VesselPowerManager</label>
+        <link refid="classAVX3_1_1VesselPowerManager"/>
+      </node>
+    </inheritancegraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/VesselPowerManager.h" line="15" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/VesselPowerManager.h" bodystart="16" bodyend="113"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1VesselPowerManager_1a71feecd89c89821f68504d743f3ea512" prot="public" virt="virtual"><scope>AVX3::VesselPowerManager</scope><name>BatteryDischargeIsAllowed</name></member>
+      <member refid="classAVX3_1_1VesselPowerManager_1a8bdd30b0b00b3c4a38948c6862f8ff41" prot="public" virt="pure-virtual"><scope>AVX3::VesselPowerManager</scope><name>ConserveEnergyInThreeAxisControl</name></member>
+      <member refid="classAVX3_1_1VesselPowerManager_1adcb3ce3014c99a5e0afcd2415df72f09" prot="public" virt="virtual"><scope>AVX3::VesselPowerManager</scope><name>GensetContributionDemand</name></member>
+      <member refid="classAVX3_1_1VesselPowerManager_1a8d46f075dd6bcd050d54b941840d1f6a" prot="public" virt="pure-virtual"><scope>AVX3::VesselPowerManager</scope><name>HandleButtonInputs</name></member>
+      <member refid="classAVX3_1_1VesselPowerManager_1aa0e3b85ee51d043a72f4fc7cd61da1b7" prot="public" virt="pure-virtual"><scope>AVX3::VesselPowerManager</scope><name>InAutomatic</name></member>
+      <member refid="classAVX3_1_1VesselPowerManager_1a2f91364b8b9b0d0813028f991b83d21d" prot="public" virt="pure-virtual"><scope>AVX3::VesselPowerManager</scope><name>InputsAvailableToOperator</name></member>
+      <member refid="classAVX3_1_1VesselPowerManager_1a57a221e6d0d0f59999e55e281c0d9f53" prot="public" virt="non-virtual"><scope>AVX3::VesselPowerManager</scope><name>InputSource</name></member>
+      <member refid="classAVX3_1_1VesselPowerManager_1a85036cb2004b316a0bba66ffe000dae5" prot="public" virt="pure-virtual"><scope>AVX3::VesselPowerManager</scope><name>PowerMode</name></member>
+      <member refid="classAVX3_1_1VesselPowerManager_1aa21fed11d850ade60f303d7de194e1d7" prot="public" virt="pure-virtual"><scope>AVX3::VesselPowerManager</scope><name>PowerModeSequence</name></member>
+      <member refid="classAVX3_1_1VesselPowerManager_1a62eb7f1ed10b22054ac15704aa2ea69b" prot="public" virt="pure-virtual"><scope>AVX3::VesselPowerManager</scope><name>SynchroniseToPeer</name></member>
+      <member refid="classAVX3_1_1VesselPowerManager_1ae545d5120347772bc53025cc027adf99" prot="public" virt="pure-virtual"><scope>AVX3::VesselPowerManager</scope><name>Tick</name></member>
+      <member refid="classAVX3_1_1VesselPowerManager_1ae17804dd4b15bd7a3fdf31366bfb6201" prot="public" virt="pure-virtual"><scope>AVX3::VesselPowerManager</scope><name>UpdateESS</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

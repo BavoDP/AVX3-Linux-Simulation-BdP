@@ -1,0 +1,209 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1AdjustableIndicator" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>AVX3::AdjustableIndicator</compoundname>
+    <basecompoundref refid="classAVX3_1_1Indicator" prot="public" virt="non-virtual">AVX3::Indicator</basecompoundref>
+    <derivedcompoundref refid="classAVX3_1_1BacklightIndicator" prot="public" virt="non-virtual">AVX3::BacklightIndicator</derivedcompoundref>
+    <derivedcompoundref refid="classAVX3_1_1PWMIndicator" prot="public" virt="non-virtual">AVX3::PWMIndicator</derivedcompoundref>
+    <includes refid="Indicator_8h" local="no">Indicator.h</includes>
+    <innerclass refid="classAVX3_1_1AdjustableIndicator_1_1LevelRamp" prot="protected">AVX3::AdjustableIndicator::LevelRamp</innerclass>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1AdjustableIndicator_1a01605ff9e9504fdf49ea9bdbf8678f47" prot="private" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t AVX3::AdjustableIndicator::_DefaultFullRampTime</definition>
+        <argsstring></argsstring>
+        <name>_DefaultFullRampTime</name>
+        <qualifiedname>AVX3::AdjustableIndicator::_DefaultFullRampTime</qualifiedname>
+        <initializer>= 2000</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Indicator.h" line="168" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Indicator.h" bodystart="168" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classAVX3_1_1AdjustableIndicator_1a8971262d3826405dda55a552500a1a15" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::AdjustableIndicator::AdjustableIndicator</definition>
+        <argsstring>(bool alwaysEnabled)</argsstring>
+        <name>AdjustableIndicator</name>
+        <qualifiedname>AVX3::AdjustableIndicator::AdjustableIndicator</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>alwaysEnabled</declname>
+        </param>
+        <briefdescription>
+<para>Create an <ref refid="classAVX3_1_1AdjustableIndicator" kindref="compound">AdjustableIndicator</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Must specify whether or not it is affected by the global &quot;Indication Enabled/Disabled&quot;. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Indicator.h" line="118" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Indicator.h" bodystart="118" bodyend="120"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1AdjustableIndicator_1ac845f4927d39bff5476fa33320ca0b2d" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void AVX3::AdjustableIndicator::Init</definition>
+        <argsstring>()=0</argsstring>
+        <name>Init</name>
+        <qualifiedname>AVX3::AdjustableIndicator::Init</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1BacklightIndicator_1af045c4753cc0dbac5f2aa8fa49f23d7a">Init</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1PWMIndicator_1aeace922f5986e37b6bc8347aac3d27ae">Init</reimplementedby>
+        <briefdescription>
+<para>Set the initial state of the <ref refid="classAVX3_1_1Indicator" kindref="compound">Indicator</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Should be called before use. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Indicator.h" line="124" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1AdjustableIndicator_1a6f87451310beadc2e5dfda3a565d3e43" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void AVX3::AdjustableIndicator::SetLevel</definition>
+        <argsstring>(uint16_t level, bool calibrated, bool ramped)=0</argsstring>
+        <name>SetLevel</name>
+        <qualifiedname>AVX3::AdjustableIndicator::SetLevel</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1BacklightIndicator_1aaf41f5875cf0f286914a01b0fcc37327">SetLevel</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1PWMIndicator_1a3f5196ec2408e5994b131d03e1760579">SetLevel</reimplementedby>
+        <param>
+          <type>uint16_t</type>
+          <declname>level</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>calibrated</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>ramped</declname>
+        </param>
+        <briefdescription>
+<para>Set the output level of the <ref refid="classAVX3_1_1Indicator" kindref="compound">Indicator</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Scale is from 0 to UINT16_MAX. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Indicator.h" line="129" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1AdjustableIndicator_1a7676775b23149fad8f24b33faa4309c9" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void AVX3::AdjustableIndicator::TickRamp</definition>
+        <argsstring>()=0</argsstring>
+        <name>TickRamp</name>
+        <qualifiedname>AVX3::AdjustableIndicator::TickRamp</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1BacklightIndicator_1a8c63d1e2a7c1f18bc62bec8e4b156975">TickRamp</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1PWMIndicator_1a4a5780098d6f02be7547ccb6e257b0f2">TickRamp</reimplementedby>
+        <briefdescription>
+<para>Adjustable Indicators must be able to &apos;ramp&apos; nicely from one level to the next. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Functionality depends on the actual type of <ref refid="classAVX3_1_1Indicator" kindref="compound">Indicator</ref>. For Indicators that are added to the <ref refid="classAVX3_1_1IlluminationManager" kindref="compound">IlluminationManager</ref> this is ticked by that class (every 10 ms at time of writing). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Indicator.h" line="135" column="22"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-func">
+      <memberdef kind="function" id="classAVX3_1_1AdjustableIndicator_1a1437b4b091e9d63884c964040da1555f" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>uint16_t</type>
+        <definition>uint16_t AVX3::AdjustableIndicator::CalibrateLevel</definition>
+        <argsstring>(uint16_t level, uint16_t calibratedLevelMax, uint16_t calibratedLevelMin)</argsstring>
+        <name>CalibrateLevel</name>
+        <qualifiedname>AVX3::AdjustableIndicator::CalibrateLevel</qualifiedname>
+        <param>
+          <type>uint16_t</type>
+          <declname>level</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>calibratedLevelMax</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>calibratedLevelMin</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Indicator.h" line="162" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Indicator.h" bodystart="162" bodyend="165"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>An Adjustable <ref refid="classAVX3_1_1Indicator" kindref="compound">Indicator</ref> is an <ref refid="classAVX3_1_1Indicator" kindref="compound">Indicator</ref> that can adjust its output level (go brighter/dimmer, or louder/quieter). </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>AVX3::AdjustableIndicator</label>
+        <link refid="classAVX3_1_1AdjustableIndicator"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>AVX3::BacklightIndicator</label>
+        <link refid="classAVX3_1_1BacklightIndicator"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AVX3::Indicator</label>
+        <link refid="classAVX3_1_1Indicator"/>
+      </node>
+      <node id="4">
+        <label>AVX3::PWMIndicator</label>
+        <link refid="classAVX3_1_1PWMIndicator"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>AVX3::TrackbarIndicator</label>
+        <link refid="classAVX3_1_1TrackbarIndicator"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>AVX3::AdjustableIndicator</label>
+        <link refid="classAVX3_1_1AdjustableIndicator"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AVX3::Indicator</label>
+        <link refid="classAVX3_1_1Indicator"/>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Indicator.h" line="112" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Indicator.h" bodystart="113" bodyend="169"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1Indicator_1a743d57a1962c9956aa7468888837f135" prot="protected" virt="non-virtual"><scope>AVX3::AdjustableIndicator</scope><name>_alwaysEnabled</name></member>
+      <member refid="classAVX3_1_1AdjustableIndicator_1a01605ff9e9504fdf49ea9bdbf8678f47" prot="private" virt="non-virtual"><scope>AVX3::AdjustableIndicator</scope><name>_DefaultFullRampTime</name></member>
+      <member refid="classAVX3_1_1Indicator_1a69f830ab28636ca605abd80884bc72fc" prot="protected" virt="non-virtual"><scope>AVX3::AdjustableIndicator</scope><name>_indicationIsEnabled</name></member>
+      <member refid="classAVX3_1_1Indicator_1ae64b20b1732ff2ef57efbeece3ff67f8" prot="protected" virt="non-virtual"><scope>AVX3::AdjustableIndicator</scope><name>_isLocked</name></member>
+      <member refid="classAVX3_1_1AdjustableIndicator_1a8971262d3826405dda55a552500a1a15" prot="public" virt="non-virtual"><scope>AVX3::AdjustableIndicator</scope><name>AdjustableIndicator</name></member>
+      <member refid="classAVX3_1_1AdjustableIndicator_1a1437b4b091e9d63884c964040da1555f" prot="protected" virt="non-virtual"><scope>AVX3::AdjustableIndicator</scope><name>CalibrateLevel</name></member>
+      <member refid="classAVX3_1_1Indicator_1a2322790be70a86ad9f6c95c673313b02" prot="public" virt="non-virtual"><scope>AVX3::AdjustableIndicator</scope><name>EnableIndication</name></member>
+      <member refid="classAVX3_1_1Indicator_1a411eb23a8adc54d8d25bea0e01379cce" prot="public" virt="non-virtual"><scope>AVX3::AdjustableIndicator</scope><name>HandleOperatingConditionChanged</name></member>
+      <member refid="classAVX3_1_1Indicator_1a7e4f6ff07199a5ba64ba2a4b4d153a64" prot="public" virt="non-virtual"><scope>AVX3::AdjustableIndicator</scope><name>IndicationIsEnabled</name></member>
+      <member refid="classAVX3_1_1Indicator_1a95d2750908745da57f3c4630f9ba019d" prot="public" virt="non-virtual"><scope>AVX3::AdjustableIndicator</scope><name>Indicator</name></member>
+      <member refid="classAVX3_1_1AdjustableIndicator_1ac845f4927d39bff5476fa33320ca0b2d" prot="public" virt="pure-virtual"><scope>AVX3::AdjustableIndicator</scope><name>Init</name></member>
+      <member refid="classAVX3_1_1Indicator_1a86d7f70e9103cc04f7446fc293c8a68c" prot="public" virt="non-virtual"><scope>AVX3::AdjustableIndicator</scope><name>Set</name></member>
+      <member refid="classAVX3_1_1AdjustableIndicator_1a6f87451310beadc2e5dfda3a565d3e43" prot="public" virt="pure-virtual"><scope>AVX3::AdjustableIndicator</scope><name>SetLevel</name></member>
+      <member refid="classAVX3_1_1Indicator_1a81a589a46b07b4a6c4be122859d08ee1" prot="public" virt="pure-virtual"><scope>AVX3::AdjustableIndicator</scope><name>SetState</name></member>
+      <member refid="classAVX3_1_1AdjustableIndicator_1a7676775b23149fad8f24b33faa4309c9" prot="public" virt="pure-virtual"><scope>AVX3::AdjustableIndicator</scope><name>TickRamp</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

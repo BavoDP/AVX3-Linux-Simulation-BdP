@@ -1,0 +1,1854 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver" kind="class" language="C++" prot="public">
+    <compoundname>HamJet::Drivers::FT810GraphicsDriver</compoundname>
+    <basecompoundref refid="classHamJet_1_1Drivers_1_1GraphicsDriver" prot="public" virt="non-virtual">HamJet::Drivers::GraphicsDriver</basecompoundref>
+    <includes refid="FT810GraphicsDriver_8h" local="no">FT810GraphicsDriver.h</includes>
+    <innerclass refid="structHamJet_1_1Drivers_1_1FT810GraphicsDriver_1_1FT810ScreenConfiguration" prot="public">HamJet::Drivers::FT810GraphicsDriver::FT810ScreenConfiguration</innerclass>
+    <innerclass refid="structHamJet_1_1Drivers_1_1FT810GraphicsDriver_1_1GraphicsContext" prot="private">HamJet::Drivers::FT810GraphicsDriver::GraphicsContext</innerclass>
+    <innerclass refid="structHamJet_1_1Drivers_1_1FT810GraphicsDriver_1_1GraphicsState" prot="private">HamJet::Drivers::FT810GraphicsDriver::GraphicsState</innerclass>
+    <sectiondef kind="private-type">
+      <memberdef kind="enum" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1aa4728b6cc499cd023410a6bae9231927" prot="private" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>DriverStatus</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::DriverStatus</qualifiedname>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1aa4728b6cc499cd023410a6bae9231927a88183b946cc5f0e8c96b2e66e1c74a7e" prot="private">
+          <name>Unknown</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1aa4728b6cc499cd023410a6bae9231927aef250bffffc4ee908f90c0014727f98e" prot="private">
+          <name>PoweredDown</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1aa4728b6cc499cd023410a6bae9231927a1d4b30628cb1c40abcb826f4cbb12614" prot="private">
+          <name>WaitingOnPowerUp</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1aa4728b6cc499cd023410a6bae9231927a851b1f9199fad2648cf277e1425ef300" prot="private">
+          <name>SendingActiveCommand</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1aa4728b6cc499cd023410a6bae9231927a11d2078a130cc247ad96c9465e04abd2" prot="private">
+          <name>CheckingDeviceID</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1aa4728b6cc499cd023410a6bae9231927a335984c76cad0b8dd554d710dd179df4" prot="private">
+          <name>SendingInitialisationSequence</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1aa4728b6cc499cd023410a6bae9231927a73cf8e811d7e3410f90c79606274bf70" prot="private">
+          <name>InitDelay</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1aa4728b6cc499cd023410a6bae9231927ae7d31fc0602fb2ede144d18cdffd816b" prot="private">
+          <name>Ready</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1aa4728b6cc499cd023410a6bae9231927a466d6ae7800a2fd4885a915b0f444ffb" prot="private">
+          <name>WritingCommandBuffer</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="112" column="9" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" bodystart="113" bodyend="123"/>
+      </memberdef>
+      <memberdef kind="enum" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a6ec4dffec9c69d0ade4676359ab94453" prot="private" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>HostCommand</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::HostCommand</qualifiedname>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a6ec4dffec9c69d0ade4676359ab94453a4d3d769b812b6faa6b76e1a8abaece2d" prot="private">
+          <name>Active</name>
+          <initializer>= 0x00</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a6ec4dffec9c69d0ade4676359ab94453a2dbec34a65724db94f81e8533ee18192" prot="private">
+          <name>Standby</name>
+          <initializer>= 0x41</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a6ec4dffec9c69d0ade4676359ab94453a243924bfd56a682be235638b53961e09" prot="private">
+          <name>Sleep</name>
+          <initializer>= 0x42</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a6ec4dffec9c69d0ade4676359ab94453a00e0c15a21789e48d23c3f27d902aa25" prot="private">
+          <name>Powerdown</name>
+          <initializer>= 0x50</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="125" column="9" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" bodystart="126" bodyend="131"/>
+      </memberdef>
+      <memberdef kind="enum" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373" prot="private" static="no" strong="no">
+        <type>uint32_t</type>
+        <name>FT810MemoryMapAddress</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::FT810MemoryMapAddress</qualifiedname>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373a4dc6850c6248b304f0c4888a5930c039" prot="private">
+          <name>RAM_G</name>
+          <initializer>= 0x000000</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373a7a359bd659105dbd471abc3593aaf41e" prot="private">
+          <name>RAM_DL</name>
+          <initializer>= 0x300000</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373a051173fce4438c23761c5ca79fce915a" prot="private">
+          <name>RAM_REG</name>
+          <initializer>= 0x302000</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373ab70aacccc26b4a37e0d1708fabc9a10f" prot="private">
+          <name>RAM_CMD</name>
+          <initializer>= 0x308000</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373ad3d15d94ff97b03efb94e775e10c9c6b" prot="private">
+          <name>REG_ID</name>
+          <initializer>= RAM_REG + 0x0000</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373a184cfe639a7b1ac465bed0ab74921247" prot="private">
+          <name>REG_CMD_READ</name>
+          <initializer>= RAM_REG + 0x00F8</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373a6d05a7bca8eb05661c1ab425d3714f8b" prot="private">
+          <name>REG_CMD_WRITE</name>
+          <initializer>= RAM_REG + 0x00FC</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373ad22e23fe6a200fc639251f11195bb6ca" prot="private">
+          <name>REG_CMD_DL</name>
+          <initializer>= RAM_REG + 0x0100</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373a71543530565f9f8b16431efb13094929" prot="private">
+          <name>REG_HCYCLE</name>
+          <initializer>= RAM_REG + 0x2C</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373a0ab2fb78f4f38b6559a11575eccdbbb2" prot="private">
+          <name>REG_HOFFSET</name>
+          <initializer>= RAM_REG + 0x30</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373a8d1bbbe1238f0f73097b012314ed7de9" prot="private">
+          <name>REG_HSIZE</name>
+          <initializer>= RAM_REG + 0x34</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373a2daa3dbb32c72ee0bee27463f9266755" prot="private">
+          <name>REG_HSYNC0</name>
+          <initializer>= RAM_REG + 0x38</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373a7d5693d7d6d95ac927a6962d4719432c" prot="private">
+          <name>REG_HSYNC1</name>
+          <initializer>= RAM_REG + 0x3C</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373adcc960e2c1aa54bc3c375443e441196c" prot="private">
+          <name>REG_VCYCLE</name>
+          <initializer>= RAM_REG + 0x40</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373aceb915ff6f9b833ecb90aff835fad72c" prot="private">
+          <name>REG_VOFFSET</name>
+          <initializer>= RAM_REG + 0x44</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373a9da302e931bbead8e336af004a3078e6" prot="private">
+          <name>REG_VSIZE</name>
+          <initializer>= RAM_REG + 0x48</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373a25002ed6fcacf99db7199fea637ab498" prot="private">
+          <name>REG_VSYNC0</name>
+          <initializer>= RAM_REG + 0x4C</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373aeb6a318e7385d7cd1c4d80a1a71e90f9" prot="private">
+          <name>REG_VSYNC1</name>
+          <initializer>= RAM_REG + 0x50</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373aef856943e7804ecac10d481134dec5b9" prot="private">
+          <name>REG_SWIZZLE</name>
+          <initializer>= RAM_REG + 0x64</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373a9ddecdff65ce0b1e1191890eb55cc236" prot="private">
+          <name>REG_PCLK_POL</name>
+          <initializer>= RAM_REG + 0x6C</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373ad53463d086a11717d526fa726b61a26e" prot="private">
+          <name>REG_PCLK</name>
+          <initializer>= RAM_REG + 0x70</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373a47a5030d5d7776348a56fa922899a515" prot="private">
+          <name>REG_GPIOX_DIR</name>
+          <initializer>= RAM_REG + 0x98</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373aeea61348d10cc8286897ce174e1a8fea" prot="private">
+          <name>REG_GPIOX</name>
+          <initializer>= RAM_REG + 0x9C</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373a9e45d15764a78a82d0b75e12578b74c9" prot="private">
+          <name>REG_DLSWAP</name>
+          <initializer>= RAM_REG + 0x54</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="133" column="9" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" bodystart="134" bodyend="163"/>
+      </memberdef>
+      <memberdef kind="enum" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765c" prot="private" static="no" strong="no">
+        <type></type>
+        <name>InitialisationSequenceSteps</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::InitialisationSequenceSteps</qualifiedname>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765caf882b691afb1f0b7c91d41608211c5fb" prot="private">
+          <name>VSIZE</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765ca9108d98e45bb4404a0d4c75be07b9370" prot="private">
+          <name>First</name>
+          <initializer>= VSIZE</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765cabc4c560db4391ae7320cc45ab7824d0d" prot="private">
+          <name>HSIZE</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765cac33c2c5aa0d0e72b350933ff62cc8c86" prot="private">
+          <name>HCYCLE</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765ca51dfe2bdac26b5839133641199653353" prot="private">
+          <name>HOFFSET</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765caedd994f75130676453a60fdd5c33403e" prot="private">
+          <name>HSYNC0</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765ca56166b130df2c8613d8dfb0f491dd0b2" prot="private">
+          <name>HSYNC1</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765ca0182b445a55a538cf03635e53ba7d1fe" prot="private">
+          <name>VCYCLE</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765ca41c9e37498e1c70199d4af18e47ea2cc" prot="private">
+          <name>VOFFSET</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765caa2c53db9f9682fc8561b3e0a2876d25b" prot="private">
+          <name>VSYNC0</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765ca43ad4c967eb7a5a33dce853b88d9015e" prot="private">
+          <name>VSYNC1</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765ca988e9dfa505ccb0626789b20a53e812c" prot="private">
+          <name>SWIZZLE</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765ca9ec54ed4e7cb178c5daf1e194e84b8d2" prot="private">
+          <name>PCLK_POL</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765ca0514459b298b7bdb136628594e78cb73" prot="private">
+          <name>RAM_DL_0</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765ca59a6370238b8333aa9d3ab80252611d1" prot="private">
+          <name>RAM_DL_4</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765ca1fbab40821f5b5d37b8bd97d7fd90eea" prot="private">
+          <name>RAM_DL_8</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765ca059cdc5c46dc5111f925017c7d84a408" prot="private">
+          <name>DLSWAP</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765ca98f9dbaf7d71f2fd53af75fe40273d8b" prot="private">
+          <name>PCLK</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765ca94d917e741243312b22bb93c1da1060f" prot="private">
+          <name>Count</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="168" column="9" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" bodystart="169" bodyend="200"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a2d6c48d493e16a4311e0035f7a887e58" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1Drivers_1_1SPIMasterDriver" kindref="compound">HamJet::Drivers::SPIMasterDriver</ref> &amp;</type>
+        <definition>HamJet::Drivers::SPIMasterDriver&amp; HamJet::Drivers::FT810GraphicsDriver::_spi</definition>
+        <argsstring></argsstring>
+        <name>_spi</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::_spi</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="253" column="42" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" bodystart="253" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1aa9a1cc6319848bd51fd12eb149c4d29a" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1Drivers_1_1GPIODriver" kindref="compound">HamJet::Drivers::GPIODriver</ref> &amp;</type>
+        <definition>HamJet::Drivers::GPIODriver&amp; HamJet::Drivers::FT810GraphicsDriver::_csPort</definition>
+        <argsstring></argsstring>
+        <name>_csPort</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::_csPort</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="254" column="37" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" bodystart="254" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1acf2dfdda40c48e5a075a7fdf313d33f9" prot="private" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Drivers::FT810GraphicsDriver::_csPin</definition>
+        <argsstring></argsstring>
+        <name>_csPin</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::_csPin</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="255" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" bodystart="255" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a488a6c3f739f598632aa53aca7e94a9f" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1Drivers_1_1GPIODriver" kindref="compound">HamJet::Drivers::GPIODriver</ref> &amp;</type>
+        <definition>HamJet::Drivers::GPIODriver&amp; HamJet::Drivers::FT810GraphicsDriver::_pdPort</definition>
+        <argsstring></argsstring>
+        <name>_pdPort</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::_pdPort</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="256" column="37" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" bodystart="256" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a51f90ad51e7f3aff437674772652be70" prot="private" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Drivers::FT810GraphicsDriver::_pdPin</definition>
+        <argsstring></argsstring>
+        <name>_pdPin</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::_pdPin</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="257" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" bodystart="257" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a6468e41e7f756d4052af8710820b6ef3" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Patterns_1_1Functor" kindref="compound">HamJet::RTE::Patterns::Functor</ref>&lt; <ref refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver" kindref="compound">FT810GraphicsDriver</ref>, void, bool &gt;</type>
+        <definition>HamJet::RTE::Patterns::Functor&lt;FT810GraphicsDriver, void, bool&gt; HamJet::Drivers::FT810GraphicsDriver::_spiWriteOperationCompleteCallback</definition>
+        <argsstring></argsstring>
+        <name>_spiWriteOperationCompleteCallback</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::_spiWriteOperationCompleteCallback</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="259" column="40" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" bodystart="259" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1adaa87220e4cc97d819cc662f0229035c" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Patterns_1_1Functor" kindref="compound">HamJet::RTE::Patterns::Functor</ref>&lt; <ref refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver" kindref="compound">FT810GraphicsDriver</ref>, void, bool &gt;</type>
+        <definition>HamJet::RTE::Patterns::Functor&lt;FT810GraphicsDriver, void, bool&gt; HamJet::Drivers::FT810GraphicsDriver::_spiReadOperationCompleteCallback</definition>
+        <argsstring></argsstring>
+        <name>_spiReadOperationCompleteCallback</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::_spiReadOperationCompleteCallback</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="260" column="40" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" bodystart="260" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1ab715411c04fa47dfad398dc2bd52f00a" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Patterns_1_1Functor" kindref="compound">HamJet::RTE::Patterns::Functor</ref>&lt; <ref refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver" kindref="compound">FT810GraphicsDriver</ref>, void, bool &gt;</type>
+        <definition>HamJet::RTE::Patterns::Functor&lt;FT810GraphicsDriver, void, bool&gt; HamJet::Drivers::FT810GraphicsDriver::_spiCommandBufferWriteOperationCompleteCallback</definition>
+        <argsstring></argsstring>
+        <name>_spiCommandBufferWriteOperationCompleteCallback</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::_spiCommandBufferWriteOperationCompleteCallback</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="261" column="40" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" bodystart="261" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a80a0718b1dd6370c945cfa9d000a7052" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Timing_1_1ExpiryTimer" kindref="compound">HamJet::RTE::Timing::ExpiryTimer</ref></type>
+        <definition>HamJet::RTE::Timing::ExpiryTimer HamJet::Drivers::FT810GraphicsDriver::_initialisationDelayTimer</definition>
+        <argsstring></argsstring>
+        <name>_initialisationDelayTimer</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::_initialisationDelayTimer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="270" column="42" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" bodystart="270" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1aa24b44631b0e7d9e45c886f3c330f724" prot="private" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t HamJet::Drivers::FT810GraphicsDriver::_txRxBuffer[_TxRxBufferSize]</definition>
+        <argsstring>[_TxRxBufferSize]</argsstring>
+        <name>_txRxBuffer</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::_txRxBuffer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="279" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" bodystart="279" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a7f6c809ea2118967328f3d8a4b6cf588" prot="private" static="no" mutable="no">
+        <type><ref refid="namespaceHamJet_1_1RTE_1_1Collections_1a0e7f664683febdd7b0f5c1ae38bd8df1" kindref="member">HamJet::RTE::Collections::ByteMinQueue</ref>&lt; _CoprocessorCommandQueueCapacity &gt;</type>
+        <definition>HamJet::RTE::Collections::ByteMinQueue&lt;_CoprocessorCommandQueueCapacity&gt; HamJet::Drivers::FT810GraphicsDriver::_coProcessorCommandQueue</definition>
+        <argsstring></argsstring>
+        <name>_coProcessorCommandQueue</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::_coProcessorCommandQueue</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="301" column="48" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" bodystart="301" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4a2281d8e6c98e62ba71f9e38c63394b" prot="private" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Drivers::FT810GraphicsDriver::_commandBufferWritePointer</definition>
+        <argsstring></argsstring>
+        <name>_commandBufferWritePointer</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::_commandBufferWritePointer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="305" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" bodystart="305" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1ad635b402aa8aef47cbd3b2292ca6b0be" prot="private" static="no" mutable="no">
+        <type>GraphicsContext</type>
+        <definition>GraphicsContext HamJet::Drivers::FT810GraphicsDriver::_graphicsContext</definition>
+        <argsstring></argsstring>
+        <name>_graphicsContext</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::_graphicsContext</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="307" column="25" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" bodystart="307" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a3e9c528dfe7c7151f93a5e2d414654e8" prot="private" static="no" mutable="no">
+        <type>GraphicsState</type>
+        <definition>GraphicsState HamJet::Drivers::FT810GraphicsDriver::_graphicsState</definition>
+        <argsstring></argsstring>
+        <name>_graphicsState</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::_graphicsState</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="308" column="23" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" bodystart="308" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1aa268966ee29cf6821737238fa7b0a6b9" prot="private" static="no" mutable="no">
+        <type>DriverStatus</type>
+        <definition>DriverStatus HamJet::Drivers::FT810GraphicsDriver::_driverStatus</definition>
+        <argsstring></argsstring>
+        <name>_driverStatus</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::_driverStatus</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="309" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" bodystart="309" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9e786764261b426dd103c744bce1c0e3" prot="private" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t HamJet::Drivers::FT810GraphicsDriver::_InitialisationRegisterAddresses[InitialisationSequenceSteps::Count]</definition>
+        <argsstring>[InitialisationSequenceSteps::Count]</argsstring>
+        <name>_InitialisationRegisterAddresses</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::_InitialisationRegisterAddresses</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="264" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" bodystart="264" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a13fe706bc18843f01af659eb7c1283be" prot="private" static="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Drivers::FT810GraphicsDriver::_InitialisationRegisterValues[InitialisationSequenceSteps::Count]</definition>
+        <argsstring>[InitialisationSequenceSteps::Count]</argsstring>
+        <name>_InitialisationRegisterValues</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::_InitialisationRegisterValues</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="265" column="25" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" bodystart="265" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1ab8037e339b3abbcb1ee05a06f75e639c" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t HamJet::Drivers::FT810GraphicsDriver::_ExpectedDeviceID</definition>
+        <argsstring></argsstring>
+        <name>_ExpectedDeviceID</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::_ExpectedDeviceID</qualifiedname>
+        <initializer>= 0x7C</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="268" column="34" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" bodystart="268" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a11e64f9b1d180ad9ebdb2f43f6f05c7f" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Drivers::FT810GraphicsDriver::_TogglePowerWaitTimeInMs</definition>
+        <argsstring></argsstring>
+        <name>_TogglePowerWaitTimeInMs</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::_TogglePowerWaitTimeInMs</qualifiedname>
+        <initializer>= 20</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="272" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" bodystart="272" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a904f0d245e0ca67c0cb825f61a28a38c" prot="private" static="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Drivers::FT810GraphicsDriver::_initBacklightDelayInMs</definition>
+        <argsstring></argsstring>
+        <name>_initBacklightDelayInMs</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::_initBacklightDelayInMs</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="275" column="25" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" bodystart="275" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a29189154e1ca24af2c98f2fb9a26d27b" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Drivers::FT810GraphicsDriver::_TxRxBufferSize</definition>
+        <argsstring></argsstring>
+        <name>_TxRxBufferSize</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::_TxRxBufferSize</qualifiedname>
+        <initializer>= 168</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="278" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" bodystart="278" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a0753dd46b2c3a6aeaa4502adb49d8765" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Drivers::FT810GraphicsDriver::_WriteHeaderSize</definition>
+        <argsstring></argsstring>
+        <name>_WriteHeaderSize</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::_WriteHeaderSize</qualifiedname>
+        <initializer>= 3</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="282" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" bodystart="282" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1af98e63d301da0889074741b03f07df13" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Drivers::FT810GraphicsDriver::_MaxCommandLength</definition>
+        <argsstring></argsstring>
+        <name>_MaxCommandLength</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::_MaxCommandLength</qualifiedname>
+        <initializer>= _TxRxBufferSize - _WriteHeaderSize</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="283" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" bodystart="283" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a55aedb03b3513af74e01bf92f5bf8097" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Drivers::FT810GraphicsDriver::_CoprocessorCommandBufferLength</definition>
+        <argsstring></argsstring>
+        <name>_CoprocessorCommandBufferLength</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::_CoprocessorCommandBufferLength</qualifiedname>
+        <initializer>= 4096</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="285" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" bodystart="285" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9baf45352ff4ddb4232e446746156ed4" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Drivers::FT810GraphicsDriver::_CoprocessorCommandQueueCapacity</definition>
+        <argsstring></argsstring>
+        <name>_CoprocessorCommandQueueCapacity</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::_CoprocessorCommandQueueCapacity</qualifiedname>
+        <initializer>= 4096</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="300" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" bodystart="300" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a2e71eb0618321ed8dc4c26f174b92f5b" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Drivers::FT810GraphicsDriver::_GraphicsRAMImageSize</definition>
+        <argsstring></argsstring>
+        <name>_GraphicsRAMImageSize</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::_GraphicsRAMImageSize</qualifiedname>
+        <initializer>= 1024</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="314" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" bodystart="314" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a5ef517e3d374b50cc604605e1bbb314b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::Drivers::FT810GraphicsDriver::FT810GraphicsDriver</definition>
+        <argsstring>(SPIMasterDriver &amp;spi, GPIODriver &amp;ldEnPort, uint32_t ldEnPin, GPIODriver &amp;csPort, uint32_t csPin, GPIODriver &amp;pdPort, uint32_t pdPin)</argsstring>
+        <name>FT810GraphicsDriver</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::FT810GraphicsDriver</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Drivers_1_1SPIMasterDriver" kindref="compound">SPIMasterDriver</ref> &amp;</type>
+          <declname>spi</declname>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1Drivers_1_1GPIODriver" kindref="compound">GPIODriver</ref> &amp;</type>
+          <declname>ldEnPort</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>ldEnPin</declname>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1Drivers_1_1GPIODriver" kindref="compound">GPIODriver</ref> &amp;</type>
+          <declname>csPort</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>csPin</declname>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1Drivers_1_1GPIODriver" kindref="compound">GPIODriver</ref> &amp;</type>
+          <declname>pdPort</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>pdPin</declname>
+        </param>
+        <briefdescription>
+<para><ref refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver" kindref="compound">FT810GraphicsDriver</ref> Constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="25" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a5807e5f19ec4f0c504b9b8392c5124b4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::FT810GraphicsDriver::Configure</definition>
+        <argsstring>(const FT810ScreenConfiguration &amp;config)</argsstring>
+        <name>Configure</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::Configure</qualifiedname>
+        <param>
+          <type>const <ref refid="structHamJet_1_1Drivers_1_1FT810GraphicsDriver_1_1FT810ScreenConfiguration" kindref="compound">FT810ScreenConfiguration</ref> &amp;</type>
+          <declname>config</declname>
+        </param>
+        <briefdescription>
+<para>Configure the Driver for the specific Screen Driver IC being used. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="64" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a58fc8fc259b24485c1050ed61843fdfa" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="ErrorNo_8h_1ab953c509ebed17f413898dff3bd07248" kindref="member">ErrorNo</ref></type>
+        <definition>ErrorNo HamJet::Drivers::FT810GraphicsDriver::Status</definition>
+        <argsstring>() const override</argsstring>
+        <name>Status</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::Status</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1GraphicsDriver_1a9f07271eb77003f87b5f9cd583fdadcc">Status</reimplements>
+        <briefdescription>
+<para>Gives the status of the device. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="68" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a61ccec808fd29ff5a2afa1f166557d64" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="ErrorNo_8h_1ab953c509ebed17f413898dff3bd07248" kindref="member">ErrorNo</ref></type>
+        <definition>ErrorNo HamJet::Drivers::FT810GraphicsDriver::Init</definition>
+        <argsstring>() override</argsstring>
+        <name>Init</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::Init</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1GraphicsDriver_1abbd2f4de42708027da9702d438c7e0b7">Init</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classHamJet_1_1Drivers_1_1GraphicsDriver_1abbd2f4de42708027da9702d438c7e0b7" kindref="member">GraphicsDriver::Init</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="72" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1ab41b2f138b47b574b4be58a1c7110bdd" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool HamJet::Drivers::FT810GraphicsDriver::BeginUpdate</definition>
+        <argsstring>() override</argsstring>
+        <name>BeginUpdate</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::BeginUpdate</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1GraphicsDriver_1af82f499b58ec952f8661763336181145">BeginUpdate</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classHamJet_1_1Drivers_1_1GraphicsDriver_1af82f499b58ec952f8661763336181145" kindref="member">GraphicsDriver::BeginUpdate</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="76" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a98bd016ab925dc9ec0696992f7678234" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool HamJet::Drivers::FT810GraphicsDriver::EndUpdate</definition>
+        <argsstring>() override</argsstring>
+        <name>EndUpdate</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::EndUpdate</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1GraphicsDriver_1a0af18fce9e1d63efc6d58e59521a9bbd">EndUpdate</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classHamJet_1_1Drivers_1_1GraphicsDriver_1a0af18fce9e1d63efc6d58e59521a9bbd" kindref="member">GraphicsDriver::EndUpdate</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="80" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a35286f76cc06fcc00624914797e1505e" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::FT810GraphicsDriver::DrawText</definition>
+        <argsstring>(const RGBColour &amp;colour, int32_t x, int32_t y, TextAnchor anchor, TextFont font, const char *ptext, uint32_t textLength) override</argsstring>
+        <name>DrawText</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::DrawText</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1GraphicsDriver_1aa25a5bc0de2b6e303c841be83474024e">DrawText</reimplements>
+        <param>
+          <type>const <ref refid="structHamJet_1_1Drivers_1_1RGBColour" kindref="compound">RGBColour</ref> &amp;</type>
+          <declname>colour</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>y</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Drivers_1a42a12533bf3b36f4f1db0ed5e5fca167" kindref="member">TextAnchor</ref></type>
+          <declname>anchor</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Drivers_1afed6b0e8bf48f44e3aa49cf0b07f2bbb" kindref="member">TextFont</ref></type>
+          <declname>font</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>ptext</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>textLength</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classHamJet_1_1Drivers_1_1GraphicsDriver_1aa25a5bc0de2b6e303c841be83474024e" kindref="member">GraphicsDriver::DrawText</ref> etc </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="84" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1ab29fb2cdc99d1827d1b766cfaf2b118d" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::FT810GraphicsDriver::DrawNumber</definition>
+        <argsstring>(const RGBColour &amp;colour, int32_t x, int32_t y, TextAnchor anchor, TextFont font, int32_t number) override</argsstring>
+        <name>DrawNumber</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::DrawNumber</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1GraphicsDriver_1a76aa7d633cb44dfef990980862661331">DrawNumber</reimplements>
+        <param>
+          <type>const <ref refid="structHamJet_1_1Drivers_1_1RGBColour" kindref="compound">RGBColour</ref> &amp;</type>
+          <declname>colour</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>y</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Drivers_1a42a12533bf3b36f4f1db0ed5e5fca167" kindref="member">TextAnchor</ref></type>
+          <declname>anchor</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Drivers_1afed6b0e8bf48f44e3aa49cf0b07f2bbb" kindref="member">TextFont</ref></type>
+          <declname>font</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>number</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="86" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a6a5b23380bba3174f5dafa5fabaf444a" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::FT810GraphicsDriver::DrawLine</definition>
+        <argsstring>(const RGBColour &amp;colour, int32_t x1, int32_t y1, int32_t x2, int32_t y2, uint32_t lineWidth) override</argsstring>
+        <name>DrawLine</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::DrawLine</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1GraphicsDriver_1adbb6df3604ab8e34086d7a0ab1df856f">DrawLine</reimplements>
+        <param>
+          <type>const <ref refid="structHamJet_1_1Drivers_1_1RGBColour" kindref="compound">RGBColour</ref> &amp;</type>
+          <declname>colour</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>x1</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>y1</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>x2</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>y2</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>lineWidth</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="87" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a5db836ce99d5f1de956240c989692eb0" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::FT810GraphicsDriver::DrawRectangle</definition>
+        <argsstring>(const RGBColour &amp;colour, int32_t x1, int32_t y1, int32_t x2, int32_t y2, uint32_t radius) override</argsstring>
+        <name>DrawRectangle</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::DrawRectangle</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1GraphicsDriver_1a745f34d275e21c9ad571d12c26d5def0">DrawRectangle</reimplements>
+        <param>
+          <type>const <ref refid="structHamJet_1_1Drivers_1_1RGBColour" kindref="compound">RGBColour</ref> &amp;</type>
+          <declname>colour</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>x1</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>y1</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>x2</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>y2</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>radius</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="88" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9f24dd94f973fe15ee8221adcfee4429" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::FT810GraphicsDriver::DrawCircle</definition>
+        <argsstring>(const RGBColour &amp;colour, int32_t x, int32_t y, uint32_t radius) override</argsstring>
+        <name>DrawCircle</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::DrawCircle</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1GraphicsDriver_1a35ec2c66be849fd3a112e5184fe47fc7">DrawCircle</reimplements>
+        <param>
+          <type>const <ref refid="structHamJet_1_1Drivers_1_1RGBColour" kindref="compound">RGBColour</ref> &amp;</type>
+          <declname>colour</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>y</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>radius</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="89" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a867b9c9c7a3f675dabce182d4973664f" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::FT810GraphicsDriver::DrawScrollbar</definition>
+        <argsstring>(const RGBColour &amp;sliderColour, const RGBColour &amp;backgroundColour, int32_t x, int32_t y, uint32_t width, uint32_t height, uint16_t value, uint32_t size, uint16_t range) override</argsstring>
+        <name>DrawScrollbar</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::DrawScrollbar</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1GraphicsDriver_1ad16531a10a0e2189628d460601a812b8">DrawScrollbar</reimplements>
+        <param>
+          <type>const <ref refid="structHamJet_1_1Drivers_1_1RGBColour" kindref="compound">RGBColour</ref> &amp;</type>
+          <declname>sliderColour</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structHamJet_1_1Drivers_1_1RGBColour" kindref="compound">RGBColour</ref> &amp;</type>
+          <declname>backgroundColour</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>y</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>width</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>height</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>size</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>range</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="90" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a7aea9dc774ac581f13d76d06f335918e" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::FT810GraphicsDriver::DrawToggle</definition>
+        <argsstring>(const RGBColour &amp;textColour, const RGBColour &amp;knobColour, const RGBColour &amp;backgroundColour, int32_t x, int32_t y, uint32_t width, TextFont font, bool on, const char *ponLabel, uint32_t onLabelLength, const char *poffLabel, uint32_t offLabelLength) override</argsstring>
+        <name>DrawToggle</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::DrawToggle</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1GraphicsDriver_1a11ef8fa100e726e162eebbab3c9d8127">DrawToggle</reimplements>
+        <param>
+          <type>const <ref refid="structHamJet_1_1Drivers_1_1RGBColour" kindref="compound">RGBColour</ref> &amp;</type>
+          <declname>textColour</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structHamJet_1_1Drivers_1_1RGBColour" kindref="compound">RGBColour</ref> &amp;</type>
+          <declname>knobColour</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structHamJet_1_1Drivers_1_1RGBColour" kindref="compound">RGBColour</ref> &amp;</type>
+          <declname>backgroundColour</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>y</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>width</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Drivers_1afed6b0e8bf48f44e3aa49cf0b07f2bbb" kindref="member">TextFont</ref></type>
+          <declname>font</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>on</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>ponLabel</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>onLabelLength</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>poffLabel</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>offLabelLength</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="92" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a937d8fb6eb16211fcbfaa7df50a3c17b" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::FT810GraphicsDriver::LoadImage</definition>
+        <argsstring>(uint_fast8_t id, const uint8_t *pdata, uint32_t ndata) override</argsstring>
+        <name>LoadImage</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::LoadImage</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1GraphicsDriver_1a441d48294cd20887a13a7e79f62b04ca">LoadImage</reimplements>
+        <param>
+          <type>uint_fast8_t</type>
+          <declname>id</declname>
+        </param>
+        <param>
+          <type>const uint8_t *</type>
+          <declname>pdata</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>ndata</declname>
+        </param>
+        <briefdescription>
+<para>In this implementation, the data is expected to come from a .binh file generated by img_cvt.exe -f 1 Only supports L1 Bitmap format (1 bit per pixel). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Each pixel is drawn as the given colour, or transparent, depending on the pixel value. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="100" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a1efcbb258c2d6a7f5e1d5a3ba3f197e1" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::FT810GraphicsDriver::DrawImage</definition>
+        <argsstring>(const RGBColour &amp;colour, uint_fast8_t id, int32_t x, int32_t y, uint16_t width, uint16_t height) override</argsstring>
+        <name>DrawImage</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::DrawImage</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1GraphicsDriver_1ab038eea8962955fdf78d3e7b8f9731c4">DrawImage</reimplements>
+        <param>
+          <type>const <ref refid="structHamJet_1_1Drivers_1_1RGBColour" kindref="compound">RGBColour</ref> &amp;</type>
+          <declname>colour</declname>
+        </param>
+        <param>
+          <type>uint_fast8_t</type>
+          <declname>id</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>y</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>width</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>height</declname>
+        </param>
+        <briefdescription>
+<para>Width and Height must be the native resolution of the data. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="101" column="14"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1afe10c3801c285343ea885231ea8bdcd5" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::FT810GraphicsDriver::SetColour</definition>
+        <argsstring>(const RGBColour &amp;colour)</argsstring>
+        <name>SetColour</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::SetColour</qualifiedname>
+        <param>
+          <type>const <ref refid="structHamJet_1_1Drivers_1_1RGBColour" kindref="compound">RGBColour</ref> &amp;</type>
+          <declname>colour</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="104" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a561150cadb883e03989dfd39e1980893" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::FT810GraphicsDriver::SetForegroundColour</definition>
+        <argsstring>(const RGBColour &amp;foregroundColour)</argsstring>
+        <name>SetForegroundColour</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::SetForegroundColour</qualifiedname>
+        <param>
+          <type>const <ref refid="structHamJet_1_1Drivers_1_1RGBColour" kindref="compound">RGBColour</ref> &amp;</type>
+          <declname>foregroundColour</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="105" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a604eed71e71bf9631a5051a895ab7316" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::FT810GraphicsDriver::SetBackgroundColour</definition>
+        <argsstring>(const RGBColour &amp;backgroundColour)</argsstring>
+        <name>SetBackgroundColour</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::SetBackgroundColour</qualifiedname>
+        <param>
+          <type>const <ref refid="structHamJet_1_1Drivers_1_1RGBColour" kindref="compound">RGBColour</ref> &amp;</type>
+          <declname>backgroundColour</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="106" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1ac3cf27685c1cddf5336b10b2c9308dd7" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::FT810GraphicsDriver::SetLineWidth</definition>
+        <argsstring>(uint32_t lineWidth)</argsstring>
+        <name>SetLineWidth</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::SetLineWidth</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>lineWidth</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="107" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4a8886c5dac02a1a536f2547c666f21c" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::FT810GraphicsDriver::SetPointSize</definition>
+        <argsstring>(uint32_t pointSize)</argsstring>
+        <name>SetPointSize</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::SetPointSize</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>pointSize</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="108" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4e7ebcdb956ce5dd68f2462e1eb20815" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint16_t</type>
+        <definition>uint16_t HamJet::Drivers::FT810GraphicsDriver::AnchorToOptions</definition>
+        <argsstring>(TextAnchor anchor)</argsstring>
+        <name>AnchorToOptions</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::AnchorToOptions</qualifiedname>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Drivers_1a42a12533bf3b36f4f1db0ed5e5fca167" kindref="member">TextAnchor</ref></type>
+          <declname>anchor</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="110" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a797e9ebf3bcc6701a85398df61a97914" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::FT810GraphicsDriver::SendMemoryWrite</definition>
+        <argsstring>(uint32_t address, uint32_t value)</argsstring>
+        <name>SendMemoryWrite</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::SendMemoryWrite</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>address</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="226" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1afac4d9b361fe70eeb693964cd8774a22" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::FT810GraphicsDriver::SendHostCommand</definition>
+        <argsstring>(HostCommand hostCommand)</argsstring>
+        <name>SendHostCommand</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::SendHostCommand</qualifiedname>
+        <param>
+          <type>HostCommand</type>
+          <declname>hostCommand</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="227" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a14332918ddcbaecf743ee4fcce5c615c" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::FT810GraphicsDriver::SendMemoryRead</definition>
+        <argsstring>(uint32_t address)</argsstring>
+        <name>SendMemoryRead</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::SendMemoryRead</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>address</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="228" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a8cbde101cd66f1bc4981ef74489647cd" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::FT810GraphicsDriver::EnqueueCoProcessorCommand32</definition>
+        <argsstring>(uint32_t cmd)</argsstring>
+        <name>EnqueueCoProcessorCommand32</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::EnqueueCoProcessorCommand32</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>cmd</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="231" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1afb488be816979f24a8cba312bd8ff12f" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::FT810GraphicsDriver::EnqueueCoProcessorSetColour</definition>
+        <argsstring>(bool isForeground, const RGBColour &amp;colour)</argsstring>
+        <name>EnqueueCoProcessorSetColour</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::EnqueueCoProcessorSetColour</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>isForeground</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structHamJet_1_1Drivers_1_1RGBColour" kindref="compound">RGBColour</ref> &amp;</type>
+          <declname>colour</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="232" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a3a364f39740d4ba543a33fabc4ba0afa" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::FT810GraphicsDriver::EnqueueCoProcessorCommand</definition>
+        <argsstring>(uint8_t *pbuffer)</argsstring>
+        <name>EnqueueCoProcessorCommand</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::EnqueueCoProcessorCommand</qualifiedname>
+        <param>
+          <type>uint8_t *</type>
+          <declname>pbuffer</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="233" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a13a304a7165863b4c4970d8a44bed47f" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::FT810GraphicsDriver::SendNextCoProcessorCommand</definition>
+        <argsstring>()</argsstring>
+        <name>SendNextCoProcessorCommand</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::SendNextCoProcessorCommand</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="236" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a3f3f2ca01ed28d1949af33519e80802d" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::FT810GraphicsDriver::HandleSPIWriteOperationComplete</definition>
+        <argsstring>(bool success)</argsstring>
+        <name>HandleSPIWriteOperationComplete</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::HandleSPIWriteOperationComplete</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>success</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="239" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a6a5249a2ca4e20326d8411c0864d70c5" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::FT810GraphicsDriver::HandleSPIReadOperationComplete</definition>
+        <argsstring>(bool success)</argsstring>
+        <name>HandleSPIReadOperationComplete</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::HandleSPIReadOperationComplete</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>success</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="240" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1aceb24e37f2cf8750d84b0abd9d3ed5cf" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::FT810GraphicsDriver::HandleCommandBufferWriteOperationComplete</definition>
+        <argsstring>(bool success)</argsstring>
+        <name>HandleCommandBufferWriteOperationComplete</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::HandleCommandBufferWriteOperationComplete</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>success</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="241" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a272acee16476c3da8995420a7709d78a" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::FT810GraphicsDriver::HandleDriverOperationComplete</definition>
+        <argsstring>()</argsstring>
+        <name>HandleDriverOperationComplete</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::HandleDriverOperationComplete</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="244" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1ad5abf4315fb13bd73bc7fe6233e2e5ce" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::FT810GraphicsDriver::ConfigureDisplay</definition>
+        <argsstring>()</argsstring>
+        <name>ConfigureDisplay</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::ConfigureDisplay</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="247" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a2971025c48b2ff5d2f2022faa1cddf8b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Drivers::FT810GraphicsDriver::ImageAddress</definition>
+        <argsstring>(uint_fast8_t id)</argsstring>
+        <name>ImageAddress</name>
+        <qualifiedname>HamJet::Drivers::FT810GraphicsDriver::ImageAddress</qualifiedname>
+        <param>
+          <type>uint_fast8_t</type>
+          <declname>id</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="250" column="18"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>HamJet::Drivers::FT810GraphicsDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>HamJet::Drivers::GraphicsDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1GraphicsDriver"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>HamJet::Drivers::FT810GraphicsDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>HamJet::Drivers::GraphicsDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1GraphicsDriver"/>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" line="19" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/FT810GraphicsDriver.h" bodystart="20" bodyend="315"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4a2281d8e6c98e62ba71f9e38c63394b" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>_commandBufferWritePointer</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a55aedb03b3513af74e01bf92f5bf8097" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>_CoprocessorCommandBufferLength</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a7f6c809ea2118967328f3d8a4b6cf588" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>_coProcessorCommandQueue</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9baf45352ff4ddb4232e446746156ed4" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>_CoprocessorCommandQueueCapacity</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1acf2dfdda40c48e5a075a7fdf313d33f9" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>_csPin</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1aa9a1cc6319848bd51fd12eb149c4d29a" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>_csPort</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1aa268966ee29cf6821737238fa7b0a6b9" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>_driverStatus</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1ab8037e339b3abbcb1ee05a06f75e639c" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>_ExpectedDeviceID</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1ad635b402aa8aef47cbd3b2292ca6b0be" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>_graphicsContext</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a2e71eb0618321ed8dc4c26f174b92f5b" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>_GraphicsRAMImageSize</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a3e9c528dfe7c7151f93a5e2d414654e8" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>_graphicsState</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a904f0d245e0ca67c0cb825f61a28a38c" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>_initBacklightDelayInMs</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a80a0718b1dd6370c945cfa9d000a7052" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>_initialisationDelayTimer</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9e786764261b426dd103c744bce1c0e3" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>_InitialisationRegisterAddresses</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a13fe706bc18843f01af659eb7c1283be" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>_InitialisationRegisterValues</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1af98e63d301da0889074741b03f07df13" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>_MaxCommandLength</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a51f90ad51e7f3aff437674772652be70" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>_pdPin</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a488a6c3f739f598632aa53aca7e94a9f" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>_pdPort</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a2d6c48d493e16a4311e0035f7a887e58" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>_spi</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1ab715411c04fa47dfad398dc2bd52f00a" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>_spiCommandBufferWriteOperationCompleteCallback</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1adaa87220e4cc97d819cc662f0229035c" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>_spiReadOperationCompleteCallback</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a6468e41e7f756d4052af8710820b6ef3" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>_spiWriteOperationCompleteCallback</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a11e64f9b1d180ad9ebdb2f43f6f05c7f" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>_TogglePowerWaitTimeInMs</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1aa24b44631b0e7d9e45c886f3c330f724" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>_txRxBuffer</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a29189154e1ca24af2c98f2fb9a26d27b" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>_TxRxBufferSize</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a0753dd46b2c3a6aeaa4502adb49d8765" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>_WriteHeaderSize</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4e7ebcdb956ce5dd68f2462e1eb20815" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>AnchorToOptions</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1ab41b2f138b47b574b4be58a1c7110bdd" prot="public" virt="virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>BeginUpdate</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a5807e5f19ec4f0c504b9b8392c5124b4" prot="public" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>Configure</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1ad5abf4315fb13bd73bc7fe6233e2e5ce" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>ConfigureDisplay</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765ca94d917e741243312b22bb93c1da1060f" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>Count</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765ca059cdc5c46dc5111f925017c7d84a408" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>DLSWAP</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9f24dd94f973fe15ee8221adcfee4429" prot="public" virt="virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>DrawCircle</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a1efcbb258c2d6a7f5e1d5a3ba3f197e1" prot="public" virt="virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>DrawImage</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a6a5b23380bba3174f5dafa5fabaf444a" prot="public" virt="virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>DrawLine</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1ab29fb2cdc99d1827d1b766cfaf2b118d" prot="public" virt="virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>DrawNumber</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a5db836ce99d5f1de956240c989692eb0" prot="public" virt="virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>DrawRectangle</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GraphicsDriver_1a5a38b806f58222dcfc703b8328709891" prot="public" virt="virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>DrawRectangleWH</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a867b9c9c7a3f675dabce182d4973664f" prot="public" virt="virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>DrawScrollbar</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a35286f76cc06fcc00624914797e1505e" prot="public" virt="virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>DrawText</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GraphicsDriver_1aa39717988e8ee4803ceb690de6377cd7" prot="public" virt="non-virtual" ambiguityscope="HamJet::Drivers::GraphicsDriver::"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>DrawText</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a7aea9dc774ac581f13d76d06f335918e" prot="public" virt="virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>DrawToggle</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GraphicsDriver_1a6dcf4715b466166836b34afe58720741" prot="public" virt="non-virtual" ambiguityscope="HamJet::Drivers::GraphicsDriver::"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>DrawToggle</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1aa4728b6cc499cd023410a6bae9231927" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>DriverStatus</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a98bd016ab925dc9ec0696992f7678234" prot="public" virt="virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>EndUpdate</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a3a364f39740d4ba543a33fabc4ba0afa" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>EnqueueCoProcessorCommand</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a8cbde101cd66f1bc4981ef74489647cd" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>EnqueueCoProcessorCommand32</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1afb488be816979f24a8cba312bd8ff12f" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>EnqueueCoProcessorSetColour</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765ca9108d98e45bb4404a0d4c75be07b9370" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>First</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a5ef517e3d374b50cc604605e1bbb314b" prot="public" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>FT810GraphicsDriver</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>FT810MemoryMapAddress</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GraphicsDriver_1ae941ca4584ea0febd3fdf14ddd2a353d" prot="public" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>GraphicsDriver</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1aceb24e37f2cf8750d84b0abd9d3ed5cf" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>HandleCommandBufferWriteOperationComplete</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a272acee16476c3da8995420a7709d78a" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>HandleDriverOperationComplete</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a6a5249a2ca4e20326d8411c0864d70c5" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>HandleSPIReadOperationComplete</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a3f3f2ca01ed28d1949af33519e80802d" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>HandleSPIWriteOperationComplete</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765cac33c2c5aa0d0e72b350933ff62cc8c86" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>HCYCLE</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765ca51dfe2bdac26b5839133641199653353" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>HOFFSET</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a6ec4dffec9c69d0ade4676359ab94453" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>HostCommand</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765cabc4c560db4391ae7320cc45ab7824d0d" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>HSIZE</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765caedd994f75130676453a60fdd5c33403e" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>HSYNC0</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765ca56166b130df2c8613d8dfb0f491dd0b2" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>HSYNC1</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a2971025c48b2ff5d2f2022faa1cddf8b" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>ImageAddress</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a61ccec808fd29ff5a2afa1f166557d64" prot="public" virt="virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>Init</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765c" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>InitialisationSequenceSteps</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a937d8fb6eb16211fcbfaa7df50a3c17b" prot="public" virt="virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>LoadImage</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GraphicsDriver_1aa11b975519261b807637b49f7e8bdb42" prot="public" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>MaxLabelLength</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GraphicsDriver_1acf7ba4e6fa753f5f2d392556db8ab172" prot="public" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>MaxTextLength</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765ca98f9dbaf7d71f2fd53af75fe40273d8b" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>PCLK</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765ca9ec54ed4e7cb178c5daf1e194e84b8d2" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>PCLK_POL</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373ab70aacccc26b4a37e0d1708fabc9a10f" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>RAM_CMD</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373a7a359bd659105dbd471abc3593aaf41e" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>RAM_DL</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765ca0514459b298b7bdb136628594e78cb73" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>RAM_DL_0</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765ca59a6370238b8333aa9d3ab80252611d1" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>RAM_DL_4</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765ca1fbab40821f5b5d37b8bd97d7fd90eea" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>RAM_DL_8</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373a4dc6850c6248b304f0c4888a5930c039" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>RAM_G</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373a051173fce4438c23761c5ca79fce915a" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>RAM_REG</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373ad22e23fe6a200fc639251f11195bb6ca" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>REG_CMD_DL</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373a184cfe639a7b1ac465bed0ab74921247" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>REG_CMD_READ</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373a6d05a7bca8eb05661c1ab425d3714f8b" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>REG_CMD_WRITE</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373a9e45d15764a78a82d0b75e12578b74c9" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>REG_DLSWAP</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373aeea61348d10cc8286897ce174e1a8fea" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>REG_GPIOX</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373a47a5030d5d7776348a56fa922899a515" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>REG_GPIOX_DIR</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373a71543530565f9f8b16431efb13094929" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>REG_HCYCLE</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373a0ab2fb78f4f38b6559a11575eccdbbb2" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>REG_HOFFSET</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373a8d1bbbe1238f0f73097b012314ed7de9" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>REG_HSIZE</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373a2daa3dbb32c72ee0bee27463f9266755" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>REG_HSYNC0</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373a7d5693d7d6d95ac927a6962d4719432c" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>REG_HSYNC1</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373ad3d15d94ff97b03efb94e775e10c9c6b" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>REG_ID</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373ad53463d086a11717d526fa726b61a26e" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>REG_PCLK</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373a9ddecdff65ce0b1e1191890eb55cc236" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>REG_PCLK_POL</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373aef856943e7804ecac10d481134dec5b9" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>REG_SWIZZLE</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373adcc960e2c1aa54bc3c375443e441196c" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>REG_VCYCLE</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373aceb915ff6f9b833ecb90aff835fad72c" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>REG_VOFFSET</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373a9da302e931bbead8e336af004a3078e6" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>REG_VSIZE</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373a25002ed6fcacf99db7199fea637ab498" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>REG_VSYNC0</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a9238807d2d15f7abd667d38ff19ca373aeb6a318e7385d7cd1c4d80a1a71e90f9" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>REG_VSYNC1</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1afac4d9b361fe70eeb693964cd8774a22" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>SendHostCommand</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a14332918ddcbaecf743ee4fcce5c615c" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>SendMemoryRead</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a797e9ebf3bcc6701a85398df61a97914" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>SendMemoryWrite</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a13a304a7165863b4c4970d8a44bed47f" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>SendNextCoProcessorCommand</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a604eed71e71bf9631a5051a895ab7316" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>SetBackgroundColour</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1afe10c3801c285343ea885231ea8bdcd5" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>SetColour</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a561150cadb883e03989dfd39e1980893" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>SetForegroundColour</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1ac3cf27685c1cddf5336b10b2c9308dd7" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>SetLineWidth</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4a8886c5dac02a1a536f2547c666f21c" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>SetPointSize</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a58fc8fc259b24485c1050ed61843fdfa" prot="public" virt="virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>Status</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765ca988e9dfa505ccb0626789b20a53e812c" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>SWIZZLE</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765ca0182b445a55a538cf03635e53ba7d1fe" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>VCYCLE</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765ca41c9e37498e1c70199d4af18e47ea2cc" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>VOFFSET</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765caf882b691afb1f0b7c91d41608211c5fb" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>VSIZE</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765caa2c53db9f9682fc8561b3e0a2876d25b" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>VSYNC0</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FT810GraphicsDriver_1a4989e8e991d6ac7d6f33572331c8765ca43ad4c967eb7a5a33dce853b88d9015e" prot="private" virt="non-virtual"><scope>HamJet::Drivers::FT810GraphicsDriver</scope><name>VSYNC1</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

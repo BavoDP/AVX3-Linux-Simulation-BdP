@@ -1,0 +1,112 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="namespaceHamJet_1_1RTE_1_1Utilities_1_1CrockfordBase32" kind="namespace" language="C++">
+    <compoundname>HamJet::RTE::Utilities::CrockfordBase32</compoundname>
+    <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="namespaceHamJet_1_1RTE_1_1Utilities_1_1CrockfordBase32_1a47d296c0569cbeab3d6a747740ed651d" prot="public" static="no">
+        <type>char[<ref refid="namespaceHamJet_1_1RTE_1_1Utilities_1_1CrockfordBase32_1af208e2a9129cb6b7fedd65cc6b586308" kindref="member">BufferSize</ref>]</type>
+        <definition>using HamJet::RTE::Utilities::CrockfordBase32::Buffer =  char[BufferSize]</definition>
+        <argsstring></argsstring>
+        <name>Buffer</name>
+        <qualifiedname>HamJet::RTE::Utilities::CrockfordBase32::Buffer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/CrockfordBase32.h" line="31" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/CrockfordBase32.h" bodystart="31" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="namespaceHamJet_1_1RTE_1_1Utilities_1_1CrockfordBase32_1a393f27b0e6b16213382b13ef6a3d5c13" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::RTE::Utilities::CrockfordBase32::SymbolCount</definition>
+        <argsstring></argsstring>
+        <name>SymbolCount</name>
+        <qualifiedname>HamJet::RTE::Utilities::CrockfordBase32::SymbolCount</qualifiedname>
+        <initializer>= 7</initializer>
+        <briefdescription>
+<para>A 32 bit number in base 32 encoding requires 7 symbols (5 bits per symbol). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/CrockfordBase32.h" line="27" column="24" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/CrockfordBase32.h" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespaceHamJet_1_1RTE_1_1Utilities_1_1CrockfordBase32_1af208e2a9129cb6b7fedd65cc6b586308" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::RTE::Utilities::CrockfordBase32::BufferSize</definition>
+        <argsstring></argsstring>
+        <name>BufferSize</name>
+        <qualifiedname>HamJet::RTE::Utilities::CrockfordBase32::BufferSize</qualifiedname>
+        <initializer>= <ref refid="namespaceHamJet_1_1RTE_1_1Utilities_1_1CrockfordBase32_1a393f27b0e6b16213382b13ef6a3d5c13" kindref="member">SymbolCount</ref> + 2</initializer>
+        <briefdescription>
+<para>+1 for the check symbol, and +1 for the null terminator </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/CrockfordBase32.h" line="29" column="24" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/CrockfordBase32.h" bodystart="29" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Utilities_1_1CrockfordBase32_1af64b2e06d2a9da9dd318c801b41fe877" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::RTE::Utilities::CrockfordBase32::Encode</definition>
+        <argsstring>(uint32_t input, Buffer &amp;output)</argsstring>
+        <name>Encode</name>
+        <qualifiedname>HamJet::RTE::Utilities::CrockfordBase32::Encode</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>input</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1RTE_1_1Utilities_1_1CrockfordBase32_1a47d296c0569cbeab3d6a747740ed651d" kindref="member">Buffer</ref> &amp;</type>
+          <declname>output</declname>
+        </param>
+        <briefdescription>
+<para>Encode the 32 bit value into the provided output buffer. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Note that this will automatically include the checksum and null terminator. It will always completely fill the buffer. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/CrockfordBase32.h" line="37" column="10" declfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/CrockfordBase32.h" declline="37" declcolumn="10"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Utilities_1_1CrockfordBase32_1a3f7e23e47b2973e86d8cd22c0bdc19fc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool HamJet::RTE::Utilities::CrockfordBase32::Decode</definition>
+        <argsstring>(const Buffer &amp;input, uint32_t &amp;output)</argsstring>
+        <name>Decode</name>
+        <qualifiedname>HamJet::RTE::Utilities::CrockfordBase32::Decode</qualifiedname>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1RTE_1_1Utilities_1_1CrockfordBase32_1a47d296c0569cbeab3d6a747740ed651d" kindref="member">Buffer</ref> &amp;</type>
+          <declname>input</declname>
+        </param>
+        <param>
+          <type>uint32_t &amp;</type>
+          <declname>output</declname>
+        </param>
+        <briefdescription>
+<para>Decode the given buffer. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Note that it will also correctly handle expected substitution errors, such as 0/O, i/I/l/1, and is case insensitive.</para>
+<para>Will decode the entire buffer, so an entire buffer must be supplied (with leading 0s if required). Will return false if the checksum fails, if the data given is incomplete (early null terminator), if extra data is given (no null terminator), or if there are invalid characters in the data. In this case the output will be set to 0. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/CrockfordBase32.h" line="48" column="10" declfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/CrockfordBase32.h" declline="48" declcolumn="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/CrockfordBase32.h" line="24" column="1"/>
+  </compounddef>
+</doxygen>

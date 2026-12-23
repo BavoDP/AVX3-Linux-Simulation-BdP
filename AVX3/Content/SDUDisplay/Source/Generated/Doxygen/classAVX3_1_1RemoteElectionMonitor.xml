@@ -1,0 +1,118 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1RemoteElectionMonitor" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::RemoteElectionMonitor</compoundname>
+    <includes refid="RemoteElectionMonitor_8h" local="no">RemoteElectionMonitor.h</includes>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1RemoteElectionMonitor_1ac91d29a9d3c1d31f09ceb500e88ecc9d" prot="private" static="yes" mutable="no">
+        <type><ref refid="classAVX3_1_1ElectionMonitor" kindref="compound">ElectionMonitor</ref></type>
+        <definition>ElectionMonitor AVX3::RemoteElectionMonitor::_electionMonitor</definition>
+        <argsstring></argsstring>
+        <name>_electionMonitor</name>
+        <qualifiedname>AVX3::RemoteElectionMonitor::_electionMonitor</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/RemoteElectionMonitor.h" line="47" column="32" bodyfile="Source/RemoteElectionMonitor.h" bodystart="47" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classAVX3_1_1RemoteElectionMonitor_1a1a29a85dd423d26311cc5d7e6bf3efa4" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>const <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1Node" kindref="compound">HamJet::Models::SystemModels::AVX3::Node</ref> *</type>
+        <definition>static const HamJet::Models::SystemModels::AVX3::Node * AVX3::RemoteElectionMonitor::RightfulLeaderNode</definition>
+        <argsstring>()</argsstring>
+        <name>RightfulLeaderNode</name>
+        <qualifiedname>AVX3::RemoteElectionMonitor::RightfulLeaderNode</qualifiedname>
+        <briefdescription>
+<para>Get the Leader <ref refid="classAVX3_1_1Node" kindref="compound">Node</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Returns nullptr if there is no Leader. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/RemoteElectionMonitor.h" line="24" column="63"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1RemoteElectionMonitor_1ac16a22f374bcd0a598d0e1a211bd5c39" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>const <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1Node" kindref="compound">HamJet::Models::SystemModels::AVX3::Node</ref> *</type>
+        <definition>static const HamJet::Models::SystemModels::AVX3::Node * AVX3::RemoteElectionMonitor::TrustworthyRightfulLeaderNode</definition>
+        <argsstring>()</argsstring>
+        <name>TrustworthyRightfulLeaderNode</name>
+        <qualifiedname>AVX3::RemoteElectionMonitor::TrustworthyRightfulLeaderNode</qualifiedname>
+        <briefdescription>
+<para>Get the Leader <ref refid="classAVX3_1_1Node" kindref="compound">Node</ref> which is trusted by at least one node in the system. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Returns nullptr if there is no Trusted Leader. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/RemoteElectionMonitor.h" line="29" column="63"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1RemoteElectionMonitor_1a396ebb9299737c7ad812b04b65d173b6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::RemoteElectionMonitor::CheckTimers</definition>
+        <argsstring>()</argsstring>
+        <name>CheckTimers</name>
+        <qualifiedname>AVX3::RemoteElectionMonitor::CheckTimers</qualifiedname>
+        <briefdescription>
+<para>Call any expiry triggers if any timers have expired. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 10)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/RemoteElectionMonitor.h" line="35" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1RemoteElectionMonitor_1ac76a8ed93a3020244dc6d1a45af0c204" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::RemoteElectionMonitor::HandleLeadershipStatusMessage</definition>
+        <argsstring>(const HamJet::Protocols::AVX3Protocol::LeadershipStatus &amp;message, HamJet::Protocols::ISO11783Protocol::Address sourceAddress, HamJet::Comms::Network::NetworkPortReference sourceNetwork)</argsstring>
+        <name>HandleLeadershipStatusMessage</name>
+        <qualifiedname>AVX3::RemoteElectionMonitor::HandleLeadershipStatusMessage</qualifiedname>
+        <param>
+          <type>const <ref refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1LeadershipStatus" kindref="compound">HamJet::Protocols::AVX3Protocol::LeadershipStatus</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::ISO11783Protocol::Address</type>
+          <declname>sourceAddress</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+          <declname>sourceNetwork</declname>
+        </param>
+        <briefdescription>
+<para>Handle LeadershipStatus parameter group messages from our Leader. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Used to track our Leader and make sure we switch Leaders fast when required.</para>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandPG, HamJet::Protocols::AVX3Protocol::PGNumber::PGNLeadershipStatus)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/RemoteElectionMonitor.h" line="42" column="21"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Source/RemoteElectionMonitor.h" line="18" column="5" bodyfile="Source/RemoteElectionMonitor.h" bodystart="19" bodyend="49"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1RemoteElectionMonitor_1ac91d29a9d3c1d31f09ceb500e88ecc9d" prot="private" virt="non-virtual"><scope>AVX3::RemoteElectionMonitor</scope><name>_electionMonitor</name></member>
+      <member refid="classAVX3_1_1RemoteElectionMonitor_1a396ebb9299737c7ad812b04b65d173b6" prot="public" virt="non-virtual"><scope>AVX3::RemoteElectionMonitor</scope><name>CheckTimers</name></member>
+      <member refid="classAVX3_1_1RemoteElectionMonitor_1ac76a8ed93a3020244dc6d1a45af0c204" prot="public" virt="non-virtual"><scope>AVX3::RemoteElectionMonitor</scope><name>HandleLeadershipStatusMessage</name></member>
+      <member refid="classAVX3_1_1RemoteElectionMonitor_1a1a29a85dd423d26311cc5d7e6bf3efa4" prot="public" virt="non-virtual"><scope>AVX3::RemoteElectionMonitor</scope><name>RightfulLeaderNode</name></member>
+      <member refid="classAVX3_1_1RemoteElectionMonitor_1ac16a22f374bcd0a598d0e1a211bd5c39" prot="public" virt="non-virtual"><scope>AVX3::RemoteElectionMonitor</scope><name>TrustworthyRightfulLeaderNode</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

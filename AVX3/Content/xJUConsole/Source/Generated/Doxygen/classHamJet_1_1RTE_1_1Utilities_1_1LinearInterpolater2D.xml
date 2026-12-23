@@ -1,0 +1,363 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater2D" kind="class" language="C++" prot="public">
+    <compoundname>HamJet::RTE::Utilities::LinearInterpolater2D</compoundname>
+    <basecompoundref refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater1D" prot="public" virt="non-virtual">HamJet::RTE::Utilities::LinearInterpolater1D&lt; Capacity &gt;</basecompoundref>
+    <includes refid="LinearInterpolater2D_8h" local="no">LinearInterpolater2D.h</includes>
+    <templateparamlist>
+      <param>
+        <type>uint8_t</type>
+        <declname>Capacity</declname>
+        <defname>Capacity</defname>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater2D_1a56a79935e429e6dad8f201204b9ececf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::RTE::Utilities::LinearInterpolater2D&lt; Capacity &gt;::LinearInterpolater2D</definition>
+        <argsstring>()=default</argsstring>
+        <name>LinearInterpolater2D</name>
+        <qualifiedname>HamJet::RTE::Utilities::LinearInterpolater2D::LinearInterpolater2D</qualifiedname>
+        <briefdescription>
+<para>Default constructor, which leaves the interpolater uninitialised. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Call <ref refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater2D_1a7bf16b5fb8569b127cf7b6014791b915" kindref="member">Init()</ref> or one of the other constructors before using other methods on this class </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/LinearInterpolater2D.h" line="28" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater2D_1a0e4e71c65795533b465f84a9eda156e3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::RTE::Utilities::LinearInterpolater2D&lt; Capacity &gt;::~LinearInterpolater2D</definition>
+        <argsstring>()=default</argsstring>
+        <name>~LinearInterpolater2D</name>
+        <qualifiedname>HamJet::RTE::Utilities::LinearInterpolater2D::~LinearInterpolater2D</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/LinearInterpolater2D.h" line="29" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater2D_1a4a5d2c469f774f5dcdf5d556334e2644" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::RTE::Utilities::LinearInterpolater2D&lt; Capacity &gt;::LinearInterpolater2D</definition>
+        <argsstring>(const Point2D(&amp;points)[Capacity])</argsstring>
+        <name>LinearInterpolater2D</name>
+        <qualifiedname>HamJet::RTE::Utilities::LinearInterpolater2D::LinearInterpolater2D</qualifiedname>
+        <param>
+          <type>const <ref refid="structHamJet_1_1RTE_1_1Utilities_1_1Point2D" kindref="compound">Point2D</ref>(&amp;)</type>
+          <declname>points</declname>
+          <array>[Capacity]</array>
+        </param>
+        <briefdescription>
+<para>A proper constructor, for when you know what you want. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Does not check for monotonicity, but as the data is probably hard-coded rather than from somewhere unreliable like Parameters or the real world this shouldn&apos;t be a problem. PENDING: Can be made constexpr with at least C++14 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/LinearInterpolater2D.h" line="37" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/LinearInterpolater2D.h" bodystart="37" bodyend="39"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater2D_1ae589aed4961963017a88dfd2cdd7cf6d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::RTE::Utilities::LinearInterpolater2D&lt; Capacity &gt;::LinearInterpolater2D</definition>
+        <argsstring>(const Point2D(&amp;points)[Capacity], HamJet::RTE::Collections::Array&lt; Point2D &gt;::Transform *ptransform)</argsstring>
+        <name>LinearInterpolater2D</name>
+        <qualifiedname>HamJet::RTE::Utilities::LinearInterpolater2D::LinearInterpolater2D</qualifiedname>
+        <param>
+          <type>const <ref refid="structHamJet_1_1RTE_1_1Utilities_1_1Point2D" kindref="compound">Point2D</ref>(&amp;)</type>
+          <declname>points</declname>
+          <array>[Capacity]</array>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1RTE_1_1Collections_1_1Array" kindref="compound">HamJet::RTE::Collections::Array</ref>&lt; <ref refid="structHamJet_1_1RTE_1_1Utilities_1_1Point2D" kindref="compound">Point2D</ref> &gt;::Transform *</type>
+          <declname>ptransform</declname>
+        </param>
+        <briefdescription>
+<para>A proper constructor, for when you know what you want, with a transformer. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Does not check for monotonicity, but as the data is probably hard-coded rather than from somewhere unreliable like Parameters or the real world this shouldn&apos;t be a problem. PENDING: Can be made constexpr with at least C++14 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/LinearInterpolater2D.h" line="47" column="9" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/LinearInterpolater2D.h" bodystart="47" bodyend="50"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater2D_1a7bf16b5fb8569b127cf7b6014791b915" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="ErrorNo_8h_1ab953c509ebed17f413898dff3bd07248" kindref="member">ErrorNo</ref></type>
+        <definition>ErrorNo HamJet::RTE::Utilities::LinearInterpolater2D&lt; Capacity &gt;::Init</definition>
+        <argsstring>(const LinearInterpolater2D &amp;rhs)</argsstring>
+        <name>Init</name>
+        <qualifiedname>HamJet::RTE::Utilities::LinearInterpolater2D::Init</qualifiedname>
+        <param>
+          <type>const <ref refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater2D" kindref="compound">LinearInterpolater2D</ref> &amp;</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+<para>Initialise by copying lookup table from another <ref refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater2D" kindref="compound">LinearInterpolater2D</ref> instance. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>rhs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the <ref refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater2D" kindref="compound">LinearInterpolater2D</ref> instance to copy </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="ErrorNo_8h_1ab953c509ebed17f413898dff3bd07248" kindref="member">ErrorNo</ref> ErrorIllegal if rhs is not initialised. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/LinearInterpolater2D.h" line="57" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/LinearInterpolater2D.h" bodystart="57" bodyend="61"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater2D_1abb0fcead8baafbe398649951a594ac7b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="ErrorNo_8h_1ab953c509ebed17f413898dff3bd07248" kindref="member">ErrorNo</ref></type>
+        <definition>ErrorNo HamJet::RTE::Utilities::LinearInterpolater2D&lt; Capacity &gt;::Init</definition>
+        <argsstring>(const Point2D points[], uint8_t npoints)</argsstring>
+        <name>Init</name>
+        <qualifiedname>HamJet::RTE::Utilities::LinearInterpolater2D::Init</qualifiedname>
+        <param>
+          <type>const <ref refid="structHamJet_1_1RTE_1_1Utilities_1_1Point2D" kindref="compound">Point2D</ref></type>
+          <declname>points</declname>
+          <array>[]</array>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>npoints</declname>
+        </param>
+        <briefdescription>
+<para>Initialise from an array of XY points. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>points[]</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the array of XY points to copy </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>npoints</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the number of point in an array </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><ref refid="ErrorNo_8h_1ab953c509ebed17f413898dff3bd07248" kindref="member">ErrorNo</ref> ErrorIllegal if the X axis is not Monotonically increasing, or, the Y axis is not either Monotonically increasing or decreasing, or, there are less than 2 elements </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/LinearInterpolater2D.h" line="71" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/LinearInterpolater2D.h" bodystart="71" bodyend="85"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater2D_1a0a317c66bdfd70fa2fe489483e7043c9" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="ErrorNo_8h_1ab953c509ebed17f413898dff3bd07248" kindref="member">ErrorNo</ref></type>
+        <definition>ErrorNo HamJet::RTE::Utilities::LinearInterpolater2D&lt; Capacity &gt;::XFromY</definition>
+        <argsstring>(float valueY, float &amp;valueX) const</argsstring>
+        <name>XFromY</name>
+        <qualifiedname>HamJet::RTE::Utilities::LinearInterpolater2D::XFromY</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>valueY</declname>
+        </param>
+        <param>
+          <type>float &amp;</type>
+          <declname>valueX</declname>
+        </param>
+        <briefdescription>
+<para>Lookup an X value, given a Y value. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The Lookup function does linear interpolation between bounding points in the lookup table Points outside of the table range are clipped to the first or last table entries</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>valueY</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the value to lookup on the Y axis of the lookup table</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>valueX</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>on return, the X axis value that results from projecting the specified valueY onto the polyline represented by the lookup table</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>ErrorNotInitialised or ErrorOK </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/LinearInterpolater2D.h" line="100" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/LinearInterpolater2D.h" bodystart="100" bodyend="112"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater2D_1aded8b93adc71555229451b91961e1696" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="ErrorNo_8h_1ab953c509ebed17f413898dff3bd07248" kindref="member">ErrorNo</ref></type>
+        <definition>ErrorNo HamJet::RTE::Utilities::LinearInterpolater2D&lt; Capacity &gt;::SetPointY</definition>
+        <argsstring>(uint8_t index, float y)</argsstring>
+        <name>SetPointY</name>
+        <qualifiedname>HamJet::RTE::Utilities::LinearInterpolater2D::SetPointY</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>index</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>y</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/LinearInterpolater2D.h" line="114" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/LinearInterpolater2D.h" bodystart="114" bodyend="127"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater2D_1a46750856051a2d706c7e00630078aedd" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::RTE::Utilities::LinearInterpolater2D&lt; Capacity &gt;::LinearInterpolater2D</definition>
+        <argsstring>(const LinearInterpolater2D &amp;rhs)=delete</argsstring>
+        <name>LinearInterpolater2D</name>
+        <qualifiedname>HamJet::RTE::Utilities::LinearInterpolater2D::LinearInterpolater2D</qualifiedname>
+        <param>
+          <type>const <ref refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater2D" kindref="compound">LinearInterpolater2D</ref> &amp;</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/LinearInterpolater2D.h" line="131" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater2D_1a19bfd983bd9720e08da1b65486fe142c" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::RTE::Utilities::LinearInterpolater2D&lt; Capacity &gt;::LinearInterpolater2D</definition>
+        <argsstring>(const LinearInterpolater2D &amp;&amp;rhs)=delete</argsstring>
+        <name>LinearInterpolater2D</name>
+        <qualifiedname>HamJet::RTE::Utilities::LinearInterpolater2D::LinearInterpolater2D</qualifiedname>
+        <param>
+          <type>const <ref refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater2D" kindref="compound">LinearInterpolater2D</ref> &amp;&amp;</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/LinearInterpolater2D.h" line="132" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater2D_1a9bc173864413668d9d2cd36786c5e15f" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater2D" kindref="compound">LinearInterpolater2D</ref> &amp;</type>
+        <definition>LinearInterpolater2D &amp; HamJet::RTE::Utilities::LinearInterpolater2D&lt; Capacity &gt;::operator=</definition>
+        <argsstring>(const LinearInterpolater2D &amp;rhs)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>HamJet::RTE::Utilities::LinearInterpolater2D::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater2D" kindref="compound">LinearInterpolater2D</ref> &amp;</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/LinearInterpolater2D.h" line="133" column="30"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater2D_1ab3c940be114b1d0c7d4f1882c59a5605" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater2D" kindref="compound">LinearInterpolater2D</ref> &amp;</type>
+        <definition>LinearInterpolater2D &amp; HamJet::RTE::Utilities::LinearInterpolater2D&lt; Capacity &gt;::operator=</definition>
+        <argsstring>(const LinearInterpolater2D &amp;&amp;rhs)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>HamJet::RTE::Utilities::LinearInterpolater2D::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater2D" kindref="compound">LinearInterpolater2D</ref> &amp;&amp;</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/LinearInterpolater2D.h" line="134" column="30"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>HamJet::RTE::Utilities::LinearInterpolater1D&lt; Capacity &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater1D"/>
+      </node>
+      <node id="1">
+        <label>HamJet::RTE::Utilities::LinearInterpolater2D&lt; Capacity &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater2D"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>HamJet::RTE::Utilities::LinearInterpolater1D&lt; Capacity &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater1D"/>
+      </node>
+      <node id="1">
+        <label>HamJet::RTE::Utilities::LinearInterpolater2D&lt; Capacity &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater2D"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/LinearInterpolater2D.h" line="22" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/LinearInterpolater2D.h" bodystart="23" bodyend="135"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater1D_1acd6adb127b1aa6c5210f50ad7108679b" prot="protected" virt="non-virtual"><scope>HamJet::RTE::Utilities::LinearInterpolater2D</scope><name>AxisIsStrictlyMonotonic</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater1D_1a8df35822aaaf9cf1d03c83ec66e297da" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::LinearInterpolater2D</scope><name>FindMaximumYPoint</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater2D_1a7bf16b5fb8569b127cf7b6014791b915" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::LinearInterpolater2D</scope><name>Init</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater2D_1abb0fcead8baafbe398649951a594ac7b" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::LinearInterpolater2D</scope><name>Init</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater1D_1a351a69d78838c496ad210ddeb1a18bb2" prot="public" virt="non-virtual" ambiguityscope="HamJet::RTE::Utilities::LinearInterpolater1D::"><scope>HamJet::RTE::Utilities::LinearInterpolater2D</scope><name>Init</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater1D_1a7d390b79b923021493a0245b2355e83a" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::LinearInterpolater2D</scope><name>IsInitialised</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater1D_1ae551dd89a1f47a09b2b052b2591602e0" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::LinearInterpolater2D</scope><name>LinearInterpolater1D</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater1D_1a5a99c45eb2bb41a12b36b443d313c7a7" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::LinearInterpolater2D</scope><name>LinearInterpolater1D</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater1D_1ae7713d50b5f154f85a3a319655493e3d" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::LinearInterpolater2D</scope><name>LinearInterpolater1D</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater2D_1a56a79935e429e6dad8f201204b9ececf" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::LinearInterpolater2D</scope><name>LinearInterpolater2D</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater2D_1a4a5d2c469f774f5dcdf5d556334e2644" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::LinearInterpolater2D</scope><name>LinearInterpolater2D</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater2D_1ae589aed4961963017a88dfd2cdd7cf6d" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::LinearInterpolater2D</scope><name>LinearInterpolater2D</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater2D_1a46750856051a2d706c7e00630078aedd" prot="private" virt="non-virtual"><scope>HamJet::RTE::Utilities::LinearInterpolater2D</scope><name>LinearInterpolater2D</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater2D_1a19bfd983bd9720e08da1b65486fe142c" prot="private" virt="non-virtual"><scope>HamJet::RTE::Utilities::LinearInterpolater2D</scope><name>LinearInterpolater2D</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater2D_1a9bc173864413668d9d2cd36786c5e15f" prot="private" virt="non-virtual"><scope>HamJet::RTE::Utilities::LinearInterpolater2D</scope><name>operator=</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater2D_1ab3c940be114b1d0c7d4f1882c59a5605" prot="private" virt="non-virtual"><scope>HamJet::RTE::Utilities::LinearInterpolater2D</scope><name>operator=</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater1D_1aace5d3be1fb782d276f5a674bbbb32d3" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::LinearInterpolater2D</scope><name>operator[]</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater1D_1a78d46ebc6c3e8111b50301ee554be85a" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::LinearInterpolater2D</scope><name>Reset</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater2D_1aded8b93adc71555229451b91961e1696" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::LinearInterpolater2D</scope><name>SetPointY</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater1D_1adf3cc515bdfdc028548fef9e42f05496" prot="protected" virt="non-virtual"><scope>HamJet::RTE::Utilities::LinearInterpolater2D</scope><name>WindowBoundingValue</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater2D_1a0a317c66bdfd70fa2fe489483e7043c9" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::LinearInterpolater2D</scope><name>XFromY</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater1D_1ac0341903f5a76d6d66d1421e394fa2af" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::LinearInterpolater2D</scope><name>YFromX</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater1D_1a0f3cf019ca93048e59a6065569355e26" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::LinearInterpolater2D</scope><name>~LinearInterpolater1D</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1LinearInterpolater2D_1a0e4e71c65795533b465f84a9eda156e3" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::LinearInterpolater2D</scope><name>~LinearInterpolater2D</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

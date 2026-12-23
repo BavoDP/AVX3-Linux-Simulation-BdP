@@ -1,0 +1,681 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1VesselSetPoint" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::VesselSetPoint</compoundname>
+    <includes refid="VesselSetPoint_8h" local="no">VesselSetPoint.h</includes>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1VesselSetPoint_1a0d9c6c4297906b85b3928d165cf83eeb" prot="private" static="yes" mutable="no">
+        <type>const bool</type>
+        <definition>const bool AVX3::VesselSetPoint::_Trace</definition>
+        <argsstring></argsstring>
+        <name>_Trace</name>
+        <qualifiedname>AVX3::VesselSetPoint::_Trace</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselSetPoint.h" line="108" column="27" bodyfile="Source/VesselSetPoint.h" bodystart="108" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselSetPoint_1aeefc2a312b8605f3bb9b5c2a8130c62f" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>float</type>
+        <definition>float AVX3::VesselSetPoint::_MooringLineLength</definition>
+        <argsstring></argsstring>
+        <name>_MooringLineLength</name>
+        <qualifiedname>AVX3::VesselSetPoint::_MooringLineLength</qualifiedname>
+        <initializer>= 15.0</initializer>
+        <briefdescription>
+<para>The Length of the &quot;Virtual&quot; Mooring Line, the distance (in m) from the bow of the vessel to the Mooring point. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>PENDING: This may become an adjustment in future. For now this is hard-coded here and in the SDUQTGUI, so be sure to update both if this changes. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselSetPoint.h" line="121" column="32" bodyfile="Source/VesselSetPoint.h" bodystart="121" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1VesselSetPoint_1aa04928e56cfddf097680e5af7e2a3c5d" prot="private" static="no" mutable="no">
+        <type>double</type>
+        <definition>double AVX3::VesselSetPoint::_northingsSetPoint</definition>
+        <argsstring></argsstring>
+        <name>_northingsSetPoint</name>
+        <qualifiedname>AVX3::VesselSetPoint::_northingsSetPoint</qualifiedname>
+        <briefdescription>
+<para>Set point. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselSetPoint.h" line="145" column="16" bodyfile="Source/VesselSetPoint.h" bodystart="145" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselSetPoint_1a6e86d228d74ae6a8fda11d2d0b1d0f5d" prot="private" static="no" mutable="no">
+        <type>double</type>
+        <definition>double AVX3::VesselSetPoint::_eastingsSetPoint</definition>
+        <argsstring></argsstring>
+        <name>_eastingsSetPoint</name>
+        <qualifiedname>AVX3::VesselSetPoint::_eastingsSetPoint</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselSetPoint.h" line="146" column="16" bodyfile="Source/VesselSetPoint.h" bodystart="146" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselSetPoint_1a35407eac213d3973d8f6a6a984920899" prot="private" static="no" mutable="no">
+        <type>float</type>
+        <definition>float AVX3::VesselSetPoint::_headingSetPoint</definition>
+        <argsstring></argsstring>
+        <name>_headingSetPoint</name>
+        <qualifiedname>AVX3::VesselSetPoint::_headingSetPoint</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselSetPoint.h" line="147" column="15" bodyfile="Source/VesselSetPoint.h" bodystart="147" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselSetPoint_1a1efad32ceb61f491712e2a5721d35042" prot="private" static="no" mutable="no">
+        <type>float</type>
+        <definition>float AVX3::VesselSetPoint::_surgeSetPointError</definition>
+        <argsstring></argsstring>
+        <name>_surgeSetPointError</name>
+        <qualifiedname>AVX3::VesselSetPoint::_surgeSetPointError</qualifiedname>
+        <briefdescription>
+<para>Set point error. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselSetPoint.h" line="150" column="15" bodyfile="Source/VesselSetPoint.h" bodystart="150" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselSetPoint_1a9b0b1028b85beb9cada73294b58ac4a2" prot="private" static="no" mutable="no">
+        <type>float</type>
+        <definition>float AVX3::VesselSetPoint::_swaySetPointError</definition>
+        <argsstring></argsstring>
+        <name>_swaySetPointError</name>
+        <qualifiedname>AVX3::VesselSetPoint::_swaySetPointError</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselSetPoint.h" line="151" column="15" bodyfile="Source/VesselSetPoint.h" bodystart="151" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselSetPoint_1a7250dd231e501ba9311d830098c33708" prot="private" static="no" mutable="no">
+        <type>float</type>
+        <definition>float AVX3::VesselSetPoint::_headingSetPointError</definition>
+        <argsstring></argsstring>
+        <name>_headingSetPointError</name>
+        <qualifiedname>AVX3::VesselSetPoint::_headingSetPointError</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselSetPoint.h" line="152" column="15" bodyfile="Source/VesselSetPoint.h" bodystart="152" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselSetPoint_1a027845130d505bb24265e0520e3d81bc" prot="private" static="no" mutable="no">
+        <type>float</type>
+        <definition>float AVX3::VesselSetPoint::_headingSetPointDelta</definition>
+        <argsstring></argsstring>
+        <name>_headingSetPointDelta</name>
+        <qualifiedname>AVX3::VesselSetPoint::_headingSetPointDelta</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselSetPoint.h" line="153" column="15" bodyfile="Source/VesselSetPoint.h" bodystart="153" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselSetPoint_1a6ada17268cc48eafab85c8c6706397ab" prot="private" static="no" mutable="no">
+        <type>HamJet::Types::HJTypes::SetpointType</type>
+        <definition>HamJet::Types::HJTypes::SetpointType AVX3::VesselSetPoint::_type</definition>
+        <argsstring></argsstring>
+        <name>_type</name>
+        <qualifiedname>AVX3::VesselSetPoint::_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselSetPoint.h" line="155" column="46" bodyfile="Source/VesselSetPoint.h" bodystart="155" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselSetPoint_1a091a989d5375fe4c130406607200d79d" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter" kindref="compound">HamJet::RTE::Utilities::FirstOrderFilter</ref></type>
+        <definition>HamJet::RTE::Utilities::FirstOrderFilter AVX3::VesselSetPoint::_surgeErrorFilter</definition>
+        <argsstring></argsstring>
+        <name>_surgeErrorFilter</name>
+        <qualifiedname>AVX3::VesselSetPoint::_surgeErrorFilter</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselSetPoint.h" line="158" column="50" bodyfile="Source/VesselSetPoint.h" bodystart="158" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselSetPoint_1a85ef3141f03b30612cd1042c738dac6f" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter" kindref="compound">HamJet::RTE::Utilities::FirstOrderFilter</ref></type>
+        <definition>HamJet::RTE::Utilities::FirstOrderFilter AVX3::VesselSetPoint::_swayErrorFilter</definition>
+        <argsstring></argsstring>
+        <name>_swayErrorFilter</name>
+        <qualifiedname>AVX3::VesselSetPoint::_swayErrorFilter</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselSetPoint.h" line="159" column="50" bodyfile="Source/VesselSetPoint.h" bodystart="159" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselSetPoint_1ae1ab0befc5551f7be5a08c28f19800e6" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter" kindref="compound">HamJet::RTE::Utilities::FirstOrderFilter</ref></type>
+        <definition>HamJet::RTE::Utilities::FirstOrderFilter AVX3::VesselSetPoint::_headingErrorFilter</definition>
+        <argsstring></argsstring>
+        <name>_headingErrorFilter</name>
+        <qualifiedname>AVX3::VesselSetPoint::_headingErrorFilter</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselSetPoint.h" line="160" column="50" bodyfile="Source/VesselSetPoint.h" bodystart="160" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselSetPoint_1af1175adcc4432c26d5de75440bd81fd4" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter" kindref="compound">HamJet::RTE::Utilities::FirstOrderFilter</ref></type>
+        <definition>HamJet::RTE::Utilities::FirstOrderFilter AVX3::VesselSetPoint::_headingDeltaFilter</definition>
+        <argsstring></argsstring>
+        <name>_headingDeltaFilter</name>
+        <qualifiedname>AVX3::VesselSetPoint::_headingDeltaFilter</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselSetPoint.h" line="161" column="50" bodyfile="Source/VesselSetPoint.h" bodystart="161" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classAVX3_1_1VesselSetPoint_1a5db8fa6edb344f9456e3a58721df4dfa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::VesselSetPoint::VesselSetPoint</definition>
+        <argsstring>()</argsstring>
+        <name>VesselSetPoint</name>
+        <qualifiedname>AVX3::VesselSetPoint::VesselSetPoint</qualifiedname>
+        <briefdescription>
+<para>Create a Set Point that starts out Invalid until a point is Captured. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselSetPoint.h" line="23" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselSetPoint_1a700ab2ffc038abe33e74eb17967e8f75" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::VesselSetPoint::InitialiseFilters</definition>
+        <argsstring>(HamJet::Types::HJTypes::VesselAxisTimeIntervals timeConstants, float timeStep)</argsstring>
+        <name>InitialiseFilters</name>
+        <qualifiedname>AVX3::VesselSetPoint::InitialiseFilters</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::VesselAxisTimeIntervals</type>
+          <declname>timeConstants</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>timeStep</declname>
+        </param>
+        <briefdescription>
+<para>Initialise the <ref refid="structAVX3_1_1Error" kindref="compound">Error</ref> filters with the given time constants and time step. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Before this is called the class will work without any filtering. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselSetPoint.h" line="28" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselSetPoint_1a69352967b24b97e72d9eda4f5ddb971d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::VesselSetPoint::Capture</definition>
+        <argsstring>(HamJet::Types::HJTypes::SetpointType type)</argsstring>
+        <name>Capture</name>
+        <qualifiedname>AVX3::VesselSetPoint::Capture</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::SetpointType</type>
+          <declname>type</declname>
+        </param>
+        <briefdescription>
+<para>Capture a Set Point from the current location and heading of the Vessel. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If Position And Heading, the set point will be exactly the current location. If Mooring, the actual set point will be a set distance in-front of the current location. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselSetPoint.h" line="36" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselSetPoint_1a78def86675f3ee073292ed990ebf7523" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::VesselSetPoint::CapturePositionAndKeepHeading</definition>
+        <argsstring>()</argsstring>
+        <name>CapturePositionAndKeepHeading</name>
+        <qualifiedname>AVX3::VesselSetPoint::CapturePositionAndKeepHeading</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselSetPoint.h" line="39" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselSetPoint_1ac17225e2bcf9f16894b5c7bdc2594d64" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::VesselSetPoint::CaptureHeadingOnly</definition>
+        <argsstring>()</argsstring>
+        <name>CaptureHeadingOnly</name>
+        <qualifiedname>AVX3::VesselSetPoint::CaptureHeadingOnly</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselSetPoint.h" line="41" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselSetPoint_1ac6bbfb2200e757196270f5ca1dbd3452" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::VesselSetPoint::ClearPositionAndKeepHeading</definition>
+        <argsstring>()</argsstring>
+        <name>ClearPositionAndKeepHeading</name>
+        <qualifiedname>AVX3::VesselSetPoint::ClearPositionAndKeepHeading</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselSetPoint.h" line="43" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselSetPoint_1a426c5862e2a37f868dfadb51319d3056" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::VesselSetPoint::Move</definition>
+        <argsstring>(double surgeOffset, double swayOffset, float headingOffset)</argsstring>
+        <name>Move</name>
+        <qualifiedname>AVX3::VesselSetPoint::Move</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>surgeOffset</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>swayOffset</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>headingOffset</declname>
+        </param>
+        <briefdescription>
+<para>Move the current set point by the offsets specified. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselSetPoint.h" line="47" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselSetPoint_1a3a9b88337156e58073ea06ad2d8f09fa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::VesselSetPoint::ChangeType</definition>
+        <argsstring>(HamJet::Types::HJTypes::SetpointType type)</argsstring>
+        <name>ChangeType</name>
+        <qualifiedname>AVX3::VesselSetPoint::ChangeType</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::SetpointType</type>
+          <declname>type</declname>
+        </param>
+        <briefdescription>
+<para>Keep the existing set-point but change its type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselSetPoint.h" line="51" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselSetPoint_1a320a3717a22f121c32b2263de2280ba4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::VesselSetPoint::Clear</definition>
+        <argsstring>()</argsstring>
+        <name>Clear</name>
+        <qualifiedname>AVX3::VesselSetPoint::Clear</qualifiedname>
+        <briefdescription>
+<para>Clear the Set Point. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Marks the Set Point as Invalid until a new point is Captured. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselSetPoint.h" line="55" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselSetPoint_1ad7e4363822dcac3aa14786e32c9eb6f9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::VesselSetPoint::UpdateError</definition>
+        <argsstring>()</argsstring>
+        <name>UpdateError</name>
+        <qualifiedname>AVX3::VesselSetPoint::UpdateError</qualifiedname>
+        <briefdescription>
+<para>Update the <ref refid="structAVX3_1_1Error" kindref="compound">Error</ref> values to match the current position of the boat. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If any values are not valid, this will invalidate the Errors too. Automatically steps the <ref refid="structAVX3_1_1Error" kindref="compound">Error</ref> values, so should be called at regular intervals. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselSetPoint.h" line="61" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselSetPoint_1a151381ce1989d18f9217ba3f14e23408" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AVX3::VesselSetPoint::IsValid</definition>
+        <argsstring>() const</argsstring>
+        <name>IsValid</name>
+        <qualifiedname>AVX3::VesselSetPoint::IsValid</qualifiedname>
+        <briefdescription>
+<para>Check whether the Set Point and the <ref refid="structAVX3_1_1Error" kindref="compound">Error</ref> values are valid. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselSetPoint.h" line="65" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselSetPoint_1a778b5519eb6d00f059e574101e444f24" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float AVX3::VesselSetPoint::SurgeError</definition>
+        <argsstring>() const</argsstring>
+        <name>SurgeError</name>
+        <qualifiedname>AVX3::VesselSetPoint::SurgeError</qualifiedname>
+        <briefdescription>
+<para>Get the Surge <ref refid="structAVX3_1_1Error" kindref="compound">Error</ref>, that is, the offset (in m) from the current position to the Set Point, relative to the body frame of the vessel. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselSetPoint.h" line="70" column="15" bodyfile="Source/VesselSetPoint.h" bodystart="70" bodyend="70"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselSetPoint_1abebc7fb0222f017a0df0d152d0b84bb5" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float AVX3::VesselSetPoint::SwayError</definition>
+        <argsstring>() const</argsstring>
+        <name>SwayError</name>
+        <qualifiedname>AVX3::VesselSetPoint::SwayError</qualifiedname>
+        <briefdescription>
+<para>Get the Sway <ref refid="structAVX3_1_1Error" kindref="compound">Error</ref>, that is, the offset (in m) from the current position to the Set Point, relative to the body frame of the vessel. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselSetPoint.h" line="75" column="15" bodyfile="Source/VesselSetPoint.h" bodystart="75" bodyend="75"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselSetPoint_1a25f9f2b1e89fc4f06b00807b7133f087" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float AVX3::VesselSetPoint::DistanceErrorSquared</definition>
+        <argsstring>() const</argsstring>
+        <name>DistanceErrorSquared</name>
+        <qualifiedname>AVX3::VesselSetPoint::DistanceErrorSquared</qualifiedname>
+        <briefdescription>
+<para>Return the square of the distance error (i.e. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>the square of the linear distance from the set-point) </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselSetPoint.h" line="79" column="15" bodyfile="Source/VesselSetPoint.h" bodystart="79" bodyend="82"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselSetPoint_1a234a7361bd4ec93ba8ef0e6d4da2b109" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float AVX3::VesselSetPoint::Heading</definition>
+        <argsstring>() const</argsstring>
+        <name>Heading</name>
+        <qualifiedname>AVX3::VesselSetPoint::Heading</qualifiedname>
+        <briefdescription>
+<para>Get the current captured Heading. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Scale is same as GPSDriver - Heading in radians. 0 is north. Range 0 to 2PI. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselSetPoint.h" line="87" column="15" bodyfile="Source/VesselSetPoint.h" bodystart="87" bodyend="87"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselSetPoint_1affca3cf5155e89e08bbecaa94fea1016" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float AVX3::VesselSetPoint::HeadingError</definition>
+        <argsstring>() const</argsstring>
+        <name>HeadingError</name>
+        <qualifiedname>AVX3::VesselSetPoint::HeadingError</qualifiedname>
+        <briefdescription>
+<para>Get the Heading <ref refid="structAVX3_1_1Error" kindref="compound">Error</ref>, that is, the offset (in radians) from the current heading to the intended heading. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If this set point is not for mooring, the intended heading is always the captured heading. If this set point is for mooring, the intended heading always points towards the mooring point. Scale is from -pi to +pi (i.e. -180 to +180 degrees) </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselSetPoint.h" line="94" column="15" bodyfile="Source/VesselSetPoint.h" bodystart="94" bodyend="94"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselSetPoint_1a0b86bb5852d3d38d0b99e860185757b9" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float AVX3::VesselSetPoint::HeadingDelta</definition>
+        <argsstring>() const</argsstring>
+        <name>HeadingDelta</name>
+        <qualifiedname>AVX3::VesselSetPoint::HeadingDelta</qualifiedname>
+        <briefdescription>
+<para>Get the Heading Delta, that is, the offset (in radians) from the intended heading to the captured heading. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If this set point is not for mooring, this will always be zero as in that mode the intended heading IS the captured heading. Scale is from -pi to +pi (i.e. -180 to +180 degrees) </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselSetPoint.h" line="101" column="15" bodyfile="Source/VesselSetPoint.h" bodystart="101" bodyend="101"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselSetPoint_1a71b5ae3048abeed36d75b4b24fd7048c" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::SetpointType</type>
+        <definition>HamJet::Types::HJTypes::SetpointType AVX3::VesselSetPoint::Type</definition>
+        <argsstring>() const</argsstring>
+        <name>Type</name>
+        <qualifiedname>AVX3::VesselSetPoint::Type</qualifiedname>
+        <briefdescription>
+<para>Get the type of the Set-point. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselSetPoint.h" line="105" column="46" bodyfile="Source/VesselSetPoint.h" bodystart="105" bodyend="105"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classAVX3_1_1VesselSetPoint_1afa54dc1319c25f5fb4aaa81d3ef7c958" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::VesselSetPoint::Set</definition>
+        <argsstring>(HamJet::Types::HJTypes::SetpointType type, double northings, double eastings, float heading)</argsstring>
+        <name>Set</name>
+        <qualifiedname>AVX3::VesselSetPoint::Set</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::SetpointType</type>
+          <declname>type</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>northings</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>eastings</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>heading</declname>
+        </param>
+        <briefdescription>
+<para>Set a Set Point from the given location and heading. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselSetPoint.h" line="112" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselSetPoint_1a401a0052a4e40add28f48f2f4abe4276" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>float</type>
+        <definition>float AVX3::VesselSetPoint::MooringLength</definition>
+        <argsstring>()</argsstring>
+        <name>MooringLength</name>
+        <qualifiedname>AVX3::VesselSetPoint::MooringLength</qualifiedname>
+        <briefdescription>
+<para>Total Mooring Length, the distance (in m) from the Origin to the Mooring point. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselSetPoint.h" line="125" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselSetPoint_1a6745b6fa1127746323b93d64e05d070e" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::VesselSetPoint::StepError</definition>
+        <argsstring>()</argsstring>
+        <name>StepError</name>
+        <qualifiedname>AVX3::VesselSetPoint::StepError</qualifiedname>
+        <briefdescription>
+<para>Step the filters on the stored <ref refid="structAVX3_1_1Error" kindref="compound">Error</ref> values, in place. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Will have no effect if the stored values are Invalid. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselSetPoint.h" line="130" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselSetPoint_1a56aed918608ef9eae75321f406c8bb28" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::VesselSetPoint::InvalidateSetPoint</definition>
+        <argsstring>()</argsstring>
+        <name>InvalidateSetPoint</name>
+        <qualifiedname>AVX3::VesselSetPoint::InvalidateSetPoint</qualifiedname>
+        <briefdescription>
+<para>Mark the Set Point as Invalid. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselSetPoint.h" line="134" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselSetPoint_1a3e9108e98cca0324507ffa37cc9a5728" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::VesselSetPoint::InvalidateError</definition>
+        <argsstring>()</argsstring>
+        <name>InvalidateError</name>
+        <qualifiedname>AVX3::VesselSetPoint::InvalidateError</qualifiedname>
+        <briefdescription>
+<para>Mark the <ref refid="structAVX3_1_1Error" kindref="compound">Error</ref> values as Invalid. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselSetPoint.h" line="138" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselSetPoint_1a672e6ceefb0e0fb3da3816dc35617b99" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::VesselSetPoint::ResetFilters</definition>
+        <argsstring>()</argsstring>
+        <name>ResetFilters</name>
+        <qualifiedname>AVX3::VesselSetPoint::ResetFilters</qualifiedname>
+        <briefdescription>
+<para>Reset all the filters when the set point is expected to undergo a step change. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselSetPoint.h" line="142" column="14"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Source/VesselSetPoint.h" line="18" column="5" bodyfile="Source/VesselSetPoint.h" bodystart="19" bodyend="162"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1VesselSetPoint_1a6e86d228d74ae6a8fda11d2d0b1d0f5d" prot="private" virt="non-virtual"><scope>AVX3::VesselSetPoint</scope><name>_eastingsSetPoint</name></member>
+      <member refid="classAVX3_1_1VesselSetPoint_1af1175adcc4432c26d5de75440bd81fd4" prot="private" virt="non-virtual"><scope>AVX3::VesselSetPoint</scope><name>_headingDeltaFilter</name></member>
+      <member refid="classAVX3_1_1VesselSetPoint_1ae1ab0befc5551f7be5a08c28f19800e6" prot="private" virt="non-virtual"><scope>AVX3::VesselSetPoint</scope><name>_headingErrorFilter</name></member>
+      <member refid="classAVX3_1_1VesselSetPoint_1a35407eac213d3973d8f6a6a984920899" prot="private" virt="non-virtual"><scope>AVX3::VesselSetPoint</scope><name>_headingSetPoint</name></member>
+      <member refid="classAVX3_1_1VesselSetPoint_1a027845130d505bb24265e0520e3d81bc" prot="private" virt="non-virtual"><scope>AVX3::VesselSetPoint</scope><name>_headingSetPointDelta</name></member>
+      <member refid="classAVX3_1_1VesselSetPoint_1a7250dd231e501ba9311d830098c33708" prot="private" virt="non-virtual"><scope>AVX3::VesselSetPoint</scope><name>_headingSetPointError</name></member>
+      <member refid="classAVX3_1_1VesselSetPoint_1aeefc2a312b8605f3bb9b5c2a8130c62f" prot="private" virt="non-virtual"><scope>AVX3::VesselSetPoint</scope><name>_MooringLineLength</name></member>
+      <member refid="classAVX3_1_1VesselSetPoint_1aa04928e56cfddf097680e5af7e2a3c5d" prot="private" virt="non-virtual"><scope>AVX3::VesselSetPoint</scope><name>_northingsSetPoint</name></member>
+      <member refid="classAVX3_1_1VesselSetPoint_1a091a989d5375fe4c130406607200d79d" prot="private" virt="non-virtual"><scope>AVX3::VesselSetPoint</scope><name>_surgeErrorFilter</name></member>
+      <member refid="classAVX3_1_1VesselSetPoint_1a1efad32ceb61f491712e2a5721d35042" prot="private" virt="non-virtual"><scope>AVX3::VesselSetPoint</scope><name>_surgeSetPointError</name></member>
+      <member refid="classAVX3_1_1VesselSetPoint_1a85ef3141f03b30612cd1042c738dac6f" prot="private" virt="non-virtual"><scope>AVX3::VesselSetPoint</scope><name>_swayErrorFilter</name></member>
+      <member refid="classAVX3_1_1VesselSetPoint_1a9b0b1028b85beb9cada73294b58ac4a2" prot="private" virt="non-virtual"><scope>AVX3::VesselSetPoint</scope><name>_swaySetPointError</name></member>
+      <member refid="classAVX3_1_1VesselSetPoint_1a0d9c6c4297906b85b3928d165cf83eeb" prot="private" virt="non-virtual"><scope>AVX3::VesselSetPoint</scope><name>_Trace</name></member>
+      <member refid="classAVX3_1_1VesselSetPoint_1a6ada17268cc48eafab85c8c6706397ab" prot="private" virt="non-virtual"><scope>AVX3::VesselSetPoint</scope><name>_type</name></member>
+      <member refid="classAVX3_1_1VesselSetPoint_1a69352967b24b97e72d9eda4f5ddb971d" prot="public" virt="non-virtual"><scope>AVX3::VesselSetPoint</scope><name>Capture</name></member>
+      <member refid="classAVX3_1_1VesselSetPoint_1ac17225e2bcf9f16894b5c7bdc2594d64" prot="public" virt="non-virtual"><scope>AVX3::VesselSetPoint</scope><name>CaptureHeadingOnly</name></member>
+      <member refid="classAVX3_1_1VesselSetPoint_1a78def86675f3ee073292ed990ebf7523" prot="public" virt="non-virtual"><scope>AVX3::VesselSetPoint</scope><name>CapturePositionAndKeepHeading</name></member>
+      <member refid="classAVX3_1_1VesselSetPoint_1a3a9b88337156e58073ea06ad2d8f09fa" prot="public" virt="non-virtual"><scope>AVX3::VesselSetPoint</scope><name>ChangeType</name></member>
+      <member refid="classAVX3_1_1VesselSetPoint_1a320a3717a22f121c32b2263de2280ba4" prot="public" virt="non-virtual"><scope>AVX3::VesselSetPoint</scope><name>Clear</name></member>
+      <member refid="classAVX3_1_1VesselSetPoint_1ac6bbfb2200e757196270f5ca1dbd3452" prot="public" virt="non-virtual"><scope>AVX3::VesselSetPoint</scope><name>ClearPositionAndKeepHeading</name></member>
+      <member refid="classAVX3_1_1VesselSetPoint_1a25f9f2b1e89fc4f06b00807b7133f087" prot="public" virt="non-virtual"><scope>AVX3::VesselSetPoint</scope><name>DistanceErrorSquared</name></member>
+      <member refid="classAVX3_1_1VesselSetPoint_1a234a7361bd4ec93ba8ef0e6d4da2b109" prot="public" virt="non-virtual"><scope>AVX3::VesselSetPoint</scope><name>Heading</name></member>
+      <member refid="classAVX3_1_1VesselSetPoint_1a0b86bb5852d3d38d0b99e860185757b9" prot="public" virt="non-virtual"><scope>AVX3::VesselSetPoint</scope><name>HeadingDelta</name></member>
+      <member refid="classAVX3_1_1VesselSetPoint_1affca3cf5155e89e08bbecaa94fea1016" prot="public" virt="non-virtual"><scope>AVX3::VesselSetPoint</scope><name>HeadingError</name></member>
+      <member refid="classAVX3_1_1VesselSetPoint_1a700ab2ffc038abe33e74eb17967e8f75" prot="public" virt="non-virtual"><scope>AVX3::VesselSetPoint</scope><name>InitialiseFilters</name></member>
+      <member refid="classAVX3_1_1VesselSetPoint_1a3e9108e98cca0324507ffa37cc9a5728" prot="private" virt="non-virtual"><scope>AVX3::VesselSetPoint</scope><name>InvalidateError</name></member>
+      <member refid="classAVX3_1_1VesselSetPoint_1a56aed918608ef9eae75321f406c8bb28" prot="private" virt="non-virtual"><scope>AVX3::VesselSetPoint</scope><name>InvalidateSetPoint</name></member>
+      <member refid="classAVX3_1_1VesselSetPoint_1a151381ce1989d18f9217ba3f14e23408" prot="public" virt="non-virtual"><scope>AVX3::VesselSetPoint</scope><name>IsValid</name></member>
+      <member refid="classAVX3_1_1VesselSetPoint_1a401a0052a4e40add28f48f2f4abe4276" prot="private" virt="non-virtual"><scope>AVX3::VesselSetPoint</scope><name>MooringLength</name></member>
+      <member refid="classAVX3_1_1VesselSetPoint_1a426c5862e2a37f868dfadb51319d3056" prot="public" virt="non-virtual"><scope>AVX3::VesselSetPoint</scope><name>Move</name></member>
+      <member refid="classAVX3_1_1VesselSetPoint_1a672e6ceefb0e0fb3da3816dc35617b99" prot="private" virt="non-virtual"><scope>AVX3::VesselSetPoint</scope><name>ResetFilters</name></member>
+      <member refid="classAVX3_1_1VesselSetPoint_1afa54dc1319c25f5fb4aaa81d3ef7c958" prot="private" virt="non-virtual"><scope>AVX3::VesselSetPoint</scope><name>Set</name></member>
+      <member refid="classAVX3_1_1VesselSetPoint_1a6745b6fa1127746323b93d64e05d070e" prot="private" virt="non-virtual"><scope>AVX3::VesselSetPoint</scope><name>StepError</name></member>
+      <member refid="classAVX3_1_1VesselSetPoint_1a778b5519eb6d00f059e574101e444f24" prot="public" virt="non-virtual"><scope>AVX3::VesselSetPoint</scope><name>SurgeError</name></member>
+      <member refid="classAVX3_1_1VesselSetPoint_1abebc7fb0222f017a0df0d152d0b84bb5" prot="public" virt="non-virtual"><scope>AVX3::VesselSetPoint</scope><name>SwayError</name></member>
+      <member refid="classAVX3_1_1VesselSetPoint_1a71b5ae3048abeed36d75b4b24fd7048c" prot="public" virt="non-virtual"><scope>AVX3::VesselSetPoint</scope><name>Type</name></member>
+      <member refid="classAVX3_1_1VesselSetPoint_1ad7e4363822dcac3aa14786e32c9eb6f9" prot="public" virt="non-virtual"><scope>AVX3::VesselSetPoint</scope><name>UpdateError</name></member>
+      <member refid="classAVX3_1_1VesselSetPoint_1a5db8fa6edb344f9456e3a58721df4dfa" prot="public" virt="non-virtual"><scope>AVX3::VesselSetPoint</scope><name>VesselSetPoint</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

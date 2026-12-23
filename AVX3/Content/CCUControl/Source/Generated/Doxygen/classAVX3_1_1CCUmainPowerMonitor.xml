@@ -1,0 +1,2750 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1CCUmainPowerMonitor" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::CCUmainPowerMonitor</compoundname>
+    <includes refid="CCUmainPowerMonitor_8h" local="no">CCUmainPowerMonitor.h</includes>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classAVX3_1_1CCUmainPowerMonitor_1a83b180d57e55bde76a42d78431c0da4b" prot="private" static="no">
+        <type>void(*)()</type>
+        <definition>using AVX3::CCUmainPowerMonitor::ReadFunction =  void (*)()</definition>
+        <argsstring></argsstring>
+        <name>ReadFunction</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::ReadFunction</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="253" column="9" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="253" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a37d06d50520f486d8db66b00efa14d7d" prot="public" static="yes" mutable="no">
+        <type><ref refid="ErrorNo_8h_1ab953c509ebed17f413898dff3bd07248" kindref="member">ErrorNo</ref></type>
+        <definition>ErrorNo AVX3::CCUmainPowerMonitor::Status</definition>
+        <argsstring></argsstring>
+        <name>Status</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::Status</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="102" column="24" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="102" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1ae1d7761f88f58253136ab57dde451a86" prot="private" static="yes" mutable="no">
+        <type>const bool</type>
+        <definition>const bool AVX3::CCUmainPowerMonitor::_Trace</definition>
+        <argsstring></argsstring>
+        <name>_Trace</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_Trace</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="107" column="27" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="107" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a1078d5f7cb6c72fd5afcf01898596b91" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::CCUmainPowerMonitor::_PwrIn24VLowLimit</definition>
+        <argsstring></argsstring>
+        <name>_PwrIn24VLowLimit</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_PwrIn24VLowLimit</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 18.0f )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="116" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="116" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1adc110b64daff2508e0f1eebbcc7d3123" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::CCUmainPowerMonitor::_PwrIn24VHighLimit</definition>
+        <argsstring></argsstring>
+        <name>_PwrIn24VHighLimit</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_PwrIn24VHighLimit</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 36.0f )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="117" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="117" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a5dbe1a97a58fe30ba8b851e2ab7567fc" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::CCUmainPowerMonitor::_PwrIn12VLowLimit</definition>
+        <argsstring></argsstring>
+        <name>_PwrIn12VLowLimit</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_PwrIn12VLowLimit</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 9.0f )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="118" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="118" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a197acdc8ed77c3f5cbcb3e724c45b119" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::CCUmainPowerMonitor::_PwrIn12VHighLimit</definition>
+        <argsstring></argsstring>
+        <name>_PwrIn12VHighLimit</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_PwrIn12VHighLimit</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 18.0f )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="119" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="119" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a8a2587c813e0060b670cef3b3401e7b3" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::CCUmainPowerMonitor::_24VLowLimit</definition>
+        <argsstring></argsstring>
+        <name>_24VLowLimit</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_24VLowLimit</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 18.0f )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="120" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="120" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1aa8ffa8c8172174da3b0f5ae2b84ed021" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::CCUmainPowerMonitor::_24VHighLimit</definition>
+        <argsstring></argsstring>
+        <name>_24VHighLimit</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_24VHighLimit</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 36.0f )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="121" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="121" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a5e4aab0e545b38be41f9d8c5c7647cfb" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::CCUmainPowerMonitor::_5VLowLimit</definition>
+        <argsstring></argsstring>
+        <name>_5VLowLimit</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_5VLowLimit</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 4.6f )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="122" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="122" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a76de81f481ad5b5b9615ac57f633848c" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::CCUmainPowerMonitor::_5VHighLimit</definition>
+        <argsstring></argsstring>
+        <name>_5VHighLimit</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_5VHighLimit</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 5.5f )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="123" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="123" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a917472ee6ade59cd2b78cf9972b8610c" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::CCUmainPowerMonitor::_3V3LowLimit</definition>
+        <argsstring></argsstring>
+        <name>_3V3LowLimit</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_3V3LowLimit</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 3.0f )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="124" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="124" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a2fd46dd631a9ae0c598b9ff844d2fc9c" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::CCUmainPowerMonitor::_3V3HighLimit</definition>
+        <argsstring></argsstring>
+        <name>_3V3HighLimit</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_3V3HighLimit</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 3.6f )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="125" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="125" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a0496ce6feb06fcd9b07e17ae12e21d65" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::CCUmainPowerMonitor::_Sensor5VLowLimit</definition>
+        <argsstring></argsstring>
+        <name>_Sensor5VLowLimit</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_Sensor5VLowLimit</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 4.5f )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="127" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="127" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a91f13badcd1e45afed523a4e16b1a672" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::CCUmainPowerMonitor::_Sensor5VHighLimit</definition>
+        <argsstring></argsstring>
+        <name>_Sensor5VHighLimit</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_Sensor5VHighLimit</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 5.5f )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="128" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="128" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1ada4a07cbe7133a27deac157f71dfc73c" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::CCUmainPowerMonitor::_Sensor12VLowLimit</definition>
+        <argsstring></argsstring>
+        <name>_Sensor12VLowLimit</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_Sensor12VLowLimit</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 11.0f )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="129" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="129" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a5c91405663675b12578470e1b0d8a144" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::CCUmainPowerMonitor::_Sensor12VHighLimit</definition>
+        <argsstring></argsstring>
+        <name>_Sensor12VHighLimit</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_Sensor12VHighLimit</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 13.5f )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="130" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="130" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a57c0ac6b87e4cf83641311bac815ee6a" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::CCUmainPowerMonitor::_Position5VLowLimit</definition>
+        <argsstring></argsstring>
+        <name>_Position5VLowLimit</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_Position5VLowLimit</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 4.75f )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="131" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="131" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a6ed7ea447ad4ebbeacbce30397f7a78c" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::CCUmainPowerMonitor::_Position5VHighLimit</definition>
+        <argsstring></argsstring>
+        <name>_Position5VHighLimit</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_Position5VHighLimit</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 5.25f )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="132" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="132" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a3e79773fd733a6487999c06fefa2afd9" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::CCUmainPowerMonitor::_Position12VLowLimit</definition>
+        <argsstring></argsstring>
+        <name>_Position12VLowLimit</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_Position12VLowLimit</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 11.0f )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="133" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="133" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1ae1eec659ab78c390ebebd3d234c7eba8" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::CCUmainPowerMonitor::_Position12VHighLimit</definition>
+        <argsstring></argsstring>
+        <name>_Position12VHighLimit</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_Position12VHighLimit</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 13.5f )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="134" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="134" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1aa203be509681871fa3229707ce1eb6e8" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::CCUmainPowerMonitor::_Station48VLowLimit</definition>
+        <argsstring></argsstring>
+        <name>_Station48VLowLimit</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_Station48VLowLimit</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 46.0f )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="136" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="136" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1ae0df612b45ff6c16c96a05eef2b3940f" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::CCUmainPowerMonitor::_Station48VHighLimit</definition>
+        <argsstring></argsstring>
+        <name>_Station48VHighLimit</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_Station48VHighLimit</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 54.0f )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="137" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="137" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1ae93b3b5a3ab563f9b3d38d28c5374427" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::CCUmainPowerMonitor::_PowerSolenoid9VLowLimit</definition>
+        <argsstring></argsstring>
+        <name>_PowerSolenoid9VLowLimit</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_PowerSolenoid9VLowLimit</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 8.0f )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="139" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="139" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a3ad96519bcd84497025cf7674b84335c" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::CCUmainPowerMonitor::_PowerSolenoid9VHighLimit</definition>
+        <argsstring></argsstring>
+        <name>_PowerSolenoid9VHighLimit</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_PowerSolenoid9VHighLimit</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 10.5f )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="140" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="140" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a5c81109a9d2f1ce4a9149686bea35a5b" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::CCUmainPowerMonitor::_GBPower3V8InputDriveLowLimit</definition>
+        <argsstring></argsstring>
+        <name>_GBPower3V8InputDriveLowLimit</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_GBPower3V8InputDriveLowLimit</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 3.3f )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="142" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="142" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a0cd38b1d445bf16b4fe0d7c7fe912d9a" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::CCUmainPowerMonitor::_GBPower3V8InputDriveHighLimit</definition>
+        <argsstring></argsstring>
+        <name>_GBPower3V8InputDriveHighLimit</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_GBPower3V8InputDriveHighLimit</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 4.2f )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="143" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="143" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1ad9a2397d7ecc57d2e27847349045113a" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::CCUmainPowerMonitor::_GBPower3V8InputNeutralLowLimit</definition>
+        <argsstring></argsstring>
+        <name>_GBPower3V8InputNeutralLowLimit</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_GBPower3V8InputNeutralLowLimit</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 3.3f )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="144" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="144" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1af5524d7d4f50624550d61d6e6ef71f47" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::CCUmainPowerMonitor::_GBPower3V8InputNeutralHighLimit</definition>
+        <argsstring></argsstring>
+        <name>_GBPower3V8InputNeutralHighLimit</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_GBPower3V8InputNeutralHighLimit</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 4.2f )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="145" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="145" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a8dfb06209431912c3e4026ea635970c8" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::CCUmainPowerMonitor::_GBPower3V8InputBackflushLowLimit</definition>
+        <argsstring></argsstring>
+        <name>_GBPower3V8InputBackflushLowLimit</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_GBPower3V8InputBackflushLowLimit</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 3.3f )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="146" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="146" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1ad8a044f67d7218ccde4c650540e5818b" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::CCUmainPowerMonitor::_GBPower3V8InputBackflushHighLimit</definition>
+        <argsstring></argsstring>
+        <name>_GBPower3V8InputBackflushHighLimit</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_GBPower3V8InputBackflushHighLimit</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 4.2f )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="147" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="147" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a86382489323228b7d22ecc8a73b9b99d" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::CCUmainPowerMonitor::_13V2LowLimit</definition>
+        <argsstring></argsstring>
+        <name>_13V2LowLimit</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_13V2LowLimit</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 12.0f )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="149" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="149" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a3f7799b90e832207a7e7b43fe3bef8df" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::CCUmainPowerMonitor::_13V2HighLimit</definition>
+        <argsstring></argsstring>
+        <name>_13V2HighLimit</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_13V2HighLimit</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 15.0f )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="150" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="150" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1afedde010b3fa685fab6e38623ac7361a" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::CCUmainPowerMonitor::_5VJLowLimit</definition>
+        <argsstring></argsstring>
+        <name>_5VJLowLimit</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_5VJLowLimit</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 4.5f )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="151" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="151" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a78e025594f103323f00e053e5df1c7b5" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::CCUmainPowerMonitor::_5VJHighLimit</definition>
+        <argsstring></argsstring>
+        <name>_5VJHighLimit</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_5VJHighLimit</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 5.5f )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="152" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="152" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a721b299d5ce6fa2c4d6b55eca721af68" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::CCUmainPowerMonitor::_3V3EGLowLimit</definition>
+        <argsstring></argsstring>
+        <name>_3V3EGLowLimit</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_3V3EGLowLimit</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 3.0f )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="153" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="153" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a1d30df11f8e18244bbd1d7ef6cf86b7d" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::CCUmainPowerMonitor::_3V3EGHighLimit</definition>
+        <argsstring></argsstring>
+        <name>_3V3EGHighLimit</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_3V3EGHighLimit</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 3.6f )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="154" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="154" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a004cdefc44e4e77b3cc6b61384160ed2" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::CCUmainPowerMonitor::_3V3JLowLimit</definition>
+        <argsstring></argsstring>
+        <name>_3V3JLowLimit</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_3V3JLowLimit</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 3.0f )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="155" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="155" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a4e3bf9f35797bcc4499f971f6c98ee01" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::CCUmainPowerMonitor::_3V3JHighLimit</definition>
+        <argsstring></argsstring>
+        <name>_3V3JHighLimit</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_3V3JHighLimit</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 3.6f )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="156" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="156" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a2f8d305039498ebfcf39cbf036acec43" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::CCUmainPowerMonitor::_ThrottleRefLowLimit</definition>
+        <argsstring></argsstring>
+        <name>_ThrottleRefLowLimit</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_ThrottleRefLowLimit</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 3.9f )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="158" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="158" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a8beb57111cc9af14ea03bad3500fa88d" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::CCUmainPowerMonitor::_ThrottleRefHighLimit</definition>
+        <argsstring></argsstring>
+        <name>_ThrottleRefHighLimit</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_ThrottleRefHighLimit</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 4.2f )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="159" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="159" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a3d13a11760c9d8a142851a2b03aace0e" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceAVX3_1a58ddd0a2a9724c6c75eae41f350bef5a" kindref="member">VoltageReading</ref></type>
+        <definition>VoltageReading AVX3::CCUmainPowerMonitor::_pwrInAV</definition>
+        <argsstring></argsstring>
+        <name>_pwrInAV</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_pwrInAV</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="199" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="199" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a006d9d468cc77bfce157d8eb9169ec2c" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceAVX3_1a58ddd0a2a9724c6c75eae41f350bef5a" kindref="member">VoltageReading</ref></type>
+        <definition>VoltageReading AVX3::CCUmainPowerMonitor::_pwrInBV</definition>
+        <argsstring></argsstring>
+        <name>_pwrInBV</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_pwrInBV</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="200" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="200" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1ad301d43898f394b1b9a0dfbe054cc654" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceAVX3_1a58ddd0a2a9724c6c75eae41f350bef5a" kindref="member">VoltageReading</ref></type>
+        <definition>VoltageReading AVX3::CCUmainPowerMonitor::_stationA48V</definition>
+        <argsstring></argsstring>
+        <name>_stationA48V</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_stationA48V</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="201" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="201" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1ab7b204150c45ccae48a59ed29281db14" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceAVX3_1a58ddd0a2a9724c6c75eae41f350bef5a" kindref="member">VoltageReading</ref></type>
+        <definition>VoltageReading AVX3::CCUmainPowerMonitor::_stationB48V</definition>
+        <argsstring></argsstring>
+        <name>_stationB48V</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_stationB48V</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="202" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="202" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1aab20241a7d58a9a526438509a2434d59" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceAVX3_1a58ddd0a2a9724c6c75eae41f350bef5a" kindref="member">VoltageReading</ref></type>
+        <definition>VoltageReading AVX3::CCUmainPowerMonitor::_24V</definition>
+        <argsstring></argsstring>
+        <name>_24V</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_24V</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="203" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="203" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a6f810a3e900d0fa91136dabfc05ca2f7" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceAVX3_1a58ddd0a2a9724c6c75eae41f350bef5a" kindref="member">VoltageReading</ref></type>
+        <definition>VoltageReading AVX3::CCUmainPowerMonitor::_13V2</definition>
+        <argsstring></argsstring>
+        <name>_13V2</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_13V2</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="204" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="204" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1acaa8eb0412ec6a3ee7d777f6d7dccf95" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceAVX3_1a58ddd0a2a9724c6c75eae41f350bef5a" kindref="member">VoltageReading</ref></type>
+        <definition>VoltageReading AVX3::CCUmainPowerMonitor::_5V</definition>
+        <argsstring></argsstring>
+        <name>_5V</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_5V</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="205" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="205" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1ac2be4361db4e702c0cad996ea1fa3e39" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceAVX3_1a58ddd0a2a9724c6c75eae41f350bef5a" kindref="member">VoltageReading</ref></type>
+        <definition>VoltageReading AVX3::CCUmainPowerMonitor::_5VJ</definition>
+        <argsstring></argsstring>
+        <name>_5VJ</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_5VJ</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="206" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="206" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1ae5ba439041c34b0c982a12c419ce5a24" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceAVX3_1a58ddd0a2a9724c6c75eae41f350bef5a" kindref="member">VoltageReading</ref></type>
+        <definition>VoltageReading AVX3::CCUmainPowerMonitor::_3V3</definition>
+        <argsstring></argsstring>
+        <name>_3V3</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_3V3</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="207" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="207" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1ae7c4bdcff531e8b9283af136f029f3a5" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceAVX3_1a58ddd0a2a9724c6c75eae41f350bef5a" kindref="member">VoltageReading</ref></type>
+        <definition>VoltageReading AVX3::CCUmainPowerMonitor::_3V3EG</definition>
+        <argsstring></argsstring>
+        <name>_3V3EG</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_3V3EG</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="208" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="208" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a94e10ba24beb19bb3c184c22973f43c5" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceAVX3_1a58ddd0a2a9724c6c75eae41f350bef5a" kindref="member">VoltageReading</ref></type>
+        <definition>VoltageReading AVX3::CCUmainPowerMonitor::_3V3J</definition>
+        <argsstring></argsstring>
+        <name>_3V3J</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_3V3J</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="209" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="209" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1aa4491e6d8b529d61484926bd4a0c4159" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceAVX3_1a58ddd0a2a9724c6c75eae41f350bef5a" kindref="member">VoltageReading</ref></type>
+        <definition>VoltageReading AVX3::CCUmainPowerMonitor::_sensorPowerA</definition>
+        <argsstring></argsstring>
+        <name>_sensorPowerA</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_sensorPowerA</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="210" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="210" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a11b21724bacab9faedfca78aff937a9d" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceAVX3_1a58ddd0a2a9724c6c75eae41f350bef5a" kindref="member">VoltageReading</ref></type>
+        <definition>VoltageReading AVX3::CCUmainPowerMonitor::_sensorPowerB</definition>
+        <argsstring></argsstring>
+        <name>_sensorPowerB</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_sensorPowerB</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="211" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="211" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1ac1da7aa8e50d91dd11b9021fa1d3fbd0" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceAVX3_1a58ddd0a2a9724c6c75eae41f350bef5a" kindref="member">VoltageReading</ref></type>
+        <definition>VoltageReading AVX3::CCUmainPowerMonitor::_sensorPowerC</definition>
+        <argsstring></argsstring>
+        <name>_sensorPowerC</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_sensorPowerC</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="212" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="212" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1ab6d5e376010960abc40b803dc4637f06" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceAVX3_1a58ddd0a2a9724c6c75eae41f350bef5a" kindref="member">VoltageReading</ref></type>
+        <definition>VoltageReading AVX3::CCUmainPowerMonitor::_sensorPowerD</definition>
+        <argsstring></argsstring>
+        <name>_sensorPowerD</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_sensorPowerD</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="213" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="213" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1ab1c615d2557c9950acaeed57c60d7c01" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceAVX3_1a58ddd0a2a9724c6c75eae41f350bef5a" kindref="member">VoltageReading</ref></type>
+        <definition>VoltageReading AVX3::CCUmainPowerMonitor::_positionPower</definition>
+        <argsstring></argsstring>
+        <name>_positionPower</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_positionPower</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="214" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="214" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a50533b5fb6adfa9da59f24ce03132420" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceAVX3_1a58ddd0a2a9724c6c75eae41f350bef5a" kindref="member">VoltageReading</ref></type>
+        <definition>VoltageReading AVX3::CCUmainPowerMonitor::_steering9VPower</definition>
+        <argsstring></argsstring>
+        <name>_steering9VPower</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_steering9VPower</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="215" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="215" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a028648c9da6222a560b31e3a5fba53ba" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceAVX3_1a58ddd0a2a9724c6c75eae41f350bef5a" kindref="member">VoltageReading</ref></type>
+        <definition>VoltageReading AVX3::CCUmainPowerMonitor::_reverse9VPower</definition>
+        <argsstring></argsstring>
+        <name>_reverse9VPower</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_reverse9VPower</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="216" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="216" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a955c56affe638ce46d837d34e7332973" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceAVX3_1a58ddd0a2a9724c6c75eae41f350bef5a" kindref="member">VoltageReading</ref></type>
+        <definition>VoltageReading AVX3::CCUmainPowerMonitor::_gbPower3V8InputDrive</definition>
+        <argsstring></argsstring>
+        <name>_gbPower3V8InputDrive</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_gbPower3V8InputDrive</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="217" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="217" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a177a9b295e3ad5173e6af6db084f97bf" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceAVX3_1a58ddd0a2a9724c6c75eae41f350bef5a" kindref="member">VoltageReading</ref></type>
+        <definition>VoltageReading AVX3::CCUmainPowerMonitor::_gbPower3V8InputNeutral</definition>
+        <argsstring></argsstring>
+        <name>_gbPower3V8InputNeutral</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_gbPower3V8InputNeutral</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="218" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="218" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1abf0a79c7c2e83b62be11cbc93cf5bed0" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceAVX3_1a58ddd0a2a9724c6c75eae41f350bef5a" kindref="member">VoltageReading</ref></type>
+        <definition>VoltageReading AVX3::CCUmainPowerMonitor::_gbPower3V8InputBackflush</definition>
+        <argsstring></argsstring>
+        <name>_gbPower3V8InputBackflush</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_gbPower3V8InputBackflush</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="219" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="219" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1af12fea467d61da72d754cf7028159642" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceAVX3_1a58ddd0a2a9724c6c75eae41f350bef5a" kindref="member">VoltageReading</ref></type>
+        <definition>VoltageReading AVX3::CCUmainPowerMonitor::_pwrPrimaryThrottleRef</definition>
+        <argsstring></argsstring>
+        <name>_pwrPrimaryThrottleRef</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_pwrPrimaryThrottleRef</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="221" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="221" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1ab36194dab202e2455d69afebbd5eea1a" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceAVX3_1a58ddd0a2a9724c6c75eae41f350bef5a" kindref="member">VoltageReading</ref></type>
+        <definition>VoltageReading AVX3::CCUmainPowerMonitor::_pwrSecondaryThrottleRef</definition>
+        <argsstring></argsstring>
+        <name>_pwrSecondaryThrottleRef</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_pwrSecondaryThrottleRef</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="222" column="31" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="222" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a203ac33f4029525f061d6eb71d3367f3" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref></type>
+        <definition>HamJet::RTE::Diagnostics::LevelDiagnostic AVX3::CCUmainPowerMonitor::_pwrInAVDiagnostic</definition>
+        <argsstring></argsstring>
+        <name>_pwrInAVDiagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_pwrInAVDiagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="225" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="225" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a3f37cc138878e1fd23cefab1ad493da1" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref></type>
+        <definition>HamJet::RTE::Diagnostics::LevelDiagnostic AVX3::CCUmainPowerMonitor::_pwrInBVDiagnostic</definition>
+        <argsstring></argsstring>
+        <name>_pwrInBVDiagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_pwrInBVDiagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="226" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="226" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1adf147ce384831c2d8fe50385816145b8" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref></type>
+        <definition>HamJet::RTE::Diagnostics::LevelDiagnostic AVX3::CCUmainPowerMonitor::_stationA48VDiagnostic</definition>
+        <argsstring></argsstring>
+        <name>_stationA48VDiagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_stationA48VDiagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="227" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="227" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a6d2327dc5dd8920b5e7751196e31a8ac" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref></type>
+        <definition>HamJet::RTE::Diagnostics::LevelDiagnostic AVX3::CCUmainPowerMonitor::_stationB48VDiagnostic</definition>
+        <argsstring></argsstring>
+        <name>_stationB48VDiagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_stationB48VDiagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="228" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="228" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a06f07a4c34b948fbbe7310d2b9cc3b2a" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref></type>
+        <definition>HamJet::RTE::Diagnostics::LevelDiagnostic AVX3::CCUmainPowerMonitor::_24VDiagnostic</definition>
+        <argsstring></argsstring>
+        <name>_24VDiagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_24VDiagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="229" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="229" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1ac0f02037414f11bde14ee7a4091b9224" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref></type>
+        <definition>HamJet::RTE::Diagnostics::LevelDiagnostic AVX3::CCUmainPowerMonitor::_13V2Diagnostic</definition>
+        <argsstring></argsstring>
+        <name>_13V2Diagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_13V2Diagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="230" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="230" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a2ea30ea563b3677894dd8361ce961b25" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref></type>
+        <definition>HamJet::RTE::Diagnostics::LevelDiagnostic AVX3::CCUmainPowerMonitor::_5VDiagnostic</definition>
+        <argsstring></argsstring>
+        <name>_5VDiagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_5VDiagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="231" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="231" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a2465e3cb1643d82753b21542b2df7cb4" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref></type>
+        <definition>HamJet::RTE::Diagnostics::LevelDiagnostic AVX3::CCUmainPowerMonitor::_5VJDiagnostic</definition>
+        <argsstring></argsstring>
+        <name>_5VJDiagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_5VJDiagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="232" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="232" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1af37e8506e40b25c4b1e69086acf597a1" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref></type>
+        <definition>HamJet::RTE::Diagnostics::LevelDiagnostic AVX3::CCUmainPowerMonitor::_3V3Diagnostic</definition>
+        <argsstring></argsstring>
+        <name>_3V3Diagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_3V3Diagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="233" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="233" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1ac0fc39c971f3cc3037d1a8b225b3fdeb" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref></type>
+        <definition>HamJet::RTE::Diagnostics::LevelDiagnostic AVX3::CCUmainPowerMonitor::_3V3EGDiagnostic</definition>
+        <argsstring></argsstring>
+        <name>_3V3EGDiagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_3V3EGDiagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="234" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="234" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a00da5864eb1e7137a07ade293ca7f3af" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref></type>
+        <definition>HamJet::RTE::Diagnostics::LevelDiagnostic AVX3::CCUmainPowerMonitor::_3V3JDiagnostic</definition>
+        <argsstring></argsstring>
+        <name>_3V3JDiagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_3V3JDiagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="235" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="235" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a9d4e22185fc3f43b1c3bda43bd29543e" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref></type>
+        <definition>HamJet::RTE::Diagnostics::LevelDiagnostic AVX3::CCUmainPowerMonitor::_sensorPowerADiagnostic</definition>
+        <argsstring></argsstring>
+        <name>_sensorPowerADiagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_sensorPowerADiagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="236" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="236" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a31a10621bdb6a9523c0728cdc7ebb57b" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref></type>
+        <definition>HamJet::RTE::Diagnostics::LevelDiagnostic AVX3::CCUmainPowerMonitor::_sensorPowerBDiagnostic</definition>
+        <argsstring></argsstring>
+        <name>_sensorPowerBDiagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_sensorPowerBDiagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="237" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="237" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1abb5e2918ce59703aed8e814ba2076f1e" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref></type>
+        <definition>HamJet::RTE::Diagnostics::LevelDiagnostic AVX3::CCUmainPowerMonitor::_sensorPowerCDiagnostic</definition>
+        <argsstring></argsstring>
+        <name>_sensorPowerCDiagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_sensorPowerCDiagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="238" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="238" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a08ee8df97eb1c826e25e05dea191fd40" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref></type>
+        <definition>HamJet::RTE::Diagnostics::LevelDiagnostic AVX3::CCUmainPowerMonitor::_sensorPowerDDiagnostic</definition>
+        <argsstring></argsstring>
+        <name>_sensorPowerDDiagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_sensorPowerDDiagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="239" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="239" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1afcee1dd485ae3c6ae1833ae04ca72e73" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref></type>
+        <definition>HamJet::RTE::Diagnostics::LevelDiagnostic AVX3::CCUmainPowerMonitor::_positionPowerDiagnostic</definition>
+        <argsstring></argsstring>
+        <name>_positionPowerDiagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_positionPowerDiagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="240" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="240" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1aac98084a31d84ea4eb6a3d855517f9f7" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref></type>
+        <definition>HamJet::RTE::Diagnostics::LevelDiagnostic AVX3::CCUmainPowerMonitor::_powerSteering9VDiagnostic</definition>
+        <argsstring></argsstring>
+        <name>_powerSteering9VDiagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_powerSteering9VDiagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="241" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="241" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a1e2550d1e88a606bc53da94ec7f32cbc" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref></type>
+        <definition>HamJet::RTE::Diagnostics::LevelDiagnostic AVX3::CCUmainPowerMonitor::_powerReverse9VDiagnostic</definition>
+        <argsstring></argsstring>
+        <name>_powerReverse9VDiagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_powerReverse9VDiagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="242" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="242" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a251f1f67dc50285082723f8798c167a6" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref></type>
+        <definition>HamJet::RTE::Diagnostics::LevelDiagnostic AVX3::CCUmainPowerMonitor::_gbPower3V8InputDriveDiagnostic</definition>
+        <argsstring></argsstring>
+        <name>_gbPower3V8InputDriveDiagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_gbPower3V8InputDriveDiagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="244" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="244" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a019c30756b8220a0f74ebe30861d6237" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref></type>
+        <definition>HamJet::RTE::Diagnostics::LevelDiagnostic AVX3::CCUmainPowerMonitor::_gbPower3V8InputNeutralDiagnostic</definition>
+        <argsstring></argsstring>
+        <name>_gbPower3V8InputNeutralDiagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_gbPower3V8InputNeutralDiagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="245" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="245" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a95f774983cb6e18dddcdd67bfc978f7b" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref></type>
+        <definition>HamJet::RTE::Diagnostics::LevelDiagnostic AVX3::CCUmainPowerMonitor::_gbPower3V8InputBackflushDiagnostic</definition>
+        <argsstring></argsstring>
+        <name>_gbPower3V8InputBackflushDiagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_gbPower3V8InputBackflushDiagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="246" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="246" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1afdd1d979ba9142ae62fd4f60ea30cb39" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref></type>
+        <definition>HamJet::RTE::Diagnostics::LevelDiagnostic AVX3::CCUmainPowerMonitor::_pwrPrimaryThrottleRefDiagnostic</definition>
+        <argsstring></argsstring>
+        <name>_pwrPrimaryThrottleRefDiagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_pwrPrimaryThrottleRefDiagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="248" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="248" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a7494ae8835bd595cc32da4094f904611" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref></type>
+        <definition>HamJet::RTE::Diagnostics::LevelDiagnostic AVX3::CCUmainPowerMonitor::_pwrSecondaryThrottleRefDiagnostic</definition>
+        <argsstring></argsstring>
+        <name>_pwrSecondaryThrottleRefDiagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_pwrSecondaryThrottleRefDiagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="249" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="249" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a39372616b8f6d8c3317ef2cdcbd60091" prot="private" static="yes" mutable="no">
+        <type>const ReadFunction</type>
+        <definition>const ReadFunction AVX3::CCUmainPowerMonitor::_Reads[]</definition>
+        <argsstring>[]</argsstring>
+        <name>_Reads</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_Reads</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="254" column="35" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="254" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a3d03000f51264a819566f7d94d34b163" prot="private" static="yes" mutable="no">
+        <type>const uint_fast8_t</type>
+        <definition>const uint_fast8_t AVX3::CCUmainPowerMonitor::_ReadsCount</definition>
+        <argsstring></argsstring>
+        <name>_ReadsCount</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_ReadsCount</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="255" column="35" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="255" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a4edfeb43384c46846f4069284be35495" prot="private" static="yes" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t AVX3::CCUmainPowerMonitor::_counter</definition>
+        <argsstring></argsstring>
+        <name>_counter</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_counter</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="256" column="24" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="256" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1CCUmainPowerMonitor_1a893bbb4f458f395346dfef0c840154ce" prot="private" static="yes" mutable="no">
+        <type><ref refid="structAVX3_1_1PowerMonitor_1_1ADCResult" kindref="compound">PowerMonitor::ADCResult</ref></type>
+        <definition>PowerMonitor::ADCResult AVX3::CCUmainPowerMonitor::_positionPowerRawADC</definition>
+        <argsstring></argsstring>
+        <name>_positionPowerRawADC</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::_positionPowerRawADC</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="259" column="40" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="259" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a1b59ec77b7826a7a3ecbc168a0224557" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::CCUmainPowerMonitor::Init</definition>
+        <argsstring>()</argsstring>
+        <name>Init</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::Init</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="20" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a10ff51a4e4e73a8d3e405f20f1f8e925" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::CCUmainPowerMonitor::HandleNewParametersLoaded</definition>
+        <argsstring>()</argsstring>
+        <name>HandleNewParametersLoaded</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::HandleNewParametersLoaded</qualifiedname>
+        <briefdescription>
+<para>Handle when new Parameters are Loaded. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(NewParametersLoaded, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="26" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1ab8830df0e033825a568704b0ab4259ae" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::Discrete</type>
+        <definition>static HamJet::Types::HJTypes::Discrete AVX3::CCUmainPowerMonitor::PowerInAVOK</definition>
+        <argsstring>(bool blockingReadIfInvalid=false)</argsstring>
+        <name>PowerInAVOK</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::PowerInAVOK</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>blockingReadIfInvalid</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+<para>Is the monitored power OK? </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If readIfInvalid is true, if the value of the monitoring variable is invalid (NotFitted or <ref refid="structAVX3_1_1Error" kindref="compound">Error</ref>), will attempt to update it before checking.</para>
+<para>Discrete::On = OK Discrete::Off = Not OK Discrete::NotFitted = Unknown (should never happen for VCUmain) Discrete::Error = An error occurred while reading. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="36" column="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1afc29bd86b54ff46028e86594a37d6dc9" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::Discrete</type>
+        <definition>static HamJet::Types::HJTypes::Discrete AVX3::CCUmainPowerMonitor::PowerInBVOK</definition>
+        <argsstring>(bool blockingReadIfInvalid=false)</argsstring>
+        <name>PowerInBVOK</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::PowerInBVOK</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>blockingReadIfInvalid</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="37" column="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a91e58cf52295f3a9cdb18b4e310d659b" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::Discrete</type>
+        <definition>static HamJet::Types::HJTypes::Discrete AVX3::CCUmainPowerMonitor::PowerStationA48VOK</definition>
+        <argsstring>()</argsstring>
+        <name>PowerStationA48VOK</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::PowerStationA48VOK</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="38" column="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a760294de0e1418e3cacbaa58f88fa415" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::Discrete</type>
+        <definition>static HamJet::Types::HJTypes::Discrete AVX3::CCUmainPowerMonitor::PowerStationB48VOK</definition>
+        <argsstring>()</argsstring>
+        <name>PowerStationB48VOK</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::PowerStationB48VOK</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="39" column="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1ab024560dc276624c5d2c92937d783ebb" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::Discrete</type>
+        <definition>static HamJet::Types::HJTypes::Discrete AVX3::CCUmainPowerMonitor::Power24VOK</definition>
+        <argsstring>()</argsstring>
+        <name>Power24VOK</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::Power24VOK</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="40" column="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a2be27891370f8a9e97bd90f211bd6899" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::Discrete</type>
+        <definition>static HamJet::Types::HJTypes::Discrete AVX3::CCUmainPowerMonitor::Power13V2OK</definition>
+        <argsstring>()</argsstring>
+        <name>Power13V2OK</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::Power13V2OK</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="41" column="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1ae99c007770e6b2af4d18b83f030817f1" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::Discrete</type>
+        <definition>static HamJet::Types::HJTypes::Discrete AVX3::CCUmainPowerMonitor::Power5VOK</definition>
+        <argsstring>()</argsstring>
+        <name>Power5VOK</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::Power5VOK</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="42" column="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1aca6f9a62f6feaa0002ebdc43abbe1763" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::Discrete</type>
+        <definition>static HamJet::Types::HJTypes::Discrete AVX3::CCUmainPowerMonitor::Power5VJOK</definition>
+        <argsstring>()</argsstring>
+        <name>Power5VJOK</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::Power5VJOK</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="43" column="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1ac74da0442469ce8494fc0f95cf758fc4" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::Discrete</type>
+        <definition>static HamJet::Types::HJTypes::Discrete AVX3::CCUmainPowerMonitor::Power3V3OK</definition>
+        <argsstring>()</argsstring>
+        <name>Power3V3OK</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::Power3V3OK</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="44" column="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1ae773f3076b2a4332d7e4261fb61ba7a6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::Discrete</type>
+        <definition>static HamJet::Types::HJTypes::Discrete AVX3::CCUmainPowerMonitor::Power3V3EGOK</definition>
+        <argsstring>()</argsstring>
+        <name>Power3V3EGOK</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::Power3V3EGOK</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="45" column="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a13cdff278df60b42caab51abeb213407" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::Discrete</type>
+        <definition>static HamJet::Types::HJTypes::Discrete AVX3::CCUmainPowerMonitor::Power3V3JOK</definition>
+        <argsstring>()</argsstring>
+        <name>Power3V3JOK</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::Power3V3JOK</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="46" column="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1ab3526cb5f906ab9d36bdcf1e12c4df0a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::Discrete</type>
+        <definition>static HamJet::Types::HJTypes::Discrete AVX3::CCUmainPowerMonitor::PowerSensorAOK</definition>
+        <argsstring>()</argsstring>
+        <name>PowerSensorAOK</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::PowerSensorAOK</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="47" column="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a34e63fcc4ceb9eaed52b1f13a3e6244d" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::Discrete</type>
+        <definition>static HamJet::Types::HJTypes::Discrete AVX3::CCUmainPowerMonitor::PowerSensorBOK</definition>
+        <argsstring>()</argsstring>
+        <name>PowerSensorBOK</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::PowerSensorBOK</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="48" column="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a3d4025f667d82be8b19d981e3977d61b" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::Discrete</type>
+        <definition>static HamJet::Types::HJTypes::Discrete AVX3::CCUmainPowerMonitor::PowerSensorCOK</definition>
+        <argsstring>()</argsstring>
+        <name>PowerSensorCOK</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::PowerSensorCOK</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="49" column="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a3d3286df7301eb5ce948d3781dfb9d31" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::Discrete</type>
+        <definition>static HamJet::Types::HJTypes::Discrete AVX3::CCUmainPowerMonitor::PowerSensorDOK</definition>
+        <argsstring>()</argsstring>
+        <name>PowerSensorDOK</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::PowerSensorDOK</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="50" column="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a291bb3f6fe92df4c014aa39594d57fdd" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::Discrete</type>
+        <definition>static HamJet::Types::HJTypes::Discrete AVX3::CCUmainPowerMonitor::PowerPositionOK</definition>
+        <argsstring>()</argsstring>
+        <name>PowerPositionOK</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::PowerPositionOK</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="51" column="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a490ddf60918656f9bef8d270cfd93ae0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::Discrete</type>
+        <definition>static HamJet::Types::HJTypes::Discrete AVX3::CCUmainPowerMonitor::PowerSteering9VOK</definition>
+        <argsstring>()</argsstring>
+        <name>PowerSteering9VOK</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::PowerSteering9VOK</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="52" column="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a6bd9e18b910a55fd28dc0c03073ce1fa" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::Discrete</type>
+        <definition>static HamJet::Types::HJTypes::Discrete AVX3::CCUmainPowerMonitor::PowerReverse9VOK</definition>
+        <argsstring>()</argsstring>
+        <name>PowerReverse9VOK</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::PowerReverse9VOK</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="53" column="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a6d0beb53d6cc5e6005c95e367644c2c8" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::Discrete</type>
+        <definition>static HamJet::Types::HJTypes::Discrete AVX3::CCUmainPowerMonitor::PowerGearboxInputDrive3V8OK</definition>
+        <argsstring>()</argsstring>
+        <name>PowerGearboxInputDrive3V8OK</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::PowerGearboxInputDrive3V8OK</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="54" column="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1aa44643278f952bca5a757a69052325f6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::Discrete</type>
+        <definition>static HamJet::Types::HJTypes::Discrete AVX3::CCUmainPowerMonitor::PowerGearboxInputNeutral3V8OK</definition>
+        <argsstring>()</argsstring>
+        <name>PowerGearboxInputNeutral3V8OK</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::PowerGearboxInputNeutral3V8OK</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="55" column="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a76b53db9ced62ed17e594bd551328bbd" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::Discrete</type>
+        <definition>static HamJet::Types::HJTypes::Discrete AVX3::CCUmainPowerMonitor::PowerGearboxInputBackflush3V8OK</definition>
+        <argsstring>()</argsstring>
+        <name>PowerGearboxInputBackflush3V8OK</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::PowerGearboxInputBackflush3V8OK</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="56" column="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1ad0a0cf140bfab72f1ecf9af83700cea2" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::Discrete</type>
+        <definition>static HamJet::Types::HJTypes::Discrete AVX3::CCUmainPowerMonitor::PowerPrimaryThrottleRefOK</definition>
+        <argsstring>()</argsstring>
+        <name>PowerPrimaryThrottleRefOK</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::PowerPrimaryThrottleRefOK</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="57" column="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1aa63460360d5a0ddd479d2a59da61fc55" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::Discrete</type>
+        <definition>static HamJet::Types::HJTypes::Discrete AVX3::CCUmainPowerMonitor::PowerSecondaryThrottleRefOK</definition>
+        <argsstring>()</argsstring>
+        <name>PowerSecondaryThrottleRefOK</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::PowerSecondaryThrottleRefOK</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="58" column="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1ad1fda294c786474cc581b0da3859026e" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref> &amp;</type>
+        <definition>static HamJet::RTE::Diagnostics::LevelDiagnostic &amp; AVX3::CCUmainPowerMonitor::PowerInAVDiagnostic</definition>
+        <argsstring>()</argsstring>
+        <name>PowerInAVDiagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::PowerInAVDiagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="61" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="61" bodyend="61"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1abbb927f82b690a60278d850122ad3318" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref> &amp;</type>
+        <definition>static HamJet::RTE::Diagnostics::LevelDiagnostic &amp; AVX3::CCUmainPowerMonitor::PowerInBVDiagnostic</definition>
+        <argsstring>()</argsstring>
+        <name>PowerInBVDiagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::PowerInBVDiagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="62" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="62" bodyend="62"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1aba56f0b5e1a5d901386b07d9c83739e6" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref> &amp;</type>
+        <definition>static HamJet::RTE::Diagnostics::LevelDiagnostic &amp; AVX3::CCUmainPowerMonitor::PowerStationA48VDiagnostic</definition>
+        <argsstring>()</argsstring>
+        <name>PowerStationA48VDiagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::PowerStationA48VDiagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="63" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="63" bodyend="63"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1aa20daa050519307eaad29bb1fd1604e6" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref> &amp;</type>
+        <definition>static HamJet::RTE::Diagnostics::LevelDiagnostic &amp; AVX3::CCUmainPowerMonitor::PowerStationB48VDiagnostic</definition>
+        <argsstring>()</argsstring>
+        <name>PowerStationB48VDiagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::PowerStationB48VDiagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="64" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="64" bodyend="64"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a91810c0df558658ad22a66256f323b66" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref> &amp;</type>
+        <definition>static HamJet::RTE::Diagnostics::LevelDiagnostic &amp; AVX3::CCUmainPowerMonitor::Power24VDiagnostic</definition>
+        <argsstring>()</argsstring>
+        <name>Power24VDiagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::Power24VDiagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="65" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="65" bodyend="65"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1ab080be625519946a047f5671bcca4cea" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref> &amp;</type>
+        <definition>static HamJet::RTE::Diagnostics::LevelDiagnostic &amp; AVX3::CCUmainPowerMonitor::Power5VDiagnostic</definition>
+        <argsstring>()</argsstring>
+        <name>Power5VDiagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::Power5VDiagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="66" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="66" bodyend="66"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a7849cc46f511d6047103c9559db960e9" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref> &amp;</type>
+        <definition>static HamJet::RTE::Diagnostics::LevelDiagnostic &amp; AVX3::CCUmainPowerMonitor::Power3V3Diagnostic</definition>
+        <argsstring>()</argsstring>
+        <name>Power3V3Diagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::Power3V3Diagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="67" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="67" bodyend="67"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1adc4270eb54430f95198436053166cc1d" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref> &amp;</type>
+        <definition>static HamJet::RTE::Diagnostics::LevelDiagnostic &amp; AVX3::CCUmainPowerMonitor::PowerSensorADiagnostic</definition>
+        <argsstring>()</argsstring>
+        <name>PowerSensorADiagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::PowerSensorADiagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="68" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="68" bodyend="68"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a8ddf6441f328d0308de2c1009caf9c9b" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref> &amp;</type>
+        <definition>static HamJet::RTE::Diagnostics::LevelDiagnostic &amp; AVX3::CCUmainPowerMonitor::PowerSensorBDiagnostic</definition>
+        <argsstring>()</argsstring>
+        <name>PowerSensorBDiagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::PowerSensorBDiagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="69" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="69" bodyend="69"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1ad72d44751fb67d3c7f10337284663d90" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref> &amp;</type>
+        <definition>static HamJet::RTE::Diagnostics::LevelDiagnostic &amp; AVX3::CCUmainPowerMonitor::PowerSensorCDiagnostic</definition>
+        <argsstring>()</argsstring>
+        <name>PowerSensorCDiagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::PowerSensorCDiagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="70" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="70" bodyend="70"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a48211320d99adeb16140391689290a3f" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref> &amp;</type>
+        <definition>static HamJet::RTE::Diagnostics::LevelDiagnostic &amp; AVX3::CCUmainPowerMonitor::PowerSensorDDiagnostic</definition>
+        <argsstring>()</argsstring>
+        <name>PowerSensorDDiagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::PowerSensorDDiagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="71" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="71" bodyend="71"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1ae639bcfb48cf5fb91b3b96f13d86fa92" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref> &amp;</type>
+        <definition>static HamJet::RTE::Diagnostics::LevelDiagnostic &amp; AVX3::CCUmainPowerMonitor::PowerPositionDiagnostic</definition>
+        <argsstring>()</argsstring>
+        <name>PowerPositionDiagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::PowerPositionDiagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="72" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="72" bodyend="72"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a8fca21ed56d98b5819091d86282739e9" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref> &amp;</type>
+        <definition>static HamJet::RTE::Diagnostics::LevelDiagnostic &amp; AVX3::CCUmainPowerMonitor::PowerSteering9VDiagnostic</definition>
+        <argsstring>()</argsstring>
+        <name>PowerSteering9VDiagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::PowerSteering9VDiagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="73" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="73" bodyend="73"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1aff31dc212ce1cc10eee642c85639b329" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref> &amp;</type>
+        <definition>static HamJet::RTE::Diagnostics::LevelDiagnostic &amp; AVX3::CCUmainPowerMonitor::PowerReverse9VDiagnostic</definition>
+        <argsstring>()</argsstring>
+        <name>PowerReverse9VDiagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::PowerReverse9VDiagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="74" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="74" bodyend="74"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1affa3378784405889bbc8322b20defe67" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref> &amp;</type>
+        <definition>static HamJet::RTE::Diagnostics::LevelDiagnostic &amp; AVX3::CCUmainPowerMonitor::PowerGearboxInputDrive3V8Diagnostic</definition>
+        <argsstring>()</argsstring>
+        <name>PowerGearboxInputDrive3V8Diagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::PowerGearboxInputDrive3V8Diagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="76" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="76" bodyend="76"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1aee30fce1cc2971c5d01725d095db7dbd" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref> &amp;</type>
+        <definition>static HamJet::RTE::Diagnostics::LevelDiagnostic &amp; AVX3::CCUmainPowerMonitor::PowerGearboxInputNeutral3V8Diagnostic</definition>
+        <argsstring>()</argsstring>
+        <name>PowerGearboxInputNeutral3V8Diagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::PowerGearboxInputNeutral3V8Diagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="77" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="77" bodyend="77"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a0a30a638e9f7c76dd9289a33494a8c68" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref> &amp;</type>
+        <definition>static HamJet::RTE::Diagnostics::LevelDiagnostic &amp; AVX3::CCUmainPowerMonitor::PowerGearboxInputBackflush3V8Diagnostic</definition>
+        <argsstring>()</argsstring>
+        <name>PowerGearboxInputBackflush3V8Diagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::PowerGearboxInputBackflush3V8Diagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="78" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="78" bodyend="78"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1aff45c845695f410379c8161bde180a28" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref> &amp;</type>
+        <definition>static HamJet::RTE::Diagnostics::LevelDiagnostic &amp; AVX3::CCUmainPowerMonitor::PowerPrimaryThrottleRefDiagnostic</definition>
+        <argsstring>()</argsstring>
+        <name>PowerPrimaryThrottleRefDiagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::PowerPrimaryThrottleRefDiagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="80" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="80" bodyend="80"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1accdfd8ea3abe12323b5c34e76fe69bff" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref> &amp;</type>
+        <definition>static HamJet::RTE::Diagnostics::LevelDiagnostic &amp; AVX3::CCUmainPowerMonitor::PowerSecondaryThrottleRefDiagnostic</definition>
+        <argsstring>()</argsstring>
+        <name>PowerSecondaryThrottleRefDiagnostic</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::PowerSecondaryThrottleRefDiagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="81" column="58" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="81" bodyend="81"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a9f563103d44da91e9bd363f54d6447f8" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::Voltage</type>
+        <definition>static HamJet::Types::HJTypes::Voltage AVX3::CCUmainPowerMonitor::PowerInAV</definition>
+        <argsstring>(bool readIfInvalid=false, bool readNow=false)</argsstring>
+        <name>PowerInAV</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::PowerInAV</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>readIfInvalid</declname>
+          <defval>false</defval>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>readNow</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="85" column="48"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a821580a0bfce9ddda9b29936cc4d0745" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::Voltage</type>
+        <definition>static HamJet::Types::HJTypes::Voltage AVX3::CCUmainPowerMonitor::PowerInBV</definition>
+        <argsstring>(bool readIfInvalid=false, bool readNow=false)</argsstring>
+        <name>PowerInBV</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::PowerInBV</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>readIfInvalid</declname>
+          <defval>false</defval>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>readNow</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="86" column="48"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a93297df48e79e909e2b0cc0a0c6a3efe" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::CCUmainPowerMonitor::Poll</definition>
+        <argsstring>()</argsstring>
+        <name>Poll</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::Poll</qualifiedname>
+        <briefdescription>
+<para>PENDING: NCF: Just made up the tick time On each poll will read just ONE monitoring input, cycling through a list. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 100)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="94" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a39a637c7e18b7fe9aea59dc7139af6d1" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::CCUmainPowerMonitor::PollMainTickADCs</definition>
+        <argsstring>()</argsstring>
+        <name>PollMainTickADCs</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::PollMainTickADCs</qualifiedname>
+        <briefdescription>
+<para>PENDING: NCF: Just made up the tick time. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(MainTick, 1000)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="100" column="21"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1aed518a3a3e95d68ae4548c70617f4d1b" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::CCUmainPowerMonitor::PowerInValuesUpdated</definition>
+        <argsstring>(bool updateNow)</argsstring>
+        <name>PowerInValuesUpdated</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::PowerInValuesUpdated</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>updateNow</declname>
+        </param>
+        <briefdescription>
+<para>Indicate, to any handlers, that the &quot;PowerIn&quot; values have been updated. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Trigger(PowerInValuesUpdated, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="113" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a9f63ffcfcbb87c0e633068b991182089" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::CCUmainPowerMonitor::ReadPwrInAV</definition>
+        <argsstring>(bool blocking=false)</argsstring>
+        <name>ReadPwrInAV</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::ReadPwrInAV</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>blocking</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="166" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1ad1b766f7b2226616670ff6bc9354adf6" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::CCUmainPowerMonitor::ReadPwrInBV</definition>
+        <argsstring>(bool blocking=false)</argsstring>
+        <name>ReadPwrInBV</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::ReadPwrInBV</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>blocking</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="167" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a47d161c4200556c77cb5427491e0fc38" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::CCUmainPowerMonitor::ReadStationA48V</definition>
+        <argsstring>()</argsstring>
+        <name>ReadStationA48V</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::ReadStationA48V</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="168" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1aff8dd06f710b4bb884d8af647abb1161" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::CCUmainPowerMonitor::ReadStationB48V</definition>
+        <argsstring>()</argsstring>
+        <name>ReadStationB48V</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::ReadStationB48V</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="169" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a670c105d65c614d2552e0bdcc21538ad" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::CCUmainPowerMonitor::Read24V</definition>
+        <argsstring>()</argsstring>
+        <name>Read24V</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::Read24V</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="170" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a885fb5e2a029a27f751bdfb1d47e8198" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::CCUmainPowerMonitor::Read13V2</definition>
+        <argsstring>()</argsstring>
+        <name>Read13V2</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::Read13V2</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="171" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a2354e28e89feb59a4d3a7943ef9cb9ac" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::CCUmainPowerMonitor::Read5V</definition>
+        <argsstring>()</argsstring>
+        <name>Read5V</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::Read5V</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="172" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a046e0902fcab241e24b9c02b39747417" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::CCUmainPowerMonitor::Read5VJ</definition>
+        <argsstring>()</argsstring>
+        <name>Read5VJ</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::Read5VJ</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="173" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a220aba91d3bc6a567e16f67dc442b1d9" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::CCUmainPowerMonitor::Read3V3</definition>
+        <argsstring>()</argsstring>
+        <name>Read3V3</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::Read3V3</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="174" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a2282ed469aec81ec1f395d8a96ec0c80" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::CCUmainPowerMonitor::Read3V3EG</definition>
+        <argsstring>()</argsstring>
+        <name>Read3V3EG</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::Read3V3EG</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="175" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a763e7a41303883030f4f8ffbe174be3c" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::CCUmainPowerMonitor::Read3V3J</definition>
+        <argsstring>()</argsstring>
+        <name>Read3V3J</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::Read3V3J</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="176" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a0276aa6c3117346a254acc7d5476158b" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::CCUmainPowerMonitor::ReadSensorPowerA</definition>
+        <argsstring>()</argsstring>
+        <name>ReadSensorPowerA</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::ReadSensorPowerA</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="177" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a55a30b4f48ada9bdb052bc680ad39884" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::CCUmainPowerMonitor::ReadSensorPowerB</definition>
+        <argsstring>()</argsstring>
+        <name>ReadSensorPowerB</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::ReadSensorPowerB</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="178" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1acde4491115c6e5ee8e649aa3f8957c8a" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::CCUmainPowerMonitor::ReadSensorPowerC</definition>
+        <argsstring>()</argsstring>
+        <name>ReadSensorPowerC</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::ReadSensorPowerC</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="179" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a5c8adf968e93553e422c6168b3fe7015" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::CCUmainPowerMonitor::ReadSensorPowerD</definition>
+        <argsstring>()</argsstring>
+        <name>ReadSensorPowerD</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::ReadSensorPowerD</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="180" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a1d92cc37003f0a2cd297f5621ec55db9" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::CCUmainPowerMonitor::ReadPositionPower</definition>
+        <argsstring>()</argsstring>
+        <name>ReadPositionPower</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::ReadPositionPower</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="181" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1aad14099078cb587500beabc3dd30c2a5" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::CCUmainPowerMonitor::ReadSteering9VPower</definition>
+        <argsstring>()</argsstring>
+        <name>ReadSteering9VPower</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::ReadSteering9VPower</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="182" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1ac49d14caf71be0b0e4176cf6f4032e80" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::CCUmainPowerMonitor::ReadReverse9VPower</definition>
+        <argsstring>()</argsstring>
+        <name>ReadReverse9VPower</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::ReadReverse9VPower</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="183" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1abfd03960577d46d63911c857eb93054c" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::CCUmainPowerMonitor::ReadGBPower3V8InputDrive</definition>
+        <argsstring>()</argsstring>
+        <name>ReadGBPower3V8InputDrive</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::ReadGBPower3V8InputDrive</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="184" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a7c208bb8a659c65a3d014b4a72e454ce" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::CCUmainPowerMonitor::ReadGBPower3V8InputNeutral</definition>
+        <argsstring>()</argsstring>
+        <name>ReadGBPower3V8InputNeutral</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::ReadGBPower3V8InputNeutral</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="185" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a0e0816b48176608fa934e889d63b635f" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::CCUmainPowerMonitor::ReadGBPower3V8InputBackflush</definition>
+        <argsstring>()</argsstring>
+        <name>ReadGBPower3V8InputBackflush</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::ReadGBPower3V8InputBackflush</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="186" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1abe11d1ee656346de56ac3e40e9e2954e" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::CCUmainPowerMonitor::ReadPowerPrimaryThrottleRef</definition>
+        <argsstring>()</argsstring>
+        <name>ReadPowerPrimaryThrottleRef</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::ReadPowerPrimaryThrottleRef</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="187" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1ac2e710c821662eeb8b42176d8baefb55" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::CCUmainPowerMonitor::ReadPowerSecondaryThrottleRef</definition>
+        <argsstring>()</argsstring>
+        <name>ReadPowerSecondaryThrottleRef</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::ReadPowerSecondaryThrottleRef</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="188" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1aea5256e4a7410f63072dad8367b0e681" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::CCUmainPowerMonitor::UpdatePwrInAV</definition>
+        <argsstring>(bool success, int32_t reading)</argsstring>
+        <name>UpdatePwrInAV</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::UpdatePwrInAV</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>success</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>reading</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="191" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1ac53f51e823ffcec572a60750c454748b" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::CCUmainPowerMonitor::UpdatePwrInBV</definition>
+        <argsstring>(bool success, int32_t reading)</argsstring>
+        <name>UpdatePwrInBV</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::UpdatePwrInBV</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>success</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>reading</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="192" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1ad566e2434955ba76d9ebaa2a59100001" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::CCUmainPowerMonitor::UpdateStationA48V</definition>
+        <argsstring>(bool success, int32_t reading)</argsstring>
+        <name>UpdateStationA48V</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::UpdateStationA48V</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>success</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>reading</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="193" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a3c85ddb9125966e04c8da7796b297e9e" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::CCUmainPowerMonitor::UpdateStationB48V</definition>
+        <argsstring>(bool success, int32_t reading)</argsstring>
+        <name>UpdateStationB48V</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::UpdateStationB48V</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>success</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>reading</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="194" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1abef5778c098f14aef8244cff9280771b" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::CCUmainPowerMonitor::UpdateGBPower3V8InputDrive</definition>
+        <argsstring>(bool success, int32_t reading)</argsstring>
+        <name>UpdateGBPower3V8InputDrive</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::UpdateGBPower3V8InputDrive</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>success</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>reading</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="195" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a32a93aba78e3d257fd76fd9a9122b3e4" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::CCUmainPowerMonitor::UpdateGBPower3V8InputNeutral</definition>
+        <argsstring>(bool success, int32_t reading)</argsstring>
+        <name>UpdateGBPower3V8InputNeutral</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::UpdateGBPower3V8InputNeutral</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>success</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>reading</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="196" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a961dff5b4f0ba1ea613da83ba8617e9d" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::CCUmainPowerMonitor::UpdateGBPower3V8InputBackflush</definition>
+        <argsstring>(bool success, int32_t reading)</argsstring>
+        <name>UpdateGBPower3V8InputBackflush</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::UpdateGBPower3V8InputBackflush</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>success</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>reading</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="197" column="21"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classAVX3_1_1CCUmainPowerMonitor_1a7f1ac0f118064978f352fd543a30ae1e" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::CCUmainPowerMonitor::CCUmainPowerMonitor</definition>
+        <argsstring>()=delete</argsstring>
+        <name>CCUmainPowerMonitor</name>
+        <qualifiedname>AVX3::CCUmainPowerMonitor::CCUmainPowerMonitor</qualifiedname>
+        <briefdescription>
+<para>Private constructor as this is a static class. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/CCUmainPowerMonitor.h" line="164" column="9"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Source/CCUmainPowerMonitor.h" line="16" column="5" bodyfile="Source/CCUmainPowerMonitor.h" bodystart="17" bodyend="261"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a6f810a3e900d0fa91136dabfc05ca2f7" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_13V2</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1ac0f02037414f11bde14ee7a4091b9224" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_13V2Diagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a3f7799b90e832207a7e7b43fe3bef8df" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_13V2HighLimit</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a86382489323228b7d22ecc8a73b9b99d" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_13V2LowLimit</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1aab20241a7d58a9a526438509a2434d59" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_24V</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a06f07a4c34b948fbbe7310d2b9cc3b2a" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_24VDiagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1aa8ffa8c8172174da3b0f5ae2b84ed021" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_24VHighLimit</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a8a2587c813e0060b670cef3b3401e7b3" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_24VLowLimit</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1ae5ba439041c34b0c982a12c419ce5a24" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_3V3</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1af37e8506e40b25c4b1e69086acf597a1" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_3V3Diagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1ae7c4bdcff531e8b9283af136f029f3a5" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_3V3EG</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1ac0fc39c971f3cc3037d1a8b225b3fdeb" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_3V3EGDiagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a1d30df11f8e18244bbd1d7ef6cf86b7d" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_3V3EGHighLimit</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a721b299d5ce6fa2c4d6b55eca721af68" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_3V3EGLowLimit</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a2fd46dd631a9ae0c598b9ff844d2fc9c" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_3V3HighLimit</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a94e10ba24beb19bb3c184c22973f43c5" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_3V3J</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a00da5864eb1e7137a07ade293ca7f3af" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_3V3JDiagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a4e3bf9f35797bcc4499f971f6c98ee01" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_3V3JHighLimit</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a004cdefc44e4e77b3cc6b61384160ed2" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_3V3JLowLimit</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a917472ee6ade59cd2b78cf9972b8610c" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_3V3LowLimit</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1acaa8eb0412ec6a3ee7d777f6d7dccf95" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_5V</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a2ea30ea563b3677894dd8361ce961b25" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_5VDiagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a76de81f481ad5b5b9615ac57f633848c" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_5VHighLimit</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1ac2be4361db4e702c0cad996ea1fa3e39" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_5VJ</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a2465e3cb1643d82753b21542b2df7cb4" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_5VJDiagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a78e025594f103323f00e053e5df1c7b5" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_5VJHighLimit</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1afedde010b3fa685fab6e38623ac7361a" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_5VJLowLimit</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a5e4aab0e545b38be41f9d8c5c7647cfb" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_5VLowLimit</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a4edfeb43384c46846f4069284be35495" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_counter</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1abf0a79c7c2e83b62be11cbc93cf5bed0" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_gbPower3V8InputBackflush</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a95f774983cb6e18dddcdd67bfc978f7b" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_gbPower3V8InputBackflushDiagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1ad8a044f67d7218ccde4c650540e5818b" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_GBPower3V8InputBackflushHighLimit</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a8dfb06209431912c3e4026ea635970c8" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_GBPower3V8InputBackflushLowLimit</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a955c56affe638ce46d837d34e7332973" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_gbPower3V8InputDrive</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a251f1f67dc50285082723f8798c167a6" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_gbPower3V8InputDriveDiagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a0cd38b1d445bf16b4fe0d7c7fe912d9a" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_GBPower3V8InputDriveHighLimit</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a5c81109a9d2f1ce4a9149686bea35a5b" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_GBPower3V8InputDriveLowLimit</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a177a9b295e3ad5173e6af6db084f97bf" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_gbPower3V8InputNeutral</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a019c30756b8220a0f74ebe30861d6237" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_gbPower3V8InputNeutralDiagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1af5524d7d4f50624550d61d6e6ef71f47" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_GBPower3V8InputNeutralHighLimit</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1ad9a2397d7ecc57d2e27847349045113a" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_GBPower3V8InputNeutralLowLimit</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1ae1eec659ab78c390ebebd3d234c7eba8" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_Position12VHighLimit</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a3e79773fd733a6487999c06fefa2afd9" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_Position12VLowLimit</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a6ed7ea447ad4ebbeacbce30397f7a78c" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_Position5VHighLimit</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a57c0ac6b87e4cf83641311bac815ee6a" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_Position5VLowLimit</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1ab1c615d2557c9950acaeed57c60d7c01" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_positionPower</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1afcee1dd485ae3c6ae1833ae04ca72e73" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_positionPowerDiagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a893bbb4f458f395346dfef0c840154ce" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_positionPowerRawADC</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a1e2550d1e88a606bc53da94ec7f32cbc" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_powerReverse9VDiagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a3ad96519bcd84497025cf7674b84335c" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_PowerSolenoid9VHighLimit</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1ae93b3b5a3ab563f9b3d38d28c5374427" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_PowerSolenoid9VLowLimit</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1aac98084a31d84ea4eb6a3d855517f9f7" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_powerSteering9VDiagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a197acdc8ed77c3f5cbcb3e724c45b119" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_PwrIn12VHighLimit</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a5dbe1a97a58fe30ba8b851e2ab7567fc" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_PwrIn12VLowLimit</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1adc110b64daff2508e0f1eebbcc7d3123" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_PwrIn24VHighLimit</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a1078d5f7cb6c72fd5afcf01898596b91" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_PwrIn24VLowLimit</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a3d13a11760c9d8a142851a2b03aace0e" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_pwrInAV</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a203ac33f4029525f061d6eb71d3367f3" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_pwrInAVDiagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a006d9d468cc77bfce157d8eb9169ec2c" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_pwrInBV</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a3f37cc138878e1fd23cefab1ad493da1" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_pwrInBVDiagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1af12fea467d61da72d754cf7028159642" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_pwrPrimaryThrottleRef</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1afdd1d979ba9142ae62fd4f60ea30cb39" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_pwrPrimaryThrottleRefDiagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1ab36194dab202e2455d69afebbd5eea1a" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_pwrSecondaryThrottleRef</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a7494ae8835bd595cc32da4094f904611" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_pwrSecondaryThrottleRefDiagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a39372616b8f6d8c3317ef2cdcbd60091" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_Reads</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a3d03000f51264a819566f7d94d34b163" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_ReadsCount</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a028648c9da6222a560b31e3a5fba53ba" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_reverse9VPower</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a5c91405663675b12578470e1b0d8a144" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_Sensor12VHighLimit</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1ada4a07cbe7133a27deac157f71dfc73c" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_Sensor12VLowLimit</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a91f13badcd1e45afed523a4e16b1a672" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_Sensor5VHighLimit</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a0496ce6feb06fcd9b07e17ae12e21d65" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_Sensor5VLowLimit</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1aa4491e6d8b529d61484926bd4a0c4159" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_sensorPowerA</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a9d4e22185fc3f43b1c3bda43bd29543e" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_sensorPowerADiagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a11b21724bacab9faedfca78aff937a9d" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_sensorPowerB</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a31a10621bdb6a9523c0728cdc7ebb57b" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_sensorPowerBDiagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1ac1da7aa8e50d91dd11b9021fa1d3fbd0" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_sensorPowerC</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1abb5e2918ce59703aed8e814ba2076f1e" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_sensorPowerCDiagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1ab6d5e376010960abc40b803dc4637f06" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_sensorPowerD</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a08ee8df97eb1c826e25e05dea191fd40" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_sensorPowerDDiagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1ae0df612b45ff6c16c96a05eef2b3940f" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_Station48VHighLimit</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1aa203be509681871fa3229707ce1eb6e8" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_Station48VLowLimit</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1ad301d43898f394b1b9a0dfbe054cc654" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_stationA48V</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1adf147ce384831c2d8fe50385816145b8" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_stationA48VDiagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1ab7b204150c45ccae48a59ed29281db14" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_stationB48V</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a6d2327dc5dd8920b5e7751196e31a8ac" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_stationB48VDiagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a50533b5fb6adfa9da59f24ce03132420" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_steering9VPower</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a8beb57111cc9af14ea03bad3500fa88d" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_ThrottleRefHighLimit</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a2f8d305039498ebfcf39cbf036acec43" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_ThrottleRefLowLimit</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1ae1d7761f88f58253136ab57dde451a86" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>_Trace</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a7f1ac0f118064978f352fd543a30ae1e" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>CCUmainPowerMonitor</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a10ff51a4e4e73a8d3e405f20f1f8e925" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>HandleNewParametersLoaded</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a1b59ec77b7826a7a3ecbc168a0224557" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>Init</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a93297df48e79e909e2b0cc0a0c6a3efe" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>Poll</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a39a637c7e18b7fe9aea59dc7139af6d1" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>PollMainTickADCs</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a2be27891370f8a9e97bd90f211bd6899" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>Power13V2OK</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a91810c0df558658ad22a66256f323b66" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>Power24VDiagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1ab024560dc276624c5d2c92937d783ebb" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>Power24VOK</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a7849cc46f511d6047103c9559db960e9" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>Power3V3Diagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1ae773f3076b2a4332d7e4261fb61ba7a6" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>Power3V3EGOK</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a13cdff278df60b42caab51abeb213407" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>Power3V3JOK</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1ac74da0442469ce8494fc0f95cf758fc4" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>Power3V3OK</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1ab080be625519946a047f5671bcca4cea" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>Power5VDiagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1aca6f9a62f6feaa0002ebdc43abbe1763" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>Power5VJOK</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1ae99c007770e6b2af4d18b83f030817f1" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>Power5VOK</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a0a30a638e9f7c76dd9289a33494a8c68" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>PowerGearboxInputBackflush3V8Diagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a76b53db9ced62ed17e594bd551328bbd" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>PowerGearboxInputBackflush3V8OK</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1affa3378784405889bbc8322b20defe67" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>PowerGearboxInputDrive3V8Diagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a6d0beb53d6cc5e6005c95e367644c2c8" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>PowerGearboxInputDrive3V8OK</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1aee30fce1cc2971c5d01725d095db7dbd" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>PowerGearboxInputNeutral3V8Diagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1aa44643278f952bca5a757a69052325f6" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>PowerGearboxInputNeutral3V8OK</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a9f563103d44da91e9bd363f54d6447f8" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>PowerInAV</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1ad1fda294c786474cc581b0da3859026e" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>PowerInAVDiagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1ab8830df0e033825a568704b0ab4259ae" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>PowerInAVOK</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a821580a0bfce9ddda9b29936cc4d0745" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>PowerInBV</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1abbb927f82b690a60278d850122ad3318" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>PowerInBVDiagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1afc29bd86b54ff46028e86594a37d6dc9" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>PowerInBVOK</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1aed518a3a3e95d68ae4548c70617f4d1b" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>PowerInValuesUpdated</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1ae639bcfb48cf5fb91b3b96f13d86fa92" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>PowerPositionDiagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a291bb3f6fe92df4c014aa39594d57fdd" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>PowerPositionOK</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1aff45c845695f410379c8161bde180a28" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>PowerPrimaryThrottleRefDiagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1ad0a0cf140bfab72f1ecf9af83700cea2" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>PowerPrimaryThrottleRefOK</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1aff31dc212ce1cc10eee642c85639b329" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>PowerReverse9VDiagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a6bd9e18b910a55fd28dc0c03073ce1fa" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>PowerReverse9VOK</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1accdfd8ea3abe12323b5c34e76fe69bff" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>PowerSecondaryThrottleRefDiagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1aa63460360d5a0ddd479d2a59da61fc55" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>PowerSecondaryThrottleRefOK</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1adc4270eb54430f95198436053166cc1d" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>PowerSensorADiagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1ab3526cb5f906ab9d36bdcf1e12c4df0a" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>PowerSensorAOK</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a8ddf6441f328d0308de2c1009caf9c9b" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>PowerSensorBDiagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a34e63fcc4ceb9eaed52b1f13a3e6244d" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>PowerSensorBOK</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1ad72d44751fb67d3c7f10337284663d90" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>PowerSensorCDiagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a3d4025f667d82be8b19d981e3977d61b" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>PowerSensorCOK</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a48211320d99adeb16140391689290a3f" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>PowerSensorDDiagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a3d3286df7301eb5ce948d3781dfb9d31" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>PowerSensorDOK</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1aba56f0b5e1a5d901386b07d9c83739e6" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>PowerStationA48VDiagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a91e58cf52295f3a9cdb18b4e310d659b" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>PowerStationA48VOK</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1aa20daa050519307eaad29bb1fd1604e6" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>PowerStationB48VDiagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a760294de0e1418e3cacbaa58f88fa415" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>PowerStationB48VOK</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a8fca21ed56d98b5819091d86282739e9" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>PowerSteering9VDiagnostic</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a490ddf60918656f9bef8d270cfd93ae0" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>PowerSteering9VOK</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a885fb5e2a029a27f751bdfb1d47e8198" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>Read13V2</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a670c105d65c614d2552e0bdcc21538ad" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>Read24V</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a220aba91d3bc6a567e16f67dc442b1d9" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>Read3V3</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a2282ed469aec81ec1f395d8a96ec0c80" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>Read3V3EG</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a763e7a41303883030f4f8ffbe174be3c" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>Read3V3J</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a2354e28e89feb59a4d3a7943ef9cb9ac" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>Read5V</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a046e0902fcab241e24b9c02b39747417" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>Read5VJ</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a83b180d57e55bde76a42d78431c0da4b" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>ReadFunction</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a0e0816b48176608fa934e889d63b635f" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>ReadGBPower3V8InputBackflush</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1abfd03960577d46d63911c857eb93054c" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>ReadGBPower3V8InputDrive</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a7c208bb8a659c65a3d014b4a72e454ce" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>ReadGBPower3V8InputNeutral</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a1d92cc37003f0a2cd297f5621ec55db9" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>ReadPositionPower</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1abe11d1ee656346de56ac3e40e9e2954e" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>ReadPowerPrimaryThrottleRef</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1ac2e710c821662eeb8b42176d8baefb55" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>ReadPowerSecondaryThrottleRef</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a9f63ffcfcbb87c0e633068b991182089" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>ReadPwrInAV</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1ad1b766f7b2226616670ff6bc9354adf6" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>ReadPwrInBV</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1ac49d14caf71be0b0e4176cf6f4032e80" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>ReadReverse9VPower</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a0276aa6c3117346a254acc7d5476158b" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>ReadSensorPowerA</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a55a30b4f48ada9bdb052bc680ad39884" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>ReadSensorPowerB</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1acde4491115c6e5ee8e649aa3f8957c8a" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>ReadSensorPowerC</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a5c8adf968e93553e422c6168b3fe7015" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>ReadSensorPowerD</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a47d161c4200556c77cb5427491e0fc38" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>ReadStationA48V</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1aff8dd06f710b4bb884d8af647abb1161" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>ReadStationB48V</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1aad14099078cb587500beabc3dd30c2a5" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>ReadSteering9VPower</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a37d06d50520f486d8db66b00efa14d7d" prot="public" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>Status</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a961dff5b4f0ba1ea613da83ba8617e9d" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>UpdateGBPower3V8InputBackflush</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1abef5778c098f14aef8244cff9280771b" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>UpdateGBPower3V8InputDrive</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a32a93aba78e3d257fd76fd9a9122b3e4" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>UpdateGBPower3V8InputNeutral</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1aea5256e4a7410f63072dad8367b0e681" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>UpdatePwrInAV</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1ac53f51e823ffcec572a60750c454748b" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>UpdatePwrInBV</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1ad566e2434955ba76d9ebaa2a59100001" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>UpdateStationA48V</name></member>
+      <member refid="classAVX3_1_1CCUmainPowerMonitor_1a3c85ddb9125966e04c8da7796b297e9e" prot="private" virt="non-virtual"><scope>AVX3::CCUmainPowerMonitor</scope><name>UpdateStationB48V</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

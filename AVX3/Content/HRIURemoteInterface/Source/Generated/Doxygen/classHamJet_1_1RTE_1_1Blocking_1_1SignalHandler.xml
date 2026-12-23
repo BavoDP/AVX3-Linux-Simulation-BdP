@@ -1,0 +1,244 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1RTE_1_1Blocking_1_1SignalHandler" kind="class" language="C++" prot="public">
+    <compoundname>HamJet::RTE::Blocking::SignalHandler</compoundname>
+    <derivedcompoundref refid="classHamJet_1_1Drivers_1_1LinuxIPCSignalHandler" prot="public" virt="non-virtual">HamJet::Drivers::LinuxIPCSignalHandler</derivedcompoundref>
+    <includes refid="LinuxSignalHandler_8h" local="no">LinuxSignalHandler.h</includes>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1RTE_1_1Blocking_1_1SignalHandler_1afd6876188ac4c6662c00982a04c1e6e0" prot="private" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t HamJet::RTE::Blocking::SignalHandler::MaxSignalHandlers</definition>
+        <argsstring></argsstring>
+        <name>MaxSignalHandlers</name>
+        <qualifiedname>HamJet::RTE::Blocking::SignalHandler::MaxSignalHandlers</qualifiedname>
+        <initializer>= 10</initializer>
+        <briefdescription>
+<para>We need a static array of SignalHandlers as the callback function must be static. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Extensions/Blocking/LinuxSignalHandler.h" line="61" column="27" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Extensions/Blocking/LinuxSignalHandler.h" bodystart="61" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1RTE_1_1Blocking_1_1SignalHandler_1a49f6e162b4e1c6ec22c8d0ce326caa87" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Blocking_1_1SignalHandler" kindref="compound">SignalHandler</ref> *</type>
+        <definition>SignalHandler* HamJet::RTE::Blocking::SignalHandler::_signalHandlers[MaxSignalHandlers]</definition>
+        <argsstring>[MaxSignalHandlers]</argsstring>
+        <name>_signalHandlers</name>
+        <qualifiedname>HamJet::RTE::Blocking::SignalHandler::_signalHandlers</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Extensions/Blocking/LinuxSignalHandler.h" line="62" column="26" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Extensions/Blocking/LinuxSignalHandler.h" bodystart="62" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1RTE_1_1Blocking_1_1SignalHandler_1a3322ccc8e9bc31d64d401223339b6fef" prot="private" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t HamJet::RTE::Blocking::SignalHandler::MaxEventHandlers</definition>
+        <argsstring></argsstring>
+        <name>MaxEventHandlers</name>
+        <qualifiedname>HamJet::RTE::Blocking::SignalHandler::MaxEventHandlers</qualifiedname>
+        <initializer>= 10</initializer>
+        <briefdescription>
+<para>Each <ref refid="classHamJet_1_1RTE_1_1Blocking_1_1SignalHandler" kindref="compound">SignalHandler</ref> maintains an array of EventHandlers that have subscribed to that signal. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Extensions/Blocking/LinuxSignalHandler.h" line="64" column="27" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Extensions/Blocking/LinuxSignalHandler.h" bodystart="64" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1RTE_1_1Blocking_1_1SignalHandler_1acd9aef77cf2f8dd32565d6630f62eb34" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Blocking_1_1EventHandler" kindref="compound">EventHandler</ref> *</type>
+        <definition>EventHandler* HamJet::RTE::Blocking::SignalHandler::_eventHandlers[MaxEventHandlers]</definition>
+        <argsstring>[MaxEventHandlers]</argsstring>
+        <name>_eventHandlers</name>
+        <qualifiedname>HamJet::RTE::Blocking::SignalHandler::_eventHandlers</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Extensions/Blocking/LinuxSignalHandler.h" line="65" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Extensions/Blocking/LinuxSignalHandler.h" bodystart="65" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1RTE_1_1Blocking_1_1SignalHandler_1a64a9b00d07a5f7028411d108c014e0f5" prot="private" static="no" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t HamJet::RTE::Blocking::SignalHandler::_signal</definition>
+        <argsstring></argsstring>
+        <name>_signal</name>
+        <qualifiedname>HamJet::RTE::Blocking::SignalHandler::_signal</qualifiedname>
+        <briefdescription>
+<para>The signal of this <ref refid="classHamJet_1_1RTE_1_1Blocking_1_1SignalHandler" kindref="compound">SignalHandler</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Extensions/Blocking/LinuxSignalHandler.h" line="67" column="13" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Extensions/Blocking/LinuxSignalHandler.h" bodystart="67" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Blocking_1_1SignalHandler_1a358e3d14158c18aa11f3a5c1218a4b2b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::RTE::Blocking::SignalHandler::SignalHandler</definition>
+        <argsstring>(int32_t signal)</argsstring>
+        <name>SignalHandler</name>
+        <qualifiedname>HamJet::RTE::Blocking::SignalHandler::SignalHandler</qualifiedname>
+        <param>
+          <type>int32_t</type>
+          <declname>signal</declname>
+        </param>
+        <briefdescription>
+<para>Construct a <ref refid="classHamJet_1_1RTE_1_1Blocking_1_1SignalHandler" kindref="compound">SignalHandler</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Note that there can only be one <ref refid="classHamJet_1_1RTE_1_1Blocking_1_1SignalHandler" kindref="compound">SignalHandler</ref> per signal It is up to you to enforce this (using Highlander or otherwise) </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Extensions/Blocking/LinuxSignalHandler.h" line="38" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Blocking_1_1SignalHandler_1af79109870e2785ded8ce9919e8ea3992" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::RTE::Blocking::SignalHandler::Add</definition>
+        <argsstring>(EventHandler *phandler)</argsstring>
+        <name>Add</name>
+        <qualifiedname>HamJet::RTE::Blocking::SignalHandler::Add</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1RTE_1_1Blocking_1_1EventHandler" kindref="compound">EventHandler</ref> *</type>
+          <declname>phandler</declname>
+        </param>
+        <briefdescription>
+<para>Add a new <ref refid="classHamJet_1_1RTE_1_1Blocking_1_1EventHandler" kindref="compound">EventHandler</ref> for this <ref refid="classHamJet_1_1RTE_1_1Blocking_1_1SignalHandler" kindref="compound">SignalHandler</ref> to manage. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Extensions/Blocking/LinuxSignalHandler.h" line="41" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Blocking_1_1SignalHandler_1a2288093dc97c5efdcdf8b852bf66c4a0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::RTE::Blocking::SignalHandler::HandleSignal</definition>
+        <argsstring>(siginfo_t *pSignalInfo, void *pValue)</argsstring>
+        <name>HandleSignal</name>
+        <qualifiedname>HamJet::RTE::Blocking::SignalHandler::HandleSignal</qualifiedname>
+        <param>
+          <type>siginfo_t *</type>
+          <declname>pSignalInfo</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>pValue</declname>
+        </param>
+        <briefdescription>
+<para>Callback for an individual <ref refid="classHamJet_1_1RTE_1_1Blocking_1_1SignalHandler" kindref="compound">SignalHandler</ref> (selects which events to fire based of signal info and value) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Extensions/Blocking/LinuxSignalHandler.h" line="49" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Blocking_1_1SignalHandler_1a28d9e49c31781a9a9fdd38f748595a3b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t HamJet::RTE::Blocking::SignalHandler::Signal</definition>
+        <argsstring>() const</argsstring>
+        <name>Signal</name>
+        <qualifiedname>HamJet::RTE::Blocking::SignalHandler::Signal</qualifiedname>
+        <briefdescription>
+<para>The signal this <ref refid="classHamJet_1_1RTE_1_1Blocking_1_1SignalHandler" kindref="compound">SignalHandler</ref> handles. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Extensions/Blocking/LinuxSignalHandler.h" line="53" column="13"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Blocking_1_1SignalHandler_1a067dd73b67eb73464c26c0030d8df716" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void HamJet::RTE::Blocking::SignalHandler::SignalCallback</definition>
+        <argsstring>(int32_t signal, siginfo_t *pSignalInfo, void *pValue)</argsstring>
+        <name>SignalCallback</name>
+        <qualifiedname>HamJet::RTE::Blocking::SignalHandler::SignalCallback</qualifiedname>
+        <param>
+          <type>int32_t</type>
+          <declname>signal</declname>
+        </param>
+        <param>
+          <type>siginfo_t *</type>
+          <declname>pSignalInfo</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>pValue</declname>
+        </param>
+        <briefdescription>
+<para>Callback for ALL SignalHandlers (selects which signal handler to fire based off signal number) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Extensions/Blocking/LinuxSignalHandler.h" line="45" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Blocking_1_1SignalHandler_1afe1a9dd570815cf3eb1fa83b29f58b24" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void HamJet::RTE::Blocking::SignalHandler::IgnoreSignal</definition>
+        <argsstring>(int32_t signal)</argsstring>
+        <name>IgnoreSignal</name>
+        <qualifiedname>HamJet::RTE::Blocking::SignalHandler::IgnoreSignal</qualifiedname>
+        <param>
+          <type>int32_t</type>
+          <declname>signal</declname>
+        </param>
+        <briefdescription>
+<para>Specify a signal to be ignored by the process. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Extensions/Blocking/LinuxSignalHandler.h" line="57" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>HamJet::Drivers::LinuxIPCSignalHandler</label>
+        <link refid="classHamJet_1_1Drivers_1_1LinuxIPCSignalHandler"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>HamJet::RTE::Blocking::SignalHandler</label>
+        <link refid="classHamJet_1_1RTE_1_1Blocking_1_1SignalHandler"/>
+      </node>
+    </inheritancegraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Extensions/Blocking/LinuxSignalHandler.h" line="32" column="1" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Extensions/Blocking/LinuxSignalHandler.h" bodystart="33" bodyend="68"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1RTE_1_1Blocking_1_1SignalHandler_1acd9aef77cf2f8dd32565d6630f62eb34" prot="private" virt="non-virtual"><scope>HamJet::RTE::Blocking::SignalHandler</scope><name>_eventHandlers</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Blocking_1_1SignalHandler_1a64a9b00d07a5f7028411d108c014e0f5" prot="private" virt="non-virtual"><scope>HamJet::RTE::Blocking::SignalHandler</scope><name>_signal</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Blocking_1_1SignalHandler_1a49f6e162b4e1c6ec22c8d0ce326caa87" prot="private" virt="non-virtual"><scope>HamJet::RTE::Blocking::SignalHandler</scope><name>_signalHandlers</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Blocking_1_1SignalHandler_1af79109870e2785ded8ce9919e8ea3992" prot="public" virt="non-virtual"><scope>HamJet::RTE::Blocking::SignalHandler</scope><name>Add</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Blocking_1_1SignalHandler_1a2288093dc97c5efdcdf8b852bf66c4a0" prot="public" virt="non-virtual"><scope>HamJet::RTE::Blocking::SignalHandler</scope><name>HandleSignal</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Blocking_1_1SignalHandler_1afe1a9dd570815cf3eb1fa83b29f58b24" prot="public" virt="non-virtual"><scope>HamJet::RTE::Blocking::SignalHandler</scope><name>IgnoreSignal</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Blocking_1_1SignalHandler_1a3322ccc8e9bc31d64d401223339b6fef" prot="private" virt="non-virtual"><scope>HamJet::RTE::Blocking::SignalHandler</scope><name>MaxEventHandlers</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Blocking_1_1SignalHandler_1afd6876188ac4c6662c00982a04c1e6e0" prot="private" virt="non-virtual"><scope>HamJet::RTE::Blocking::SignalHandler</scope><name>MaxSignalHandlers</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Blocking_1_1SignalHandler_1a28d9e49c31781a9a9fdd38f748595a3b" prot="public" virt="non-virtual"><scope>HamJet::RTE::Blocking::SignalHandler</scope><name>Signal</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Blocking_1_1SignalHandler_1a067dd73b67eb73464c26c0030d8df716" prot="public" virt="non-virtual"><scope>HamJet::RTE::Blocking::SignalHandler</scope><name>SignalCallback</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Blocking_1_1SignalHandler_1a358e3d14158c18aa11f3a5c1218a4b2b" prot="public" virt="non-virtual"><scope>HamJet::RTE::Blocking::SignalHandler</scope><name>SignalHandler</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,969 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1UnitReplacementStatusManager" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::UnitReplacementStatusManager</compoundname>
+    <includes refid="UnitReplacementStatusManager_8h" local="no">UnitReplacementStatusManager.h</includes>
+    <innerclass refid="structAVX3_1_1UnitReplacementStatusManager_1_1ConfirmationData" prot="public">AVX3::UnitReplacementStatusManager::ConfirmationData</innerclass>
+    <innerclass refid="structAVX3_1_1UnitReplacementStatusManager_1_1CumulativeRegistrationUpdateDataPair" prot="public">AVX3::UnitReplacementStatusManager::CumulativeRegistrationUpdateDataPair</innerclass>
+    <sectiondef kind="public-type">
+      <memberdef kind="enum" id="classAVX3_1_1UnitReplacementStatusManager_1a10a27fa0842491cd44d48de08dfe32a8" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>RequestType</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::RequestType</qualifiedname>
+        <enumvalue id="classAVX3_1_1UnitReplacementStatusManager_1a10a27fa0842491cd44d48de08dfe32a8a6adf97f83acf6453d4a6a4b1070f3754" prot="public">
+          <name>None</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1UnitReplacementStatusManager_1a10a27fa0842491cd44d48de08dfe32a8a0992610c16276d2be8b046c8da7a80f1" prot="public">
+          <name>UnitReplacementStatus</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1UnitReplacementStatusManager_1a10a27fa0842491cd44d48de08dfe32a8ae21dccba4304888f5bf2fc4baf0fdf85" prot="public">
+          <name>MissingUnits</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1UnitReplacementStatusManager_1a10a27fa0842491cd44d48de08dfe32a8a7a41bfe326084fa0d32b2c072d8bb301" prot="public">
+          <name>UnexpectedUnits</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1UnitReplacementStatusManager_1a10a27fa0842491cd44d48de08dfe32a8a8e07a27086d2691e605e7e368b70099d" prot="public">
+          <name>MovedUnits</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1UnitReplacementStatusManager_1a10a27fa0842491cd44d48de08dfe32a8a7648a6407c100b97a638ac05b600d1bd" prot="public">
+          <name>Confirmations</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1UnitReplacementStatusManager_1a10a27fa0842491cd44d48de08dfe32a8a323f099f1814923a28ca7be5d17c54d8" prot="public">
+          <name>CumulativeRegistrationUpdateData</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="19" column="9" bodyfile="Source/UnitReplacementStatusManager.h" bodystart="20" bodyend="28"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classAVX3_1_1UnitReplacementStatusManager_1a3168467a2e64c3a1b2dd457067e914ff" prot="private" static="no">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="structHamJet_1_1RTE_1_1Utilities_1_1ExpiringCache" kindref="compound">HamJet::RTE::Utilities::ExpiringCache</ref>&lt; T, _TicksUntilExpiry &gt;</type>
+        <definition>using AVX3::UnitReplacementStatusManager::ParameterGroupCache =  HamJet::RTE::Utilities::ExpiringCache&lt;T, _TicksUntilExpiry&gt;</definition>
+        <argsstring></argsstring>
+        <name>ParameterGroupCache</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::ParameterGroupCache</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="175" column="9" bodyfile="Source/UnitReplacementStatusManager.h" bodystart="175" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classAVX3_1_1UnitReplacementStatusManager_1a93d6ee3632cf503f3a8f90606a9b3a11" prot="private" static="no">
+        <type><ref refid="structHamJet_1_1RTE_1_1Utilities_1_1ExpiringCache" kindref="compound">ParameterGroupCache</ref>&lt; <ref refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1UnitReplacementStatus" kindref="compound">HamJet::Protocols::AVX3Protocol::UnitReplacementStatus</ref> &gt;</type>
+        <definition>using AVX3::UnitReplacementStatusManager::UnitReplacementStatusCache =  ParameterGroupCache&lt;HamJet::Protocols::AVX3Protocol::UnitReplacementStatus&gt;</definition>
+        <argsstring></argsstring>
+        <name>UnitReplacementStatusCache</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::UnitReplacementStatusCache</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="177" column="9" bodyfile="Source/UnitReplacementStatusManager.h" bodystart="177" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classAVX3_1_1UnitReplacementStatusManager_1ae79775d67d5f8e09861b8b15d03d04d8" prot="private" static="no">
+        <type><ref refid="structHamJet_1_1RTE_1_1Utilities_1_1ExpiringCache" kindref="compound">ParameterGroupCache</ref>&lt; <ref refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1MissingUnitList" kindref="compound">HamJet::Protocols::AVX3Protocol::MissingUnitList</ref> &gt;</type>
+        <definition>using AVX3::UnitReplacementStatusManager::MissingUnitsCache =  ParameterGroupCache&lt;HamJet::Protocols::AVX3Protocol::MissingUnitList&gt;</definition>
+        <argsstring></argsstring>
+        <name>MissingUnitsCache</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::MissingUnitsCache</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="178" column="9" bodyfile="Source/UnitReplacementStatusManager.h" bodystart="178" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classAVX3_1_1UnitReplacementStatusManager_1afaac7d64c0657eb2674da6bc7806788f" prot="private" static="no">
+        <type><ref refid="structHamJet_1_1RTE_1_1Utilities_1_1ExpiringCache" kindref="compound">ParameterGroupCache</ref>&lt; <ref refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1UnexpectedUnitList" kindref="compound">HamJet::Protocols::AVX3Protocol::UnexpectedUnitList</ref> &gt;</type>
+        <definition>using AVX3::UnitReplacementStatusManager::UnexpectedUnitsCache =  ParameterGroupCache&lt;HamJet::Protocols::AVX3Protocol::UnexpectedUnitList&gt;</definition>
+        <argsstring></argsstring>
+        <name>UnexpectedUnitsCache</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::UnexpectedUnitsCache</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="179" column="9" bodyfile="Source/UnitReplacementStatusManager.h" bodystart="179" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classAVX3_1_1UnitReplacementStatusManager_1a687b9f08058f03020c41e163a7b4096b" prot="private" static="no">
+        <type><ref refid="structHamJet_1_1RTE_1_1Utilities_1_1ExpiringCache" kindref="compound">ParameterGroupCache</ref>&lt; <ref refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1MovedUnitList" kindref="compound">HamJet::Protocols::AVX3Protocol::MovedUnitList</ref> &gt;</type>
+        <definition>using AVX3::UnitReplacementStatusManager::MovedUnitsCache =  ParameterGroupCache&lt;HamJet::Protocols::AVX3Protocol::MovedUnitList&gt;</definition>
+        <argsstring></argsstring>
+        <name>MovedUnitsCache</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::MovedUnitsCache</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="180" column="9" bodyfile="Source/UnitReplacementStatusManager.h" bodystart="180" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classAVX3_1_1UnitReplacementStatusManager_1a1393b0a0e453428bbc1df9d9cda2ceb3" prot="private" static="no">
+        <type><ref refid="structHamJet_1_1RTE_1_1Utilities_1_1ExpiringCache" kindref="compound">ParameterGroupCache</ref>&lt; <ref refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1UnitReplacementConfirmationList" kindref="compound">HamJet::Protocols::AVX3Protocol::UnitReplacementConfirmationList</ref> &gt;</type>
+        <definition>using AVX3::UnitReplacementStatusManager::AvailableConfirmationsCache =  ParameterGroupCache&lt;HamJet::Protocols::AVX3Protocol::UnitReplacementConfirmationList&gt;</definition>
+        <argsstring></argsstring>
+        <name>AvailableConfirmationsCache</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::AvailableConfirmationsCache</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="181" column="9" bodyfile="Source/UnitReplacementStatusManager.h" bodystart="181" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classAVX3_1_1UnitReplacementStatusManager_1adb5b5b7fa136d913b56d9490be5baf2a" prot="private" static="no">
+        <type><ref refid="structHamJet_1_1RTE_1_1Utilities_1_1ExpiringCache" kindref="compound">ParameterGroupCache</ref>&lt; <ref refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1CumulativeRegistrationUpdateData" kindref="compound">HamJet::Protocols::AVX3Protocol::CumulativeRegistrationUpdateData</ref> &gt;</type>
+        <definition>using AVX3::UnitReplacementStatusManager::CRUDCache =  ParameterGroupCache&lt;HamJet::Protocols::AVX3Protocol::CumulativeRegistrationUpdateData&gt;</definition>
+        <argsstring></argsstring>
+        <name>CRUDCache</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::CRUDCache</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="182" column="9" bodyfile="Source/UnitReplacementStatusManager.h" bodystart="182" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1UnitReplacementStatusManager_1a82b226e91be048ff1eb2d6b70dd2e8ce" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::UnitReplacementStatusManager::MaximumMissingUnitCount</definition>
+        <argsstring></argsstring>
+        <name>MaximumMissingUnitCount</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::MaximumMissingUnitCount</qualifiedname>
+        <initializer>=
+            <ref refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1MissingUnitList_1a5aceb309006f61b1d0d36b7050a1a58f" kindref="member">HamJet::Protocols::AVX3Protocol::MissingUnitList::UnitGUIDCapacity</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="30" column="35" bodyfile="Source/UnitReplacementStatusManager.h" bodystart="30" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1UnitReplacementStatusManager_1a3d6c398bc57559c715461067377fee13" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::UnitReplacementStatusManager::MaximumUnexpectedUnitCount</definition>
+        <argsstring></argsstring>
+        <name>MaximumUnexpectedUnitCount</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::MaximumUnexpectedUnitCount</qualifiedname>
+        <initializer>=
+            <ref refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1UnexpectedUnitList_1ac74e7eeb23c822c0f8b8dd6a105f4bf1" kindref="member">HamJet::Protocols::AVX3Protocol::UnexpectedUnitList::UnitGUIDCapacity</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="32" column="35" bodyfile="Source/UnitReplacementStatusManager.h" bodystart="32" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1UnitReplacementStatusManager_1aa12207151d0128520fa3385930389f7b" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::UnitReplacementStatusManager::MaximumMovedUnitCount</definition>
+        <argsstring></argsstring>
+        <name>MaximumMovedUnitCount</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::MaximumMovedUnitCount</qualifiedname>
+        <initializer>=
+            <ref refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1MovedUnitList_1adf55936b5e002203f51bea7b89dea2d0" kindref="member">HamJet::Protocols::AVX3Protocol::MovedUnitList::UnitGUIDCapacity</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="34" column="35" bodyfile="Source/UnitReplacementStatusManager.h" bodystart="34" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1UnitReplacementStatusManager_1a81088c672bc6a1f04de66425b1f37f9e" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::UnitReplacementStatusManager::MaximumAvailableConfirmationCount</definition>
+        <argsstring></argsstring>
+        <name>MaximumAvailableConfirmationCount</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::MaximumAvailableConfirmationCount</qualifiedname>
+        <initializer>=
+            <ref refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1UnitReplacementConfirmationList_1a96b772a765ceb8efef1fa4798c4eba04" kindref="member">HamJet::Protocols::AVX3Protocol::UnitReplacementConfirmationList::BoundUnitGUIDCapacity</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="36" column="35" bodyfile="Source/UnitReplacementStatusManager.h" bodystart="36" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1UnitReplacementStatusManager_1abffb6e92d23558db7e33b89be21bd953" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::UnitReplacementStatusManager::MaximumAvailableCRUDCount</definition>
+        <argsstring></argsstring>
+        <name>MaximumAvailableCRUDCount</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::MaximumAvailableCRUDCount</qualifiedname>
+        <initializer>=
+            <ref refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1CumulativeRegistrationUpdateData_1a67136cdd4d73defb715bc39e45e82314" kindref="member">HamJet::Protocols::AVX3Protocol::CumulativeRegistrationUpdateData::AddedUnitGUIDsCapacity</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="39" column="35" bodyfile="Source/UnitReplacementStatusManager.h" bodystart="39" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1UnitReplacementStatusManager_1ae7935482615bb23273008d65d5178329" prot="private" static="yes" mutable="no">
+        <type>const bool</type>
+        <definition>const bool AVX3::UnitReplacementStatusManager::_Trace</definition>
+        <argsstring></argsstring>
+        <name>_Trace</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::_Trace</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="157" column="27" bodyfile="Source/UnitReplacementStatusManager.h" bodystart="157" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1UnitReplacementStatusManager_1ab69dbe9c15710bdbdf53752e896a9f3b" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1Comms_1_1NMEA2000_1_1Requestor" kindref="compound">HamJet::Comms::NMEA2000::Requestor</ref></type>
+        <definition>HamJet::Comms::NMEA2000::Requestor AVX3::UnitReplacementStatusManager::_requestor</definition>
+        <argsstring></argsstring>
+        <name>_requestor</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::_requestor</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="165" column="51" bodyfile="Source/UnitReplacementStatusManager.h" bodystart="165" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1UnitReplacementStatusManager_1a4285c38fa63072ec202ce05dcb1d2422" prot="private" static="yes" mutable="no">
+        <type><ref refid="classAVX3_1_1UnitReplacementStatusManager_1a10a27fa0842491cd44d48de08dfe32a8" kindref="member">RequestType</ref></type>
+        <definition>RequestType AVX3::UnitReplacementStatusManager::_currentRequest</definition>
+        <argsstring></argsstring>
+        <name>_currentRequest</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::_currentRequest</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="166" column="28" bodyfile="Source/UnitReplacementStatusManager.h" bodystart="166" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1UnitReplacementStatusManager_1a5c5091e8a3b27c94f0e3d26739a271bb" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t AVX3::UnitReplacementStatusManager::_TicksUntilExpiry</definition>
+        <argsstring></argsstring>
+        <name>_TicksUntilExpiry</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::_TicksUntilExpiry</qualifiedname>
+        <initializer>= 3</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="172" column="34" bodyfile="Source/UnitReplacementStatusManager.h" bodystart="172" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1UnitReplacementStatusManager_1a76287c26ec3725ce736e34accb439769" prot="private" static="yes" mutable="no">
+        <type><ref refid="structHamJet_1_1RTE_1_1Utilities_1_1ExpiringCache" kindref="compound">UnitReplacementStatusCache</ref></type>
+        <definition>UnitReplacementStatusCache AVX3::UnitReplacementStatusManager::_unitReplacementStatus</definition>
+        <argsstring></argsstring>
+        <name>_unitReplacementStatus</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::_unitReplacementStatus</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="184" column="43" bodyfile="Source/UnitReplacementStatusManager.h" bodystart="184" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1UnitReplacementStatusManager_1af9cc7d2d75e1f1ce75a81fa1adfd9f69" prot="private" static="yes" mutable="no">
+        <type><ref refid="structHamJet_1_1RTE_1_1Utilities_1_1ExpiringCache" kindref="compound">MissingUnitsCache</ref></type>
+        <definition>MissingUnitsCache AVX3::UnitReplacementStatusManager::_missingUnits</definition>
+        <argsstring></argsstring>
+        <name>_missingUnits</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::_missingUnits</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="185" column="34" bodyfile="Source/UnitReplacementStatusManager.h" bodystart="185" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1UnitReplacementStatusManager_1a43029c454bd90242066e0765bfe756e1" prot="private" static="yes" mutable="no">
+        <type><ref refid="structHamJet_1_1RTE_1_1Utilities_1_1ExpiringCache" kindref="compound">UnexpectedUnitsCache</ref></type>
+        <definition>UnexpectedUnitsCache AVX3::UnitReplacementStatusManager::_unexpectedUnits</definition>
+        <argsstring></argsstring>
+        <name>_unexpectedUnits</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::_unexpectedUnits</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="186" column="37" bodyfile="Source/UnitReplacementStatusManager.h" bodystart="186" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1UnitReplacementStatusManager_1a8b38d4a9ae218706f22836e763b0e484" prot="private" static="yes" mutable="no">
+        <type><ref refid="structHamJet_1_1RTE_1_1Utilities_1_1ExpiringCache" kindref="compound">MovedUnitsCache</ref></type>
+        <definition>MovedUnitsCache AVX3::UnitReplacementStatusManager::_movedUnits</definition>
+        <argsstring></argsstring>
+        <name>_movedUnits</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::_movedUnits</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="187" column="32" bodyfile="Source/UnitReplacementStatusManager.h" bodystart="187" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1UnitReplacementStatusManager_1a73175e4004183ebf8a4323d37b3e39ff" prot="private" static="yes" mutable="no">
+        <type><ref refid="structHamJet_1_1RTE_1_1Utilities_1_1ExpiringCache" kindref="compound">AvailableConfirmationsCache</ref></type>
+        <definition>AvailableConfirmationsCache AVX3::UnitReplacementStatusManager::_availableConfirmations</definition>
+        <argsstring></argsstring>
+        <name>_availableConfirmations</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::_availableConfirmations</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="188" column="44" bodyfile="Source/UnitReplacementStatusManager.h" bodystart="188" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1UnitReplacementStatusManager_1a8424a430fe6964bfefaaa0473971604f" prot="private" static="yes" mutable="no">
+        <type><ref refid="structHamJet_1_1RTE_1_1Utilities_1_1ExpiringCache" kindref="compound">CRUDCache</ref></type>
+        <definition>CRUDCache AVX3::UnitReplacementStatusManager::_crud</definition>
+        <argsstring></argsstring>
+        <name>_crud</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::_crud</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="189" column="26" bodyfile="Source/UnitReplacementStatusManager.h" bodystart="189" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1UnitReplacementStatusManager_1a06c88052a1eba8284c3296f3cfe4e8e3" prot="private" static="yes" mutable="no">
+        <type><ref refid="classAVX3_1_1UnitReplacementDescription" kindref="compound">UnitReplacementDescription</ref></type>
+        <definition>UnitReplacementDescription AVX3::UnitReplacementStatusManager::_description</definition>
+        <argsstring></argsstring>
+        <name>_description</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::_description</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="192" column="43" bodyfile="Source/UnitReplacementStatusManager.h" bodystart="192" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classAVX3_1_1UnitReplacementStatusManager_1a674cfa1c0aed050663a65bd6d758571e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>static uint32_t AVX3::UnitReplacementStatusManager::MissingUnitCount</definition>
+        <argsstring>()</argsstring>
+        <name>MissingUnitCount</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::MissingUnitCount</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="42" column="25"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1UnitReplacementStatusManager_1ac9bd25572c38d50035657507d3e26752" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>static uint32_t AVX3::UnitReplacementStatusManager::UnexpectedUnitCount</definition>
+        <argsstring>()</argsstring>
+        <name>UnexpectedUnitCount</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::UnexpectedUnitCount</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="44" column="25"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1UnitReplacementStatusManager_1a760348a3285ce09276b45e4e58a5cc9e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>static uint32_t AVX3::UnitReplacementStatusManager::MovedUnitCount</definition>
+        <argsstring>()</argsstring>
+        <name>MovedUnitCount</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::MovedUnitCount</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="46" column="25"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1UnitReplacementStatusManager_1a8ac0aa60319bc4f6c6c58e1339fa50d6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>static uint32_t AVX3::UnitReplacementStatusManager::AvailableConfirmationCount</definition>
+        <argsstring>()</argsstring>
+        <name>AvailableConfirmationCount</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::AvailableConfirmationCount</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="48" column="25"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1UnitReplacementStatusManager_1a0f3f8aa1425ddd6de79fe4db7f082c89" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>const <ref refid="classAVX3_1_1UnitReplacementDescription" kindref="compound">UnitReplacementDescription</ref> &amp;</type>
+        <definition>static const UnitReplacementDescription &amp; AVX3::UnitReplacementStatusManager::MissingUnitDescription</definition>
+        <argsstring>(uint32_t index)</argsstring>
+        <name>MissingUnitDescription</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::MissingUnitDescription</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="50" column="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1UnitReplacementStatusManager_1a1a4f6455e35156a3fbc83acc04a0b95f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>const <ref refid="classAVX3_1_1UnitReplacementDescription" kindref="compound">UnitReplacementDescription</ref> &amp;</type>
+        <definition>static const UnitReplacementDescription &amp; AVX3::UnitReplacementStatusManager::UnexpectedUnitDescription</definition>
+        <argsstring>(uint32_t index)</argsstring>
+        <name>UnexpectedUnitDescription</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::UnexpectedUnitDescription</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="52" column="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1UnitReplacementStatusManager_1aef7d6bc281b8b3cc5cc669c495c8360e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>const <ref refid="classAVX3_1_1UnitReplacementDescription" kindref="compound">UnitReplacementDescription</ref> &amp;</type>
+        <definition>static const UnitReplacementDescription &amp; AVX3::UnitReplacementStatusManager::MovedUnitDescription</definition>
+        <argsstring>(uint32_t index)</argsstring>
+        <name>MovedUnitDescription</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::MovedUnitDescription</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="54" column="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1UnitReplacementStatusManager_1aa2f6dd7138cd3a9fdcadde3cb8306324" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>const <ref refid="classAVX3_1_1UnitReplacementDescription" kindref="compound">UnitReplacementDescription</ref> &amp;</type>
+        <definition>static const UnitReplacementDescription &amp; AVX3::UnitReplacementStatusManager::ConfirmationDescription</definition>
+        <argsstring>(uint32_t index)</argsstring>
+        <name>ConfirmationDescription</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::ConfirmationDescription</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="56" column="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1UnitReplacementStatusManager_1a8d11e1e06f79e743fa61545dbe8d4b9f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>const <ref refid="classAVX3_1_1UnitReplacementDescription" kindref="compound">UnitReplacementDescription</ref> &amp;</type>
+        <definition>static const UnitReplacementDescription &amp; AVX3::UnitReplacementStatusManager::AddedUnitDescription</definition>
+        <argsstring>(uint32_t index)</argsstring>
+        <name>AddedUnitDescription</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::AddedUnitDescription</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="58" column="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1UnitReplacementStatusManager_1a117f1db95191447a1fd40802c3e92d63" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>const <ref refid="classAVX3_1_1UnitReplacementDescription" kindref="compound">UnitReplacementDescription</ref> &amp;</type>
+        <definition>static const UnitReplacementDescription &amp; AVX3::UnitReplacementStatusManager::RemovedUnitDescription</definition>
+        <argsstring>(uint32_t index)</argsstring>
+        <name>RemovedUnitDescription</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::RemovedUnitDescription</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="60" column="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1UnitReplacementStatusManager_1ad3731685d29f4ddef2e4a64c4ddfc49d" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structAVX3_1_1UnitReplacementStatusManager_1_1ConfirmationData" kindref="compound">ConfirmationData</ref></type>
+        <definition>static ConfirmationData AVX3::UnitReplacementStatusManager::Confirmation</definition>
+        <argsstring>(uint32_t index)</argsstring>
+        <name>Confirmation</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::Confirmation</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="82" column="33"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1UnitReplacementStatusManager_1aad9987ec8b8d7c2d16b0f72fb5614d72" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structAVX3_1_1UnitReplacementStatusManager_1_1CumulativeRegistrationUpdateDataPair" kindref="compound">CumulativeRegistrationUpdateDataPair</ref></type>
+        <definition>static CumulativeRegistrationUpdateDataPair AVX3::UnitReplacementStatusManager::CRUD</definition>
+        <argsstring>(uint32_t index)</argsstring>
+        <name>CRUD</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::CRUD</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="99" column="53"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1UnitReplacementStatusManager_1ae60eac0904a91c2d4e61d60adf28fc9a" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classAVX3_1_1UnitReplacementStatusManager_1a10a27fa0842491cd44d48de08dfe32a8" kindref="member">RequestType</ref></type>
+        <definition>static RequestType AVX3::UnitReplacementStatusManager::CurrentRequest</definition>
+        <argsstring>()</argsstring>
+        <name>CurrentRequest</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::CurrentRequest</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="101" column="28" bodyfile="Source/UnitReplacementStatusManager.h" bodystart="101" bodyend="101"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1UnitReplacementStatusManager_1a3c8f03fd32abbe9fa161a5d6241782e6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::UnitReplacementStatusManager::HasCRUD</definition>
+        <argsstring>()</argsstring>
+        <name>HasCRUD</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::HasCRUD</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="103" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1UnitReplacementStatusManager_1a8ba320589399e96736879ac8b85d4a56" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::UnitReplacementStatusManager::SetRequest</definition>
+        <argsstring>(RequestType request)</argsstring>
+        <name>SetRequest</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::SetRequest</qualifiedname>
+        <param>
+          <type><ref refid="classAVX3_1_1UnitReplacementStatusManager_1a10a27fa0842491cd44d48de08dfe32a8" kindref="member">RequestType</ref></type>
+          <declname>request</declname>
+        </param>
+        <briefdescription>
+<para>Start requesting the given Request Type. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Use None to stop requesting. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="109" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1UnitReplacementStatusManager_1aba270f68ba67d71463045ac5760df0ad" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::UnitReplacementStatusManager::Tick</definition>
+        <argsstring>()</argsstring>
+        <name>Tick</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::Tick</qualifiedname>
+        <briefdescription>
+<para>5 second update rate to keep a reasonable response time without stressing out the system too much. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 5000)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="116" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1UnitReplacementStatusManager_1ae0366932a2d42d510447f4fbfc748044" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::UnitReplacementStatusManager::HandleUnitReplacementStatusMessage</definition>
+        <argsstring>(const HamJet::Protocols::AVX3Protocol::UnitReplacementStatus &amp;message, HamJet::Comms::Network::NetworkPortReference sourceNetwork, HamJet::Protocols::ISO11783Protocol::Address sourceAddress)</argsstring>
+        <name>HandleUnitReplacementStatusMessage</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::HandleUnitReplacementStatusMessage</qualifiedname>
+        <param>
+          <type>const <ref refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1UnitReplacementStatus" kindref="compound">HamJet::Protocols::AVX3Protocol::UnitReplacementStatus</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+          <declname>sourceNetwork</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::ISO11783Protocol::Address</type>
+          <declname>sourceAddress</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandPG, HamJet::Protocols::AVX3Protocol::PGNumber::PGNUnitReplacementStatus)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="120" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1UnitReplacementStatusManager_1a18504ef66305c7edc025b51bfd1ab0ce" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::UnitReplacementStatusManager::HandleMissingUnitListMessage</definition>
+        <argsstring>(const HamJet::Protocols::AVX3Protocol::MissingUnitList &amp;message, HamJet::Comms::Network::NetworkPortReference sourceNetwork, HamJet::Protocols::ISO11783Protocol::Address sourceAddress)</argsstring>
+        <name>HandleMissingUnitListMessage</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::HandleMissingUnitListMessage</qualifiedname>
+        <param>
+          <type>const <ref refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1MissingUnitList" kindref="compound">HamJet::Protocols::AVX3Protocol::MissingUnitList</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+          <declname>sourceNetwork</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::ISO11783Protocol::Address</type>
+          <declname>sourceAddress</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandPG, HamJet::Protocols::AVX3Protocol::PGNumber::PGNMissingUnitList)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="126" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1UnitReplacementStatusManager_1a9d32b7465d3dfead1c17b800c36e61e6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::UnitReplacementStatusManager::HandleUnexpectedUnitListMessage</definition>
+        <argsstring>(const HamJet::Protocols::AVX3Protocol::UnexpectedUnitList &amp;message, HamJet::Comms::Network::NetworkPortReference sourceNetwork, HamJet::Protocols::ISO11783Protocol::Address sourceAddress)</argsstring>
+        <name>HandleUnexpectedUnitListMessage</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::HandleUnexpectedUnitListMessage</qualifiedname>
+        <param>
+          <type>const <ref refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1UnexpectedUnitList" kindref="compound">HamJet::Protocols::AVX3Protocol::UnexpectedUnitList</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+          <declname>sourceNetwork</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::ISO11783Protocol::Address</type>
+          <declname>sourceAddress</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandPG, HamJet::Protocols::AVX3Protocol::PGNumber::PGNUnexpectedUnitList)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="132" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1UnitReplacementStatusManager_1a54cd634bb4dab841c0326e66c45cadbb" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::UnitReplacementStatusManager::HandleMovedUnitListMessage</definition>
+        <argsstring>(const HamJet::Protocols::AVX3Protocol::MovedUnitList &amp;message, HamJet::Comms::Network::NetworkPortReference sourceNetwork, HamJet::Protocols::ISO11783Protocol::Address sourceAddress)</argsstring>
+        <name>HandleMovedUnitListMessage</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::HandleMovedUnitListMessage</qualifiedname>
+        <param>
+          <type>const <ref refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1MovedUnitList" kindref="compound">HamJet::Protocols::AVX3Protocol::MovedUnitList</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+          <declname>sourceNetwork</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::ISO11783Protocol::Address</type>
+          <declname>sourceAddress</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandPG, HamJet::Protocols::AVX3Protocol::PGNumber::PGNMovedUnitList)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="138" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1UnitReplacementStatusManager_1a04685ff4b047e91a53f96dd19a471390" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::UnitReplacementStatusManager::HandleUnitReplacementConfirmationListMessage</definition>
+        <argsstring>(const HamJet::Protocols::AVX3Protocol::UnitReplacementConfirmationList &amp;message, HamJet::Comms::Network::NetworkPortReference sourceNetwork, HamJet::Protocols::ISO11783Protocol::Address sourceAddress)</argsstring>
+        <name>HandleUnitReplacementConfirmationListMessage</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::HandleUnitReplacementConfirmationListMessage</qualifiedname>
+        <param>
+          <type>const <ref refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1UnitReplacementConfirmationList" kindref="compound">HamJet::Protocols::AVX3Protocol::UnitReplacementConfirmationList</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+          <declname>sourceNetwork</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::ISO11783Protocol::Address</type>
+          <declname>sourceAddress</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandPG, HamJet::Protocols::AVX3Protocol::PGNumber::PGNUnitReplacementConfirmationList)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="144" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1UnitReplacementStatusManager_1ac4441d7d970ba4f5c0f460831aeb653d" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::UnitReplacementStatusManager::HandleCumulativeRegistrationUpdateDataMessage</definition>
+        <argsstring>(const HamJet::Protocols::AVX3Protocol::CumulativeRegistrationUpdateData &amp;message, HamJet::Comms::Network::NetworkPortReference sourceNetwork, HamJet::Protocols::ISO11783Protocol::Address sourceAddress)</argsstring>
+        <name>HandleCumulativeRegistrationUpdateDataMessage</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::HandleCumulativeRegistrationUpdateDataMessage</qualifiedname>
+        <param>
+          <type>const <ref refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1CumulativeRegistrationUpdateData" kindref="compound">HamJet::Protocols::AVX3Protocol::CumulativeRegistrationUpdateData</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+          <declname>sourceNetwork</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::ISO11783Protocol::Address</type>
+          <declname>sourceAddress</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandPG, HamJet::Protocols::AVX3Protocol::PGNumber::PGNCumulativeRegistrationUpdateData)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="150" column="21"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classAVX3_1_1UnitReplacementStatusManager_1a76d3576e036e74f8305742ecea7aaf88" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::UnitReplacementStatusManager::UnitReplacementStatusManager</definition>
+        <argsstring>()=delete</argsstring>
+        <name>UnitReplacementStatusManager</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::UnitReplacementStatusManager</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="155" column="9"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classAVX3_1_1UnitReplacementStatusManager_1ad37b2bbcfe11d58ba9742700a3e9170f" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::UnitReplacementStatusManager::Request</definition>
+        <argsstring>(bool first)</argsstring>
+        <name>Request</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::Request</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>first</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="159" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1UnitReplacementStatusManager_1a1665bb9364f0a02f3e81b71caf703238" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::UnitReplacementStatusManager::RequestFromLeaderNode</definition>
+        <argsstring>(HamJet::Protocols::AVX3Protocol::PGNumber pgn)</argsstring>
+        <name>RequestFromLeaderNode</name>
+        <qualifiedname>AVX3::UnitReplacementStatusManager::RequestFromLeaderNode</qualifiedname>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Protocols_1_1AVX3Protocol_1a7c9227c8dcc3745094f09adfb5af914d" kindref="member">HamJet::Protocols::AVX3Protocol::PGNumber</ref></type>
+          <declname>pgn</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/UnitReplacementStatusManager.h" line="161" column="21"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Source/UnitReplacementStatusManager.h" line="16" column="5" bodyfile="Source/UnitReplacementStatusManager.h" bodystart="17" bodyend="193"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1a73175e4004183ebf8a4323d37b3e39ff" prot="private" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>_availableConfirmations</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1a8424a430fe6964bfefaaa0473971604f" prot="private" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>_crud</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1a4285c38fa63072ec202ce05dcb1d2422" prot="private" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>_currentRequest</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1a06c88052a1eba8284c3296f3cfe4e8e3" prot="private" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>_description</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1af9cc7d2d75e1f1ce75a81fa1adfd9f69" prot="private" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>_missingUnits</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1a8b38d4a9ae218706f22836e763b0e484" prot="private" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>_movedUnits</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1ab69dbe9c15710bdbdf53752e896a9f3b" prot="private" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>_requestor</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1a5c5091e8a3b27c94f0e3d26739a271bb" prot="private" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>_TicksUntilExpiry</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1ae7935482615bb23273008d65d5178329" prot="private" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>_Trace</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1a43029c454bd90242066e0765bfe756e1" prot="private" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>_unexpectedUnits</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1a76287c26ec3725ce736e34accb439769" prot="private" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>_unitReplacementStatus</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1a8d11e1e06f79e743fa61545dbe8d4b9f" prot="public" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>AddedUnitDescription</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1a8ac0aa60319bc4f6c6c58e1339fa50d6" prot="public" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>AvailableConfirmationCount</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1a1393b0a0e453428bbc1df9d9cda2ceb3" prot="private" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>AvailableConfirmationsCache</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1ad3731685d29f4ddef2e4a64c4ddfc49d" prot="public" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>Confirmation</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1aa2f6dd7138cd3a9fdcadde3cb8306324" prot="public" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>ConfirmationDescription</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1aad9987ec8b8d7c2d16b0f72fb5614d72" prot="public" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>CRUD</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1adb5b5b7fa136d913b56d9490be5baf2a" prot="private" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>CRUDCache</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1ae60eac0904a91c2d4e61d60adf28fc9a" prot="public" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>CurrentRequest</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1ac4441d7d970ba4f5c0f460831aeb653d" prot="public" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>HandleCumulativeRegistrationUpdateDataMessage</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1a18504ef66305c7edc025b51bfd1ab0ce" prot="public" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>HandleMissingUnitListMessage</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1a54cd634bb4dab841c0326e66c45cadbb" prot="public" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>HandleMovedUnitListMessage</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1a9d32b7465d3dfead1c17b800c36e61e6" prot="public" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>HandleUnexpectedUnitListMessage</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1a04685ff4b047e91a53f96dd19a471390" prot="public" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>HandleUnitReplacementConfirmationListMessage</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1ae0366932a2d42d510447f4fbfc748044" prot="public" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>HandleUnitReplacementStatusMessage</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1a3c8f03fd32abbe9fa161a5d6241782e6" prot="public" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>HasCRUD</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1a81088c672bc6a1f04de66425b1f37f9e" prot="public" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>MaximumAvailableConfirmationCount</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1abffb6e92d23558db7e33b89be21bd953" prot="public" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>MaximumAvailableCRUDCount</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1a82b226e91be048ff1eb2d6b70dd2e8ce" prot="public" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>MaximumMissingUnitCount</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1aa12207151d0128520fa3385930389f7b" prot="public" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>MaximumMovedUnitCount</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1a3d6c398bc57559c715461067377fee13" prot="public" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>MaximumUnexpectedUnitCount</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1a674cfa1c0aed050663a65bd6d758571e" prot="public" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>MissingUnitCount</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1a0f3f8aa1425ddd6de79fe4db7f082c89" prot="public" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>MissingUnitDescription</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1ae79775d67d5f8e09861b8b15d03d04d8" prot="private" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>MissingUnitsCache</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1a760348a3285ce09276b45e4e58a5cc9e" prot="public" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>MovedUnitCount</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1aef7d6bc281b8b3cc5cc669c495c8360e" prot="public" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>MovedUnitDescription</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1a687b9f08058f03020c41e163a7b4096b" prot="private" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>MovedUnitsCache</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1a3168467a2e64c3a1b2dd457067e914ff" prot="private" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>ParameterGroupCache</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1a117f1db95191447a1fd40802c3e92d63" prot="public" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>RemovedUnitDescription</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1ad37b2bbcfe11d58ba9742700a3e9170f" prot="private" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>Request</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1a1665bb9364f0a02f3e81b71caf703238" prot="private" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>RequestFromLeaderNode</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1a10a27fa0842491cd44d48de08dfe32a8" prot="public" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>RequestType</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1a8ba320589399e96736879ac8b85d4a56" prot="public" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>SetRequest</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1aba270f68ba67d71463045ac5760df0ad" prot="public" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>Tick</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1ac9bd25572c38d50035657507d3e26752" prot="public" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>UnexpectedUnitCount</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1a1a4f6455e35156a3fbc83acc04a0b95f" prot="public" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>UnexpectedUnitDescription</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1afaac7d64c0657eb2674da6bc7806788f" prot="private" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>UnexpectedUnitsCache</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1a93d6ee3632cf503f3a8f90606a9b3a11" prot="private" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>UnitReplacementStatusCache</name></member>
+      <member refid="classAVX3_1_1UnitReplacementStatusManager_1a76d3576e036e74f8305742ecea7aaf88" prot="private" virt="non-virtual"><scope>AVX3::UnitReplacementStatusManager</scope><name>UnitReplacementStatusManager</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

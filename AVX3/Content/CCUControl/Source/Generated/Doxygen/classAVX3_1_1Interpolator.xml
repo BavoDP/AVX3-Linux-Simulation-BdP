@@ -1,0 +1,355 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1Interpolator" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::Interpolator</compoundname>
+    <includes refid="Interpolator_8h" local="no">Interpolator.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1Interpolator_1a4d2a80777ba707b8aa77a327baa06897" prot="public" static="no" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t AVX3::Interpolator::Early</definition>
+        <argsstring></argsstring>
+        <name>Early</name>
+        <qualifiedname>AVX3::Interpolator::Early</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/Interpolator.h" line="44" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/Interpolator.h" bodystart="44" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Interpolator_1a23ac119742ee336604d3218489331755" prot="public" static="no" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t AVX3::Interpolator::Late</definition>
+        <argsstring></argsstring>
+        <name>Late</name>
+        <qualifiedname>AVX3::Interpolator::Late</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/Interpolator.h" line="45" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/Interpolator.h" bodystart="45" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Interpolator_1adae7819da2883af4f24e888c2a052032" prot="public" static="no" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t AVX3::Interpolator::OnTime</definition>
+        <argsstring></argsstring>
+        <name>OnTime</name>
+        <qualifiedname>AVX3::Interpolator::OnTime</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/Interpolator.h" line="46" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/Interpolator.h" bodystart="46" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1Interpolator_1ad127a30cf995a6bfc428718cef612c4c" prot="public" static="yes" mutable="no">
+        <type>const uint_fast8_t</type>
+        <definition>const uint_fast8_t AVX3::Interpolator::Factor</definition>
+        <argsstring></argsstring>
+        <name>Factor</name>
+        <qualifiedname>AVX3::Interpolator::Factor</qualifiedname>
+        <initializer>= 10</initializer>
+        <briefdescription>
+<para>The upsampling factor - 1 sample in gives Factor samples out. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/Interpolator.h" line="49" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/Interpolator.h" bodystart="49" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1Interpolator_1ac1c49201d96111ba045befd26a9bf561" prot="private" static="yes" mutable="no">
+        <type>const uint_fast8_t</type>
+        <definition>const uint_fast8_t AVX3::Interpolator::_Length</definition>
+        <argsstring></argsstring>
+        <name>_Length</name>
+        <qualifiedname>AVX3::Interpolator::_Length</qualifiedname>
+        <initializer>= 3</initializer>
+        <briefdescription>
+<para>Number of input samples the interpolation is done over. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/Interpolator.h" line="53" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/Interpolator.h" bodystart="53" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Interpolator_1a946e720d6f62fd1af9a524a95645a840" prot="private" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t AVX3::Interpolator::_Gain</definition>
+        <argsstring></argsstring>
+        <name>_Gain</name>
+        <qualifiedname>AVX3::Interpolator::_Gain</qualifiedname>
+        <initializer>= 65536</initializer>
+        <briefdescription>
+<para>The gain of the upsampler. Used to normalise the output. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/Interpolator.h" line="55" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/Interpolator.h" bodystart="55" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Interpolator_1a6c039b5a55afe6a7d560e3343691311f" prot="private" static="yes" mutable="no">
+        <type>const uint16_t</type>
+        <definition>const uint16_t AVX3::Interpolator::_Gains[Factor+2][_Length]</definition>
+        <argsstring>[Factor+2][_Length]</argsstring>
+        <name>_Gains</name>
+        <qualifiedname>AVX3::Interpolator::_Gains</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/Interpolator.h" line="57" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/Interpolator.h" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Interpolator_1a3d7425ccb4e2bc20229bc3d10dc06c21" prot="private" static="yes" mutable="no">
+        <type>const uint_fast8_t</type>
+        <definition>const uint_fast8_t AVX3::Interpolator::_EarlyPhase</definition>
+        <argsstring></argsstring>
+        <name>_EarlyPhase</name>
+        <qualifiedname>AVX3::Interpolator::_EarlyPhase</qualifiedname>
+        <initializer>= <ref refid="classAVX3_1_1Interpolator_1ad127a30cf995a6bfc428718cef612c4c" kindref="member">Factor</ref> - 1</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/Interpolator.h" line="59" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/Interpolator.h" bodystart="59" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Interpolator_1a532654eade58e2cb2c3ecc8523f947ea" prot="private" static="yes" mutable="no">
+        <type>const uint_fast8_t</type>
+        <definition>const uint_fast8_t AVX3::Interpolator::_OnTimePhase</definition>
+        <argsstring></argsstring>
+        <name>_OnTimePhase</name>
+        <qualifiedname>AVX3::Interpolator::_OnTimePhase</qualifiedname>
+        <initializer>= <ref refid="classAVX3_1_1Interpolator_1ad127a30cf995a6bfc428718cef612c4c" kindref="member">Factor</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/Interpolator.h" line="60" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/Interpolator.h" bodystart="60" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Interpolator_1a4b7f2fadb0f945e55d070c504fed3c16" prot="private" static="yes" mutable="no">
+        <type>const uint_fast8_t</type>
+        <definition>const uint_fast8_t AVX3::Interpolator::_LatePhase</definition>
+        <argsstring></argsstring>
+        <name>_LatePhase</name>
+        <qualifiedname>AVX3::Interpolator::_LatePhase</qualifiedname>
+        <initializer>= <ref refid="classAVX3_1_1Interpolator_1ad127a30cf995a6bfc428718cef612c4c" kindref="member">Factor</ref> + 1</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/Interpolator.h" line="61" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/Interpolator.h" bodystart="61" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1Interpolator_1aa013d66f7aa204dcd7c804e55468a411" prot="private" static="no" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t AVX3::Interpolator::_next</definition>
+        <argsstring></argsstring>
+        <name>_next</name>
+        <qualifiedname>AVX3::Interpolator::_next</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/Interpolator.h" line="65" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/Interpolator.h" bodystart="65" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Interpolator_1afaca3199f0412cf542a3d4bdd95bb030" prot="private" static="no" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t AVX3::Interpolator::_samples[_Length]</definition>
+        <argsstring>[_Length]</argsstring>
+        <name>_samples</name>
+        <qualifiedname>AVX3::Interpolator::_samples</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/Interpolator.h" line="66" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/Interpolator.h" bodystart="66" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Interpolator_1a3c1526a77976c78c153c44915b05afac" prot="private" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t AVX3::Interpolator::_phase</definition>
+        <argsstring></argsstring>
+        <name>_phase</name>
+        <qualifiedname>AVX3::Interpolator::_phase</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/Interpolator.h" line="67" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/Interpolator.h" bodystart="67" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Interpolator_1a30c7aafab067bbb32c9cbed15114d573" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::Interpolator::_hasNext</definition>
+        <argsstring></argsstring>
+        <name>_hasNext</name>
+        <qualifiedname>AVX3::Interpolator::_hasNext</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/Interpolator.h" line="68" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/Interpolator.h" bodystart="68" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Interpolator_1aca04ee2799493dccaf212e8e7b929e23" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::Interpolator::_valid</definition>
+        <argsstring></argsstring>
+        <name>_valid</name>
+        <qualifiedname>AVX3::Interpolator::_valid</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/Interpolator.h" line="69" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/Interpolator.h" bodystart="69" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classAVX3_1_1Interpolator_1a82fe6e39cece94f8827686d3714b404d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::Interpolator::Interpolator</definition>
+        <argsstring>()</argsstring>
+        <name>Interpolator</name>
+        <qualifiedname>AVX3::Interpolator::Interpolator</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/Interpolator.h" line="31" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Interpolator_1a664920382385a590df96ed7c0c3db6c8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint16_t</type>
+        <definition>uint16_t AVX3::Interpolator::Step</definition>
+        <argsstring>()</argsstring>
+        <name>Step</name>
+        <qualifiedname>AVX3::Interpolator::Step</qualifiedname>
+        <briefdescription>
+<para>Steps the interpolator on and retrieves the next value. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Keeps returning the last value if no new valid data has been seen. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/Interpolator.h" line="36" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Interpolator_1ad1ecaea365e41e36d0bf19c2dada5f50" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::Interpolator::Feed</definition>
+        <argsstring>(uint16_t value, bool valid=true)</argsstring>
+        <name>Feed</name>
+        <qualifiedname>AVX3::Interpolator::Feed</qualifiedname>
+        <param>
+          <type>uint16_t</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>valid</declname>
+          <defval>true</defval>
+        </param>
+        <briefdescription>
+<para>Feeds in the next value to be upscaled. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/Interpolator.h" line="39" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Interpolator_1afc7ab4d496184bb496af01238de7556f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::Interpolator::MarkInvalid</definition>
+        <argsstring>()</argsstring>
+        <name>MarkInvalid</name>
+        <qualifiedname>AVX3::Interpolator::MarkInvalid</qualifiedname>
+        <briefdescription>
+<para>Marks the input as invalid. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/Interpolator.h" line="42" column="14"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classAVX3_1_1Interpolator_1ac2269e26dfe79e48899c8e2a257af8d0" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::Interpolator::Increase</definition>
+        <argsstring>(uint16_t &amp;v)</argsstring>
+        <name>Increase</name>
+        <qualifiedname>AVX3::Interpolator::Increase</qualifiedname>
+        <param>
+          <type>uint16_t &amp;</type>
+          <declname>v</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/Interpolator.h" line="63" column="21"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>An upscaling interpolator that fills in the intermediate values between two samples. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Designed using interpolator.py. Always delays the input by one sample. Handles minor amounts of jitter by aligning the input with the stepped output.</para>
+<para>Note that the upsampling factor, i.e. the number of samples out for one sample in, is fixed by the design. For this particular interpolator the factor is 10 so that a 100 ms input rate leads to a 10 ms output rate. </para>
+    </detaileddescription>
+    <location file="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/Interpolator.h" line="28" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Content/JetControlCommon/Interface/Interpolator.h" bodystart="29" bodyend="70"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1Interpolator_1a3d7425ccb4e2bc20229bc3d10dc06c21" prot="private" virt="non-virtual"><scope>AVX3::Interpolator</scope><name>_EarlyPhase</name></member>
+      <member refid="classAVX3_1_1Interpolator_1a946e720d6f62fd1af9a524a95645a840" prot="private" virt="non-virtual"><scope>AVX3::Interpolator</scope><name>_Gain</name></member>
+      <member refid="classAVX3_1_1Interpolator_1a6c039b5a55afe6a7d560e3343691311f" prot="private" virt="non-virtual"><scope>AVX3::Interpolator</scope><name>_Gains</name></member>
+      <member refid="classAVX3_1_1Interpolator_1a30c7aafab067bbb32c9cbed15114d573" prot="private" virt="non-virtual"><scope>AVX3::Interpolator</scope><name>_hasNext</name></member>
+      <member refid="classAVX3_1_1Interpolator_1a4b7f2fadb0f945e55d070c504fed3c16" prot="private" virt="non-virtual"><scope>AVX3::Interpolator</scope><name>_LatePhase</name></member>
+      <member refid="classAVX3_1_1Interpolator_1ac1c49201d96111ba045befd26a9bf561" prot="private" virt="non-virtual"><scope>AVX3::Interpolator</scope><name>_Length</name></member>
+      <member refid="classAVX3_1_1Interpolator_1aa013d66f7aa204dcd7c804e55468a411" prot="private" virt="non-virtual"><scope>AVX3::Interpolator</scope><name>_next</name></member>
+      <member refid="classAVX3_1_1Interpolator_1a532654eade58e2cb2c3ecc8523f947ea" prot="private" virt="non-virtual"><scope>AVX3::Interpolator</scope><name>_OnTimePhase</name></member>
+      <member refid="classAVX3_1_1Interpolator_1a3c1526a77976c78c153c44915b05afac" prot="private" virt="non-virtual"><scope>AVX3::Interpolator</scope><name>_phase</name></member>
+      <member refid="classAVX3_1_1Interpolator_1afaca3199f0412cf542a3d4bdd95bb030" prot="private" virt="non-virtual"><scope>AVX3::Interpolator</scope><name>_samples</name></member>
+      <member refid="classAVX3_1_1Interpolator_1aca04ee2799493dccaf212e8e7b929e23" prot="private" virt="non-virtual"><scope>AVX3::Interpolator</scope><name>_valid</name></member>
+      <member refid="classAVX3_1_1Interpolator_1a4d2a80777ba707b8aa77a327baa06897" prot="public" virt="non-virtual"><scope>AVX3::Interpolator</scope><name>Early</name></member>
+      <member refid="classAVX3_1_1Interpolator_1ad127a30cf995a6bfc428718cef612c4c" prot="public" virt="non-virtual"><scope>AVX3::Interpolator</scope><name>Factor</name></member>
+      <member refid="classAVX3_1_1Interpolator_1ad1ecaea365e41e36d0bf19c2dada5f50" prot="public" virt="non-virtual"><scope>AVX3::Interpolator</scope><name>Feed</name></member>
+      <member refid="classAVX3_1_1Interpolator_1ac2269e26dfe79e48899c8e2a257af8d0" prot="private" virt="non-virtual"><scope>AVX3::Interpolator</scope><name>Increase</name></member>
+      <member refid="classAVX3_1_1Interpolator_1a82fe6e39cece94f8827686d3714b404d" prot="public" virt="non-virtual"><scope>AVX3::Interpolator</scope><name>Interpolator</name></member>
+      <member refid="classAVX3_1_1Interpolator_1a23ac119742ee336604d3218489331755" prot="public" virt="non-virtual"><scope>AVX3::Interpolator</scope><name>Late</name></member>
+      <member refid="classAVX3_1_1Interpolator_1afc7ab4d496184bb496af01238de7556f" prot="public" virt="non-virtual"><scope>AVX3::Interpolator</scope><name>MarkInvalid</name></member>
+      <member refid="classAVX3_1_1Interpolator_1adae7819da2883af4f24e888c2a052032" prot="public" virt="non-virtual"><scope>AVX3::Interpolator</scope><name>OnTime</name></member>
+      <member refid="classAVX3_1_1Interpolator_1a664920382385a590df96ed7c0c3db6c8" prot="public" virt="non-virtual"><scope>AVX3::Interpolator</scope><name>Step</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,115 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1LockableButtonStateReceiver" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::LockableButtonStateReceiver</compoundname>
+    <includes refid="ButtonReceiver_8h" local="no">ButtonReceiver.h</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1LockableButtonStateReceiver_1a10909cfd5faa14993cce3fbefb927fb1" prot="private" static="no" mutable="no">
+        <type><ref refid="namespaceAVX3_1ab93a86d112858cf0e26a5a59c9d99713" kindref="member">ButtonStateReceiver</ref></type>
+        <definition>ButtonStateReceiver AVX3::LockableButtonStateReceiver::_receiver</definition>
+        <argsstring></argsstring>
+        <name>_receiver</name>
+        <qualifiedname>AVX3::LockableButtonStateReceiver::_receiver</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ButtonReceiver.h" line="122" column="29" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ButtonReceiver.h" bodystart="122" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1LockableButtonStateReceiver_1a9c1ca4add71de265cf0b11afe9e7bedf" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::LockableButtonStateReceiver::_locked</definition>
+        <argsstring></argsstring>
+        <name>_locked</name>
+        <qualifiedname>AVX3::LockableButtonStateReceiver::_locked</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ButtonReceiver.h" line="123" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ButtonReceiver.h" bodystart="123" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classAVX3_1_1LockableButtonStateReceiver_1ae023c2a65945ca65475ee8e6f95a4c5a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::LockableButtonStateReceiver::LockableButtonStateReceiver</definition>
+        <argsstring>()</argsstring>
+        <name>LockableButtonStateReceiver</name>
+        <qualifiedname>AVX3::LockableButtonStateReceiver::LockableButtonStateReceiver</qualifiedname>
+        <briefdescription>
+<para>Create a ButtonReceiver, one is required for every button you want to handle. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ButtonReceiver.h" line="100" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1LockableButtonStateReceiver_1a204d5363523d5beb67a272896f4db1b9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::ButtonEvent</type>
+        <definition>HamJet::Types::HJTypes::ButtonEvent AVX3::LockableButtonStateReceiver::Update</definition>
+        <argsstring>(HamJet::Types::HJTypes::ButtonState state)</argsstring>
+        <name>Update</name>
+        <qualifiedname>AVX3::LockableButtonStateReceiver::Update</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::ButtonState</type>
+          <declname>state</declname>
+        </param>
+        <briefdescription>
+<para>Update with the current state of the button (usually acquired over CAN) </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>state</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The current state of the button</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The event that updating with the current state caused </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ButtonReceiver.h" line="108" column="45"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1LockableButtonStateReceiver_1a2a51c1a4c0dba5fa5b4f9d09809b4980" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::LockableButtonStateReceiver::Lock</definition>
+        <argsstring>()</argsstring>
+        <name>Lock</name>
+        <qualifiedname>AVX3::LockableButtonStateReceiver::Lock</qualifiedname>
+        <briefdescription>
+<para>Lock this ButtonReceiver so that it will not generate press (ShortPress, LongPress) events until it is unlocked by updating with an IsUp button state. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>It will only lock if the last state wasn&apos;t IsUp. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ButtonReceiver.h" line="113" column="14"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A Lockable <ref refid="classAVX3_1_1Button" kindref="compound">Button</ref> State Receiver behaves like a normal <ref refid="classAVX3_1_1Button" kindref="compound">Button</ref> State Receiver, with an extra feature that it can be Locked. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>This should be used to handle buttons that may change functionality: We don&apos;t want to action events that started with one functionality and ended with another! If a <ref refid="classAVX3_1_1Button" kindref="compound">Button</ref> does not change functionality, it does not need to be Lockable and can use another <ref refid="classAVX3_1_1Button" kindref="compound">Button</ref> Receiver. Note that this is not generic: We don&apos;t currently have any Discrete Buttons that can change functionality. </para>
+    </detaileddescription>
+    <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ButtonReceiver.h" line="95" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ButtonReceiver.h" bodystart="96" bodyend="124"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1LockableButtonStateReceiver_1a9c1ca4add71de265cf0b11afe9e7bedf" prot="private" virt="non-virtual"><scope>AVX3::LockableButtonStateReceiver</scope><name>_locked</name></member>
+      <member refid="classAVX3_1_1LockableButtonStateReceiver_1a10909cfd5faa14993cce3fbefb927fb1" prot="private" virt="non-virtual"><scope>AVX3::LockableButtonStateReceiver</scope><name>_receiver</name></member>
+      <member refid="classAVX3_1_1LockableButtonStateReceiver_1a2a51c1a4c0dba5fa5b4f9d09809b4980" prot="public" virt="non-virtual"><scope>AVX3::LockableButtonStateReceiver</scope><name>Lock</name></member>
+      <member refid="classAVX3_1_1LockableButtonStateReceiver_1ae023c2a65945ca65475ee8e6f95a4c5a" prot="public" virt="non-virtual"><scope>AVX3::LockableButtonStateReceiver</scope><name>LockableButtonStateReceiver</name></member>
+      <member refid="classAVX3_1_1LockableButtonStateReceiver_1a204d5363523d5beb67a272896f4db1b9" prot="public" virt="non-virtual"><scope>AVX3::LockableButtonStateReceiver</scope><name>Update</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,605 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1Programmer" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::Programmer</compoundname>
+    <includes refid="Programmer_8h" local="no">Programmer.h</includes>
+    <innerclass refid="structAVX3_1_1Programmer_1_1NodeIdentity" prot="private">AVX3::Programmer::NodeIdentity</innerclass>
+    <innerclass refid="structAVX3_1_1Programmer_1_1UPProgrammingInfo" prot="private">AVX3::Programmer::UPProgrammingInfo</innerclass>
+    <sectiondef kind="private-type">
+      <memberdef kind="enum" id="classAVX3_1_1Programmer_1ae6857de66821cf2aa4176abc56c79438" prot="private" static="no" strong="yes">
+        <type></type>
+        <name>State</name>
+        <qualifiedname>AVX3::Programmer::State</qualifiedname>
+        <enumvalue id="classAVX3_1_1Programmer_1ae6857de66821cf2aa4176abc56c79438a3cab03c00dbd11bc3569afa0748013f0" prot="private">
+          <name>Inactive</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1Programmer_1ae6857de66821cf2aa4176abc56c79438a09122a36538f8c07b5d7689b57aa9b06" prot="private">
+          <name>AttemptSelect</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1Programmer_1ae6857de66821cf2aa4176abc56c79438a53ca6db625c84ff8e852939f3df08459" prot="private">
+          <name>AttemptDeselect</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1Programmer_1ae6857de66821cf2aa4176abc56c79438acd7caad5b4b890d26f1c0686bd95f3aa" prot="private">
+          <name>CheckingCRC</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1Programmer_1ae6857de66821cf2aa4176abc56c79438ae6f43c40ab1c07cd29e4e83e4ef6bf85" prot="private">
+          <name>Programming</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1Programmer_1ae6857de66821cf2aa4176abc56c79438a5a750f86ef41f22f852c43351e3ff383" prot="private">
+          <name>Verify</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1Programmer_1ae6857de66821cf2aa4176abc56c79438ad654878909f880dbfea86e1ab67b8e13" prot="private">
+          <name>Deselected</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1Programmer_1ae6857de66821cf2aa4176abc56c79438a727b63583e01fa2b3952dab580c84dc2" prot="private">
+          <name>Abort</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1Programmer_1ae6857de66821cf2aa4176abc56c79438a902b0d55fddef6f8d651fe1035b7d4bd" prot="private">
+          <name>Error</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Programmer.h" line="74" column="9" bodyfile="Source/Programmer.h" bodystart="75" bodyend="85"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classAVX3_1_1Programmer_1a4e9b9667e3494f6e56c4c1c5e370a85c" prot="private" static="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Collections_1_1FixedSizeList" kindref="compound">HamJet::RTE::Collections::FixedSizeList</ref>&lt; uint32_t, _MaximumNumberOfSectionsToProgram &gt;</type>
+        <definition>using AVX3::Programmer::SectorsToBeProgrammed =  HamJet::RTE::Collections::FixedSizeList&lt;uint32_t, _MaximumNumberOfSectionsToProgram&gt;</definition>
+        <argsstring></argsstring>
+        <name>SectorsToBeProgrammed</name>
+        <qualifiedname>AVX3::Programmer::SectorsToBeProgrammed</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Programmer.h" line="102" column="9" bodyfile="Source/Programmer.h" bodystart="102" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1Programmer_1a97310391397690d15b1ba2e0b86ff857" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+        <definition>HamJet::Comms::Network::NetworkPortReference AVX3::Programmer::_programmingNetwork</definition>
+        <argsstring></argsstring>
+        <name>_programmingNetwork</name>
+        <qualifiedname>AVX3::Programmer::_programmingNetwork</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Programmer.h" line="49" column="61" bodyfile="Source/Programmer.h" bodystart="49" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Programmer_1a403bec2c4168b14291e3e13564fd4a66" prot="private" static="yes" mutable="no">
+        <type>HamJet::Types::HJTypes::PercentageShort</type>
+        <definition>HamJet::Types::HJTypes::PercentageShort AVX3::Programmer::_progress</definition>
+        <argsstring></argsstring>
+        <name>_progress</name>
+        <qualifiedname>AVX3::Programmer::_progress</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Programmer.h" line="50" column="56" bodyfile="Source/Programmer.h" bodystart="50" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Programmer_1a4b7911fa69f42c365bf2216c4fb48339" prot="private" static="yes" mutable="no">
+        <type>uint_fast8_t</type>
+        <definition>uint_fast8_t AVX3::Programmer::_totalSectionToProgram</definition>
+        <argsstring></argsstring>
+        <name>_totalSectionToProgram</name>
+        <qualifiedname>AVX3::Programmer::_totalSectionToProgram</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Programmer.h" line="51" column="29" bodyfile="Source/Programmer.h" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Programmer_1a6fea1248d03b407e315bf396f964761e" prot="private" static="yes" mutable="no">
+        <type>uint_fast8_t</type>
+        <definition>uint_fast8_t AVX3::Programmer::_numberOfRetries</definition>
+        <argsstring></argsstring>
+        <name>_numberOfRetries</name>
+        <qualifiedname>AVX3::Programmer::_numberOfRetries</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Programmer.h" line="52" column="29" bodyfile="Source/Programmer.h" bodystart="52" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Programmer_1a49a041afcf835ea1ffb1bc4bfbdd5248" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Timing_1_1ExpiryTimer" kindref="compound">HamJet::RTE::Timing::ExpiryTimer</ref></type>
+        <definition>HamJet::RTE::Timing::ExpiryTimer AVX3::Programmer::_timer</definition>
+        <argsstring></argsstring>
+        <name>_timer</name>
+        <qualifiedname>AVX3::Programmer::_timer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Programmer.h" line="53" column="49" bodyfile="Source/Programmer.h" bodystart="53" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Programmer_1a6a0450d37d35fc94e825a49583001fcd" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint_fast8_t</type>
+        <definition>uint_fast8_t AVX3::Programmer::_MaximumNumberOfSectionsToProgram</definition>
+        <argsstring></argsstring>
+        <name>_MaximumNumberOfSectionsToProgram</name>
+        <qualifiedname>AVX3::Programmer::_MaximumNumberOfSectionsToProgram</qualifiedname>
+        <initializer>= 130</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Programmer.h" line="57" column="39" bodyfile="Source/Programmer.h" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Programmer_1aec7905d8af4917644c20eb5b6294fd20" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint_fast16_t</type>
+        <definition>uint_fast16_t AVX3::Programmer::_TimeOutPerSectionProgrammingInMs</definition>
+        <argsstring></argsstring>
+        <name>_TimeOutPerSectionProgrammingInMs</name>
+        <qualifiedname>AVX3::Programmer::_TimeOutPerSectionProgrammingInMs</qualifiedname>
+        <initializer>= ( ( 1366 * 1 * <ref refid="classAVX3_1_1AppletRunner_1a60ff7e29fe858bc6830d5b270a6b8a5b" kindref="member">AppletRunner::SlowFactor</ref> ) + 3000 + 52 ) + 5000</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Programmer.h" line="65" column="40" bodyfile="Source/Programmer.h" bodystart="65" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Programmer_1a7574207fc7d949b100a7ccf5b2af7051" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint_fast16_t</type>
+        <definition>uint_fast16_t AVX3::Programmer::_TimeOutPerActionInMs</definition>
+        <argsstring></argsstring>
+        <name>_TimeOutPerActionInMs</name>
+        <qualifiedname>AVX3::Programmer::_TimeOutPerActionInMs</qualifiedname>
+        <initializer>= 500</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Programmer.h" line="66" column="40" bodyfile="Source/Programmer.h" bodystart="66" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Programmer_1add708983e3ae41e73d0e0e00ce6acca0" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint_fast16_t</type>
+        <definition>uint_fast16_t AVX3::Programmer::_TimeOutCheckingCRCInMs</definition>
+        <argsstring></argsstring>
+        <name>_TimeOutCheckingCRCInMs</name>
+        <qualifiedname>AVX3::Programmer::_TimeOutCheckingCRCInMs</qualifiedname>
+        <initializer>= 3000</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Programmer.h" line="67" column="40" bodyfile="Source/Programmer.h" bodystart="67" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Programmer_1ab83b340498b226c3916d2b4f4a547386" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint_fast8_t</type>
+        <definition>uint_fast8_t AVX3::Programmer::_MaximumNumberOfRetries</definition>
+        <argsstring></argsstring>
+        <name>_MaximumNumberOfRetries</name>
+        <qualifiedname>AVX3::Programmer::_MaximumNumberOfRetries</qualifiedname>
+        <initializer>= 3</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Programmer.h" line="71" column="39" bodyfile="Source/Programmer.h" bodystart="71" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Programmer_1a2713a96a78c2064ca76204165b5cdcbb" prot="private" static="yes" mutable="no">
+        <type>State</type>
+        <definition>State AVX3::Programmer::_state</definition>
+        <argsstring></argsstring>
+        <name>_state</name>
+        <qualifiedname>AVX3::Programmer::_state</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Programmer.h" line="86" column="22" bodyfile="Source/Programmer.h" bodystart="86" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Programmer_1abc0790a47f889614dd5ebb7da8ef0649" prot="private" static="yes" mutable="no">
+        <type>NodeIdentity</type>
+        <definition>NodeIdentity AVX3::Programmer::_programmingNodeIdendity</definition>
+        <argsstring></argsstring>
+        <name>_programmingNodeIdendity</name>
+        <qualifiedname>AVX3::Programmer::_programmingNodeIdendity</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Programmer.h" line="100" column="29" bodyfile="Source/Programmer.h" bodystart="100" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Programmer_1a7d929dbd67ca5d4cdb8b3a7e696929eb" prot="private" static="yes" mutable="no">
+        <type>UPProgrammingInfo</type>
+        <definition>UPProgrammingInfo AVX3::Programmer::_uPProgrammingInfo</definition>
+        <argsstring></argsstring>
+        <name>_uPProgrammingInfo</name>
+        <qualifiedname>AVX3::Programmer::_uPProgrammingInfo</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Programmer.h" line="114" column="34" bodyfile="Source/Programmer.h" bodystart="114" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Programmer_1a613577eec0427d8dbc978b797cad27ff" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Collections_1_1FixedSizeList" kindref="compound">SectorsToBeProgrammed</ref></type>
+        <definition>SectorsToBeProgrammed AVX3::Programmer::_sectorsToBeProgrammed</definition>
+        <argsstring></argsstring>
+        <name>_sectorsToBeProgrammed</name>
+        <qualifiedname>AVX3::Programmer::_sectorsToBeProgrammed</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Programmer.h" line="115" column="38" bodyfile="Source/Programmer.h" bodystart="115" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classAVX3_1_1Programmer_1a6397539369bd990ec54491659ab82961" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::Programmer::Start</definition>
+        <argsstring>(HamJet::Types::HJTypes::GUID32 nodeGUID, HamJet::Comms::Network::NetworkPortReference networkReference)</argsstring>
+        <name>Start</name>
+        <qualifiedname>AVX3::Programmer::Start</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::GUID32</type>
+          <declname>nodeGUID</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+          <declname>networkReference</declname>
+        </param>
+        <briefdescription>
+<para>Start the programming process on the given node. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Programmer.h" line="25" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Programmer_1a2ff24d172390abb61b7240e87895001e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::Programmer::Stop</definition>
+        <argsstring>()</argsstring>
+        <name>Stop</name>
+        <qualifiedname>AVX3::Programmer::Stop</qualifiedname>
+        <briefdescription>
+<para>Stop the programming process. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Programmer.h" line="29" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Programmer_1aba9fdfe296828c2c8a1f496cac72b508" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::PercentageShort</type>
+        <definition>static HamJet::Types::HJTypes::PercentageShort AVX3::Programmer::Progress</definition>
+        <argsstring>()</argsstring>
+        <name>Progress</name>
+        <qualifiedname>AVX3::Programmer::Progress</qualifiedname>
+        <briefdescription>
+<para>Resport the progress percentage. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Programmer.h" line="33" column="56"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Programmer_1a94465f8c410386fc1284cf8a3ebc353b" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::Programmer::HandleBootMessage</definition>
+        <argsstring>(const HamJet::Protocols::HJProtocol::BootMessage &amp;message, HamJet::Comms::Network::NetworkPortReference sourceNetwork, HamJet::Protocols::ISO11783Protocol::Address sourceAddress)</argsstring>
+        <name>HandleBootMessage</name>
+        <qualifiedname>AVX3::Programmer::HandleBootMessage</qualifiedname>
+        <param>
+          <type>const HamJet::Protocols::HJProtocol::BootMessage &amp;</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+          <declname>sourceNetwork</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::ISO11783Protocol::Address</type>
+          <declname>sourceAddress</declname>
+        </param>
+        <briefdescription>
+<para>Handle Boot Responses to our Boot Commands. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandPG, HamJet::Protocols::HJProtocol::PGNumber::PGNBootMessage)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Programmer.h" line="39" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Programmer_1a8a27d3334a32311d36d4dc11228cd2b0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::Programmer::Tick</definition>
+        <argsstring>()</argsstring>
+        <name>Tick</name>
+        <qualifiedname>AVX3::Programmer::Tick</qualifiedname>
+        <briefdescription>
+<para>Tick to check programming May result in retries or state change. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Programmer.h" line="45" column="21"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classAVX3_1_1Programmer_1a10bca9b0190005fc9f7b347c57bfbb22" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::Programmer::SetState</definition>
+        <argsstring>(State state)</argsstring>
+        <name>SetState</name>
+        <qualifiedname>AVX3::Programmer::SetState</qualifiedname>
+        <param>
+          <type>State</type>
+          <declname>state</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Programmer.h" line="87" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Programmer_1a853882e21c2d2339ac375be80bf804a1" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::Programmer::SelectNode</definition>
+        <argsstring>()</argsstring>
+        <name>SelectNode</name>
+        <qualifiedname>AVX3::Programmer::SelectNode</qualifiedname>
+        <briefdescription>
+<para>Send boot message to select the programming node. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Programmer.h" line="119" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Programmer_1a0d9c937147f43ee6f6c8ced561e95bc6" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::Programmer::ProgramNode</definition>
+        <argsstring>()</argsstring>
+        <name>ProgramNode</name>
+        <qualifiedname>AVX3::Programmer::ProgramNode</qualifiedname>
+        <briefdescription>
+<para>Setup the <ref refid="structAVX3_1_1Applet" kindref="compound">Applet</ref> to program the programming node. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Programmer.h" line="123" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Programmer_1a1f9084382c015beac400d02f92523d3d" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::Programmer::DeselectNode</definition>
+        <argsstring>()</argsstring>
+        <name>DeselectNode</name>
+        <qualifiedname>AVX3::Programmer::DeselectNode</qualifiedname>
+        <briefdescription>
+<para>Send boot message to deselect the programming node. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>PENDING: implement retry mechanism if necessary. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Programmer.h" line="128" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Programmer_1acf792a56c3743266d9371bf69818e257" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::Programmer::CheckCRC</definition>
+        <argsstring>()</argsstring>
+        <name>CheckCRC</name>
+        <qualifiedname>AVX3::Programmer::CheckCRC</qualifiedname>
+        <briefdescription>
+<para>Send boot message to check the CRC of the selected node. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Programmer.h" line="132" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Programmer_1a64b8e0cb6e3a114a34be560bdfc8aa3d" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::Programmer::SetupuPPrgrammingInfo</definition>
+        <argsstring>()</argsstring>
+        <name>SetupuPPrgrammingInfo</name>
+        <qualifiedname>AVX3::Programmer::SetupuPPrgrammingInfo</qualifiedname>
+        <briefdescription>
+<para>Setup uP programming infomation Return true if uP is supported, otherwise false. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Programmer.h" line="137" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Programmer_1a290f6ec0416673f934206ed394290ec6" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::Programmer::HandleBootCRCMessages</definition>
+        <argsstring>(const HamJet::Protocols::HJProtocol::BootMessage &amp;message)</argsstring>
+        <name>HandleBootCRCMessages</name>
+        <qualifiedname>AVX3::Programmer::HandleBootCRCMessages</qualifiedname>
+        <param>
+          <type>const HamJet::Protocols::HJProtocol::BootMessage &amp;</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+<para>Handle and send boot messages needed to check the CRC of the node. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Programmer.h" line="141" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Programmer_1afec814f1541adb2dd070f3cf46484769" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::Programmer::HandleBootProgrammingMessages</definition>
+        <argsstring>(const HamJet::Protocols::HJProtocol::BootMessage &amp;message)</argsstring>
+        <name>HandleBootProgrammingMessages</name>
+        <qualifiedname>AVX3::Programmer::HandleBootProgrammingMessages</qualifiedname>
+        <param>
+          <type>const HamJet::Protocols::HJProtocol::BootMessage &amp;</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+<para>Handle and send boot messages needed to program node with the new image. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Programmer.h" line="145" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Programmer_1ab45f7b313fc06c474bd8205ea6ecb70d" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>static uint32_t AVX3::Programmer::DetermineWriteSize</definition>
+        <argsstring>()</argsstring>
+        <name>DetermineWriteSize</name>
+        <qualifiedname>AVX3::Programmer::DetermineWriteSize</qualifiedname>
+        <briefdescription>
+<para>Determing the <ref refid="structAVX3_1_1Applet" kindref="compound">Applet</ref> write size Returns either the uP write size or the length of the remain data to check. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Programmer.h" line="150" column="25"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Programmer_1a026f3c7b49c29b8091fa3a141a03d915" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::Programmer::ProgrammingLocalSDUConsoleNode</definition>
+        <argsstring>()</argsstring>
+        <name>ProgrammingLocalSDUConsoleNode</name>
+        <qualifiedname>AVX3::Programmer::ProgrammingLocalSDUConsoleNode</qualifiedname>
+        <briefdescription>
+<para>Return true if the programming node is our local SDU console node. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Programmer.h" line="155" column="21"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Source/Programmer.h" line="19" column="5" bodyfile="Source/Programmer.h" bodystart="20" bodyend="156"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1Programmer_1ab83b340498b226c3916d2b4f4a547386" prot="private" virt="non-virtual"><scope>AVX3::Programmer</scope><name>_MaximumNumberOfRetries</name></member>
+      <member refid="classAVX3_1_1Programmer_1a6a0450d37d35fc94e825a49583001fcd" prot="private" virt="non-virtual"><scope>AVX3::Programmer</scope><name>_MaximumNumberOfSectionsToProgram</name></member>
+      <member refid="classAVX3_1_1Programmer_1a6fea1248d03b407e315bf396f964761e" prot="private" virt="non-virtual"><scope>AVX3::Programmer</scope><name>_numberOfRetries</name></member>
+      <member refid="classAVX3_1_1Programmer_1a97310391397690d15b1ba2e0b86ff857" prot="private" virt="non-virtual"><scope>AVX3::Programmer</scope><name>_programmingNetwork</name></member>
+      <member refid="classAVX3_1_1Programmer_1abc0790a47f889614dd5ebb7da8ef0649" prot="private" virt="non-virtual"><scope>AVX3::Programmer</scope><name>_programmingNodeIdendity</name></member>
+      <member refid="classAVX3_1_1Programmer_1a403bec2c4168b14291e3e13564fd4a66" prot="private" virt="non-virtual"><scope>AVX3::Programmer</scope><name>_progress</name></member>
+      <member refid="classAVX3_1_1Programmer_1a613577eec0427d8dbc978b797cad27ff" prot="private" virt="non-virtual"><scope>AVX3::Programmer</scope><name>_sectorsToBeProgrammed</name></member>
+      <member refid="classAVX3_1_1Programmer_1a2713a96a78c2064ca76204165b5cdcbb" prot="private" virt="non-virtual"><scope>AVX3::Programmer</scope><name>_state</name></member>
+      <member refid="classAVX3_1_1Programmer_1add708983e3ae41e73d0e0e00ce6acca0" prot="private" virt="non-virtual"><scope>AVX3::Programmer</scope><name>_TimeOutCheckingCRCInMs</name></member>
+      <member refid="classAVX3_1_1Programmer_1a7574207fc7d949b100a7ccf5b2af7051" prot="private" virt="non-virtual"><scope>AVX3::Programmer</scope><name>_TimeOutPerActionInMs</name></member>
+      <member refid="classAVX3_1_1Programmer_1aec7905d8af4917644c20eb5b6294fd20" prot="private" virt="non-virtual"><scope>AVX3::Programmer</scope><name>_TimeOutPerSectionProgrammingInMs</name></member>
+      <member refid="classAVX3_1_1Programmer_1a49a041afcf835ea1ffb1bc4bfbdd5248" prot="private" virt="non-virtual"><scope>AVX3::Programmer</scope><name>_timer</name></member>
+      <member refid="classAVX3_1_1Programmer_1a4b7911fa69f42c365bf2216c4fb48339" prot="private" virt="non-virtual"><scope>AVX3::Programmer</scope><name>_totalSectionToProgram</name></member>
+      <member refid="classAVX3_1_1Programmer_1a7d929dbd67ca5d4cdb8b3a7e696929eb" prot="private" virt="non-virtual"><scope>AVX3::Programmer</scope><name>_uPProgrammingInfo</name></member>
+      <member refid="classAVX3_1_1Programmer_1acf792a56c3743266d9371bf69818e257" prot="private" virt="non-virtual"><scope>AVX3::Programmer</scope><name>CheckCRC</name></member>
+      <member refid="classAVX3_1_1Programmer_1a1f9084382c015beac400d02f92523d3d" prot="private" virt="non-virtual"><scope>AVX3::Programmer</scope><name>DeselectNode</name></member>
+      <member refid="classAVX3_1_1Programmer_1ab45f7b313fc06c474bd8205ea6ecb70d" prot="private" virt="non-virtual"><scope>AVX3::Programmer</scope><name>DetermineWriteSize</name></member>
+      <member refid="classAVX3_1_1Programmer_1a290f6ec0416673f934206ed394290ec6" prot="private" virt="non-virtual"><scope>AVX3::Programmer</scope><name>HandleBootCRCMessages</name></member>
+      <member refid="classAVX3_1_1Programmer_1a94465f8c410386fc1284cf8a3ebc353b" prot="public" virt="non-virtual"><scope>AVX3::Programmer</scope><name>HandleBootMessage</name></member>
+      <member refid="classAVX3_1_1Programmer_1afec814f1541adb2dd070f3cf46484769" prot="private" virt="non-virtual"><scope>AVX3::Programmer</scope><name>HandleBootProgrammingMessages</name></member>
+      <member refid="classAVX3_1_1Programmer_1a026f3c7b49c29b8091fa3a141a03d915" prot="private" virt="non-virtual"><scope>AVX3::Programmer</scope><name>ProgrammingLocalSDUConsoleNode</name></member>
+      <member refid="classAVX3_1_1Programmer_1a0d9c937147f43ee6f6c8ced561e95bc6" prot="private" virt="non-virtual"><scope>AVX3::Programmer</scope><name>ProgramNode</name></member>
+      <member refid="classAVX3_1_1Programmer_1aba9fdfe296828c2c8a1f496cac72b508" prot="public" virt="non-virtual"><scope>AVX3::Programmer</scope><name>Progress</name></member>
+      <member refid="classAVX3_1_1Programmer_1a4e9b9667e3494f6e56c4c1c5e370a85c" prot="private" virt="non-virtual"><scope>AVX3::Programmer</scope><name>SectorsToBeProgrammed</name></member>
+      <member refid="classAVX3_1_1Programmer_1a853882e21c2d2339ac375be80bf804a1" prot="private" virt="non-virtual"><scope>AVX3::Programmer</scope><name>SelectNode</name></member>
+      <member refid="classAVX3_1_1Programmer_1a10bca9b0190005fc9f7b347c57bfbb22" prot="private" virt="non-virtual"><scope>AVX3::Programmer</scope><name>SetState</name></member>
+      <member refid="classAVX3_1_1Programmer_1a64b8e0cb6e3a114a34be560bdfc8aa3d" prot="private" virt="non-virtual"><scope>AVX3::Programmer</scope><name>SetupuPPrgrammingInfo</name></member>
+      <member refid="classAVX3_1_1Programmer_1a6397539369bd990ec54491659ab82961" prot="public" virt="non-virtual"><scope>AVX3::Programmer</scope><name>Start</name></member>
+      <member refid="classAVX3_1_1Programmer_1ae6857de66821cf2aa4176abc56c79438" prot="private" virt="non-virtual"><scope>AVX3::Programmer</scope><name>State</name></member>
+      <member refid="classAVX3_1_1Programmer_1a2ff24d172390abb61b7240e87895001e" prot="public" virt="non-virtual"><scope>AVX3::Programmer</scope><name>Stop</name></member>
+      <member refid="classAVX3_1_1Programmer_1a8a27d3334a32311d36d4dc11228cd2b0" prot="public" virt="non-virtual"><scope>AVX3::Programmer</scope><name>Tick</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

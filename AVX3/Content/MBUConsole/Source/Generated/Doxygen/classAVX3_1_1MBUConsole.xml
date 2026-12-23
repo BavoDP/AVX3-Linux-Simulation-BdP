@@ -1,0 +1,429 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1MBUConsole" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::MBUConsole</compoundname>
+    <basecompoundref refid="classAVX3_1_1FollowerNode" prot="public" virt="non-virtual">AVX3::FollowerNode&lt; SingleNetworkMaximumNodes, MBUModelManager, MBUConsoleDiagnostics &gt;</basecompoundref>
+    <includes refid="MBUConsole_8h" local="no">MBUConsole.h</includes>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1MBUConsole_1a13cdc3dd813179e5280ba2b1b7f5c39b" prot="private" static="yes" mutable="no">
+        <type><ref refid="classAVX3_1_1ADCInput" kindref="compound">ADCInput</ref></type>
+        <definition>ADCInput AVX3::MBUConsole::_adcInputs[MBUConsoleInputMap::ADCInputCount]</definition>
+        <argsstring>[MBUConsoleInputMap::ADCInputCount]</argsstring>
+        <name>_adcInputs</name>
+        <qualifiedname>AVX3::MBUConsole::_adcInputs</qualifiedname>
+        <briefdescription>
+<para>Hardware Inputs. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/MBUConsole.h" line="91" column="25" bodyfile="Source/MBUConsole.h" bodystart="91" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1MBUConsole_1a05e612b9bd245b4817c46292891e55f1" prot="private" static="yes" mutable="no">
+        <type><ref refid="classAVX3_1_1GPIOInput" kindref="compound">GPIOInput</ref></type>
+        <definition>GPIOInput AVX3::MBUConsole::_gpioInputs[MBUConsoleInputMap::GPIOInputCount]</definition>
+        <argsstring>[MBUConsoleInputMap::GPIOInputCount]</argsstring>
+        <name>_gpioInputs</name>
+        <qualifiedname>AVX3::MBUConsole::_gpioInputs</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/MBUConsole.h" line="92" column="26" bodyfile="Source/MBUConsole.h" bodystart="92" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1MBUConsole_1a607b882f3df0e70390de449bbad85790" prot="private" static="yes" mutable="no">
+        <type><ref refid="classAVX3_1_1InputButton" kindref="compound">InputButton</ref></type>
+        <definition>InputButton AVX3::MBUConsole::_takeControlButton</definition>
+        <argsstring></argsstring>
+        <name>_takeControlButton</name>
+        <qualifiedname>AVX3::MBUConsole::_takeControlButton</qualifiedname>
+        <briefdescription>
+<para><ref refid="classAVX3_1_1Button" kindref="compound">Button</ref> Inputs. Note that the buttons vector holds BOTH the ADC Buttons and the GPIOButtons, one after the other. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/MBUConsole.h" line="95" column="28" bodyfile="Source/MBUConsole.h" bodystart="95" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1MBUConsole_1a9a20c1d79adda33a22e3d58c7916742b" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Collections_1_1ReferenceVector" kindref="compound">HamJet::RTE::Collections::ReferenceVector</ref>&lt; <ref refid="classAVX3_1_1Button" kindref="compound">Button</ref>,(uint32_t) <ref refid="classAVX3_1_1MBUConsoleInputMap_1aa3f7ab3a84c19e9901d6b6890d67dc62aec1cfa8b7325b28afe6e2195199db40f" kindref="member">MBUConsoleInputMap::ADCButtonCount</ref>+(uint32_t) <ref refid="classAVX3_1_1MBUConsoleInputMap_1a194513cfa8658e16af0a2cb0b4f387b1a255b62abc429e4f8083233a478560b2b" kindref="member">MBUConsoleInputMap::GPIOButtonCount</ref> - 1 &gt;</type>
+        <definition>HamJet::RTE::Collections::ReferenceVector&lt;Button, (uint32_t)MBUConsoleInputMap::ADCButtonCount + (uint32_t)MBUConsoleInputMap::GPIOButtonCount - 1&gt; AVX3::MBUConsole::_otherButtons</definition>
+        <argsstring></argsstring>
+        <name>_otherButtons</name>
+        <qualifiedname>AVX3::MBUConsole::_otherButtons</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/MBUConsole.h" line="97" column="2" bodyfile="Source/MBUConsole.h" bodystart="97" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1MBUConsole_1a0975ec2eb82f51e1b7f0f28ac0e7cf02" prot="private" static="no" mutable="no">
+        <type>MBUConsoleNodeRecord</type>
+        <definition>MBUConsoleNodeRecord AVX3::MBUConsole::_nodeRecord</definition>
+        <argsstring></argsstring>
+        <name>_nodeRecord</name>
+        <qualifiedname>AVX3::MBUConsole::_nodeRecord</qualifiedname>
+        <briefdescription>
+<para><ref refid="classAVX3_1_1Node" kindref="compound">Node</ref> Record. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/MBUConsole.h" line="100" column="30" bodyfile="Source/MBUConsole.h" bodystart="100" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1MBUConsole_1ae79a7232f6789928d46cdf4738e8a28b" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1ExtendedControlSetContext" kindref="compound">HamJet::Models::SystemModels::AVX3::ExtendedControlSetContext</ref></type>
+        <definition>HamJet::Models::SystemModels::AVX3::ExtendedControlSetContext AVX3::MBUConsole::_localContext</definition>
+        <argsstring></argsstring>
+        <name>_localContext</name>
+        <qualifiedname>AVX3::MBUConsole::_localContext</qualifiedname>
+        <briefdescription>
+<para>Local <ref refid="classAVX3_1_1Context" kindref="compound">Context</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/MBUConsole.h" line="103" column="71" bodyfile="Source/MBUConsole.h" bodystart="103" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classAVX3_1_1MBUConsole_1a100161549c0c0c00bfbe82b51b2696e3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::MBUConsole::MBUConsole</definition>
+        <argsstring>()</argsstring>
+        <name>MBUConsole</name>
+        <qualifiedname>AVX3::MBUConsole::MBUConsole</qualifiedname>
+        <briefdescription>
+<para>Initialise node specific behaviour and HMI. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/MBUConsole.h" line="29" column="9"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classAVX3_1_1MBUConsole_1a30f111f9f6a8d31e3f423ecfbe60105e" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::MBUConsole::ButtonIsOk</definition>
+        <argsstring>(Button::Function function)</argsstring>
+        <name>ButtonIsOk</name>
+        <qualifiedname>AVX3::MBUConsole::ButtonIsOk</qualifiedname>
+        <param>
+          <type><ref refid="classAVX3_1_1Button_1a4b2e296e136b87c0acc3d9ae6812582f" kindref="member">Button::Function</ref></type>
+          <declname>function</declname>
+        </param>
+        <briefdescription>
+<para>Function to determine if a particular ADC button is OK (not Stuck and not Unknown) </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>function</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The function to check</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if is IsUp, IsNotFitted, IsPressed or IsHeld. False otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/MBUConsole.h" line="37" column="21" bodyfile="Source/MBUConsole.h" bodystart="37" bodyend="48"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1MBUConsole_1a9a3fe47546dd6b3db855f9e81b8389d2" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>MBUConsoleNodeRecord::BindingSection &amp;</type>
+        <definition>static MBUConsoleNodeRecord::BindingSection &amp; AVX3::MBUConsole::Binding</definition>
+        <argsstring>()</argsstring>
+        <name>Binding</name>
+        <qualifiedname>AVX3::MBUConsole::Binding</qualifiedname>
+        <briefdescription>
+<para>Get a reference to the Binding Section of this node&apos;s NodeRecord. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>CAUTION: Will TRACE_ASSERT if no valid <ref refid="classAVX3_1_1Node" kindref="compound">Node</ref> Record exists, check NodeRecordExists before use. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/MBUConsole.h" line="54" column="53"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1MBUConsole_1a1a3e40c30a3fcc4caced2427885f6835" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>MBUConsoleNodeRecord::ContextSection &amp;</type>
+        <definition>static MBUConsoleNodeRecord::ContextSection &amp; AVX3::MBUConsole::Context</definition>
+        <argsstring>()</argsstring>
+        <name>Context</name>
+        <qualifiedname>AVX3::MBUConsole::Context</qualifiedname>
+        <briefdescription>
+<para>Get a reference to the <ref refid="classAVX3_1_1Context" kindref="compound">Context</ref> Section of this node&apos;s NodeRecord. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>CAUTION: Will TRACE_ASSERT if no valid <ref refid="classAVX3_1_1Node" kindref="compound">Node</ref> Record exists, check NodeRecordExists before use. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/MBUConsole.h" line="60" column="53"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1MBUConsole_1a0557d812f56ecaaeacb3108a96b8a8c0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>MBUConsoleNodeRecord::ConfigurationSection &amp;</type>
+        <definition>static MBUConsoleNodeRecord::ConfigurationSection &amp; AVX3::MBUConsole::Configuration</definition>
+        <argsstring>()</argsstring>
+        <name>Configuration</name>
+        <qualifiedname>AVX3::MBUConsole::Configuration</qualifiedname>
+        <briefdescription>
+<para>Get a reference to the Configuration Section of this node&apos;s NodeRecord. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>CAUTION: Will TRACE_ASSERT if no valid <ref refid="classAVX3_1_1Node" kindref="compound">Node</ref> Record exists, check NodeRecordExists before use. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/MBUConsole.h" line="66" column="60"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1MBUConsole_1acda78d7aea4174d62b7da7ec4e7eb4a1" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::MBUConsole::HandleNewParametersLoaded</definition>
+        <argsstring>()</argsstring>
+        <name>HandleNewParametersLoaded</name>
+        <qualifiedname>AVX3::MBUConsole::HandleNewParametersLoaded</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(NewParametersLoaded, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/MBUConsole.h" line="70" column="21"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-func">
+      <memberdef kind="function" id="classAVX3_1_1MBUConsole_1a68a3cc32b0a341976cda3c760f3ad474" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>HamJet::Data::Utilities::IPackable &amp;</type>
+        <definition>HamJet::Data::Utilities::IPackable &amp; AVX3::MBUConsole::NodeRecordStructure</definition>
+        <argsstring>() override</argsstring>
+        <name>NodeRecordStructure</name>
+        <qualifiedname>AVX3::MBUConsole::NodeRecordStructure</qualifiedname>
+        <reimplements refid="classAVX3_1_1Node_1ad42739e96bcc87c5fb1e20c247e04d17">NodeRecordStructure</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classAVX3_1_1Node_1ad42739e96bcc87c5fb1e20c247e04d17" kindref="member">Node::NodeRecordStructure</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/MBUConsole.h" line="75" column="44" bodyfile="Source/MBUConsole.h" bodystart="75" bodyend="75"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1MBUConsole_1af7468c4401d5688715ca1cef9b2a6216" prot="protected" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool AVX3::MBUConsole::CheckNodeRecordContent</definition>
+        <argsstring>() override</argsstring>
+        <name>CheckNodeRecordContent</name>
+        <qualifiedname>AVX3::MBUConsole::CheckNodeRecordContent</qualifiedname>
+        <reimplements refid="classAVX3_1_1Node_1a8690afd9bd18cb979addfafa43b56220">CheckNodeRecordContent</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classAVX3_1_1Node_1a8690afd9bd18cb979addfafa43b56220" kindref="member">Node::CheckNodeRecordContent</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/MBUConsole.h" line="79" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1MBUConsole_1a88e2696e2c4bbc237d0ae79522a71724" prot="protected" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>HamJet::Types::HJTypes::Key32</type>
+        <definition>HamJet::Types::HJTypes::Key32 AVX3::MBUConsole::NodeRecordVesselKey</definition>
+        <argsstring>() override</argsstring>
+        <name>NodeRecordVesselKey</name>
+        <qualifiedname>AVX3::MBUConsole::NodeRecordVesselKey</qualifiedname>
+        <reimplements refid="classAVX3_1_1Node_1aa5c488369cd21d01cef40e4c73e027ad">NodeRecordVesselKey</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classAVX3_1_1Node_1aa5c488369cd21d01cef40e4c73e027ad" kindref="member">Node::NodeRecordVesselKey</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/MBUConsole.h" line="83" column="39"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classAVX3_1_1MBUConsole_1acf7be9214724eb3cb1d6d5b0c1d191a9" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void AVX3::MBUConsole::HandleNewNodeRecord</definition>
+        <argsstring>() override</argsstring>
+        <name>HandleNewNodeRecord</name>
+        <qualifiedname>AVX3::MBUConsole::HandleNewNodeRecord</qualifiedname>
+        <reimplements refid="classAVX3_1_1Node_1a308d03120ae1ed9cc111a7a496903006">HandleNewNodeRecord</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classAVX3_1_1Node_1a308d03120ae1ed9cc111a7a496903006" kindref="member">Node::HandleNewNodeRecord</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/MBUConsole.h" line="88" column="14"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="4">
+        <label>AVX3::BoundNode</label>
+        <link refid="classAVX3_1_1BoundNode"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AVX3::FollowerNode&lt; SingleNetworkMaximumNodes, MBUModelManager, MBUConsoleDiagnostics &gt;</label>
+        <link refid="classAVX3_1_1FollowerNode"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>AVX3::MBUConsole</label>
+        <link refid="classAVX3_1_1MBUConsole"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>AVX3::Node</label>
+        <link refid="classAVX3_1_1Node"/>
+        <childnode refid="6" relation="private-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>AVX3::SystemNode&lt; MaximumTrackedNodes, MBUModelManager, MBUConsoleDiagnostics &gt;</label>
+        <link refid="classAVX3_1_1SystemNode"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>HamJet::RTE::Patterns::Highlander&lt; Node &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Patterns_1_1Highlander"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="4">
+        <label>AVX3::BoundNode</label>
+        <link refid="classAVX3_1_1BoundNode"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AVX3::FollowerNode&lt; SingleNetworkMaximumNodes, MBUModelManager, MBUConsoleDiagnostics &gt;</label>
+        <link refid="classAVX3_1_1FollowerNode"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>AVX3::MBUConsole</label>
+        <link refid="classAVX3_1_1MBUConsole"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>AVX3::Node</label>
+        <link refid="classAVX3_1_1Node"/>
+        <childnode refid="6" relation="private-inheritance">
+        </childnode>
+        <childnode refid="7" relation="usage">
+          <edgelabel>_nodeRecordStatus</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>AVX3::SystemNode&lt; MaximumTrackedNodes, MBUModelManager, MBUConsoleDiagnostics &gt;</label>
+        <link refid="classAVX3_1_1SystemNode"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>HamJet::RTE::Diagnostics::Error</label>
+        <link refid="structHamJet_1_1RTE_1_1Diagnostics_1_1Error"/>
+      </node>
+      <node id="6">
+        <label>HamJet::RTE::Patterns::Highlander&lt; Node &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Patterns_1_1Highlander"/>
+      </node>
+    </collaborationgraph>
+    <location file="Source/MBUConsole.h" line="24" column="5" bodyfile="Source/MBUConsole.h" bodystart="25" bodyend="105"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1MBUConsole_1a13cdc3dd813179e5280ba2b1b7f5c39b" prot="private" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>_adcInputs</name></member>
+      <member refid="classAVX3_1_1MBUConsole_1a05e612b9bd245b4817c46292891e55f1" prot="private" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>_gpioInputs</name></member>
+      <member refid="classAVX3_1_1MBUConsole_1ae79a7232f6789928d46cdf4738e8a28b" prot="private" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>_localContext</name></member>
+      <member refid="classAVX3_1_1MBUConsole_1a0975ec2eb82f51e1b7f0f28ac0e7cf02" prot="private" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>_nodeRecord</name></member>
+      <member refid="classAVX3_1_1Node_1ae99f7061f4dbaea048391196a4fbe333" prot="protected" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>_nodeRecordStatus</name></member>
+      <member refid="classAVX3_1_1MBUConsole_1a9a20c1d79adda33a22e3d58c7916742b" prot="private" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>_otherButtons</name></member>
+      <member refid="classAVX3_1_1MBUConsole_1a607b882f3df0e70390de449bbad85790" prot="private" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>_takeControlButton</name></member>
+      <member refid="classAVX3_1_1Node_1ae75652f2f7a25d0052c15dca47ad0894" prot="protected" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>_Trace</name></member>
+      <member refid="classAVX3_1_1MBUConsole_1a9a3fe47546dd6b3db855f9e81b8389d2" prot="public" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>Binding</name></member>
+      <member refid="classAVX3_1_1BoundNode_1a86368c01f5db901422a959e730ccb96f" prot="protected" virt="virtual"><scope>AVX3::MBUConsole</scope><name>BindingDesignReference</name></member>
+      <member refid="classAVX3_1_1BoundNode_1a343a609bf05507d9e8b2a1614a0fc8d8" prot="protected" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>BoundNode</name></member>
+      <member refid="classAVX3_1_1MBUConsole_1a30f111f9f6a8d31e3f423ecfbe60105e" prot="public" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>ButtonIsOk</name></member>
+      <member refid="classAVX3_1_1MBUConsole_1af7468c4401d5688715ca1cef9b2a6216" prot="protected" virt="virtual"><scope>AVX3::MBUConsole</scope><name>CheckNodeRecordContent</name></member>
+      <member refid="classAVX3_1_1MBUConsole_1a0557d812f56ecaaeacb3108a96b8a8c0" prot="public" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>Configuration</name></member>
+      <member refid="classAVX3_1_1MBUConsole_1a1a3e40c30a3fcc4caced2427885f6835" prot="public" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>Context</name></member>
+      <member refid="classAVX3_1_1FollowerNode_1a6e18ec96e88b0803fdc5da55f25714bb" prot="protected" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>FollowerNode</name></member>
+      <member refid="classAVX3_1_1Node_1a611cae4535f26dc7e0a212284c8aa7bd" prot="protected" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>GetBinding</name></member>
+      <member refid="classAVX3_1_1Node_1a3ae906d874cac6997e438a2a23687d0d" prot="public" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>GetBindingDesignReference</name></member>
+      <member refid="classAVX3_1_1Node_1a4b7213c528911f4e907362c5a6059038" prot="protected" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>GetConfiguration</name></member>
+      <member refid="classAVX3_1_1Node_1a85176dd2cbcbcd9acc4f7349c4d25d08" prot="protected" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>GetContext</name></member>
+      <member refid="classAVX3_1_1Node_1ae16dde6fcf4e21fc0ed997e7d694d60e" prot="protected" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>GetExpectedExtensionBusUnits</name></member>
+      <member refid="classAVX3_1_1Node_1a8cc7f7e73f5f4980e54faf92d07208ec" prot="protected" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>GetExpectedLocalBusUnits</name></member>
+      <member refid="classAVX3_1_1Node_1af4fbf9074f3c6bb2def8804be5eac7f5" prot="protected" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>GetExpectedPropulsionLineBusUnits</name></member>
+      <member refid="classAVX3_1_1Node_1a41d5a7ae7475933579d2a8fb28c45508" prot="protected" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>GetExpectedUnits</name></member>
+      <member refid="classAVX3_1_1Node_1a25550b287d973c544b93bb13b2c4e5b3" prot="protected" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>GetParameters</name></member>
+      <member refid="classAVX3_1_1Node_1a42810682e9855ba885398fd690647956" prot="protected" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>GetSystemRingBusCrossSegmentUnits</name></member>
+      <member refid="classAVX3_1_1MBUConsole_1acf7be9214724eb3cb1d6d5b0c1d191a9" prot="private" virt="virtual"><scope>AVX3::MBUConsole</scope><name>HandleNewNodeRecord</name></member>
+      <member refid="classAVX3_1_1MBUConsole_1acda78d7aea4174d62b7da7ec4e7eb4a1" prot="public" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>HandleNewParametersLoaded</name></member>
+      <member refid="classAVX3_1_1Node_1aca94aafdc490afd623a78b5748d815a7" prot="public" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>IsPartOfABPair</name></member>
+      <member refid="classAVX3_1_1Node_1adb6580195e252f29f87744547cf1ee03" prot="public" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>IsRegistrationNode</name></member>
+      <member refid="classAVX3_1_1BoundNode_1aac451e6f298ec684ed78a31b6cefcea4" prot="protected" virt="virtual"><scope>AVX3::MBUConsole</scope><name>LoadAndCheckNodeRecord</name></member>
+      <member refid="classAVX3_1_1Node_1a6fb3c51b6ba39bf1b57aeff581b47e14" prot="public" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>LoadNodeRecord</name></member>
+      <member refid="classAVX3_1_1MBUConsole_1a100161549c0c0c00bfbe82b51b2696e3" prot="public" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>MBUConsole</name></member>
+      <member refid="classAVX3_1_1Node_1a0dd23838bc249321fd836d866c638380" prot="public" virt="virtual"><scope>AVX3::MBUConsole</scope><name>NetworkStackDependentInit</name></member>
+      <member refid="classAVX3_1_1Node_1a0076a09925ff16cb40da3072469cd258" prot="protected" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>NewNodeRecordLoaded</name></member>
+      <member refid="classAVX3_1_1Node_1a4923b038e1f2dd7706e99d6e764cf365" prot="protected" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>NewVesselKeyDetected</name></member>
+      <member refid="classAVX3_1_1Node_1adff53bc75422e67ad4285cb6973bd781" prot="protected" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>Node</name></member>
+      <member refid="classAVX3_1_1Node_1a59d4c7dd318e644501d31a25c9097937" prot="public" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>NodeDataNodeNumber</name></member>
+      <member refid="classAVX3_1_1Node_1a96bea02ebd3e8557a78b6e2dcd732005" prot="public" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>NodeRecordContentFailedCheckDescription</name></member>
+      <member refid="classAVX3_1_1Node_1ad2cdf88ca15eefad983f1cb88f7a7e58" prot="public" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>NodeRecordContentFaultIsPresent</name></member>
+      <member refid="classAVX3_1_1Node_1a5f00cfb63c8868e3c7c176db23d77622" prot="public" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>NodeRecordExists</name></member>
+      <member refid="classAVX3_1_1MBUConsole_1a68a3cc32b0a341976cda3c760f3ad474" prot="protected" virt="virtual"><scope>AVX3::MBUConsole</scope><name>NodeRecordStructure</name></member>
+      <member refid="classAVX3_1_1Node_1a147c2f1224d3c90adba6dce5a2a4e921" prot="public" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>NodeRecordVersion</name></member>
+      <member refid="classAVX3_1_1Node_1a0d0cdd0e5064a04f86bece92f9ebe805" prot="public" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>NodeRecordVersionFaultIsPresent</name></member>
+      <member refid="classAVX3_1_1MBUConsole_1a88e2696e2c4bbc237d0ae79522a71724" prot="protected" virt="virtual"><scope>AVX3::MBUConsole</scope><name>NodeRecordVesselKey</name></member>
+      <member refid="classAVX3_1_1Node_1afd9bf1169aa367d74dd2ceee173313c1" prot="protected" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>PerformNodeRecordContentCheck</name></member>
+      <member refid="classAVX3_1_1Node_1abc4497ec0abba9adb873e9b3fb8db2a5" prot="protected" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>PerformNodeRecordContentCheck</name></member>
+      <member refid="classAVX3_1_1Node_1a8923b01da00046b7c8dd9734f77b6a79" prot="protected" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>RemoteModelIsValid</name></member>
+      <member refid="classAVX3_1_1Node_1a766920ad98b09712adb44c2f96651ca1" prot="public" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>SystemConstraintsExceeded</name></member>
+      <member refid="classAVX3_1_1SystemNode_1ab5be3be1705adef3b096a99672ec23c7" prot="protected" virt="virtual"><scope>AVX3::MBUConsole</scope><name>SystemConstraintsExceededImplementation</name></member>
+      <member refid="classAVX3_1_1SystemNode_1a58cee586555fe9db2386a092ed475377" prot="protected" virt="non-virtual"><scope>AVX3::MBUConsole</scope><name>SystemNode</name></member>
+      <member refid="classAVX3_1_1SystemNode_1a535a381bdb5be762d54206043190d733" prot="protected" virt="virtual"><scope>AVX3::MBUConsole</scope><name>UpdateSystemModel</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

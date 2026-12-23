@@ -1,0 +1,201 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1ResetRequester" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::ResetRequester</compoundname>
+    <includes refid="ResetRequester_8h" local="no">ResetRequester.h</includes>
+    <sectiondef kind="private-type">
+      <memberdef kind="enum" id="classAVX3_1_1ResetRequester_1a4c7df0e768977e61f73a34c57d219cda" prot="private" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>State</name>
+        <qualifiedname>AVX3::ResetRequester::State</qualifiedname>
+        <enumvalue id="classAVX3_1_1ResetRequester_1a4c7df0e768977e61f73a34c57d219cdaa74e327c40abd5945a491e5da73b93550" prot="private">
+          <name>NoRequest</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1ResetRequester_1a4c7df0e768977e61f73a34c57d219cdaa2b0c2d8a7b2a8a16e52e0b52b1594b78" prot="private">
+          <name>WritingRequest</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1ResetRequester_1a4c7df0e768977e61f73a34c57d219cdaa0c562e3f48ad3116b94560c4de67dc81" prot="private">
+          <name>HoldingHigh</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1ResetRequester_1a4c7df0e768977e61f73a34c57d219cdaa40716d2c5063a642823cb3e9007f1388" prot="private">
+          <name>Standoff</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ResetRequester.h" line="28" column="9" bodyfile="Source/ResetRequester.h" bodystart="29" bodyend="34"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1ResetRequester_1ae77cb7c12c6ea051b035733a1f0c06c2" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Timing_1_1ExpiryTimer" kindref="compound">HamJet::RTE::Timing::ExpiryTimer</ref></type>
+        <definition>HamJet::RTE::Timing::ExpiryTimer AVX3::ResetRequester::_timer</definition>
+        <argsstring></argsstring>
+        <name>_timer</name>
+        <qualifiedname>AVX3::ResetRequester::_timer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ResetRequester.h" line="36" column="42" bodyfile="Source/ResetRequester.h" bodystart="36" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1ResetRequester_1ab15db85ceadc7b237fba506d15de0a26" prot="private" static="no" mutable="no">
+        <type>State</type>
+        <definition>State AVX3::ResetRequester::_state</definition>
+        <argsstring></argsstring>
+        <name>_state</name>
+        <qualifiedname>AVX3::ResetRequester::_state</qualifiedname>
+        <initializer>= State::NoRequest</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ResetRequester.h" line="37" column="15" bodyfile="Source/ResetRequester.h" bodystart="37" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1ResetRequester_1af459fd55415ba5a0730a8808b2d9882b" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::ResetRequester::_ResetFaultsRequestHighTime</definition>
+        <argsstring></argsstring>
+        <name>_ResetFaultsRequestHighTime</name>
+        <qualifiedname>AVX3::ResetRequester::_ResetFaultsRequestHighTime</qualifiedname>
+        <initializer>= 1000</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ResetRequester.h" line="41" column="35" bodyfile="Source/ResetRequester.h" bodystart="41" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1ResetRequester_1adb31627a94b5040a21e47e968ec41a99" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::ResetRequester::_StandOffTime</definition>
+        <argsstring></argsstring>
+        <name>_StandOffTime</name>
+        <qualifiedname>AVX3::ResetRequester::_StandOffTime</qualifiedname>
+        <initializer>= 2000</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ResetRequester.h" line="44" column="35" bodyfile="Source/ResetRequester.h" bodystart="44" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classAVX3_1_1ResetRequester_1a1a95c2f4977ffd350f2ee70878df5c44" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::ResetRequester::ResetRequester</definition>
+        <argsstring>()=default</argsstring>
+        <name>ResetRequester</name>
+        <qualifiedname>AVX3::ResetRequester::ResetRequester</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ResetRequester.h" line="10" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ResetRequester_1a0d736c74887ff07ee944d4281461f485" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::ResetRequester::RequestReset</definition>
+        <argsstring>()</argsstring>
+        <name>RequestReset</name>
+        <qualifiedname>AVX3::ResetRequester::RequestReset</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ResetRequester.h" line="12" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ResetRequester_1aa413783564ec129fb3cf4c4ada63ad1b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::ResetRequester::Tick</definition>
+        <argsstring>()</argsstring>
+        <name>Tick</name>
+        <qualifiedname>AVX3::ResetRequester::Tick</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ResetRequester.h" line="13" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ResetRequester_1a434a1a2e8bf61cada9e326e4227eb935" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AVX3::ResetRequester::CommandReset</definition>
+        <argsstring>() const</argsstring>
+        <name>CommandReset</name>
+        <qualifiedname>AVX3::ResetRequester::CommandReset</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ResetRequester.h" line="15" column="14" bodyfile="Source/ResetRequester.h" bodystart="15" bodyend="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ResetRequester_1ad301dbf42f3ca73ec678cd130f756c23" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::ResetRequester::NotifyResetCommandWritten</definition>
+        <argsstring>()</argsstring>
+        <name>NotifyResetCommandWritten</name>
+        <qualifiedname>AVX3::ResetRequester::NotifyResetCommandWritten</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ResetRequester.h" line="20" column="14"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Source/ResetRequester.h" line="7" column="5" bodyfile="Source/ResetRequester.h" bodystart="8" bodyend="45"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1ResetRequester_1af459fd55415ba5a0730a8808b2d9882b" prot="private" virt="non-virtual"><scope>AVX3::ResetRequester</scope><name>_ResetFaultsRequestHighTime</name></member>
+      <member refid="classAVX3_1_1ResetRequester_1adb31627a94b5040a21e47e968ec41a99" prot="private" virt="non-virtual"><scope>AVX3::ResetRequester</scope><name>_StandOffTime</name></member>
+      <member refid="classAVX3_1_1ResetRequester_1ab15db85ceadc7b237fba506d15de0a26" prot="private" virt="non-virtual"><scope>AVX3::ResetRequester</scope><name>_state</name></member>
+      <member refid="classAVX3_1_1ResetRequester_1ae77cb7c12c6ea051b035733a1f0c06c2" prot="private" virt="non-virtual"><scope>AVX3::ResetRequester</scope><name>_timer</name></member>
+      <member refid="classAVX3_1_1ResetRequester_1a434a1a2e8bf61cada9e326e4227eb935" prot="public" virt="non-virtual"><scope>AVX3::ResetRequester</scope><name>CommandReset</name></member>
+      <member refid="classAVX3_1_1ResetRequester_1ad301dbf42f3ca73ec678cd130f756c23" prot="public" virt="non-virtual"><scope>AVX3::ResetRequester</scope><name>NotifyResetCommandWritten</name></member>
+      <member refid="classAVX3_1_1ResetRequester_1a0d736c74887ff07ee944d4281461f485" prot="public" virt="non-virtual"><scope>AVX3::ResetRequester</scope><name>RequestReset</name></member>
+      <member refid="classAVX3_1_1ResetRequester_1a1a95c2f4977ffd350f2ee70878df5c44" prot="public" virt="non-virtual"><scope>AVX3::ResetRequester</scope><name>ResetRequester</name></member>
+      <member refid="classAVX3_1_1ResetRequester_1a4c7df0e768977e61f73a34c57d219cda" prot="private" virt="non-virtual"><scope>AVX3::ResetRequester</scope><name>State</name></member>
+      <member refid="classAVX3_1_1ResetRequester_1aa413783564ec129fb3cf4c4ada63ad1b" prot="public" virt="non-virtual"><scope>AVX3::ResetRequester</scope><name>Tick</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

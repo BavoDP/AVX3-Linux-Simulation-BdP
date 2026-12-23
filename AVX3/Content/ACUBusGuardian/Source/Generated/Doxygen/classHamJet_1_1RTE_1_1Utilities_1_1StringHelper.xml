@@ -1,0 +1,985 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper" kind="class" language="C++" prot="public">
+    <compoundname>HamJet::RTE::Utilities::StringHelper</compoundname>
+    <includes refid="StringHelper_8h" local="no">StringHelper.h</includes>
+    <innerclass refid="structHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1_1CStringEqual" prot="public">HamJet::RTE::Utilities::StringHelper::CStringEqual</innerclass>
+    <innerclass refid="structHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1_1CStringLess" prot="public">HamJet::RTE::Utilities::StringHelper::CStringLess</innerclass>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1ac6ab28b1c50c97c8f270d9ba8e0957af" prot="private" static="yes" mutable="no">
+        <type>const char</type>
+        <definition>const char HamJet::RTE::Utilities::StringHelper::_UpperToLowerOffset</definition>
+        <argsstring></argsstring>
+        <name>_UpperToLowerOffset</name>
+        <qualifiedname>HamJet::RTE::Utilities::StringHelper::_UpperToLowerOffset</qualifiedname>
+        <initializer>= 32</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/StringHelper.h" line="340" column="23" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/StringHelper.h" bodystart="340" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1a2509d51f259eccb122324a483b38a211" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>static int32_t HamJet::RTE::Utilities::StringHelper::Format</definition>
+        <argsstring>(char *pinto, uint32_t count, const char *pformat,...)</argsstring>
+        <name>Format</name>
+        <qualifiedname>HamJet::RTE::Utilities::StringHelper::Format</qualifiedname>
+        <param>
+          <type>char *</type>
+          <declname>pinto</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>count</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>pformat</declname>
+        </param>
+        <param>
+          <type>...</type>
+        </param>
+        <briefdescription>
+<para>Function to take a format string and an additional argument list and create a formatted string. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Serves as a wrapper for snprintf() or it&apos;s equivalent on the target platform. Note that due to the limitations of some platforms, the return value may be count in the event of truncation, rather than the actual number of characters required. If the check is undertaken for strictly less than count then the end result will be identical.</para>
+<para><simplesect kind="return"><para>The number of characters that would have been written if count had been sufficiently large, not counting the terminating null character. If an encoding error occurs, a negative number is returned. Note that only when this returned value is non - negative and less than count, the string has been completely written. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/StringHelper.h" line="50" column="20"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1a4ecd319eb8f329057e4deeced4324cb1" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>static int32_t HamJet::RTE::Utilities::StringHelper::VFormat</definition>
+        <argsstring>(char *pinto, uint32_t count, const char *pformat, va_list args)</argsstring>
+        <name>VFormat</name>
+        <qualifiedname>HamJet::RTE::Utilities::StringHelper::VFormat</qualifiedname>
+        <param>
+          <type>char *</type>
+          <declname>pinto</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>count</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>pformat</declname>
+        </param>
+        <param>
+          <type>va_list</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>Function to take a format string and a variable argument list and create a formatted string. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Serves as a wrapper for vsnprintf() or it&apos;s equivalent on the target platform. Note that due to the limitations of some platforms, the return value may be count in the event of truncation, rather than the actual number of characters required. If the check is undertaken for strictly less than count then the end result will be identical.</para>
+<para><simplesect kind="return"><para>The number of characters that would have been written if count had been sufficiently large, not counting the terminating null character. If an encoding error occurs, a negative number is returned. Note that only when this returned value is non - negative and less than count, the string has been completely written. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/StringHelper.h" line="63" column="20"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1a1935c1b4f863ee5fc13c7aa00aad6889" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>static uint32_t HamJet::RTE::Utilities::StringHelper::Copy</definition>
+        <argsstring>(char *pinto, uint32_t count, const char *psource)</argsstring>
+        <name>Copy</name>
+        <qualifiedname>HamJet::RTE::Utilities::StringHelper::Copy</qualifiedname>
+        <param>
+          <type>char *</type>
+          <declname>pinto</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>count</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>psource</declname>
+        </param>
+        <briefdescription>
+<para>Copy a string from source into pinto. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Serves as an alternative for strncpy. Not super optimised, but has consistent interface and behaviour on all platforms. Always null terminates, so if count == 1 pinto will always be a single &apos;\0&apos;, and return 0. Does not pad out the rest of the count with null terminators.</para>
+<para>Note that count should NEVER exceed the size of the destination buffer.</para>
+<para><simplesect kind="return"><para>the length of the string in pinto (excluding terminating &apos;\0&apos;), or 0 on failure. If it returns ( count - 1 ), you know that the copy was truncated. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/StringHelper.h" line="75" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1a171d7f28d6cc7b88b8c2b3c84fd9737c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>static uint32_t HamJet::RTE::Utilities::StringHelper::Copy</definition>
+        <argsstring>(char *pinto, uint32_t count, const char *psource, bool(*pfilter)(char))</argsstring>
+        <name>Copy</name>
+        <qualifiedname>HamJet::RTE::Utilities::StringHelper::Copy</qualifiedname>
+        <param>
+          <type>char *</type>
+          <declname>pinto</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>count</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>psource</declname>
+        </param>
+        <param>
+          <type>bool(*)(char)</type>
+          <declname>pfilter</declname>
+        </param>
+        <briefdescription>
+<para>Copy a string from source into pinto, with a filter. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Will only copy characters where the filter function returns true, otherwise the character from source will be skipped. Serves as an alternative for strncpy. Not super optimised, but has consistent interface and behaviour on all platforms. Always null terminates, so if count == 1 pinto will always be a single &apos;\0&apos;, and return 0. Does not pad out the rest of the count with null terminators.</para>
+<para>Note that count should NEVER exceed the size of the destination buffer.</para>
+<para><simplesect kind="return"><para>the length of the string in pinto (excluding terminating &apos;\0&apos;), or 0 on failure. If it returns a value less than count, you know that the copy was truncated or some characters were filtered out. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/StringHelper.h" line="89" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1a3adbe0468ba59fb99e680f9195912ac1" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool HamJet::RTE::Utilities::StringHelper::ConvertToFloat</definition>
+        <argsstring>(const char *pstring, float &amp;value)</argsstring>
+        <name>ConvertToFloat</name>
+        <qualifiedname>HamJet::RTE::Utilities::StringHelper::ConvertToFloat</qualifiedname>
+        <param>
+          <type>const char *</type>
+          <declname>pstring</declname>
+        </param>
+        <param>
+          <type>float &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Parse a number in a string into a real value. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Parses strictly as it is used for parsing data from another machine. The criteria for a valid string is the same as strtof with some extra criteria:</para>
+<para>an optional sign character( +or - ), followed by one of : A sequence of digits, optionally containing a decimal - point character( . ), optionally followed by an exponent part( an e or E character followed by an optional sign and a sequence of digits ). A 0x or 0X prefix, then a sequence of hexadecimal digits( as in isxdigit ) optionally containing a period which separates the whole and fractional number parts.Optionally followed by a power of 2 exponent( a p or P character followed by an optional
+sign and a sequence of hexadecimal digits ).</para>
+<para>The number must parse all the way to the end of the string. INF or INFINITY( ignoring case ) will fail to parse. NAN or NANsequence( ignoring case ), where sequence is a sequence of characters, where each character is either an alphanumeric character (as in isalnum) or the underscore character(_) will also fail to parse.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pstring</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the null terminated string to parse </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>on return, contains the parsed value. The value is not updated unless the string is parsed</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>true if the value was parsed successfully </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/StringHelper.h" line="114" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1a66593fcb3ad4f4c049836ec1960480d5" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool HamJet::RTE::Utilities::StringHelper::ConvertToDouble</definition>
+        <argsstring>(const char *pstring, double &amp;value)</argsstring>
+        <name>ConvertToDouble</name>
+        <qualifiedname>HamJet::RTE::Utilities::StringHelper::ConvertToDouble</qualifiedname>
+        <param>
+          <type>const char *</type>
+          <declname>pstring</declname>
+        </param>
+        <param>
+          <type>double &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Parse a number in a string into a real value. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Parses strictly as it is used for parsing data from another machine. The criteria for a valid string is the same as strtod with some extra criteria:</para>
+<para>an optional sign character( +or - ), followed by one of : A sequence of digits, optionally containing a decimal - point character( . ), optionally followed by an exponent part( an e or E character followed by an optional sign and a sequence of digits ). A 0x or 0X prefix, then a sequence of hexadecimal digits( as in isxdigit ) optionally containing a period which separates the whole and fractional number parts.Optionally followed by a power of 2 exponent( a p or P character followed by an optional
+sign and a sequence of hexadecimal digits ).</para>
+<para>The number must parse all the way to the end of the string. INF or INFINITY( ignoring case ) will fail to parse. NAN or NANsequence( ignoring case ), where sequence is a sequence of characters, where each character is either an alphanumeric character (as in isalnum) or the underscore character(_) will also fail to parse.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pstring</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the null terminated string to parse </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>on return, contains the parsed value. The value is not updated unless the string is parsed</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>true if the value was parsed successfully </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/StringHelper.h" line="140" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1ad347dc893ce039e8e75b185cede109fb" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool HamJet::RTE::Utilities::StringHelper::ConvertToInteger</definition>
+        <argsstring>(const char *pstring, int32_t &amp;value)</argsstring>
+        <name>ConvertToInteger</name>
+        <qualifiedname>HamJet::RTE::Utilities::StringHelper::ConvertToInteger</qualifiedname>
+        <param>
+          <type>const char *</type>
+          <declname>pstring</declname>
+        </param>
+        <param>
+          <type>int32_t &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Parse a decimal number in a string into an integer value. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Parses strictly as it is used for parsing data from another machine. The criteria for a valid string is exactly the same as atoi()</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pstring</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the string to parse </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>on return, contains the parsed value (not updated unless the string is fully parsed)</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>true if the value was parsed successfully </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/StringHelper.h" line="151" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1ac6e329a8959c47a5b065d9100fbd990f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool HamJet::RTE::Utilities::StringHelper::ConvertToIntegerFromHex</definition>
+        <argsstring>(const char *pstring, uint32_t &amp;value)</argsstring>
+        <name>ConvertToIntegerFromHex</name>
+        <qualifiedname>HamJet::RTE::Utilities::StringHelper::ConvertToIntegerFromHex</qualifiedname>
+        <param>
+          <type>const char *</type>
+          <declname>pstring</declname>
+        </param>
+        <param>
+          <type>uint32_t &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Parse a hex number in a string into an integer value. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Parses strictly as it is used for parsing data from another machine. The criteria for a valid string is exactly the same as strtoul() / strtoull()</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pstring</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the string to parse </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>on return, contains the parsed value (not updated unless the string is fully parsed)</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>true if the value was parsed successfully </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/StringHelper.h" line="162" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1a9225181bd4f60e1b3e26656460089807" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool HamJet::RTE::Utilities::StringHelper::ParseHexDigits</definition>
+        <argsstring>(const char *pinputString, uint32_t &amp;result, uint32_t min=0, uint32_t max=15, uint32_t ndigits=1)</argsstring>
+        <name>ParseHexDigits</name>
+        <qualifiedname>HamJet::RTE::Utilities::StringHelper::ParseHexDigits</qualifiedname>
+        <param>
+          <type>const char *</type>
+          <declname>pinputString</declname>
+        </param>
+        <param>
+          <type>uint32_t &amp;</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>min</declname>
+          <defval>0</defval>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>max</declname>
+          <defval>15</defval>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>ndigits</declname>
+          <defval>1</defval>
+        </param>
+        <briefdescription>
+<para>Attempt to parse one or more ASCII HEX digit characters into a number, and check it is within some limits. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Default is to parse a single character. NOTE that anything bigger than 8-bit is parsed as BIG-Endian!!! If &apos;ndigits&apos; is UINT32_MAX, function will stop on first non-digit character, and will succeed provided the result is within the limits.</para>
+<para><simplesect kind="return"><para>true on success, false on failure (result is left unchanged on failure) </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/StringHelper.h" line="172" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1a78e65840b01e33ac0d9a3675c9b6bc43" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool HamJet::RTE::Utilities::StringHelper::ConvertToIntegerFromHexLong</definition>
+        <argsstring>(const char *pstring, uint64_t &amp;value)</argsstring>
+        <name>ConvertToIntegerFromHexLong</name>
+        <qualifiedname>HamJet::RTE::Utilities::StringHelper::ConvertToIntegerFromHexLong</qualifiedname>
+        <param>
+          <type>const char *</type>
+          <declname>pstring</declname>
+        </param>
+        <param>
+          <type>uint64_t &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Parse a hex number in a string into an integer value. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Parses strictly as it is used for parsing data from another machine. The criteria for a valid string is exactly the same as strtoul() / strtoull()</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pstring</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the string to parse </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>on return, contains the parsed value (not updated unless the string is fully parsed)</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>true if the value was parsed successfully </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/StringHelper.h" line="185" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1a9d9c76be18cb09b9daa9b851d0927f77" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool HamJet::RTE::Utilities::StringHelper::ParseDigits</definition>
+        <argsstring>(const char *pinputString, uint32_t &amp;result, uint32_t min=0, uint32_t max=9, uint32_t ndigits=1)</argsstring>
+        <name>ParseDigits</name>
+        <qualifiedname>HamJet::RTE::Utilities::StringHelper::ParseDigits</qualifiedname>
+        <param>
+          <type>const char *</type>
+          <declname>pinputString</declname>
+        </param>
+        <param>
+          <type>uint32_t &amp;</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>min</declname>
+          <defval>0</defval>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>max</declname>
+          <defval>9</defval>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>ndigits</declname>
+          <defval>1</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/StringHelper.h" line="194" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1a24bbb4f57ffa3aa5743f1240132e10bc" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>char</type>
+        <definition>static char HamJet::RTE::Utilities::StringHelper::ToLower</definition>
+        <argsstring>(const char upperChar)</argsstring>
+        <name>ToLower</name>
+        <qualifiedname>HamJet::RTE::Utilities::StringHelper::ToLower</qualifiedname>
+        <param>
+          <type>const char</type>
+          <declname>upperChar</declname>
+        </param>
+        <briefdescription>
+<para>Convert to a lower case alphabet if the given character is an upper case alphabet. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The lower case alphabet value if upperChar is an upper case alphabet A-Z. Otherwise it returns the same character. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/StringHelper.h" line="205" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1af61fc36f74d8ed983edd11ef9fd25985" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>char</type>
+        <definition>static char HamJet::RTE::Utilities::StringHelper::ToUpper</definition>
+        <argsstring>(const char lowerChar)</argsstring>
+        <name>ToUpper</name>
+        <qualifiedname>HamJet::RTE::Utilities::StringHelper::ToUpper</qualifiedname>
+        <param>
+          <type>const char</type>
+          <declname>lowerChar</declname>
+        </param>
+        <briefdescription>
+<para>Convert to an upper case alphabet if the given character is a lower case alphabet. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The upper case alphabet value if lowerChar is an lower case alphabet a-z. Otherwise it returns the same character. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/StringHelper.h" line="212" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1a1c733ee3410264a97cbcdcdcd9af394d" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>static int HamJet::RTE::Utilities::StringHelper::CompareCaseInsensitive</definition>
+        <argsstring>(const char *pstring1, const char *pstring2, uint32_t count)</argsstring>
+        <name>CompareCaseInsensitive</name>
+        <qualifiedname>HamJet::RTE::Utilities::StringHelper::CompareCaseInsensitive</qualifiedname>
+        <param>
+          <type>const char *</type>
+          <declname>pstring1</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>pstring2</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>Compare two null-terminated strings without case sensitivity for the first n characters. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pstring1</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>null-terminated string 1 to be compared </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>pstring2</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>null-terminated string 2 to be compared </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the first n number of characters</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Less than 0 if string1 less than string2 0 if string1 equivalent to string2 Greater than 0 if string1 greater than string2 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/StringHelper.h" line="224" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1ab96cd5673323aa253d1f575965018296" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>static int HamJet::RTE::Utilities::StringHelper::CompareCaseInsensitive</definition>
+        <argsstring>(const char *pstring1, const char *pstring2)</argsstring>
+        <name>CompareCaseInsensitive</name>
+        <qualifiedname>HamJet::RTE::Utilities::StringHelper::CompareCaseInsensitive</qualifiedname>
+        <param>
+          <type>const char *</type>
+          <declname>pstring1</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>pstring2</declname>
+        </param>
+        <briefdescription>
+<para>Compare two null-terminated strings without case sensitivity. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pstring1</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>null-terminated string 1 to be compared </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>pstring2</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>null-terminated string 2 to be compared</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Less than 0 if string1 less than string2 0 if string1 equivalent to string2 Greater than 0 if string1 greater than string2 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/StringHelper.h" line="235" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1a295bfd286853f939db38a50572a86168" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>static constexpr int HamJet::RTE::Utilities::StringHelper::CompareCaseSensitive</definition>
+        <argsstring>(const char *pstring1, const char *pstring2)</argsstring>
+        <name>CompareCaseSensitive</name>
+        <qualifiedname>HamJet::RTE::Utilities::StringHelper::CompareCaseSensitive</qualifiedname>
+        <param>
+          <type>const char *</type>
+          <declname>pstring1</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>pstring2</declname>
+        </param>
+        <briefdescription>
+<para>Compare two null-terminated strings with case sensitivity. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Basically a constexpr copy of strcmp.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pstring1</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>null-terminated string 1 to be compared </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>pstring2</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>null-terminated string 2 to be compared</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Less than 0 if string1 less than string2 0 if string1 equivalent to string2 Greater than 0 if string1 greater than string2 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/StringHelper.h" line="247" column="26" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/StringHelper.h" bodystart="247" bodyend="256"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1a4069378aa6e52f8d4d21837ec594dc60" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>char *</type>
+        <definition>static char * HamJet::RTE::Utilities::StringHelper::DuplicateString</definition>
+        <argsstring>(const char *pstring)</argsstring>
+        <name>DuplicateString</name>
+        <qualifiedname>HamJet::RTE::Utilities::StringHelper::DuplicateString</qualifiedname>
+        <param>
+          <type>const char *</type>
+          <declname>pstring</declname>
+        </param>
+        <briefdescription>
+<para>Make a copy of the given null-terminated string into a newly reserved space. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pstring</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the string to be duplicated</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A pointer to the storage space containing the copied string if success. Otherwise a null pointer. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/StringHelper.h" line="265" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1ada5ce8d5c65eb7efaa0639d1fbc6e6da" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>const char *</type>
+        <definition>static const char * HamJet::RTE::Utilities::StringHelper::LocateSubString</definition>
+        <argsstring>(const char *pstring, const char *psubString)</argsstring>
+        <name>LocateSubString</name>
+        <qualifiedname>HamJet::RTE::Utilities::StringHelper::LocateSubString</qualifiedname>
+        <param>
+          <type>const char *</type>
+          <declname>pstring</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>psubString</declname>
+        </param>
+        <briefdescription>
+<para>Finds the first occurrence of a null-terminated sub string in another null-terminated string. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pstring</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the string be searched </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>psubString</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the searching sub string</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A pointer pointed to the start of the sub string located in pstring if found. Otherwise, it returns a null pointer. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/StringHelper.h" line="275" column="23"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1a34b29b09eb22a666a3a87aa691414a82" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>const char *</type>
+        <definition>static const char * HamJet::RTE::Utilities::StringHelper::Locate</definition>
+        <argsstring>(const char *pstring, char character)</argsstring>
+        <name>Locate</name>
+        <qualifiedname>HamJet::RTE::Utilities::StringHelper::Locate</qualifiedname>
+        <param>
+          <type>const char *</type>
+          <declname>pstring</declname>
+        </param>
+        <param>
+          <type>char</type>
+          <declname>character</declname>
+        </param>
+        <briefdescription>
+<para>Finds the first occurrence of a character in another null-terminated string. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pstring</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the string be searched </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>character</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the character to find</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A pointer pointed to the character in the given string if found. Otherwise, it returns a null pointer. Note that as &apos;\0&apos; is not &quot;in&quot; the string, Locate( pstring, &apos;\0&apos; ); will always return nullptr. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/StringHelper.h" line="287" column="23"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1a515822224697a01900a90fadb030663e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool HamJet::RTE::Utilities::StringHelper::StartsWith</definition>
+        <argsstring>(const char *pstring, const char *pcandidate)</argsstring>
+        <name>StartsWith</name>
+        <qualifiedname>HamJet::RTE::Utilities::StringHelper::StartsWith</qualifiedname>
+        <param>
+          <type>const char *</type>
+          <declname>pstring</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>pcandidate</declname>
+        </param>
+        <briefdescription>
+<para>Check if a null-terminated string starts with with another null-terminated string. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pstring</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the string be searched </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>pcandidate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the candidate for the start of the string</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True string starts with candidate. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/StringHelper.h" line="296" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1a57b3c951197c7bca4397c1f2ec57d9bf" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool HamJet::RTE::Utilities::StringHelper::EndsWith</definition>
+        <argsstring>(const char *pstring, const char *pending)</argsstring>
+        <name>EndsWith</name>
+        <qualifiedname>HamJet::RTE::Utilities::StringHelper::EndsWith</qualifiedname>
+        <param>
+          <type>const char *</type>
+          <declname>pstring</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>pending</declname>
+        </param>
+        <briefdescription>
+<para>Check if a null-terminated string ends with with another null-terminated string. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pstring</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the string be searched </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>pending</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the searching ending string</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True string ends with ending. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/StringHelper.h" line="305" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1a45dc8bc778f82c821b248daea5f8bb1a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>static uint32_t HamJet::RTE::Utilities::StringHelper::Length</definition>
+        <argsstring>(const char *pstring, uint32_t maximumLength=UINT32_MAX)</argsstring>
+        <name>Length</name>
+        <qualifiedname>HamJet::RTE::Utilities::StringHelper::Length</qualifiedname>
+        <param>
+          <type>const char *</type>
+          <declname>pstring</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>maximumLength</declname>
+          <defval>UINT32_MAX</defval>
+        </param>
+        <briefdescription>
+<para>Gets the length in bytes of a string. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The length of the string if it is null-terminated and its length does not exceed maximumLength. Zero if pstring is nullptr. maximumLength if string is not null-terminated or its length exceeds maximumLength. Note that for UTF-8 encoded strings this will return the length in bytes, which may or may not be equal to the number of Unicode characters the string contains. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/StringHelper.h" line="315" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1a4f0b1879ff6eb44740602fac444903bb" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>static uint32_t HamJet::RTE::Utilities::StringHelper::Concatenate</definition>
+        <argsstring>(char *pinto, uint32_t intoSize, const char *paddendum)</argsstring>
+        <name>Concatenate</name>
+        <qualifiedname>HamJet::RTE::Utilities::StringHelper::Concatenate</qualifiedname>
+        <param>
+          <type>char *</type>
+          <declname>pinto</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>intoSize</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>paddendum</declname>
+        </param>
+        <briefdescription>
+<para>Combines the content of two strings into the first string. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>It is required that the first argument contains enough free space to add the second argument. If not, only remaining space will be filled, or in cases of failure or null arguments, the string will remain unchanged.</para>
+<para><simplesect kind="return"><para>Final assigned length of destination, or zero if destination is not usable. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/StringHelper.h" line="325" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1abc572fd52af80c34e9ba4cf58ca6873e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>static uint32_t HamJet::RTE::Utilities::StringHelper::Concatenate</definition>
+        <argsstring>(char *pinto, uint32_t intoSize, const char *paddendum, bool(*pfilter)(char))</argsstring>
+        <name>Concatenate</name>
+        <qualifiedname>HamJet::RTE::Utilities::StringHelper::Concatenate</qualifiedname>
+        <param>
+          <type>char *</type>
+          <declname>pinto</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>intoSize</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>paddendum</declname>
+        </param>
+        <param>
+          <type>bool(*)(char)</type>
+          <declname>pfilter</declname>
+        </param>
+        <briefdescription>
+<para>Combines the content of two strings into the first string, with a filter. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Will only copy characters where the filter function returns true, otherwise the character from source will be skipped.</para>
+<para>It is required that the first argument contains enough free space to add the second argument. If not, only remaining space will be filled, or in cases of failure or null arguments, the string will remain unchanged.</para>
+<para><simplesect kind="return"><para>Final assigned length of destination, or zero if destination is not usable. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/StringHelper.h" line="336" column="21"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/StringHelper.h" line="14" column="1" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/StringHelper.h" bodystart="15" bodyend="341"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1ac6ab28b1c50c97c8f270d9ba8e0957af" prot="private" virt="non-virtual"><scope>HamJet::RTE::Utilities::StringHelper</scope><name>_UpperToLowerOffset</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1a1c733ee3410264a97cbcdcdcd9af394d" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::StringHelper</scope><name>CompareCaseInsensitive</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1ab96cd5673323aa253d1f575965018296" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::StringHelper</scope><name>CompareCaseInsensitive</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1a295bfd286853f939db38a50572a86168" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::StringHelper</scope><name>CompareCaseSensitive</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1a4f0b1879ff6eb44740602fac444903bb" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::StringHelper</scope><name>Concatenate</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1abc572fd52af80c34e9ba4cf58ca6873e" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::StringHelper</scope><name>Concatenate</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1a66593fcb3ad4f4c049836ec1960480d5" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::StringHelper</scope><name>ConvertToDouble</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1a3adbe0468ba59fb99e680f9195912ac1" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::StringHelper</scope><name>ConvertToFloat</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1ad347dc893ce039e8e75b185cede109fb" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::StringHelper</scope><name>ConvertToInteger</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1ac6e329a8959c47a5b065d9100fbd990f" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::StringHelper</scope><name>ConvertToIntegerFromHex</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1a78e65840b01e33ac0d9a3675c9b6bc43" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::StringHelper</scope><name>ConvertToIntegerFromHexLong</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1a1935c1b4f863ee5fc13c7aa00aad6889" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::StringHelper</scope><name>Copy</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1a171d7f28d6cc7b88b8c2b3c84fd9737c" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::StringHelper</scope><name>Copy</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1a4069378aa6e52f8d4d21837ec594dc60" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::StringHelper</scope><name>DuplicateString</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1a57b3c951197c7bca4397c1f2ec57d9bf" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::StringHelper</scope><name>EndsWith</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1a2509d51f259eccb122324a483b38a211" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::StringHelper</scope><name>Format</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1a45dc8bc778f82c821b248daea5f8bb1a" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::StringHelper</scope><name>Length</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1a34b29b09eb22a666a3a87aa691414a82" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::StringHelper</scope><name>Locate</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1ada5ce8d5c65eb7efaa0639d1fbc6e6da" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::StringHelper</scope><name>LocateSubString</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1a9d9c76be18cb09b9daa9b851d0927f77" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::StringHelper</scope><name>ParseDigits</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1a9225181bd4f60e1b3e26656460089807" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::StringHelper</scope><name>ParseHexDigits</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1a515822224697a01900a90fadb030663e" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::StringHelper</scope><name>StartsWith</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1a24bbb4f57ffa3aa5743f1240132e10bc" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::StringHelper</scope><name>ToLower</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1af61fc36f74d8ed983edd11ef9fd25985" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::StringHelper</scope><name>ToUpper</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1StringHelper_1a4ecd319eb8f329057e4deeced4324cb1" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::StringHelper</scope><name>VFormat</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

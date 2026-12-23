@@ -1,0 +1,263 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1RTE_1_1Diagnostics_1_1StackChecker" kind="class" language="C++" prot="public">
+    <compoundname>HamJet::RTE::Diagnostics::StackChecker</compoundname>
+    <includes refid="StackChecker_8h" local="no">StackChecker.h</includes>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1RTE_1_1Diagnostics_1_1StackChecker_1ac785ddf7ebd6640323942dd3c6a3e085" prot="public" static="yes" mutable="no">
+        <type>const uint8_t</type>
+        <definition>const uint8_t HamJet::RTE::Diagnostics::StackChecker::Fill8</definition>
+        <argsstring></argsstring>
+        <name>Fill8</name>
+        <qualifiedname>HamJet::RTE::Diagnostics::StackChecker::Fill8</qualifiedname>
+        <initializer>= 0xCD</initializer>
+        <briefdescription>
+<para>Value assumed to fill un-used bytes in a stack - RACTL initialises task stacks with a fill of 0xCD, so we use the same here. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Diagnostics/StackChecker.h" line="33" column="30" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Diagnostics/StackChecker.h" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1RTE_1_1Diagnostics_1_1StackChecker_1a8d46af5261ca21c4c4a161965a0a0063" prot="public" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t HamJet::RTE::Diagnostics::StackChecker::Fill32</definition>
+        <argsstring></argsstring>
+        <name>Fill32</name>
+        <qualifiedname>HamJet::RTE::Diagnostics::StackChecker::Fill32</qualifiedname>
+        <initializer>= 0xCDCDCDCD</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Diagnostics/StackChecker.h" line="34" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Diagnostics/StackChecker.h" bodystart="34" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1RTE_1_1Diagnostics_1_1StackChecker_1a33f8c257da643c83a664c5bb847d6b9a" prot="public" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t HamJet::RTE::Diagnostics::StackChecker::Guard</definition>
+        <argsstring></argsstring>
+        <name>Guard</name>
+        <qualifiedname>HamJet::RTE::Diagnostics::StackChecker::Guard</qualifiedname>
+        <initializer>= 0xDEADC0DE</initializer>
+        <briefdescription>
+<para>Value placed before and after usable stack region. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Diagnostics/StackChecker.h" line="36" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Diagnostics/StackChecker.h" bodystart="36" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Diagnostics_1_1StackChecker_1a86bdbf59a8b83e79f0334845f6ffde37" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint16_t</type>
+        <definition>static uint16_t HamJet::RTE::Diagnostics::StackChecker::BytesFree</definition>
+        <argsstring>(const uint8_t *pstart, uint32_t size, uint8_t *pusage=nullptr)</argsstring>
+        <name>BytesFree</name>
+        <qualifiedname>HamJet::RTE::Diagnostics::StackChecker::BytesFree</qualifiedname>
+        <param>
+          <type>const uint8_t *</type>
+          <declname>pstart</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>size</declname>
+        </param>
+        <param>
+          <type>uint8_t *</type>
+          <declname>pusage</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>Reports maximum use of a stack as number of un-used bytes, and as a Percentage used (if required). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Return value of UINT16_MAX = &apos;Not Supported&apos;. E.g. Unused bytes = 0, Percentage used = 100% (no space!)</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pstart</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to start of stack </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Size of stack in bytes </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>pusage</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>On return, holds percentage of stack used (may be nullptr)</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Number of bytes that have not been used </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Diagnostics/StackChecker.h" line="50" column="25"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Diagnostics_1_1StackChecker_1a9fc84b9f0f721ce1e8df9cac2d2e7a00" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint16_t</type>
+        <definition>static uint16_t HamJet::RTE::Diagnostics::StackChecker::BytesFree</definition>
+        <argsstring>(const ICheckableStack *pstack, uint8_t *pusage=nullptr)</argsstring>
+        <name>BytesFree</name>
+        <qualifiedname>HamJet::RTE::Diagnostics::StackChecker::BytesFree</qualifiedname>
+        <param>
+          <type>const <ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1ICheckableStack" kindref="compound">ICheckableStack</ref> *</type>
+          <declname>pstack</declname>
+        </param>
+        <param>
+          <type>uint8_t *</type>
+          <declname>pusage</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>Reports maximum use of a Thread&apos;s stack as number of un-used bytes, and as a Percentage used (if required). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Return value of UINT16_MAX = &apos;Not Supported&apos;. E.g. Unused bytes = 0, Percentage used = 100% (no space!)</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pstack</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to <ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1CheckableStack" kindref="compound">CheckableStack</ref> </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>pusage</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>On return, holds percentage of stack used (may be nullptr)</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Number of bytes that have not been used </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Diagnostics/StackChecker.h" line="63" column="25"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Diagnostics_1_1StackChecker_1a6d4a9c0ad885ec8c9d48a3f72432e83b" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool HamJet::RTE::Diagnostics::StackChecker::CheckGuards</definition>
+        <argsstring>(const uint8_t *pstart, uint32_t size)</argsstring>
+        <name>CheckGuards</name>
+        <qualifiedname>HamJet::RTE::Diagnostics::StackChecker::CheckGuards</qualifiedname>
+        <param>
+          <type>const uint8_t *</type>
+          <declname>pstart</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+<para>Checks guard values around a stack. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Returns false if guards OK, true if either guard has gone missing.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pstart</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to start of stack (NOT to guard) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Size of stack in bytes </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Diagnostics/StackChecker.h" line="71" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Diagnostics_1_1StackChecker_1a6559e9fbb6cdd340fded878d6937d136" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool HamJet::RTE::Diagnostics::StackChecker::CheckGuards</definition>
+        <argsstring>(const ICheckableStack *pstack)</argsstring>
+        <name>CheckGuards</name>
+        <qualifiedname>HamJet::RTE::Diagnostics::StackChecker::CheckGuards</qualifiedname>
+        <param>
+          <type>const <ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1ICheckableStack" kindref="compound">ICheckableStack</ref> *</type>
+          <declname>pstack</declname>
+        </param>
+        <briefdescription>
+<para>Checks guard values around a Thread&apos;s stack. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Returns false if guards OK, true if either guard has gone missing.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pstack</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to <ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1CheckableStack" kindref="compound">CheckableStack</ref> </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Diagnostics/StackChecker.h" line="78" column="21"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Diagnostics_1_1StackChecker_1ae77a5e6b2c711031c6b51714fd657857" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::RTE::Diagnostics::StackChecker::StackChecker</definition>
+        <argsstring>()=default</argsstring>
+        <name>StackChecker</name>
+        <qualifiedname>HamJet::RTE::Diagnostics::StackChecker::StackChecker</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Diagnostics/StackChecker.h" line="82" column="9"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Diagnostics/StackChecker.h" line="29" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Diagnostics/StackChecker.h" bodystart="30" bodyend="83"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1RTE_1_1Diagnostics_1_1StackChecker_1a86bdbf59a8b83e79f0334845f6ffde37" prot="public" virt="non-virtual"><scope>HamJet::RTE::Diagnostics::StackChecker</scope><name>BytesFree</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Diagnostics_1_1StackChecker_1a9fc84b9f0f721ce1e8df9cac2d2e7a00" prot="public" virt="non-virtual"><scope>HamJet::RTE::Diagnostics::StackChecker</scope><name>BytesFree</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Diagnostics_1_1StackChecker_1a6d4a9c0ad885ec8c9d48a3f72432e83b" prot="public" virt="non-virtual"><scope>HamJet::RTE::Diagnostics::StackChecker</scope><name>CheckGuards</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Diagnostics_1_1StackChecker_1a6559e9fbb6cdd340fded878d6937d136" prot="public" virt="non-virtual"><scope>HamJet::RTE::Diagnostics::StackChecker</scope><name>CheckGuards</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Diagnostics_1_1StackChecker_1a8d46af5261ca21c4c4a161965a0a0063" prot="public" virt="non-virtual"><scope>HamJet::RTE::Diagnostics::StackChecker</scope><name>Fill32</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Diagnostics_1_1StackChecker_1ac785ddf7ebd6640323942dd3c6a3e085" prot="public" virt="non-virtual"><scope>HamJet::RTE::Diagnostics::StackChecker</scope><name>Fill8</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Diagnostics_1_1StackChecker_1a33f8c257da643c83a664c5bb847d6b9a" prot="public" virt="non-virtual"><scope>HamJet::RTE::Diagnostics::StackChecker</scope><name>Guard</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Diagnostics_1_1StackChecker_1ae77a5e6b2c711031c6b51714fd657857" prot="private" virt="non-virtual"><scope>HamJet::RTE::Diagnostics::StackChecker</scope><name>StackChecker</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

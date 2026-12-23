@@ -1,0 +1,282 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter" kind="class" language="C++" prot="public">
+    <compoundname>HamJet::RTE::Utilities::FirstOrderFilter</compoundname>
+    <includes refid="FirstOrderFilter_8h" local="no">FirstOrderFilter.h</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter_1a483295034fcad397250af6fbf353cd93" prot="private" static="no" mutable="no">
+        <type>float</type>
+        <definition>float HamJet::RTE::Utilities::FirstOrderFilter::_filteredValue</definition>
+        <argsstring></argsstring>
+        <name>_filteredValue</name>
+        <qualifiedname>HamJet::RTE::Utilities::FirstOrderFilter::_filteredValue</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/FirstOrderFilter.h" line="80" column="15" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/FirstOrderFilter.h" bodystart="80" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter_1a031939958e0225d244a7c1ba8f18ffe3" prot="private" static="no" mutable="no">
+        <type>float</type>
+        <definition>float HamJet::RTE::Utilities::FirstOrderFilter::_maxFilteredValue</definition>
+        <argsstring></argsstring>
+        <name>_maxFilteredValue</name>
+        <qualifiedname>HamJet::RTE::Utilities::FirstOrderFilter::_maxFilteredValue</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/FirstOrderFilter.h" line="81" column="15" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/FirstOrderFilter.h" bodystart="81" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter_1a059ba6e2d9838f39f507b6280c119ca9" prot="private" static="no" mutable="no">
+        <type>float</type>
+        <definition>float HamJet::RTE::Utilities::FirstOrderFilter::_k</definition>
+        <argsstring></argsstring>
+        <name>_k</name>
+        <qualifiedname>HamJet::RTE::Utilities::FirstOrderFilter::_k</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/FirstOrderFilter.h" line="83" column="15" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/FirstOrderFilter.h" bodystart="83" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter_1a80935aa48a289fa4e464384da2b27d0f" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::RTE::Utilities::FirstOrderFilter::FirstOrderFilter</definition>
+        <argsstring>(float initial=0.0f)</argsstring>
+        <name>FirstOrderFilter</name>
+        <qualifiedname>HamJet::RTE::Utilities::FirstOrderFilter::FirstOrderFilter</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>initial</declname>
+          <defval>0.0f</defval>
+        </param>
+        <briefdescription>
+<para>Creates a new filter. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The default has an infinite time constant - i.e. all values pass through immediately. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/FirstOrderFilter.h" line="25" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter_1a7ad81015bbf400f74f9de3391acec6f1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::RTE::Utilities::FirstOrderFilter::Init</definition>
+        <argsstring>(float timeConstant, float sampleTime)</argsstring>
+        <name>Init</name>
+        <qualifiedname>HamJet::RTE::Utilities::FirstOrderFilter::Init</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>timeConstant</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>sampleTime</declname>
+        </param>
+        <briefdescription>
+<para>Initialise the filter with the time constant and sample time. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>timeConstant</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the time constant in s </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>sampleTime</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the time between calling <ref refid="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter_1a76e3f1ab20a5983e89157cf4d815df79" kindref="member">Step()</ref> in s </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/FirstOrderFilter.h" line="32" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter_1aff60aeb15a89d2f341a687b73cb24865" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool HamJet::RTE::Utilities::FirstOrderFilter::Enabled</definition>
+        <argsstring>()</argsstring>
+        <name>Enabled</name>
+        <qualifiedname>HamJet::RTE::Utilities::FirstOrderFilter::Enabled</qualifiedname>
+        <briefdescription>
+<para>Returns the enabled/disabled state of the filter. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>true if the filter is filtering, false if disabled - i.e. each <ref refid="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter_1a71ba307787ca419b005cb0f081b055c8" kindref="member">Get()</ref> is returning the previous <ref refid="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter_1a76e3f1ab20a5983e89157cf4d815df79" kindref="member">Step()</ref> value </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/FirstOrderFilter.h" line="39" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter_1a76e3f1ab20a5983e89157cf4d815df79" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>float</type>
+        <definition>float HamJet::RTE::Utilities::FirstOrderFilter::Step</definition>
+        <argsstring>(float value)</argsstring>
+        <name>Step</name>
+        <qualifiedname>HamJet::RTE::Utilities::FirstOrderFilter::Step</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Step the filter. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Takes the new input, filters it, and returns the filtered value.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the new input to be filtered</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>the filtered value </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/FirstOrderFilter.h" line="48" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter_1adf46f8ba12ca06932b5e21980b6247aa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>float</type>
+        <definition>float HamJet::RTE::Utilities::FirstOrderFilter::StepAngle</definition>
+        <argsstring>(float value)</argsstring>
+        <name>StepAngle</name>
+        <qualifiedname>HamJet::RTE::Utilities::FirstOrderFilter::StepAngle</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Step the filter with an angle between -PI and +PI. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Takes the new input, filters it, and returns the filtered value, always stepping the filter in the direction of the shortest distance to account for the fact that angles wrap.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the new input to be filtered</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>the filtered value </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/FirstOrderFilter.h" line="59" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter_1a71ba307787ca419b005cb0f081b055c8" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float HamJet::RTE::Utilities::FirstOrderFilter::Get</definition>
+        <argsstring>() const</argsstring>
+        <name>Get</name>
+        <qualifiedname>HamJet::RTE::Utilities::FirstOrderFilter::Get</qualifiedname>
+        <briefdescription>
+<para>Gets the most recent output of the filter. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>the filtered value </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/FirstOrderFilter.h" line="65" column="15" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/FirstOrderFilter.h" bodystart="65" bodyend="65"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter_1a3148476e5b8431fa0bee84c2f876d241" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float HamJet::RTE::Utilities::FirstOrderFilter::GetMaximum</definition>
+        <argsstring>() const</argsstring>
+        <name>GetMaximum</name>
+        <qualifiedname>HamJet::RTE::Utilities::FirstOrderFilter::GetMaximum</qualifiedname>
+        <briefdescription>
+<para>Gets the maximum output of the filter since last ResetMaximum event. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>the maximum filtered value </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/FirstOrderFilter.h" line="71" column="15" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/FirstOrderFilter.h" bodystart="71" bodyend="71"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter_1a90e555f2d4d4d32ec704224e072c5e98" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::RTE::Utilities::FirstOrderFilter::Reset</definition>
+        <argsstring>()</argsstring>
+        <name>Reset</name>
+        <qualifiedname>HamJet::RTE::Utilities::FirstOrderFilter::Reset</qualifiedname>
+        <briefdescription>
+<para>Resets the filtered value. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/FirstOrderFilter.h" line="74" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/FirstOrderFilter.h" bodystart="74" bodyend="74"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter_1a244a2a5fa4d3bf52d74573c595792b65" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::RTE::Utilities::FirstOrderFilter::ResetMaximum</definition>
+        <argsstring>()</argsstring>
+        <name>ResetMaximum</name>
+        <qualifiedname>HamJet::RTE::Utilities::FirstOrderFilter::ResetMaximum</qualifiedname>
+        <briefdescription>
+<para>Resets the maximum filtered value. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/FirstOrderFilter.h" line="77" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/FirstOrderFilter.h" bodystart="77" bodyend="77"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/FirstOrderFilter.h" line="19" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/FirstOrderFilter.h" bodystart="20" bodyend="85"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter_1a483295034fcad397250af6fbf353cd93" prot="private" virt="non-virtual"><scope>HamJet::RTE::Utilities::FirstOrderFilter</scope><name>_filteredValue</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter_1a059ba6e2d9838f39f507b6280c119ca9" prot="private" virt="non-virtual"><scope>HamJet::RTE::Utilities::FirstOrderFilter</scope><name>_k</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter_1a031939958e0225d244a7c1ba8f18ffe3" prot="private" virt="non-virtual"><scope>HamJet::RTE::Utilities::FirstOrderFilter</scope><name>_maxFilteredValue</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter_1aff60aeb15a89d2f341a687b73cb24865" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::FirstOrderFilter</scope><name>Enabled</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter_1a80935aa48a289fa4e464384da2b27d0f" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::FirstOrderFilter</scope><name>FirstOrderFilter</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter_1a71ba307787ca419b005cb0f081b055c8" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::FirstOrderFilter</scope><name>Get</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter_1a3148476e5b8431fa0bee84c2f876d241" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::FirstOrderFilter</scope><name>GetMaximum</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter_1a7ad81015bbf400f74f9de3391acec6f1" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::FirstOrderFilter</scope><name>Init</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter_1a90e555f2d4d4d32ec704224e072c5e98" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::FirstOrderFilter</scope><name>Reset</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter_1a244a2a5fa4d3bf52d74573c595792b65" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::FirstOrderFilter</scope><name>ResetMaximum</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter_1a76e3f1ab20a5983e89157cf4d815df79" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::FirstOrderFilter</scope><name>Step</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter_1adf46f8ba12ca06932b5e21980b6247aa" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::FirstOrderFilter</scope><name>StepAngle</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

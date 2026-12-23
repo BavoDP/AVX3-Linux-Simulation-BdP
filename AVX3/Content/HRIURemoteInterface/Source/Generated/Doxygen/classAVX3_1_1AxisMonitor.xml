@@ -1,0 +1,542 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1AxisMonitor" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::AxisMonitor</compoundname>
+    <includes refid="AxisMonitor_8h" local="no">AxisMonitor.h</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classAVX3_1_1AxisMonitor_1ad21fe63e6b98958d92df0270436f6b68" prot="public" static="no">
+        <type>bool()</type>
+        <definition>using AVX3::AxisMonitor::AxesEnabledFunction =  bool()</definition>
+        <argsstring></argsstring>
+        <name>AxesEnabledFunction</name>
+        <qualifiedname>AVX3::AxisMonitor::AxesEnabledFunction</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" line="32" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" bodystart="32" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1AxisMonitor_1a8e5c758e47808eaa2938f8633617671f" prot="public" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t AVX3::AxisMonitor::MaximumNumberOfAxes</definition>
+        <argsstring></argsstring>
+        <name>MaximumNumberOfAxes</name>
+        <qualifiedname>AVX3::AxisMonitor::MaximumNumberOfAxes</qualifiedname>
+        <initializer>= <ref refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ControlInput_1a2ec7e27f60221ac98c23a1a353d4c2f8" kindref="member">HamJet::Protocols::AVX3Protocol::ControlInput::PositionCapacity</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" line="30" column="27" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" bodystart="30" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1AxisMonitor_1a662841090ab434b18a9a6a05b3261064" prot="private" static="yes" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t AVX3::AxisMonitor::_faultMask</definition>
+        <argsstring></argsstring>
+        <name>_faultMask</name>
+        <qualifiedname>AVX3::AxisMonitor::_faultMask</qualifiedname>
+        <briefdescription>
+<para>A mask of those axes with faults. Indexed by AxisIdx. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" line="71" column="20" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" bodystart="71" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1AxisMonitor_1aa0dcede639b99043f84e43904fbde5a3" prot="private" static="yes" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t AVX3::AxisMonitor::_oorMask</definition>
+        <argsstring></argsstring>
+        <name>_oorMask</name>
+        <qualifiedname>AVX3::AxisMonitor::_oorMask</qualifiedname>
+        <briefdescription>
+<para>A mask of those axes out of range. Indexed by AxisIdx. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" line="73" column="20" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" bodystart="73" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1AxisMonitor_1ac7f3ef0354f57b6414b0ff05af3ccf19" prot="private" static="yes" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t AVX3::AxisMonitor::_overLimitMask</definition>
+        <argsstring></argsstring>
+        <name>_overLimitMask</name>
+        <qualifiedname>AVX3::AxisMonitor::_overLimitMask</qualifiedname>
+        <briefdescription>
+<para>A mask of those axes over limit. Indexed by AxisIdx. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" line="75" column="20" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" bodystart="75" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1AxisMonitor_1acb6cd99216627474604672eb085119a3" prot="private" static="yes" mutable="no">
+        <type><ref refid="classAVX3_1_1Axis" kindref="compound">Axis</ref> **</type>
+        <definition>Axis** AVX3::AxisMonitor::_ppaxes</definition>
+        <argsstring></argsstring>
+        <name>_ppaxes</name>
+        <qualifiedname>AVX3::AxisMonitor::_ppaxes</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" line="77" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" bodystart="77" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1AxisMonitor_1aa3bfe90c44ed396184cfed927c415b30" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::AxisMonitor::_axisIsInverted[MaximumNumberOfAxes]</definition>
+        <argsstring>[MaximumNumberOfAxes]</argsstring>
+        <name>_axisIsInverted</name>
+        <qualifiedname>AVX3::AxisMonitor::_axisIsInverted</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" line="78" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" bodystart="78" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1AxisMonitor_1a13aacd268df5469c8a9851c519affd32" prot="private" static="yes" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t AVX3::AxisMonitor::_naxes</definition>
+        <argsstring></argsstring>
+        <name>_naxes</name>
+        <qualifiedname>AVX3::AxisMonitor::_naxes</qualifiedname>
+        <briefdescription>
+<para>How many axes may be fitted. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" line="80" column="20" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" bodystart="80" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1AxisMonitor_1a4cbaa5476b653d25430b78be76e028ad" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+        <definition>HamJet::Comms::Network::NetworkPortReference AVX3::AxisMonitor::_sendPort</definition>
+        <argsstring></argsstring>
+        <name>_sendPort</name>
+        <qualifiedname>AVX3::AxisMonitor::_sendPort</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" line="81" column="57" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" bodystart="81" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1AxisMonitor_1ac9e2a88877cbd2c9c6c2ad18811f41fa" prot="private" static="yes" mutable="no">
+        <type><ref refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ControlInput" kindref="compound">HamJet::Protocols::AVX3Protocol::ControlInput</ref></type>
+        <definition>HamJet::Protocols::AVX3Protocol::ControlInput AVX3::AxisMonitor::_msg</definition>
+        <argsstring></argsstring>
+        <name>_msg</name>
+        <qualifiedname>AVX3::AxisMonitor::_msg</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" line="83" column="58" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" bodystart="83" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1AxisMonitor_1a8310a1565f200b5b2669d819f087e5ba" prot="private" static="yes" mutable="no">
+        <type><ref refid="classAVX3_1_1RateLimitedSender" kindref="compound">RateLimitedSender</ref></type>
+        <definition>RateLimitedSender AVX3::AxisMonitor::_controlInputSender</definition>
+        <argsstring></argsstring>
+        <name>_controlInputSender</name>
+        <qualifiedname>AVX3::AxisMonitor::_controlInputSender</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" line="84" column="30" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" bodystart="84" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1AxisMonitor_1a41c3b09d0614095467f5d3b6ab77ba7b" prot="private" static="yes" mutable="no">
+        <type>const <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1ExtendedControlSetContext" kindref="compound">HamJet::Models::SystemModels::AVX3::ExtendedControlSetContext</ref> *</type>
+        <definition>const HamJet::Models::SystemModels::AVX3::ExtendedControlSetContext* AVX3::AxisMonitor::_plocalContext</definition>
+        <argsstring></argsstring>
+        <name>_plocalContext</name>
+        <qualifiedname>AVX3::AxisMonitor::_plocalContext</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" line="86" column="80" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" bodystart="86" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1AxisMonitor_1a79215fe1c8addf4d7532e79d67416020" prot="private" static="yes" mutable="no">
+        <type><ref refid="classAVX3_1_1AxisMonitor_1ad21fe63e6b98958d92df0270436f6b68" kindref="member">AxesEnabledFunction</ref> *</type>
+        <definition>AxesEnabledFunction* AVX3::AxisMonitor::_paxesEnabled</definition>
+        <argsstring></argsstring>
+        <name>_paxesEnabled</name>
+        <qualifiedname>AVX3::AxisMonitor::_paxesEnabled</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" line="87" column="32" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" bodystart="87" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1AxisMonitor_1ad34403a01ff83d19af873d5ae12ca382" prot="private" static="yes" mutable="no">
+        <type><ref refid="classAVX3_1_1Button" kindref="compound">Button</ref> *</type>
+        <definition>Button* AVX3::AxisMonitor::_ptakeControlButton</definition>
+        <argsstring></argsstring>
+        <name>_ptakeControlButton</name>
+        <qualifiedname>AVX3::AxisMonitor::_ptakeControlButton</qualifiedname>
+        <briefdescription>
+<para>The take control button. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" line="90" column="19" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" bodystart="90" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classAVX3_1_1AxisMonitor_1ae27d5cdfed133482b1b5e7343873ed01" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::AxisMonitor::Init</definition>
+        <argsstring>(Axis *paxes[], uint_fast8_t naxes, Button *ptakeControlButton, AxesEnabledFunction *paxesEnabled=nullptr)</argsstring>
+        <name>Init</name>
+        <qualifiedname>AVX3::AxisMonitor::Init</qualifiedname>
+        <param>
+          <type><ref refid="classAVX3_1_1Axis" kindref="compound">Axis</ref> *</type>
+          <declname>paxes</declname>
+          <array>[]</array>
+        </param>
+        <param>
+          <type>uint_fast8_t</type>
+          <declname>naxes</declname>
+        </param>
+        <param>
+          <type><ref refid="classAVX3_1_1Button" kindref="compound">Button</ref> *</type>
+          <declname>ptakeControlButton</declname>
+        </param>
+        <param>
+          <type><ref refid="classAVX3_1_1AxisMonitor_1ad21fe63e6b98958d92df0270436f6b68" kindref="member">AxesEnabledFunction</ref> *</type>
+          <declname>paxesEnabled</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>Create and bind the axes according to the given mapping. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This is a static class located in &quot;Common&quot; with a &quot;Poll&quot; method. This means that if Node-Apps that don&apos;t have an <ref refid="classAVX3_1_1Axis" kindref="compound">Axis</ref> forget to exclude this header in their Doxygen file then the Poll will get called. If Init is NOT called, the <ref refid="classAVX3_1_1AxisMonitor" kindref="compound">AxisMonitor</ref> will do nothing, thereby preventing any unintended side-effects of <ref refid="classAVX3_1_1AxisMonitor_1a2140ce58589bbb8c6c663c0d11dd37e4" kindref="member">AxisMonitor::Poll</ref> being called in those cases. Unused Axes may have their pointer as &apos;nullptr&apos; in the array. If the &apos;axesEnabled&apos; function pointer is supplied, all Axes will be set to &apos;0&apos; when DISABLED (the function returns &apos;false&apos;). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" line="42" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1AxisMonitor_1a445786c6f1c6f9e2239ebd9c2d9bfd9b" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::AxisMonitor::SetAllAreInverted</definition>
+        <argsstring>(bool inverted)</argsstring>
+        <name>SetAllAreInverted</name>
+        <qualifiedname>AVX3::AxisMonitor::SetAllAreInverted</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>inverted</declname>
+        </param>
+        <briefdescription>
+<para>Set whether all fitted axes are inverted. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" line="46" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1AxisMonitor_1a420897870273edd8f4f71c0e20a76bb1" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::AxisMonitor::SetIsInverted</definition>
+        <argsstring>(bool inverted, uint_fast8_t axisIndex)</argsstring>
+        <name>SetIsInverted</name>
+        <qualifiedname>AVX3::AxisMonitor::SetIsInverted</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>inverted</declname>
+        </param>
+        <param>
+          <type>uint_fast8_t</type>
+          <declname>axisIndex</declname>
+        </param>
+        <briefdescription>
+<para>Set whether a specific axis is inverted. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" line="50" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1AxisMonitor_1ae2f88e3084e3f5afcd1a739877f10d0c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::AxisMonitor::AxisIsOK</definition>
+        <argsstring>(uint_fast8_t axisIndex)</argsstring>
+        <name>AxisIsOK</name>
+        <qualifiedname>AVX3::AxisMonitor::AxisIsOK</qualifiedname>
+        <param>
+          <type>uint_fast8_t</type>
+          <declname>axisIndex</declname>
+        </param>
+        <briefdescription>
+<para>Return true if faults, out of range, and over limit bits are not set for the given axis. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" line="54" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1AxisMonitor_1aee067987d8e79a16bb53390a017f4211" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::AxisMonitor::ConfigureForBoundNode</definition>
+        <argsstring>(const HamJet::Models::SystemModels::AVX3::ExtendedControlSetContext *plocalContext)</argsstring>
+        <name>ConfigureForBoundNode</name>
+        <qualifiedname>AVX3::AxisMonitor::ConfigureForBoundNode</qualifiedname>
+        <param>
+          <type>const <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1ExtendedControlSetContext" kindref="compound">HamJet::Models::SystemModels::AVX3::ExtendedControlSetContext</ref> *</type>
+          <declname>plocalContext</declname>
+        </param>
+        <briefdescription>
+<para>Setup for a &apos;Bound&apos; <ref refid="classAVX3_1_1Node" kindref="compound">Node</ref> by setting the local context. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This is used to determine whether the local node is in control. Note that the <ref refid="classAVX3_1_1Context" kindref="compound">Context</ref> may or may not actually have any shared control set indices. NOTE that setting this will automagically disable &apos;Unbound&apos; Rate-Limited Sender message rate. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" line="60" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1AxisMonitor_1ab666c43da02a6cdc8d22e2c7de8b4e53" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::AxisMonitor::ConfigureForUnboundNode</definition>
+        <argsstring>()</argsstring>
+        <name>ConfigureForUnboundNode</name>
+        <qualifiedname>AVX3::AxisMonitor::ConfigureForUnboundNode</qualifiedname>
+        <briefdescription>
+<para>Setup for an &apos;Unbound&apos; <ref refid="classAVX3_1_1Node" kindref="compound">Node</ref> - this will clear any local context and will automagically ENABLE &apos;Unbound&apos; Rate-Limited Sender message rate. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" line="64" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1AxisMonitor_1a2140ce58589bbb8c6c663c0d11dd37e4" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::AxisMonitor::Poll</definition>
+        <argsstring>()</argsstring>
+        <name>Poll</name>
+        <qualifiedname>AVX3::AxisMonitor::Poll</qualifiedname>
+        <briefdescription>
+<para>Read the calibrated input value, and send it if appropriate. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Drives the whole thing.</para>
+<para>Note that the following period must be a multiple of the schedule rate else this will beat with the sent PGNs.</para>
+<para>Poll every 10ms via the Command Tick loop Cannot be on the MainTick (at least on MBUs) as the ADCDriver (also used by the <ref refid="classAVX3_1_1Button" kindref="compound">Button</ref> Monitor) is not thread-safe! <ulink url="http://hamctl/trac/ticket/7428">http://hamctl/trac/ticket/7428</ulink></para>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 10)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" line="125" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1AxisMonitor_1a390b9ef063efc2dd103027b33147adbe" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::AxisMonitor::HandleFeedbackSync</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::RemoteController &amp;remoteController)</argsstring>
+        <name>HandleFeedbackSync</name>
+        <qualifiedname>AVX3::AxisMonitor::HandleFeedbackSync</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteController" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteController</ref> &amp;</type>
+          <declname>remoteController</declname>
+        </param>
+        <briefdescription>
+<para>Send the <ref refid="classAVX3_1_1Axis" kindref="compound">Axis</ref> immediately if we are in control on receipt of a FeedbackSync message. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(FeedbackSync, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" line="131" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1AxisMonitor_1a165311df0eef1feb54cb9c900e8427cf" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::AxisMonitor::HandleSystemNetworkEstablished</definition>
+        <argsstring>(HamJet::Comms::Network::NetworkPortReference networkReference)</argsstring>
+        <name>HandleSystemNetworkEstablished</name>
+        <qualifiedname>AVX3::AxisMonitor::HandleSystemNetworkEstablished</qualifiedname>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+          <declname>networkReference</declname>
+        </param>
+        <briefdescription>
+<para><ref refid="classAVX3_1_1AxisMonitor" kindref="compound">AxisMonitor</ref> always sends on System Network ONLY (of Single-Network Nodes). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(SystemNetworkEstablished, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" line="137" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classAVX3_1_1AxisMonitor_1a7f7fd6e9189cd9348efc1525b323d5a4" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::AxisMonitor::AxisMonitor</definition>
+        <argsstring>()</argsstring>
+        <name>AxisMonitor</name>
+        <qualifiedname>AVX3::AxisMonitor::AxisMonitor</qualifiedname>
+        <briefdescription>
+<para>Private constructor as this is a static class. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" line="68" column="5"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classAVX3_1_1AxisMonitor_1ad2a3c0edec54deb726a51eb731dcf1ba" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::AxisMonitor::ReadAll</definition>
+        <argsstring>()</argsstring>
+        <name>ReadAll</name>
+        <qualifiedname>AVX3::AxisMonitor::ReadAll</qualifiedname>
+        <briefdescription>
+<para>Read all active axes and store the Field data. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" line="94" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1AxisMonitor_1a3b18c367cf0a65685d011a793244ee17" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::AxisMonitor::UpdateAll</definition>
+        <argsstring>()</argsstring>
+        <name>UpdateAll</name>
+        <qualifiedname>AVX3::AxisMonitor::UpdateAll</qualifiedname>
+        <briefdescription>
+<para>Calibrate and check the read Field data for all active axes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" line="98" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1AxisMonitor_1ae6f2e2fb34ba71ac4f61acb6ee111c0b" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::AxisMonitor::AnyChanges</definition>
+        <argsstring>()</argsstring>
+        <name>AnyChanges</name>
+        <qualifiedname>AVX3::AxisMonitor::AnyChanges</qualifiedname>
+        <briefdescription>
+<para>Determine whether there are any changes in our axes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" line="102" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1AxisMonitor_1ae719518a1c2fba0dae6c4ae854ec7e22" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::AxisMonitor::AcknowledgeChanges</definition>
+        <argsstring>()</argsstring>
+        <name>AcknowledgeChanges</name>
+        <qualifiedname>AVX3::AxisMonitor::AcknowledgeChanges</qualifiedname>
+        <briefdescription>
+<para>Acknowledge changes in our axes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" line="106" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1AxisMonitor_1abd1f24d8ff42a818fba5091a6edd608e" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::AxisMonitor::UpdateMessage</definition>
+        <argsstring>()</argsstring>
+        <name>UpdateMessage</name>
+        <qualifiedname>AVX3::AxisMonitor::UpdateMessage</qualifiedname>
+        <briefdescription>
+<para>Update the fields of the message. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" line="110" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" line="24" column="1" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/AxisMonitor.h" bodystart="25" bodyend="139"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1AxisMonitor_1aa3bfe90c44ed396184cfed927c415b30" prot="private" virt="non-virtual"><scope>AVX3::AxisMonitor</scope><name>_axisIsInverted</name></member>
+      <member refid="classAVX3_1_1AxisMonitor_1a8310a1565f200b5b2669d819f087e5ba" prot="private" virt="non-virtual"><scope>AVX3::AxisMonitor</scope><name>_controlInputSender</name></member>
+      <member refid="classAVX3_1_1AxisMonitor_1a662841090ab434b18a9a6a05b3261064" prot="private" virt="non-virtual"><scope>AVX3::AxisMonitor</scope><name>_faultMask</name></member>
+      <member refid="classAVX3_1_1AxisMonitor_1ac9e2a88877cbd2c9c6c2ad18811f41fa" prot="private" virt="non-virtual"><scope>AVX3::AxisMonitor</scope><name>_msg</name></member>
+      <member refid="classAVX3_1_1AxisMonitor_1a13aacd268df5469c8a9851c519affd32" prot="private" virt="non-virtual"><scope>AVX3::AxisMonitor</scope><name>_naxes</name></member>
+      <member refid="classAVX3_1_1AxisMonitor_1aa0dcede639b99043f84e43904fbde5a3" prot="private" virt="non-virtual"><scope>AVX3::AxisMonitor</scope><name>_oorMask</name></member>
+      <member refid="classAVX3_1_1AxisMonitor_1ac7f3ef0354f57b6414b0ff05af3ccf19" prot="private" virt="non-virtual"><scope>AVX3::AxisMonitor</scope><name>_overLimitMask</name></member>
+      <member refid="classAVX3_1_1AxisMonitor_1a79215fe1c8addf4d7532e79d67416020" prot="private" virt="non-virtual"><scope>AVX3::AxisMonitor</scope><name>_paxesEnabled</name></member>
+      <member refid="classAVX3_1_1AxisMonitor_1a41c3b09d0614095467f5d3b6ab77ba7b" prot="private" virt="non-virtual"><scope>AVX3::AxisMonitor</scope><name>_plocalContext</name></member>
+      <member refid="classAVX3_1_1AxisMonitor_1acb6cd99216627474604672eb085119a3" prot="private" virt="non-virtual"><scope>AVX3::AxisMonitor</scope><name>_ppaxes</name></member>
+      <member refid="classAVX3_1_1AxisMonitor_1ad34403a01ff83d19af873d5ae12ca382" prot="private" virt="non-virtual"><scope>AVX3::AxisMonitor</scope><name>_ptakeControlButton</name></member>
+      <member refid="classAVX3_1_1AxisMonitor_1a4cbaa5476b653d25430b78be76e028ad" prot="private" virt="non-virtual"><scope>AVX3::AxisMonitor</scope><name>_sendPort</name></member>
+      <member refid="classAVX3_1_1AxisMonitor_1ae719518a1c2fba0dae6c4ae854ec7e22" prot="private" virt="non-virtual"><scope>AVX3::AxisMonitor</scope><name>AcknowledgeChanges</name></member>
+      <member refid="classAVX3_1_1AxisMonitor_1ae6f2e2fb34ba71ac4f61acb6ee111c0b" prot="private" virt="non-virtual"><scope>AVX3::AxisMonitor</scope><name>AnyChanges</name></member>
+      <member refid="classAVX3_1_1AxisMonitor_1ad21fe63e6b98958d92df0270436f6b68" prot="public" virt="non-virtual"><scope>AVX3::AxisMonitor</scope><name>AxesEnabledFunction</name></member>
+      <member refid="classAVX3_1_1AxisMonitor_1ae2f88e3084e3f5afcd1a739877f10d0c" prot="public" virt="non-virtual"><scope>AVX3::AxisMonitor</scope><name>AxisIsOK</name></member>
+      <member refid="classAVX3_1_1AxisMonitor_1a7f7fd6e9189cd9348efc1525b323d5a4" prot="private" virt="non-virtual"><scope>AVX3::AxisMonitor</scope><name>AxisMonitor</name></member>
+      <member refid="classAVX3_1_1AxisMonitor_1aee067987d8e79a16bb53390a017f4211" prot="public" virt="non-virtual"><scope>AVX3::AxisMonitor</scope><name>ConfigureForBoundNode</name></member>
+      <member refid="classAVX3_1_1AxisMonitor_1ab666c43da02a6cdc8d22e2c7de8b4e53" prot="public" virt="non-virtual"><scope>AVX3::AxisMonitor</scope><name>ConfigureForUnboundNode</name></member>
+      <member refid="classAVX3_1_1AxisMonitor_1a390b9ef063efc2dd103027b33147adbe" prot="public" virt="non-virtual"><scope>AVX3::AxisMonitor</scope><name>HandleFeedbackSync</name></member>
+      <member refid="classAVX3_1_1AxisMonitor_1a165311df0eef1feb54cb9c900e8427cf" prot="public" virt="non-virtual"><scope>AVX3::AxisMonitor</scope><name>HandleSystemNetworkEstablished</name></member>
+      <member refid="classAVX3_1_1AxisMonitor_1ae27d5cdfed133482b1b5e7343873ed01" prot="public" virt="non-virtual"><scope>AVX3::AxisMonitor</scope><name>Init</name></member>
+      <member refid="classAVX3_1_1AxisMonitor_1a8e5c758e47808eaa2938f8633617671f" prot="public" virt="non-virtual"><scope>AVX3::AxisMonitor</scope><name>MaximumNumberOfAxes</name></member>
+      <member refid="classAVX3_1_1AxisMonitor_1a2140ce58589bbb8c6c663c0d11dd37e4" prot="public" virt="non-virtual"><scope>AVX3::AxisMonitor</scope><name>Poll</name></member>
+      <member refid="classAVX3_1_1AxisMonitor_1ad2a3c0edec54deb726a51eb731dcf1ba" prot="private" virt="non-virtual"><scope>AVX3::AxisMonitor</scope><name>ReadAll</name></member>
+      <member refid="classAVX3_1_1AxisMonitor_1a445786c6f1c6f9e2239ebd9c2d9bfd9b" prot="public" virt="non-virtual"><scope>AVX3::AxisMonitor</scope><name>SetAllAreInverted</name></member>
+      <member refid="classAVX3_1_1AxisMonitor_1a420897870273edd8f4f71c0e20a76bb1" prot="public" virt="non-virtual"><scope>AVX3::AxisMonitor</scope><name>SetIsInverted</name></member>
+      <member refid="classAVX3_1_1AxisMonitor_1a3b18c367cf0a65685d011a793244ee17" prot="private" virt="non-virtual"><scope>AVX3::AxisMonitor</scope><name>UpdateAll</name></member>
+      <member refid="classAVX3_1_1AxisMonitor_1abd1f24d8ff42a818fba5091a6edd608e" prot="private" virt="non-virtual"><scope>AVX3::AxisMonitor</scope><name>UpdateMessage</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

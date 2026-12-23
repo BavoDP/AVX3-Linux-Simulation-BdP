@@ -1,0 +1,968 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1EngineStateManager" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::EngineStateManager</compoundname>
+    <includes refid="EngineStateManager_8h" local="no">EngineStateManager.h</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="enum" id="classAVX3_1_1EngineStateManager_1a672eef2801cf7a6599555967bd9f49f7" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>EngineState</name>
+        <qualifiedname>AVX3::EngineStateManager::EngineState</qualifiedname>
+        <enumvalue id="classAVX3_1_1EngineStateManager_1a672eef2801cf7a6599555967bd9f49f7adff5a019f02e5df1ece8c09bb93f3f22" prot="public">
+          <name>NotFitted</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1EngineStateManager_1a672eef2801cf7a6599555967bd9f49f7ab423abbdb9f034b73a149ac455118675" prot="public">
+          <name>IsRunning</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1EngineStateManager_1a672eef2801cf7a6599555967bd9f49f7a94c5bb6d08db7a4b0105fa3c309f7eea" prot="public">
+          <name>IsStopped</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1EngineStateManager_1a672eef2801cf7a6599555967bd9f49f7a902b0d55fddef6f8d651fe1035b7d4bd" prot="public">
+          <name>Error</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="42" column="9" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" bodystart="43" bodyend="48"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1EngineStateManager_1a5a91169d717447cf6dc21262ccf59518" prot="private" static="yes" mutable="no">
+        <type>HamJet::Drivers::HWMap::InputPin</type>
+        <definition>HamJet::Drivers::HWMap::InputPin AVX3::EngineStateManager::_engineRunningStatePin</definition>
+        <argsstring></argsstring>
+        <name>_engineRunningStatePin</name>
+        <qualifiedname>AVX3::EngineStateManager::_engineRunningStatePin</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="198" column="49" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" bodystart="198" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1EngineStateManager_1a0bbfb62dd64f0e539bd14eb7074b1a1a" prot="private" static="yes" mutable="no">
+        <type><ref refid="classAVX3_1_1PulseSequenceBasedRPMSensor" kindref="compound">PulseSequenceBasedRPMSensor</ref></type>
+        <definition>PulseSequenceBasedRPMSensor AVX3::EngineStateManager::_enginePulseRPMSensor</definition>
+        <argsstring></argsstring>
+        <name>_enginePulseRPMSensor</name>
+        <qualifiedname>AVX3::EngineStateManager::_enginePulseRPMSensor</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="199" column="44" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" bodystart="199" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1EngineStateManager_1af9d3312661bb77993ce87ed8a813045e" prot="private" static="yes" mutable="no">
+        <type>HamJet::Drivers::HWMap::InputPin</type>
+        <definition>HamJet::Drivers::HWMap::InputPin AVX3::EngineStateManager::_engineInLocalStatePin</definition>
+        <argsstring></argsstring>
+        <name>_engineInLocalStatePin</name>
+        <qualifiedname>AVX3::EngineStateManager::_engineInLocalStatePin</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="200" column="49" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" bodystart="200" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1EngineStateManager_1a02b8141fc33fce0ec28707571c25ddbe" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::EngineStateManager::_engineStartEnable</definition>
+        <argsstring></argsstring>
+        <name>_engineStartEnable</name>
+        <qualifiedname>AVX3::EngineStateManager::_engineStartEnable</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="202" column="21" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" bodystart="202" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1EngineStateManager_1ac4ed1062511ce745ab7bdb9f4524db6f" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::EngineStateManager::_gearboxDemandingNeutral</definition>
+        <argsstring></argsstring>
+        <name>_gearboxDemandingNeutral</name>
+        <qualifiedname>AVX3::EngineStateManager::_gearboxDemandingNeutral</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="203" column="21" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" bodystart="203" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1EngineStateManager_1a47c756e90bb2d422de9f9acbe91221a7" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::EngineStateManager::_gearboxFeedbackNeutral</definition>
+        <argsstring></argsstring>
+        <name>_gearboxFeedbackNeutral</name>
+        <qualifiedname>AVX3::EngineStateManager::_gearboxFeedbackNeutral</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="204" column="21" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" bodystart="204" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1EngineStateManager_1a38b1c7dbb287ce1d18fdb35bca312856" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::EngineStateManager::_demandOrControlInputAtZero</definition>
+        <argsstring></argsstring>
+        <name>_demandOrControlInputAtZero</name>
+        <qualifiedname>AVX3::EngineStateManager::_demandOrControlInputAtZero</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="205" column="21" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" bodystart="205" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1EngineStateManager_1a829c8960989ce4e5dd5db8bf275aaa6a" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::EngineStateManager::_inBackupOrThrottleShutdown</definition>
+        <argsstring></argsstring>
+        <name>_inBackupOrThrottleShutdown</name>
+        <qualifiedname>AVX3::EngineStateManager::_inBackupOrThrottleShutdown</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="206" column="21" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" bodystart="206" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1EngineStateManager_1a49fa7b94fbe6a7e529b4042d2a2e1b43" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::EngineStateManager::_idleThrottle</definition>
+        <argsstring></argsstring>
+        <name>_idleThrottle</name>
+        <qualifiedname>AVX3::EngineStateManager::_idleThrottle</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="207" column="21" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" bodystart="207" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1EngineStateManager_1aa5eb5d9e096c541a1fa670311c865ab9" prot="private" static="yes" mutable="no">
+        <type>HamJet::Types::HJTypes::PercentageLowShorter</type>
+        <definition>HamJet::Types::HJTypes::PercentageLowShorter AVX3::EngineStateManager::_minimumThrottle</definition>
+        <argsstring></argsstring>
+        <name>_minimumThrottle</name>
+        <qualifiedname>AVX3::EngineStateManager::_minimumThrottle</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="208" column="61" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" bodystart="208" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1EngineStateManager_1af4b311fdd85c6e4404f238fafb9f701d" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::EngineStateManager::_indicateEngineStartInhibited</definition>
+        <argsstring></argsstring>
+        <name>_indicateEngineStartInhibited</name>
+        <qualifiedname>AVX3::EngineStateManager::_indicateEngineStartInhibited</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="210" column="21" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" bodystart="210" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1EngineStateManager_1a2a40c1a64c4fa340c9448757df3de647" prot="private" static="yes" mutable="no">
+        <type><ref refid="classAVX3_1_1EngineStateManager_1a672eef2801cf7a6599555967bd9f49f7" kindref="member">EngineState</ref></type>
+        <definition>EngineState AVX3::EngineStateManager::_ecuBasedEngineState</definition>
+        <argsstring></argsstring>
+        <name>_ecuBasedEngineState</name>
+        <qualifiedname>AVX3::EngineStateManager::_ecuBasedEngineState</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="212" column="28" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" bodystart="212" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1EngineStateManager_1ad73b1eb07d95557a8d8efb019e0322f6" prot="private" static="yes" mutable="no">
+        <type><ref refid="classAVX3_1_1EngineStateManager_1a672eef2801cf7a6599555967bd9f49f7" kindref="member">EngineState</ref></type>
+        <definition>EngineState AVX3::EngineStateManager::_jetRPMBasedEngineState</definition>
+        <argsstring></argsstring>
+        <name>_jetRPMBasedEngineState</name>
+        <qualifiedname>AVX3::EngineStateManager::_jetRPMBasedEngineState</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="213" column="28" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" bodystart="213" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1EngineStateManager_1a9a60a77bd15595c19b5bd9619328fceb" prot="private" static="yes" mutable="no">
+        <type><ref refid="classAVX3_1_1EngineStateManager_1a672eef2801cf7a6599555967bd9f49f7" kindref="member">EngineState</ref></type>
+        <definition>EngineState AVX3::EngineStateManager::_jhpuBasedEngineState</definition>
+        <argsstring></argsstring>
+        <name>_jhpuBasedEngineState</name>
+        <qualifiedname>AVX3::EngineStateManager::_jhpuBasedEngineState</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="214" column="28" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" bodystart="214" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1EngineStateManager_1a3279170860f90a9f51a55c4b96ee2c63" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Timing_1_1ExpiryTimer" kindref="compound">HamJet::RTE::Timing::ExpiryTimer</ref></type>
+        <definition>HamJet::RTE::Timing::ExpiryTimer AVX3::EngineStateManager::_checkEngineStateDelayTimer</definition>
+        <argsstring></argsstring>
+        <name>_checkEngineStateDelayTimer</name>
+        <qualifiedname>AVX3::EngineStateManager::_checkEngineStateDelayTimer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="217" column="49" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" bodystart="217" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1EngineStateManager_1a765f1adb812155bb1d2cab5467c92938" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Utilities_1_1ChangeDetector" kindref="compound">HamJet::RTE::Utilities::ChangeDetector</ref>&lt; bool &gt;</type>
+        <definition>HamJet::RTE::Utilities::ChangeDetector&lt;bool&gt; AVX3::EngineStateManager::_engineInLocal</definition>
+        <argsstring></argsstring>
+        <name>_engineInLocal</name>
+        <qualifiedname>AVX3::EngineStateManager::_engineInLocal</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="219" column="55" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" bodystart="219" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1EngineStateManager_1a0a3355697cb8bd8f698cd46f5e17ee34" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::EngineStateManager::_engineIgnition</definition>
+        <argsstring></argsstring>
+        <name>_engineIgnition</name>
+        <qualifiedname>AVX3::EngineStateManager::_engineIgnition</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="221" column="21" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" bodystart="221" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1EngineStateManager_1af2146ea1aa961a3e80dc12aaa0cd31a4" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::EngineStateManager::_engineStart</definition>
+        <argsstring></argsstring>
+        <name>_engineStart</name>
+        <qualifiedname>AVX3::EngineStateManager::_engineStart</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="222" column="21" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" bodystart="222" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1EngineStateManager_1a9d183da5e924b842cc7ce5f6373e4b48" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::EngineStateManager::_attemptedEngineStopAtLeastOnce</definition>
+        <argsstring></argsstring>
+        <name>_attemptedEngineStopAtLeastOnce</name>
+        <qualifiedname>AVX3::EngineStateManager::_attemptedEngineStopAtLeastOnce</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="223" column="21" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" bodystart="223" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classAVX3_1_1EngineStateManager_1a9e57390dee9c1a9f8ecb5fc9ec9f00bf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class ::TestEngineStateManager</definition>
+        <argsstring></argsstring>
+        <name>::TestEngineStateManager</name>
+        <qualifiedname>AVX3::EngineStateManager::TestEngineStateManager</qualifiedname>
+        <param>
+          <type>::TestEngineStateManager</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="225" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" bodystart="225" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classAVX3_1_1EngineStateManager_1a79d88e4ff8cbe42471ab63d14261962f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::EngineStateManager::Init</definition>
+        <argsstring>(HamJet::Drivers::HWMap::InputPin engineRunningStatePin, HamJet::Drivers::HWMap::CaptureChannel engineRPMSensorChannel, HamJet::Drivers::HWMap::InputPin engineInLocalStatePin)</argsstring>
+        <name>Init</name>
+        <qualifiedname>AVX3::EngineStateManager::Init</qualifiedname>
+        <param>
+          <type>HamJet::Drivers::HWMap::InputPin</type>
+          <declname>engineRunningStatePin</declname>
+        </param>
+        <param>
+          <type>HamJet::Drivers::HWMap::CaptureChannel</type>
+          <declname>engineRPMSensorChannel</declname>
+        </param>
+        <param>
+          <type>HamJet::Drivers::HWMap::InputPin</type>
+          <declname>engineInLocalStatePin</declname>
+        </param>
+        <briefdescription>
+<para>Initialise. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="52" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EngineStateManager_1a773c8aaa42b67e7a7c46af4f15c092eb" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>const char *</type>
+        <definition>static const char * AVX3::EngineStateManager::ParametersAreSupported</definition>
+        <argsstring>(EngineStateManagerParameterData &amp;parameters, EngineStateManagerConfigurationData &amp;configuration)</argsstring>
+        <name>ParametersAreSupported</name>
+        <qualifiedname>AVX3::EngineStateManager::ParametersAreSupported</qualifiedname>
+        <param>
+          <type><ref refid="structAVX3_1_1EngineStateManagerParameterData" kindref="compound">EngineStateManagerParameterData</ref> &amp;</type>
+          <declname>parameters</declname>
+        </param>
+        <param>
+          <type><ref refid="structAVX3_1_1EngineStateManagerConfigurationData" kindref="compound">EngineStateManagerConfigurationData</ref> &amp;</type>
+          <declname>configuration</declname>
+        </param>
+        <briefdescription>
+<para>Get whether the Parameters are supported. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Returns a diagnostic string if they are not, nullptr otherwise. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="59" column="27"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EngineStateManager_1a632add5d3bebf82902144a14f8425cda" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::EngineStateManager::HandleNewParametersLoaded</definition>
+        <argsstring>()</argsstring>
+        <name>HandleNewParametersLoaded</name>
+        <qualifiedname>AVX3::EngineStateManager::HandleNewParametersLoaded</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(NewParametersLoaded, Function )</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="64" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EngineStateManager_1a7e10bebca7952daeea41175729d68867" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::EngineStateManager::UpdateEngineRPMSensor</definition>
+        <argsstring>()</argsstring>
+        <name>UpdateEngineRPMSensor</name>
+        <qualifiedname>AVX3::EngineStateManager::UpdateEngineRPMSensor</qualifiedname>
+        <briefdescription>
+<para>Update the Engine RPM <ref refid="classAVX3_1_1Sensor" kindref="compound">Sensor</ref> (if fitted) every 100 ms via the Command SystemTick loop. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 100)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="70" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EngineStateManager_1a36d68726e1d2cf329680b467ff3b24cf" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::EngineStateManager::UpdateECUBasedEngineState</definition>
+        <argsstring>()</argsstring>
+        <name>UpdateECUBasedEngineState</name>
+        <qualifiedname>AVX3::EngineStateManager::UpdateECUBasedEngineState</qualifiedname>
+        <briefdescription>
+<para>Update the Engine State every 500 ms via the Command SystemTick loop. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 500)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="76" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EngineStateManager_1a0045cd78d744f62b00ba37a84ff1d9e9" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::EngineStateManager::Tick</definition>
+        <argsstring>()</argsstring>
+        <name>Tick</name>
+        <qualifiedname>AVX3::EngineStateManager::Tick</qualifiedname>
+        <briefdescription>
+<para>check timer expiry </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 200)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="82" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EngineStateManager_1a71d5ce5319edef2e9265a3ade88c3aa2" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::EngineStateManager::HandleJetControlSteeringFeedbackUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::JetSteering &amp;owner, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleJetControlSteeringFeedbackUpdated</name>
+        <qualifiedname>AVX3::EngineStateManager::HandleJetControlSteeringFeedbackUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1JetSteering" kindref="compound">HamJet::Models::SystemModels::AVX3::JetSteering</ref> &amp;</type>
+          <declname>owner</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+<para>Actually, we&apos;re only interested in the RPM... </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(JetControlSteeringFeedbackUpdated, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="87" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EngineStateManager_1a7ebe51ef7f4ae6933b6b20baf1929b5f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::EngineStateManager::HandleJetHydraulicOilSensorsUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::JetReverse &amp;owner, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleJetHydraulicOilSensorsUpdated</name>
+        <qualifiedname>AVX3::EngineStateManager::HandleJetHydraulicOilSensorsUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1JetReverse" kindref="compound">HamJet::Models::SystemModels::AVX3::JetReverse</ref> &amp;</type>
+          <declname>owner</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+<para>Actually, we&apos;re only interested in the JHPU Pressure... </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(JetHydraulicOilSensorsUpdated, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="93" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EngineStateManager_1a6c9ab97949698a173bafd97b33458f97" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::EngineStateManager::HandleRemotePropulsionDemandUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::RemoteDemandController &amp;remoteDemandController, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleRemotePropulsionDemandUpdated</name>
+        <qualifiedname>AVX3::EngineStateManager::HandleRemotePropulsionDemandUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteDemandController" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteDemandController</ref> &amp;</type>
+          <declname>remoteDemandController</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(RemotePropulsionDemandUpdated, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="98" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EngineStateManager_1adad4f83c923e98297ffe1ba59fca5752" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::EngineStateManager::HandlePropulsionOutputUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::PropulsionOutputController &amp;propulsionOutputController, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandlePropulsionOutputUpdated</name>
+        <qualifiedname>AVX3::EngineStateManager::HandlePropulsionOutputUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1PropulsionOutputController" kindref="compound">HamJet::Models::SystemModels::AVX3::PropulsionOutputController</ref> &amp;</type>
+          <declname>propulsionOutputController</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(PropulsionOutputUpdated, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="103" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EngineStateManager_1a57a8060b1c07826157aed4512f8f8caf" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::EngineStateManager::HandlePowertrainOutputUpdated</definition>
+        <argsstring>(const HamJet::Models::SystemModels::AVX3::PropulsionOutputController &amp;propulsionOutputController, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandlePowertrainOutputUpdated</name>
+        <qualifiedname>AVX3::EngineStateManager::HandlePowertrainOutputUpdated</qualifiedname>
+        <param>
+          <type>const <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1PropulsionOutputController" kindref="compound">HamJet::Models::SystemModels::AVX3::PropulsionOutputController</ref> &amp;</type>
+          <declname>propulsionOutputController</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(PowertrainOutputUpdated, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="108" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EngineStateManager_1aec5a1c03c81d9ad5d943673885ff779d" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::EngineStateManager::HandleControlGearboxFeedbackUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::Gearbox &amp;gearbox, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleControlGearboxFeedbackUpdated</name>
+        <qualifiedname>AVX3::EngineStateManager::HandleControlGearboxFeedbackUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1Gearbox" kindref="compound">HamJet::Models::SystemModels::AVX3::Gearbox</ref> &amp;</type>
+          <declname>gearbox</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(ControlGearboxFeedbackUpdated, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="113" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EngineStateManager_1a73bfbee6f75addbf161a7837f5cd4a56" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::EngineStateManager::HandleOperatingConditionSTMStateChanged</definition>
+        <argsstring>(const OperatingConditionSTM *psignallingSTM, OperatingConditionSTM::State previous, OperatingConditionSTM::State current)</argsstring>
+        <name>HandleOperatingConditionSTMStateChanged</name>
+        <qualifiedname>AVX3::EngineStateManager::HandleOperatingConditionSTMStateChanged</qualifiedname>
+        <param>
+          <type>const <ref refid="classAVX3_1_1OperatingConditionSTM" kindref="compound">OperatingConditionSTM</ref> *</type>
+          <declname>psignallingSTM</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceAVX3_1a1e48b683fd29f5a6725aefd9d2d61335" kindref="member">OperatingConditionSTM::State</ref></type>
+          <declname>previous</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceAVX3_1a1e48b683fd29f5a6725aefd9d2d61335" kindref="member">OperatingConditionSTM::State</ref></type>
+          <declname>current</declname>
+        </param>
+        <briefdescription>
+<para>Handler for changes to the operating condition to reset state on Stopped. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(OperatingConditionSTMStateChanged, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="120" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EngineStateManager_1a992291ae75b7ebfc35048aca3d79bc94" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::EngineStateManager::EngineStartInhibitedFaultIsPresent</definition>
+        <argsstring>()</argsstring>
+        <name>EngineStartInhibitedFaultIsPresent</name>
+        <qualifiedname>AVX3::EngineStateManager::EngineStartInhibitedFaultIsPresent</qualifiedname>
+        <briefdescription>
+<para>True if engine start inhibited fault is present. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="125" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EngineStateManager_1a9e186650bc2dc428085cc6ad1794a44b" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classAVX3_1_1EngineStateManager_1a672eef2801cf7a6599555967bd9f49f7" kindref="member">EngineState</ref></type>
+        <definition>static EngineState AVX3::EngineStateManager::ECUBasedEngineState</definition>
+        <argsstring>()</argsstring>
+        <name>ECUBasedEngineState</name>
+        <qualifiedname>AVX3::EngineStateManager::ECUBasedEngineState</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="127" column="28" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" bodystart="127" bodyend="127"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EngineStateManager_1a8096f766d6c367e46a147db80d3358f0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::RPM</type>
+        <definition>static HamJet::Types::HJTypes::RPM AVX3::EngineStateManager::ECUBasedEngineRPM</definition>
+        <argsstring>()</argsstring>
+        <name>ECUBasedEngineRPM</name>
+        <qualifiedname>AVX3::EngineStateManager::ECUBasedEngineRPM</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="129" column="44"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EngineStateManager_1a04fe487c481d60180d880ef2e9ee307e" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::EngineStateManager::EngineInLocal</definition>
+        <argsstring>()</argsstring>
+        <name>EngineInLocal</name>
+        <qualifiedname>AVX3::EngineStateManager::EngineInLocal</qualifiedname>
+        <briefdescription>
+<para>Return true if engine in local is active. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="133" column="21" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" bodystart="133" bodyend="133"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EngineStateManager_1a270f4a1e5353d46cde890ab49ebba36f" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::EngineStateManager::EngineIgnitionRelayIsActive</definition>
+        <argsstring>()</argsstring>
+        <name>EngineIgnitionRelayIsActive</name>
+        <qualifiedname>AVX3::EngineStateManager::EngineIgnitionRelayIsActive</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="136" column="21" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" bodystart="136" bodyend="136"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EngineStateManager_1a04e0b8cac8add05a8f568a7216bd2fd0" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::EngineStateManager::EngineStartRelayIsActive</definition>
+        <argsstring>()</argsstring>
+        <name>EngineStartRelayIsActive</name>
+        <qualifiedname>AVX3::EngineStateManager::EngineStartRelayIsActive</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="137" column="21" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" bodystart="137" bodyend="137"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EngineStateManager_1a628b2357a9a9ced8baa5e048b17542cc" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::EngineStateManager::EngineIsRunning</definition>
+        <argsstring>()</argsstring>
+        <name>EngineIsRunning</name>
+        <qualifiedname>AVX3::EngineStateManager::EngineIsRunning</qualifiedname>
+        <briefdescription>
+<para>Get whether the Engine is running. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If the Inputs cannot be read, returns false. This may be called very often, so the implementation should take care not to introduce any long running functions. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="143" column="21" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" bodystart="143" bodyend="143"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EngineStateManager_1aac058c6eecf41f554fdee98ada776553" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::EngineStateManager::TryToStartEngine</definition>
+        <argsstring>()</argsstring>
+        <name>TryToStartEngine</name>
+        <qualifiedname>AVX3::EngineStateManager::TryToStartEngine</qualifiedname>
+        <briefdescription>
+<para>Returns true when it has either started or given up. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Automatically stops running the starter once the Engine has started, so either this MUST be called until it returns true, or RestoreIgnition must be called instead when giving up.</para>
+<para>It is safe to call this while the engine is running, it will just return true on the first call. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="153" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EngineStateManager_1aab918a9db111ceb3bbf04df1cad691fc" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::EngineStateManager::TryToStopEngine</definition>
+        <argsstring>()</argsstring>
+        <name>TryToStopEngine</name>
+        <qualifiedname>AVX3::EngineStateManager::TryToStopEngine</qualifiedname>
+        <briefdescription>
+<para>Returns true when the engine has stopped. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Automatically Restores the normal Ignition on success, so either this MUST be called until it returns true, or RestoreIgnition must be called instead when giving up.</para>
+<para>It is safe to call this while the engine is stopped, it will just return true on the first call. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="163" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EngineStateManager_1a17275b38747a762e5ff1fdba94a13b98" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::EngineStateManager::RestoreNormalIgnition</definition>
+        <argsstring>()</argsstring>
+        <name>RestoreNormalIgnition</name>
+        <qualifiedname>AVX3::EngineStateManager::RestoreNormalIgnition</qualifiedname>
+        <briefdescription>
+<para>Call this to give up before TryToStartEngine or TryToStopEngine returns true. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This is required to avoid AVX permanently disabling the ignition, or running the starter after giving up! It is safe to call this at any time. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="170" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EngineStateManager_1a325f8823b1296311cf98517bef523222" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::EngineStateManager::AttemptedEngineStopAtLeastOnce</definition>
+        <argsstring>()</argsstring>
+        <name>AttemptedEngineStopAtLeastOnce</name>
+        <qualifiedname>AVX3::EngineStateManager::AttemptedEngineStopAtLeastOnce</qualifiedname>
+        <briefdescription>
+<para>We may be configured to not automatically start the Engine before the operator has had a chance to check the Engine. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>We detect this condition by checking that we&apos;ve actually stopped it previously, therefore it should be safe for us to start it again. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="176" column="21" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" bodystart="176" bodyend="176"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classAVX3_1_1EngineStateManager_1aac93b36831516da07aba9c6183d8889a" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::EngineStateManager::EngineStateManager</definition>
+        <argsstring>()=delete</argsstring>
+        <name>EngineStateManager</name>
+        <qualifiedname>AVX3::EngineStateManager::EngineStateManager</qualifiedname>
+        <briefdescription>
+<para>Private constructor as this is a static class. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="180" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EngineStateManager_1a9ab24c76e8f39a65c7f83c70227a20c9" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::EngineStateManager::~EngineStateManager</definition>
+        <argsstring>()=delete</argsstring>
+        <name>~EngineStateManager</name>
+        <qualifiedname>AVX3::EngineStateManager::~EngineStateManager</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="181" column="9"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classAVX3_1_1EngineStateManager_1a434c42dc25968367c5240ab939055358" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::EngineStateManager::EngineInLocalChanged</definition>
+        <argsstring>()</argsstring>
+        <name>EngineInLocalChanged</name>
+        <qualifiedname>AVX3::EngineStateManager::EngineInLocalChanged</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Trigger(EngineInLocalChanged, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="185" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EngineStateManager_1a832969eced5dea4d83261bea1049c05d" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::EngineStateManager::UpdateEngineStartEnable</definition>
+        <argsstring>()</argsstring>
+        <name>UpdateEngineStartEnable</name>
+        <qualifiedname>AVX3::EngineStateManager::UpdateEngineStartEnable</qualifiedname>
+        <briefdescription>
+<para>Update Engine Start Enable output. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="189" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EngineStateManager_1a828e733a75b297b66f1085325ac55e01" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classAVX3_1_1EngineStateManager_1a672eef2801cf7a6599555967bd9f49f7" kindref="member">EngineState</ref></type>
+        <definition>static EngineState AVX3::EngineStateManager::State</definition>
+        <argsstring>()</argsstring>
+        <name>State</name>
+        <qualifiedname>AVX3::EngineStateManager::State</qualifiedname>
+        <briefdescription>
+<para>Get the overall engine state according to either the ECU or Jet. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="192" column="28"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1EngineStateManager_1afe74558beaff5dbe0c263c3f3645c7f3" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::EngineStateManager::IsValid</definition>
+        <argsstring>(EngineState engineState)</argsstring>
+        <name>IsValid</name>
+        <qualifiedname>AVX3::EngineStateManager::IsValid</qualifiedname>
+        <param>
+          <type><ref refid="classAVX3_1_1EngineStateManager_1a672eef2801cf7a6599555967bd9f49f7" kindref="member">EngineState</ref></type>
+          <declname>engineState</declname>
+        </param>
+        <briefdescription>
+<para>Helper function. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>NoInputs and <ref refid="structAVX3_1_1Error" kindref="compound">Error</ref> are not valid. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="196" column="21"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" line="39" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/EngineStateManager.h" bodystart="40" bodyend="226"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1EngineStateManager_1a9e57390dee9c1a9f8ecb5fc9ec9f00bf" prot="public" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>::TestEngineStateManager</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1a9d183da5e924b842cc7ce5f6373e4b48" prot="private" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>_attemptedEngineStopAtLeastOnce</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1a3279170860f90a9f51a55c4b96ee2c63" prot="private" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>_checkEngineStateDelayTimer</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1a38b1c7dbb287ce1d18fdb35bca312856" prot="private" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>_demandOrControlInputAtZero</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1a2a40c1a64c4fa340c9448757df3de647" prot="private" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>_ecuBasedEngineState</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1a0a3355697cb8bd8f698cd46f5e17ee34" prot="private" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>_engineIgnition</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1a765f1adb812155bb1d2cab5467c92938" prot="private" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>_engineInLocal</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1af9d3312661bb77993ce87ed8a813045e" prot="private" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>_engineInLocalStatePin</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1a0bbfb62dd64f0e539bd14eb7074b1a1a" prot="private" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>_enginePulseRPMSensor</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1a5a91169d717447cf6dc21262ccf59518" prot="private" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>_engineRunningStatePin</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1af2146ea1aa961a3e80dc12aaa0cd31a4" prot="private" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>_engineStart</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1a02b8141fc33fce0ec28707571c25ddbe" prot="private" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>_engineStartEnable</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1ac4ed1062511ce745ab7bdb9f4524db6f" prot="private" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>_gearboxDemandingNeutral</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1a47c756e90bb2d422de9f9acbe91221a7" prot="private" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>_gearboxFeedbackNeutral</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1a49fa7b94fbe6a7e529b4042d2a2e1b43" prot="private" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>_idleThrottle</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1a829c8960989ce4e5dd5db8bf275aaa6a" prot="private" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>_inBackupOrThrottleShutdown</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1af4b311fdd85c6e4404f238fafb9f701d" prot="private" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>_indicateEngineStartInhibited</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1ad73b1eb07d95557a8d8efb019e0322f6" prot="private" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>_jetRPMBasedEngineState</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1a9a60a77bd15595c19b5bd9619328fceb" prot="private" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>_jhpuBasedEngineState</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1aa5eb5d9e096c541a1fa670311c865ab9" prot="private" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>_minimumThrottle</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1a325f8823b1296311cf98517bef523222" prot="public" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>AttemptedEngineStopAtLeastOnce</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1a8096f766d6c367e46a147db80d3358f0" prot="public" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>ECUBasedEngineRPM</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1a9e186650bc2dc428085cc6ad1794a44b" prot="public" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>ECUBasedEngineState</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1a270f4a1e5353d46cde890ab49ebba36f" prot="public" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>EngineIgnitionRelayIsActive</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1a04fe487c481d60180d880ef2e9ee307e" prot="public" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>EngineInLocal</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1a434c42dc25968367c5240ab939055358" prot="private" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>EngineInLocalChanged</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1a628b2357a9a9ced8baa5e048b17542cc" prot="public" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>EngineIsRunning</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1a992291ae75b7ebfc35048aca3d79bc94" prot="public" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>EngineStartInhibitedFaultIsPresent</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1a04e0b8cac8add05a8f568a7216bd2fd0" prot="public" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>EngineStartRelayIsActive</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1a672eef2801cf7a6599555967bd9f49f7" prot="public" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>EngineState</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1aac93b36831516da07aba9c6183d8889a" prot="private" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>EngineStateManager</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1aec5a1c03c81d9ad5d943673885ff779d" prot="public" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>HandleControlGearboxFeedbackUpdated</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1a71d5ce5319edef2e9265a3ade88c3aa2" prot="public" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>HandleJetControlSteeringFeedbackUpdated</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1a7ebe51ef7f4ae6933b6b20baf1929b5f" prot="public" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>HandleJetHydraulicOilSensorsUpdated</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1a632add5d3bebf82902144a14f8425cda" prot="public" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>HandleNewParametersLoaded</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1a73bfbee6f75addbf161a7837f5cd4a56" prot="public" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>HandleOperatingConditionSTMStateChanged</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1a57a8060b1c07826157aed4512f8f8caf" prot="public" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>HandlePowertrainOutputUpdated</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1adad4f83c923e98297ffe1ba59fca5752" prot="public" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>HandlePropulsionOutputUpdated</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1a6c9ab97949698a173bafd97b33458f97" prot="public" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>HandleRemotePropulsionDemandUpdated</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1a79d88e4ff8cbe42471ab63d14261962f" prot="public" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>Init</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1afe74558beaff5dbe0c263c3f3645c7f3" prot="private" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>IsValid</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1a773c8aaa42b67e7a7c46af4f15c092eb" prot="public" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>ParametersAreSupported</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1a17275b38747a762e5ff1fdba94a13b98" prot="public" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>RestoreNormalIgnition</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1a828e733a75b297b66f1085325ac55e01" prot="private" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>State</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1a0045cd78d744f62b00ba37a84ff1d9e9" prot="public" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>Tick</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1aac058c6eecf41f554fdee98ada776553" prot="public" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>TryToStartEngine</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1aab918a9db111ceb3bbf04df1cad691fc" prot="public" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>TryToStopEngine</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1a36d68726e1d2cf329680b467ff3b24cf" prot="public" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>UpdateECUBasedEngineState</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1a7e10bebca7952daeea41175729d68867" prot="public" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>UpdateEngineRPMSensor</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1a832969eced5dea4d83261bea1049c05d" prot="private" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>UpdateEngineStartEnable</name></member>
+      <member refid="classAVX3_1_1EngineStateManager_1a9ab24c76e8f39a65c7f83c70227a20c9" prot="private" virt="non-virtual"><scope>AVX3::EngineStateManager</scope><name>~EngineStateManager</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,463 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver" kind="class" language="C++" prot="public">
+    <compoundname>HamJet::Drivers::STM32F3xxPWMDriver</compoundname>
+    <basecompoundref refid="classHamJet_1_1Drivers_1_1PWMDriver" prot="public" virt="non-virtual">HamJet::Drivers::PWMDriver</basecompoundref>
+    <includes refid="STM32F3xxPWMDriver_8h" local="no">STM32F3xxPWMDriver.h</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="enum" id="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1a62d41f731ab815020b1015a1b4af1a14" prot="public" static="no" strong="yes">
+        <type>uint32_t</type>
+        <name>Port</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxPWMDriver::Port</qualifiedname>
+        <enumvalue id="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1a62d41f731ab815020b1015a1b4af1a14a057275eb5c339c89abe5453656659fa7" prot="public">
+          <name>TIM1</name>
+          <initializer>= 0x40012c00</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1a62d41f731ab815020b1015a1b4af1a14aa34238a2e4e9b5a924965027d90b73e7" prot="public">
+          <name>TIM2</name>
+          <initializer>= 0x40000000</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1a62d41f731ab815020b1015a1b4af1a14aecc2dd5e81402eabbc8cfa725ec02a6a" prot="public">
+          <name>TIM3</name>
+          <initializer>= 0x40000400</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1a62d41f731ab815020b1015a1b4af1a14aaa48e997a188fbf814105e9cf750167f" prot="public">
+          <name>TIM4</name>
+          <initializer>= 0x40000800</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxPWMDriver.h" line="23" column="9" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxPWMDriver.h" bodystart="24" bodyend="38"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1a73fa7fb2e8f24684e33860444a0f7c0d" prot="public" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t HamJet::Drivers::STM32F3xxPWMDriver::MaxFrequencyLimit</definition>
+        <argsstring></argsstring>
+        <name>MaxFrequencyLimit</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxPWMDriver::MaxFrequencyLimit</qualifiedname>
+        <initializer>= 84000</initializer>
+        <briefdescription>
+<para>We want to guarantee a 1 in 1000 (0.1%) resolution, so this means the lowest the Count Register can be is 1000, so the fastest we can run this at is TIMx MAX / 1000. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>According to the STM32Fxx Reference Manual, the slowest maximum TIMx Clock is 84 MHz. This is a TIMx running off PCLK1 (which has a maximum of 42 MHz) which is then multiplied by 2 (assuming APBx presc != 1). So 84 MHz / 1000 = 84 KHz. Yes, we could run faster than this on a TIMx connected to PCLK2 (which has a maximum of 84 MHz), but this guarantees our desired resolution for ALL TIMx&apos;s. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxPWMDriver.h" line="61" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxPWMDriver.h" bodystart="61" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1adb90369563fd1b607973d15b37d5b895" prot="protected" static="no" mutable="no">
+        <type>struct TIMRegisters &amp;</type>
+        <definition>struct TIMRegisters&amp; HamJet::Drivers::STM32F3xxPWMDriver::_timBase</definition>
+        <argsstring></argsstring>
+        <name>_timBase</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxPWMDriver::_timBase</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxPWMDriver.h" line="64" column="28" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxPWMDriver.h" bodystart="64" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1a25deb4d5b81f6e2477c28436c5cd60ec" prot="private" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t HamJet::Drivers::STM32F3xxPWMDriver::_TotalNumOfPorts</definition>
+        <argsstring></argsstring>
+        <name>_TotalNumOfPorts</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxPWMDriver::_TotalNumOfPorts</qualifiedname>
+        <initializer>= 12</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxPWMDriver.h" line="67" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxPWMDriver.h" bodystart="67" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1ab592f67e286621fc20f70b8fc96a5bcd" prot="private" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t HamJet::Drivers::STM32F3xxPWMDriver::_NumChannelsPerTimer</definition>
+        <argsstring></argsstring>
+        <name>_NumChannelsPerTimer</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxPWMDriver::_NumChannelsPerTimer</qualifiedname>
+        <initializer>= 4</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxPWMDriver.h" line="68" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxPWMDriver.h" bodystart="68" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1a4446424c02eed93df96ef8670aa027fd" prot="private" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Drivers::STM32F3xxPWMDriver::_pclk</definition>
+        <argsstring></argsstring>
+        <name>_pclk</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxPWMDriver::_pclk</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxPWMDriver.h" line="72" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxPWMDriver.h" bodystart="72" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1ac2f3ec8686bcbb303688592bafe0b369" prot="private" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Drivers::STM32F3xxPWMDriver::_actualBaseFreq</definition>
+        <argsstring></argsstring>
+        <name>_actualBaseFreq</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxPWMDriver::_actualBaseFreq</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxPWMDriver.h" line="73" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxPWMDriver.h" bodystart="73" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1a93a849b64503839cd300516f6861de2f" prot="private" static="no" mutable="no">
+        <type>const uint8_t</type>
+        <definition>const uint8_t HamJet::Drivers::STM32F3xxPWMDriver::_ChannelMask</definition>
+        <argsstring></argsstring>
+        <name>_ChannelMask</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxPWMDriver::_ChannelMask</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxPWMDriver.h" line="75" column="23" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxPWMDriver.h" bodystart="75" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1ab82a8448c656902df889fe0ca16341a1" prot="private" static="no" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t HamJet::Drivers::STM32F3xxPWMDriver::_dutyCycles[_NumChannelsPerTimer]</definition>
+        <argsstring>[_NumChannelsPerTimer]</argsstring>
+        <name>_dutyCycles</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxPWMDriver::_dutyCycles</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxPWMDriver.h" line="76" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxPWMDriver.h" bodystart="76" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1a549a0cc756343958471b122beb6605cf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::Drivers::STM32F3xxPWMDriver::STM32F3xxPWMDriver</definition>
+        <argsstring>(enum Port port, uint_fast8_t channelMask, uint_fast8_t invertedMask)</argsstring>
+        <name>STM32F3xxPWMDriver</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxPWMDriver::STM32F3xxPWMDriver</qualifiedname>
+        <param>
+          <type>enum <ref refid="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1a62d41f731ab815020b1015a1b4af1a14" kindref="member">Port</ref></type>
+          <declname>port</declname>
+        </param>
+        <param>
+          <type>uint_fast8_t</type>
+          <declname>channelMask</declname>
+        </param>
+        <param>
+          <type>uint_fast8_t</type>
+          <declname>invertedMask</declname>
+        </param>
+        <briefdescription>
+<para><ref refid="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver" kindref="compound">STM32F3xxPWMDriver</ref> Constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxPWMDriver.h" line="42" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1a77ea76806e2ac92f080e2506d5ac4888" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool HamJet::Drivers::STM32F3xxPWMDriver::Enable</definition>
+        <argsstring>(uint16_t channel, bool enable) override</argsstring>
+        <name>Enable</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxPWMDriver::Enable</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1PWMDriver_1a2aa662631510d5b0b7dd292847addece">Enable</reimplements>
+        <param>
+          <type>uint16_t</type>
+          <declname>channel</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>enable</declname>
+        </param>
+        <briefdescription>
+<para>Enable the selected PWM channel. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Disabled channels are equivalent to 0% (i.e - steady inactive state).</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>channel</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Channel to enable/disable. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>enable</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>True to enable, false to disable</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>&apos;true&apos; on success, &apos;false&apos; on error </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxPWMDriver.h" line="43" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1a7e6ae7971695697c0da8089b69fba932" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool HamJet::Drivers::STM32F3xxPWMDriver::SetFrequency</definition>
+        <argsstring>(uint32_t hertz) override</argsstring>
+        <name>SetFrequency</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxPWMDriver::SetFrequency</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1PWMDriver_1a0eb9d56fc34f9449cfe9a663d5e0054e">SetFrequency</reimplements>
+        <param>
+          <type>uint32_t</type>
+          <declname>hertz</declname>
+        </param>
+        <briefdescription>
+<para>Set the frequency for a selected PWM channel. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Note that depending on the implementation, this may affect other channels.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>hertz</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>New frequency in Hz</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>&apos;true&apos; on success, &apos;false&apos; on error </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxPWMDriver.h" line="44" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1ada88a743c3816321248965f328670483" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool HamJet::Drivers::STM32F3xxPWMDriver::SetDutyCycle</definition>
+        <argsstring>(uint16_t channel, uint16_t dutyCycle) override</argsstring>
+        <name>SetDutyCycle</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxPWMDriver::SetDutyCycle</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1PWMDriver_1a4b406d7b869dad5cf8b61675422531a1">SetDutyCycle</reimplements>
+        <param>
+          <type>uint16_t</type>
+          <declname>channel</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>dutyCycle</declname>
+        </param>
+        <briefdescription>
+<para>Set the duty cycle for a selected PWM channel. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>channel</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Channel to set. Mapping of this number to a physical pin is implementation-dependent. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>dutyCycle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>New duty cycle as 16-bit normalised to <ref refid="classHamJet_1_1Drivers_1_1PWMDriver_1ad6c39ae29a48b805fe1e774a8300ab63" kindref="member">PWMDriver::BaseFSD</ref></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>&apos;true&apos; on success, &apos;false&apos; on error </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxPWMDriver.h" line="45" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1aec293eab498b906e7964685e9c2fd501" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>bool HamJet::Drivers::STM32F3xxPWMDriver::Flush</definition>
+        <argsstring>() override</argsstring>
+        <name>Flush</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxPWMDriver::Flush</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1PWMDriver_1ac75856d3f314046db95d59881dcd68c7">Flush</reimplements>
+        <briefdescription>
+<para>NOT USED in this Driver - Does nothing. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxPWMDriver.h" line="47" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxPWMDriver.h" bodystart="47" bodyend="47"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1af57ef6dd38e5888d407017d0d756b1fb" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>uint16_t</type>
+        <definition>uint16_t HamJet::Drivers::STM32F3xxPWMDriver::FSD</definition>
+        <argsstring>() const override</argsstring>
+        <name>FSD</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxPWMDriver::FSD</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1PWMDriver_1a5483d83830c55cc51f48699c3609a009">FSD</reimplements>
+        <briefdescription>
+<para>This is a 16-bit PWM. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxPWMDriver.h" line="50" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxPWMDriver.h" bodystart="50" bodyend="50"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1a924723af766e93c41faa66736a3f5bb0" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Drivers::STM32F3xxPWMDriver::MaxFrequency</definition>
+        <argsstring>() const override</argsstring>
+        <name>MaxFrequency</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxPWMDriver::MaxFrequency</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1PWMDriver_1abcd2ae3207fdf270b48299d2a2008bfe">MaxFrequency</reimplements>
+        <briefdescription>
+<para>Each driver defines the maximum value. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxPWMDriver.h" line="52" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxPWMDriver.h" bodystart="52" bodyend="52"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1a61566031d6225e122ca9ba4e1d0fad86" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::STM32F3xxPWMDriver::ConfigureTimer</definition>
+        <argsstring>(enum Port port, uint_fast8_t channelMask, uint_fast8_t invertedMask)</argsstring>
+        <name>ConfigureTimer</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxPWMDriver::ConfigureTimer</qualifiedname>
+        <param>
+          <type>enum <ref refid="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1a62d41f731ab815020b1015a1b4af1a14" kindref="member">Port</ref></type>
+          <declname>port</declname>
+        </param>
+        <param>
+          <type>uint_fast8_t</type>
+          <declname>channelMask</declname>
+        </param>
+        <param>
+          <type>uint_fast8_t</type>
+          <declname>invertedMask</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxPWMDriver.h" line="70" column="14"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Interface to the PWM implementation. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>HamJet::Drivers::PWMDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1PWMDriver"/>
+      </node>
+      <node id="1">
+        <label>HamJet::Drivers::STM32F3xxPWMDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>HamJet::Drivers::PWMDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1PWMDriver"/>
+      </node>
+      <node id="1">
+        <label>HamJet::Drivers::STM32F3xxPWMDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxPWMDriver.h" line="20" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxPWMDriver.h" bodystart="21" bodyend="77"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1ac2f3ec8686bcbb303688592bafe0b369" prot="private" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxPWMDriver</scope><name>_actualBaseFreq</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1a93a849b64503839cd300516f6861de2f" prot="private" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxPWMDriver</scope><name>_ChannelMask</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1ab82a8448c656902df889fe0ca16341a1" prot="private" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxPWMDriver</scope><name>_dutyCycles</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1ab592f67e286621fc20f70b8fc96a5bcd" prot="private" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxPWMDriver</scope><name>_NumChannelsPerTimer</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1a4446424c02eed93df96ef8670aa027fd" prot="private" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxPWMDriver</scope><name>_pclk</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1PWMDriver_1ab0cf818ac4a46bcc366e992312a98cd2" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxPWMDriver</scope><name>_status</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1adb90369563fd1b607973d15b37d5b895" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxPWMDriver</scope><name>_timBase</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1a25deb4d5b81f6e2477c28436c5cd60ec" prot="private" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxPWMDriver</scope><name>_TotalNumOfPorts</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1PWMDriver_1ad6c39ae29a48b805fe1e774a8300ab63" prot="public" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxPWMDriver</scope><name>BaseFSD</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1a61566031d6225e122ca9ba4e1d0fad86" prot="private" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxPWMDriver</scope><name>ConfigureTimer</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1PWMDriver_1a4bd8572eb3bc9d930900c23a60a28951" prot="public" virt="virtual"><scope>HamJet::Drivers::STM32F3xxPWMDriver</scope><name>DutyCycle</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1a77ea76806e2ac92f080e2506d5ac4888" prot="public" virt="virtual"><scope>HamJet::Drivers::STM32F3xxPWMDriver</scope><name>Enable</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1aec293eab498b906e7964685e9c2fd501" prot="public" virt="virtual"><scope>HamJet::Drivers::STM32F3xxPWMDriver</scope><name>Flush</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1PWMDriver_1ad4253d69d57e69d7760f7ce124efbe18" prot="public" virt="virtual"><scope>HamJet::Drivers::STM32F3xxPWMDriver</scope><name>Frequency</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1af57ef6dd38e5888d407017d0d756b1fb" prot="public" virt="virtual"><scope>HamJet::Drivers::STM32F3xxPWMDriver</scope><name>FSD</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1a924723af766e93c41faa66736a3f5bb0" prot="public" virt="virtual"><scope>HamJet::Drivers::STM32F3xxPWMDriver</scope><name>MaxFrequency</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1a73fa7fb2e8f24684e33860444a0f7c0d" prot="public" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxPWMDriver</scope><name>MaxFrequencyLimit</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1PWMDriver_1a10fdf29df0626f630226a42c2179483e" prot="public" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxPWMDriver</scope><name>MinFrequency</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1PWMDriver_1a6a000c590174556955b54d5aa9659092" prot="public" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxPWMDriver</scope><name>MinFrequencyLimit</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1a62d41f731ab815020b1015a1b4af1a14" prot="public" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxPWMDriver</scope><name>Port</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1PWMDriver_1aaf3db030507688d3161efeab049a3a2d" prot="public" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxPWMDriver</scope><name>PWMDriver</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1ada88a743c3816321248965f328670483" prot="public" virt="virtual"><scope>HamJet::Drivers::STM32F3xxPWMDriver</scope><name>SetDutyCycle</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1a7e6ae7971695697c0da8089b69fba932" prot="public" virt="virtual"><scope>HamJet::Drivers::STM32F3xxPWMDriver</scope><name>SetFrequency</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1PWMDriver_1a0e4247c80cf7f8e74d0419aa00818de5" prot="public" virt="virtual"><scope>HamJet::Drivers::STM32F3xxPWMDriver</scope><name>Status</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxPWMDriver_1a549a0cc756343958471b122beb6605cf" prot="public" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxPWMDriver</scope><name>STM32F3xxPWMDriver</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

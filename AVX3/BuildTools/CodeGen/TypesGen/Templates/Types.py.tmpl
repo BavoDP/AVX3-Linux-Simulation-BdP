@@ -1,0 +1,172 @@
+## Template for the data-type-related functions used in a CAN Protocol.
+##
+## @file Types.py.tmpl
+## @date 03/03/2016
+##
+<% import sys %>\
+<% import os %>\
+<%
+    doc = params['doc']
+%>\
+""" Protocol level ${doc.codemodel.name} formats definition, version ${doc.codemodel.version}, patch ${doc.codemodel.patch}
+    
+    Automagically generated - Do not edit!
+    
+    Generator:
+        ${params['helpers'].standardise_gen_path(sys.argv[0])}
+    XML Model:
+        ${params['helpers'].standardise_gen_path(params['model'].__file__)}
+    Generator Command Line:
+        ${' '.join(sys.argv[1:])}
+
+    $generated
+"""
+
+from enum import Enum
+
+% if len(doc.codemodel.comment):
+'''  ${doc.codemodel.comment} '''
+
+% endif
+# Enums 
+
+% for myenum in doc.codemodel.enums:
+<%
+        lastEnum = 0
+%>\
+    % if len(myenum.comment):
+''' ${myenum.comment} '''
+    % endif
+    % if len(myenum.entries) == 0:
+class ${myenum.codename}():
+    # No values for this enum so we have to do something a little different...
+    def __init__(self, value):
+        self._value = value
+        
+    def __str__(self):
+        return str(self._value)
+            
+    def __repr__(self):
+        return str(self._value)
+        
+    def __int__(self):
+        return int(self._value)
+    % else:
+class ${myenum.codename}(Enum):
+<%
+    codename = ""
+%>\
+        % for entry in myenum.entries:
+            % if entry.codename in ("None", "True", "False"):
+<% codename = "_" + entry.codename %>\
+            % else:
+<% codename = entry.codename %>\
+            % endif
+            % if len(entry.comment):
+                % for line in entry.comment.splitlines():
+    # ${line}
+                % endfor
+            % endif
+            % if entry.value is not None:
+    ${codename} = ${entry.value}
+<% lastEnum = entry.value + 1%>\
+            % else:
+    ${codename} = ${lastEnum} #(Autoassigned)
+<% lastEnum += 1%>\
+            % endif
+        % endfor 
+    % endif
+
+% endfor
+
+# Other stuff
+
+% for eachtype in doc.codemodel.types:
+'''*****************${eachtype.name.upper()}******************'''
+    % if len(eachtype.comment):
+""" ${eachtype.comment} """
+    % endif
+class ${eachtype.codename}:
+    def __init__(self, value):
+        self.Value = value
+    
+    def __str__(self):
+        return str(self.Value)
+    
+    def __repr__(self):
+        return str(self.Value)
+    
+    # PENDING: May wish to extend the coverage of overrides support in code gen (e.g. __eq__())
+    
+    def IsValid(self):
+    % if eachtype.minimum is not None:
+        return (${ eachtype.minimum } <= self.Value <= ${ eachtype.maximum })
+    % else:
+        # ${eachtype.name} does not have any maximum or minimum values
+        return True;
+    % endif
+    % if eachtype.entries and len(eachtype.entries):
+<%
+    lastEnum = 0
+    codename = ""
+%>\
+
+    class Values(Enum):
+        % for entry in eachtype.entries:
+            % if entry.codename == "None":
+<% codename = "_None" %>\
+            % else:
+<% codename = entry.codename %>\
+            % endif
+            % if len(entry.comment):
+                % for line in entry.comment.splitlines():
+        # ${line}
+                % endfor
+            % endif
+            % if entry.value is not None:
+        ${codename} = ${entry.value}
+<% lastEnum = entry.value %>\
+            % else:
+        ${codename} = ${lastEnum} #(Autoassigned)
+<% lastEnum += 1%>\
+            % endif
+        % endfor
+    % endif
+
+    % if eachtype.minimum is not None:
+    Minimum = ${ eachtype.minimum }
+    Maximum = ${ eachtype.maximum }
+    NominalMinimum = ${ eachtype.nominalMinimum }
+    NominalMaximum = ${ eachtype.nominalMaximum }
+    % endif
+    Span = ${eachtype.span}
+    Offset = ${int(eachtype.offset * eachtype.multiplier // eachtype.divisor)}
+    % if eachtype.multiplier >= eachtype.divisor:
+    Scale = ${eachtype.scale}
+    % endif
+    ScaleMul = ${eachtype.multiplier} 
+    ScaleDiv = ${eachtype.divisor}
+
+% endfor
+% for eachstruct in doc.codemodel.structs:
+'''*****************${eachstruct.name.upper()}******************'''
+class ${eachstruct.codename}:
+    def __init__(self${''.join(map(', {0}'.format, [field.codename.lower() for field in eachstruct.fields]))}):
+    % for field in eachstruct.fields:
+        self.${field.codename} = ${field.codename.lower()}
+    % endfor
+    
+    def __str__(self):
+        return ', '.join([${', '.join(map('str(self.{0})'.format, [field.codename for field in eachstruct.fields]))}])
+    
+    def __repr__(self):
+        return ', '.join([${', '.join(map('str(self.{0})'.format, [field.codename for field in eachstruct.fields]))}])
+    
+    def IsValid(self):
+        return ${' and '.join(map('self.{0}.IsValid()'.format, [field.codename for field in eachstruct.fields]))}
+
+% for entry in eachstruct.entrys:
+${eachstruct.codename}.${entry.name} = ${eachstruct.codename}(${entry.value.replace("::", ".")})
+% endfor
+
+% endfor

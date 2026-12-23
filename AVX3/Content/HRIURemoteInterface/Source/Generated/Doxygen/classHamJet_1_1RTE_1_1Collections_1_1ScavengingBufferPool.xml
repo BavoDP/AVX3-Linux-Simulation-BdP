@@ -1,0 +1,416 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1RTE_1_1Collections_1_1ScavengingBufferPool" kind="class" language="C++" prot="public">
+    <compoundname>HamJet::RTE::Collections::ScavengingBufferPool</compoundname>
+    <basecompoundref refid="classHamJet_1_1RTE_1_1Collections_1_1BufferPoolN" prot="public" virt="non-virtual">HamJet::RTE::Collections::BufferPoolN&lt; BufferT, BufferPoolCapacity &gt;</basecompoundref>
+    <includes refid="ScavengingBufferPool_8h" local="no">ScavengingBufferPool.h</includes>
+    <templateparamlist>
+      <param>
+        <type>class BufferT</type>
+      </param>
+      <param>
+        <type>uint32_t</type>
+        <declname>BufferPoolCapacity</declname>
+        <defname>BufferPoolCapacity</defname>
+      </param>
+      <param>
+        <type>uint32_t</type>
+        <declname>ScavengeQueueCapacity</declname>
+        <defname>ScavengeQueueCapacity</defname>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classHamJet_1_1RTE_1_1Collections_1_1ScavengingBufferPool_1a2cad8cd17896f153a2d58142e45e0017" prot="public" static="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Collections_1_1BufferPoolN" kindref="compound">BufferPoolN</ref>&lt; BufferT, BufferPoolCapacity &gt;</type>
+        <definition>using HamJet::RTE::Collections::ScavengingBufferPool&lt; BufferT, BufferPoolCapacity, ScavengeQueueCapacity &gt;::BaseT =  BufferPoolN&lt;BufferT, BufferPoolCapacity&gt;</definition>
+        <argsstring></argsstring>
+        <name>BaseT</name>
+        <qualifiedname>HamJet::RTE::Collections::ScavengingBufferPool::BaseT</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/ScavengingBufferPool.h" line="40" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/ScavengingBufferPool.h" bodystart="40" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1RTE_1_1Collections_1_1ScavengingBufferPool_1a93fb8cfeb02ae14ad723e3fdc1a74325" prot="public" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t HamJet::RTE::Collections::ScavengingBufferPool&lt; BufferT, BufferPoolCapacity, ScavengeQueueCapacity &gt;::MaximumBufferAgeInMilliSeconds</definition>
+        <argsstring></argsstring>
+        <name>MaximumBufferAgeInMilliSeconds</name>
+        <qualifiedname>HamJet::RTE::Collections::ScavengingBufferPool::MaximumBufferAgeInMilliSeconds</qualifiedname>
+        <initializer>= 200</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/ScavengingBufferPool.h" line="43" column="27" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/ScavengingBufferPool.h" bodystart="43" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1RTE_1_1Collections_1_1ScavengingBufferPool_1a51babd676f3b51638aaccb6c6ecf10b5" prot="public" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t HamJet::RTE::Collections::ScavengingBufferPool&lt; BufferT, BufferPoolCapacity, ScavengeQueueCapacity &gt;::DefaultCapacity</definition>
+        <argsstring></argsstring>
+        <name>DefaultCapacity</name>
+        <qualifiedname>HamJet::RTE::Collections::ScavengingBufferPool::DefaultCapacity</qualifiedname>
+        <initializer>= 10</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/ScavengingBufferPool.h" line="45" column="27" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/ScavengingBufferPool.h" bodystart="45" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1RTE_1_1Collections_1_1ScavengingBufferPool_1aeb09728ad99b58246f77e48da77ef4d6" prot="protected" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Collections_1_1ReferenceVector" kindref="compound">HamJet::RTE::Collections::ReferenceVector</ref>&lt; <ref refid="classHamJet_1_1RTE_1_1Collections_1_1SortedBufferQueue" kindref="compound">SortedBufferQueue</ref>&lt; BufferT &gt;, ScavengeQueueCapacity &gt;</type>
+        <definition>HamJet::RTE::Collections::ReferenceVector&lt;SortedBufferQueue&lt;BufferT&gt;, ScavengeQueueCapacity&gt; HamJet::RTE::Collections::ScavengingBufferPool&lt; BufferT, BufferPoolCapacity, ScavengeQueueCapacity &gt;::_scavengeQueues</definition>
+        <argsstring></argsstring>
+        <name>_scavengeQueues</name>
+        <qualifiedname>HamJet::RTE::Collections::ScavengingBufferPool::_scavengeQueues</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/ScavengingBufferPool.h" line="152" column="47" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/ScavengingBufferPool.h" bodystart="152" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1RTE_1_1Collections_1_1ScavengingBufferPool_1a1092740400b40deb4b73af2e0f757d71" prot="protected" static="no" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t HamJet::RTE::Collections::ScavengingBufferPool&lt; BufferT, BufferPoolCapacity, ScavengeQueueCapacity &gt;::_scavengedCount</definition>
+        <argsstring></argsstring>
+        <name>_scavengedCount</name>
+        <qualifiedname>HamJet::RTE::Collections::ScavengingBufferPool::_scavengedCount</qualifiedname>
+        <briefdescription>
+<para>Number of items that were forcibly recovered from the Scavenge Queues to make room for something more important. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/ScavengingBufferPool.h" line="157" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/ScavengingBufferPool.h" bodystart="157" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classHamJet_1_1RTE_1_1Collections_1_1ScavengingBufferPool_1af9d88b8cbdf6c65b1cc7114461e38d21" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class ::TestScavengingBufferPool</definition>
+        <argsstring></argsstring>
+        <name>::TestScavengingBufferPool</name>
+        <qualifiedname>HamJet::RTE::Collections::ScavengingBufferPool::TestScavengingBufferPool</qualifiedname>
+        <param>
+          <type>::TestScavengingBufferPool</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/ScavengingBufferPool.h" line="160" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/ScavengingBufferPool.h" bodystart="160" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1ScavengingBufferPool_1a74822bb30e658afd6b4ddfe1bb4c6009" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::RTE::Collections::ScavengingBufferPool&lt; BufferT, BufferPoolCapacity, ScavengeQueueCapacity &gt;::ScavengingBufferPool</definition>
+        <argsstring>()</argsstring>
+        <name>ScavengingBufferPool</name>
+        <qualifiedname>HamJet::RTE::Collections::ScavengingBufferPool::ScavengingBufferPool</qualifiedname>
+        <briefdescription>
+<para>Create a new Scavenging <ref refid="structHamJet_1_1RTE_1_1Collections_1_1Buffer" kindref="compound">Buffer</ref> Pool. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/ScavengingBufferPool.h" line="49" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/ScavengingBufferPool.h" bodystart="49" bodyend="52"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1ScavengingBufferPool_1a1dd39744527faacca67f26ee04faad2c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::RTE::Collections::ScavengingBufferPool&lt; BufferT, BufferPoolCapacity, ScavengeQueueCapacity &gt;::AddScavengeQueue</definition>
+        <argsstring>(SortedBufferQueue&lt; BufferT &gt; &amp;scavengeQueue)</argsstring>
+        <name>AddScavengeQueue</name>
+        <qualifiedname>HamJet::RTE::Collections::ScavengingBufferPool::AddScavengeQueue</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1RTE_1_1Collections_1_1SortedBufferQueue" kindref="compound">SortedBufferQueue</ref>&lt; BufferT &gt; &amp;</type>
+          <declname>scavengeQueue</declname>
+        </param>
+        <briefdescription>
+<para>Add a Sorted <ref refid="structHamJet_1_1RTE_1_1Collections_1_1Buffer" kindref="compound">Buffer</ref> <ref refid="classHamJet_1_1RTE_1_1Collections_1_1Queue" kindref="compound">Queue</ref> that can be used to scavenge a <ref refid="structHamJet_1_1RTE_1_1Collections_1_1Buffer" kindref="compound">Buffer</ref> from if a claim is made for a <ref refid="structHamJet_1_1RTE_1_1Collections_1_1Buffer" kindref="compound">Buffer</ref> with a known ranking and the pool is empty. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Implementations: (Not in a .cpp because template)</para>
+<para>The scavenge queues will be searched to find a <ref refid="structHamJet_1_1RTE_1_1Collections_1_1Buffer" kindref="compound">Buffer</ref> that has a lower ranking and is older than the <ref refid="structHamJet_1_1RTE_1_1Collections_1_1Buffer" kindref="compound">Buffer</ref> for which a claim being attempted. Scavenged Buffers that have a reference count of more than one are not currently scavenged. Ranking is normally by CAN identifier. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/ScavengingBufferPool.h" line="62" column="10" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/ScavengingBufferPool.h" bodystart="168" bodyend="172"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1ScavengingBufferPool_1a49423f1e07f2fb5194fa07ab76ec9e28" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::RTE::Collections::ScavengingBufferPool&lt; BufferT, BufferPoolCapacity, ScavengeQueueCapacity &gt;::Reset</definition>
+        <argsstring>()</argsstring>
+        <name>Reset</name>
+        <qualifiedname>HamJet::RTE::Collections::ScavengingBufferPool::Reset</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/ScavengingBufferPool.h" line="64" column="10" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/ScavengingBufferPool.h" bodystart="64" bodyend="69"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1ScavengingBufferPool_1a3265d477cc772899afd2a81a07a90054" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>BufferT *</type>
+        <definition>BufferT * HamJet::RTE::Collections::ScavengingBufferPool&lt; BufferT, BufferPoolCapacity, ScavengeQueueCapacity &gt;::Claim</definition>
+        <argsstring>(uint32_t ranking)</argsstring>
+        <name>Claim</name>
+        <qualifiedname>HamJet::RTE::Collections::ScavengingBufferPool::Claim</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>ranking</declname>
+        </param>
+        <briefdescription>
+<para>Attempt to claim an empty <ref refid="structHamJet_1_1RTE_1_1Collections_1_1Buffer" kindref="compound">Buffer</ref> even when the pool is all in use. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Requires a &apos;ranking&apos; to allow the function to scavenge from queues. NOTE: this doesn&apos;t change the content of the <ref refid="structHamJet_1_1RTE_1_1Collections_1_1Buffer" kindref="compound">Buffer</ref> from what you&apos;d get normally. Ranking is normally by CAN identifier.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ranking</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Used to decide whether to scavenge from a queue. If the tail of any of the scavenge queues is lower or equally ranked to the incoming data(higher ore equal number), then this function will scavenge it.</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A claimed empty <ref refid="structHamJet_1_1RTE_1_1Collections_1_1Buffer" kindref="compound">Buffer</ref> if there is one available in the pool or able to be scavenged, otherwise nullptr. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/ScavengingBufferPool.h" line="85" column="13" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/ScavengingBufferPool.h" bodystart="175" bodyend="201"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1ScavengingBufferPool_1a2df88c1039246fd8f88c31099c9714d1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>BufferT *</type>
+        <definition>BufferT * HamJet::RTE::Collections::ScavengingBufferPool&lt; BufferT, BufferPoolCapacity, ScavengeQueueCapacity &gt;::Claim</definition>
+        <argsstring>()</argsstring>
+        <name>Claim</name>
+        <qualifiedname>HamJet::RTE::Collections::ScavengingBufferPool::Claim</qualifiedname>
+        <briefdescription>
+<para>Attempt to claim an empty <ref refid="structHamJet_1_1RTE_1_1Collections_1_1Buffer" kindref="compound">Buffer</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>NOTE - The introduction of &apos;BufferT* <ref refid="classHamJet_1_1RTE_1_1Collections_1_1ScavengingBufferPool_1a3265d477cc772899afd2a81a07a90054" kindref="member">Claim(uint32_t)</ref>&apos; above effectively &apos;hides&apos; the base <ref refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT_1add26f0ab990b73036c5e2a958ca43d75" kindref="member">BufferPool&lt;T&gt;::Claim()</ref> - IT DOES NOT OVERLOAD IT as you might expect (due to template stuff). So here we specifically re-introduce it to make it obvious.</para>
+<para><simplesect kind="return"><para>A claimed empty <ref refid="structHamJet_1_1RTE_1_1Collections_1_1Buffer" kindref="compound">Buffer</ref> if there is one available in the pool, otherwise nullptr. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/ScavengingBufferPool.h" line="97" column="13" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/ScavengingBufferPool.h" bodystart="97" bodyend="97"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1ScavengingBufferPool_1a6d4e677cd517ebaf140ead2b57f60be7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::RTE::Collections::ScavengingBufferPool&lt; BufferT, BufferPoolCapacity, ScavengeQueueCapacity &gt;::RecoverStaleBuffers</definition>
+        <argsstring>()</argsstring>
+        <name>RecoverStaleBuffers</name>
+        <qualifiedname>HamJet::RTE::Collections::ScavengingBufferPool::RecoverStaleBuffers</qualifiedname>
+        <briefdescription>
+<para>Recover buffers that have been sitting in the Scavenge Queues too long. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Recover claimed Buffers that are no longer used.</para>
+<para>Should be called periodically. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/ScavengingBufferPool.h" line="102" column="10" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/ScavengingBufferPool.h" bodystart="245" bodyend="255"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1ScavengingBufferPool_1a7bd4295c7b5bda6814ab02582d8c205b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>uint16_t</type>
+        <definition>uint16_t HamJet::RTE::Collections::ScavengingBufferPool&lt; BufferT, BufferPoolCapacity, ScavengeQueueCapacity &gt;::ScavengedCount</definition>
+        <argsstring>() const</argsstring>
+        <name>ScavengedCount</name>
+        <qualifiedname>HamJet::RTE::Collections::ScavengingBufferPool::ScavengedCount</qualifiedname>
+        <briefdescription>
+<para>Number of items that were forcibly recovered from the Scavenge Queues to make room for something more important. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/ScavengingBufferPool.h" line="107" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/ScavengingBufferPool.h" bodystart="107" bodyend="107"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1ScavengingBufferPool_1a7c55e2d6edd06dec14e31951c4a45f50" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>void HamJet::RTE::Collections::ScavengingBufferPool&lt; BufferT, BufferPoolCapacity, ScavengeQueueCapacity &gt;::DisplayMetrics</definition>
+        <argsstring>(const char *title=nullptr) const override</argsstring>
+        <name>DisplayMetrics</name>
+        <qualifiedname>HamJet::RTE::Collections::ScavengingBufferPool::DisplayMetrics</qualifiedname>
+        <reimplements refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT_1a2140b3bddc42701f065946060dbb8387">DisplayMetrics</reimplements>
+        <param>
+          <type>const char *</type>
+          <declname>title</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>Display the metrics via Trace output for the Pool. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/ScavengingBufferPool.h" line="111" column="10" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/ScavengingBufferPool.h" bodystart="111" bodyend="125"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1ScavengingBufferPool_1a3d8db6d65fe484bf3a53298c203a498a" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool HamJet::RTE::Collections::ScavengingBufferPool&lt; BufferT, BufferPoolCapacity, ScavengeQueueCapacity &gt;::Scavenge</definition>
+        <argsstring>(uint32_t ranking)</argsstring>
+        <name>Scavenge</name>
+        <qualifiedname>HamJet::RTE::Collections::ScavengingBufferPool::Scavenge</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>ranking</declname>
+        </param>
+        <briefdescription>
+<para>Attempt to scavenge a <ref refid="structHamJet_1_1RTE_1_1Collections_1_1Buffer" kindref="compound">Buffer</ref> off one of the scavenge queues. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Scavenging will be successful if the identifier is a higher priority than the tail (lowest priority frame) of any of the scavenge queues, and where the tail can be scavenged easily (only 1 reference).</para>
+<para>A potential improvement would be to further search on all the scavenge queues to see if all references to that <ref refid="structHamJet_1_1RTE_1_1Collections_1_1Buffer" kindref="compound">Buffer</ref> can be found. If they can then the <ref refid="structHamJet_1_1RTE_1_1Collections_1_1Buffer" kindref="compound">Buffer</ref> can be removed from all the queues and used for the latest claim, otherwise another scavenge candidate will be sought.</para>
+<para>Note that this has the potential to cause a multi-frame PDU to unexpectedly fail if a higher priority frame from another queue comes along and scavenges one of its frame buffers. Therefore there&apos;s no guarantee that a multi-frame PDU will be sent correctly even if you are careful to manage the queue when sending it, if it&apos;s a scavenge-able queue another sender on another port can still interfere.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ranking</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Used to decide whether to scavenge from a queue. If the tail of any of the scavenge queues is higher or equally ranked to the incoming data this function will scavenge it. Normally the CAN identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if a CANFrameBuffer was scavenged off a scavenge queue, false if not. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/ScavengingBufferPool.h" line="149" column="10" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/ScavengingBufferPool.h" bodystart="204" bodyend="241"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The <ref refid="classHamJet_1_1RTE_1_1Collections_1_1ScavengingBufferPool" kindref="compound">ScavengingBufferPool</ref> provides a templated base class to manage BufferPools that can &apos;scavenge&apos; Buffers. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>&apos;Scavenging&apos; refers to re-using an already claimed <ref refid="structHamJet_1_1RTE_1_1Collections_1_1Buffer" kindref="compound">Buffer</ref> for content of more importance or higher &apos;ranking&apos; (which is actually lower number). Ranking is normally by CAN Identifier. The lower the CAN Identifier, the higher the priority of the message, so the higher the &apos;ranking&apos;. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="3">
+        <label>HamJet::RTE::Collections::BaseBufferPoolT&lt; BufferT &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT"/>
+      </node>
+      <node id="2">
+        <label>HamJet::RTE::Collections::BufferPoolN&lt; BufferT, BufferPoolCapacity &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Collections_1_1BufferPoolN"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>HamJet::RTE::Collections::ScavengingBufferPool&lt; BufferT, BufferPoolCapacity, ScavengeQueueCapacity &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Collections_1_1ScavengingBufferPool"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="3">
+        <label>HamJet::RTE::Collections::BaseBufferPoolT&lt; BufferT &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>_reclaimer</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>HamJet::RTE::Collections::BufferPoolN&lt; BufferT, BufferPoolCapacity &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Collections_1_1BufferPoolN"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>HamJet::RTE::Collections::ReferenceVector&lt; HamJet::RTE::Collections::SortedBufferQueue&lt; BufferT &gt;, ScavengeQueueCapacity &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Collections_1_1ReferenceVector"/>
+        <childnode refid="7" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>HamJet::RTE::Collections::ScavengingBufferPool&lt; BufferT, BufferPoolCapacity, ScavengeQueueCapacity &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Collections_1_1ScavengingBufferPool"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>_scavengeQueues</edgelabel>
+        </childnode>
+      </node>
+      <node id="7">
+        <label>HamJet::RTE::Collections::Vector&lt; HamJet::RTE::Collections::SortedBufferQueue&lt; BufferT &gt; &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Collections_1_1Vector"/>
+      </node>
+      <node id="4">
+        <label>HamJet::RTE::Patterns::Functor&lt; HamJet::RTE::Collections::BaseBufferPoolT, void, HamJet::RTE::Collections::Buffer &amp; &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Patterns_1_1Functor"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>HamJet::RTE::Patterns::IFunctor&lt; void, A ... &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Patterns_1_1IFunctor"/>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/ScavengingBufferPool.h" line="37" column="1" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/ScavengingBufferPool.h" bodystart="38" bodyend="161"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1ScavengingBufferPool_1af9d88b8cbdf6c65b1cc7114461e38d21" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::ScavengingBufferPool</scope><name>::TestScavengingBufferPool</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT_1a4d14531f56e29400d383666955892aeb" prot="protected" virt="non-virtual"><scope>HamJet::RTE::Collections::ScavengingBufferPool</scope><name>_maxClaimedCount</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT_1a902aebd2c5850ced7f06ecb6c3963a06" prot="protected" virt="non-virtual"><scope>HamJet::RTE::Collections::ScavengingBufferPool</scope><name>_reclaimer</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT_1adc7461119208aa2fbcd63780ae12d0d6" prot="protected" virt="non-virtual"><scope>HamJet::RTE::Collections::ScavengingBufferPool</scope><name>_rejectedClaimCount</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1ScavengingBufferPool_1a1092740400b40deb4b73af2e0f757d71" prot="protected" virt="non-virtual"><scope>HamJet::RTE::Collections::ScavengingBufferPool</scope><name>_scavengedCount</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1ScavengingBufferPool_1aeb09728ad99b58246f77e48da77ef4d6" prot="protected" virt="non-virtual"><scope>HamJet::RTE::Collections::ScavengingBufferPool</scope><name>_scavengeQueues</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1ScavengingBufferPool_1a1dd39744527faacca67f26ee04faad2c" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::ScavengingBufferPool</scope><name>AddScavengeQueue</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT_1a3004bc0dc9855ecf43c5fac5c6050139" prot="protected" virt="non-virtual"><scope>HamJet::RTE::Collections::ScavengingBufferPool</scope><name>BaseBufferPoolT</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT_1a42203d1c0c6dcb25ba5795d572400aa0" prot="protected" virt="non-virtual"><scope>HamJet::RTE::Collections::ScavengingBufferPool</scope><name>BaseBufferPoolT</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT_1a4e2f5f7e717442cdb3230b84ecfb63a8" prot="protected" virt="non-virtual"><scope>HamJet::RTE::Collections::ScavengingBufferPool</scope><name>BaseBufferPoolT</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT_1a441d544de730e5b0339239aa6d5b538c" prot="protected" virt="non-virtual"><scope>HamJet::RTE::Collections::ScavengingBufferPool</scope><name>BaseBufferPoolT</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1ScavengingBufferPool_1a2cad8cd17896f153a2d58142e45e0017" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::ScavengingBufferPool</scope><name>BaseT</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BufferPoolN_1ac41b3081145ce8407677b252fe0e22b1" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::ScavengingBufferPool</scope><name>BufferPoolN</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT_1a77dc9c9d56b19ed7e066f0024138e093" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::ScavengingBufferPool</scope><name>Capacity</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1ScavengingBufferPool_1a3265d477cc772899afd2a81a07a90054" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::ScavengingBufferPool</scope><name>Claim</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1ScavengingBufferPool_1a2df88c1039246fd8f88c31099c9714d1" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::ScavengingBufferPool</scope><name>Claim</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT_1a5e613638b98704908bfecee61d30cca6" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::ScavengingBufferPool</scope><name>ClaimedCount</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT_1afb8efeb02987adc35e4eec9233a0e6ce" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::ScavengingBufferPool</scope><name>Count</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1ScavengingBufferPool_1a51babd676f3b51638aaccb6c6ecf10b5" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::ScavengingBufferPool</scope><name>DefaultCapacity</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1ScavengingBufferPool_1a7c55e2d6edd06dec14e31951c4a45f50" prot="public" virt="virtual"><scope>HamJet::RTE::Collections::ScavengingBufferPool</scope><name>DisplayMetrics</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT_1abd0cee8a40759a7aa548923f9166527d" prot="protected" virt="non-virtual"><scope>HamJet::RTE::Collections::ScavengingBufferPool</scope><name>InitialiseFreeBuffers</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT_1a92e386cd4225f0523eaa5ac7affd92b0" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::ScavengingBufferPool</scope><name>MaxClaimedCount</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1ScavengingBufferPool_1a93fb8cfeb02ae14ad723e3fdc1a74325" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::ScavengingBufferPool</scope><name>MaximumBufferAgeInMilliSeconds</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT_1a997add00f80b815f925fb0cff58775f4" prot="protected" virt="non-virtual"><scope>HamJet::RTE::Collections::ScavengingBufferPool</scope><name>Reclaim</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1ScavengingBufferPool_1a6d4e677cd517ebaf140ead2b57f60be7" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::ScavengingBufferPool</scope><name>RecoverStaleBuffers</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT_1a664bf7ff2c2e88f41f16f063c8f58d62" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::ScavengingBufferPool</scope><name>RejectedClaimCount</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1ScavengingBufferPool_1a49423f1e07f2fb5194fa07ab76ec9e28" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::ScavengingBufferPool</scope><name>Reset</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT_1aafe795a7aaa619740d7bad82eacb6432" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::ScavengingBufferPool</scope><name>ResetMaxClaimedCount</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1ScavengingBufferPool_1a3d8db6d65fe484bf3a53298c203a498a" prot="private" virt="non-virtual"><scope>HamJet::RTE::Collections::ScavengingBufferPool</scope><name>Scavenge</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1ScavengingBufferPool_1a7bd4295c7b5bda6814ab02582d8c205b" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::ScavengingBufferPool</scope><name>ScavengedCount</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1ScavengingBufferPool_1a74822bb30e658afd6b4ddfe1bb4c6009" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::ScavengingBufferPool</scope><name>ScavengingBufferPool</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseBufferPoolT_1af67ea89e5016868dc26442e9ee375c62" prot="protected" virt="non-virtual"><scope>HamJet::RTE::Collections::ScavengingBufferPool</scope><name>UpdateMaximum</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

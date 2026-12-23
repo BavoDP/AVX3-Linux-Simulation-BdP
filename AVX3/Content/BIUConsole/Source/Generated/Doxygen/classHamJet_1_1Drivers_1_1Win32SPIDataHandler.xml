@@ -1,0 +1,280 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1Drivers_1_1Win32SPIDataHandler" kind="class" language="C++" prot="public">
+    <compoundname>HamJet::Drivers::Win32SPIDataHandler</compoundname>
+    <basecompoundref refid="classHamJet_1_1RTE_1_1Comms_1_1DataHandler" prot="public" virt="non-virtual">HamJet::RTE::Comms::DataHandler</basecompoundref>
+    <includes refid="Win32SPIDataHandler_8h" local="no">Win32SPIDataHandler.h</includes>
+    <innerclass refid="structHamJet_1_1Drivers_1_1Win32SPIDataHandler_1_1SPIBuffer" prot="private">HamJet::Drivers::Win32SPIDataHandler::SPIBuffer</innerclass>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1Win32SPIDataHandler_1ae9a6f8d64b02977c4cfadaa3daa03c0c" prot="private" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t HamJet::Drivers::Win32SPIDataHandler::_RxBufferSize</definition>
+        <argsstring></argsstring>
+        <name>_RxBufferSize</name>
+        <qualifiedname>HamJet::Drivers::Win32SPIDataHandler::_RxBufferSize</qualifiedname>
+        <initializer>= 10240</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32SPIDataHandler.h" line="39" column="27" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32SPIDataHandler.h" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1Win32SPIDataHandler_1ab4d01452e90a87e223c9a211c13d8a8b" prot="private" static="yes" mutable="no">
+        <type>const uint8_t</type>
+        <definition>const uint8_t HamJet::Drivers::Win32SPIDataHandler::_NumSPIs</definition>
+        <argsstring></argsstring>
+        <name>_NumSPIs</name>
+        <qualifiedname>HamJet::Drivers::Win32SPIDataHandler::_NumSPIs</qualifiedname>
+        <initializer>= 8</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32SPIDataHandler.h" line="47" column="26" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32SPIDataHandler.h" bodystart="47" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1Win32SPIDataHandler_1a369e48008657db05aab00c14753fa19c" prot="private" static="no" mutable="no">
+        <type>SPIBuffer</type>
+        <definition>SPIBuffer HamJet::Drivers::Win32SPIDataHandler::_buffers[_NumSPIs]</definition>
+        <argsstring>[_NumSPIs]</argsstring>
+        <name>_buffers</name>
+        <qualifiedname>HamJet::Drivers::Win32SPIDataHandler::_buffers</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32SPIDataHandler.h" line="48" column="15" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32SPIDataHandler.h" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1Win32SPIDataHandler_1a7faecae32586fd16858e646e65e49eb4" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1Drivers_1_1FormattedPipeDriver" kindref="compound">FormattedPipeDriver</ref>&lt; HamJet::Protocols::IPCProtocol::SPIMessage &gt; *</type>
+        <definition>FormattedPipeDriver&lt;HamJet::Protocols::IPCProtocol::SPIMessage&gt;* HamJet::Drivers::Win32SPIDataHandler::_ppipeDriver</definition>
+        <argsstring></argsstring>
+        <name>_ppipeDriver</name>
+        <qualifiedname>HamJet::Drivers::Win32SPIDataHandler::_ppipeDriver</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32SPIDataHandler.h" line="52" column="25" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32SPIDataHandler.h" bodystart="52" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1Win32SPIDataHandler_1a24a008ce12769cb77494984d1079ef6b" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::Drivers::Win32SPIDataHandler::Win32SPIDataHandler</definition>
+        <argsstring>(Win32IOHWDataHandler &amp;ioDataHandler)</argsstring>
+        <name>Win32SPIDataHandler</name>
+        <qualifiedname>HamJet::Drivers::Win32SPIDataHandler::Win32SPIDataHandler</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Drivers_1_1Win32IOHWDataHandler" kindref="compound">Win32IOHWDataHandler</ref> &amp;</type>
+          <declname>ioDataHandler</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32SPIDataHandler.h" line="21" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1Win32SPIDataHandler_1aa280cdb554bcd73b01f3a9775070db0f" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual HamJet::Drivers::Win32SPIDataHandler::~Win32SPIDataHandler</definition>
+        <argsstring>()</argsstring>
+        <name>~Win32SPIDataHandler</name>
+        <qualifiedname>HamJet::Drivers::Win32SPIDataHandler::~Win32SPIDataHandler</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32SPIDataHandler.h" line="22" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1Win32SPIDataHandler_1a9ecaf22c78cbb3246f625ed4702c034d" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool HamJet::Drivers::Win32SPIDataHandler::Dispatch</definition>
+        <argsstring>(HamJet::RTE::Blocking::EventHandler *psource, uint8_t *pbuffer, uint32_t count) override</argsstring>
+        <name>Dispatch</name>
+        <qualifiedname>HamJet::Drivers::Win32SPIDataHandler::Dispatch</qualifiedname>
+        <reimplements refid="classHamJet_1_1RTE_1_1Comms_1_1DataHandler_1a520471276969f49747b26f43d2925e7f">Dispatch</reimplements>
+        <param>
+          <type><ref refid="classHamJet_1_1RTE_1_1Blocking_1_1EventHandler" kindref="compound">HamJet::RTE::Blocking::EventHandler</ref> *</type>
+          <declname>psource</declname>
+        </param>
+        <param>
+          <type>uint8_t *</type>
+          <declname>pbuffer</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para>DataHandler::Dispatch() </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32SPIDataHandler.h" line="26" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1Win32SPIDataHandler_1aeba5ac69cbbe8b3db8cf70aa1c099818" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::Win32SPIDataHandler::Connected</definition>
+        <argsstring>(HamJet::RTE::Blocking::EventHandler *psource) override</argsstring>
+        <name>Connected</name>
+        <qualifiedname>HamJet::Drivers::Win32SPIDataHandler::Connected</qualifiedname>
+        <reimplements refid="classHamJet_1_1RTE_1_1Comms_1_1DataHandler_1a20e5db5e6b2b0aef19422e0b62343224">Connected</reimplements>
+        <param>
+          <type><ref refid="classHamJet_1_1RTE_1_1Blocking_1_1EventHandler" kindref="compound">HamJet::RTE::Blocking::EventHandler</ref> *</type>
+          <declname>psource</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para>DataHandler::Connected() Do nothing - we assume for SPI that if you weren&apos;t connected when the message was sent, the moment has passed </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32SPIDataHandler.h" line="32" column="10" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32SPIDataHandler.h" bodystart="32" bodyend="32"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1Win32SPIDataHandler_1ab62011925499e80a62924bf3e44acaaa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint8_t</type>
+        <definition>uint8_t HamJet::Drivers::Win32SPIDataHandler::Tx</definition>
+        <argsstring>(uint16_t port, const uint8_t *pbuffer, uint32_t nvalues)</argsstring>
+        <name>Tx</name>
+        <qualifiedname>HamJet::Drivers::Win32SPIDataHandler::Tx</qualifiedname>
+        <param>
+          <type>uint16_t</type>
+          <declname>port</declname>
+        </param>
+        <param>
+          <type>const uint8_t *</type>
+          <declname>pbuffer</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>nvalues</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32SPIDataHandler.h" line="35" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1Win32SPIDataHandler_1a04b940793802bfa663d602cf175c1ee0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint8_t</type>
+        <definition>uint8_t HamJet::Drivers::Win32SPIDataHandler::Rx</definition>
+        <argsstring>(uint16_t port, uint8_t *pbuffer, uint32_t nvalues)</argsstring>
+        <name>Rx</name>
+        <qualifiedname>HamJet::Drivers::Win32SPIDataHandler::Rx</qualifiedname>
+        <param>
+          <type>uint16_t</type>
+          <declname>port</declname>
+        </param>
+        <param>
+          <type>uint8_t *</type>
+          <declname>pbuffer</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>nvalues</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32SPIDataHandler.h" line="36" column="13"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1Win32SPIDataHandler_1a1b0073dfb28290b59b5055921871d163" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::Win32SPIDataHandler::WriteToBuffer</definition>
+        <argsstring>(uint16_t port, uint8_t *pvalue, uint32_t nvalues)</argsstring>
+        <name>WriteToBuffer</name>
+        <qualifiedname>HamJet::Drivers::Win32SPIDataHandler::WriteToBuffer</qualifiedname>
+        <param>
+          <type>uint16_t</type>
+          <declname>port</declname>
+        </param>
+        <param>
+          <type>uint8_t *</type>
+          <declname>pvalue</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>nvalues</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32SPIDataHandler.h" line="50" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>HamJet::Drivers::Win32SPIDataHandler</label>
+        <link refid="classHamJet_1_1Drivers_1_1Win32SPIDataHandler"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>HamJet::RTE::Comms::DataHandler</label>
+        <link refid="classHamJet_1_1RTE_1_1Comms_1_1DataHandler"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>HamJet::Drivers::Win32SPIDataHandler</label>
+        <link refid="classHamJet_1_1Drivers_1_1Win32SPIDataHandler"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>HamJet::RTE::Comms::DataHandler</label>
+        <link refid="classHamJet_1_1RTE_1_1Comms_1_1DataHandler"/>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32SPIDataHandler.h" line="18" column="1" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32SPIDataHandler.h" bodystart="19" bodyend="53"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1Drivers_1_1Win32SPIDataHandler_1a369e48008657db05aab00c14753fa19c" prot="private" virt="non-virtual"><scope>HamJet::Drivers::Win32SPIDataHandler</scope><name>_buffers</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Comms_1_1DataHandler_1a40d30ece516a5493882c49df919778e7" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::Win32SPIDataHandler</scope><name>_Invalid</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1Win32SPIDataHandler_1ab4d01452e90a87e223c9a211c13d8a8b" prot="private" virt="non-virtual"><scope>HamJet::Drivers::Win32SPIDataHandler</scope><name>_NumSPIs</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1Win32SPIDataHandler_1a7faecae32586fd16858e646e65e49eb4" prot="private" virt="non-virtual"><scope>HamJet::Drivers::Win32SPIDataHandler</scope><name>_ppipeDriver</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1Win32SPIDataHandler_1ae9a6f8d64b02977c4cfadaa3daa03c0c" prot="private" virt="non-virtual"><scope>HamJet::Drivers::Win32SPIDataHandler</scope><name>_RxBufferSize</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1Win32SPIDataHandler_1aeba5ac69cbbe8b3db8cf70aa1c099818" prot="public" virt="virtual"><scope>HamJet::Drivers::Win32SPIDataHandler</scope><name>Connected</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1Win32SPIDataHandler_1a9ecaf22c78cbb3246f625ed4702c034d" prot="public" virt="virtual"><scope>HamJet::Drivers::Win32SPIDataHandler</scope><name>Dispatch</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1Win32SPIDataHandler_1a04b940793802bfa663d602cf175c1ee0" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32SPIDataHandler</scope><name>Rx</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1Win32SPIDataHandler_1ab62011925499e80a62924bf3e44acaaa" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32SPIDataHandler</scope><name>Tx</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1Win32SPIDataHandler_1a24a008ce12769cb77494984d1079ef6b" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32SPIDataHandler</scope><name>Win32SPIDataHandler</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1Win32SPIDataHandler_1a1b0073dfb28290b59b5055921871d163" prot="private" virt="non-virtual"><scope>HamJet::Drivers::Win32SPIDataHandler</scope><name>WriteToBuffer</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1Win32SPIDataHandler_1aa280cdb554bcd73b01f3a9775070db0f" prot="public" virt="virtual"><scope>HamJet::Drivers::Win32SPIDataHandler</scope><name>~Win32SPIDataHandler</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

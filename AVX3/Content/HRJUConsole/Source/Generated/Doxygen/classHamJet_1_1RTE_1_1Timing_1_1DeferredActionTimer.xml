@@ -1,0 +1,159 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1RTE_1_1Timing_1_1DeferredActionTimer" kind="class" language="C++" prot="public">
+    <compoundname>HamJet::RTE::Timing::DeferredActionTimer</compoundname>
+    <includes refid="DeferredActionTimer_8h" local="no">DeferredActionTimer.h</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1RTE_1_1Timing_1_1DeferredActionTimer_1a9010e21d63ebd20ba093a0e822020f82" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Timing_1_1ExpiryTimer" kindref="compound">ExpiryTimer</ref></type>
+        <definition>ExpiryTimer HamJet::RTE::Timing::DeferredActionTimer::_timer</definition>
+        <argsstring></argsstring>
+        <name>_timer</name>
+        <qualifiedname>HamJet::RTE::Timing::DeferredActionTimer::_timer</qualifiedname>
+        <initializer>= {}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Timing/DeferredActionTimer.h" line="78" column="21" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Timing/DeferredActionTimer.h" bodystart="78" bodyend="78"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1RTE_1_1Timing_1_1DeferredActionTimer_1a17ed2f6e30856f0571c897b4cfe85e1d" prot="private" static="no" mutable="no">
+        <type>const <ref refid="namespaceHamJet_1_1RTE_1_1Patterns_1a4cf1d10bc97e7798092df18702319e2f" kindref="member">HamJet::RTE::Patterns::IFunctor0</ref>&lt; void &gt; *</type>
+        <definition>const HamJet::RTE::Patterns::IFunctor0&lt;void&gt;* HamJet::RTE::Timing::DeferredActionTimer::_paction</definition>
+        <argsstring></argsstring>
+        <name>_paction</name>
+        <qualifiedname>HamJet::RTE::Timing::DeferredActionTimer::_paction</qualifiedname>
+        <initializer>= nullptr</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Timing/DeferredActionTimer.h" line="79" column="48" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Timing/DeferredActionTimer.h" bodystart="79" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Timing_1_1DeferredActionTimer_1a92a23ee27bb6a851b19f8059e36976d8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::RTE::Timing::DeferredActionTimer::DeferredActionTimer</definition>
+        <argsstring>()=default</argsstring>
+        <name>DeferredActionTimer</name>
+        <qualifiedname>HamJet::RTE::Timing::DeferredActionTimer::DeferredActionTimer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Timing/DeferredActionTimer.h" line="46" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Timing_1_1DeferredActionTimer_1abf68dd81a6d156cab54542c2ac192aa1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::RTE::Timing::DeferredActionTimer::Start</definition>
+        <argsstring>(uint32_t ms, const HamJet::RTE::Patterns::IFunctor0&lt; void &gt; &amp;action)</argsstring>
+        <name>Start</name>
+        <qualifiedname>HamJet::RTE::Timing::DeferredActionTimer::Start</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>ms</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1RTE_1_1Patterns_1a4cf1d10bc97e7798092df18702319e2f" kindref="member">HamJet::RTE::Patterns::IFunctor0</ref>&lt; void &gt; &amp;</type>
+          <declname>action</declname>
+        </param>
+        <briefdescription>
+<para>Start the internal timer and register an action for it to perform upon expiry. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The action will be invoked on the first <ref refid="classHamJet_1_1RTE_1_1Timing_1_1DeferredActionTimer_1a58dc301f9793700e499d395b9034263d" kindref="member">Poll()</ref> when the timer has Expired, or <ref refid="classHamJet_1_1RTE_1_1Timing_1_1DeferredActionTimer_1af5218126b5e374c353b514a538561b33" kindref="member">Stop()</ref>, whichever is sooner. The action will only ever be invoked once. The same timer may be re-started with a different action. If a timer is re-started, with the same or a different action, the pending action will be dropped.</para>
+<para>Note that the underlying implementation of the action must have a lifetime that exceeds the <ref refid="classHamJet_1_1RTE_1_1Timing_1_1Timer" kindref="compound">Timer</ref> instance. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Timing/DeferredActionTimer.h" line="55" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Timing_1_1DeferredActionTimer_1a58dc301f9793700e499d395b9034263d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::RTE::Timing::DeferredActionTimer::Poll</definition>
+        <argsstring>()</argsstring>
+        <name>Poll</name>
+        <qualifiedname>HamJet::RTE::Timing::DeferredActionTimer::Poll</qualifiedname>
+        <briefdescription>
+<para>Poll the internal timer and invoke the action if it has expired. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If expired, it then stops the timer and de-registers the action so that it will no longer be invoked on subsequent calls to <ref refid="classHamJet_1_1RTE_1_1Timing_1_1DeferredActionTimer_1af5218126b5e374c353b514a538561b33" kindref="member">Stop()</ref>. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Timing/DeferredActionTimer.h" line="60" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Timing_1_1DeferredActionTimer_1af5218126b5e374c353b514a538561b33" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::RTE::Timing::DeferredActionTimer::Stop</definition>
+        <argsstring>()</argsstring>
+        <name>Stop</name>
+        <qualifiedname>HamJet::RTE::Timing::DeferredActionTimer::Stop</qualifiedname>
+        <briefdescription>
+<para>Invoke the action if it hasn&apos;t already been invoked by <ref refid="classHamJet_1_1RTE_1_1Timing_1_1DeferredActionTimer_1a58dc301f9793700e499d395b9034263d" kindref="member">Poll()</ref> or <ref refid="classHamJet_1_1RTE_1_1Timing_1_1DeferredActionTimer_1af5218126b5e374c353b514a538561b33" kindref="member">Stop()</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Stops the timer and de-registers the action so that it will no longer be invoked on subsequent calls to <ref refid="classHamJet_1_1RTE_1_1Timing_1_1DeferredActionTimer_1af5218126b5e374c353b514a538561b33" kindref="member">Stop()</ref>. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Timing/DeferredActionTimer.h" line="65" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Timing_1_1DeferredActionTimer_1a35d43b7622831bf38e56b57b3152ee8a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::RTE::Timing::DeferredActionTimer::Cancel</definition>
+        <argsstring>()</argsstring>
+        <name>Cancel</name>
+        <qualifiedname>HamJet::RTE::Timing::DeferredActionTimer::Cancel</qualifiedname>
+        <briefdescription>
+<para>Stops the timer and de-registers the action so that it will no longer be invoked on subsequent calls to <ref refid="classHamJet_1_1RTE_1_1Timing_1_1DeferredActionTimer_1af5218126b5e374c353b514a538561b33" kindref="member">Stop()</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Does not invoke the action. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Timing/DeferredActionTimer.h" line="70" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Timing_1_1DeferredActionTimer_1a9d1702efc1fe9e71be6573d994f53a4b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool HamJet::RTE::Timing::DeferredActionTimer::IsActive</definition>
+        <argsstring>() const</argsstring>
+        <name>IsActive</name>
+        <qualifiedname>HamJet::RTE::Timing::DeferredActionTimer::IsActive</qualifiedname>
+        <briefdescription>
+<para>Pass through IsActive, but not IsRunning or IsExpired. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>As we automatically Stop the timer on Poll, this timer is always either Active or not. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Timing/DeferredActionTimer.h" line="75" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Timing/DeferredActionTimer.h" bodystart="75" bodyend="75"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Timing/DeferredActionTimer.h" line="43" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Timing/DeferredActionTimer.h" bodystart="44" bodyend="80"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1RTE_1_1Timing_1_1DeferredActionTimer_1a17ed2f6e30856f0571c897b4cfe85e1d" prot="private" virt="non-virtual"><scope>HamJet::RTE::Timing::DeferredActionTimer</scope><name>_paction</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Timing_1_1DeferredActionTimer_1a9010e21d63ebd20ba093a0e822020f82" prot="private" virt="non-virtual"><scope>HamJet::RTE::Timing::DeferredActionTimer</scope><name>_timer</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Timing_1_1DeferredActionTimer_1a35d43b7622831bf38e56b57b3152ee8a" prot="public" virt="non-virtual"><scope>HamJet::RTE::Timing::DeferredActionTimer</scope><name>Cancel</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Timing_1_1DeferredActionTimer_1a92a23ee27bb6a851b19f8059e36976d8" prot="public" virt="non-virtual"><scope>HamJet::RTE::Timing::DeferredActionTimer</scope><name>DeferredActionTimer</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Timing_1_1DeferredActionTimer_1a9d1702efc1fe9e71be6573d994f53a4b" prot="public" virt="non-virtual"><scope>HamJet::RTE::Timing::DeferredActionTimer</scope><name>IsActive</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Timing_1_1DeferredActionTimer_1a58dc301f9793700e499d395b9034263d" prot="public" virt="non-virtual"><scope>HamJet::RTE::Timing::DeferredActionTimer</scope><name>Poll</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Timing_1_1DeferredActionTimer_1abf68dd81a6d156cab54542c2ac192aa1" prot="public" virt="non-virtual"><scope>HamJet::RTE::Timing::DeferredActionTimer</scope><name>Start</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Timing_1_1DeferredActionTimer_1af5218126b5e374c353b514a538561b33" prot="public" virt="non-virtual"><scope>HamJet::RTE::Timing::DeferredActionTimer</scope><name>Stop</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

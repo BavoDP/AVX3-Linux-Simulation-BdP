@@ -1,0 +1,185 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1AutopilotInputSensor" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>AVX3::AutopilotInputSensor</compoundname>
+    <derivedcompoundref refid="classAVX3_1_1AutopilotInputSensorAnalog" prot="public" virt="non-virtual">AVX3::AutopilotInputSensorAnalog</derivedcompoundref>
+    <derivedcompoundref refid="classAVX3_1_1AutopilotInputSensorBangBang" prot="public" virt="non-virtual">AVX3::AutopilotInputSensorBangBang</derivedcompoundref>
+    <includes refid="AutopilotInputSensor_8h" local="no">AutopilotInputSensor.h</includes>
+    <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1AutopilotInputSensor_1a909f80d1412991df0c3789ee0adab74f" prot="protected" static="no" mutable="no">
+        <type>HamJet::Types::HJTypes::SignalBipolar</type>
+        <definition>HamJet::Types::HJTypes::SignalBipolar AVX3::AutopilotInputSensor::_input</definition>
+        <argsstring></argsstring>
+        <name>_input</name>
+        <qualifiedname>AVX3::AutopilotInputSensor::_input</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/AutopilotInputSensor.h" line="65" column="47" bodyfile="Source/AutopilotInputSensor.h" bodystart="65" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1AutopilotInputSensor_1a69263999de88ec80de8d5bcd90bd5c58" prot="protected" static="no" mutable="no">
+        <type><ref refid="ErrorNo_8h_1ab953c509ebed17f413898dff3bd07248" kindref="member">ErrorNo</ref></type>
+        <definition>ErrorNo AVX3::AutopilotInputSensor::Status</definition>
+        <argsstring></argsstring>
+        <name>Status</name>
+        <qualifiedname>AVX3::AutopilotInputSensor::Status</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/AutopilotInputSensor.h" line="67" column="17" bodyfile="Source/AutopilotInputSensor.h" bodystart="67" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classAVX3_1_1AutopilotInputSensor_1a93b6c90ce186442c6a1096b907a16213" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::AutopilotInputSensor::AutopilotInputSensor</definition>
+        <argsstring>()</argsstring>
+        <name>AutopilotInputSensor</name>
+        <qualifiedname>AVX3::AutopilotInputSensor::AutopilotInputSensor</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/AutopilotInputSensor.h" line="29" column="9" bodyfile="Source/AutopilotInputSensor.h" bodystart="29" bodyend="31"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1AutopilotInputSensor_1abf6268e9c469ce20b771fdce65ac9250" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual AVX3::AutopilotInputSensor::~AutopilotInputSensor</definition>
+        <argsstring>()=default</argsstring>
+        <name>~AutopilotInputSensor</name>
+        <qualifiedname>AVX3::AutopilotInputSensor::~AutopilotInputSensor</qualifiedname>
+        <briefdescription>
+<para>The <ref refid="classAVX3_1_1AutopilotManager" kindref="compound">AutopilotManager</ref> needs to be able to destroy Sensors once it&apos;s done with them. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Make this one virtual so that the destructors of other Sensors will be called automatically. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/AutopilotInputSensor.h" line="37" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1AutopilotInputSensor_1a630ac76cedaf4b9f1ee1d38530a416be" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>HamJet::Types::HJTypes::AutopilotInputType</type>
+        <definition>virtual HamJet::Types::HJTypes::AutopilotInputType AVX3::AutopilotInputSensor::TypeOfAutopilotInput</definition>
+        <argsstring>() const =0</argsstring>
+        <name>TypeOfAutopilotInput</name>
+        <qualifiedname>AVX3::AutopilotInputSensor::TypeOfAutopilotInput</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1AutopilotInputSensorAnalog_1a0b2e3f366200d283d8ad90a4f6e84bfa">TypeOfAutopilotInput</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1AutopilotInputSensorBangBang_1a03d984e74ca9ffb17d32d8d752178eb4">TypeOfAutopilotInput</reimplementedby>
+        <briefdescription>
+<para>Accessor to the type of Autopilot <ref refid="classAVX3_1_1Input" kindref="compound">Input</ref> sensor. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The type of Autopilot <ref refid="classAVX3_1_1Input" kindref="compound">Input</ref> sensor </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/AutopilotInputSensor.h" line="43" column="60"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1AutopilotInputSensor_1adc4ee824ea8452cec53dad7232aaf890" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void AVX3::AutopilotInputSensor::UpdateInput</definition>
+        <argsstring>(bool isActivated)=0</argsstring>
+        <name>UpdateInput</name>
+        <qualifiedname>AVX3::AutopilotInputSensor::UpdateInput</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1AutopilotInputSensorAnalog_1ab0339cf851c234881dd1c0166c1aa5e3">UpdateInput</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1AutopilotInputSensorBangBang_1ab7801f45888eb974c7d522078d8263a6">UpdateInput</reimplementedby>
+        <param>
+          <type>bool</type>
+          <declname>isActivated</declname>
+        </param>
+        <briefdescription>
+<para>Read the Autopilot <ref refid="classAVX3_1_1Input" kindref="compound">Input</ref> sensor via the monitoring channel. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Designed to be polled regularly. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/AutopilotInputSensor.h" line="48" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1AutopilotInputSensor_1abe45d30f5a639be6cf204aebffa7032d" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::SignalBipolar</type>
+        <definition>HamJet::Types::HJTypes::SignalBipolar AVX3::AutopilotInputSensor::Input</definition>
+        <argsstring>() const</argsstring>
+        <name>Input</name>
+        <qualifiedname>AVX3::AutopilotInputSensor::Input</qualifiedname>
+        <briefdescription>
+<para>Accessor to the last read Autopilot <ref refid="classAVX3_1_1Input" kindref="compound">Input</ref> via the monitoring channel. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The last read input, can be error </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/AutopilotInputSensor.h" line="54" column="47" bodyfile="Source/AutopilotInputSensor.h" bodystart="54" bodyend="54"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1AutopilotInputSensor_1ac26fb0e8b39c8e654b922d6c01d68376" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>HamJet::Types::HJTypes::VoltageBipolar</type>
+        <definition>virtual HamJet::Types::HJTypes::VoltageBipolar AVX3::AutopilotInputSensor::InputVoltage</definition>
+        <argsstring>() const =0</argsstring>
+        <name>InputVoltage</name>
+        <qualifiedname>AVX3::AutopilotInputSensor::InputVoltage</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1AutopilotInputSensorAnalog_1a57eb05502df9c46684f5594c3b0246e6">InputVoltage</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1AutopilotInputSensorBangBang_1a1cb5fef8881ca2e880d622bf7cae96d0">InputVoltage</reimplementedby>
+        <briefdescription>
+<para>Accessor to the last read Autopilot <ref refid="classAVX3_1_1Input" kindref="compound">Input</ref> via the monitoring channel as a Voltage (if applicable). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Used for Diagnostic purposes.</para>
+<para><simplesect kind="return"><para>The last read input as a Bipolar Voltage, can be error </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/AutopilotInputSensor.h" line="62" column="56"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>AVX3::AutopilotInputSensor</label>
+        <link refid="classAVX3_1_1AutopilotInputSensor"/>
+      </node>
+      <node id="2">
+        <label>AVX3::AutopilotInputSensorAnalog</label>
+        <link refid="classAVX3_1_1AutopilotInputSensorAnalog"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>AVX3::AutopilotInputSensorBangBang</label>
+        <link refid="classAVX3_1_1AutopilotInputSensorBangBang"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <location file="Source/AutopilotInputSensor.h" line="26" column="5" bodyfile="Source/AutopilotInputSensor.h" bodystart="27" bodyend="68"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1AutopilotInputSensor_1a909f80d1412991df0c3789ee0adab74f" prot="protected" virt="non-virtual"><scope>AVX3::AutopilotInputSensor</scope><name>_input</name></member>
+      <member refid="classAVX3_1_1AutopilotInputSensor_1a93b6c90ce186442c6a1096b907a16213" prot="public" virt="non-virtual"><scope>AVX3::AutopilotInputSensor</scope><name>AutopilotInputSensor</name></member>
+      <member refid="classAVX3_1_1AutopilotInputSensor_1abe45d30f5a639be6cf204aebffa7032d" prot="public" virt="non-virtual"><scope>AVX3::AutopilotInputSensor</scope><name>Input</name></member>
+      <member refid="classAVX3_1_1AutopilotInputSensor_1ac26fb0e8b39c8e654b922d6c01d68376" prot="public" virt="pure-virtual"><scope>AVX3::AutopilotInputSensor</scope><name>InputVoltage</name></member>
+      <member refid="classAVX3_1_1AutopilotInputSensor_1a69263999de88ec80de8d5bcd90bd5c58" prot="protected" virt="non-virtual"><scope>AVX3::AutopilotInputSensor</scope><name>Status</name></member>
+      <member refid="classAVX3_1_1AutopilotInputSensor_1a630ac76cedaf4b9f1ee1d38530a416be" prot="public" virt="pure-virtual"><scope>AVX3::AutopilotInputSensor</scope><name>TypeOfAutopilotInput</name></member>
+      <member refid="classAVX3_1_1AutopilotInputSensor_1adc4ee824ea8452cec53dad7232aaf890" prot="public" virt="pure-virtual"><scope>AVX3::AutopilotInputSensor</scope><name>UpdateInput</name></member>
+      <member refid="classAVX3_1_1AutopilotInputSensor_1abf6268e9c469ce20b771fdce65ac9250" prot="public" virt="virtual"><scope>AVX3::AutopilotInputSensor</scope><name>~AutopilotInputSensor</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,950 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>HamJet::Models::SystemModels::AVX3::UnitHeap</compoundname>
+    <derivedcompoundref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap" prot="public" virt="non-virtual">HamJet::Models::SystemModels::AVX3::RestrictedUnitHeap&lt; HamJet::Models::SystemModels::AVX3::AdvancedControlUnit, HamJet::Models::SystemModels::AVX3::BackupInputUnit, HamJet::Models::SystemModels::AVX3::CombinedControlUnit, HamJet::Models::SystemModels::AVX3::DualLeverUnit, HamJet::Models::SystemModels::AVX3::DirectPropulsionInterfaceUnit, HamJet::Models::SystemModels::AVX3::ElectricalSystemInterfaceUnit, HamJet::Models::SystemModels::AVX3::FireFightingControlUnit, HamJet::Models::SystemModels::AVX3::HandheldRemoteInterfaceUnit, HamJet::Models::SystemModels::AVX3::HelmJoystickUnit, HamJet::Models::SystemModels::AVX3::HelmTillerUnit, HamJet::Models::SystemModels::AVX3::HelmWheelUnit, HamJet::Models::SystemModels::AVX3::JetControlUnit, HamJet::Models::SystemModels::AVX3::LocalControlUnit, HamJet::Models::SystemModels::AVX3::ManoeuvringJoystickUnit, HamJet::Models::SystemModels::AVX3::MouseBoatUnit, HamJet::Models::SystemModels::AVX3::NetworkTeeUnit, HamJet::Models::SystemModels::AVX3::PropulsionControlUnit, HamJet::Models::SystemModels::AVX3::PropulsionControlExpansionUnit, HamJet::Models::SystemModels::AVX3::StationDisplayUnit, HamJet::Models::SystemModels::AVX3::SteeringJoystickUnit, HamJet::Models::SystemModels::AVX3::VesselControlUnit, HamJet::Models::SystemModels::AVX3::VoyageDataRecorderInterfaceUnit, HamJet::Models::SystemModels::AVX3::ExternalControlInterfaceUnit, HamJet::Models::SystemModels::AVX3::ExternalInterfaceUnit &gt;</derivedcompoundref>
+    <derivedcompoundref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap" prot="public" virt="non-virtual">HamJet::Models::SystemModels::AVX3::RestrictedUnitHeap&lt; T &gt;</derivedcompoundref>
+    <includes refid="UnitHeap_8h" local="no">UnitHeap.h</includes>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1acf8b4c188c05c032936c8592286ca493" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Models::SystemModels::AVX3::UnitHeap::TakeControlUnitHeapSize</definition>
+        <argsstring></argsstring>
+        <name>TakeControlUnitHeapSize</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::TakeControlUnitHeapSize</qualifiedname>
+        <initializer>=
+            ( HamJet::Data::Utilities::MaximumSizeOf&lt;<ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1HandheldRemoteInterfaceUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::HandheldRemoteInterfaceUnit</ref>,
+                                                     <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1HelmJoystickUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::HelmJoystickUnit</ref>,
+                                                     <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1HelmTillerUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::HelmTillerUnit</ref>,
+                                                     <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1HelmWheelUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::HelmWheelUnit</ref>,
+                                                     <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1MouseBoatUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::MouseBoatUnit</ref>,
+                                                     <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SteeringJoystickUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::SteeringJoystickUnit</ref>,
+                                                     <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1ManoeuvringJoystickUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::ManoeuvringJoystickUnit</ref>&gt;() *
+              <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SystemConstraints_1ab354b3adb30aea0ed9babddcc2928111" kindref="member">HamJet::Models::SystemModels::AVX3::SystemConstraints::MaximumTakeControlUnits</ref> )</initializer>
+        <briefdescription>
+<para><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1Unit" kindref="compound">Unit</ref> Heap Sizing Helpers. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1Unit" kindref="compound">Unit</ref> Heap for a given inheriting class must be sized as the sum of the Sizes below, for all of the corresponding Acquire functions that it implements. Note these are all for the Maximum System, as NodeTracker will Acquire all of the units when it sees them. So even if a <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1Node" kindref="compound">Node</ref> only needs to bind to a single instance of a unit, it needs the resources to track all of them simultaneously so it can find the one to bind to. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="104" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" bodystart="104" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a363d692bdece7c677f8c9aaac42e0532" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Models::SystemModels::AVX3::UnitHeap::ACUHeapSize</definition>
+        <argsstring></argsstring>
+        <name>ACUHeapSize</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::ACUHeapSize</qualifiedname>
+        <initializer>=
+            ( sizeof( <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1AdvancedControlUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::AdvancedControlUnit</ref> ) *
+              <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SystemConstraints_1af89d9c681213dba38bca80c53ebcadfe" kindref="member">HamJet::Models::SystemModels::AVX3::SystemConstraints::MaximumACUs</ref> )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="114" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" bodystart="114" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a8a9ae79a6030d48157a663654d25a043" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Models::SystemModels::AVX3::UnitHeap::BIUHeapSize</definition>
+        <argsstring></argsstring>
+        <name>BIUHeapSize</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::BIUHeapSize</qualifiedname>
+        <initializer>=
+            ( sizeof( <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1BackupInputUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::BackupInputUnit</ref> ) *
+              <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SystemConstraints_1af5c86c9e336d9650ec999ae5f250a9af" kindref="member">HamJet::Models::SystemModels::AVX3::SystemConstraints::MaximumBIUs</ref> )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="118" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" bodystart="118" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a5045f9e4f70a546624bb6af75a8ee5de" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Models::SystemModels::AVX3::UnitHeap::CCUHeapSize</definition>
+        <argsstring></argsstring>
+        <name>CCUHeapSize</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::CCUHeapSize</qualifiedname>
+        <initializer>=
+            ( sizeof( <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1CombinedControlUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::CombinedControlUnit</ref> ) *
+              <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SystemConstraints_1ad810ffb7524ceaf2385b8b92d8b3c3e0" kindref="member">HamJet::Models::SystemModels::AVX3::SystemConstraints::MaximumCCUs</ref> )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="122" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" bodystart="122" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1aae4e0254a9b7aa4b17940627af335c6f" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Models::SystemModels::AVX3::UnitHeap::DLUHeapSize</definition>
+        <argsstring></argsstring>
+        <name>DLUHeapSize</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::DLUHeapSize</qualifiedname>
+        <initializer>=
+            ( sizeof( <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1DualLeverUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::DualLeverUnit</ref> ) *
+              <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SystemConstraints_1a0162af326cbf0e9a41cd089baa9ecff5" kindref="member">HamJet::Models::SystemModels::AVX3::SystemConstraints::MaximumDLUs</ref> )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="126" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" bodystart="126" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1ad905b27f15a62d4b41a142aac909f84a" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Models::SystemModels::AVX3::UnitHeap::DPIUHeapSize</definition>
+        <argsstring></argsstring>
+        <name>DPIUHeapSize</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::DPIUHeapSize</qualifiedname>
+        <initializer>=
+            ( sizeof( <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1DirectPropulsionInterfaceUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::DirectPropulsionInterfaceUnit</ref> ) *
+                <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SystemConstraints_1a4938e2329d6be8006bf907c4a6fbe17d" kindref="member">HamJet::Models::SystemModels::AVX3::SystemConstraints::MaximumDPIUs</ref> )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="130" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" bodystart="130" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1af4d1953bdc065978bc78cdb8e185c762" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Models::SystemModels::AVX3::UnitHeap::ESIUHeapSize</definition>
+        <argsstring></argsstring>
+        <name>ESIUHeapSize</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::ESIUHeapSize</qualifiedname>
+        <initializer>=
+            ( sizeof( <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1ElectricalSystemInterfaceUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::ElectricalSystemInterfaceUnit</ref> ) *
+              <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SystemConstraints_1abd93bb815bed1e56d61ed844224ad717" kindref="member">HamJet::Models::SystemModels::AVX3::SystemConstraints::MaximumESIUs</ref> )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="134" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" bodystart="134" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a9275845f748e96e21a717479ec85b143" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Models::SystemModels::AVX3::UnitHeap::FFCUHeapSize</definition>
+        <argsstring></argsstring>
+        <name>FFCUHeapSize</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::FFCUHeapSize</qualifiedname>
+        <initializer>=
+            ( sizeof( <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1FireFightingControlUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::FireFightingControlUnit</ref> ) *
+                <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SystemConstraints_1a5ddb77df6c54746af84ccf29dedaf41c" kindref="member">HamJet::Models::SystemModels::AVX3::SystemConstraints::MaximumFFCUs</ref> )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="138" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" bodystart="138" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a0110f2913f8481084ea5dbe4fb1ec7f1" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Models::SystemModels::AVX3::UnitHeap::HRJUHeapSize</definition>
+        <argsstring></argsstring>
+        <name>HRJUHeapSize</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::HRJUHeapSize</qualifiedname>
+        <initializer>=
+            ( sizeof( <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1HandheldRemoteJoystickUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::HandheldRemoteJoystickUnit</ref> ) *
+              <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SystemConstraints_1aaec94d55cb9e7d69f476395f5d66f998" kindref="member">HamJet::Models::SystemModels::AVX3::SystemConstraints::MaximumHRJUs</ref> )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="142" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" bodystart="142" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1adb6194d60e8dee075f3493927acbeb0b" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Models::SystemModels::AVX3::UnitHeap::JCUHeapSize</definition>
+        <argsstring></argsstring>
+        <name>JCUHeapSize</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::JCUHeapSize</qualifiedname>
+        <initializer>=
+            ( sizeof( <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1JetControlUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::JetControlUnit</ref> ) *
+              <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SystemConstraints_1a56a41a34018789900f07c296fd9d0021" kindref="member">HamJet::Models::SystemModels::AVX3::SystemConstraints::MaximumJCUs</ref> )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="146" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" bodystart="146" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1ac3e1772346ebe454ee554224f9c7eda4" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Models::SystemModels::AVX3::UnitHeap::LCUHeapSize</definition>
+        <argsstring></argsstring>
+        <name>LCUHeapSize</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::LCUHeapSize</qualifiedname>
+        <initializer>=
+            ( sizeof( <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1LocalControlUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::LocalControlUnit</ref> ) *
+              <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SystemConstraints_1a1ff4276dcf1bc14cd44f6c47091b5bc4" kindref="member">HamJet::Models::SystemModels::AVX3::SystemConstraints::MaximumLCUs</ref> )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="150" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" bodystart="150" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a601e34c1eae1bfac9cad612984c65020" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Models::SystemModels::AVX3::UnitHeap::ThreeAxisControlSetHeapSize</definition>
+        <argsstring></argsstring>
+        <name>ThreeAxisControlSetHeapSize</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::ThreeAxisControlSetHeapSize</qualifiedname>
+        <initializer>=
+            ( HamJet::Data::Utilities::MaximumSizeOf&lt;<ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1HandheldRemoteInterfaceUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::HandheldRemoteInterfaceUnit</ref>,
+                                                     <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1MouseBoatUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::MouseBoatUnit</ref>,
+                                                     <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1ManoeuvringJoystickUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::ManoeuvringJoystickUnit</ref>&gt;() *
+              <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SystemConstraints_1ad0d1f00e92f8e94417ff89bfc3390b06" kindref="member">HamJet::Models::SystemModels::AVX3::SystemConstraints::MaximumThreeAxisControlSets</ref> )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="156" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" bodystart="156" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a1739cee22405bbdb5890e2941b3477f3" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Models::SystemModels::AVX3::UnitHeap::NTUHeapSize</definition>
+        <argsstring></argsstring>
+        <name>NTUHeapSize</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::NTUHeapSize</qualifiedname>
+        <initializer>=
+            ( sizeof( <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1NetworkTeeUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::NetworkTeeUnit</ref> ) *
+              <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SystemConstraints_1a518c34e432a1487228f3a359b4de9e6c" kindref="member">HamJet::Models::SystemModels::AVX3::SystemConstraints::MaximumNTUs</ref> )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="162" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" bodystart="162" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a9acabf877e09d98d529be7127cf018d8" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Models::SystemModels::AVX3::UnitHeap::PCUHeapSize</definition>
+        <argsstring></argsstring>
+        <name>PCUHeapSize</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::PCUHeapSize</qualifiedname>
+        <initializer>=
+            ( sizeof( HamJet::Models::SystemModels::AVX3::PropulsionControlUnit ) *
+              <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SystemConstraints_1a6c7384bc36a3fe9062edd2255d6545a9" kindref="member">HamJet::Models::SystemModels::AVX3::SystemConstraints::MaximumPCUs</ref> )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="166" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" bodystart="166" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1ac7c92e7126b31c2174812c6631d54c24" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Models::SystemModels::AVX3::UnitHeap::PCXUHeapSize</definition>
+        <argsstring></argsstring>
+        <name>PCXUHeapSize</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::PCXUHeapSize</qualifiedname>
+        <initializer>=
+            ( sizeof( <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1PropulsionControlExpansionUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::PropulsionControlExpansionUnit</ref> ) *
+                <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SystemConstraints_1aeac73fee403f4b0554e4b38716d79192" kindref="member">HamJet::Models::SystemModels::AVX3::SystemConstraints::MaximumPCXUs</ref> )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="170" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" bodystart="170" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a6ff588fc42682a5bee3482f4c00ba852" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Models::SystemModels::AVX3::UnitHeap::SDUHeapSize</definition>
+        <argsstring></argsstring>
+        <name>SDUHeapSize</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::SDUHeapSize</qualifiedname>
+        <initializer>=
+            ( sizeof( <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1StationDisplayUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::StationDisplayUnit</ref> ) *
+              <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SystemConstraints_1a48f8be8d1fdbf30a5e58c1e35622c205" kindref="member">HamJet::Models::SystemModels::AVX3::SystemConstraints::MaximumSDUs</ref> )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="174" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" bodystart="174" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1ae74f1cc0b4b98e7b54cf6a58e79ec9d4" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Models::SystemModels::AVX3::UnitHeap::STUHeapSize</definition>
+        <argsstring></argsstring>
+        <name>STUHeapSize</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::STUHeapSize</qualifiedname>
+        <initializer>=
+            ( sizeof( <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SupportToolUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::SupportToolUnit</ref> ) *
+              <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SystemConstraints_1aea9667c6b98a1ffa0db4f998f645012c" kindref="member">HamJet::Models::SystemModels::AVX3::SystemConstraints::MaximumSTUs</ref> )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="178" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" bodystart="178" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a2263e90169c9d375aba38c7179e395cb" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Models::SystemModels::AVX3::UnitHeap::VCUHeapSize</definition>
+        <argsstring></argsstring>
+        <name>VCUHeapSize</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::VCUHeapSize</qualifiedname>
+        <initializer>=
+            ( sizeof( HamJet::Models::SystemModels::AVX3::VesselControlUnit ) *
+              <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SystemConstraints_1abbc80a40f420b7cd99cae461656b67fe" kindref="member">HamJet::Models::SystemModels::AVX3::SystemConstraints::MaximumVCUs</ref> )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="182" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" bodystart="182" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a68decfa878d94dcb193f6fd4cf00b85b" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Models::SystemModels::AVX3::UnitHeap::VesselLeaderUnitHeapSize</definition>
+        <argsstring></argsstring>
+        <name>VesselLeaderUnitHeapSize</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::VesselLeaderUnitHeapSize</qualifiedname>
+        <initializer>=
+            ( HamJet::Data::Utilities::Maximum( <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a5045f9e4f70a546624bb6af75a8ee5de" kindref="member">CCUHeapSize</ref>, <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a2263e90169c9d375aba38c7179e395cb" kindref="member">VCUHeapSize</ref> ) )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="187" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" bodystart="187" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1ab07b7d2e010d6bd811fca99741a5ae91" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Models::SystemModels::AVX3::UnitHeap::VesselAndPropulsionLineLeaderUnitHeapSize</definition>
+        <argsstring></argsstring>
+        <name>VesselAndPropulsionLineLeaderUnitHeapSize</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::VesselAndPropulsionLineLeaderUnitHeapSize</qualifiedname>
+        <initializer>=
+            ( HamJet::Data::Utilities::Maximum( <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a5045f9e4f70a546624bb6af75a8ee5de" kindref="member">CCUHeapSize</ref>, (<ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a2263e90169c9d375aba38c7179e395cb" kindref="member">VCUHeapSize</ref> + <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a9acabf877e09d98d529be7127cf018d8" kindref="member">PCUHeapSize</ref>) ) )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="191" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" bodystart="191" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a4a4ead49b28a731ec91b48d92c785c26" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Models::SystemModels::AVX3::UnitHeap::VDRIUHeapSize</definition>
+        <argsstring></argsstring>
+        <name>VDRIUHeapSize</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::VDRIUHeapSize</qualifiedname>
+        <initializer>=
+            ( sizeof( <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1VoyageDataRecorderInterfaceUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::VoyageDataRecorderInterfaceUnit</ref> ) *
+              <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SystemConstraints_1a151e01d86ec021621520cecac3977e88" kindref="member">HamJet::Models::SystemModels::AVX3::SystemConstraints::MaximumVDRIUs</ref> )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="194" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" bodystart="194" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a1033ccf528cd8ebfcb356780a61a7ad0" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Models::SystemModels::AVX3::UnitHeap::XCIUHeapSize</definition>
+        <argsstring></argsstring>
+        <name>XCIUHeapSize</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::XCIUHeapSize</qualifiedname>
+        <initializer>=
+            ( sizeof( <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1ExternalControlInterfaceUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::ExternalControlInterfaceUnit</ref> ) *
+              <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SystemConstraints_1a47f1dff9a5b7f8589723b7b81a41c5a0" kindref="member">HamJet::Models::SystemModels::AVX3::SystemConstraints::MaximumXCIUs</ref> )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="198" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" bodystart="198" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1af6d7e3ea426194cf2938b99336ee549d" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Models::SystemModels::AVX3::UnitHeap::XIUHeapSize</definition>
+        <argsstring></argsstring>
+        <name>XIUHeapSize</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::XIUHeapSize</qualifiedname>
+        <initializer>=
+            ( sizeof( <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1ExternalInterfaceUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::ExternalInterfaceUnit</ref> ) *
+              <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SystemConstraints_1a0d0d3f9098ed8ae83e128858a95596f6" kindref="member">HamJet::Models::SystemModels::AVX3::SystemConstraints::MaximumXIUs</ref> )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="202" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" bodystart="202" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a303fe3652e7968737f5d7d00c788d79c" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void HamJet::Models::SystemModels::AVX3::UnitHeap::Clear</definition>
+        <argsstring>()=0</argsstring>
+        <name>Clear</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::Clear</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1a572e6db0a2952a9a62c7197d0e6ae708">Clear</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1a572e6db0a2952a9a62c7197d0e6ae708">Clear</reimplementedby>
+        <briefdescription>
+<para>Clear the backing storage for the <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1Unit" kindref="compound">Unit</ref> Heap. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Doesn&apos;t have to do ANYTHING else - everything is constructed from NEW every time. MUST be supplied by implementing classes. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="59" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1ad69cae4a1fae0fc1bb70c1893ee0e7f8" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool HamJet::Models::SystemModels::AVX3::UnitHeap::FailedToAcquire</definition>
+        <argsstring>() const =0</argsstring>
+        <name>FailedToAcquire</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::FailedToAcquire</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1a264cfe4ff0961da254d0c8757bdbeb68">FailedToAcquire</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1a264cfe4ff0961da254d0c8757bdbeb68">FailedToAcquire</reimplementedby>
+        <briefdescription>
+<para>Get whether the underlying Heap has failed to Acquire. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para>Heap::FailedToAcquire() for a full explanation. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="64" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a4b5632b15a5b69e15168a012ba305338" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1AdvancedControlUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::AdvancedControlUnit</ref> *</type>
+        <definition>virtual HamJet::Models::SystemModels::AVX3::AdvancedControlUnit * HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireACU</definition>
+        <argsstring>()=0</argsstring>
+        <name>AcquireACU</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireACU</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1a841655f4bcd742f1ac7b7bb99faf7499">AcquireACU</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1a841655f4bcd742f1ac7b7bb99faf7499">AcquireACU</reimplementedby>
+        <briefdescription>
+<para>Attempt to acquire a unit of a certain type. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Will return nullptr if not supported by the implementation or out of memory: NOTE: when adding in new unit, remember to also add it to SupportUnitHeap. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="68" column="73"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a69f0fe6ba501824a86bfd586b4db9605" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1BackupInputUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::BackupInputUnit</ref> *</type>
+        <definition>virtual HamJet::Models::SystemModels::AVX3::BackupInputUnit * HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireBIU</definition>
+        <argsstring>()=0</argsstring>
+        <name>AcquireBIU</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireBIU</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1a0ddb513ff61f217c55c80d799a17cef7">AcquireBIU</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1a0ddb513ff61f217c55c80d799a17cef7">AcquireBIU</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="69" column="69"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a0e18b310384d0fdeb24fe6a34d19204a" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1CombinedControlUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::CombinedControlUnit</ref> *</type>
+        <definition>virtual HamJet::Models::SystemModels::AVX3::CombinedControlUnit * HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireCCU</definition>
+        <argsstring>()=0</argsstring>
+        <name>AcquireCCU</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireCCU</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1ac7b68b71df94f649e06bc2475e12f145">AcquireCCU</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1ac7b68b71df94f649e06bc2475e12f145">AcquireCCU</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="70" column="73"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1ae31179b838dd1ca5137c77e1c4f32d58" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1DualLeverUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::DualLeverUnit</ref> *</type>
+        <definition>virtual HamJet::Models::SystemModels::AVX3::DualLeverUnit * HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireDLU</definition>
+        <argsstring>()=0</argsstring>
+        <name>AcquireDLU</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireDLU</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1a5e3b18cc5cdae64ea77285ed69f469cd">AcquireDLU</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1a5e3b18cc5cdae64ea77285ed69f469cd">AcquireDLU</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="71" column="67"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1ad14b1e2e4cdecad66102c2ef721d5abf" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1DirectPropulsionInterfaceUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::DirectPropulsionInterfaceUnit</ref> *</type>
+        <definition>virtual HamJet::Models::SystemModels::AVX3::DirectPropulsionInterfaceUnit * HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireDPIU</definition>
+        <argsstring>()=0</argsstring>
+        <name>AcquireDPIU</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireDPIU</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1a315e9f449beb0cc33a4f82d2aadddf0e">AcquireDPIU</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1a315e9f449beb0cc33a4f82d2aadddf0e">AcquireDPIU</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="72" column="83"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1aae917e7922c5d694721eb2590798ca87" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1ElectricalSystemInterfaceUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::ElectricalSystemInterfaceUnit</ref> *</type>
+        <definition>virtual HamJet::Models::SystemModels::AVX3::ElectricalSystemInterfaceUnit * HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireESIU</definition>
+        <argsstring>()=0</argsstring>
+        <name>AcquireESIU</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireESIU</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1ad2797a7e95a43e91e791dc09108d28a7">AcquireESIU</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1ad2797a7e95a43e91e791dc09108d28a7">AcquireESIU</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="73" column="83"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a22c35554e061e9b95d83241c66038d37" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1FireFightingControlUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::FireFightingControlUnit</ref> *</type>
+        <definition>virtual HamJet::Models::SystemModels::AVX3::FireFightingControlUnit * HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireFFCU</definition>
+        <argsstring>()=0</argsstring>
+        <name>AcquireFFCU</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireFFCU</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1ad26b98b51287e907ae90e09d08853ae7">AcquireFFCU</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1ad26b98b51287e907ae90e09d08853ae7">AcquireFFCU</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="74" column="77"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a18acb9e7b5b707aa990cbbce2281dae9" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1HandheldRemoteInterfaceUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::HandheldRemoteInterfaceUnit</ref> *</type>
+        <definition>virtual HamJet::Models::SystemModels::AVX3::HandheldRemoteInterfaceUnit * HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireHRIU</definition>
+        <argsstring>()=0</argsstring>
+        <name>AcquireHRIU</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireHRIU</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1aaaafdb4d905617a6853bba332ffc1f87">AcquireHRIU</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1aaaafdb4d905617a6853bba332ffc1f87">AcquireHRIU</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="75" column="81"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a9732eb10245facf1c4825a6d9e4b7ea2" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1HandheldRemoteJoystickUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::HandheldRemoteJoystickUnit</ref> *</type>
+        <definition>virtual HamJet::Models::SystemModels::AVX3::HandheldRemoteJoystickUnit * HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireHRJU</definition>
+        <argsstring>()=0</argsstring>
+        <name>AcquireHRJU</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireHRJU</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1ae75a6dbdcfad6766d79dc3e861022a3a">AcquireHRJU</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1ae75a6dbdcfad6766d79dc3e861022a3a">AcquireHRJU</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="76" column="80"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a7e3bf536bf8cebc9acc1e415e535cfcc" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1HelmJoystickUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::HelmJoystickUnit</ref> *</type>
+        <definition>virtual HamJet::Models::SystemModels::AVX3::HelmJoystickUnit * HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireHJU</definition>
+        <argsstring>()=0</argsstring>
+        <name>AcquireHJU</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireHJU</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1a9916fbc85f47d28172ead5c289d6205b">AcquireHJU</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1a9916fbc85f47d28172ead5c289d6205b">AcquireHJU</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="77" column="70"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1afbd92490ff4a417a028fe2a0de9dfc00" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1HelmTillerUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::HelmTillerUnit</ref> *</type>
+        <definition>virtual HamJet::Models::SystemModels::AVX3::HelmTillerUnit * HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireHTU</definition>
+        <argsstring>()=0</argsstring>
+        <name>AcquireHTU</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireHTU</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1a4e01caef9990a3958c3a2348ed014381">AcquireHTU</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1a4e01caef9990a3958c3a2348ed014381">AcquireHTU</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="78" column="68"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a4c62cf811a663e64a3a03112a7b252dd" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1HelmWheelUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::HelmWheelUnit</ref> *</type>
+        <definition>virtual HamJet::Models::SystemModels::AVX3::HelmWheelUnit * HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireHWU</definition>
+        <argsstring>()=0</argsstring>
+        <name>AcquireHWU</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireHWU</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1af77de2cdcb38b20db5f1f7157580f905">AcquireHWU</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1af77de2cdcb38b20db5f1f7157580f905">AcquireHWU</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="79" column="67"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a2783b07585a28c80cd501c4bd47be184" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1JetControlUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::JetControlUnit</ref> *</type>
+        <definition>virtual HamJet::Models::SystemModels::AVX3::JetControlUnit * HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireJCU</definition>
+        <argsstring>()=0</argsstring>
+        <name>AcquireJCU</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireJCU</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1a35f0850eea82ebceb93a211f45b133e4">AcquireJCU</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1a35f0850eea82ebceb93a211f45b133e4">AcquireJCU</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="80" column="68"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1aa1f8ceb6e80a44879bfe6bbeeefd2545" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1LocalControlUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::LocalControlUnit</ref> *</type>
+        <definition>virtual HamJet::Models::SystemModels::AVX3::LocalControlUnit * HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireLCU</definition>
+        <argsstring>()=0</argsstring>
+        <name>AcquireLCU</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireLCU</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1ac2637ac381014c696580acd3d2d8f1db">AcquireLCU</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1ac2637ac381014c696580acd3d2d8f1db">AcquireLCU</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="81" column="70"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a690aceb29332bc65ae640d92f617d054" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1ManoeuvringJoystickUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::ManoeuvringJoystickUnit</ref> *</type>
+        <definition>virtual HamJet::Models::SystemModels::AVX3::ManoeuvringJoystickUnit * HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireMJU</definition>
+        <argsstring>()=0</argsstring>
+        <name>AcquireMJU</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireMJU</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1a1299496c9157d6565024d98a4cd40022">AcquireMJU</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1a1299496c9157d6565024d98a4cd40022">AcquireMJU</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="82" column="77"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1ac92c1cfc706fd2bfd114c9b4cf000edf" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1MouseBoatUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::MouseBoatUnit</ref> *</type>
+        <definition>virtual HamJet::Models::SystemModels::AVX3::MouseBoatUnit * HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireMBU</definition>
+        <argsstring>()=0</argsstring>
+        <name>AcquireMBU</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireMBU</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1a527e5f3385f2db0e75390220c75761f7">AcquireMBU</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1a527e5f3385f2db0e75390220c75761f7">AcquireMBU</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="83" column="67"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1ad8938f1705119a7600653f8ecc2b4ea9" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1NetworkTeeUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::NetworkTeeUnit</ref> *</type>
+        <definition>virtual HamJet::Models::SystemModels::AVX3::NetworkTeeUnit * HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireNTU</definition>
+        <argsstring>()=0</argsstring>
+        <name>AcquireNTU</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireNTU</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1acd640fcadf06c6362238875d5d3261eb">AcquireNTU</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1acd640fcadf06c6362238875d5d3261eb">AcquireNTU</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="84" column="68"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a2d592827611b3495739d163b4658259d" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>HamJet::Models::SystemModels::AVX3::PropulsionControlUnit *</type>
+        <definition>virtual HamJet::Models::SystemModels::AVX3::PropulsionControlUnit * HamJet::Models::SystemModels::AVX3::UnitHeap::AcquirePCU</definition>
+        <argsstring>()=0</argsstring>
+        <name>AcquirePCU</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::AcquirePCU</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1a4cae305c9daa2f90caee2ffe2dcfe4f2">AcquirePCU</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1a4cae305c9daa2f90caee2ffe2dcfe4f2">AcquirePCU</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="85" column="75"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a9ab5eb44d2552ec22a532543d8537051" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1PropulsionControlExpansionUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::PropulsionControlExpansionUnit</ref> *</type>
+        <definition>virtual HamJet::Models::SystemModels::AVX3::PropulsionControlExpansionUnit * HamJet::Models::SystemModels::AVX3::UnitHeap::AcquirePCXU</definition>
+        <argsstring>()=0</argsstring>
+        <name>AcquirePCXU</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::AcquirePCXU</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1a4e528607022943d10a2907e57b5f6ac2">AcquirePCXU</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1a4e528607022943d10a2907e57b5f6ac2">AcquirePCXU</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="86" column="84"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1adf7303a5b6aec3b516207ca9c4d4aa97" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1StationDisplayUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::StationDisplayUnit</ref> *</type>
+        <definition>virtual HamJet::Models::SystemModels::AVX3::StationDisplayUnit * HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireSDU</definition>
+        <argsstring>()=0</argsstring>
+        <name>AcquireSDU</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireSDU</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1aa5a7d3122dc17a024db4a3798d1a8bc4">AcquireSDU</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1aa5a7d3122dc17a024db4a3798d1a8bc4">AcquireSDU</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="87" column="72"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a5caacac405057b64402c919b5196e2ef" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SteeringJoystickUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::SteeringJoystickUnit</ref> *</type>
+        <definition>virtual HamJet::Models::SystemModels::AVX3::SteeringJoystickUnit * HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireSJU</definition>
+        <argsstring>()=0</argsstring>
+        <name>AcquireSJU</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireSJU</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1a2961e976fcbf63a67fb58260ab97b819">AcquireSJU</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1a2961e976fcbf63a67fb58260ab97b819">AcquireSJU</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="88" column="74"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1ae792d86057ba32338bee6d7b9e75cec0" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SupportToolUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::SupportToolUnit</ref> *</type>
+        <definition>virtual HamJet::Models::SystemModels::AVX3::SupportToolUnit * HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireSTU</definition>
+        <argsstring>()=0</argsstring>
+        <name>AcquireSTU</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireSTU</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1a30444f2ba194679a8d21ecda4d3172cc">AcquireSTU</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1a30444f2ba194679a8d21ecda4d3172cc">AcquireSTU</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="89" column="69"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1acd34e6ae315eecef393b3108ae9387b1" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>HamJet::Models::SystemModels::AVX3::VesselControlUnit *</type>
+        <definition>virtual HamJet::Models::SystemModels::AVX3::VesselControlUnit * HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireVCU</definition>
+        <argsstring>()=0</argsstring>
+        <name>AcquireVCU</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireVCU</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1a6136b269328e5a4df7136e8cea931246">AcquireVCU</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1a6136b269328e5a4df7136e8cea931246">AcquireVCU</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="90" column="71"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a9eb91ad3b0b31658e1787c6881ca1281" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1VoyageDataRecorderInterfaceUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::VoyageDataRecorderInterfaceUnit</ref> *</type>
+        <definition>virtual HamJet::Models::SystemModels::AVX3::VoyageDataRecorderInterfaceUnit * HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireVDRIU</definition>
+        <argsstring>()=0</argsstring>
+        <name>AcquireVDRIU</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireVDRIU</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1af3a40bf6f369d22abe81d2de483775a6">AcquireVDRIU</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1af3a40bf6f369d22abe81d2de483775a6">AcquireVDRIU</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="91" column="85"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1abc9f4ca1d5ce72292d8915405e9add72" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1ExternalControlInterfaceUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::ExternalControlInterfaceUnit</ref> *</type>
+        <definition>virtual HamJet::Models::SystemModels::AVX3::ExternalControlInterfaceUnit * HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireXCIU</definition>
+        <argsstring>()=0</argsstring>
+        <name>AcquireXCIU</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireXCIU</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1aa597d0f5d1fe61f7fd4cb0d67b3a7d72">AcquireXCIU</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1aa597d0f5d1fe61f7fd4cb0d67b3a7d72">AcquireXCIU</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="92" column="82"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a18c6926ef8f7123b07ad1f7c9488107b" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1ExternalInterfaceUnit" kindref="compound">HamJet::Models::SystemModels::AVX3::ExternalInterfaceUnit</ref> *</type>
+        <definition>virtual HamJet::Models::SystemModels::AVX3::ExternalInterfaceUnit * HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireXIU</definition>
+        <argsstring>()=0</argsstring>
+        <name>AcquireXIU</name>
+        <qualifiedname>HamJet::Models::SystemModels::AVX3::UnitHeap::AcquireXIU</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1ae551a00e704e78c2b607b26358ce89eb">AcquireXIU</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap_1ae551a00e704e78c2b607b26358ce89eb">AcquireXIU</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="93" column="75"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="3">
+        <label>AVX3::SupportUnitHeap</label>
+        <link refid="classAVX3_1_1SupportUnitHeap"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>HamJet::Models::SystemModels::AVX3::RestrictedUnitHeap&lt; T &gt;</label>
+        <link refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>HamJet::Models::SystemModels::AVX3::RestrictedUnitHeap&lt; HamJet::Models::SystemModels::AVX3::AdvancedControlUnit, HamJet::Models::SystemModels::AVX3::BackupInputUnit, HamJet::Models::SystemModels::AVX3::CombinedControlUnit, HamJet::Models::SystemModels::AVX3::DualLeverUnit, HamJet::Models::SystemModels::AVX3::DirectPropulsionInterfaceUnit, HamJet::Models::SystemModels::AVX3::ElectricalSystemInterfaceUnit, HamJet::Models::SystemModels::AVX3::FireFightingControlUnit, HamJet::Models::SystemModels::AVX3::HandheldRemoteInterfaceUnit, HamJet::Models::SystemModels::AVX3::HelmJoystickUnit, HamJet::Models::SystemModels::AVX3::HelmTillerUnit, HamJet::Models::SystemModels::AVX3::HelmWheelUnit, HamJet::Models::SystemModels::AVX3::JetControlUnit, HamJet::Models::SystemModels::AVX3::LocalControlUnit, HamJet::Models::SystemModels::AVX3::ManoeuvringJoystickUnit, HamJet::Models::SystemModels::AVX3::MouseBoatUnit, HamJet::Models::SystemModels::AVX3::NetworkTeeUnit, HamJet::Models::SystemModels::AVX3::PropulsionControlUnit, HamJet::Models::SystemModels::AVX3::PropulsionControlExpansionUnit, HamJet::Models::SystemModels::AVX3::StationDisplayUnit, HamJet::Models::SystemModels::AVX3::SteeringJoystickUnit, HamJet::Models::SystemModels::AVX3::VesselControlUnit, HamJet::Models::SystemModels::AVX3::VoyageDataRecorderInterfaceUnit, HamJet::Models::SystemModels::AVX3::ExternalControlInterfaceUnit, HamJet::Models::SystemModels::AVX3::ExternalInterfaceUnit &gt;</label>
+        <link refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RestrictedUnitHeap"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>HamJet::Models::SystemModels::AVX3::UnitHeap</label>
+        <link refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap"/>
+      </node>
+    </inheritancegraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" line="53" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/AVX3SystemModel/Interface/AVX3SystemModel/UnitHeap.h" bodystart="54" bodyend="205"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a4b5632b15a5b69e15168a012ba305338" prot="public" virt="pure-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>AcquireACU</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a69f0fe6ba501824a86bfd586b4db9605" prot="public" virt="pure-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>AcquireBIU</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a0e18b310384d0fdeb24fe6a34d19204a" prot="public" virt="pure-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>AcquireCCU</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1ae31179b838dd1ca5137c77e1c4f32d58" prot="public" virt="pure-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>AcquireDLU</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1ad14b1e2e4cdecad66102c2ef721d5abf" prot="public" virt="pure-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>AcquireDPIU</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1aae917e7922c5d694721eb2590798ca87" prot="public" virt="pure-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>AcquireESIU</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a22c35554e061e9b95d83241c66038d37" prot="public" virt="pure-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>AcquireFFCU</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a7e3bf536bf8cebc9acc1e415e535cfcc" prot="public" virt="pure-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>AcquireHJU</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a18acb9e7b5b707aa990cbbce2281dae9" prot="public" virt="pure-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>AcquireHRIU</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a9732eb10245facf1c4825a6d9e4b7ea2" prot="public" virt="pure-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>AcquireHRJU</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1afbd92490ff4a417a028fe2a0de9dfc00" prot="public" virt="pure-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>AcquireHTU</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a4c62cf811a663e64a3a03112a7b252dd" prot="public" virt="pure-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>AcquireHWU</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a2783b07585a28c80cd501c4bd47be184" prot="public" virt="pure-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>AcquireJCU</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1aa1f8ceb6e80a44879bfe6bbeeefd2545" prot="public" virt="pure-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>AcquireLCU</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1ac92c1cfc706fd2bfd114c9b4cf000edf" prot="public" virt="pure-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>AcquireMBU</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a690aceb29332bc65ae640d92f617d054" prot="public" virt="pure-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>AcquireMJU</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1ad8938f1705119a7600653f8ecc2b4ea9" prot="public" virt="pure-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>AcquireNTU</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a2d592827611b3495739d163b4658259d" prot="public" virt="pure-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>AcquirePCU</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a9ab5eb44d2552ec22a532543d8537051" prot="public" virt="pure-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>AcquirePCXU</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1adf7303a5b6aec3b516207ca9c4d4aa97" prot="public" virt="pure-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>AcquireSDU</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a5caacac405057b64402c919b5196e2ef" prot="public" virt="pure-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>AcquireSJU</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1ae792d86057ba32338bee6d7b9e75cec0" prot="public" virt="pure-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>AcquireSTU</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1acd34e6ae315eecef393b3108ae9387b1" prot="public" virt="pure-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>AcquireVCU</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a9eb91ad3b0b31658e1787c6881ca1281" prot="public" virt="pure-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>AcquireVDRIU</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1abc9f4ca1d5ce72292d8915405e9add72" prot="public" virt="pure-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>AcquireXCIU</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a18c6926ef8f7123b07ad1f7c9488107b" prot="public" virt="pure-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>AcquireXIU</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a363d692bdece7c677f8c9aaac42e0532" prot="public" virt="non-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>ACUHeapSize</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a8a9ae79a6030d48157a663654d25a043" prot="public" virt="non-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>BIUHeapSize</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a5045f9e4f70a546624bb6af75a8ee5de" prot="public" virt="non-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>CCUHeapSize</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a303fe3652e7968737f5d7d00c788d79c" prot="public" virt="pure-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>Clear</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1aae4e0254a9b7aa4b17940627af335c6f" prot="public" virt="non-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>DLUHeapSize</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1ad905b27f15a62d4b41a142aac909f84a" prot="public" virt="non-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>DPIUHeapSize</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1af4d1953bdc065978bc78cdb8e185c762" prot="public" virt="non-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>ESIUHeapSize</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1ad69cae4a1fae0fc1bb70c1893ee0e7f8" prot="public" virt="pure-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>FailedToAcquire</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a9275845f748e96e21a717479ec85b143" prot="public" virt="non-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>FFCUHeapSize</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a0110f2913f8481084ea5dbe4fb1ec7f1" prot="public" virt="non-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>HRJUHeapSize</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1adb6194d60e8dee075f3493927acbeb0b" prot="public" virt="non-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>JCUHeapSize</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1ac3e1772346ebe454ee554224f9c7eda4" prot="public" virt="non-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>LCUHeapSize</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a1739cee22405bbdb5890e2941b3477f3" prot="public" virt="non-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>NTUHeapSize</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a9acabf877e09d98d529be7127cf018d8" prot="public" virt="non-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>PCUHeapSize</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1ac7c92e7126b31c2174812c6631d54c24" prot="public" virt="non-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>PCXUHeapSize</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a6ff588fc42682a5bee3482f4c00ba852" prot="public" virt="non-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>SDUHeapSize</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1ae74f1cc0b4b98e7b54cf6a58e79ec9d4" prot="public" virt="non-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>STUHeapSize</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1acf8b4c188c05c032936c8592286ca493" prot="public" virt="non-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>TakeControlUnitHeapSize</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a601e34c1eae1bfac9cad612984c65020" prot="public" virt="non-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>ThreeAxisControlSetHeapSize</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a2263e90169c9d375aba38c7179e395cb" prot="public" virt="non-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>VCUHeapSize</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a4a4ead49b28a731ec91b48d92c785c26" prot="public" virt="non-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>VDRIUHeapSize</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1ab07b7d2e010d6bd811fca99741a5ae91" prot="public" virt="non-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>VesselAndPropulsionLineLeaderUnitHeapSize</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a68decfa878d94dcb193f6fd4cf00b85b" prot="public" virt="non-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>VesselLeaderUnitHeapSize</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1a1033ccf528cd8ebfcb356780a61a7ad0" prot="public" virt="non-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>XCIUHeapSize</name></member>
+      <member refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitHeap_1af6d7e3ea426194cf2938b99336ee549d" prot="public" virt="non-virtual"><scope>HamJet::Models::SystemModels::AVX3::UnitHeap</scope><name>XIUHeapSize</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

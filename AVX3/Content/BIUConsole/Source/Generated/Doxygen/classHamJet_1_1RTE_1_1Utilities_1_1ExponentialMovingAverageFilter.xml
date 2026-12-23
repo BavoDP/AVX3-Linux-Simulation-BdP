@@ -1,0 +1,205 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1RTE_1_1Utilities_1_1ExponentialMovingAverageFilter" kind="class" language="C++" prot="public">
+    <compoundname>HamJet::RTE::Utilities::ExponentialMovingAverageFilter</compoundname>
+    <includes refid="ExponentialMovingAverageFilter_8h" local="no">ExponentialMovingAverageFilter.h</includes>
+    <templateparamlist>
+      <param>
+        <type>typename T</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1RTE_1_1Utilities_1_1ExponentialMovingAverageFilter_1a73cff287c924d148420da0687b7cb7e1" prot="private" static="no" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t HamJet::RTE::Utilities::ExponentialMovingAverageFilter&lt; T &gt;::_samplesMax</definition>
+        <argsstring></argsstring>
+        <name>_samplesMax</name>
+        <qualifiedname>HamJet::RTE::Utilities::ExponentialMovingAverageFilter::_samplesMax</qualifiedname>
+        <briefdescription>
+<para>Roughly corresponds to the time constant, in samples, of the filter. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/ExponentialMovingAverageFilter.h" line="96" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/ExponentialMovingAverageFilter.h" bodystart="96" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1RTE_1_1Utilities_1_1ExponentialMovingAverageFilter_1ab4b9e7f9d045c42fc08d8ecc226fa1e2" prot="private" static="no" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t HamJet::RTE::Utilities::ExponentialMovingAverageFilter&lt; T &gt;::_sampleCount</definition>
+        <argsstring></argsstring>
+        <name>_sampleCount</name>
+        <qualifiedname>HamJet::RTE::Utilities::ExponentialMovingAverageFilter::_sampleCount</qualifiedname>
+        <briefdescription>
+<para>Number of samples that the filter has been loaded with, up to _samplesMax. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/ExponentialMovingAverageFilter.h" line="98" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/ExponentialMovingAverageFilter.h" bodystart="98" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1RTE_1_1Utilities_1_1ExponentialMovingAverageFilter_1a8d93aa2e29480c686704088ffc527a6e" prot="private" static="no" mutable="no">
+        <type>T</type>
+        <definition>T HamJet::RTE::Utilities::ExponentialMovingAverageFilter&lt; T &gt;::_average</definition>
+        <argsstring></argsstring>
+        <name>_average</name>
+        <qualifiedname>HamJet::RTE::Utilities::ExponentialMovingAverageFilter::_average</qualifiedname>
+        <briefdescription>
+<para>The current value of the filter&apos;s output. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/ExponentialMovingAverageFilter.h" line="101" column="7" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/ExponentialMovingAverageFilter.h" bodystart="101" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1RTE_1_1Utilities_1_1ExponentialMovingAverageFilter_1adf34903ecf206814ce70efcf5339fb4a" prot="private" static="no" mutable="no">
+        <type>T</type>
+        <definition>T HamJet::RTE::Utilities::ExponentialMovingAverageFilter&lt; T &gt;::_remainder</definition>
+        <argsstring></argsstring>
+        <name>_remainder</name>
+        <qualifiedname>HamJet::RTE::Utilities::ExponentialMovingAverageFilter::_remainder</qualifiedname>
+        <briefdescription>
+<para>Leftover remainder from average. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/ExponentialMovingAverageFilter.h" line="103" column="7" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/ExponentialMovingAverageFilter.h" bodystart="103" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1ExponentialMovingAverageFilter_1a20d502d1709b34adf9ff4b12263794d9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::RTE::Utilities::ExponentialMovingAverageFilter&lt; T &gt;::ExponentialMovingAverageFilter</definition>
+        <argsstring>(uint16_t samples)</argsstring>
+        <name>ExponentialMovingAverageFilter</name>
+        <qualifiedname>HamJet::RTE::Utilities::ExponentialMovingAverageFilter::ExponentialMovingAverageFilter</qualifiedname>
+        <param>
+          <type>uint16_t</type>
+          <declname>samples</declname>
+        </param>
+        <briefdescription>
+<para>Constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>samples</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The filter&apos;s time constant, in samples. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/ExponentialMovingAverageFilter.h" line="28" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/ExponentialMovingAverageFilter.h" bodystart="28" bodyend="37"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1ExponentialMovingAverageFilter_1acfa64e3184195a6b01a5c692d53f348f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>T</type>
+        <definition>T HamJet::RTE::Utilities::ExponentialMovingAverageFilter&lt; T &gt;::Add</definition>
+        <argsstring>(T sample)</argsstring>
+        <name>Add</name>
+        <qualifiedname>HamJet::RTE::Utilities::ExponentialMovingAverageFilter::Add</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>sample</declname>
+        </param>
+        <briefdescription>
+<para>Adds a new sample to the filter, returning the moving average. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>sample</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>New value to add to the moving average </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>average </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/ExponentialMovingAverageFilter.h" line="45" column="7" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/ExponentialMovingAverageFilter.h" bodystart="45" bodyend="67"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1ExponentialMovingAverageFilter_1a3fe8be9d9d9078357c016d0a92d67707" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>T</type>
+        <definition>T HamJet::RTE::Utilities::ExponentialMovingAverageFilter&lt; T &gt;::Value</definition>
+        <argsstring>() const</argsstring>
+        <name>Value</name>
+        <qualifiedname>HamJet::RTE::Utilities::ExponentialMovingAverageFilter::Value</qualifiedname>
+        <briefdescription>
+<para>Get the current filter output. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/ExponentialMovingAverageFilter.h" line="71" column="7" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/ExponentialMovingAverageFilter.h" bodystart="71" bodyend="74"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1ExponentialMovingAverageFilter_1aba81637daf14d01f0d7e68ec2a508477" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::RTE::Utilities::ExponentialMovingAverageFilter&lt; T &gt;::Reset</definition>
+        <argsstring>()</argsstring>
+        <name>Reset</name>
+        <qualifiedname>HamJet::RTE::Utilities::ExponentialMovingAverageFilter::Reset</qualifiedname>
+        <briefdescription>
+<para>Reset the filter. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/ExponentialMovingAverageFilter.h" line="78" column="10" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/ExponentialMovingAverageFilter.h" bodystart="78" bodyend="83"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1ExponentialMovingAverageFilter_1a41df2f635ef037be8910b896ade0bb16" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::RTE::Utilities::ExponentialMovingAverageFilter&lt; T &gt;::SetNumberOfSamples</definition>
+        <argsstring>(uint16_t samples)</argsstring>
+        <name>SetNumberOfSamples</name>
+        <qualifiedname>HamJet::RTE::Utilities::ExponentialMovingAverageFilter::SetNumberOfSamples</qualifiedname>
+        <param>
+          <type>uint16_t</type>
+          <declname>samples</declname>
+        </param>
+        <briefdescription>
+<para>Set the number of samples to use in the output. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This defines the filter&apos;s time constant. Calling this function will cause the filter to be reset. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/ExponentialMovingAverageFilter.h" line="88" column="10" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/ExponentialMovingAverageFilter.h" bodystart="88" bodyend="92"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>An exponentially weighted moving average filter. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>This filter is useful when large time periods are being used such that the buffer size for a finite impulse response filter would use a large amount of memory.</para>
+<para>PENDING: This class performs the same function as the &quot;MovingAverageFilter&quot; class, but this allows for a signed output type. It also passes through values when the sample count is configured to 0 (filter disabled). We should consider replacing uses of that class with this in the future. </para>
+    </detaileddescription>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/ExponentialMovingAverageFilter.h" line="21" column="1" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/ExponentialMovingAverageFilter.h" bodystart="22" bodyend="104"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1ExponentialMovingAverageFilter_1a8d93aa2e29480c686704088ffc527a6e" prot="private" virt="non-virtual"><scope>HamJet::RTE::Utilities::ExponentialMovingAverageFilter</scope><name>_average</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1ExponentialMovingAverageFilter_1adf34903ecf206814ce70efcf5339fb4a" prot="private" virt="non-virtual"><scope>HamJet::RTE::Utilities::ExponentialMovingAverageFilter</scope><name>_remainder</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1ExponentialMovingAverageFilter_1ab4b9e7f9d045c42fc08d8ecc226fa1e2" prot="private" virt="non-virtual"><scope>HamJet::RTE::Utilities::ExponentialMovingAverageFilter</scope><name>_sampleCount</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1ExponentialMovingAverageFilter_1a73cff287c924d148420da0687b7cb7e1" prot="private" virt="non-virtual"><scope>HamJet::RTE::Utilities::ExponentialMovingAverageFilter</scope><name>_samplesMax</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1ExponentialMovingAverageFilter_1acfa64e3184195a6b01a5c692d53f348f" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::ExponentialMovingAverageFilter</scope><name>Add</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1ExponentialMovingAverageFilter_1a20d502d1709b34adf9ff4b12263794d9" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::ExponentialMovingAverageFilter</scope><name>ExponentialMovingAverageFilter</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1ExponentialMovingAverageFilter_1aba81637daf14d01f0d7e68ec2a508477" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::ExponentialMovingAverageFilter</scope><name>Reset</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1ExponentialMovingAverageFilter_1a41df2f635ef037be8910b896ade0bb16" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::ExponentialMovingAverageFilter</scope><name>SetNumberOfSamples</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1ExponentialMovingAverageFilter_1a3fe8be9d9d9078357c016d0a92d67707" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::ExponentialMovingAverageFilter</scope><name>Value</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

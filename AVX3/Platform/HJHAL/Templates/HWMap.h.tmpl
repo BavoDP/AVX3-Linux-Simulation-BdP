@@ -1,0 +1,740 @@
+## Template for the hardware map .h file.
+##
+##
+<%
+    import sys
+    def NoneComment(enumName):
+        return ("/// The raison d'etre for this is so that there is at least ONE item\n" +
+                "/// in this enum - empty enums are illegal and we may validly have no\n" +
+                "/// " + enumName)
+
+    def PrettyBinary(n, tenBit):
+        outstr = "0b"
+        if tenBit:
+            outstr += format((n & 0x380) >> 7, "03b") + " "
+        outstr += format((n & 0x078) >> 3, "04b") + " " + format((n & 0x007), "03b") + "x"
+        return outstr
+
+    doc = params['doc']
+    uPClocks =[]
+    AACs = []
+    ADCs = []
+    VRUs = []
+    CANs = []
+    Captures = []
+    ConstantCurrents = []
+    DACs = []
+    Ethernets = []
+    ExternalInterrupts = []
+    GPIOs = []
+    GPSs = []
+    I2Cs = []
+    IMUs = []
+    NILs = []
+    NVs = []
+    Pipes = []
+    Potentiometers = []
+    PulseIns = []
+    PulseOuts = []
+    PWMs = []
+    SPIs = []
+    USARTs = []
+    Graphics = []
+    Sockets = []
+
+    if hasattr(doc.hal, "uPClocks"):
+        uPClocks = [uPClock for uPClock in doc.hal.uPClocks]
+    if hasattr(doc.hal, "AACs"):
+        AACs = [AAC for AAC in doc.hal.AACs]
+    if hasattr(doc.hal, "ADCs"):
+        ADCs = [ADC for ADC in doc.hal.ADCs]
+    if hasattr(doc.hal, "VRUs"):
+        VRUs = [VRU for VRU in doc.hal.VRUs]
+    if hasattr(doc.hal, "IMUs"):
+        IMUs = [VRU for VRU in doc.hal.IMUs]
+    if hasattr(doc.hal, "CANs"):
+        CANs = [CAN for CAN in doc.hal.CANs]
+    if hasattr(doc.hal, "Captures"):
+        Captures = [Capture for Capture in doc.hal.Captures]
+    if hasattr(doc.hal, "ConstantCurrents"):
+        ConstantCurrents = [ConstantCurrent for ConstantCurrent in doc.hal.ConstantCurrents]
+    if hasattr(doc.hal, "DACs"):
+        DACs = [DAC for DAC in doc.hal.DACs]
+    if hasattr(doc.hal, "Ethernets"):
+        Ethernets = [Ethernet for Ethernet in doc.hal.Ethernets]
+    if hasattr(doc.hal, "ExternalInterrupts"):
+        ExternalInterrupts = [ExternalInterrupt for ExternalInterrupt in doc.hal.ExternalInterrupts]
+    if hasattr(doc.hal, "GPIOs"):
+        GPIOs = [GPIO for GPIO in doc.hal.GPIOs]
+    if hasattr(doc.hal, "GPSs"):
+        GPSs = [GPS for GPS in doc.hal.GPSs]
+    if hasattr(doc.hal, "I2Cs"):
+        I2Cs = [I2C for I2C in doc.hal.I2Cs]
+    if hasattr(doc.hal, "NILs"):
+        NILs = [NIL for NIL in doc.hal.NILs]
+    if hasattr(doc.hal, "NVs"):
+        NVs = [NV for NV in doc.hal.NVs]
+    if hasattr(doc.hal, "Pipes"):
+        Pipes = [Pipe for Pipe in doc.hal.Pipes]
+    if hasattr(doc.hal, "Potentiometers"):
+        Potentiometers = [Potentiometer for Potentiometer in doc.hal.Potentiometers]
+    if hasattr(doc.hal, "PulseIns"):
+        PulseIns = [PulseIn for PulseIn in doc.hal.PulseIns]
+    if hasattr(doc.hal, "PulseOuts"):
+        PulseOuts = [PulseOut for PulseOut in doc.hal.PulseOuts]
+    if hasattr(doc.hal, "PWMs"):
+        PWMs = [PWM for PWM in doc.hal.PWMs]
+    if hasattr(doc.hal, "SPIs"):
+        SPIs = [SPI for SPI in doc.hal.SPIs]
+    if hasattr(doc.hal, "USARTs"):
+        USARTs = [USART for USART in doc.hal.USARTs]
+    if hasattr(doc.hal, "Graphics"):
+        Graphics = [Graphic for Graphic in doc.hal.Graphics]
+    if hasattr(doc.hal, "Sockets"):
+        Sockets = [Socket for Socket in doc.hal.Sockets]
+%>
+/// ${doc.hal.description}
+///
+/// Automagically generated - Do not edit!
+///
+/// Generator:
+///     ${params['helpers'].standardise_gen_path(sys.argv[0])}
+/// XML Model:
+///     ${params['helpers'].standardise_gen_path(params['model'].__file__)}
+/// Generator Command Line:
+///     ${' '.join(sys.argv[1:])}
+///
+/// $generated
+///
+
+#pragma once
+
+// Includes
+#include <stdint.h>
+
+#include "HJHAL/HAL.h"
+
+
+// Types
+namespace HamJet::Drivers::HWMap
+{
+    ///
+    /// Node specific HAL definitions. Defines all of the pins, channels, ports,
+    /// and other devices for this node.
+    ///
+
+    <%nInputPins = 0%>
+    /// The available GPIO Input Pins (with netname bindings)
+    enum InputPin : uint32_t
+    {
+        % for index, GPIO in enumerate(GPIOs):
+            % if GPIO.scope == "Public":
+                % for channel in GPIO.channels:
+                    % if channel.type == "Input" and channel.scope == "Public":
+        Input${channel.name} = 0x${ format( index+(int(channel.sense=="Inverted")<<15), "04X") + format(channel.id, "04X")},    // ${GPIO.name}.${channel.id} ${channel.description}
+                        <% nInputPins += 1 %>\
+                    % endif
+                % endfor
+            % endif
+        % endfor
+        ${NoneComment("Input pins")}
+        InputNone = ChannelNone
+    };
+    static const uint32_t InputPinCount = ${nInputPins};
+
+    <%nOutputPins = 0%>
+    /// The available GPIO Output Pins (with netname bindings)
+    enum OutputPin : uint32_t
+    {
+        % for index, GPIO in enumerate(GPIOs):
+            % if GPIO.scope == "Public":
+                % for channel in GPIO.channels:
+                    % if channel.type == "Output" and channel.scope == "Public":
+        Output${channel.name} = 0x${format( index+(int(channel.sense=="Inverted")<<15), "04X") + format(channel.id, "04X")},    // ${GPIO.name}.${channel.id} ${channel.description}
+                        <%nOutputPins += 1%>\
+                    % endif
+                % endfor
+            % endif
+        % endfor
+        ${NoneComment("Output pins")}
+        OutputNone = ChannelNone
+    };
+    static const uint32_t OutputPinCount = ${nOutputPins};
+
+    <%nAACChans = 0%>
+    /// The available AAC Channels (with netname bindings)
+    enum AACChannel : uint32_t
+    {
+        % for index, AAC in enumerate(AACs):
+            % if AAC.scope == "Public":
+                % for channel in AAC.channels:
+                    % if channel.scope == "Public":
+        AAC${channel.name} = 0x${format(index, "04X") + format(channel.id, "04X")},     // ${AAC.name}.${channel.id} ${channel.description}
+                        <%nAACChans += 1%>\
+                    % endif
+                % endfor
+            % endif
+        % endfor
+        ${NoneComment("AAC channels")}
+        AACNone = ChannelNone
+    };
+    static const uint32_t AACChannelCount = ${nAACChans};
+
+    <%nADCChans = 0%>
+    /// The available ADC Channels (with netname bindings)
+    enum ADCChannel : uint32_t
+    {
+        % for index, ADC in enumerate(ADCs):
+            % if ADC.scope == "Public":
+                % for channel in ADC.channels:
+                    % if channel.scope == "Public":
+        ADC${channel.name} = 0x${format(index, "04X") + format(channel.id, "04X")},     // ${ADC.name}.${channel.id} ${channel.description}
+                        <%nADCChans += 1%>\
+                    % endif
+                % endfor
+            % endif
+        % endfor
+        ${NoneComment("ADC channels")}
+        ADCNone = ChannelNone
+    };
+    static const uint32_t ADCChannelCount = ${nADCChans};
+
+    <%nCaptureChans = 0%>
+    /// The available Capture Channels
+    enum CaptureChannel : uint32_t
+    {
+        % if len(Captures)>0:
+            % for index, capture in enumerate(Captures):
+                % if capture.scope == "Public":
+                    % for channel in capture.channels:
+                        % if channel.scope == "Public":
+        Capture${channel.name} = 0x${format(index, "04X")}${format(channel.id, "04X")},     // ${capture.port}_CH${channel.id} ${channel.description}
+                <%nCaptureChans += 1%>\
+                        % endif
+                    % endfor
+                % endif
+            % endfor
+        % endif
+        ${NoneComment("Capture channels")}
+        CaptureNone = ChannelNone
+    };
+    static const uint32_t CaptureChannelCount = ${nCaptureChans};
+
+
+    <%nConstantCurrentChans = 0%>
+    /// The available ConstantCurrent Channels (with netname bindings)
+    enum ConstantCurrentChannel : uint32_t
+    {
+        % for index, ConstantCurrent in enumerate(ConstantCurrents):
+            % if ConstantCurrent.scope == "Public":
+                % for channel in ConstantCurrent.channels:
+                    % if channel.scope == "Public":
+        ConstantCurrent${channel.name} = 0x${format(index, "04X") + format(channel.id, "04X")},     // ${ConstantCurrent.name}.${channel.id} ${channel.description}
+                        <%nConstantCurrentChans += 1%>\
+                    % endif
+                % endfor
+            % endif
+        % endfor
+        ${NoneComment("ConstantCurrent channels")}
+        ConstantCurrentNone = ChannelNone
+    };
+    static const uint32_t ConstantCurrentCount = ${nConstantCurrentChans};
+
+    <%nDACChans = 0%>
+    /// The available DAC Channels (with netname bindings)
+    enum DACChannel : uint32_t
+    {
+        % for index, DAC in enumerate(DACs):
+            % if DAC.scope == "Public":
+                % for channel in DAC.channels:
+                    % if channel.scope == "Public":
+        DAC${channel.name} = 0x${format(index, "04X") + format(channel.id, "04X")},     // ${DAC.name}.${channel.id} ${channel.description}
+                        <%nDACChans += 1%>\
+                    % endif
+                % endfor
+            % endif
+        % endfor
+        ${NoneComment("DAC channels")}
+        DACNone = ChannelNone
+    };
+    static const uint32_t DACChannelCount = ${nDACChans};
+
+    <%nExternalInterruptChans = 0%>
+    /// The available External Interrupt Channels (with netname bindings)
+    enum ExternalInterruptChannel : uint32_t
+    {
+        % for index, ExternalInterrupt in enumerate(ExternalInterrupts):
+            % if ExternalInterrupt.scope == "Public":
+                % for channel in ExternalInterrupt.channels:
+                    % if channel.scope == "Public":
+        ExternalInterrupt${channel.name} = 0x${format(index, "04X") + format(channel.id, "04X")},     // ${ExternalInterrupt.name}.${channel.id} ${channel.description}
+                        <%nExternalInterruptChans += 1%>\
+                    % endif
+                % endfor
+            % endif
+        % endfor
+        ${NoneComment("ExternalInterrupt channels")}
+        ExternalInterruptNone = ChannelNone
+    };
+    static const uint32_t ExternalInterruptChannelCount = ${nExternalInterruptChans};
+
+    <%nPulseInChans = 0%>
+    /// The available Pulse In Channels (with netname bindings)
+    enum PulseInChannel : uint32_t
+    {
+        % for index, pulseIn in enumerate(PulseIns):
+            % if pulseIn.scope == "Public":
+                % for channel in pulseIn.channels:
+                    % if channel.scope == "Public":
+        PulseIn${channel.name} = 0x${format(index, "04X") + format(channel.id, "04X")},     // ${pulseIn.name}.${channel.id} ${channel.description}
+                        <%nPulseInChans += 1%>\
+                    % endif
+                % endfor
+            % endif
+        % endfor
+        ${NoneComment("PulseIn channels")}
+        PulseInNone = ChannelNone
+    };
+    static const uint32_t PulseInChannelCount = ${nPulseInChans};
+
+    <%nPotentiometerChans = 0%>
+    /// The available Potentiometer Channels (with netname bindings)
+    enum PotentiometerChannel : uint32_t
+    {
+        % for index, Potentiometer in enumerate(Potentiometers):
+            % if Potentiometer.scope == "Public":
+                % for channel in Potentiometer.channels:
+                    % if channel.scope == "Public":
+        Potentiometer${channel.name} = 0x${format(index, "04X") + format(channel.id, "04X")},     // ${Potentiometer.name}.${channel.id} ${channel.description}
+                        <%nPotentiometerChans += 1%>\
+                    % endif
+                % endfor
+            % endif
+        % endfor
+        ${NoneComment("Potentiometer channels")}
+        PotentiometerNone = ChannelNone
+    };
+    static const uint32_t PotentiometerChannelCount = ${nPotentiometerChans};
+
+    <%nPWMChans = 0%>
+    /// The available PWM Channels (with netname bindings)
+    enum PWMChannel : uint32_t
+    {
+        % for index, PWM in enumerate(PWMs):
+            % if PWM.scope == "Public":
+                % for channel in PWM.channels:
+                    % if channel.scope == "Public":
+        PWM${channel.name} = 0x${format(index, "04X") + format(channel.id, "04X")},     // ${PWM.name}.${channel.id} ${channel.description}
+                        <%nPWMChans += 1%>\
+                    % endif
+                % endfor
+            % endif
+        % endfor
+        ${NoneComment("PWM channels")}
+        PWMNone = ChannelNone
+    };
+    static const uint32_t PWMChannelCount = ${nPWMChans};
+
+    <%nI2CAddrs = 0%>
+    /// The available I2C Addresses (with netname bindings) (pre Read/Write split)
+    enum I2CAddress : uint16_t
+    {
+        % for I2C in I2Cs:
+            % if I2C.scope == "Public":
+                % for channel in I2C.channels:
+                    % if channel.scope == "Public":
+        I2C${channel.name} = 0x${format(channel.address, "03X")},     // ${I2C.name}.${channel.name} = ${PrettyBinary(channel.address, channel.addressing == "10-bit")} ${channel.description}
+                        <%nI2CAddrs += 1%>\
+                    % endif
+                % endfor
+            % endif
+        % endfor
+        ${NoneComment("I2C channels")}
+        I2CNone = AddressNone
+    };
+    static const uint16_t I2CAddressCount = ${nI2CAddrs};
+
+    <%nAACPorts = 0%>
+    /// The available AAC port(s)
+    enum class AACPort : uint32_t
+    {
+    % for index, AAC in enumerate(AACs):
+        % if AAC.scope == "Public":
+        ${AAC.name} = ${index},
+            <%nAACPorts += 1%>\
+        % endif
+    % endfor
+        ${NoneComment("AAC Ports")}
+        None = PortNone
+    };
+    static const uint32_t AACPortCount = ${nAACPorts};
+
+    <%nADCPorts = 0%>
+    /// The available ADC port(s)
+    enum class ADCPort : uint32_t
+    {
+    % for index, ADC in enumerate(ADCs):
+        % if ADC.scope == "Public":
+        ${ADC.name} = ${index},
+            <%nADCPorts += 1%>\
+        % endif
+    % endfor
+        ${NoneComment("ADC Ports")}
+        None = PortNone
+    };
+    static const uint32_t ADCPortCount = ${nADCPorts};
+
+    <%nVRUPorts = 0%>
+    /// The available VRU port(s)
+    enum class VRUPort : uint32_t
+    {
+    % for index, VRU in enumerate(VRUs):
+        % if VRU.scope == "Public":
+        ${VRU.name} = ${index},
+            <%nVRUPorts += 1%>\
+        % endif
+    % endfor
+        ${NoneComment("VRU Ports")}
+        None = PortNone
+    };
+    static const uint32_t VRUPortCount = ${nVRUPorts};
+
+    <%nCANPorts = 0%>
+    /// The available CAN port(s)
+    enum class CANPort : uint32_t
+    {
+    % for index, CAN in enumerate(CANs):
+        % if CAN.scope == "Public":
+        ${CAN.name} = ${index},
+            <%nCANPorts += 1%>\
+        % endif
+    % endfor
+        ${NoneComment("CAN Ports")}
+        None = PortNone
+    };
+    static const uint32_t CANPortCount = ${nCANPorts};
+
+    <%nRingPorts = 0%>
+    /// The available Ring port(s)
+    enum class RingPort : uint32_t
+    {
+    % for index, CAN in enumerate([can for can in CANs if can.type in ("OverRing", "OverBridgedRing")]):
+        % if CAN.scope == "Public":
+        ${CAN.name} = ${index},
+            <%nRingPorts += 1%>\
+        % endif
+    % endfor
+        ${NoneComment("Ring Ports")}
+        None = PortNone
+    };
+    static const uint32_t RingPortCount = ${nRingPorts};
+
+    <%nCapturePorts = 0%>
+    /// The available Capture port(s)
+    enum class CapturePort : uint32_t
+    {
+    % for index, Capture in enumerate(Captures):
+        % if Capture.scope == "Public":
+        ${Capture.name} = ${index},
+            <%nCapturePorts += 1%>
+        % endif
+    % endfor
+        ${NoneComment("Capture Ports")}
+        None = PortNone
+    };
+    static const uint32_t CapturePortCount = ${nCapturePorts};
+
+    <%nConstantCurrents = 0%>
+    /// The available ConstantCurrents device(s)
+    enum class ConstantCurrentDevice : uint32_t
+    {
+    % for index, ConstantCurrent in enumerate(ConstantCurrents):
+        % if ConstantCurrent.scope == "Public":
+        ${ConstantCurrent.name} = ${index},
+            <%nConstantCurrents += 1%>\
+        % endif
+    % endfor
+        ${NoneComment("ConstantCurrent Devices")}
+        None = PortNone
+    };
+    static const uint32_t ConstantCurrentDeviceCount = ${nConstantCurrents};
+
+    <%nDACPorts = 0%>
+    /// The available DAC port(s)
+    enum class DACPort : uint32_t
+    {
+    % for index, DAC in enumerate(DACs):
+        % if DAC.scope == "Public":
+        ${DAC.name} = ${index},
+            <%nDACPorts += 1%>\
+        % endif
+    % endfor
+        ${NoneComment("DAC Ports")}
+        None = PortNone
+    };
+    static const uint32_t DACPortCount = ${nDACPorts};
+
+    <%nEthernetPorts = 0%>
+    /// The available Ethernet port(s)
+    enum class EthernetPort : uint32_t
+    {
+    % for index, Ethernet in enumerate(Ethernets):
+        % if Ethernet.scope == "Public":
+        ${Ethernet.name} = ${index},
+            <%nEthernetPorts += 1%>\
+        % endif
+    % endfor
+        ${NoneComment("Ethernet Ports")}
+        None = PortNone
+    };
+    static const uint32_t EthernetPortCount = ${nEthernetPorts};
+
+    <%nExternalInterruptDevices = 0%>
+    /// The available ExternalInterrupt Device(s)
+    enum class ExternalInterruptDevice : uint32_t
+    {
+    % for index, ExternalInterrupt in enumerate(ExternalInterrupts):
+        % if ExternalInterrupt.scope == "Public":
+        ${ExternalInterrupt.name} = ${index},
+            <%nExternalInterruptDevices += 1%>\
+        % endif
+    % endfor
+        ${NoneComment("ExternalInterrupt Devices")}
+        None = PortNone
+    };
+    static const uint32_t ExternalInterruptDeviceCount = ${nExternalInterruptDevices};
+
+    <%nGPIOPorts = 0%>
+    /// The available GPIO port(s)
+    enum class GPIOPort : uint32_t
+    {
+    % for index, GPIO in enumerate(GPIOs):
+        % if GPIO.scope == "Public":
+        ${GPIO.name} = 0x${format(index, "04X")},
+            <%nGPIOPorts += 1%>\
+        % endif
+    % endfor
+        ${NoneComment("GPIO Ports")}
+        None = PortNone
+    };
+    static const uint32_t GPIOPortCount = ${nGPIOPorts};
+
+    <%nGPSPorts = 0%>
+    /// The available GPS port(s)
+    enum class GPSPort : uint32_t
+    {
+    % for index, GPS in enumerate(GPSs):
+        % if GPS.scope == "Public":
+        ${GPS.name} = 0x${format(index, "04X")},
+            <%nGPSPorts += 1%>\
+        % endif
+    % endfor
+        ${NoneComment("GPS Ports")}
+        None = PortNone
+    };
+    static const uint32_t GPSPortCount = ${nGPSPorts};
+
+    <%nI2CPorts = 0%>
+    /// The available I2C port(s)
+    enum class I2CPort : uint32_t
+    {
+    % for index, I2C in enumerate(I2Cs):
+        % if I2C.scope == "Public":
+        ${I2C.name} = ${index},
+            <%nI2CPorts += 1%>\
+        % endif
+    % endfor
+        ${NoneComment("I2C Ports")}
+        None = PortNone
+    };
+    static const uint32_t I2CPortCount = ${nI2CPorts};
+
+    <%nIMUPorts = 0%>
+    /// The available IMU port(s)
+    enum class IMUPort : uint32_t
+    {
+    % for IMU in IMUs:
+        % if IMU.scope == "Public":
+        ${IMU.name} = ${nIMUPorts},
+            <%nIMUPorts += 1%>\
+        % endif
+    % endfor
+## We map all VRU ports to an IMU port
+    % for VRU in VRUs:
+        % if VRU.scope == "Public":
+        ${VRU.name} = ${nIMUPorts},
+            <%nIMUPorts += 1%>\
+        % endif
+    % endfor
+        ${NoneComment("IMU Ports")}
+        None = PortNone
+    };
+    static const uint32_t IMUPortCount = ${nIMUPorts};
+
+    <%nNILPorts = 0%>
+    /// The available NIL port(s)
+    enum class NILPort : uint32_t
+    {
+    % for index, NIL in enumerate(NILs):
+        % if NIL.scope == "Public":
+        ${NIL.name} = ${index},
+            <%nNILPorts += 1%>\
+        % endif
+    % endfor
+        ${NoneComment("NIL Ports")}
+        None = PortNone
+    };
+    static const uint32_t NILPortCount = ${nNILPorts};
+
+     <%nNVPorts = 0%>
+    /// The available NV port(s)
+    enum class NVPort : uint32_t
+    {
+    % for index, NV in enumerate(NVs):
+        % if NV.scope == "Public":
+        ${NV.name} = ${index},
+            <%nNVPorts += 1%>\
+        % endif
+    % endfor
+        ${NoneComment("NV Ports")}
+        None = PortNone
+    };
+    static const uint32_t NVPortCount = ${nNVPorts};
+
+    <%nPipePorts = 0%>
+    /// The available Pipe port(s)
+    enum class PipePort : uint32_t
+    {
+    % for index, pipe in enumerate(Pipes):
+        % if pipe.scope == "Public":
+        ${pipe.name} = ${index},
+            <%nPipePorts += 1%>\
+        % endif
+    % endfor
+        ${NoneComment("Pipe Ports")}
+        None = PortNone
+    };
+    static const uint32_t PipePortCount = ${nPipePorts};
+
+    <%nPotentiometerPorts = 0%>
+    /// The available Potentiometer port(s)
+    enum class PotentiometerPort : uint32_t
+    {
+    % for index, Potentiometer in enumerate(Potentiometers):
+        % if Potentiometer.scope == "Public":
+            ${Potentiometer.name} = ${index},
+                <%nPotentiometerPorts += 1%>\
+        % endif
+    % endfor
+        ${NoneComment("Potentiometer Ports")}
+        None = PortNone
+    };
+    static const uint32_t PotentiometerPortCount = ${nPotentiometerPorts};
+
+    <%nPulseInPorts = 0%>
+    /// The available Pulse In port(s)
+    enum class PulseInPort : uint32_t
+    {
+    % for index, PulseIn in enumerate(PulseIns):
+        % if PulseIn.scope == "Public":
+            ${PulseIn.name} = ${index},
+                <%nPulseInPorts += 1%>\
+        % endif
+    % endfor
+        ${NoneComment("Pulse In Ports")}
+        None = PortNone
+    };
+    static const uint32_t PulseInPortCount = ${nPulseInPorts};
+
+    <%nPulseOutPorts = 0%>
+    /// The available Pulse Out port(s)
+    enum class PulseOutPort : uint32_t
+    {
+    % for index, PulseOut in enumerate(PulseOuts):
+        % if PulseOut.scope == "Public":
+            ${PulseOut.name} = ${index},
+                <%nPulseOutPorts += 1%>\
+        % endif
+    % endfor
+        ${NoneComment("Pulse Out Ports")}
+        None = PortNone
+    };
+    static const uint32_t PulseOutPortCount = ${nPulseOutPorts};
+
+    <%nPWMPorts = 0%>
+    /// The available PWM port(s)
+    enum class PWMPort : uint32_t
+    {
+    % for index, PWM in enumerate(PWMs):
+        % if PWM.scope == "Public":
+            ${PWM.name} = ${index},
+                <%nPWMPorts += 1%>\
+        % endif
+    % endfor
+        ${NoneComment("PWM Ports")}
+        None = PortNone
+    };
+    static const uint32_t PWMPortCount = ${nPWMPorts};
+
+    <%nSPIPorts = 0%>
+    /// The available SPI port(s)
+    enum class SPIPort : uint32_t
+    {
+    % for index, SPI in enumerate(SPIs):
+        % if SPI.scope == "Public":
+        ${SPI.name} = ${index},
+            <%nSPIPorts += 1%>\
+        % endif
+    % endfor
+        ${NoneComment("SPI Ports")}
+        None = PortNone
+    };
+    static const uint32_t SPIPortCount = ${nSPIPorts};
+
+    <%nUSARTPorts = 0%>
+    /// The available USART port(s)
+    enum class USARTPort : uint32_t
+    {
+    % for index, USART in enumerate(USARTs):
+        % if USART.scope == "Public":
+        ${USART.name} = ${index},
+            <%nUSARTPorts += 1%>\
+        % endif
+    % endfor
+        ${NoneComment("USART Ports")}
+        None = PortNone
+    };
+    static const uint32_t USARTPortCount = ${nUSARTPorts};
+
+    <%nGraphicPorts = 0%>
+    /// The available Graphic port(s)
+    enum class GraphicPort : uint32_t
+    {
+    % for Graphic in Graphics:
+        % if Graphic.scope == "Public":
+        ${Graphic.name} = ${nGraphicPorts},
+            <%nGraphicPorts += 1%>\
+        % endif
+    % endfor
+        ${NoneComment("Graphic Ports")}
+        None = PortNone
+    };
+    static const uint32_t GraphicPortCount = ${nGraphicPorts};
+
+    <%nSocketPorts = 0%>
+    /// The available Socket port(s)
+    enum class SocketPort : uint32_t
+    {
+    % for Socket in Sockets:
+        % if Socket.scope == "Public":
+        ${Socket.name} = ${nSocketPorts},
+            <%nSocketPorts += 1%>\
+        % endif
+    % endfor
+        ${NoneComment("Socket Ports")}
+        None = PortNone
+    };
+    static const uint32_t SocketPortCount = ${nSocketPorts};
+
+}
+// namespace HamJet::Drivers::HWMap

@@ -1,0 +1,237 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1Drivers_1_1DACDriver" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>HamJet::Drivers::DACDriver</compoundname>
+    <derivedcompoundref refid="classHamJet_1_1Drivers_1_1AD5623RDACDriver" prot="public" virt="non-virtual">HamJet::Drivers::AD5623RDACDriver</derivedcompoundref>
+    <derivedcompoundref refid="classHamJet_1_1Drivers_1_1Win32DACDriver" prot="public" virt="non-virtual">HamJet::Drivers::Win32DACDriver</derivedcompoundref>
+    <includes refid="DACDriver_8h" local="no">DACDriver.h</includes>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1DACDriver_1a88e86be3d502acbc7613211384ebf1f3" prot="public" static="yes" mutable="no">
+        <type>const uint16_t</type>
+        <definition>const uint16_t HamJet::Drivers::DACDriver::BaseFSD</definition>
+        <argsstring></argsstring>
+        <name>BaseFSD</name>
+        <qualifiedname>HamJet::Drivers::DACDriver::BaseFSD</qualifiedname>
+        <initializer>= 0xFFFF</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/DACDriver.h" line="56" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/DACDriver.h" bodystart="56" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1DACDriver_1a83e93f800caefa0f2df2e584f5b49a00" prot="protected" static="no" mutable="no">
+        <type><ref refid="ErrorNo_8h_1ab953c509ebed17f413898dff3bd07248" kindref="member">ErrorNo</ref></type>
+        <definition>ErrorNo HamJet::Drivers::DACDriver::_status</definition>
+        <argsstring></argsstring>
+        <name>_status</name>
+        <qualifiedname>HamJet::Drivers::DACDriver::_status</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/DACDriver.h" line="66" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/DACDriver.h" bodystart="66" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1DACDriver_1a41a6fd82ebb4fe2c9940d1c296c71969" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::Drivers::DACDriver::DACDriver</definition>
+        <argsstring>()</argsstring>
+        <name>DACDriver</name>
+        <qualifiedname>HamJet::Drivers::DACDriver::DACDriver</qualifiedname>
+        <briefdescription>
+<para>Initialises all of the counters on this driver. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/DACDriver.h" line="25" column="9" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/DACDriver.h" bodystart="25" bodyend="25"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1DACDriver_1afc7a4301e49dd7b4068ec5dd09211088" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void HamJet::Drivers::DACDriver::Enable</definition>
+        <argsstring>(uint16_t channel, bool enable)=0</argsstring>
+        <name>Enable</name>
+        <qualifiedname>HamJet::Drivers::DACDriver::Enable</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1AD5623RDACDriver_1a44a1d0dad967166f75be80bcf2d7213a">Enable</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1Win32DACDriver_1ab74d13056fa6688f036bad2b77aeb946">Enable</reimplementedby>
+        <param>
+          <type>uint16_t</type>
+          <declname>channel</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>enable</declname>
+        </param>
+        <briefdescription>
+<para>Enable the selected DAC channel. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Disabled channels are equivalent to 0 (i.e - steady inactive state).</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>channel</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Channel to enable/disable. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>enable</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>True to enable, false to disable </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/DACDriver.h" line="33" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1DACDriver_1a958fe3d58600f2afbe8a28a3abb2f386" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void HamJet::Drivers::DACDriver::Set</definition>
+        <argsstring>(uint16_t channel, uint16_t value)=0</argsstring>
+        <name>Set</name>
+        <qualifiedname>HamJet::Drivers::DACDriver::Set</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1AD5623RDACDriver_1addd3b683289ea3861996df4326f8eba5">Set</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1Win32DACDriver_1a5324724e0dc81625e40882b19fc77f8c">Set</reimplementedby>
+        <param>
+          <type>uint16_t</type>
+          <declname>channel</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Set a singular channel of the DAC Device. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>channel</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>DAC Channel number (0 = AOUT0, 7 = AOUT7, etc). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>New value as 16-bit % of reference, relative to BaseFSD. The driver will normalise the value to its own FSD. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/DACDriver.h" line="41" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1DACDriver_1a1279afe707c96a4444c7bc6ea68ca5b4" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void HamJet::Drivers::DACDriver::Flush</definition>
+        <argsstring>()=0</argsstring>
+        <name>Flush</name>
+        <qualifiedname>HamJet::Drivers::DACDriver::Flush</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1AD5623RDACDriver_1a98b53c0e157453420ceca52aed237fa1">Flush</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1Win32DACDriver_1a440d7243c1bcc36266d76570170f3b88">Flush</reimplementedby>
+        <briefdescription>
+<para>Apply any changes that have been made. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This guarantees that the state of the DACs are up to date, but not calling it does not guarantee that the state will not change. Some implementations will apply changes automatically when the Set function is called. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/DACDriver.h" line="47" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1DACDriver_1afbcf1b2e957cee0a6ac32e99a33f4812" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>uint16_t</type>
+        <definition>virtual uint16_t HamJet::Drivers::DACDriver::FSD</definition>
+        <argsstring>()=0</argsstring>
+        <name>FSD</name>
+        <qualifiedname>HamJet::Drivers::DACDriver::FSD</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1AD5623RDACDriver_1a1c48291056006a6ec7a316f3a1ea27da">FSD</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1Win32DACDriver_1a27cfe4a9d3d475f532641e470bddbf52">FSD</reimplementedby>
+        <briefdescription>
+<para>Get the FSD value of the DAC implementation. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Used for scaling DAC resolutions to the resolution used by the driver.</para>
+<para><simplesect kind="return"><para>Full-Scale Deflection value of DAC </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/DACDriver.h" line="54" column="26"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1DACDriver_1a3b8c8a5c3e2a96e4094ba96983e8cfc9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="ErrorNo_8h_1ab953c509ebed17f413898dff3bd07248" kindref="member">ErrorNo</ref> const</type>
+        <definition>virtual ErrorNo const HamJet::Drivers::DACDriver::Status</definition>
+        <argsstring>()</argsstring>
+        <name>Status</name>
+        <qualifiedname>HamJet::Drivers::DACDriver::Status</qualifiedname>
+        <briefdescription>
+<para>The high level status of this driver. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Used to report initialisation and run-time errors.</para>
+<para><simplesect kind="return"><para>Status of the driver </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/DACDriver.h" line="63" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/DACDriver.h" bodystart="63" bodyend="63"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>HamJet::Drivers::AD5623RDACDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1AD5623RDACDriver"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>HamJet::Drivers::DACDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1DACDriver"/>
+      </node>
+      <node id="3">
+        <label>HamJet::Drivers::Win32DACDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1Win32DACDriver"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/DACDriver.h" line="21" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/DACDriver.h" bodystart="22" bodyend="67"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1Drivers_1_1DACDriver_1a83e93f800caefa0f2df2e584f5b49a00" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::DACDriver</scope><name>_status</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1DACDriver_1a88e86be3d502acbc7613211384ebf1f3" prot="public" virt="non-virtual"><scope>HamJet::Drivers::DACDriver</scope><name>BaseFSD</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1DACDriver_1a41a6fd82ebb4fe2c9940d1c296c71969" prot="public" virt="non-virtual"><scope>HamJet::Drivers::DACDriver</scope><name>DACDriver</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1DACDriver_1afc7a4301e49dd7b4068ec5dd09211088" prot="public" virt="pure-virtual"><scope>HamJet::Drivers::DACDriver</scope><name>Enable</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1DACDriver_1a1279afe707c96a4444c7bc6ea68ca5b4" prot="public" virt="pure-virtual"><scope>HamJet::Drivers::DACDriver</scope><name>Flush</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1DACDriver_1afbcf1b2e957cee0a6ac32e99a33f4812" prot="public" virt="pure-virtual"><scope>HamJet::Drivers::DACDriver</scope><name>FSD</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1DACDriver_1a958fe3d58600f2afbe8a28a3abb2f386" prot="public" virt="pure-virtual"><scope>HamJet::Drivers::DACDriver</scope><name>Set</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1DACDriver_1a3b8c8a5c3e2a96e4094ba96983e8cfc9" prot="public" virt="virtual"><scope>HamJet::Drivers::DACDriver</scope><name>Status</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

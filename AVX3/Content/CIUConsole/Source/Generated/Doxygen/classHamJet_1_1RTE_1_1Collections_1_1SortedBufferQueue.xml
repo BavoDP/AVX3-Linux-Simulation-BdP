@@ -1,0 +1,359 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1RTE_1_1Collections_1_1SortedBufferQueue" kind="class" language="C++" prot="public">
+    <compoundname>HamJet::RTE::Collections::SortedBufferQueue</compoundname>
+    <basecompoundref refid="classHamJet_1_1RTE_1_1Collections_1_1BufferQueue" prot="public" virt="non-virtual">HamJet::RTE::Collections::BufferQueue&lt; SortableBufferT &gt;</basecompoundref>
+    <includes refid="SortedBufferQueue_8h" local="no">SortedBufferQueue.h</includes>
+    <templateparamlist>
+      <param>
+        <type>class SortableBufferT</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1RTE_1_1Collections_1_1SortedBufferQueue_1a5bca086872d1fed993540b03b2281b5b" prot="private" static="no" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t HamJet::RTE::Collections::SortedBufferQueue&lt; SortableBufferT &gt;::_discardedCount</definition>
+        <argsstring></argsstring>
+        <name>_discardedCount</name>
+        <qualifiedname>HamJet::RTE::Collections::SortedBufferQueue::_discardedCount</qualifiedname>
+        <briefdescription>
+<para>Number of items that were pushed off the queue to make room for more important ones, or for just being too old. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/SortedBufferQueue.h" line="138" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/SortedBufferQueue.h" bodystart="138" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1SortedBufferQueue_1aa1fd8297f5b686523b516cfabfa56bed" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::RTE::Collections::SortedBufferQueue&lt; SortableBufferT &gt;::SortedBufferQueue</definition>
+        <argsstring>()</argsstring>
+        <name>SortedBufferQueue</name>
+        <qualifiedname>HamJet::RTE::Collections::SortedBufferQueue::SortedBufferQueue</qualifiedname>
+        <briefdescription>
+<para>Create a new &apos;Sorted&apos; <ref refid="structHamJet_1_1RTE_1_1Collections_1_1Buffer" kindref="compound">Buffer</ref> <ref refid="classHamJet_1_1RTE_1_1Collections_1_1Queue" kindref="compound">Queue</ref> for BufferT* objects with the default capacity and no &apos;Enqueue&apos; event. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/SortedBufferQueue.h" line="48" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/SortedBufferQueue.h" bodystart="48" bodyend="51"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1SortedBufferQueue_1a615ed39a252d23df46507fd4835cce61" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::RTE::Collections::SortedBufferQueue&lt; SortableBufferT &gt;::SortedBufferQueue</definition>
+        <argsstring>(uint32_t capacity, HamJet::RTE::Blocking::ISettable *pnotifyEvent=nullptr)</argsstring>
+        <name>SortedBufferQueue</name>
+        <qualifiedname>HamJet::RTE::Collections::SortedBufferQueue::SortedBufferQueue</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>capacity</declname>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1RTE_1_1Blocking_1_1ISettable" kindref="compound">HamJet::RTE::Blocking::ISettable</ref> *</type>
+          <declname>pnotifyEvent</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>Create a new &apos;Sorted&apos; <ref refid="structHamJet_1_1RTE_1_1Collections_1_1Buffer" kindref="compound">Buffer</ref> <ref refid="classHamJet_1_1RTE_1_1Collections_1_1Queue" kindref="compound">Queue</ref> for BufferT* objects with the specified capacity that sets the notifying Event on any call to &apos;<ref refid="classHamJet_1_1RTE_1_1Collections_1_1SortedBufferQueue_1abae1737e0ed1a8d33f127f65a5bd6f66" kindref="member">Enqueue()</ref>&apos;. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/SortedBufferQueue.h" line="57" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/SortedBufferQueue.h" bodystart="57" bodyend="60"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1SortedBufferQueue_1abae1737e0ed1a8d33f127f65a5bd6f66" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool HamJet::RTE::Collections::SortedBufferQueue&lt; SortableBufferT &gt;::Enqueue</definition>
+        <argsstring>(SortableBufferT &amp;buffer) override</argsstring>
+        <name>Enqueue</name>
+        <qualifiedname>HamJet::RTE::Collections::SortedBufferQueue::Enqueue</qualifiedname>
+        <reimplements refid="classHamJet_1_1RTE_1_1Collections_1_1BufferQueue_1af9b9f09ceb0d04dce5feca683eb36e38">Enqueue</reimplements>
+        <param>
+          <type>SortableBufferT &amp;</type>
+          <declname>buffer</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classHamJet_1_1RTE_1_1Collections_1_1BufferQueue_1af9b9f09ceb0d04dce5feca683eb36e38" kindref="member">BufferQueue::Enqueue</ref></para>
+</simplesect>
+Will be enqueued in order of ranking, with the LOWEST ranking <ref refid="structHamJet_1_1RTE_1_1Collections_1_1Buffer" kindref="compound">Buffer</ref> at the head. The SortableBufferT object will have it&apos;s reference count incremented. If a <ref refid="structHamJet_1_1RTE_1_1Collections_1_1Buffer" kindref="compound">Buffer</ref> has the same ranking as another <ref refid="structHamJet_1_1RTE_1_1Collections_1_1Buffer" kindref="compound">Buffer</ref>, it will be added AFTER it so that the queue is like a FIFO with stratified layers of priority</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>buffer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The buffer to enqueue</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if there was room in the queue for the buffer, False otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/SortedBufferQueue.h" line="75" column="10" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/SortedBufferQueue.h" bodystart="145" bodyend="208"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1SortedBufferQueue_1a1ca3084c15d7de19b3a79b719867fea7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool HamJet::RTE::Collections::SortedBufferQueue&lt; SortableBufferT &gt;::Requeue</definition>
+        <argsstring>(SortableBufferT &amp;buffer)</argsstring>
+        <name>Requeue</name>
+        <qualifiedname>HamJet::RTE::Collections::SortedBufferQueue::Requeue</qualifiedname>
+        <param>
+          <type>SortableBufferT &amp;</type>
+          <declname>buffer</declname>
+        </param>
+        <briefdescription>
+<para>Will be enqueued in order of ranking, with the LOWEST ranking buffer at the head. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The SortableBufferT object will have it&apos;s reference count incremented. Requeue differs from Enqueue in that if a <ref refid="structHamJet_1_1RTE_1_1Collections_1_1Buffer" kindref="compound">Buffer</ref> has the same ranking as another <ref refid="structHamJet_1_1RTE_1_1Collections_1_1Buffer" kindref="compound">Buffer</ref>, it will be added BEFORE it. This means that the requeued <ref refid="structHamJet_1_1RTE_1_1Collections_1_1Buffer" kindref="compound">Buffer</ref> will be the closest <ref refid="structHamJet_1_1RTE_1_1Collections_1_1Buffer" kindref="compound">Buffer</ref> to the head of the queue out of all the Buffers with the same ranking, rather than the closest to the tail (i.e. the newest will be in front of older ones).</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>buffer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The buffer to requeue</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if there was room in the queue for the buffer, False otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/SortedBufferQueue.h" line="90" column="10" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/SortedBufferQueue.h" bodystart="211" bodyend="258"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1SortedBufferQueue_1ac0f5765ea135017d48235ed3552145f1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>SortableBufferT *</type>
+        <definition>SortableBufferT * HamJet::RTE::Collections::SortedBufferQueue&lt; SortableBufferT &gt;::Unqueue</definition>
+        <argsstring>()</argsstring>
+        <name>Unqueue</name>
+        <qualifiedname>HamJet::RTE::Collections::SortedBufferQueue::Unqueue</qualifiedname>
+        <briefdescription>
+<para>Cut the tail off the queue and return it. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Used for scavenging. The SortableBufferT object will have it&apos;s reference count decremented.</para>
+<para><simplesect kind="return"><para>The removed tail of the queue </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/SortedBufferQueue.h" line="97" column="21" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/SortedBufferQueue.h" bodystart="261" bodyend="276"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1SortedBufferQueue_1ad4def8f14838232d42111274594f7d8b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::RTE::Collections::SortedBufferQueue&lt; SortableBufferT &gt;::RemoveOldBuffers</definition>
+        <argsstring>(uint32_t maximumAge)</argsstring>
+        <name>RemoveOldBuffers</name>
+        <qualifiedname>HamJet::RTE::Collections::SortedBufferQueue::RemoveOldBuffers</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>maximumAge</declname>
+        </param>
+        <briefdescription>
+<para>Removes buffers from the queue if their age exceeds the maximum. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The SortableBufferT objects will have their reference counts decremented.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>maximumAge</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The maximum age in ticks </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/SortedBufferQueue.h" line="104" column="10" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/SortedBufferQueue.h" bodystart="279" bodyend="301"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1SortedBufferQueue_1a727dd0c8b8a77f556d21df46fefccdd7" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>uint16_t</type>
+        <definition>uint16_t HamJet::RTE::Collections::SortedBufferQueue&lt; SortableBufferT &gt;::DiscardedCount</definition>
+        <argsstring>() const</argsstring>
+        <name>DiscardedCount</name>
+        <qualifiedname>HamJet::RTE::Collections::SortedBufferQueue::DiscardedCount</qualifiedname>
+        <briefdescription>
+<para>Number of items that were pushed off the queue to make room for more important ones, or for just being too old. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/SortedBufferQueue.h" line="109" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/SortedBufferQueue.h" bodystart="109" bodyend="109"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1SortedBufferQueue_1a5eecf307e036a6b47b57f92485da4709" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool HamJet::RTE::Collections::SortedBufferQueue&lt; SortableBufferT &gt;::IsOlderThan</definition>
+        <argsstring>(SortableBufferT &amp;buffer, uint32_t expiryAge, uint32_t now)</argsstring>
+        <name>IsOlderThan</name>
+        <qualifiedname>HamJet::RTE::Collections::SortedBufferQueue::IsOlderThan</qualifiedname>
+        <param>
+          <type>SortableBufferT &amp;</type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>expiryAge</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>now</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/SortedBufferQueue.h" line="113" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/SortedBufferQueue.h" bodystart="113" bodyend="131"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1SortedBufferQueue_1a55d3a7e85b08d301563cf50bdd9c3e90" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::RTE::Collections::SortedBufferQueue&lt; SortableBufferT &gt;::RemoveNode</definition>
+        <argsstring>(BufferListNode &amp;nodeToRemove)</argsstring>
+        <name>RemoveNode</name>
+        <qualifiedname>HamJet::RTE::Collections::SortedBufferQueue::RemoveNode</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1RTE_1_1Collections_1_1BufferListNode" kindref="compound">BufferListNode</ref> &amp;</type>
+          <declname>nodeToRemove</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/SortedBufferQueue.h" line="133" column="10" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/SortedBufferQueue.h" bodystart="304" bodyend="315"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A queue of sortable and perishable Buffers sorted by ranking (lowest rank first). </para>
+    </briefdescription>
+    <detaileddescription>
+<para>To be Sortable, SortableBufferT must implement: /// The value which to sort the Buffers by. The higher the value the higher it is sorted in the <ref refid="classHamJet_1_1RTE_1_1Collections_1_1Queue" kindref="compound">Queue</ref>. uint32_t SortValue(); /// Function returing the last update time. uint32_t LastUpdate();</para>
+<para>Ranking (Sort Value) is based on CAN Identifier. A higher CAN Identifier has a lower priority on the bus, and is therefore queued towards the TAIL of the queue. Lower rank = Lower CAN Identifier = Higher CAN Priority = HEAD of queue Higher rank = Higher CAN Identifier = Lower CAN Priority = TAIL of queue </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>HamJet::RTE::Collections::BufferQueue&lt; SortableBufferT &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Collections_1_1BufferQueue"/>
+      </node>
+      <node id="1">
+        <label>HamJet::RTE::Collections::SortedBufferQueue&lt; SortableBufferT &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Collections_1_1SortedBufferQueue"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="8">
+        <label>HamJet::RTE::Blocking::ISettable</label>
+        <link refid="classHamJet_1_1RTE_1_1Blocking_1_1ISettable"/>
+      </node>
+      <node id="4">
+        <label>HamJet::RTE::Collections::BaseLinkedList</label>
+        <link refid="classHamJet_1_1RTE_1_1Collections_1_1BaseLinkedList"/>
+        <childnode refid="5" relation="usage">
+          <edgelabel>_pfirst</edgelabel>
+          <edgelabel>_plast</edgelabel>
+        </childnode>
+      </node>
+      <node id="7">
+        <label>HamJet::RTE::Collections::Buffer</label>
+        <link refid="structHamJet_1_1RTE_1_1Collections_1_1Buffer"/>
+      </node>
+      <node id="6">
+        <label>HamJet::RTE::Collections::BufferListNode</label>
+        <link refid="classHamJet_1_1RTE_1_1Collections_1_1BufferListNode"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+        <childnode refid="7" relation="usage">
+          <edgelabel>pItem</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>HamJet::RTE::Collections::BufferQueue&lt; SortableBufferT &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Collections_1_1BufferQueue"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>_unusedNodes</edgelabel>
+          <edgelabel>_usedNodes</edgelabel>
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>_pnodes</edgelabel>
+        </childnode>
+        <childnode refid="8" relation="usage">
+          <edgelabel>_penqueueEvent</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>HamJet::RTE::Collections::LinkedList&lt; BufferListNode &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Collections_1_1LinkedList"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>HamJet::RTE::Collections::LinkedListNode</label>
+        <link refid="classHamJet_1_1RTE_1_1Collections_1_1LinkedListNode"/>
+        <childnode refid="5" relation="usage">
+          <edgelabel>pNext</edgelabel>
+          <edgelabel>pPrevious</edgelabel>
+        </childnode>
+      </node>
+      <node id="1">
+        <label>HamJet::RTE::Collections::SortedBufferQueue&lt; SortableBufferT &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Collections_1_1SortedBufferQueue"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/SortedBufferQueue.h" line="42" column="1" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/SortedBufferQueue.h" bodystart="43" bodyend="139"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BufferQueue_1a519d4eeea13c093a73aa30a350db152b" prot="protected" virt="non-virtual"><scope>HamJet::RTE::Collections::SortedBufferQueue</scope><name>_capacity</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1SortedBufferQueue_1a5bca086872d1fed993540b03b2281b5b" prot="private" virt="non-virtual"><scope>HamJet::RTE::Collections::SortedBufferQueue</scope><name>_discardedCount</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BufferQueue_1a98a1d7bac7e14307d6534b5381931609" prot="protected" virt="non-virtual"><scope>HamJet::RTE::Collections::SortedBufferQueue</scope><name>_maxQueuedCount</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BufferQueue_1ad08456de447d7c3503cf552a0ae5e737" prot="protected" virt="non-virtual"><scope>HamJet::RTE::Collections::SortedBufferQueue</scope><name>_penqueueEvent</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BufferQueue_1aaf6667ac9a8ae0949cd6ce79e7e603da" prot="protected" virt="non-virtual"><scope>HamJet::RTE::Collections::SortedBufferQueue</scope><name>_pnodes</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BufferQueue_1a1901003f873cd1ac5105d8817002108c" prot="protected" virt="non-virtual"><scope>HamJet::RTE::Collections::SortedBufferQueue</scope><name>_rejectedEnqueueCount</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BufferQueue_1a6f667e845d2e9c92a1cb7aa8f44674e0" prot="protected" virt="non-virtual"><scope>HamJet::RTE::Collections::SortedBufferQueue</scope><name>_unusedNodes</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BufferQueue_1af923f65419555aca967b6bbbf1beddc5" prot="protected" virt="non-virtual"><scope>HamJet::RTE::Collections::SortedBufferQueue</scope><name>_usedNodes</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BufferQueue_1a085203305f081056b94e4554aae2a3a8" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::SortedBufferQueue</scope><name>BufferQueue</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BufferQueue_1a3f643c21237bcd1483ee1dd640dcb861" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::SortedBufferQueue</scope><name>Capacity</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BufferQueue_1a1146f88553af9784a76cfb435f43ebc6" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::SortedBufferQueue</scope><name>Count</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BufferQueue_1aef3e727570b4cc710dc131ddafba4582" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::SortedBufferQueue</scope><name>DefaultCapacity</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BufferQueue_1acec98751c6442761280eb581bd4e2bfc" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::SortedBufferQueue</scope><name>Dequeue</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1SortedBufferQueue_1a727dd0c8b8a77f556d21df46fefccdd7" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::SortedBufferQueue</scope><name>DiscardedCount</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1SortedBufferQueue_1abae1737e0ed1a8d33f127f65a5bd6f66" prot="public" virt="virtual"><scope>HamJet::RTE::Collections::SortedBufferQueue</scope><name>Enqueue</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BufferQueue_1a8f49f676a6525a3dbe969ec96e7bc8c8" prot="protected" virt="non-virtual"><scope>HamJet::RTE::Collections::SortedBufferQueue</scope><name>InitialiseStorage</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1SortedBufferQueue_1a5eecf307e036a6b47b57f92485da4709" prot="private" virt="non-virtual"><scope>HamJet::RTE::Collections::SortedBufferQueue</scope><name>IsOlderThan</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BufferQueue_1a85e3883e550394af4e6c35216359f19d" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::SortedBufferQueue</scope><name>MaxQueuedCount</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BufferQueue_1a218c85d0b9e226c69ce2b37a9c520120" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::SortedBufferQueue</scope><name>Peek</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BufferQueue_1a0c14370da671f6e7bde2a5bf2c740cc6" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::SortedBufferQueue</scope><name>PeekTail</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BufferQueue_1ad333dca068070c24844f25f810b84130" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::SortedBufferQueue</scope><name>RejectedQueueCount</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1SortedBufferQueue_1a55d3a7e85b08d301563cf50bdd9c3e90" prot="private" virt="non-virtual"><scope>HamJet::RTE::Collections::SortedBufferQueue</scope><name>RemoveNode</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1SortedBufferQueue_1ad4def8f14838232d42111274594f7d8b" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::SortedBufferQueue</scope><name>RemoveOldBuffers</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1SortedBufferQueue_1a1ca3084c15d7de19b3a79b719867fea7" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::SortedBufferQueue</scope><name>Requeue</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1SortedBufferQueue_1aa1fd8297f5b686523b516cfabfa56bed" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::SortedBufferQueue</scope><name>SortedBufferQueue</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1SortedBufferQueue_1a615ed39a252d23df46507fd4835cce61" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::SortedBufferQueue</scope><name>SortedBufferQueue</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1SortedBufferQueue_1ac0f5765ea135017d48235ed3552145f1" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::SortedBufferQueue</scope><name>Unqueue</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

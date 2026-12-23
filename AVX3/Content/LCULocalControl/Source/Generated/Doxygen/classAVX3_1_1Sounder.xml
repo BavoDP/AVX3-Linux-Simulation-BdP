@@ -1,0 +1,739 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1Sounder" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::Sounder</compoundname>
+    <basecompoundref refid="classHamJet_1_1RTE_1_1Patterns_1_1Hermit" prot="public" virt="non-virtual">HamJet::RTE::Patterns::Hermit&lt; Sounder &gt;</basecompoundref>
+    <includes refid="Sounder_8h" local="no">Sounder.h</includes>
+    <innerclass refid="structAVX3_1_1Sounder_1_1Sound" prot="private">AVX3::Sounder::Sound</innerclass>
+    <sectiondef kind="private-type">
+      <memberdef kind="enum" id="classAVX3_1_1Sounder_1a025ff54be477d4c3c20fc509c3fc69f9" prot="private" static="no" strong="no">
+        <type>uint8_t</type>
+        <name>SounderStep</name>
+        <qualifiedname>AVX3::Sounder::SounderStep</qualifiedname>
+        <enumvalue id="classAVX3_1_1Sounder_1a025ff54be477d4c3c20fc509c3fc69f9a0a3e01ec329cee5d603b6c452311aec3" prot="private">
+          <name>On</name>
+          <briefdescription>
+<para>Turn the sounder on. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1Sounder_1a025ff54be477d4c3c20fc509c3fc69f9ae9e819544bd19bbc3865ec232e436f24" prot="private">
+          <name>Off</name>
+          <briefdescription>
+<para>Turn the sounder off. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>The commands for a single step in the sequence This is intentionally not a strongly typed enum because the values have to be used as integers a lot, and there would be a lot of casting otherwise. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" line="74" column="9" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" bodystart="75" bodyend="80"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classAVX3_1_1Sounder_1a96ca2e8993979816cdaf5dc570f3fc37" prot="public" static="no">
+        <type>HamJet::Types::AVX3Types::NotificationSound</type>
+        <definition>using AVX3::Sounder::SoundType =  HamJet::Types::AVX3Types::NotificationSound</definition>
+        <argsstring></argsstring>
+        <name>SoundType</name>
+        <qualifiedname>AVX3::Sounder::SoundType</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" line="27" column="9" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" bodystart="27" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1Sounder_1a4c400f060d7c3f0736aab2adf31013ba" prot="public" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t AVX3::Sounder::TickPeriod</definition>
+        <argsstring></argsstring>
+        <name>TickPeriod</name>
+        <qualifiedname>AVX3::Sounder::TickPeriod</qualifiedname>
+        <initializer>= 40</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" line="61" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" bodystart="61" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1Sounder_1adf2002b1e8ccf0c525c2c6cbe90fa807" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t AVX3::Sounder::_VeryShortTime</definition>
+        <argsstring></argsstring>
+        <name>_VeryShortTime</name>
+        <qualifiedname>AVX3::Sounder::_VeryShortTime</qualifiedname>
+        <initializer>= 40</initializer>
+        <briefdescription>
+<para>Lengths of &quot;Very Short (VS)&quot;, &quot;Short (S)&quot; and &quot;Long (L)&quot; beeps. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The SID doesn&apos;t define these. Took the S and L times from bA2. VS doesn&apos;t exist in bA2, but 40 ms is the only time short than 80 ms given our tick time. Length of a very short step in ms. Chosen to be a multiple of the minimum step time. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" line="94" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" bodystart="94" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Sounder_1aefb316043341fdb15049665839aed258" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t AVX3::Sounder::_VeryShortDelay</definition>
+        <argsstring></argsstring>
+        <name>_VeryShortDelay</name>
+        <qualifiedname>AVX3::Sounder::_VeryShortDelay</qualifiedname>
+        <initializer>= _VeryShortTime / <ref refid="classAVX3_1_1Sounder_1a4c400f060d7c3f0736aab2adf31013ba" kindref="member">TickPeriod</ref></initializer>
+        <briefdescription>
+<para>Number of ticks in a very short step time. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" line="96" column="34" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" bodystart="96" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Sounder_1aba75735e8893264b97f5e8c0e8357e8f" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t AVX3::Sounder::_ShortTime</definition>
+        <argsstring></argsstring>
+        <name>_ShortTime</name>
+        <qualifiedname>AVX3::Sounder::_ShortTime</qualifiedname>
+        <initializer>= 80</initializer>
+        <briefdescription>
+<para>Length of a short step in ms. Chosen to be a multiple of the minimum step time. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" line="99" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" bodystart="99" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Sounder_1a5e66b5a716b529bc9f0365e1fd253c4f" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t AVX3::Sounder::_ShortDelay</definition>
+        <argsstring></argsstring>
+        <name>_ShortDelay</name>
+        <qualifiedname>AVX3::Sounder::_ShortDelay</qualifiedname>
+        <initializer>= _ShortTime / <ref refid="classAVX3_1_1Sounder_1a4c400f060d7c3f0736aab2adf31013ba" kindref="member">TickPeriod</ref></initializer>
+        <briefdescription>
+<para>Number of constexpr in a short step time. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" line="101" column="34" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" bodystart="101" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Sounder_1a7b17cdd6332477d3de80ccdf2253a437" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t AVX3::Sounder::_LongTime</definition>
+        <argsstring></argsstring>
+        <name>_LongTime</name>
+        <qualifiedname>AVX3::Sounder::_LongTime</qualifiedname>
+        <initializer>= 400</initializer>
+        <briefdescription>
+<para>Length of a long step in ms. Chosen to be a multiple of the minimum step time. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" line="104" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" bodystart="104" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Sounder_1a9fe94098ad23f889552aa25cd413d40b" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t AVX3::Sounder::_LongDelay</definition>
+        <argsstring></argsstring>
+        <name>_LongDelay</name>
+        <qualifiedname>AVX3::Sounder::_LongDelay</qualifiedname>
+        <initializer>= _LongTime / <ref refid="classAVX3_1_1Sounder_1a4c400f060d7c3f0736aab2adf31013ba" kindref="member">TickPeriod</ref></initializer>
+        <briefdescription>
+<para>Number of ticks in a long step time. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" line="106" column="34" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" bodystart="106" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Sounder_1a7ac34f55121709a2c8db5d075b6f183b" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t AVX3::Sounder::_StartDelayTime</definition>
+        <argsstring></argsstring>
+        <name>_StartDelayTime</name>
+        <qualifiedname>AVX3::Sounder::_StartDelayTime</qualifiedname>
+        <initializer>= 120</initializer>
+        <briefdescription>
+<para>Length of the starting silent step in ms. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Chosen to be a multiple of the minimum step time. This is needed to ensure contiguous sounds are discernible </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" line="110" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" bodystart="110" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Sounder_1a8b072043b6a33e25a99131024deab513" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t AVX3::Sounder::_StartDelay</definition>
+        <argsstring></argsstring>
+        <name>_StartDelay</name>
+        <qualifiedname>AVX3::Sounder::_StartDelay</qualifiedname>
+        <initializer>= _StartDelayTime / <ref refid="classAVX3_1_1Sounder_1a4c400f060d7c3f0736aab2adf31013ba" kindref="member">TickPeriod</ref></initializer>
+        <briefdescription>
+<para>Number of ticks in a start step time. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" line="112" column="34" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" bodystart="112" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Sounder_1a069da78f245fc3d545296d005f3a4a39" prot="private" static="yes" mutable="no">
+        <type>const <ref refid="structAVX3_1_1AnimationStep" kindref="compound">AnimationStep</ref></type>
+        <definition>const AnimationStep AVX3::Sounder::_CountinousSoundSteps[3]</definition>
+        <argsstring>[3]</argsstring>
+        <name>_CountinousSoundSteps</name>
+        <qualifiedname>AVX3::Sounder::_CountinousSoundSteps</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" line="116" column="36" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" bodystart="116" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Sounder_1a9c99d01bcd1d325a4621afcd73334b1f" prot="private" static="yes" mutable="no">
+        <type>const <ref refid="structAVX3_1_1AnimationStep" kindref="compound">AnimationStep</ref></type>
+        <definition>const AnimationStep AVX3::Sounder::_SilenceSteps[1]</definition>
+        <argsstring>[1]</argsstring>
+        <name>_SilenceSteps</name>
+        <qualifiedname>AVX3::Sounder::_SilenceSteps</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" line="117" column="36" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" bodystart="117" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Sounder_1a6e73cb852979873d10adde6cb05c94dc" prot="private" static="yes" mutable="no">
+        <type>const <ref refid="structAVX3_1_1AnimationStep" kindref="compound">AnimationStep</ref></type>
+        <definition>const AnimationStep AVX3::Sounder::_OneShortBeepSteps[2]</definition>
+        <argsstring>[2]</argsstring>
+        <name>_OneShortBeepSteps</name>
+        <qualifiedname>AVX3::Sounder::_OneShortBeepSteps</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" line="118" column="36" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" bodystart="118" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Sounder_1ac3531e8052c8876eb7c3116ed8326f45" prot="private" static="yes" mutable="no">
+        <type>const <ref refid="structAVX3_1_1AnimationStep" kindref="compound">AnimationStep</ref></type>
+        <definition>const AnimationStep AVX3::Sounder::_TwoShortBeepSteps[4]</definition>
+        <argsstring>[4]</argsstring>
+        <name>_TwoShortBeepSteps</name>
+        <qualifiedname>AVX3::Sounder::_TwoShortBeepSteps</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" line="119" column="36" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" bodystart="119" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Sounder_1a0e3c42a59fb0e60bb58aad727442e408" prot="private" static="yes" mutable="no">
+        <type>const <ref refid="structAVX3_1_1AnimationStep" kindref="compound">AnimationStep</ref></type>
+        <definition>const AnimationStep AVX3::Sounder::_OneLongBeepSteps[2]</definition>
+        <argsstring>[2]</argsstring>
+        <name>_OneLongBeepSteps</name>
+        <qualifiedname>AVX3::Sounder::_OneLongBeepSteps</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" line="120" column="36" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" bodystart="120" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Sounder_1acf2cae8545659365bf9ac028043332b6" prot="private" static="yes" mutable="no">
+        <type>const <ref refid="structAVX3_1_1AnimationStep" kindref="compound">AnimationStep</ref></type>
+        <definition>const AnimationStep AVX3::Sounder::_TwoLongBeepsSteps[4]</definition>
+        <argsstring>[4]</argsstring>
+        <name>_TwoLongBeepsSteps</name>
+        <qualifiedname>AVX3::Sounder::_TwoLongBeepsSteps</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" line="121" column="36" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" bodystart="121" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Sounder_1a1a63b44d4fbf1975f7cfef9443a2f9da" prot="private" static="yes" mutable="no">
+        <type>const <ref refid="structAVX3_1_1AnimationStep" kindref="compound">AnimationStep</ref></type>
+        <definition>const AnimationStep AVX3::Sounder::_ThreeVeryShortBeepSteps[6]</definition>
+        <argsstring>[6]</argsstring>
+        <name>_ThreeVeryShortBeepSteps</name>
+        <qualifiedname>AVX3::Sounder::_ThreeVeryShortBeepSteps</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" line="122" column="36" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" bodystart="122" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Sounder_1ac699cc85fdbffcf7ffb9a215492f3707" prot="private" static="yes" mutable="no">
+        <type>const Sound</type>
+        <definition>const Sound AVX3::Sounder::_Sounds[(uint8_t) SoundType::Count]</definition>
+        <argsstring>[(uint8_t) SoundType::Count]</argsstring>
+        <name>_Sounds</name>
+        <qualifiedname>AVX3::Sounder::_Sounds</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" line="124" column="28" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" bodystart="124" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Sounder_1a0aa81a99e00bda0c0c9e0d635a1061c3" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::Sounder::_Trace</definition>
+        <argsstring></argsstring>
+        <name>_Trace</name>
+        <qualifiedname>AVX3::Sounder::_Trace</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" line="126" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" bodystart="126" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1Sounder_1a173cb0ba1956ef6ce6c95a62b3d06fb6" prot="private" static="no" mutable="no">
+        <type><ref refid="classAVX3_1_1GPIOIndicator" kindref="compound">GPIOIndicator</ref></type>
+        <definition>GPIOIndicator AVX3::Sounder::_onOffControl</definition>
+        <argsstring></argsstring>
+        <name>_onOffControl</name>
+        <qualifiedname>AVX3::Sounder::_onOffControl</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" line="158" column="23" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" bodystart="158" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Sounder_1a0bc43ee55aeba7897486b1da63509f74" prot="private" static="no" mutable="no">
+        <type><ref refid="classAVX3_1_1AdjustableIndicator" kindref="compound">AdjustableIndicator</ref> *</type>
+        <definition>AdjustableIndicator* AVX3::Sounder::_pvolumeControl</definition>
+        <argsstring></argsstring>
+        <name>_pvolumeControl</name>
+        <qualifiedname>AVX3::Sounder::_pvolumeControl</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" line="159" column="29" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" bodystart="159" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Sounder_1a0fe00621438137ab01506b31599300fe" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::Sounder::_isEnabled</definition>
+        <argsstring></argsstring>
+        <name>_isEnabled</name>
+        <qualifiedname>AVX3::Sounder::_isEnabled</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" line="161" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" bodystart="161" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Sounder_1a28b1528a56e4b8faa45f9db38bdc5b7f" prot="private" static="no" mutable="no">
+        <type>HamJet::Types::HJTypes::PercentageShort</type>
+        <definition>HamJet::Types::HJTypes::PercentageShort AVX3::Sounder::_volumeRange</definition>
+        <argsstring></argsstring>
+        <name>_volumeRange</name>
+        <qualifiedname>AVX3::Sounder::_volumeRange</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" line="162" column="49" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" bodystart="162" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Sounder_1a32b84ea8a39c8912672cf825f376114c" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Patterns_1_1Functor" kindref="compound">HamJet::RTE::Patterns::Functor</ref>&lt; <ref refid="classAVX3_1_1Sounder" kindref="compound">Sounder</ref>, void, <ref refid="classAVX3_1_1Animator" kindref="compound">Animator</ref> *, uint8_t &gt;</type>
+        <definition>HamJet::RTE::Patterns::Functor&lt;Sounder, void, Animator*, uint8_t&gt; AVX3::Sounder::_animateCallback</definition>
+        <argsstring></argsstring>
+        <name>_animateCallback</name>
+        <qualifiedname>AVX3::Sounder::_animateCallback</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" line="164" column="40" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" bodystart="164" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Sounder_1a29f68439e16661adf856beb50e133423" prot="private" static="no" mutable="no">
+        <type><ref refid="classAVX3_1_1Animator" kindref="compound">Animator</ref></type>
+        <definition>Animator AVX3::Sounder::_animator</definition>
+        <argsstring></argsstring>
+        <name>_animator</name>
+        <qualifiedname>AVX3::Sounder::_animator</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" line="165" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" bodystart="165" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classAVX3_1_1Sounder_1a57413f3b072c8f2c60ea6bac2717c7ea" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::Sounder::Sounder</definition>
+        <argsstring>(HamJet::Drivers::HWMap::OutputPin onOff, AdjustableIndicator *pvolume=nullptr)</argsstring>
+        <name>Sounder</name>
+        <qualifiedname>AVX3::Sounder::Sounder</qualifiedname>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Drivers_1_1HWMap_1acdc7a7429fc1984292c79e123bd22fb1" kindref="member">HamJet::Drivers::HWMap::OutputPin</ref></type>
+          <declname>onOff</declname>
+        </param>
+        <param>
+          <type><ref refid="classAVX3_1_1AdjustableIndicator" kindref="compound">AdjustableIndicator</ref> *</type>
+          <declname>pvolume</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>Constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>onOff</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Output pin used to turn the sounder on or off. NOTE that this will NOT be affected by the global Indication Enable / Disable flag - it will ALWAYS be enabled. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>pvolume</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An indicator used to control the sounder volume. May be nullptr if the <ref refid="classAVX3_1_1Sounder" kindref="compound">Sounder</ref> does not have a volume control. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" line="36" column="9"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classAVX3_1_1Sounder_1abc57068760ba3fd8513a0c5708d0636c" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::Sounder::SetSound</definition>
+        <argsstring>(SoundType sound)</argsstring>
+        <name>SetSound</name>
+        <qualifiedname>AVX3::Sounder::SetSound</qualifiedname>
+        <param>
+          <type><ref refid="classAVX3_1_1Sounder_1a96ca2e8993979816cdaf5dc570f3fc37" kindref="member">SoundType</ref></type>
+          <declname>sound</declname>
+        </param>
+        <briefdescription>
+<para>Instruct the LocalSounder to start playing a new sound. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Any sound in the process of being played will be interrupted on the next Tick. After finishing a sound the <ref refid="classAVX3_1_1Sounder" kindref="compound">Sounder</ref> will revert to Off (unless the requested sound is Repeating). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" line="43" column="21" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" bodystart="43" bodyend="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Sounder_1a5df4f7a2519af502ac952b4b0630740c" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::Sounder::Tick</definition>
+        <argsstring>()</argsstring>
+        <name>Tick</name>
+        <qualifiedname>AVX3::Sounder::Tick</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 40)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" line="53" column="21" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" bodystart="53" bodyend="59"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Sounder_1afe1cc47bdb37d28c12c9a248419150ff" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::Sounder::HandleParametersUpdated</definition>
+        <argsstring>(bool isEnabled, HamJet::Types::HJTypes::PercentageShort volumeRange=HamJet::Types::HJTypes::PercentageShort::NotFitted)</argsstring>
+        <name>HandleParametersUpdated</name>
+        <qualifiedname>AVX3::Sounder::HandleParametersUpdated</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>isEnabled</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::PercentageShort</type>
+          <declname>volumeRange</declname>
+          <defval>HamJet::Types::HJTypes::PercentageShort::NotFitted</defval>
+        </param>
+        <briefdescription>
+<para>Re-initialise all internal variables from the current Parameters. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>&apos;volumeRange&apos; may be &apos;NotFitted&apos; for Sounders of a constant volume. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" line="66" column="21"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classAVX3_1_1Sounder_1a3b828e152af825812c8b28a988fa68e3" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::Sounder::Poll</definition>
+        <argsstring>()</argsstring>
+        <name>Poll</name>
+        <qualifiedname>AVX3::Sounder::Poll</qualifiedname>
+        <briefdescription>
+<para>Poll the <ref refid="classAVX3_1_1Sounder" kindref="compound">Sounder</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Will also tick the animator. Period must be equal to TickPeriod. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" line="130" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Sounder_1afb9e6201b42d0cc5b9b9fd483d154f5d" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::Sounder::SetEnabled</definition>
+        <argsstring>(bool enabled)</argsstring>
+        <name>SetEnabled</name>
+        <qualifiedname>AVX3::Sounder::SetEnabled</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>enabled</declname>
+        </param>
+        <briefdescription>
+<para>Set whether this sounder is enabled. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If not enabled won&apos;t make a sound. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" line="134" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" bodystart="134" bodyend="134"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Sounder_1a061920c555f09970d502584fd6de3e81" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::Sounder::SetVolumeRange</definition>
+        <argsstring>(HamJet::Types::HJTypes::PercentageShort volumeRange)</argsstring>
+        <name>SetVolumeRange</name>
+        <qualifiedname>AVX3::Sounder::SetVolumeRange</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::PercentageShort</type>
+          <declname>volumeRange</declname>
+        </param>
+        <briefdescription>
+<para>Set the volume range. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" line="138" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" bodystart="138" bodyend="138"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Sounder_1a2f91799ea958aed5e5f8987d886338c7" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::Sounder::Start</definition>
+        <argsstring>(SoundType sound)</argsstring>
+        <name>Start</name>
+        <qualifiedname>AVX3::Sounder::Start</qualifiedname>
+        <param>
+          <type><ref refid="classAVX3_1_1Sounder_1a96ca2e8993979816cdaf5dc570f3fc37" kindref="member">SoundType</ref></type>
+          <declname>sound</declname>
+        </param>
+        <briefdescription>
+<para>Instruct the <ref refid="classAVX3_1_1Sounder" kindref="compound">Sounder</ref> to start playing a new sound. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Any sound in the process of being played will be interrupted on the next Tick. After finishing a sound the <ref refid="classAVX3_1_1Sounder" kindref="compound">Sounder</ref> will revert to Off (unless the requested sound is Repeating). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" line="144" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Sounder_1adb7b47677f6987255448229a924b83b0" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::Sounder::SetState</definition>
+        <argsstring>(bool on)</argsstring>
+        <name>SetState</name>
+        <qualifiedname>AVX3::Sounder::SetState</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>on</declname>
+        </param>
+        <briefdescription>
+<para>Set the sounder state to be ON (making noise) or OFF (silent) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" line="148" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Sounder_1aa26d54665b0128e75755253825737fd0" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::Sounder::SetVolume</definition>
+        <argsstring>(HamJet::Types::HJTypes::PercentageShort volume)</argsstring>
+        <name>SetVolume</name>
+        <qualifiedname>AVX3::Sounder::SetVolume</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::PercentageShort</type>
+          <declname>volume</declname>
+        </param>
+        <briefdescription>
+<para>Set the volume to a certain percentage of the Volume Range. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" line="152" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Sounder_1abe018d2cfa325cb9e0ec1e5925e72110" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::Sounder::Animate</definition>
+        <argsstring>(Animator *panimator, uint8_t step)</argsstring>
+        <name>Animate</name>
+        <qualifiedname>AVX3::Sounder::Animate</qualifiedname>
+        <param>
+          <type><ref refid="classAVX3_1_1Animator" kindref="compound">Animator</ref> *</type>
+          <declname>panimator</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>step</declname>
+        </param>
+        <briefdescription>
+<para><ref refid="classAVX3_1_1Animator" kindref="compound">Animator</ref> callback. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Turns the sounder on or off depending on the value of step </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" line="156" column="14"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>AVX3::Sounder</label>
+        <link refid="classAVX3_1_1Sounder"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>HamJet::RTE::Patterns::Hermit&lt; Sounder &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Patterns_1_1Hermit"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>AVX3::Sounder</label>
+        <link refid="classAVX3_1_1Sounder"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>HamJet::RTE::Patterns::Hermit&lt; Sounder &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Patterns_1_1Hermit"/>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" line="21" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sounder.h" bodystart="22" bodyend="167"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1Sounder_1a32b84ea8a39c8912672cf825f376114c" prot="private" virt="non-virtual"><scope>AVX3::Sounder</scope><name>_animateCallback</name></member>
+      <member refid="classAVX3_1_1Sounder_1a29f68439e16661adf856beb50e133423" prot="private" virt="non-virtual"><scope>AVX3::Sounder</scope><name>_animator</name></member>
+      <member refid="classAVX3_1_1Sounder_1a069da78f245fc3d545296d005f3a4a39" prot="private" virt="non-virtual"><scope>AVX3::Sounder</scope><name>_CountinousSoundSteps</name></member>
+      <member refid="classAVX3_1_1Sounder_1a0fe00621438137ab01506b31599300fe" prot="private" virt="non-virtual"><scope>AVX3::Sounder</scope><name>_isEnabled</name></member>
+      <member refid="classAVX3_1_1Sounder_1a9fe94098ad23f889552aa25cd413d40b" prot="private" virt="non-virtual"><scope>AVX3::Sounder</scope><name>_LongDelay</name></member>
+      <member refid="classAVX3_1_1Sounder_1a7b17cdd6332477d3de80ccdf2253a437" prot="private" virt="non-virtual"><scope>AVX3::Sounder</scope><name>_LongTime</name></member>
+      <member refid="classAVX3_1_1Sounder_1a0e3c42a59fb0e60bb58aad727442e408" prot="private" virt="non-virtual"><scope>AVX3::Sounder</scope><name>_OneLongBeepSteps</name></member>
+      <member refid="classAVX3_1_1Sounder_1a6e73cb852979873d10adde6cb05c94dc" prot="private" virt="non-virtual"><scope>AVX3::Sounder</scope><name>_OneShortBeepSteps</name></member>
+      <member refid="classAVX3_1_1Sounder_1a173cb0ba1956ef6ce6c95a62b3d06fb6" prot="private" virt="non-virtual"><scope>AVX3::Sounder</scope><name>_onOffControl</name></member>
+      <member refid="classAVX3_1_1Sounder_1a0bc43ee55aeba7897486b1da63509f74" prot="private" virt="non-virtual"><scope>AVX3::Sounder</scope><name>_pvolumeControl</name></member>
+      <member refid="classAVX3_1_1Sounder_1a5e66b5a716b529bc9f0365e1fd253c4f" prot="private" virt="non-virtual"><scope>AVX3::Sounder</scope><name>_ShortDelay</name></member>
+      <member refid="classAVX3_1_1Sounder_1aba75735e8893264b97f5e8c0e8357e8f" prot="private" virt="non-virtual"><scope>AVX3::Sounder</scope><name>_ShortTime</name></member>
+      <member refid="classAVX3_1_1Sounder_1a9c99d01bcd1d325a4621afcd73334b1f" prot="private" virt="non-virtual"><scope>AVX3::Sounder</scope><name>_SilenceSteps</name></member>
+      <member refid="classAVX3_1_1Sounder_1ac699cc85fdbffcf7ffb9a215492f3707" prot="private" virt="non-virtual"><scope>AVX3::Sounder</scope><name>_Sounds</name></member>
+      <member refid="classAVX3_1_1Sounder_1a8b072043b6a33e25a99131024deab513" prot="private" virt="non-virtual"><scope>AVX3::Sounder</scope><name>_StartDelay</name></member>
+      <member refid="classAVX3_1_1Sounder_1a7ac34f55121709a2c8db5d075b6f183b" prot="private" virt="non-virtual"><scope>AVX3::Sounder</scope><name>_StartDelayTime</name></member>
+      <member refid="classAVX3_1_1Sounder_1a1a63b44d4fbf1975f7cfef9443a2f9da" prot="private" virt="non-virtual"><scope>AVX3::Sounder</scope><name>_ThreeVeryShortBeepSteps</name></member>
+      <member refid="classAVX3_1_1Sounder_1a0aa81a99e00bda0c0c9e0d635a1061c3" prot="private" virt="non-virtual"><scope>AVX3::Sounder</scope><name>_Trace</name></member>
+      <member refid="classAVX3_1_1Sounder_1acf2cae8545659365bf9ac028043332b6" prot="private" virt="non-virtual"><scope>AVX3::Sounder</scope><name>_TwoLongBeepsSteps</name></member>
+      <member refid="classAVX3_1_1Sounder_1ac3531e8052c8876eb7c3116ed8326f45" prot="private" virt="non-virtual"><scope>AVX3::Sounder</scope><name>_TwoShortBeepSteps</name></member>
+      <member refid="classAVX3_1_1Sounder_1aefb316043341fdb15049665839aed258" prot="private" virt="non-virtual"><scope>AVX3::Sounder</scope><name>_VeryShortDelay</name></member>
+      <member refid="classAVX3_1_1Sounder_1adf2002b1e8ccf0c525c2c6cbe90fa807" prot="private" virt="non-virtual"><scope>AVX3::Sounder</scope><name>_VeryShortTime</name></member>
+      <member refid="classAVX3_1_1Sounder_1a28b1528a56e4b8faa45f9db38bdc5b7f" prot="private" virt="non-virtual"><scope>AVX3::Sounder</scope><name>_volumeRange</name></member>
+      <member refid="classAVX3_1_1Sounder_1abe018d2cfa325cb9e0ec1e5925e72110" prot="private" virt="non-virtual"><scope>AVX3::Sounder</scope><name>Animate</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Patterns_1_1Hermit_1a1b31537799c39b32412ce4573d9862d9" prot="protected" virt="non-virtual"><scope>AVX3::Sounder</scope><name>Exists</name></member>
+      <member refid="classAVX3_1_1Sounder_1afe1cc47bdb37d28c12c9a248419150ff" prot="public" virt="non-virtual"><scope>AVX3::Sounder</scope><name>HandleParametersUpdated</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Patterns_1_1Hermit_1a4ac68c8c15513668c44b9fd0da1bd492" prot="protected" virt="non-virtual"><scope>AVX3::Sounder</scope><name>Hermit</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Patterns_1_1Hermit_1a426d6404991836515b4cf849d1008bde" prot="protected" virt="non-virtual"><scope>AVX3::Sounder</scope><name>Instance</name></member>
+      <member refid="classAVX3_1_1Sounder_1a025ff54be477d4c3c20fc509c3fc69f9ae9e819544bd19bbc3865ec232e436f24" prot="private" virt="non-virtual"><scope>AVX3::Sounder</scope><name>Off</name></member>
+      <member refid="classAVX3_1_1Sounder_1a025ff54be477d4c3c20fc509c3fc69f9a0a3e01ec329cee5d603b6c452311aec3" prot="private" virt="non-virtual"><scope>AVX3::Sounder</scope><name>On</name></member>
+      <member refid="classAVX3_1_1Sounder_1a3b828e152af825812c8b28a988fa68e3" prot="private" virt="non-virtual"><scope>AVX3::Sounder</scope><name>Poll</name></member>
+      <member refid="classAVX3_1_1Sounder_1afb9e6201b42d0cc5b9b9fd483d154f5d" prot="private" virt="non-virtual"><scope>AVX3::Sounder</scope><name>SetEnabled</name></member>
+      <member refid="classAVX3_1_1Sounder_1abc57068760ba3fd8513a0c5708d0636c" prot="public" virt="non-virtual"><scope>AVX3::Sounder</scope><name>SetSound</name></member>
+      <member refid="classAVX3_1_1Sounder_1adb7b47677f6987255448229a924b83b0" prot="private" virt="non-virtual"><scope>AVX3::Sounder</scope><name>SetState</name></member>
+      <member refid="classAVX3_1_1Sounder_1aa26d54665b0128e75755253825737fd0" prot="private" virt="non-virtual"><scope>AVX3::Sounder</scope><name>SetVolume</name></member>
+      <member refid="classAVX3_1_1Sounder_1a061920c555f09970d502584fd6de3e81" prot="private" virt="non-virtual"><scope>AVX3::Sounder</scope><name>SetVolumeRange</name></member>
+      <member refid="classAVX3_1_1Sounder_1a57413f3b072c8f2c60ea6bac2717c7ea" prot="public" virt="non-virtual"><scope>AVX3::Sounder</scope><name>Sounder</name></member>
+      <member refid="classAVX3_1_1Sounder_1a025ff54be477d4c3c20fc509c3fc69f9" prot="private" virt="non-virtual"><scope>AVX3::Sounder</scope><name>SounderStep</name></member>
+      <member refid="classAVX3_1_1Sounder_1a96ca2e8993979816cdaf5dc570f3fc37" prot="public" virt="non-virtual"><scope>AVX3::Sounder</scope><name>SoundType</name></member>
+      <member refid="classAVX3_1_1Sounder_1a2f91799ea958aed5e5f8987d886338c7" prot="private" virt="non-virtual"><scope>AVX3::Sounder</scope><name>Start</name></member>
+      <member refid="classAVX3_1_1Sounder_1a5df4f7a2519af502ac952b4b0630740c" prot="public" virt="non-virtual"><scope>AVX3::Sounder</scope><name>Tick</name></member>
+      <member refid="classAVX3_1_1Sounder_1a4c400f060d7c3f0736aab2adf31013ba" prot="public" virt="non-virtual"><scope>AVX3::Sounder</scope><name>TickPeriod</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Patterns_1_1Hermit_1a5cc97bb06cf9edf2b41064c798506989" prot="protected" virt="non-virtual"><scope>AVX3::Sounder</scope><name>~Hermit</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

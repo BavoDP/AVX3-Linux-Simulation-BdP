@@ -1,0 +1,82 @@
+<% import sys %>\
+<% import os %>\
+///
+/// Provides a function which decodes Electrical System Errors to AVX Notification ID and SubCode.
+///
+/// Automagically generated - Do not edit!
+///
+/// Generator:
+///     ${params['helpers'].standardise_gen_path(sys.argv[0])}
+/// XML Model:
+///     ${params['helpers'].standardise_gen_path(params['model'].__file__)}
+/// Generator Command Line:
+///     ${' '.join(sys.argv[1:])}
+///
+
+<%
+    code_model = params['code_model']
+    error_map = code_model.error_map
+    notification_map = code_model.notification_map
+    error_to_notification_map = code_model.error_to_notification_map
+%>
+
+// Includes
+#include "Notification.h"
+#include "ElectricalSystemSubCode.h"
+#include "AVX3Types/Types.h"
+#include "AVX3SystemModel/Layout/Source/ListSourceItems.h"
+#include "Cyclers.h"
+
+using namespace HamJet::Types::AVX3Types;
+using namespace HamJet::Models::SystemModels::AVX3;
+
+using HamJet::Types::HJTypes::ElectricalSystemComponent;
+
+namespace AVX3
+{
+
+std::optional<Notification> DecodeElectricalSystemNotification( ExtendedErrorListItem error )
+{
+    Notification notification;
+
+    switch( static_cast<ElectricalSystemErrorID>( error.ID ) )
+    {
+% for errorid in sorted(error_to_notification_map.keys()):
+<%
+    notification = error_to_notification_map[errorid]
+    error = error_map.find_error(errorid)
+
+    subcode_decoder = notification.subcode_decoder or notification_map.default_subcode_decoder
+    cycler_component =  f'{error.cycler}Cycler::Component'
+%>\
+    case ElectricalSystemErrorID::${errorid}:
+% if error.component != "None" and subcode_decoder:
+        static_assert( ${subcode_decoder}Result( ${cycler_component} ) == ElectricalSystemComponent::${error.component},
+                       "The Result of the subcodeDecoder function, given the cycler component, does not match the required component" );
+% endif
+        notification.ID = NotificationID::${notification.id};
+% if subcode_decoder:
+        notification.SubCodeKey = ${subcode_decoder}( ElectricalSystemSubCodeKey{ error.SubCode }, ${cycler_component} );
+% endif
+% if not notification.is_ack_required:
+        notification.AcknowledgeRequired = false;
+% endif
+## Only set the notification level if it differs from the default.
+% if notification.level != 'Alarm':
+        notification.Level = NotificationLevel::${notification.level};
+% endif
+        break;
+% endfor
+    default:
+        notification.ID = NotificationID::None;
+        break;
+    }
+
+    if ( notification.ID != NotificationID::None )
+    {
+        return notification;
+    }
+    return std::nullopt;
+}
+
+}

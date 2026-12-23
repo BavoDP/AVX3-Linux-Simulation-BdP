@@ -1,0 +1,128 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1Comms_1_1Internet_1_1UDPService" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>HamJet::Comms::Internet::UDPService</compoundname>
+    <basecompoundref refid="classHamJet_1_1RTE_1_1Patterns_1_1Highlander" prot="public" virt="non-virtual">HamJet::RTE::Patterns::Highlander&lt; UDPService &gt;</basecompoundref>
+    <derivedcompoundref refid="classHamJet_1_1Comms_1_1Internet_1_1Win32UDPService" prot="public" virt="non-virtual">HamJet::Comms::Internet::Win32UDPService</derivedcompoundref>
+    <derivedcompoundref refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPUDPService" prot="public" virt="non-virtual">HamJet::Comms::Internet::lwIPUDPService</derivedcompoundref>
+    <includes refid="UDPService_8h" local="no">UDPService.h</includes>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1Internet_1_1UDPService_1a62ed8711c4a97f9febcffbc36b020afe" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Comms::Internet::UDPService::MaximumOpenPortCount</definition>
+        <argsstring></argsstring>
+        <name>MaximumOpenPortCount</name>
+        <qualifiedname>HamJet::Comms::Internet::UDPService::MaximumOpenPortCount</qualifiedname>
+        <initializer>= 10</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/UDPService.h" line="15" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/UDPService.h" bodystart="15" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Internet_1_1UDPService_1a07ce7c4dcba1a5e32dffcca0b2f99eb7" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classHamJet_1_1Comms_1_1Internet_1_1UDPClient" kindref="compound">UDPClient</ref> *</type>
+        <definition>virtual UDPClient * HamJet::Comms::Internet::UDPService::Open</definition>
+        <argsstring>(UDPSocket socket, UDPClient::DataReceivedHandler *pdataReceivedHandler)=0</argsstring>
+        <name>Open</name>
+        <qualifiedname>HamJet::Comms::Internet::UDPService::Open</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPUDPService_1a66d30df83fcf630ea8758d3dd67ffd26">Open</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Comms_1_1Internet_1_1Win32UDPService_1a8556c0875ce18526a28b87cce2891c41">Open</reimplementedby>
+        <param>
+          <type><ref refid="classHamJet_1_1Comms_1_1Internet_1_1UDPSocket" kindref="compound">UDPSocket</ref></type>
+          <declname>socket</declname>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1Comms_1_1Internet_1_1UDPClient_1ae6fe3a1ecd71a63e073bdff407444840" kindref="member">UDPClient::DataReceivedHandler</ref> *</type>
+          <declname>pdataReceivedHandler</declname>
+        </param>
+        <briefdescription>
+<para>Open a socket to a remote client: On Win32 this will be a local broadcast socket on the given port, the IP Address will be ignored. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>It is recommended but not mandatory to use a UDPClientHandle to automatically Close the Server when appropriate. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/UDPService.h" line="21" column="27"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Internet_1_1UDPService_1a45aa29aba07fa4fc33b793c4ece9571c" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void HamJet::Comms::Internet::UDPService::Close</definition>
+        <argsstring>(UDPClient *pserver)=0</argsstring>
+        <name>Close</name>
+        <qualifiedname>HamJet::Comms::Internet::UDPService::Close</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPUDPService_1a79c34fdbb3d995194c2d7a1f8896ed69">Close</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Comms_1_1Internet_1_1Win32UDPService_1adbe1c396df2854bab32c3cdb9769f9c4">Close</reimplementedby>
+        <param>
+          <type><ref refid="classHamJet_1_1Comms_1_1Internet_1_1UDPClient" kindref="compound">UDPClient</ref> *</type>
+          <declname>pserver</declname>
+        </param>
+        <briefdescription>
+<para>Close a socket by returning the client obtained with Open. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Passing a pointer to a client that was <emphasis>not</emphasis> obtained via Open is liable to cause undefined behaviour. Passing in nullptr will validly do nothing. If using UDPClientHandle, this will be called automatically. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/UDPService.h" line="28" column="22"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>HamJet::Comms::Internet::UDPService</label>
+        <link refid="classHamJet_1_1Comms_1_1Internet_1_1UDPService"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>HamJet::Comms::Internet::Win32UDPService</label>
+        <link refid="classHamJet_1_1Comms_1_1Internet_1_1Win32UDPService"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>HamJet::Comms::Internet::lwIPUDPService</label>
+        <link refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPUDPService"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>HamJet::RTE::Patterns::Highlander&lt; UDPService &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Patterns_1_1Highlander"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>HamJet::Comms::Internet::UDPService</label>
+        <link refid="classHamJet_1_1Comms_1_1Internet_1_1UDPService"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>HamJet::RTE::Patterns::Highlander&lt; UDPService &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Patterns_1_1Highlander"/>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/UDPService.h" line="12" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/UDPService.h" bodystart="13" bodyend="29"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1UDPService_1a45aa29aba07fa4fc33b793c4ece9571c" prot="public" virt="pure-virtual"><scope>HamJet::Comms::Internet::UDPService</scope><name>Close</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Patterns_1_1Highlander_1a41afd84aa2602a37a58503ca42f99368" prot="public" virt="non-virtual"><scope>HamJet::Comms::Internet::UDPService</scope><name>Exists</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Patterns_1_1Highlander_1a4e8c239c5b6becb2c62cbcec959981d3" prot="public" virt="non-virtual"><scope>HamJet::Comms::Internet::UDPService</scope><name>GetInstance</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Patterns_1_1Highlander_1a2514e290af88518bcd0f313ebba8cc33" prot="public" virt="non-virtual"><scope>HamJet::Comms::Internet::UDPService</scope><name>Highlander</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Patterns_1_1Highlander_1ab3b6c517d0a5201f048d441cc907fb63" prot="public" virt="non-virtual"><scope>HamJet::Comms::Internet::UDPService</scope><name>Instance</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1UDPService_1a62ed8711c4a97f9febcffbc36b020afe" prot="public" virt="non-virtual"><scope>HamJet::Comms::Internet::UDPService</scope><name>MaximumOpenPortCount</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1UDPService_1a07ce7c4dcba1a5e32dffcca0b2f99eb7" prot="public" virt="pure-virtual"><scope>HamJet::Comms::Internet::UDPService</scope><name>Open</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Patterns_1_1Highlander_1a1755e618352db23e9c9383d680217254" prot="public" virt="non-virtual"><scope>HamJet::Comms::Internet::UDPService</scope><name>~Highlander</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

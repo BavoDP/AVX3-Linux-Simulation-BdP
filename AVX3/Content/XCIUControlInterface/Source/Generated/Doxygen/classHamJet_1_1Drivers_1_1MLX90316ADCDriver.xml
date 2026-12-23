@@ -1,0 +1,485 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1Drivers_1_1MLX90316ADCDriver" kind="class" language="C++" prot="public">
+    <compoundname>HamJet::Drivers::MLX90316ADCDriver</compoundname>
+    <basecompoundref refid="classHamJet_1_1Drivers_1_1ADCDriver" prot="public" virt="non-virtual">HamJet::Drivers::ADCDriver</basecompoundref>
+    <includes refid="MLX90316ADCDriver_8h" local="no">MLX90316ADCDriver.h</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="enum" id="classHamJet_1_1Drivers_1_1MLX90316ADCDriver_1a0ba7a51a601396cac2e3c8b80b5e2351" prot="public" static="no" strong="yes">
+        <type>uint16_t</type>
+        <name>StatusBits</name>
+        <qualifiedname>HamJet::Drivers::MLX90316ADCDriver::StatusBits</qualifiedname>
+        <enumvalue id="classHamJet_1_1Drivers_1_1MLX90316ADCDriver_1a0ba7a51a601396cac2e3c8b80b5e2351a9a650b1618ad1328867b87fd5e88ec2c" prot="public">
+          <name>SAMPLE_GOOD</name>
+          <initializer>= ( 1 &lt;&lt; 0 )</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1MLX90316ADCDriver_1a0ba7a51a601396cac2e3c8b80b5e2351a5a3cdafd1662feeeeda298f8c911b4cd" prot="public">
+          <name>F_ADCMONITOR</name>
+          <initializer>= ( 1 &lt;&lt; 2 )</initializer>
+          <briefdescription>
+<para>ADC Failure. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1MLX90316ADCDriver_1a0ba7a51a601396cac2e3c8b80b5e2351a616f56ac525888d38db97af55440ac8d" prot="public">
+          <name>F_ADCSATURA</name>
+          <initializer>= ( 1 &lt;&lt; 3 )</initializer>
+          <briefdescription>
+<para>ADC Saturation (Electrical failure or field too strong) </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1MLX90316ADCDriver_1a0ba7a51a601396cac2e3c8b80b5e2351a4764f19daa79926e965b90b9ab440543" prot="public">
+          <name>F_RGTOOLOW</name>
+          <initializer>= ( 1 &lt;&lt; 4 )</initializer>
+          <briefdescription>
+<para>Analog Gain Below Trimmed Threshold (Likely reason : field too weak) </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1MLX90316ADCDriver_1a0ba7a51a601396cac2e3c8b80b5e2351a83a70d27dc4d4ca179e547c8175f4d99" prot="public">
+          <name>F_MAGTOOLOW</name>
+          <initializer>= ( 1 &lt;&lt; 5 )</initializer>
+          <briefdescription>
+<para>Magnetic Field Too Weak. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1MLX90316ADCDriver_1a0ba7a51a601396cac2e3c8b80b5e2351a93e571c4ef50d028c580673924528ed9" prot="public">
+          <name>F_MAGTOOHIGH</name>
+          <initializer>= ( 1 &lt;&lt; 6 )</initializer>
+          <briefdescription>
+<para>Magnetic Field Too Strong. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1MLX90316ADCDriver_1a0ba7a51a601396cac2e3c8b80b5e2351a75de2f55688bd651a7826eee30c9d3c9" prot="public">
+          <name>F_RGTOOHIGH</name>
+          <initializer>= ( 1 &lt;&lt; 7 )</initializer>
+          <briefdescription>
+<para>Analog Gain Above Trimmed Threshold (Likely reason : field too strong) </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1MLX90316ADCDriver_1a0ba7a51a601396cac2e3c8b80b5e2351a86ddba040496074140cecf288d06647a" prot="public">
+          <name>F_FGCLAMP</name>
+          <initializer>= ( 1 &lt;&lt; 8 )</initializer>
+          <briefdescription>
+<para>Never occurring in serial protocol. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1MLX90316ADCDriver_1a0ba7a51a601396cac2e3c8b80b5e2351a1d9202676e2744af9f3d3ae3306830dd" prot="public">
+          <name>F_ROCLAMP</name>
+          <initializer>= ( 1 &lt;&lt; 9 )</initializer>
+          <briefdescription>
+<para>Analog Chain Rough Offset Compensation : Clipping. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1MLX90316ADCDriver_1a0ba7a51a601396cac2e3c8b80b5e2351afb6f7d61ce3b2402cf33132df770ae23" prot="public">
+          <name>F_MT7V</name>
+          <initializer>= ( 1 &lt;&lt; 10 )</initializer>
+          <briefdescription>
+<para>Device Supply VDD Greater than 7V. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>The follow are the fault codes obtained from the Read function if an error occurs. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>They are derived from the SPI protocol. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/MLX90316ADCDriver.h" line="25" column="9" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/MLX90316ADCDriver.h" bodystart="26" bodyend="46"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1MLX90316ADCDriver_1aa45aca3bef38286ab20a7dee03f4d68a" prot="private" static="yes" mutable="no">
+        <type>const uint_fast16_t</type>
+        <definition>const uint_fast16_t HamJet::Drivers::MLX90316ADCDriver::_ChannelCapacity</definition>
+        <argsstring></argsstring>
+        <name>_ChannelCapacity</name>
+        <qualifiedname>HamJet::Drivers::MLX90316ADCDriver::_ChannelCapacity</qualifiedname>
+        <initializer>= 1</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/MLX90316ADCDriver.h" line="73" column="36" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/MLX90316ADCDriver.h" bodystart="73" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1MLX90316ADCDriver_1a5b3840d48ee6104948d417188eeebf20" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1Drivers_1_1SPIMasterDriver" kindref="compound">SPIMasterDriver</ref> &amp;</type>
+        <definition>SPIMasterDriver&amp; HamJet::Drivers::MLX90316ADCDriver::_spiDriver</definition>
+        <argsstring></argsstring>
+        <name>_spiDriver</name>
+        <qualifiedname>HamJet::Drivers::MLX90316ADCDriver::_spiDriver</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/MLX90316ADCDriver.h" line="75" column="25" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/MLX90316ADCDriver.h" bodystart="75" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1MLX90316ADCDriver_1a9fd8594c133568492ae624e5bdb2c7bc" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1Drivers_1_1GPIODriver" kindref="compound">GPIODriver</ref> &amp;</type>
+        <definition>GPIODriver&amp; HamJet::Drivers::MLX90316ADCDriver::_csPortDriver</definition>
+        <argsstring></argsstring>
+        <name>_csPortDriver</name>
+        <qualifiedname>HamJet::Drivers::MLX90316ADCDriver::_csPortDriver</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/MLX90316ADCDriver.h" line="76" column="20" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/MLX90316ADCDriver.h" bodystart="76" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1MLX90316ADCDriver_1aea5b69ca2a09109f74d455ad4b2aa61f" prot="private" static="no" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t HamJet::Drivers::MLX90316ADCDriver::_CSPin</definition>
+        <argsstring></argsstring>
+        <name>_CSPin</name>
+        <qualifiedname>HamJet::Drivers::MLX90316ADCDriver::_CSPin</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/MLX90316ADCDriver.h" line="77" column="24" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/MLX90316ADCDriver.h" bodystart="77" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1MLX90316ADCDriver_1adac7fe6256d2a68c6032b15ab5878e42" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::Drivers::MLX90316ADCDriver::MLX90316ADCDriver</definition>
+        <argsstring>(SPIMasterDriver &amp;spi, GPIODriver &amp;csPort, uint32_t csPin)</argsstring>
+        <name>MLX90316ADCDriver</name>
+        <qualifiedname>HamJet::Drivers::MLX90316ADCDriver::MLX90316ADCDriver</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Drivers_1_1SPIMasterDriver" kindref="compound">SPIMasterDriver</ref> &amp;</type>
+          <declname>spi</declname>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1Drivers_1_1GPIODriver" kindref="compound">GPIODriver</ref> &amp;</type>
+          <declname>csPort</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>csPin</declname>
+        </param>
+        <briefdescription>
+<para>MLXADCDriver Constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>spi</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>SPI peripheral device driver </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>csPort</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>GPIO Port driver for the IO pin connected to the devices /SS line </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>csPin</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The Chip Select pin channel </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/MLX90316ADCDriver.h" line="54" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1MLX90316ADCDriver_1a131e31f37ca1685a07b89beedbfd5d36" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool HamJet::Drivers::MLX90316ADCDriver::Reinitialise</definition>
+        <argsstring>() override</argsstring>
+        <name>Reinitialise</name>
+        <qualifiedname>HamJet::Drivers::MLX90316ADCDriver::Reinitialise</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1ADCDriver_1a072009d0082b922ca4c0455f341bc089">Reinitialise</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classHamJet_1_1Drivers_1_1ADCDriver_1a072009d0082b922ca4c0455f341bc089" kindref="member">ADCDriver::Reinitialise()</ref> for additional details </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/MLX90316ADCDriver.h" line="58" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1MLX90316ADCDriver_1a4c51230166377925fb6c2905666ebefa" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool HamJet::Drivers::MLX90316ADCDriver::Read</definition>
+        <argsstring>(uint16_t channel, int32_t &amp;reading) override</argsstring>
+        <name>Read</name>
+        <qualifiedname>HamJet::Drivers::MLX90316ADCDriver::Read</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1ADCDriver_1a3dc2fe53e0ffcb98222c22b23dedc0af">Read</reimplements>
+        <param>
+          <type>uint16_t</type>
+          <declname>channel</declname>
+        </param>
+        <param>
+          <type>int32_t &amp;</type>
+          <declname>reading</declname>
+        </param>
+        <briefdescription>
+<para>Take a singular reading from a single channel with the ADC Device. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>All ADCDrivers readings are normalised to 16-bit (FSD = 0xFFFF).</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>channel</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>ADC Channel number (0 = AIN0, 7 = AIN7, etc). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>reading</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>On exit, holds value read as 16-bit normalised to FSD inside a 32-bit signed integer or device-specific Error Code on error. Note that for signed channels the FSD is not per pole, and is instead the range, such that +100% is FSD/2 For example: Unsigned: 100% = 0x0000FFFF (+65535), 0% = 0x00000000 Signed: 100% = 0x00007FFF (+32767), 0% = 0x00000000, -100% = 0xFFFF8000 (-32768)</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>&apos;true&apos; on success, &apos;false&apos; on error </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/MLX90316ADCDriver.h" line="60" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1MLX90316ADCDriver_1a595749f5e6d4dbda06bb90f468572092" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool HamJet::Drivers::MLX90316ADCDriver::ReadBurst</definition>
+        <argsstring>(uint16_t channel, int32_t *preadings, uint16_t count) override</argsstring>
+        <name>ReadBurst</name>
+        <qualifiedname>HamJet::Drivers::MLX90316ADCDriver::ReadBurst</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1ADCDriver_1a057cd9a2ece56fa6182f1d4fb2868fad">ReadBurst</reimplements>
+        <param>
+          <type>uint16_t</type>
+          <declname>channel</declname>
+        </param>
+        <param>
+          <type>int32_t *</type>
+          <declname>preadings</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>Take multiple singular readings from a single ADC channel with the ADC Device. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>All ADCDrivers readings are normalised to be 16-bit (FSD = 0xFFFF).</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>channel</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>ADC Channel number (0 = AIN0, 7 = AIN7, etc). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>preadings</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to storage for values read. Must have at least &apos;count&apos; elements. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Number of readings to take.</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>&apos;true&apos; on success, &apos;false&apos; on error </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/MLX90316ADCDriver.h" line="61" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1MLX90316ADCDriver_1a4b0c65f018f7a157c86df60431623072" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool HamJet::Drivers::MLX90316ADCDriver::Read</definition>
+        <argsstring>(uint16_t channel, HamJet::RTE::Patterns::IFunctor2&lt; void, bool, int32_t &gt; &amp;callback) override</argsstring>
+        <name>Read</name>
+        <qualifiedname>HamJet::Drivers::MLX90316ADCDriver::Read</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1ADCDriver_1a2110373a753ef4aa902fb6c3548c692b">Read</reimplements>
+        <param>
+          <type>uint16_t</type>
+          <declname>channel</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1RTE_1_1Patterns_1ae4015b52680c5142416288e2fd83d29b" kindref="member">HamJet::RTE::Patterns::IFunctor2</ref>&lt; void, bool, int32_t &gt; &amp;</type>
+          <declname>callback</declname>
+        </param>
+        <briefdescription>
+<para>Start an asynchronous read from a single channel with the ADC Device. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>channel</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>ADC Channel number (0 = AIN0, 7 = AIN7, etc). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>callback</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A function to call on completion of a read which takes a boolean and int32_t as parameters. The boolean indicates whether the read was successful or not and the int32_t is the reading.</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>&apos;true&apos; on a successful start of an asynchronous read, &apos;false&apos; on error </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/MLX90316ADCDriver.h" line="62" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1MLX90316ADCDriver_1adefc61a680aa6804e9b0fca04283cbed" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>uint16_t</type>
+        <definition>uint16_t HamJet::Drivers::MLX90316ADCDriver::FSD</definition>
+        <argsstring>() const override</argsstring>
+        <name>FSD</name>
+        <qualifiedname>HamJet::Drivers::MLX90316ADCDriver::FSD</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1ADCDriver_1a0343c4e29ed47daf55f81f8b7077c540">FSD</reimplements>
+        <briefdescription>
+<para>Get the FSD value of this type of ADC. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>MLX90316 is a 14-bit ADC. <simplesect kind="see"><para><ref refid="classHamJet_1_1Drivers_1_1ADCDriver_1a0343c4e29ed47daf55f81f8b7077c540" kindref="member">ADCDriver::FSD()</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/MLX90316ADCDriver.h" line="69" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/MLX90316ADCDriver.h" bodystart="69" bodyend="69"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>MLX Magnetic Sensor Driver. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>HamJet::Drivers::ADCDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1ADCDriver"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>HamJet::Drivers::ADCDriverDiagnostics</label>
+        <link refid="classHamJet_1_1Drivers_1_1ADCDriverDiagnostics"/>
+      </node>
+      <node id="1">
+        <label>HamJet::Drivers::MLX90316ADCDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1MLX90316ADCDriver"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>HamJet::Drivers::ADCDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1ADCDriver"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>HamJet::Drivers::ADCDriverDiagnostics</label>
+        <link refid="classHamJet_1_1Drivers_1_1ADCDriverDiagnostics"/>
+      </node>
+      <node id="1">
+        <label>HamJet::Drivers::MLX90316ADCDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1MLX90316ADCDriver"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/MLX90316ADCDriver.h" line="19" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/MLX90316ADCDriver.h" bodystart="20" bodyend="79"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1Drivers_1_1MLX90316ADCDriver_1aa45aca3bef38286ab20a7dee03f4d68a" prot="private" virt="non-virtual"><scope>HamJet::Drivers::MLX90316ADCDriver</scope><name>_ChannelCapacity</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1MLX90316ADCDriver_1aea5b69ca2a09109f74d455ad4b2aa61f" prot="private" virt="non-virtual"><scope>HamJet::Drivers::MLX90316ADCDriver</scope><name>_CSPin</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1MLX90316ADCDriver_1a9fd8594c133568492ae624e5bdb2c7bc" prot="private" virt="non-virtual"><scope>HamJet::Drivers::MLX90316ADCDriver</scope><name>_csPortDriver</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1MLX90316ADCDriver_1a5b3840d48ee6104948d417188eeebf20" prot="private" virt="non-virtual"><scope>HamJet::Drivers::MLX90316ADCDriver</scope><name>_spiDriver</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1ac7fbffb4c915bec1d45b76d741802aaa" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::MLX90316ADCDriver</scope><name>_status</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1abb5efc5c46c8292d7187db0d4512719e" prot="public" virt="non-virtual"><scope>HamJet::Drivers::MLX90316ADCDriver</scope><name>ADCDriver</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriverDiagnostics_1adea7616e04db9233277d536e22319e8a" prot="public" virt="non-virtual"><scope>HamJet::Drivers::MLX90316ADCDriver</scope><name>ADCDriverDiagnostics</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1ace09674e5f9f62420009d7c398fa774f" prot="public" virt="non-virtual"><scope>HamJet::Drivers::MLX90316ADCDriver</scope><name>BaseFSD</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriverDiagnostics_1a6bbdedf265b4f8cc4d23b3f213a1ac05" prot="public" virt="virtual"><scope>HamJet::Drivers::MLX90316ADCDriver</scope><name>ChannelDiagnostics</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1abad8b32de9ed9c37f27cce8091d5639e" prot="public" virt="non-virtual"><scope>HamJet::Drivers::MLX90316ADCDriver</scope><name>ConfigureInput</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1ac3cd0e25858f4cc0e227121cd64faf5a" prot="public" virt="virtual"><scope>HamJet::Drivers::MLX90316ADCDriver</scope><name>ConfigureInput</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1a00af7820cb07af0db91249cdfa9a64b1" prot="public" virt="virtual"><scope>HamJet::Drivers::MLX90316ADCDriver</scope><name>DenormaliseADCReading</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1a42f80c8101c0d46f46f2291e5d07b4b2" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::MLX90316ADCDriver</scope><name>DenormaliseADCReading</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1MLX90316ADCDriver_1adefc61a680aa6804e9b0fca04283cbed" prot="public" virt="virtual"><scope>HamJet::Drivers::MLX90316ADCDriver</scope><name>FSD</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1a36291d1e6e4574b6b3e3bdc355ff0d83" prot="public" virt="virtual"><scope>HamJet::Drivers::MLX90316ADCDriver</scope><name>FullScaleVoltage</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1a4b0519edf8be589512157a6fe41efe38" prot="protected" virt="virtual"><scope>HamJet::Drivers::MLX90316ADCDriver</scope><name>IsBipolar</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1a0bf5b02985f6053559fc98f1a9b5baf7" prot="public" virt="virtual"><scope>HamJet::Drivers::MLX90316ADCDriver</scope><name>MaximumVoltage</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1MLX90316ADCDriver_1adac7fe6256d2a68c6032b15ab5878e42" prot="public" virt="non-virtual"><scope>HamJet::Drivers::MLX90316ADCDriver</scope><name>MLX90316ADCDriver</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1a79b85a7e70142f4d7176f2f2a6f5c3e7" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::MLX90316ADCDriver</scope><name>NormaliseToBaseFSD</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1MLX90316ADCDriver_1a4c51230166377925fb6c2905666ebefa" prot="public" virt="virtual"><scope>HamJet::Drivers::MLX90316ADCDriver</scope><name>Read</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1MLX90316ADCDriver_1a4b0c65f018f7a157c86df60431623072" prot="public" virt="virtual"><scope>HamJet::Drivers::MLX90316ADCDriver</scope><name>Read</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1MLX90316ADCDriver_1a595749f5e6d4dbda06bb90f468572092" prot="public" virt="virtual"><scope>HamJet::Drivers::MLX90316ADCDriver</scope><name>ReadBurst</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1aea834f960be02d6993c3b6e50f942451" prot="public" virt="virtual"><scope>HamJet::Drivers::MLX90316ADCDriver</scope><name>ReadMultiple</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1a5911061c1a953c79b611d4a9b96db2d6" prot="public" virt="non-virtual"><scope>HamJet::Drivers::MLX90316ADCDriver</scope><name>ReadVoltage</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1MLX90316ADCDriver_1a131e31f37ca1685a07b89beedbfd5d36" prot="public" virt="virtual"><scope>HamJet::Drivers::MLX90316ADCDriver</scope><name>Reinitialise</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriverDiagnostics_1a8588c41846b27d0dc80789f43bd636b7" prot="protected" virt="virtual"><scope>HamJet::Drivers::MLX90316ADCDriver</scope><name>SetChannelDiagnostics</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1a7deceab581a07fb3805f27f1ac44ad71" prot="public" virt="virtual"><scope>HamJet::Drivers::MLX90316ADCDriver</scope><name>SignBitPosition</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1a438f0962b1468aae17eeeb0a366ac15a" prot="public" virt="virtual"><scope>HamJet::Drivers::MLX90316ADCDriver</scope><name>Status</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1MLX90316ADCDriver_1a0ba7a51a601396cac2e3c8b80b5e2351" prot="public" virt="non-virtual"><scope>HamJet::Drivers::MLX90316ADCDriver</scope><name>StatusBits</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

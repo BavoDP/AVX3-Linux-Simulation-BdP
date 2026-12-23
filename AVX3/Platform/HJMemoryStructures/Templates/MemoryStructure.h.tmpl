@@ -1,0 +1,117 @@
+## Template for the Memory Structure C++ Header implementation.
+##
+<% import sys %>\
+<% import os %>\
+<% doc = params['doc'] %>\
+<% datadocs = params['datadocs'] %>\
+<% memorystructure = doc.memorystructure %>\
+##
+## writeField(field)
+##
+<%def name="writeField(field)">\
+    % if field is not None:
+        % if field.description != "":
+        /// ${field.description.strip()}
+        % endif
+        % for line in field.comment.splitlines():
+        /// ${line.strip()}
+        % endfor
+        % if field.count == 1:
+        ${field.typedetails['type']} ${field.codename};
+        % else:
+        ${field.typedetails['type']} ${field.codename}[${field.count}];
+        % endif
+    % endif
+</%def>\
+% for line in memorystructure.comment.splitlines():
+/// ${line.strip()}
+% endfor
+///
+/// Automagically generated - Do not edit!
+///
+/// Generator:
+///     ${params['helpers'].standardise_gen_path(sys.argv[0])}
+/// XML Model:
+///     ${params['helpers'].standardise_gen_path(params['model'].__file__)}
+/// Generator Command Line:
+///     ${' '.join(sys.argv[1:])}
+///
+
+#pragma once
+
+// Includes
+#include <stdint.h>
+
+#include "${memorystructure.header}.h"
+% for datadoc in datadocs:
+#include "${datadoc.codemodel.name}/Types.h"
+% endfor
+
+
+// Types
+
+namespace HamJet {
+namespace Structures {
+namespace ${memorystructure.namespace}
+{
+% for line in memorystructure.comment.splitlines():
+    /// ${line.strip()}
+% endfor
+% if memorystructure.warning != "":
+    /// ===== WARNING: =====
+    % for line in memorystructure.warning.splitlines():
+    /// ${line.strip()}
+    % endfor
+    ///
+% endif
+    struct ${memorystructure.codename}
+    {
+        /// Current ${memorystructure.name} Format number
+        static constexpr uint16_t FormatMajor = ${'0x%02X' % memorystructure.format.major};
+        static constexpr uint16_t FormatMinor = ${'0x%02X' % memorystructure.format.minor};
+
+        /// Common Header information
+        ${memorystructure.header}::Header Header;
+
+<% endpadding = None %>\
+% for field in memorystructure.fields:
+${writeField(field)}
+% endfor
+<% endpadding = memorystructure.fieldsendpadding %>\
+% for extension in memorystructure.extensions:
+${writeField(endpadding)}
+        // EXTENSION ${memorystructure.version}.${extension.version}
+    % for line in extension.comment.splitlines():
+        // ${line.strip()}
+    % endfor
+
+    % for field in extension.fields:
+${writeField(field)}
+    % endfor
+    <% endpadding = extension.endpadding %>\
+% endfor
+
+        // Padding so that CRC is over a multiple of 32 bits
+% if memorystructure.endpadding != None:
+        % if memorystructure.endpadding.count == 1:
+        ${memorystructure.endpadding.typedetails['type']} ${memorystructure.endpadding.codename};
+        % else:
+        ${memorystructure.endpadding.typedetails['type']} ${memorystructure.endpadding.codename}[${memorystructure.endpadding.count}];
+        % endif
+% else:
+        // None required!
+% endif
+
+        static const ${memorystructure.codename}* Get();
+
+    };
+
+}
+}
+}
+// namespace HamJet::Structures::${memorystructure.namespace}
+
+
+// Global Data
+
+// Functions

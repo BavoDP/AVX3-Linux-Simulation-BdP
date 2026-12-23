@@ -1,0 +1,770 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1Comms_1_1Network_1_1NetworkService" kind="class" language="C++" prot="public">
+    <compoundname>HamJet::Comms::Network::NetworkService</compoundname>
+    <includes refid="NetworkService_8h" local="no">NetworkService.h</includes>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a5da75194c628e7f28bafef4570830165" prot="private" static="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Collections_1_1ReferenceVector" kindref="compound">HamJet::RTE::Collections::ReferenceVector</ref>&lt; <ref refid="classHamJet_1_1Comms_1_1Network_1_1NetworkPort" kindref="compound">NetworkPort</ref>, _MaximumNetworkPorts &gt;</type>
+        <definition>typedef HamJet::RTE::Collections::ReferenceVector&lt;NetworkPort, _MaximumNetworkPorts&gt; HamJet::Comms::Network::NetworkService::NetworkPorts</definition>
+        <argsstring></argsstring>
+        <name>NetworkPorts</name>
+        <qualifiedname>HamJet::Comms::Network::NetworkService::NetworkPorts</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" line="220" column="59" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" bodystart="220" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a38af1cfad3b969cc0ef572e095996acd" prot="private" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t HamJet::Comms::Network::NetworkService::_MaximumNetworkPorts</definition>
+        <argsstring></argsstring>
+        <name>_MaximumNetworkPorts</name>
+        <qualifiedname>HamJet::Comms::Network::NetworkService::_MaximumNetworkPorts</qualifiedname>
+        <initializer>= 4</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" line="216" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" bodystart="216" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1af0641739c46441ab926ea656b73a4a76" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Collections_1_1ReferenceVector" kindref="compound">NetworkPorts</ref></type>
+        <definition>NetworkPorts HamJet::Comms::Network::NetworkService::_networkPorts</definition>
+        <argsstring></argsstring>
+        <name>_networkPorts</name>
+        <qualifiedname>HamJet::Comms::Network::NetworkService::_networkPorts</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" line="221" column="29" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" bodystart="221" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a23302ebd28360f0c545379af94d78ad7" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1Comms_1_1Network_1_1LoopbackPort" kindref="compound">LoopbackPort</ref> *</type>
+        <definition>LoopbackPort* HamJet::Comms::Network::NetworkService::_ploopbackPort</definition>
+        <argsstring></argsstring>
+        <name>_ploopbackPort</name>
+        <qualifiedname>HamJet::Comms::Network::NetworkService::_ploopbackPort</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" line="222" column="29" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" bodystart="222" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a8898a7cadb6e0d4d5efd609acc97a4ed" prot="private" static="yes" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t HamJet::Comms::Network::NetworkService::_pdusUnsent</definition>
+        <argsstring></argsstring>
+        <name>_pdusUnsent</name>
+        <qualifiedname>HamJet::Comms::Network::NetworkService::_pdusUnsent</qualifiedname>
+        <briefdescription>
+<para>Number of times we could not claim a PDUBuffer on Send. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" line="226" column="25" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" bodystart="226" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1aaa48c393f8073d6d4c60dc5a78e20775" prot="public" static="yes" mutable="no">
+        <type>const <ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">NetworkPortReference</ref></type>
+        <definition>const NetworkPortReference HamJet::Comms::Network::NetworkService::AllNetworks</definition>
+        <argsstring></argsstring>
+        <name>AllNetworks</name>
+        <qualifiedname>HamJet::Comms::Network::NetworkService::AllNetworks</qualifiedname>
+        <initializer>= (1 &lt;&lt; _MaximumNetworkPorts ) - 1</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" line="229" column="43" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" bodystart="229" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a72b4f3b3663d646fccc78b812a29e3eb" prot="public" static="yes" mutable="no">
+        <type>const <ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">NetworkPortReference</ref></type>
+        <definition>const NetworkPortReference HamJet::Comms::Network::NetworkService::NetworkNone</definition>
+        <argsstring></argsstring>
+        <name>NetworkNone</name>
+        <qualifiedname>HamJet::Comms::Network::NetworkService::NetworkNone</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" line="230" column="43" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" bodystart="230" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a2b364ba2f78d97ebd164300e94497481" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void HamJet::Comms::Network::NetworkService::Init</definition>
+        <argsstring>()</argsstring>
+        <name>Init</name>
+        <qualifiedname>HamJet::Comms::Network::NetworkService::Init</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" line="36" column="21" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" bodystart="36" bodyend="41"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1adb445e01361803eceb9a4293b548b1d3" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">NetworkPortReference</ref></type>
+        <definition>static NetworkPortReference HamJet::Comms::Network::NetworkService::AddNetworkPort</definition>
+        <argsstring>(NetworkPort &amp;networkPort)</argsstring>
+        <name>AddNetworkPort</name>
+        <qualifiedname>HamJet::Comms::Network::NetworkService::AddNetworkPort</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Comms_1_1Network_1_1NetworkPort" kindref="compound">NetworkPort</ref> &amp;</type>
+          <declname>networkPort</declname>
+        </param>
+        <briefdescription>
+<para>Add a network port so that it can be used for sending parameter groups. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>networkPort</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The network port being added.</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The network port reference (1 &lt;&lt; 0:31) given to the just added network. Will be 0 if add failed. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" line="50" column="37"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a424f2083fd7de91884465fa19bb47ef5" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool HamJet::Comms::Network::NetworkService::AddLoopbackPort</definition>
+        <argsstring>(LoopbackPort &amp;port)</argsstring>
+        <name>AddLoopbackPort</name>
+        <qualifiedname>HamJet::Comms::Network::NetworkService::AddLoopbackPort</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Comms_1_1Network_1_1LoopbackPort" kindref="compound">LoopbackPort</ref> &amp;</type>
+          <declname>port</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" line="52" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a6310c9c16ba0d3c3518b553a3d435576" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool HamJet::Comms::Network::NetworkService::Send</definition>
+        <argsstring>(const HamJet::Protocols::BaseProtocol::IParameterGroup *pparameterGroup, NetworkPortReference networkReference=AllNetworks, HamJet::Protocols::ISO11783Protocol::Address destinationAddress=HamJet::Protocols::ISO11783Protocol::AddressGlobal)</argsstring>
+        <name>Send</name>
+        <qualifiedname>HamJet::Comms::Network::NetworkService::Send</qualifiedname>
+        <param>
+          <type>const HamJet::Protocols::BaseProtocol::IParameterGroup *</type>
+          <declname>pparameterGroup</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">NetworkPortReference</ref></type>
+          <declname>networkReference</declname>
+          <defval><ref refid="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1aaa48c393f8073d6d4c60dc5a78e20775" kindref="member">AllNetworks</ref></defval>
+        </param>
+        <param>
+          <type>HamJet::Protocols::ISO11783Protocol::Address</type>
+          <declname>destinationAddress</declname>
+          <defval>HamJet::Protocols::ISO11783Protocol::AddressGlobal</defval>
+        </param>
+        <briefdescription>
+<para>Send a parameter group to a particular network or to all the networks owned by the <ref refid="classHamJet_1_1Comms_1_1Network_1_1NetworkService" kindref="compound">NetworkService</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This purpose of this function is to convert a parameter group into a PDU containing an encoded parameter group and then to send that PDU.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pparameterGroup</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the parameter group to send. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>networkReference</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A reference to the network port to use to send the parameter group. Several NetworkPortReferences may be bitwise or&apos;d to send on multiple ports. By default it sends to all network ports owned. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>destinationAddress</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The address of the destination in the specified network to send the parameter group to. By default the destination is all nodes - the global address.</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if the parameter group has been sent successfully on all network ports specified, False otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" line="71" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a5c8c06476f76e62fb0de1fa83c421f08" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool HamJet::Comms::Network::NetworkService::SendFrom</definition>
+        <argsstring>(const HamJet::Protocols::BaseProtocol::IParameterGroup *pparameterGroup, HamJet::Protocols::ISO11783Protocol::Address sourceAddress, NetworkPortReference networkReference=AllNetworks, HamJet::Protocols::ISO11783Protocol::Address destinationAddress=HamJet::Protocols::ISO11783Protocol::AddressGlobal)</argsstring>
+        <name>SendFrom</name>
+        <qualifiedname>HamJet::Comms::Network::NetworkService::SendFrom</qualifiedname>
+        <param>
+          <type>const HamJet::Protocols::BaseProtocol::IParameterGroup *</type>
+          <declname>pparameterGroup</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::ISO11783Protocol::Address</type>
+          <declname>sourceAddress</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">NetworkPortReference</ref></type>
+          <declname>networkReference</declname>
+          <defval><ref refid="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1aaa48c393f8073d6d4c60dc5a78e20775" kindref="member">AllNetworks</ref></defval>
+        </param>
+        <param>
+          <type>HamJet::Protocols::ISO11783Protocol::Address</type>
+          <declname>destinationAddress</declname>
+          <defval>HamJet::Protocols::ISO11783Protocol::AddressGlobal</defval>
+        </param>
+        <briefdescription>
+<para>Similar to the Send function however sends from a specific source address, regardless if it has been claimed or not. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>NOTE that it is illegal to send from the broadcast or &apos;Global&apos; address. Calling this function with GlobalAddress as the sourceAddress will have the same effect as calling <ref refid="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a6310c9c16ba0d3c3518b553a3d435576" kindref="member">Send()</ref>.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pparameterGroup</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the parameter group to send. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>sourceAddress</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The address that the parameterGroup is sent from. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>networkReference</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A reference to the network port to use to send the parameter group. Several NetworkPortReferences may be bitwise or&apos;d to send on multiple ports. By default it sends to all network ports owned. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>destinationAddress</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The address of the destination in the specified network to send the parameter group to. By default the destination is all nodes - the global address.</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if the parameter group has been sent successfully on all network ports specified, False otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" line="94" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a983b3f7338f4b5ed2ec1189029e50851" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static constexpr bool HamJet::Comms::Network::NetworkService::LoopbackIsSupported</definition>
+        <argsstring>(uint32_t pgn, uint32_t maxEncodedSize)</argsstring>
+        <name>LoopbackIsSupported</name>
+        <qualifiedname>HamJet::Comms::Network::NetworkService::LoopbackIsSupported</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>pgn</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>maxEncodedSize</declname>
+        </param>
+        <briefdescription>
+<para>It is recommended to static assert on this to detect bad Loopbacks at compile time. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" line="101" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" bodystart="101" bodyend="107"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1ac2a123985801b73b7c91d824aab679db" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool HamJet::Comms::Network::NetworkService::Loopback</definition>
+        <argsstring>(const HamJet::Protocols::BaseProtocol::IParameterGroup &amp;parameterGroup)</argsstring>
+        <name>Loopback</name>
+        <qualifiedname>HamJet::Comms::Network::NetworkService::Loopback</qualifiedname>
+        <param>
+          <type>const HamJet::Protocols::BaseProtocol::IParameterGroup &amp;</type>
+          <declname>parameterGroup</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" line="109" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1adbdfb41e99e6ee9b53d8eaba09c891df" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void HamJet::Comms::Network::NetworkService::CommsEstablished</definition>
+        <argsstring>()</argsstring>
+        <name>CommsEstablished</name>
+        <qualifiedname>HamJet::Comms::Network::NetworkService::CommsEstablished</qualifiedname>
+        <briefdescription>
+<para>Indicates, to any handlers, that a port is established. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Trigger(CommsEstablished, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" line="115" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a77bf372f46cf75c4964fd76976da6093" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void HamJet::Comms::Network::NetworkService::CommsLost</definition>
+        <argsstring>()</argsstring>
+        <name>CommsLost</name>
+        <qualifiedname>HamJet::Comms::Network::NetworkService::CommsLost</qualifiedname>
+        <briefdescription>
+<para>Indicates, to any handlers, that no ports are established. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Trigger(CommsLost, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" line="121" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a7d9b85d7d0d465b84b9a607786b1cd36" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool HamJet::Comms::Network::NetworkService::IsCommsEstablished</definition>
+        <argsstring>()</argsstring>
+        <name>IsCommsEstablished</name>
+        <qualifiedname>HamJet::Comms::Network::NetworkService::IsCommsEstablished</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>True if any port is established, False otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" line="125" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a076c64ca66b46105b5d3e651064dbc0a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool HamJet::Comms::Network::NetworkService::IsAnyOtherPortsCommsEstablished</definition>
+        <argsstring>(NetworkPort *pnetworkPort)</argsstring>
+        <name>IsAnyOtherPortsCommsEstablished</name>
+        <qualifiedname>HamJet::Comms::Network::NetworkService::IsAnyOtherPortsCommsEstablished</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Comms_1_1Network_1_1NetworkPort" kindref="compound">NetworkPort</ref> *</type>
+          <declname>pnetworkPort</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>True if any other (than the passed-in port) is established, False otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" line="129" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a50db384826805b88b0d1af2d69aa1371" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void HamJet::Comms::Network::NetworkService::TickPorts</definition>
+        <argsstring>()</argsstring>
+        <name>TickPorts</name>
+        <qualifiedname>HamJet::Comms::Network::NetworkService::TickPorts</qualifiedname>
+        <briefdescription>
+<para>Check the AddressClaim expiry timers for each network port instance to see if they have timed out (Expiry = 250 msec) </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Check the Fast-Packet Receive Timeout expiry timers for each network port PDU Maker instance to see if they have timed out (Timeout = 750 msec).</para>
+<para>Check the Fast-Packet Frame Maker for each network port PDU Maker instance to see if they should send another batch of frames.</para>
+<para><simplesect kind="par"><title>Attribute: Handler(MainTick, 50)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" line="142" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a4618308280a67e984744b19d7ad85a9f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool HamJet::Comms::Network::NetworkService::HandleAddressClaimedRequest</definition>
+        <argsstring>(NetworkPortReference sourceNetwork, HamJet::Protocols::ISO11783Protocol::Address destinationAddress, HamJet::Protocols::ISO11783Protocol::AcknowledgementMessage &amp;ack)</argsstring>
+        <name>HandleAddressClaimedRequest</name>
+        <qualifiedname>HamJet::Comms::Network::NetworkService::HandleAddressClaimedRequest</qualifiedname>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">NetworkPortReference</ref></type>
+          <declname>sourceNetwork</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::ISO11783Protocol::Address</type>
+          <declname>destinationAddress</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::ISO11783Protocol::AcknowledgementMessage &amp;</type>
+          <declname>ack</declname>
+        </param>
+        <briefdescription>
+<para>Handle a request for an AddressClaimed message. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>sourceNetwork</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the network on which the request was received </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>destinationAddress</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the Address the Request was directed at (usually &apos;Global&apos;) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ack</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>an Acknowledgement message that can be filled out by the function</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Whether or not to send the Acknowledgement (&apos;true&apos; means &apos;Send ACK/NACK&apos;).</para>
+</simplesect>
+<simplesect kind="par"><title>Attribute: Handler(Request, HamJet::Protocols::ISO11783Protocol::PGNumber::PGNAddressClaimed)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" line="154" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a57dcb74b14c24b5ac264ca6f24da0438" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void HamJet::Comms::Network::NetworkService::HandleAddressClaimSignal</definition>
+        <argsstring>(const HamJet::Comms::ISO11783::AddressClaimSTM *psignallingAddressClaimSTM, HamJet::Comms::ISO11783::AddressClaimSTM::Signal signal)</argsstring>
+        <name>HandleAddressClaimSignal</name>
+        <qualifiedname>HamJet::Comms::Network::NetworkService::HandleAddressClaimSignal</qualifiedname>
+        <param>
+          <type>const <ref refid="classHamJet_1_1Comms_1_1ISO11783_1_1AddressClaimSTM" kindref="compound">HamJet::Comms::ISO11783::AddressClaimSTM</ref> *</type>
+          <declname>psignallingAddressClaimSTM</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1ISO11783_1afb353d533a49f8364aab59a9c9cb9816" kindref="member">HamJet::Comms::ISO11783::AddressClaimSTM::Signal</ref></type>
+          <declname>signal</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(AddressClaimSTMSignal, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" line="161" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a7f472d59d6787f5f4deb7431dcf18614" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classHamJet_1_1Comms_1_1Network_1_1NetworkPort" kindref="compound">NetworkPort</ref> *</type>
+        <definition>static NetworkPort * HamJet::Comms::Network::NetworkService::Port</definition>
+        <argsstring>(NetworkPortReference reference)</argsstring>
+        <name>Port</name>
+        <qualifiedname>HamJet::Comms::Network::NetworkService::Port</qualifiedname>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">NetworkPortReference</ref></type>
+          <declname>reference</declname>
+        </param>
+        <briefdescription>
+<para>Get a pointer to a network port. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This is NOT the intended usual method for sending messages<itemizedlist>
+<listitem><para>please use the Send method.</para>
+</listitem></itemizedlist>
+</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>reference</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The network port reference (1 &lt;&lt; 0:31) for the desired port.</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>pnetworkPort The network port. Will be nullptr if it doesn&apos;t exist. If multiple ports are specified, the one with the lowest reference will be returned. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" line="173" column="28"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a2032c26cd4a0dc6580328c03f8fd054d" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>static uint32_t HamJet::Comms::Network::NetworkService::PDUsFetched</definition>
+        <argsstring>()</argsstring>
+        <name>PDUsFetched</name>
+        <qualifiedname>HamJet::Comms::Network::NetworkService::PDUsFetched</qualifiedname>
+        <briefdescription>
+<para>Total number of PDUBuffers that have been successfully Fetched. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" line="177" column="25"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a3655cf2b1bc525b4118e5ccb77e5cfc6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>static uint32_t HamJet::Comms::Network::NetworkService::PDUsSent</definition>
+        <argsstring>()</argsstring>
+        <name>PDUsSent</name>
+        <qualifiedname>HamJet::Comms::Network::NetworkService::PDUsSent</qualifiedname>
+        <briefdescription>
+<para>Total number of PDUBuffers that have been successfully Sent. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" line="179" column="25"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a42ddc86fd33b6aab2437bf544b1c1ddf" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>uint16_t</type>
+        <definition>static uint16_t HamJet::Comms::Network::NetworkService::PDUsUnsent</definition>
+        <argsstring>()</argsstring>
+        <name>PDUsUnsent</name>
+        <qualifiedname>HamJet::Comms::Network::NetworkService::PDUsUnsent</qualifiedname>
+        <briefdescription>
+<para>Number of times we could not claim a PDUBuffer on Send. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" line="181" column="25" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" bodystart="181" bodyend="181"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a77143517d610051ab9b7aa39072bd1e2" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint16_t</type>
+        <definition>static uint16_t HamJet::Comms::Network::NetworkService::PDUsUnfetched</definition>
+        <argsstring>()</argsstring>
+        <name>PDUsUnfetched</name>
+        <qualifiedname>HamJet::Comms::Network::NetworkService::PDUsUnfetched</qualifiedname>
+        <briefdescription>
+<para>Number of times we could not claim a PDUBuffer on Receive. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" line="183" column="25"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a3b87771b42ebc4290736aae3750a40ec" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void HamJet::Comms::Network::NetworkService::DumpCounters</definition>
+        <argsstring>()</argsstring>
+        <name>DumpCounters</name>
+        <qualifiedname>HamJet::Comms::Network::NetworkService::DumpCounters</qualifiedname>
+        <briefdescription>
+<para>Dump the counters for ALL <ref refid="namespaceHamJet_1_1Comms_1_1Network" kindref="compound">Network</ref> Ports. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" line="185" column="21"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1af12ecc4a91071c1cab39eb5ac525392e" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool HamJet::Comms::Network::NetworkService::HasCommsEstablished</definition>
+        <argsstring>(NetworkPortReference networkReference)</argsstring>
+        <name>HasCommsEstablished</name>
+        <qualifiedname>HamJet::Comms::Network::NetworkService::HasCommsEstablished</qualifiedname>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">NetworkPortReference</ref></type>
+          <declname>networkReference</declname>
+        </param>
+        <briefdescription>
+<para>This function looks to see if <emphasis>any</emphasis> of the network ports set in the network reference can be used to send messages. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The condition is met if:<itemizedlist>
+<listitem><para>There is no address claim configured, or</para>
+</listitem><listitem><para>Address claim is configured, and we have claimed an address</para>
+</listitem></itemizedlist>
+</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>networkReference</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A reference to the <ref refid="classHamJet_1_1Comms_1_1Network_1_1NetworkPort" kindref="compound">NetworkPort</ref> to use to send the PDU</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if any referenced network port:<itemizedlist>
+<listitem><para>has a claimed address, or</para>
+</listitem><listitem><para>has no address claim configured, False otherwise </para>
+</listitem></itemizedlist>
+</para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" line="200" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1ab45ca24442b2b0fc246b507d4afcf66c" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool HamJet::Comms::Network::NetworkService::InitialiseAndEncodePDU</definition>
+        <argsstring>(HamJet::Comms::ISO11783::PDUBuffer &amp;ppduBuffer, const HamJet::Protocols::BaseProtocol::IParameterGroup &amp;pparameterGroup, HamJet::Protocols::ISO11783Protocol::Address destinationAddress)</argsstring>
+        <name>InitialiseAndEncodePDU</name>
+        <qualifiedname>HamJet::Comms::Network::NetworkService::InitialiseAndEncodePDU</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Comms_1_1ISO11783_1_1PDUBuffer" kindref="compound">HamJet::Comms::ISO11783::PDUBuffer</ref> &amp;</type>
+          <declname>ppduBuffer</declname>
+        </param>
+        <param>
+          <type>const HamJet::Protocols::BaseProtocol::IParameterGroup &amp;</type>
+          <declname>pparameterGroup</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::ISO11783Protocol::Address</type>
+          <declname>destinationAddress</declname>
+        </param>
+        <briefdescription>
+<para>Initialisation code to set-up the PDUBuffer for the Parameter Group being sent. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Decides whether we need to use a destination specific proprietary parameter group or not. Populates the PDUBuffer accordingly and also Encodes it into it&apos;s data buffer.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ppduBuffer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The PDUBuffer to initialise. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>pparameterGroup</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The parameter group to populate the PDU with. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>destinationAddress</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The destination address to send the parameter group to.</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if the parameter group has been successfully encoded into the PDUBuffer, False otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" line="212" column="21"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The <ref refid="classHamJet_1_1Comms_1_1Network_1_1NetworkService" kindref="compound">NetworkService</ref> provides a way of interacting with the NetworkPorts the node communicates on. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" line="31" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJNetworkComms/Interface/HJNetworkComms/NetworkService.h" bodystart="32" bodyend="231"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a38af1cfad3b969cc0ef572e095996acd" prot="private" virt="non-virtual"><scope>HamJet::Comms::Network::NetworkService</scope><name>_MaximumNetworkPorts</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1af0641739c46441ab926ea656b73a4a76" prot="private" virt="non-virtual"><scope>HamJet::Comms::Network::NetworkService</scope><name>_networkPorts</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a8898a7cadb6e0d4d5efd609acc97a4ed" prot="private" virt="non-virtual"><scope>HamJet::Comms::Network::NetworkService</scope><name>_pdusUnsent</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a23302ebd28360f0c545379af94d78ad7" prot="private" virt="non-virtual"><scope>HamJet::Comms::Network::NetworkService</scope><name>_ploopbackPort</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a424f2083fd7de91884465fa19bb47ef5" prot="public" virt="non-virtual"><scope>HamJet::Comms::Network::NetworkService</scope><name>AddLoopbackPort</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1adb445e01361803eceb9a4293b548b1d3" prot="public" virt="non-virtual"><scope>HamJet::Comms::Network::NetworkService</scope><name>AddNetworkPort</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1aaa48c393f8073d6d4c60dc5a78e20775" prot="public" virt="non-virtual"><scope>HamJet::Comms::Network::NetworkService</scope><name>AllNetworks</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1adbdfb41e99e6ee9b53d8eaba09c891df" prot="public" virt="non-virtual"><scope>HamJet::Comms::Network::NetworkService</scope><name>CommsEstablished</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a77bf372f46cf75c4964fd76976da6093" prot="public" virt="non-virtual"><scope>HamJet::Comms::Network::NetworkService</scope><name>CommsLost</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a3b87771b42ebc4290736aae3750a40ec" prot="public" virt="non-virtual"><scope>HamJet::Comms::Network::NetworkService</scope><name>DumpCounters</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a4618308280a67e984744b19d7ad85a9f" prot="public" virt="non-virtual"><scope>HamJet::Comms::Network::NetworkService</scope><name>HandleAddressClaimedRequest</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a57dcb74b14c24b5ac264ca6f24da0438" prot="public" virt="non-virtual"><scope>HamJet::Comms::Network::NetworkService</scope><name>HandleAddressClaimSignal</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1af12ecc4a91071c1cab39eb5ac525392e" prot="private" virt="non-virtual"><scope>HamJet::Comms::Network::NetworkService</scope><name>HasCommsEstablished</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a2b364ba2f78d97ebd164300e94497481" prot="public" virt="non-virtual"><scope>HamJet::Comms::Network::NetworkService</scope><name>Init</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1ab45ca24442b2b0fc246b507d4afcf66c" prot="private" virt="non-virtual"><scope>HamJet::Comms::Network::NetworkService</scope><name>InitialiseAndEncodePDU</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a076c64ca66b46105b5d3e651064dbc0a" prot="public" virt="non-virtual"><scope>HamJet::Comms::Network::NetworkService</scope><name>IsAnyOtherPortsCommsEstablished</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a7d9b85d7d0d465b84b9a607786b1cd36" prot="public" virt="non-virtual"><scope>HamJet::Comms::Network::NetworkService</scope><name>IsCommsEstablished</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1ac2a123985801b73b7c91d824aab679db" prot="public" virt="non-virtual"><scope>HamJet::Comms::Network::NetworkService</scope><name>Loopback</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a983b3f7338f4b5ed2ec1189029e50851" prot="public" virt="non-virtual"><scope>HamJet::Comms::Network::NetworkService</scope><name>LoopbackIsSupported</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a72b4f3b3663d646fccc78b812a29e3eb" prot="public" virt="non-virtual"><scope>HamJet::Comms::Network::NetworkService</scope><name>NetworkNone</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a5da75194c628e7f28bafef4570830165" prot="private" virt="non-virtual"><scope>HamJet::Comms::Network::NetworkService</scope><name>NetworkPorts</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a2032c26cd4a0dc6580328c03f8fd054d" prot="public" virt="non-virtual"><scope>HamJet::Comms::Network::NetworkService</scope><name>PDUsFetched</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a3655cf2b1bc525b4118e5ccb77e5cfc6" prot="public" virt="non-virtual"><scope>HamJet::Comms::Network::NetworkService</scope><name>PDUsSent</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a77143517d610051ab9b7aa39072bd1e2" prot="public" virt="non-virtual"><scope>HamJet::Comms::Network::NetworkService</scope><name>PDUsUnfetched</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a42ddc86fd33b6aab2437bf544b1c1ddf" prot="public" virt="non-virtual"><scope>HamJet::Comms::Network::NetworkService</scope><name>PDUsUnsent</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a7f472d59d6787f5f4deb7431dcf18614" prot="public" virt="non-virtual"><scope>HamJet::Comms::Network::NetworkService</scope><name>Port</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a6310c9c16ba0d3c3518b553a3d435576" prot="public" virt="non-virtual"><scope>HamJet::Comms::Network::NetworkService</scope><name>Send</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a5c8c06476f76e62fb0de1fa83c421f08" prot="public" virt="non-virtual"><scope>HamJet::Comms::Network::NetworkService</scope><name>SendFrom</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Network_1_1NetworkService_1a50db384826805b88b0d1af2d69aa1371" prot="public" virt="non-virtual"><scope>HamJet::Comms::Network::NetworkService</scope><name>TickPorts</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

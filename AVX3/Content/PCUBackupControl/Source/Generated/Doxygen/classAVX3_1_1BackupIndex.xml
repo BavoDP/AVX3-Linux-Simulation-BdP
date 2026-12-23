@@ -1,0 +1,167 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1BackupIndex" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::BackupIndex</compoundname>
+    <includes refid="BackupIndex_8h" local="no">BackupIndex.h</includes>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1BackupIndex_1a728ac8c7b9ecbe86d5d3b74af7324efa" prot="public" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t AVX3::BackupIndex::MaximumBackupControlSetCount</definition>
+        <argsstring></argsstring>
+        <name>MaximumBackupControlSetCount</name>
+        <qualifiedname>AVX3::BackupIndex::MaximumBackupControlSetCount</qualifiedname>
+        <initializer>= <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SystemConstraints_1aea10541cd35094fd20102f46c7a9ea42" kindref="member">HamJet::Models::SystemModels::AVX3::SystemConstraints::MaximumBackupControlSetsPerPropulsionLine</ref></initializer>
+        <briefdescription>
+<para>For consistency, use SystemConstraints to limit the maximum number of BackupControlSets. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/BackupIndex.h" line="48" column="31" bodyfile="Source/BackupIndex.h" bodystart="48" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1BackupIndex_1a70b5e24c05abe3f29995a5427708d417" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Collections_1_1ReferenceVector" kindref="compound">HamJet::RTE::Collections::ReferenceVector</ref>&lt; <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1BackupControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::BackupControlSet</ref>, <ref refid="classAVX3_1_1BackupIndex_1a728ac8c7b9ecbe86d5d3b74af7324efa" kindref="member">MaximumBackupControlSetCount</ref> &gt;</type>
+        <definition>HamJet::RTE::Collections::ReferenceVector&lt;HamJet::Models::SystemModels::AVX3::BackupControlSet, MaximumBackupControlSetCount&gt; AVX3::BackupIndex::_backupControlSets</definition>
+        <argsstring></argsstring>
+        <name>_backupControlSets</name>
+        <qualifiedname>AVX3::BackupIndex::_backupControlSets</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/BackupIndex.h" line="55" column="2" bodyfile="Source/BackupIndex.h" bodystart="55" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classAVX3_1_1BackupIndex_1aafc96b10eb13d8277bb37755224a9944" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::BackupIndex::Init</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::SystemModel &amp;model)</argsstring>
+        <name>Init</name>
+        <qualifiedname>AVX3::BackupIndex::Init</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SystemModel" kindref="compound">HamJet::Models::SystemModels::AVX3::SystemModel</ref> &amp;</type>
+          <declname>model</declname>
+        </param>
+        <briefdescription>
+<para>Initialise the Backup System. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Must be done every time the SystemModel is updated, but is done by hand not using a trigger because we need to make sure it happens before any of the other SystemModelUpdated handlers. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/BackupIndex.h" line="25" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1BackupIndex_1a14fa3438c73f13c034232a5d7afb08fa" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::BackupIndex::Clear</definition>
+        <argsstring>()</argsstring>
+        <name>Clear</name>
+        <qualifiedname>AVX3::BackupIndex::Clear</qualifiedname>
+        <briefdescription>
+<para>Clears the backup control set pointers Resets backup control set count to 0. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/BackupIndex.h" line="30" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1BackupIndex_1a462a7ec2e38d11480a2a494299db0ef5" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>static uint32_t AVX3::BackupIndex::FindIndex</definition>
+        <argsstring>(HamJet::Types::HJTypes::AreaIndex areaIndex, HamJet::Types::HJTypes::ControlStationIndex controlStationIndex)</argsstring>
+        <name>FindIndex</name>
+        <qualifiedname>AVX3::BackupIndex::FindIndex</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::AreaIndex</type>
+          <declname>areaIndex</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::ControlStationIndex</type>
+          <declname>controlStationIndex</declname>
+        </param>
+        <briefdescription>
+<para>Find the index of the Backup Control Set belonging to the given Area and ControlStation Returns MaximumBackupControlSetCount on failure. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/BackupIndex.h" line="35" column="25"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1BackupIndex_1a9d53e9a89a4b8b904e9d6cf8a33c3983" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1BackupControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::BackupControlSet</ref> *</type>
+        <definition>static HamJet::Models::SystemModels::AVX3::BackupControlSet * AVX3::BackupIndex::GetBackupControlSet</definition>
+        <argsstring>(uint32_t index)</argsstring>
+        <name>GetBackupControlSet</name>
+        <qualifiedname>AVX3::BackupIndex::GetBackupControlSet</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+<para>Get the Backup Control Set at a given index Returns nullptr on failure. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/BackupIndex.h" line="40" column="69"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1BackupIndex_1ae0c124fb9c5a126c66e71e284a55dd18" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>static uint32_t AVX3::BackupIndex::BackupControlSetCount</definition>
+        <argsstring>()</argsstring>
+        <name>BackupControlSetCount</name>
+        <qualifiedname>AVX3::BackupIndex::BackupControlSetCount</qualifiedname>
+        <briefdescription>
+<para>Get a count of how many Backup Control Sets are in the BackupControlSystem. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/BackupIndex.h" line="44" column="25" bodyfile="Source/BackupIndex.h" bodystart="44" bodyend="44"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classAVX3_1_1BackupIndex_1a6c6f3119d46e0557ebf4b3466a64ab73" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::BackupIndex::BackupIndex</definition>
+        <argsstring>()=delete</argsstring>
+        <name>BackupIndex</name>
+        <qualifiedname>AVX3::BackupIndex::BackupIndex</qualifiedname>
+        <briefdescription>
+<para>Private constructor as this is a static class. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/BackupIndex.h" line="52" column="9"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Source/BackupIndex.h" line="18" column="5" bodyfile="Source/BackupIndex.h" bodystart="19" bodyend="56"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1BackupIndex_1a70b5e24c05abe3f29995a5427708d417" prot="private" virt="non-virtual"><scope>AVX3::BackupIndex</scope><name>_backupControlSets</name></member>
+      <member refid="classAVX3_1_1BackupIndex_1ae0c124fb9c5a126c66e71e284a55dd18" prot="public" virt="non-virtual"><scope>AVX3::BackupIndex</scope><name>BackupControlSetCount</name></member>
+      <member refid="classAVX3_1_1BackupIndex_1a6c6f3119d46e0557ebf4b3466a64ab73" prot="private" virt="non-virtual"><scope>AVX3::BackupIndex</scope><name>BackupIndex</name></member>
+      <member refid="classAVX3_1_1BackupIndex_1a14fa3438c73f13c034232a5d7afb08fa" prot="public" virt="non-virtual"><scope>AVX3::BackupIndex</scope><name>Clear</name></member>
+      <member refid="classAVX3_1_1BackupIndex_1a462a7ec2e38d11480a2a494299db0ef5" prot="public" virt="non-virtual"><scope>AVX3::BackupIndex</scope><name>FindIndex</name></member>
+      <member refid="classAVX3_1_1BackupIndex_1a9d53e9a89a4b8b904e9d6cf8a33c3983" prot="public" virt="non-virtual"><scope>AVX3::BackupIndex</scope><name>GetBackupControlSet</name></member>
+      <member refid="classAVX3_1_1BackupIndex_1aafc96b10eb13d8277bb37755224a9944" prot="public" virt="non-virtual"><scope>AVX3::BackupIndex</scope><name>Init</name></member>
+      <member refid="classAVX3_1_1BackupIndex_1a728ac8c7b9ecbe86d5d3b74af7324efa" prot="public" virt="non-virtual"><scope>AVX3::BackupIndex</scope><name>MaximumBackupControlSetCount</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

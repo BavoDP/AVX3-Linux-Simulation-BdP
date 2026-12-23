@@ -1,0 +1,140 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1RTE_1_1Comms_1_1EndPoint" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>HamJet::RTE::Comms::EndPoint</compoundname>
+    <basecompoundref refid="classHamJet_1_1RTE_1_1Blocking_1_1EventHandler" prot="public" virt="non-virtual">HamJet::RTE::Blocking::EventHandler</basecompoundref>
+    <derivedcompoundref refid="classHamJet_1_1RTE_1_1Comms_1_1Pipe" prot="public" virt="non-virtual">HamJet::RTE::Comms::Pipe</derivedcompoundref>
+    <derivedcompoundref refid="classHamJet_1_1RTE_1_1Comms_1_1UDPEndPoint" prot="public" virt="non-virtual">HamJet::RTE::Comms::UDPEndPoint</derivedcompoundref>
+    <includes refid="Win32EndPoint_8h" local="no">Win32EndPoint.h</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Comms_1_1EndPoint_1adfadea2fffab5b8b6cab33dd45e1e4ae" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool HamJet::RTE::Comms::EndPoint::Connected</definition>
+        <argsstring>()=0</argsstring>
+        <name>Connected</name>
+        <qualifiedname>HamJet::RTE::Comms::EndPoint::Connected</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1RTE_1_1Comms_1_1Pipe_1a2aa3bacb3d75b87574f20b6ef789d622">Connected</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1RTE_1_1Comms_1_1UDPEndPoint_1a6c686ee262c4f844255b82cd2413a3d5">Connected</reimplementedby>
+        <briefdescription>
+<para>True if a client is connected to this end point. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Extensions/Comms/Win32EndPoint.h" line="26" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Comms_1_1EndPoint_1afd11ffc1097655adcb923e93765ef448" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool HamJet::RTE::Comms::EndPoint::Write</definition>
+        <argsstring>(const uint8_t *pbuffer, uint32_t count)=0</argsstring>
+        <name>Write</name>
+        <qualifiedname>HamJet::RTE::Comms::EndPoint::Write</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1RTE_1_1Comms_1_1Pipe_1afcc3b1420ab103887d10630db53533d7">Write</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1RTE_1_1Comms_1_1UDPEndPoint_1ab554486c1ac04b801af2b140eef4228d">Write</reimplementedby>
+        <param>
+          <type>const uint8_t *</type>
+          <declname>pbuffer</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>Write data to the connected end point. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Returns failure if the end point is no longer connected.</para>
+<para><simplesect kind="return"><para>true on success </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Extensions/Comms/Win32EndPoint.h" line="33" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Comms_1_1EndPoint_1aca23e3f1807a89bce01fdea294962dd4" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>int</type>
+        <definition>virtual int HamJet::RTE::Comms::EndPoint::MessageCount</definition>
+        <argsstring>() const =0</argsstring>
+        <name>MessageCount</name>
+        <qualifiedname>HamJet::RTE::Comms::EndPoint::MessageCount</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1RTE_1_1Comms_1_1Pipe_1a3a0b0965284581613f30e10365b98e36">MessageCount</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1RTE_1_1Comms_1_1UDPEndPoint_1aa50fe63b3339de62a7714971f1167c8a">MessageCount</reimplementedby>
+        <briefdescription>
+<para>The number of messages received over this end point. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Extensions/Comms/Win32EndPoint.h" line="36" column="21"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Generic end point that can be written to and that counts data received events. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>HamJet::RTE::Blocking::EventHandler</label>
+        <link refid="classHamJet_1_1RTE_1_1Blocking_1_1EventHandler"/>
+      </node>
+      <node id="4">
+        <label>HamJet::RTE::Comms::ClientPipe</label>
+        <link refid="classHamJet_1_1RTE_1_1Comms_1_1ClientPipe"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>HamJet::RTE::Comms::EndPoint</label>
+        <link refid="classHamJet_1_1RTE_1_1Comms_1_1EndPoint"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>HamJet::RTE::Comms::Pipe</label>
+        <link refid="classHamJet_1_1RTE_1_1Comms_1_1Pipe"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>HamJet::RTE::Comms::ServerPipe</label>
+        <link refid="classHamJet_1_1RTE_1_1Comms_1_1ServerPipe"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>HamJet::RTE::Comms::UDPEndPoint</label>
+        <link refid="classHamJet_1_1RTE_1_1Comms_1_1UDPEndPoint"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>HamJet::RTE::Blocking::EventHandler</label>
+        <link refid="classHamJet_1_1RTE_1_1Blocking_1_1EventHandler"/>
+      </node>
+      <node id="1">
+        <label>HamJet::RTE::Comms::EndPoint</label>
+        <link refid="classHamJet_1_1RTE_1_1Comms_1_1EndPoint"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Extensions/Comms/Win32EndPoint.h" line="22" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Extensions/Comms/Win32EndPoint.h" bodystart="23" bodyend="37"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1RTE_1_1Comms_1_1EndPoint_1adfadea2fffab5b8b6cab33dd45e1e4ae" prot="public" virt="pure-virtual"><scope>HamJet::RTE::Comms::EndPoint</scope><name>Connected</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Blocking_1_1EventHandler_1af7cfcf158127ba8e65e61890950932b0" prot="public" virt="pure-virtual"><scope>HamJet::RTE::Comms::EndPoint</scope><name>Event</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Blocking_1_1EventHandler_1abf579fe4c9b343d61f5dcfd1f9914ca9" prot="public" virt="pure-virtual"><scope>HamJet::RTE::Comms::EndPoint</scope><name>FileDescriptor</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Blocking_1_1EventHandler_1acfcbe607df8f7d74cc633ba43f63c5e8" prot="public" virt="pure-virtual"><scope>HamJet::RTE::Comms::EndPoint</scope><name>HandleEvent</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Blocking_1_1EventHandler_1acfcbe607df8f7d74cc633ba43f63c5e8" prot="public" virt="pure-virtual"><scope>HamJet::RTE::Comms::EndPoint</scope><name>HandleEvent</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Comms_1_1EndPoint_1aca23e3f1807a89bce01fdea294962dd4" prot="public" virt="pure-virtual"><scope>HamJet::RTE::Comms::EndPoint</scope><name>MessageCount</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Blocking_1_1EventHandler_1a92931fc0b9db842f469b25042e3fa6cb" prot="public" virt="virtual"><scope>HamJet::RTE::Comms::EndPoint</scope><name>Tick</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Blocking_1_1EventHandler_1a92931fc0b9db842f469b25042e3fa6cb" prot="public" virt="virtual"><scope>HamJet::RTE::Comms::EndPoint</scope><name>Tick</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Comms_1_1EndPoint_1afd11ffc1097655adcb923e93765ef448" prot="public" virt="pure-virtual"><scope>HamJet::RTE::Comms::EndPoint</scope><name>Write</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

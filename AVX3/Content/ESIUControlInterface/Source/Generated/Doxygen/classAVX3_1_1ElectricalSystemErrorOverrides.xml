@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1ElectricalSystemErrorOverrides" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::ElectricalSystemErrorOverrides</compoundname>
+    <includes refid="ElectricalSystemErrorOverrides_8h" local="no">ElectricalSystemErrorOverrides.h</includes>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1ElectricalSystemErrorOverrides_1ac54bfb26805db743b9ff08b5453ca5ee" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Collections_1_1EnumMap" kindref="compound">HamJet::RTE::Collections::EnumMap</ref>&lt; HamJet::Types::AVX3Types::ElectricalSystemErrorID, bool, HamJet::Types::AVX3Types::ElectricalSystemErrorID::Count &gt;</type>
+        <definition>HamJet::RTE::Collections::EnumMap&lt; HamJet::Types::AVX3Types::ElectricalSystemErrorID, bool, HamJet::Types::AVX3Types::ElectricalSystemErrorID::Count&gt; AVX3::ElectricalSystemErrorOverrides::_isMasked</definition>
+        <argsstring></argsstring>
+        <name>_isMasked</name>
+        <qualifiedname>AVX3::ElectricalSystemErrorOverrides::_isMasked</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemErrorOverrides.h" line="51" column="2" bodyfile="Source/ElectricalSystemErrorOverrides.h" bodystart="51" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemErrorOverrides_1a8c083f148c0bde75ee94ba850002a0fd" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::ElectricalSystemErrorOverrides::ErrorIsMasked</definition>
+        <argsstring>(HamJet::Types::AVX3Types::ElectricalSystemErrorID errorID)</argsstring>
+        <name>ErrorIsMasked</name>
+        <qualifiedname>AVX3::ElectricalSystemErrorOverrides::ErrorIsMasked</qualifiedname>
+        <param>
+          <type>HamJet::Types::AVX3Types::ElectricalSystemErrorID</type>
+          <declname>errorID</declname>
+        </param>
+        <briefdescription>
+<para>Check whether an <ref refid="structAVX3_1_1Error" kindref="compound">Error</ref> is masked. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>O(1) lookup, and always returns false when not Overridden. Therefore no need to check for IsOverridden first. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemErrorOverrides.h" line="24" column="21" bodyfile="Source/ElectricalSystemErrorOverrides.h" bodystart="24" bodyend="28"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemErrorOverrides_1a6a8675c4b7c50f5840efe496f6a8c11a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::ElectricalSystemErrorOverrides::HandleCommand</definition>
+        <argsstring>(const HamJet::Protocols::AVX3Protocol::ElectricalSystemErrorOverridesParameterPairs &amp;fields, HamJet::Protocols::NMEA2000Protocol::AcknowledgeGroupFunction &amp;ack)</argsstring>
+        <name>HandleCommand</name>
+        <qualifiedname>AVX3::ElectricalSystemErrorOverrides::HandleCommand</qualifiedname>
+        <param>
+          <type>const <ref refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1ElectricalSystemErrorOverridesParameterPairs" kindref="compound">HamJet::Protocols::AVX3Protocol::ElectricalSystemErrorOverridesParameterPairs</ref> &amp;</type>
+          <declname>fields</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::NMEA2000Protocol::AcknowledgeGroupFunction &amp;</type>
+          <declname>ack</declname>
+        </param>
+        <briefdescription>
+<para>When Overridden, we accept commands to mask/unmask specific Electrical System <ref refid="structAVX3_1_1Error" kindref="compound">Error</ref> IDs. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(ComplexCommand, HamJet::Protocols::AVX3Protocol::PGNumber::PGNElectricalSystemErrorOverrides)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemErrorOverrides.h" line="34" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemErrorOverrides_1a8452737aeb536f03ed1c78fd86445141" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::ElectricalSystemErrorOverrides::HandleOverrideCancelled</definition>
+        <argsstring>()</argsstring>
+        <name>HandleOverrideCancelled</name>
+        <qualifiedname>AVX3::ElectricalSystemErrorOverrides::HandleOverrideCancelled</qualifiedname>
+        <briefdescription>
+<para>These masks apply only while Override is active, and need to be re-applied when overridde starts again. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(OverrideCancelled, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemErrorOverrides.h" line="41" column="21" bodyfile="Source/ElectricalSystemErrorOverrides.h" bodystart="41" bodyend="44"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Source/ElectricalSystemErrorOverrides.h" line="17" column="5" bodyfile="Source/ElectricalSystemErrorOverrides.h" bodystart="18" bodyend="53"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1ElectricalSystemErrorOverrides_1ac54bfb26805db743b9ff08b5453ca5ee" prot="private" virt="non-virtual"><scope>AVX3::ElectricalSystemErrorOverrides</scope><name>_isMasked</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemErrorOverrides_1a8c083f148c0bde75ee94ba850002a0fd" prot="public" virt="non-virtual"><scope>AVX3::ElectricalSystemErrorOverrides</scope><name>ErrorIsMasked</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemErrorOverrides_1a6a8675c4b7c50f5840efe496f6a8c11a" prot="public" virt="non-virtual"><scope>AVX3::ElectricalSystemErrorOverrides</scope><name>HandleCommand</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemErrorOverrides_1a8452737aeb536f03ed1c78fd86445141" prot="public" virt="non-virtual"><scope>AVX3::ElectricalSystemErrorOverrides</scope><name>HandleOverrideCancelled</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

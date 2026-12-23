@@ -1,0 +1,314 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1PowerMonitor" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::PowerMonitor</compoundname>
+    <includes refid="PowerMonitor_8h" local="no">PowerMonitor.h</includes>
+    <innerclass refid="structAVX3_1_1PowerMonitor_1_1ADCResult" prot="public">AVX3::PowerMonitor::ADCResult</innerclass>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1PowerMonitor_1a90746b6e8ed113d2750395a54316a044" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::PowerMonitor::VoltageFaultHysteresis</definition>
+        <argsstring></argsstring>
+        <name>VoltageFaultHysteresis</name>
+        <qualifiedname>AVX3::PowerMonitor::VoltageFaultHysteresis</qualifiedname>
+        <initializer>= HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::Voltage&gt;( 0.1 )</initializer>
+        <briefdescription>
+<para>0.1 V hysteresis for ALL voltage faults </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PowerMonitor.h" line="74" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PowerMonitor.h" bodystart="74" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1PowerMonitor_1a4f475ebf6ddbab46f465726e6395db69" prot="public" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t AVX3::PowerMonitor::MaxPermittedReadErrors</definition>
+        <argsstring></argsstring>
+        <name>MaxPermittedReadErrors</name>
+        <qualifiedname>AVX3::PowerMonitor::MaxPermittedReadErrors</qualifiedname>
+        <initializer>= 1</initializer>
+        <briefdescription>
+<para>Maximum number of consecutive reads that can return <ref refid="structAVX3_1_1Error" kindref="compound">Error</ref> before a fault is raised. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This applies to ALL monitored power supplies, whether read by ADC or ISL, unless there is a good reason to allow more. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PowerMonitor.h" line="79" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PowerMonitor.h" bodystart="79" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1PowerMonitor_1abd85e893c0c5761e00042aefd101b981" prot="private" static="yes" mutable="no">
+        <type>HamJet::Drivers::HWMap::ADCChannel</type>
+        <definition>HamJet::Drivers::HWMap::ADCChannel AVX3::PowerMonitor::_vtsChannel</definition>
+        <argsstring></argsstring>
+        <name>_vtsChannel</name>
+        <qualifiedname>AVX3::PowerMonitor::_vtsChannel</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PowerMonitor.h" line="94" column="51" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PowerMonitor.h" bodystart="94" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1PowerMonitor_1a44bf78b9527e2ae2779c046aded6f10f" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceAVX3_1a8da8b7ab4a9e68fce85da0bb0b9ebb0d" kindref="member">TemperatureReading</ref></type>
+        <definition>TemperatureReading AVX3::PowerMonitor::_uPTemperature</definition>
+        <argsstring></argsstring>
+        <name>_uPTemperature</name>
+        <qualifiedname>AVX3::PowerMonitor::_uPTemperature</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PowerMonitor.h" line="95" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PowerMonitor.h" bodystart="95" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1PowerMonitor_1ab506b8993d61f5f04fab6a0d1dbdf987" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref></type>
+        <definition>HamJet::RTE::Diagnostics::LevelDiagnostic AVX3::PowerMonitor::_uPTemperatureDiagnostic</definition>
+        <argsstring></argsstring>
+        <name>_uPTemperatureDiagnostic</name>
+        <qualifiedname>AVX3::PowerMonitor::_uPTemperatureDiagnostic</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PowerMonitor.h" line="96" column="58" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PowerMonitor.h" bodystart="96" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classAVX3_1_1PowerMonitor_1ac679f42f9dc998e7412a196b2924ea04" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::PowerMonitor::Init</definition>
+        <argsstring>(HamJet::Drivers::HWMap::ADCChannel vtsChannel)</argsstring>
+        <name>Init</name>
+        <qualifiedname>AVX3::PowerMonitor::Init</qualifiedname>
+        <param>
+          <type>HamJet::Drivers::HWMap::ADCChannel</type>
+          <declname>vtsChannel</declname>
+        </param>
+        <briefdescription>
+<para>Initialise the Power Monitor with the ADC Channel for the internal microprocessor temperature (VTS). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Everything has one of these even if they don&apos;t have a special Power Monitor implementation. The exception is the <ref refid="classAVX3_1_1SDUDisplay" kindref="compound">SDUDisplay</ref>, but there&apos;s a ticket to address that. <ulink url="http://hamctl/trac/ticket/6528">http://hamctl/trac/ticket/6528</ulink> In the case this is uninitialised, it will not attempt to read and the Diagnostic will report NotFitted. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PowerMonitor.h" line="24" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1PowerMonitor_1a5a87c294c977316418d165c95dfe14b3" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::PowerMonitor::Tick</definition>
+        <argsstring>()</argsstring>
+        <name>Tick</name>
+        <qualifiedname>AVX3::PowerMonitor::Tick</qualifiedname>
+        <briefdescription>
+<para>Tick to update the internal microprocessor temperature diagnostic. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 1000)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PowerMonitor.h" line="30" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1PowerMonitor_1aa8dc103678fed0cf19b973398f3cccd2" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classHamJet_1_1RTE_1_1Diagnostics_1_1LevelDiagnostic" kindref="compound">HamJet::RTE::Diagnostics::LevelDiagnostic</ref> &amp;</type>
+        <definition>static HamJet::RTE::Diagnostics::LevelDiagnostic &amp; AVX3::PowerMonitor::MicroprocessorTemperatureDiagnostic</definition>
+        <argsstring>()</argsstring>
+        <name>MicroprocessorTemperatureDiagnostic</name>
+        <qualifiedname>AVX3::PowerMonitor::MicroprocessorTemperatureDiagnostic</qualifiedname>
+        <briefdescription>
+<para>Get the microprocessor temperature. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PowerMonitor.h" line="34" column="58" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PowerMonitor.h" bodystart="34" bodyend="34"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1PowerMonitor_1a9fef52089f439bf49ad0f42abc97b20e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::Voltage</type>
+        <definition>static HamJet::Types::HJTypes::Voltage AVX3::PowerMonitor::ReadVoltage</definition>
+        <argsstring>(HamJet::Drivers::HWMap::ADCChannel channel, HamJet::Types::HJTypes::ResistanceHigh high=HamJet::Types::HJTypes::ResistanceHigh::Minimum, HamJet::Types::HJTypes::ResistanceHigh low=HamJet::Types::HJTypes::ResistanceHigh::Maximum, HamJet::Types::HJTypes::ResistanceHigh inputImpedance=HamJet::Types::HJTypes::ResistanceHigh::NotFitted)</argsstring>
+        <name>ReadVoltage</name>
+        <qualifiedname>AVX3::PowerMonitor::ReadVoltage</qualifiedname>
+        <param>
+          <type>HamJet::Drivers::HWMap::ADCChannel</type>
+          <declname>channel</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::ResistanceHigh</type>
+          <declname>high</declname>
+          <defval>HamJet::Types::HJTypes::ResistanceHigh::Minimum</defval>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::ResistanceHigh</type>
+          <declname>low</declname>
+          <defval>HamJet::Types::HJTypes::ResistanceHigh::Maximum</defval>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::ResistanceHigh</type>
+          <declname>inputImpedance</declname>
+          <defval>HamJet::Types::HJTypes::ResistanceHigh::NotFitted</defval>
+        </param>
+        <briefdescription>
+<para>Read a voltage directly from an ADC, via a resistor divider (if fitted) and input impedance (if required). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If input impedance is specified it will be considered to be in parallel with the &quot;low&quot; resistor.</para>
+<para>Default is for &quot;No Resistor Divider&quot;. If &quot;Not Fitted&quot; is specified for <emphasis>EITHER</emphasis> high or low resistors the result will be &apos;Voltage::NotFitted&apos;. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PowerMonitor.h" line="43" column="48"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1PowerMonitor_1ac0b897a86b3036a6e37c616148d5e844" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::CurrentBipolar</type>
+        <definition>static HamJet::Types::HJTypes::CurrentBipolar AVX3::PowerMonitor::ReadCurrent</definition>
+        <argsstring>(HamJet::Drivers::HWMap::ADCChannel channel, HamJet::Types::HJTypes::ResistanceSuperLow shunt)</argsstring>
+        <name>ReadCurrent</name>
+        <qualifiedname>AVX3::PowerMonitor::ReadCurrent</qualifiedname>
+        <param>
+          <type>HamJet::Drivers::HWMap::ADCChannel</type>
+          <declname>channel</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::ResistanceSuperLow</type>
+          <declname>shunt</declname>
+        </param>
+        <briefdescription>
+<para>Read a voltage directly from an ADC and convert it into a current based upon a configured shunt resistor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PowerMonitor.h" line="50" column="55"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1PowerMonitor_1a358ec372278f2b20351a06738f1f268c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::Voltage</type>
+        <definition>static HamJet::Types::HJTypes::Voltage AVX3::PowerMonitor::CalculateVoltage</definition>
+        <argsstring>(HamJet::Types::HJTypes::VoltageBipolarLong reading, HamJet::Types::HJTypes::ResistanceHigh high, HamJet::Types::HJTypes::ResistanceHigh low, HamJet::Types::HJTypes::ResistanceHigh inputImpedance=HamJet::Types::HJTypes::ResistanceHigh::NotFitted)</argsstring>
+        <name>CalculateVoltage</name>
+        <qualifiedname>AVX3::PowerMonitor::CalculateVoltage</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::VoltageBipolarLong</type>
+          <declname>reading</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::ResistanceHigh</type>
+          <declname>high</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::ResistanceHigh</type>
+          <declname>low</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::ResistanceHigh</type>
+          <declname>inputImpedance</declname>
+          <defval>HamJet::Types::HJTypes::ResistanceHigh::NotFitted</defval>
+        </param>
+        <briefdescription>
+<para>Calculate the voltage for a given ADC reading, taking into account a voltage divider and optionally some input impedance. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If either of the resistor divider values are set to NotFitted, assume that this monitoring channel is NotFitted, and return NotFitted. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PowerMonitor.h" line="56" column="48"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1PowerMonitor_1ac6ca0a1108b6f5c58525516725555a1e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::Discrete</type>
+        <definition>static HamJet::Types::HJTypes::Discrete AVX3::PowerMonitor::VoltageOK</definition>
+        <argsstring>(HamJet::Types::HJTypes::Voltage voltage, HamJet::Types::HJTypes::Voltage voltageLowLimit, HamJet::Types::HJTypes::Voltage voltageHighLimit=HamJet::Types::HJTypes::Voltage::Maximum)</argsstring>
+        <name>VoltageOK</name>
+        <qualifiedname>AVX3::PowerMonitor::VoltageOK</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::Voltage</type>
+          <declname>voltage</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::Voltage</type>
+          <declname>voltageLowLimit</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::Voltage</type>
+          <declname>voltageHighLimit</declname>
+          <defval>HamJet::Types::HJTypes::Voltage::Maximum</defval>
+        </param>
+        <briefdescription>
+<para>Determine whether a voltage reading is OK, too low, or in error. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Discrete::On = OK Discrete::Off = Not OK Discrete::NotFitted = Unknown (e.g. we didn&apos;t have control of the Mux last time we polled) Discrete::Error = An error occurred while reading. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PowerMonitor.h" line="68" column="49"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classAVX3_1_1PowerMonitor_1aa8008603266ac3a92be0c476dfb05428" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::PowerMonitor::PowerMonitor</definition>
+        <argsstring>()=delete</argsstring>
+        <name>PowerMonitor</name>
+        <qualifiedname>AVX3::PowerMonitor::PowerMonitor</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PowerMonitor.h" line="91" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1PowerMonitor_1accb3ad172e0fb7cdaf3348ced30ad2db" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::PowerMonitor::~PowerMonitor</definition>
+        <argsstring>()=delete</argsstring>
+        <name>~PowerMonitor</name>
+        <qualifiedname>AVX3::PowerMonitor::~PowerMonitor</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PowerMonitor.h" line="92" column="9"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PowerMonitor.h" line="16" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PowerMonitor.h" bodystart="17" bodyend="98"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1PowerMonitor_1a44bf78b9527e2ae2779c046aded6f10f" prot="private" virt="non-virtual"><scope>AVX3::PowerMonitor</scope><name>_uPTemperature</name></member>
+      <member refid="classAVX3_1_1PowerMonitor_1ab506b8993d61f5f04fab6a0d1dbdf987" prot="private" virt="non-virtual"><scope>AVX3::PowerMonitor</scope><name>_uPTemperatureDiagnostic</name></member>
+      <member refid="classAVX3_1_1PowerMonitor_1abd85e893c0c5761e00042aefd101b981" prot="private" virt="non-virtual"><scope>AVX3::PowerMonitor</scope><name>_vtsChannel</name></member>
+      <member refid="classAVX3_1_1PowerMonitor_1a358ec372278f2b20351a06738f1f268c" prot="public" virt="non-virtual"><scope>AVX3::PowerMonitor</scope><name>CalculateVoltage</name></member>
+      <member refid="classAVX3_1_1PowerMonitor_1ac679f42f9dc998e7412a196b2924ea04" prot="public" virt="non-virtual"><scope>AVX3::PowerMonitor</scope><name>Init</name></member>
+      <member refid="classAVX3_1_1PowerMonitor_1a4f475ebf6ddbab46f465726e6395db69" prot="public" virt="non-virtual"><scope>AVX3::PowerMonitor</scope><name>MaxPermittedReadErrors</name></member>
+      <member refid="classAVX3_1_1PowerMonitor_1aa8dc103678fed0cf19b973398f3cccd2" prot="public" virt="non-virtual"><scope>AVX3::PowerMonitor</scope><name>MicroprocessorTemperatureDiagnostic</name></member>
+      <member refid="classAVX3_1_1PowerMonitor_1aa8008603266ac3a92be0c476dfb05428" prot="private" virt="non-virtual"><scope>AVX3::PowerMonitor</scope><name>PowerMonitor</name></member>
+      <member refid="classAVX3_1_1PowerMonitor_1ac0b897a86b3036a6e37c616148d5e844" prot="public" virt="non-virtual"><scope>AVX3::PowerMonitor</scope><name>ReadCurrent</name></member>
+      <member refid="classAVX3_1_1PowerMonitor_1a9fef52089f439bf49ad0f42abc97b20e" prot="public" virt="non-virtual"><scope>AVX3::PowerMonitor</scope><name>ReadVoltage</name></member>
+      <member refid="classAVX3_1_1PowerMonitor_1a5a87c294c977316418d165c95dfe14b3" prot="public" virt="non-virtual"><scope>AVX3::PowerMonitor</scope><name>Tick</name></member>
+      <member refid="classAVX3_1_1PowerMonitor_1a90746b6e8ed113d2750395a54316a044" prot="public" virt="non-virtual"><scope>AVX3::PowerMonitor</scope><name>VoltageFaultHysteresis</name></member>
+      <member refid="classAVX3_1_1PowerMonitor_1ac6ca0a1108b6f5c58525516725555a1e" prot="public" virt="non-virtual"><scope>AVX3::PowerMonitor</scope><name>VoltageOK</name></member>
+      <member refid="classAVX3_1_1PowerMonitor_1accb3ad172e0fb7cdaf3348ced30ad2db" prot="private" virt="non-virtual"><scope>AVX3::PowerMonitor</scope><name>~PowerMonitor</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

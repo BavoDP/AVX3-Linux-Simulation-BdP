@@ -1,0 +1,162 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1BackupGearboxLamp" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::BackupGearboxLamp</compoundname>
+    <basecompoundref refid="classAVX3_1_1GearboxLamp" prot="public" virt="non-virtual">AVX3::GearboxLamp</basecompoundref>
+    <includes refid="BackupGearboxLamp_8h" local="no">BackupGearboxLamp.h</includes>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1BackupGearboxLamp_1a852d529896a7293e6e0566d3508c3dd4" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::BackupGearboxLamp::_CoolDownPeriod</definition>
+        <argsstring></argsstring>
+        <name>_CoolDownPeriod</name>
+        <qualifiedname>AVX3::BackupGearboxLamp::_CoolDownPeriod</qualifiedname>
+        <initializer>= 20 * <ref refid="classAVX3_1_1GearboxLamp_1a39f32936f54bdd973a349b3211fd35af" kindref="member">_TickPeriod</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/BackupGearboxLamp.h" line="44" column="35" bodyfile="Source/BackupGearboxLamp.h" bodystart="44" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1BackupGearboxLamp_1abb6364a34968b8a7abb2b0b9ad891d1a" prot="private" static="yes" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t AVX3::BackupGearboxLamp::_coolDownTicks</definition>
+        <argsstring></argsstring>
+        <name>_coolDownTicks</name>
+        <qualifiedname>AVX3::BackupGearboxLamp::_coolDownTicks</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/BackupGearboxLamp.h" line="46" column="24" bodyfile="Source/BackupGearboxLamp.h" bodystart="46" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classAVX3_1_1BackupGearboxLamp_1aa0c01c2137e04931b59e687c9e16fc17" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::BackupGearboxLamp::Handle</definition>
+        <argsstring>(const HamJet::Protocols::AVX3Protocol::GearboxIndication &amp;message, HamJet::Protocols::ISO11783Protocol::Address sourceAddress)</argsstring>
+        <name>Handle</name>
+        <qualifiedname>AVX3::BackupGearboxLamp::Handle</qualifiedname>
+        <param>
+          <type>const <ref refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1GearboxIndication" kindref="compound">HamJet::Protocols::AVX3Protocol::GearboxIndication</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::ISO11783Protocol::Address</type>
+          <declname>sourceAddress</declname>
+        </param>
+        <briefdescription>
+<para>Use the base <ref refid="classAVX3_1_1GearboxLamp_1aebf7f520c88db466a59a682e8c819998" kindref="member">GearboxLamp::Init()</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>There is nothing special required for the <ref refid="classAVX3_1_1BackupGearboxLamp" kindref="compound">BackupGearboxLamp</ref>. Update the current Indication values</para>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandPG, HamJet::Protocols::AVX3Protocol::PGNumber::PGNGearboxIndication)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/BackupGearboxLamp.h" line="29" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1BackupGearboxLamp_1a82826ef4cb0b0601eee387046f1dd2fb" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::BackupGearboxLamp::Tick</definition>
+        <argsstring>()</argsstring>
+        <name>Tick</name>
+        <qualifiedname>AVX3::BackupGearboxLamp::Tick</qualifiedname>
+        <briefdescription>
+<para>Tick at the <computeroutput><ref refid="classAVX3_1_1GearboxLamp_1a39f32936f54bdd973a349b3211fd35af" kindref="member">GearboxLamp::_TickPeriod</ref></computeroutput> </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 100)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/BackupGearboxLamp.h" line="36" column="21"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classAVX3_1_1BackupGearboxLamp_1a9ad1cd8d2d085b9c8dad2dbf8fa6f095" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::BackupGearboxLamp::BackupGearboxLamp</definition>
+        <argsstring>()=delete</argsstring>
+        <name>BackupGearboxLamp</name>
+        <qualifiedname>AVX3::BackupGearboxLamp::BackupGearboxLamp</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/BackupGearboxLamp.h" line="40" column="9"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>AVX3::BackupGearboxLamp</label>
+        <link refid="classAVX3_1_1BackupGearboxLamp"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AVX3::GearboxLamp</label>
+        <link refid="classAVX3_1_1GearboxLamp"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>AVX3::BackupGearboxLamp</label>
+        <link refid="classAVX3_1_1BackupGearboxLamp"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AVX3::GearboxLamp</label>
+        <link refid="classAVX3_1_1GearboxLamp"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>_pbackflush</edgelabel>
+          <edgelabel>_pbutton</edgelabel>
+          <edgelabel>_pdrive</edgelabel>
+          <edgelabel>_pneutral</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>AVX3::Indicator</label>
+        <link refid="classAVX3_1_1Indicator"/>
+      </node>
+    </collaborationgraph>
+    <location file="Source/BackupGearboxLamp.h" line="19" column="5" bodyfile="Source/BackupGearboxLamp.h" bodystart="20" bodyend="48"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1GearboxLamp_1a74b90bcce5b1c9472a9b40871a3b0b4c" prot="protected" virt="non-virtual"><scope>AVX3::BackupGearboxLamp</scope><name>_backflushState</name></member>
+      <member refid="classAVX3_1_1GearboxLamp_1a836af74b97aa4ca7b9902492d0c9b9d2" prot="protected" virt="non-virtual"><scope>AVX3::BackupGearboxLamp</scope><name>_buttonState</name></member>
+      <member refid="classAVX3_1_1BackupGearboxLamp_1a852d529896a7293e6e0566d3508c3dd4" prot="private" virt="non-virtual"><scope>AVX3::BackupGearboxLamp</scope><name>_CoolDownPeriod</name></member>
+      <member refid="classAVX3_1_1BackupGearboxLamp_1abb6364a34968b8a7abb2b0b9ad891d1a" prot="private" virt="non-virtual"><scope>AVX3::BackupGearboxLamp</scope><name>_coolDownTicks</name></member>
+      <member refid="classAVX3_1_1GearboxLamp_1a4d90d2f67b01b785b166c91120fa1957" prot="protected" virt="non-virtual"><scope>AVX3::BackupGearboxLamp</scope><name>_driveState</name></member>
+      <member refid="classAVX3_1_1GearboxLamp_1a0cde40dcebfb348aeb8e8043d125f883" prot="protected" virt="non-virtual"><scope>AVX3::BackupGearboxLamp</scope><name>_FlashPeriod</name></member>
+      <member refid="classAVX3_1_1GearboxLamp_1a50a5d4116166327cbccb694998f53e88" prot="protected" virt="non-virtual"><scope>AVX3::BackupGearboxLamp</scope><name>_flashTicks</name></member>
+      <member refid="classAVX3_1_1GearboxLamp_1ae999197ae5688ab5600595dc8b014b89" prot="protected" virt="non-virtual"><scope>AVX3::BackupGearboxLamp</scope><name>_neutralState</name></member>
+      <member refid="classAVX3_1_1GearboxLamp_1ae945cea0774cd3189cbc1754d68fa963" prot="protected" virt="non-virtual"><scope>AVX3::BackupGearboxLamp</scope><name>_pbackflush</name></member>
+      <member refid="classAVX3_1_1GearboxLamp_1a1456b9352453fff6897e9391733341d5" prot="protected" virt="non-virtual"><scope>AVX3::BackupGearboxLamp</scope><name>_pbutton</name></member>
+      <member refid="classAVX3_1_1GearboxLamp_1a5c3a5ac93543f79b6a1ee67273ef518c" prot="protected" virt="non-virtual"><scope>AVX3::BackupGearboxLamp</scope><name>_pdrive</name></member>
+      <member refid="classAVX3_1_1GearboxLamp_1a257d5a4f49a273e0f0637d1c97df528b" prot="protected" virt="non-virtual"><scope>AVX3::BackupGearboxLamp</scope><name>_pneutral</name></member>
+      <member refid="classAVX3_1_1GearboxLamp_1a39f32936f54bdd973a349b3211fd35af" prot="protected" virt="non-virtual"><scope>AVX3::BackupGearboxLamp</scope><name>_TickPeriod</name></member>
+      <member refid="classAVX3_1_1BackupGearboxLamp_1a9ad1cd8d2d085b9c8dad2dbf8fa6f095" prot="private" virt="non-virtual"><scope>AVX3::BackupGearboxLamp</scope><name>BackupGearboxLamp</name></member>
+      <member refid="classAVX3_1_1BackupGearboxLamp_1aa0c01c2137e04931b59e687c9e16fc17" prot="public" virt="non-virtual"><scope>AVX3::BackupGearboxLamp</scope><name>Handle</name></member>
+      <member refid="classAVX3_1_1GearboxLamp_1aebf7f520c88db466a59a682e8c819998" prot="public" virt="non-virtual"><scope>AVX3::BackupGearboxLamp</scope><name>Init</name></member>
+      <member refid="classAVX3_1_1GearboxLamp_1a30db6c2581593eb730fac8cb11e441ee" prot="protected" virt="non-virtual"><scope>AVX3::BackupGearboxLamp</scope><name>LampState</name></member>
+      <member refid="classAVX3_1_1BackupGearboxLamp_1a82826ef4cb0b0601eee387046f1dd2fb" prot="public" virt="non-virtual"><scope>AVX3::BackupGearboxLamp</scope><name>Tick</name></member>
+      <member refid="classAVX3_1_1GearboxLamp_1a1e1e0397158ddf1c0fb7791f4917b587" prot="public" virt="non-virtual"><scope>AVX3::BackupGearboxLamp</scope><name>UpdateIndication</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

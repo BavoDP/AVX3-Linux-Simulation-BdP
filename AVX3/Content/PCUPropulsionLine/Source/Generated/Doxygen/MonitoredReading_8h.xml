@@ -1,0 +1,123 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="MonitoredReading_8h" kind="file" language="C++">
+    <compoundname>MonitoredReading.h</compoundname>
+    <includes local="yes">HJTypes/Types.h</includes>
+    <includedby refid="PowerMonitor_8h" local="yes">C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PowerMonitor.h</includedby>
+    <includedby refid="PCUmainPowerMonitor_8h" local="yes">Source/PCUmainPowerMonitor.h</includedby>
+    <incdepgraph>
+      <node id="1">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/MonitoredReading.h</label>
+        <link refid="MonitoredReading_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>HJTypes/Types.h</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="1">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/MonitoredReading.h</label>
+        <link refid="MonitoredReading_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>C:/Development/AVX3Linux/AVX3/Content/Common/Interface/PowerMonitor.h</label>
+        <link refid="PowerMonitor_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="14">
+        <label>Source/PCUmainPowerMonitor.h</label>
+        <link refid="PCUmainPowerMonitor_8h"/>
+      </node>
+      <node id="6">
+        <label>C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/DieselOnlyOutputController.h</label>
+        <link refid="DieselOnlyOutputController_8h"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h</label>
+        <link refid="GearboxManager_8h"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/HybridModeTransitions.h</label>
+        <link refid="HybridModeTransitions_8h"/>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputMonitor.h</label>
+        <link refid="OutputMonitor_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/OutputMonitorManager.h</label>
+        <link refid="OutputMonitorManager_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/ParallelHybridOutputController.h</label>
+        <link refid="ParallelHybridOutputController_8h"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/ParallelHybridPowertrain.h</label>
+        <link refid="ParallelHybridPowertrain_8h"/>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/PowertrainOutput.h</label>
+        <link refid="PowertrainOutput_8h"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/PropulsionOutputController.h</label>
+        <link refid="Content_2PropulsionControlCommon_2Interface_2PropulsionOutputController_8h"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/ShaftBrakeManager.h</label>
+        <link refid="ShaftBrakeManager_8h"/>
+      </node>
+      <node id="9">
+        <label>C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/ShaftBrakeSTM.h</label>
+        <link refid="ShaftBrakeSTM_8h"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="classAVX3_1_1MonitoredReading" prot="public">AVX3::MonitoredReading</innerclass>
+    <innernamespace refid="namespaceAVX3">AVX3</innernamespace>
+    <briefdescription>
+<para>Class representing a reading that will mask transient Error values, with a method to check whether the reading is within certain limits, optionally applying hysteresis. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>If Update is called with T::Error, then the value of the reading will not be updated as long as there have been less than a given number of Error readings in a row. The reading is set to T::NotFitted by default, and the first valid reading must be within the tighter &quot;heal&quot; thresholds in order for the reading to be considered &quot;OK&quot; (this is to prevent flip-flopping when units reset and &quot;forget&quot; the state they were in before).</para>
+<para>PENDING - This class could be made more general by using a caller-defined function to decide what values are Error values rather than just assuming T::Error.</para>
+<para><simplesect kind="date"><para>09/02/2016 </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/MonitoredReading.h"/>
+  </compounddef>
+</doxygen>

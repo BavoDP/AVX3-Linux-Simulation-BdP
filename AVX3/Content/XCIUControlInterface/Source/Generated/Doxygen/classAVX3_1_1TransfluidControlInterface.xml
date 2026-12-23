@@ -1,0 +1,444 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1TransfluidControlInterface" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::TransfluidControlInterface</compoundname>
+    <includes refid="TransfluidControlInterface_8h" local="no">TransfluidControlInterface.h</includes>
+    <innerclass refid="structAVX3_1_1TransfluidControlInterface_1_1AVXExternalHybridFeedbackSender" prot="private">AVX3::TransfluidControlInterface::AVXExternalHybridFeedbackSender</innerclass>
+    <innerclass refid="structAVX3_1_1TransfluidControlInterface_1_1DrivetrainDemandSet" prot="private">AVX3::TransfluidControlInterface::DrivetrainDemandSet</innerclass>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1TransfluidControlInterface_1a3e9c4e36ddbe27bf9ce5fa154d7d6020" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::TransfluidControlInterface::ForwardGearThrottleThreshold</definition>
+        <argsstring></argsstring>
+        <name>ForwardGearThrottleThreshold</name>
+        <qualifiedname>AVX3::TransfluidControlInterface::ForwardGearThrottleThreshold</qualifiedname>
+        <initializer>= HamJet::Types::TransfluidTypes::Percent::FromConstant( 1 )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidControlInterface.h" line="31" column="27" bodyfile="Source/TransfluidControlInterface.h" bodystart="31" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1TransfluidControlInterface_1ae12f7086db6b98746efa0e307b995419" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::TransfluidControlInterface::_Trace</definition>
+        <argsstring></argsstring>
+        <name>_Trace</name>
+        <qualifiedname>AVX3::TransfluidControlInterface::_Trace</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+<para>True to enable extended Debug/Trace message output. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidControlInterface.h" line="96" column="27" bodyfile="Source/TransfluidControlInterface.h" bodystart="96" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1TransfluidControlInterface_1a482f1d83e7dc3a734a2da8004a12d8c7" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+        <definition>HamJet::Comms::Network::NetworkPortReference AVX3::TransfluidControlInterface::_transfluidNetworkID</definition>
+        <argsstring></argsstring>
+        <name>_transfluidNetworkID</name>
+        <qualifiedname>AVX3::TransfluidControlInterface::_transfluidNetworkID</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidControlInterface.h" line="102" column="57" bodyfile="Source/TransfluidControlInterface.h" bodystart="102" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1TransfluidControlInterface_1a5609eb1c2fea42dbf123da3bf4c7d0ff" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::TransfluidControlInterface::_transfluidControlSetInControl</definition>
+        <argsstring></argsstring>
+        <name>_transfluidControlSetInControl</name>
+        <qualifiedname>AVX3::TransfluidControlInterface::_transfluidControlSetInControl</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidControlInterface.h" line="106" column="17" bodyfile="Source/TransfluidControlInterface.h" bodystart="106" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1TransfluidControlInterface_1a4c29bf477aa21dca002d8d0834b0e72e" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::TransfluidControlInterface::_hjInControl</definition>
+        <argsstring></argsstring>
+        <name>_hjInControl</name>
+        <qualifiedname>AVX3::TransfluidControlInterface::_hjInControl</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidControlInterface.h" line="113" column="17" bodyfile="Source/TransfluidControlInterface.h" bodystart="113" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1TransfluidControlInterface_1adcb5b30587beaad1b1437d534e52f892" prot="private" static="yes" mutable="no">
+        <type><ref refid="classAVX3_1_1TransfluidSystemModelManager" kindref="compound">TransfluidSystemModelManager</ref></type>
+        <definition>TransfluidSystemModelManager AVX3::TransfluidControlInterface::_transfluidModelManager</definition>
+        <argsstring></argsstring>
+        <name>_transfluidModelManager</name>
+        <qualifiedname>AVX3::TransfluidControlInterface::_transfluidModelManager</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidControlInterface.h" line="115" column="41" bodyfile="Source/TransfluidControlInterface.h" bodystart="115" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1TransfluidControlInterface_1a57a325133bd0b63a84108858029be7e9" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint_fast8_t</type>
+        <definition>uint_fast8_t AVX3::TransfluidControlInterface::MaximumTransfluidPropulsionLines</definition>
+        <argsstring></argsstring>
+        <name>MaximumTransfluidPropulsionLines</name>
+        <qualifiedname>AVX3::TransfluidControlInterface::MaximumTransfluidPropulsionLines</qualifiedname>
+        <initializer>= <ref refid="classHamJet_1_1Models_1_1System_1_1Transfluid_1_1SystemConstraints_1a6901a85c83647433b8f0ee9681f5b203" kindref="member">HamJet::Models::System::Transfluid::SystemConstraints::MaximumHybridPropulsionLines</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidControlInterface.h" line="118" column="35" bodyfile="Source/TransfluidControlInterface.h" bodystart="118" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1TransfluidControlInterface_1a40d74eb1022689a72b1371717aa3fcbf" prot="private" static="yes" mutable="no">
+        <type>DrivetrainDemandSet</type>
+        <definition>DrivetrainDemandSet AVX3::TransfluidControlInterface::_drivetrainDemands[MaximumTransfluidPropulsionLines]</definition>
+        <argsstring>[MaximumTransfluidPropulsionLines]</argsstring>
+        <name>_drivetrainDemands</name>
+        <qualifiedname>AVX3::TransfluidControlInterface::_drivetrainDemands</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidControlInterface.h" line="193" column="32" bodyfile="Source/TransfluidControlInterface.h" bodystart="193" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1TransfluidControlInterface_1a0bd079717125849cf37651b49f813229" prot="private" static="yes" mutable="no">
+        <type>AVXExternalHybridFeedbackSender</type>
+        <definition>AVXExternalHybridFeedbackSender AVX3::TransfluidControlInterface::_avxExternalHybridFeedbackSenders[MaximumTransfluidPropulsionLines]</definition>
+        <argsstring>[MaximumTransfluidPropulsionLines]</argsstring>
+        <name>_avxExternalHybridFeedbackSenders</name>
+        <qualifiedname>AVX3::TransfluidControlInterface::_avxExternalHybridFeedbackSenders</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidControlInterface.h" line="216" column="44" bodyfile="Source/TransfluidControlInterface.h" bodystart="216" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classAVX3_1_1TransfluidControlInterface_1af7d90da751026963ccd8f098feee7058" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::TransfluidControlInterface::HandleTransfluidSystemModelUpdated</definition>
+        <argsstring>()</argsstring>
+        <name>HandleTransfluidSystemModelUpdated</name>
+        <qualifiedname>AVX3::TransfluidControlInterface::HandleTransfluidSystemModelUpdated</qualifiedname>
+        <briefdescription>
+<para>Handle the Transfluid System Model being updated by an attempt to load a <ref refid="classAVX3_1_1Node" kindref="compound">Node</ref> Record. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(TransfluidSystemModelUpdated, Function) </title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidControlInterface.h" line="35" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1TransfluidControlInterface_1a485275c71d6a9f6da327b741022c670c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::TransfluidControlInterface::HandleAVX3SystemModelUpdated</definition>
+        <argsstring>()</argsstring>
+        <name>HandleAVX3SystemModelUpdated</name>
+        <qualifiedname>AVX3::TransfluidControlInterface::HandleAVX3SystemModelUpdated</qualifiedname>
+        <briefdescription>
+<para>Handle the <ref refid="namespaceAVX3" kindref="compound">AVX3</ref> System Model being updated by an attempt to load a <ref refid="classAVX3_1_1Node" kindref="compound">Node</ref> Record. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(SystemModelUpdated, Function) </title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidControlInterface.h" line="39" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1TransfluidControlInterface_1ac70019a5d2cf2a87b7ef39dc2c88b26b" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::TransfluidControlInterface::HandleExternalNetwork1Established</definition>
+        <argsstring>(HamJet::Comms::Network::NetworkPortReference networkReference)</argsstring>
+        <name>HandleExternalNetwork1Established</name>
+        <qualifiedname>AVX3::TransfluidControlInterface::HandleExternalNetwork1Established</qualifiedname>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+          <declname>networkReference</declname>
+        </param>
+        <briefdescription>
+<para>Get notified when the External Network has been set-up by the Network Stack. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Called AFTER the initial load of the <ref refid="classAVX3_1_1Node" kindref="compound">Node</ref> Record. The Transfluid protocol is currently hard-coded to be on ExternalNetwork1 in XCIUControlInterfaceNetworkStack.xml <simplesect kind="par"><title>Attribute: Handler(ExternalNetwork1Established, Function) </title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidControlInterface.h" line="44" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1TransfluidControlInterface_1ae7ff5d4295277b505423d58d4684da9b" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::TransfluidControlInterface::OKToSend</definition>
+        <argsstring>()</argsstring>
+        <name>OKToSend</name>
+        <qualifiedname>AVX3::TransfluidControlInterface::OKToSend</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidControlInterface.h" line="46" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1TransfluidControlInterface_1aae422431a7beba781e91b9d8714f490f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::TransfluidControlInterface::HandleInControlSetUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::RemoteController &amp;remoteController)</argsstring>
+        <name>HandleInControlSetUpdated</name>
+        <qualifiedname>AVX3::TransfluidControlInterface::HandleInControlSetUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteController" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteController</ref> &amp;</type>
+          <declname>remoteController</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(InControlSetUpdated, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidControlInterface.h" line="53" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1TransfluidControlInterface_1a9ccdef30a9248abca4cae48e3816872a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::TransfluidControlInterface::HandlePropulsionLineModeUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::PropulsionLine &amp;propulsionLine)</argsstring>
+        <name>HandlePropulsionLineModeUpdated</name>
+        <qualifiedname>AVX3::TransfluidControlInterface::HandlePropulsionLineModeUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1PropulsionLine" kindref="compound">HamJet::Models::SystemModels::AVX3::PropulsionLine</ref> &amp;</type>
+          <declname>propulsionLine</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(PropulsionLineModeUpdated, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidControlInterface.h" line="56" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1TransfluidControlInterface_1afe63d70e94106da63c16215dfbbc3e60" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::TransfluidControlInterface::HandleCommandStationUpdated</definition>
+        <argsstring>(HamJet::Models::System::Transfluid::CommandStation &amp;updatee, const HamJet::Models::System::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleCommandStationUpdated</name>
+        <qualifiedname>AVX3::TransfluidControlInterface::HandleCommandStationUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1System_1_1Transfluid_1_1CommandStation" kindref="compound">HamJet::Models::System::Transfluid::CommandStation</ref> &amp;</type>
+          <declname>updatee</declname>
+        </param>
+        <param>
+          <type>const HamJet::Models::System::SourceEvents &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandStationUpdated, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidControlInterface.h" line="62" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1TransfluidControlInterface_1add8f7d6fd828b9de26616a922e68de10" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::TransfluidControlInterface::SendDrivetrainControlRequest</definition>
+        <argsstring>()</argsstring>
+        <name>SendDrivetrainControlRequest</name>
+        <qualifiedname>AVX3::TransfluidControlInterface::SendDrivetrainControlRequest</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 150)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidControlInterface.h" line="72" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1TransfluidControlInterface_1ab75507d3076d0573642a8fc38f0985d3" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::TransfluidControlInterface::SendDrivetrainControl</definition>
+        <argsstring>()</argsstring>
+        <name>SendDrivetrainControl</name>
+        <qualifiedname>AVX3::TransfluidControlInterface::SendDrivetrainControl</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 150)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidControlInterface.h" line="75" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1TransfluidControlInterface_1ab85d3dff310a53bd25877b48eea0d36b" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::TransfluidControlInterface::SendHeartbeat</definition>
+        <argsstring>()</argsstring>
+        <name>SendHeartbeat</name>
+        <qualifiedname>AVX3::TransfluidControlInterface::SendHeartbeat</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 500)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidControlInterface.h" line="78" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1TransfluidControlInterface_1a6ab9e2d5b30d65b8ee85aa22454e86e7" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::TransfluidControlInterface::SendExternalHybridFeedback</definition>
+        <argsstring>()</argsstring>
+        <name>SendExternalHybridFeedback</name>
+        <qualifiedname>AVX3::TransfluidControlInterface::SendExternalHybridFeedback</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 100)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidControlInterface.h" line="84" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classAVX3_1_1TransfluidControlInterface_1a5c84e209ea6277dce70ee828a1d7c308" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::TransfluidControlInterface::TransfluidControlInterface</definition>
+        <argsstring>()=delete</argsstring>
+        <name>TransfluidControlInterface</name>
+        <qualifiedname>AVX3::TransfluidControlInterface::TransfluidControlInterface</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidControlInterface.h" line="92" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1TransfluidControlInterface_1af6d9ca7af367184803cda0d92d3d3c57" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::TransfluidControlInterface::~TransfluidControlInterface</definition>
+        <argsstring>()=default</argsstring>
+        <name>~TransfluidControlInterface</name>
+        <qualifiedname>AVX3::TransfluidControlInterface::~TransfluidControlInterface</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidControlInterface.h" line="93" column="5"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classAVX3_1_1TransfluidControlInterface_1ad3ee587f4c77fe32e90312596bd282ae" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::TransfluidControlInterface::AllPropulsionLinesDisabled</definition>
+        <argsstring>()</argsstring>
+        <name>AllPropulsionLinesDisabled</name>
+        <qualifiedname>AVX3::TransfluidControlInterface::AllPropulsionLinesDisabled</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidControlInterface.h" line="98" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1TransfluidControlInterface_1ae639b5d0b0c5e239fe548bdb5c11ad7c" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+        <definition>static HamJet::Comms::Network::NetworkPortReference AVX3::TransfluidControlInterface::AVXNetworkID</definition>
+        <argsstring>()</argsstring>
+        <name>AVXNetworkID</name>
+        <qualifiedname>AVX3::TransfluidControlInterface::AVXNetworkID</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/TransfluidControlInterface.h" line="100" column="57"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Manages the Transfluid and <ref refid="namespaceAVX3" kindref="compound">AVX3</ref> message interface between the local <ref refid="namespaceAVX3" kindref="compound">AVX3</ref> System and the Transfluid Lever-controlled Hybrid System on an 11-bit CANopen External Network. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Source/TransfluidControlInterface.h" line="26" column="1" bodyfile="Source/TransfluidControlInterface.h" bodystart="27" bodyend="218"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1TransfluidControlInterface_1a0bd079717125849cf37651b49f813229" prot="private" virt="non-virtual"><scope>AVX3::TransfluidControlInterface</scope><name>_avxExternalHybridFeedbackSenders</name></member>
+      <member refid="classAVX3_1_1TransfluidControlInterface_1a40d74eb1022689a72b1371717aa3fcbf" prot="private" virt="non-virtual"><scope>AVX3::TransfluidControlInterface</scope><name>_drivetrainDemands</name></member>
+      <member refid="classAVX3_1_1TransfluidControlInterface_1a4c29bf477aa21dca002d8d0834b0e72e" prot="private" virt="non-virtual"><scope>AVX3::TransfluidControlInterface</scope><name>_hjInControl</name></member>
+      <member refid="classAVX3_1_1TransfluidControlInterface_1ae12f7086db6b98746efa0e307b995419" prot="private" virt="non-virtual"><scope>AVX3::TransfluidControlInterface</scope><name>_Trace</name></member>
+      <member refid="classAVX3_1_1TransfluidControlInterface_1a5609eb1c2fea42dbf123da3bf4c7d0ff" prot="private" virt="non-virtual"><scope>AVX3::TransfluidControlInterface</scope><name>_transfluidControlSetInControl</name></member>
+      <member refid="classAVX3_1_1TransfluidControlInterface_1adcb5b30587beaad1b1437d534e52f892" prot="private" virt="non-virtual"><scope>AVX3::TransfluidControlInterface</scope><name>_transfluidModelManager</name></member>
+      <member refid="classAVX3_1_1TransfluidControlInterface_1a482f1d83e7dc3a734a2da8004a12d8c7" prot="private" virt="non-virtual"><scope>AVX3::TransfluidControlInterface</scope><name>_transfluidNetworkID</name></member>
+      <member refid="classAVX3_1_1TransfluidControlInterface_1ad3ee587f4c77fe32e90312596bd282ae" prot="private" virt="non-virtual"><scope>AVX3::TransfluidControlInterface</scope><name>AllPropulsionLinesDisabled</name></member>
+      <member refid="classAVX3_1_1TransfluidControlInterface_1ae639b5d0b0c5e239fe548bdb5c11ad7c" prot="private" virt="non-virtual"><scope>AVX3::TransfluidControlInterface</scope><name>AVXNetworkID</name></member>
+      <member refid="classAVX3_1_1TransfluidControlInterface_1a3e9c4e36ddbe27bf9ce5fa154d7d6020" prot="public" virt="non-virtual"><scope>AVX3::TransfluidControlInterface</scope><name>ForwardGearThrottleThreshold</name></member>
+      <member refid="classAVX3_1_1TransfluidControlInterface_1a485275c71d6a9f6da327b741022c670c" prot="public" virt="non-virtual"><scope>AVX3::TransfluidControlInterface</scope><name>HandleAVX3SystemModelUpdated</name></member>
+      <member refid="classAVX3_1_1TransfluidControlInterface_1afe63d70e94106da63c16215dfbbc3e60" prot="public" virt="non-virtual"><scope>AVX3::TransfluidControlInterface</scope><name>HandleCommandStationUpdated</name></member>
+      <member refid="classAVX3_1_1TransfluidControlInterface_1ac70019a5d2cf2a87b7ef39dc2c88b26b" prot="public" virt="non-virtual"><scope>AVX3::TransfluidControlInterface</scope><name>HandleExternalNetwork1Established</name></member>
+      <member refid="classAVX3_1_1TransfluidControlInterface_1aae422431a7beba781e91b9d8714f490f" prot="public" virt="non-virtual"><scope>AVX3::TransfluidControlInterface</scope><name>HandleInControlSetUpdated</name></member>
+      <member refid="classAVX3_1_1TransfluidControlInterface_1a9ccdef30a9248abca4cae48e3816872a" prot="public" virt="non-virtual"><scope>AVX3::TransfluidControlInterface</scope><name>HandlePropulsionLineModeUpdated</name></member>
+      <member refid="classAVX3_1_1TransfluidControlInterface_1af7d90da751026963ccd8f098feee7058" prot="public" virt="non-virtual"><scope>AVX3::TransfluidControlInterface</scope><name>HandleTransfluidSystemModelUpdated</name></member>
+      <member refid="classAVX3_1_1TransfluidControlInterface_1a57a325133bd0b63a84108858029be7e9" prot="private" virt="non-virtual"><scope>AVX3::TransfluidControlInterface</scope><name>MaximumTransfluidPropulsionLines</name></member>
+      <member refid="classAVX3_1_1TransfluidControlInterface_1ae7ff5d4295277b505423d58d4684da9b" prot="public" virt="non-virtual"><scope>AVX3::TransfluidControlInterface</scope><name>OKToSend</name></member>
+      <member refid="classAVX3_1_1TransfluidControlInterface_1ab75507d3076d0573642a8fc38f0985d3" prot="public" virt="non-virtual"><scope>AVX3::TransfluidControlInterface</scope><name>SendDrivetrainControl</name></member>
+      <member refid="classAVX3_1_1TransfluidControlInterface_1add8f7d6fd828b9de26616a922e68de10" prot="public" virt="non-virtual"><scope>AVX3::TransfluidControlInterface</scope><name>SendDrivetrainControlRequest</name></member>
+      <member refid="classAVX3_1_1TransfluidControlInterface_1a6ab9e2d5b30d65b8ee85aa22454e86e7" prot="public" virt="non-virtual"><scope>AVX3::TransfluidControlInterface</scope><name>SendExternalHybridFeedback</name></member>
+      <member refid="classAVX3_1_1TransfluidControlInterface_1ab85d3dff310a53bd25877b48eea0d36b" prot="public" virt="non-virtual"><scope>AVX3::TransfluidControlInterface</scope><name>SendHeartbeat</name></member>
+      <member refid="classAVX3_1_1TransfluidControlInterface_1a5c84e209ea6277dce70ee828a1d7c308" prot="private" virt="non-virtual"><scope>AVX3::TransfluidControlInterface</scope><name>TransfluidControlInterface</name></member>
+      <member refid="classAVX3_1_1TransfluidControlInterface_1af6d9ca7af367184803cda0d92d3d3c57" prot="private" virt="non-virtual"><scope>AVX3::TransfluidControlInterface</scope><name>~TransfluidControlInterface</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

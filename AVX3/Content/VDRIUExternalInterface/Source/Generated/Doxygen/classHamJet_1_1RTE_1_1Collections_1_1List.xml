@@ -1,0 +1,489 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1RTE_1_1Collections_1_1List" kind="class" language="C++" prot="public">
+    <compoundname>HamJet::RTE::Collections::List</compoundname>
+    <basecompoundref refid="classHamJet_1_1RTE_1_1Collections_1_1BaseList" prot="public" virt="non-virtual">HamJet::RTE::Collections::BaseList</basecompoundref>
+    <derivedcompoundref refid="classHamJet_1_1RTE_1_1Collections_1_1FixedSizeList" prot="public" virt="non-virtual">HamJet::RTE::Collections::FixedSizeList&lt; TimeTrackedNotification, HamJet::Models::SystemModels::AVX3::RemoteNotificationController::NotificationListCapacity &gt;</derivedcompoundref>
+    <derivedcompoundref refid="classHamJet_1_1RTE_1_1Collections_1_1FixedSizeList" prot="public" virt="non-virtual">HamJet::RTE::Collections::FixedSizeList&lt; HamJet::Types::HJTypes::GUID32, MaxNonLeaderCount &gt;</derivedcompoundref>
+    <derivedcompoundref refid="classHamJet_1_1RTE_1_1Collections_1_1FixedSizeList" prot="public" virt="non-virtual">HamJet::RTE::Collections::FixedSizeList&lt; T, _Capacity &gt;</derivedcompoundref>
+    <includes refid="List_8h" local="no">List.h</includes>
+    <templateparamlist>
+      <param>
+        <type>class T</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1List_1ac4b97e503393475d151bdb697c9b8be5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::RTE::Collections::List&lt; T &gt;::List</definition>
+        <argsstring>(uint32_t capacity)</argsstring>
+        <name>List</name>
+        <qualifiedname>HamJet::RTE::Collections::List::List</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>capacity</declname>
+        </param>
+        <briefdescription>
+<para>Create a new list that can hold &apos;capacity&apos; items. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/List.h" line="87" column="9" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/List.h" bodystart="87" bodyend="90"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1List_1a87afa208ad3ba1ef3ecb3f6c8131435d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool HamJet::RTE::Collections::List&lt; T &gt;::Add</definition>
+        <argsstring>(const T &amp;item)</argsstring>
+        <name>Add</name>
+        <qualifiedname>HamJet::RTE::Collections::List::Add</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>item</declname>
+        </param>
+        <briefdescription>
+<para>Add a copy of the given item to the list. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>true if the item was added, false if the list is full </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/List.h" line="97" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/List.h" bodystart="97" bodyend="100"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1List_1a703ec1acf502b2e7428e8885e8342753" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool HamJet::RTE::Collections::List&lt; T &gt;::Remove</definition>
+        <argsstring>(const T &amp;item)</argsstring>
+        <name>Remove</name>
+        <qualifiedname>HamJet::RTE::Collections::List::Remove</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>item</declname>
+        </param>
+        <briefdescription>
+<para>Removes the LAST occurrence of the given item from the <ref refid="classHamJet_1_1RTE_1_1Collections_1_1List" kindref="compound">List</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Note that this is an array list, so removing is O(N). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/List.h" line="106" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/List.h" bodystart="106" bodyend="109"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1List_1a07a42d4fd8ae469c808d5974501dcffa" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>T *</type>
+        <definition>T * HamJet::RTE::Collections::List&lt; T &gt;::Item</definition>
+        <argsstring>(uint32_t index) const</argsstring>
+        <name>Item</name>
+        <qualifiedname>HamJet::RTE::Collections::List::Item</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+<para>Get a item from the list by index. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>the item, or &apos;nullptr&apos; if index was past the end of the list </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/List.h" line="116" column="11" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/List.h" bodystart="116" bodyend="119"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1List_1af2e794d462846792b5401b25b129abc3" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>T *</type>
+        <definition>T * HamJet::RTE::Collections::List&lt; T &gt;::Find</definition>
+        <argsstring>(bool(*predicate)(const T &amp;item)) const</argsstring>
+        <name>Find</name>
+        <qualifiedname>HamJet::RTE::Collections::List::Find</qualifiedname>
+        <param>
+          <type>bool(*)(const T &amp;item)</type>
+          <declname>predicate</declname>
+        </param>
+        <briefdescription>
+<para>Scan the list and find the item that matches the given predicate. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The predicate is called for each item in the list. The predicate should return true if the item matches, or false to keep searching.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>predicate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>a function to call on each item</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>the item matched by the predicate, or &apos;nullptr&apos; if the predicate returned false for all items </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/List.h" line="134" column="11" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/List.h" bodystart="250" bodyend="260"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1List_1a76d32a760a076a9f955ba1e78e4ebb22" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>X</declname>
+            <defname>X</defname>
+          </param>
+        </templateparamlist>
+        <type>T *</type>
+        <definition>T * HamJet::RTE::Collections::List&lt; T &gt;::Find</definition>
+        <argsstring>(bool(*predicate)(const T &amp;item, const X &amp;...args), const X &amp;...args) const</argsstring>
+        <name>Find</name>
+        <qualifiedname>HamJet::RTE::Collections::List::Find</qualifiedname>
+        <param>
+          <type>bool(*)(const T &amp;item, const X &amp;...args)</type>
+          <declname>predicate</declname>
+        </param>
+        <param>
+          <type>const X &amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>Scan the list and find the item that matches the given predicate. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The predicate is called for each item in the list. The predicate should return true if the item matches, or false to keep searching.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>predicate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>a function to call on each item </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the rest of the arguments to pass to the predicate</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>the item matched by the predicate, or &apos;nullptr&apos; if the predicate returned false for all items </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/List.h" line="151" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1List_1a2fe1ac75631834b40da0f9adb4ff0bad" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>X</declname>
+            <defname>X</defname>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T HamJet::RTE::Collections::List&lt; T &gt;::Find</definition>
+        <argsstring>(bool(*predicate)(T item, const X &amp;...args), T notFound, const X &amp;...args) const</argsstring>
+        <name>Find</name>
+        <qualifiedname>HamJet::RTE::Collections::List::Find</qualifiedname>
+        <param>
+          <type>bool(*)(T item, const X &amp;...args)</type>
+          <declname>predicate</declname>
+        </param>
+        <param>
+          <type>T</type>
+          <declname>notFound</declname>
+        </param>
+        <param>
+          <type>const X &amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>Scan the list and find the item that matches the given predicate. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>With this version of Find, the predicate takes the item parameter as a T directly, without a reference <ndash/> nicer for lists of pointers. It also returns a T directly, meaning you must supply a not-found value to Find (usually &apos;nullptr&apos; for lists of pointers).</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>predicate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>a function to call on each item </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the rest of the arguments to pass to the predicate </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>notFound</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>value returned if predicate false for all items</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>the item matched by the predicate, or notFound if the predicate returned false for all items </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/List.h" line="169" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1List_1a8c32449aad196877e6ab114720795128" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t HamJet::RTE::Collections::List&lt; T &gt;::IndexOf</definition>
+        <argsstring>(const T &amp;item)</argsstring>
+        <name>IndexOf</name>
+        <qualifiedname>HamJet::RTE::Collections::List::IndexOf</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>item</declname>
+        </param>
+        <briefdescription>
+<para>Finds the index of the given item in the list. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>the index, or NotFound if the item was not found </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/List.h" line="175" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/List.h" bodystart="175" bodyend="175"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1List_1a45a691aef2ba722f9ffc7091ee6d0a66" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool HamJet::RTE::Collections::List&lt; T &gt;::Insert</definition>
+        <argsstring>(uint32_t index, const T &amp;item)</argsstring>
+        <name>Insert</name>
+        <qualifiedname>HamJet::RTE::Collections::List::Insert</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>index</declname>
+        </param>
+        <param>
+          <type>const T &amp;</type>
+          <declname>item</declname>
+        </param>
+        <briefdescription>
+<para>Inserts the given item at the given index. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If the index is past the end of the list, then add to the end.</para>
+<para><simplesect kind="return"><para>true if the item was added, false if list was already full. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/List.h" line="182" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/List.h" bodystart="182" bodyend="182"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1List_1ae1c567578846152ff712b1219b4ae2fa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool HamJet::RTE::Collections::List&lt; T &gt;::Insert</definition>
+        <argsstring>(int32_t(*comparator)(const T &amp;left, const T &amp;right), const T &amp;item)</argsstring>
+        <name>Insert</name>
+        <qualifiedname>HamJet::RTE::Collections::List::Insert</qualifiedname>
+        <param>
+          <type>int32_t(*)(const T &amp;left, const T &amp;right)</type>
+          <declname>comparator</declname>
+        </param>
+        <param>
+          <type>const T &amp;</type>
+          <declname>item</declname>
+        </param>
+        <briefdescription>
+<para>Inserts the given item so that the list is sorted according to the comparator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Item will be inserted at the first point where the comparator returns a value &gt; 0, with the item to add being the &apos;right&apos; argument.</para>
+<para><simplesect kind="return"><para>true if the item was added, false if list was already full. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/List.h" line="190" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/List.h" bodystart="292" bodyend="304"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1List_1af5a65a90598e4c6798b9ed194220e01c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>X</declname>
+            <defname>X</defname>
+          </param>
+        </templateparamlist>
+        <type>T *</type>
+        <definition>T * HamJet::RTE::Collections::List&lt; T &gt;::Find</definition>
+        <argsstring>(bool(*predicate)(const T &amp;, const X &amp;...), const X &amp;...args) const</argsstring>
+        <name>Find</name>
+        <qualifiedname>HamJet::RTE::Collections::List::Find</qualifiedname>
+        <param>
+          <type>bool(*)(const T &amp;, const X &amp;...)</type>
+          <declname>predicate</declname>
+        </param>
+        <param>
+          <type>const X &amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/List.h" line="264" column="12" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/List.h" bodystart="264" bodyend="274"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1List_1a1f08f381c2f635fadbc3b0380ebb3e94" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>X</declname>
+            <defname>X</defname>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T HamJet::RTE::Collections::List&lt; T &gt;::Find</definition>
+        <argsstring>(bool(*predicate)(T, const X &amp;...), T notFound, const X &amp;...args) const</argsstring>
+        <name>Find</name>
+        <qualifiedname>HamJet::RTE::Collections::List::Find</qualifiedname>
+        <param>
+          <type>bool(*)(T, const X &amp;...)</type>
+          <declname>predicate</declname>
+        </param>
+        <param>
+          <type>T</type>
+          <declname>notFound</declname>
+        </param>
+        <param>
+          <type>const X &amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/List.h" line="278" column="12" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/List.h" bodystart="278" bodyend="289"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-func">
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1List_1a6e18deb9fb7a47b66f2e2be9391b1eff" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::RTE::Collections::List&lt; T &gt;::List</definition>
+        <argsstring>(uint32_t capacity, T *pstorage)</argsstring>
+        <name>List</name>
+        <qualifiedname>HamJet::RTE::Collections::List::List</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>capacity</declname>
+        </param>
+        <param>
+          <type>T *</type>
+          <declname>pstorage</declname>
+        </param>
+        <briefdescription>
+<para>Create a new list that can hold &apos;capacity&apos; items inside the given storage. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/List.h" line="194" column="9" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/List.h" bodystart="194" bodyend="197"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A type safe ordered list. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>T is the type of the items in the list. The capacity is set at creation time. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>HamJet::RTE::Collections::BaseList</label>
+        <link refid="classHamJet_1_1RTE_1_1Collections_1_1BaseList"/>
+      </node>
+      <node id="4">
+        <label>HamJet::RTE::Collections::FixedSizeList&lt; HamJet::Types::HJTypes::GUID32, MaxNonLeaderCount &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Collections_1_1FixedSizeList"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>HamJet::RTE::Collections::FixedSizeList&lt; T, _Capacity &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Collections_1_1FixedSizeList"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>HamJet::RTE::Collections::FixedSizeList&lt; TimeTrackedNotification, HamJet::Models::SystemModels::AVX3::RemoteNotificationController::NotificationListCapacity &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Collections_1_1FixedSizeList"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>HamJet::RTE::Collections::List&lt; T &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Collections_1_1List"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>HamJet::RTE::Collections::BaseList</label>
+        <link refid="classHamJet_1_1RTE_1_1Collections_1_1BaseList"/>
+      </node>
+      <node id="1">
+        <label>HamJet::RTE::Collections::List&lt; T &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Collections_1_1List"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/List.h" line="83" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/List.h" bodystart="84" bodyend="198"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1List_1a87afa208ad3ba1ef3ecb3f6c8131435d" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::List</scope><name>Add</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseList_1a83514eec93c84c95bed85bcebeca8e23" prot="protected" virt="non-virtual" ambiguityscope="HamJet::RTE::Collections::BaseList::"><scope>HamJet::RTE::Collections::List</scope><name>Add</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseList_1a9153873ff51dfe4348a3cbd684ece447" prot="protected" virt="non-virtual"><scope>HamJet::RTE::Collections::List</scope><name>BaseList</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseList_1aefe55097bac0793e066b6b6ebb1faaab" prot="protected" virt="non-virtual"><scope>HamJet::RTE::Collections::List</scope><name>BaseList</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseList_1a448c48478e0bbc8679b2405e9b7b7263" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::List</scope><name>Capacity</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseList_1afd11686d0ff65cac1a399c2c378df254" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::List</scope><name>Clear</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseList_1a1be826b3d812ed221eb117c224bdfded" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::List</scope><name>Count</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1List_1af2e794d462846792b5401b25b129abc3" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::List</scope><name>Find</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1List_1a76d32a760a076a9f955ba1e78e4ebb22" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::List</scope><name>Find</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1List_1a2fe1ac75631834b40da0f9adb4ff0bad" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::List</scope><name>Find</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1List_1af5a65a90598e4c6798b9ed194220e01c" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::List</scope><name>Find</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1List_1a1f08f381c2f635fadbc3b0380ebb3e94" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::List</scope><name>Find</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseList_1acfb930907530d1cbc79f92466f190ce8" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::List</scope><name>GetRawData</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1List_1a8c32449aad196877e6ab114720795128" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::List</scope><name>IndexOf</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseList_1aeefaca4951ed5663223a13de827ce620" prot="protected" virt="non-virtual" ambiguityscope="HamJet::RTE::Collections::BaseList::"><scope>HamJet::RTE::Collections::List</scope><name>IndexOf</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1List_1a45a691aef2ba722f9ffc7091ee6d0a66" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::List</scope><name>Insert</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1List_1ae1c567578846152ff712b1219b4ae2fa" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::List</scope><name>Insert</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseList_1a6dd9b967557c5974cb445a32c84f5ae3" prot="protected" virt="non-virtual" ambiguityscope="HamJet::RTE::Collections::BaseList::"><scope>HamJet::RTE::Collections::List</scope><name>Insert</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseList_1a40bf200123a83d8a9907ad0c4d2dc55b" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::List</scope><name>IsEmpty</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseList_1a548d1927af8bcbc608edbf9d60276838" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::List</scope><name>IsFull</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1List_1a07a42d4fd8ae469c808d5974501dcffa" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::List</scope><name>Item</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1List_1ac4b97e503393475d151bdb697c9b8be5" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::List</scope><name>List</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1List_1a6e18deb9fb7a47b66f2e2be9391b1eff" prot="protected" virt="non-virtual"><scope>HamJet::RTE::Collections::List</scope><name>List</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseList_1a290de597dbcf28b0a0195294bc88a68d" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::List</scope><name>NotFound</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseList_1a75236b46cac961c4e9889cca2e22b4ec" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::List</scope><name>RemainingCount</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1List_1a703ec1acf502b2e7428e8885e8342753" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::List</scope><name>Remove</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseList_1a2ce6fca0e0a2958b966e7c94b3b42a12" prot="protected" virt="non-virtual" ambiguityscope="HamJet::RTE::Collections::BaseList::"><scope>HamJet::RTE::Collections::List</scope><name>Remove</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1BaseList_1a988a0a6c123ce37b49d6e1e36c24b9f2" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::List</scope><name>RemoveAt</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

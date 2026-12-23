@@ -1,0 +1,587 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1Drivers_1_1Win32PCA9532PWMGPIODriver" kind="class" language="C++" prot="public">
+    <compoundname>HamJet::Drivers::Win32PCA9532PWMGPIODriver</compoundname>
+    <basecompoundref refid="classHamJet_1_1Drivers_1_1PWMDriver" prot="public" virt="non-virtual">HamJet::Drivers::PWMDriver</basecompoundref>
+    <basecompoundref refid="classHamJet_1_1Drivers_1_1Win32GPIODriver" prot="public" virt="non-virtual">HamJet::Drivers::Win32GPIODriver</basecompoundref>
+    <includes refid="Win32PCA9532PWMGPIODriver_8h" local="no">Win32PCA9532PWMGPIODriver.h</includes>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1Win32PCA9532PWMGPIODriver_1ae999a67c8bbdb095677052ee320feb64" prot="public" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t HamJet::Drivers::Win32PCA9532PWMGPIODriver::MaxFrequencyLimit</definition>
+        <argsstring></argsstring>
+        <name>MaxFrequencyLimit</name>
+        <qualifiedname>HamJet::Drivers::Win32PCA9532PWMGPIODriver::MaxFrequencyLimit</qualifiedname>
+        <initializer>= 152</initializer>
+        <briefdescription>
+<para>PCA9532 is limited to 152 Hz. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32PCA9532PWMGPIODriver.h" line="51" column="27" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32PCA9532PWMGPIODriver.h" bodystart="51" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1Win32PCA9532PWMGPIODriver_1ac87e8f75b4356d577d6c4e1264cf48cf" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool HamJet::Drivers::Win32PCA9532PWMGPIODriver::_enable[MaxPinsPerPort]</definition>
+        <argsstring>[MaxPinsPerPort]</argsstring>
+        <name>_enable</name>
+        <qualifiedname>HamJet::Drivers::Win32PCA9532PWMGPIODriver::_enable</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32PCA9532PWMGPIODriver.h" line="55" column="10" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32PCA9532PWMGPIODriver.h" bodystart="55" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1Win32PCA9532PWMGPIODriver_1aedfb94d7e2aa1aa6ad7b8858d33d56ef" prot="private" static="no" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t HamJet::Drivers::Win32PCA9532PWMGPIODriver::_dutyCycle[2]</definition>
+        <argsstring>[2]</argsstring>
+        <name>_dutyCycle</name>
+        <qualifiedname>HamJet::Drivers::Win32PCA9532PWMGPIODriver::_dutyCycle</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32PCA9532PWMGPIODriver.h" line="56" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32PCA9532PWMGPIODriver.h" bodystart="56" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1Win32PCA9532PWMGPIODriver_1ae303ad4b1c05b65aee095dc782580d08" prot="private" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Drivers::Win32PCA9532PWMGPIODriver::_frequency</definition>
+        <argsstring></argsstring>
+        <name>_frequency</name>
+        <qualifiedname>HamJet::Drivers::Win32PCA9532PWMGPIODriver::_frequency</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32PCA9532PWMGPIODriver.h" line="57" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32PCA9532PWMGPIODriver.h" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1Win32PCA9532PWMGPIODriver_1a72f717e51d9ac70121033bc0ac1862f7" prot="private" static="no" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t HamJet::Drivers::Win32PCA9532PWMGPIODriver::_pwmPort</definition>
+        <argsstring></argsstring>
+        <name>_pwmPort</name>
+        <qualifiedname>HamJet::Drivers::Win32PCA9532PWMGPIODriver::_pwmPort</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32PCA9532PWMGPIODriver.h" line="59" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32PCA9532PWMGPIODriver.h" bodystart="59" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1Win32PCA9532PWMGPIODriver_1a43a1aad6b46643574df0b1a33ce2d8cf" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1Drivers_1_1Win32PWMDataHandler" kindref="compound">Win32PWMDataHandler</ref> *</type>
+        <definition>Win32PWMDataHandler* HamJet::Drivers::Win32PCA9532PWMGPIODriver::_ppwmPipe</definition>
+        <argsstring></argsstring>
+        <name>_ppwmPipe</name>
+        <qualifiedname>HamJet::Drivers::Win32PCA9532PWMGPIODriver::_ppwmPipe</qualifiedname>
+        <initializer>= nullptr</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32PCA9532PWMGPIODriver.h" line="60" column="25" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32PCA9532PWMGPIODriver.h" bodystart="60" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1Win32PCA9532PWMGPIODriver_1aea4c31a6dbb09bf02df506a39771a6a5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::Drivers::Win32PCA9532PWMGPIODriver::Win32PCA9532PWMGPIODriver</definition>
+        <argsstring>(uint16_t port, Win32Config *pconfigs, uint32_t nconfigs, Win32GPIODataHandler &amp;dataHandler)</argsstring>
+        <name>Win32PCA9532PWMGPIODriver</name>
+        <qualifiedname>HamJet::Drivers::Win32PCA9532PWMGPIODriver::Win32PCA9532PWMGPIODriver</qualifiedname>
+        <param>
+          <type>uint16_t</type>
+          <declname>port</declname>
+        </param>
+        <param>
+          <type><ref refid="structHamJet_1_1Drivers_1_1Win32GPIODriver_1_1Win32Config" kindref="compound">Win32Config</ref> *</type>
+          <declname>pconfigs</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>nconfigs</declname>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1Drivers_1_1Win32GPIODataHandler" kindref="compound">Win32GPIODataHandler</ref> &amp;</type>
+          <declname>dataHandler</declname>
+        </param>
+        <briefdescription>
+<para><ref refid="classHamJet_1_1Drivers_1_1Win32PCA9532PWMGPIODriver" kindref="compound">Win32PCA9532PWMGPIODriver</ref> Constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>port</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The port number for the GPIO driver </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>pconfigs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Array of specific pin configurations to use </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>nconfigs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Number of elements in pconfigs </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>dataHandler</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>GPIO data handler that serves this Driver </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32PCA9532PWMGPIODriver.h" line="31" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1Win32PCA9532PWMGPIODriver_1a4f9e1b7e29a41b8f8dfe989ddbbb3ee4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::Win32PCA9532PWMGPIODriver::SetupPWMDriver</definition>
+        <argsstring>(uint16_t pwmPort, Win32PWMDataHandler *ppwmPipe)</argsstring>
+        <name>SetupPWMDriver</name>
+        <qualifiedname>HamJet::Drivers::Win32PCA9532PWMGPIODriver::SetupPWMDriver</qualifiedname>
+        <param>
+          <type>uint16_t</type>
+          <declname>pwmPort</declname>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1Drivers_1_1Win32PWMDataHandler" kindref="compound">Win32PWMDataHandler</ref> *</type>
+          <declname>ppwmPipe</declname>
+        </param>
+        <briefdescription>
+<para>Set-up the <ref refid="classHamJet_1_1Drivers_1_1PWMDriver" kindref="compound">PWMDriver</ref> component. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pwmPort</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The port number for this PWM driver </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ppwmPipe</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the PWM data handler </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32PCA9532PWMGPIODriver.h" line="38" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1Win32PCA9532PWMGPIODriver_1a7bb1b6dffe5233700c41a45da7eb513a" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool HamJet::Drivers::Win32PCA9532PWMGPIODriver::Enable</definition>
+        <argsstring>(uint16_t channel, bool enable) override</argsstring>
+        <name>Enable</name>
+        <qualifiedname>HamJet::Drivers::Win32PCA9532PWMGPIODriver::Enable</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1PWMDriver_1a2aa662631510d5b0b7dd292847addece">Enable</reimplements>
+        <param>
+          <type>uint16_t</type>
+          <declname>channel</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>enable</declname>
+        </param>
+        <briefdescription>
+<para>Enable the selected PWM channel. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Disabled channels are equivalent to 0% (i.e - steady inactive state).</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>channel</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Channel to enable/disable. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>enable</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>True to enable, false to disable</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>&apos;true&apos; on success, &apos;false&apos; on error </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32PCA9532PWMGPIODriver.h" line="40" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1Win32PCA9532PWMGPIODriver_1a5ca2f61d79814b0ae0ec6e0f935f050b" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool HamJet::Drivers::Win32PCA9532PWMGPIODriver::SetFrequency</definition>
+        <argsstring>(uint32_t hertz) override</argsstring>
+        <name>SetFrequency</name>
+        <qualifiedname>HamJet::Drivers::Win32PCA9532PWMGPIODriver::SetFrequency</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1PWMDriver_1a0eb9d56fc34f9449cfe9a663d5e0054e">SetFrequency</reimplements>
+        <param>
+          <type>uint32_t</type>
+          <declname>hertz</declname>
+        </param>
+        <briefdescription>
+<para>Set the frequency for a selected PWM channel. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Note that depending on the implementation, this may affect other channels.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>hertz</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>New frequency in Hz</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>&apos;true&apos; on success, &apos;false&apos; on error </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32PCA9532PWMGPIODriver.h" line="41" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1Win32PCA9532PWMGPIODriver_1a92c5b16e558317e1c5630800b335ee55" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool HamJet::Drivers::Win32PCA9532PWMGPIODriver::SetDutyCycle</definition>
+        <argsstring>(uint16_t channel, uint16_t dutyCycle) override</argsstring>
+        <name>SetDutyCycle</name>
+        <qualifiedname>HamJet::Drivers::Win32PCA9532PWMGPIODriver::SetDutyCycle</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1PWMDriver_1a4b406d7b869dad5cf8b61675422531a1">SetDutyCycle</reimplements>
+        <param>
+          <type>uint16_t</type>
+          <declname>channel</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>dutyCycle</declname>
+        </param>
+        <briefdescription>
+<para>Set the duty cycle for a selected PWM channel. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>channel</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Channel to set. Mapping of this number to a physical pin is implementation-dependent. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>dutyCycle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>New duty cycle as 16-bit normalised to <ref refid="classHamJet_1_1Drivers_1_1PWMDriver_1ad6c39ae29a48b805fe1e774a8300ab63" kindref="member">PWMDriver::BaseFSD</ref></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>&apos;true&apos; on success, &apos;false&apos; on error </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32PCA9532PWMGPIODriver.h" line="42" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1Win32PCA9532PWMGPIODriver_1aba89f57d1eeb365956f3ad7fa3f153b7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>bool HamJet::Drivers::Win32PCA9532PWMGPIODriver::Flush</definition>
+        <argsstring>() override</argsstring>
+        <name>Flush</name>
+        <qualifiedname>HamJet::Drivers::Win32PCA9532PWMGPIODriver::Flush</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1PWMDriver_1ac75856d3f314046db95d59881dcd68c7">Flush</reimplements>
+        <briefdescription>
+<para>NOT USED in this Driver - Does nothing. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32PCA9532PWMGPIODriver.h" line="44" column="10" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32PCA9532PWMGPIODriver.h" bodystart="44" bodyend="44"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1Win32PCA9532PWMGPIODriver_1a14718aaf16ab21e2e70f9496afd35d67" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>uint16_t</type>
+        <definition>uint16_t HamJet::Drivers::Win32PCA9532PWMGPIODriver::FSD</definition>
+        <argsstring>() const override</argsstring>
+        <name>FSD</name>
+        <qualifiedname>HamJet::Drivers::Win32PCA9532PWMGPIODriver::FSD</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1PWMDriver_1a5483d83830c55cc51f48699c3609a009">FSD</reimplements>
+        <briefdescription>
+<para>PCA9532 is an 8-bit PWM. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32PCA9532PWMGPIODriver.h" line="47" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32PCA9532PWMGPIODriver.h" bodystart="47" bodyend="47"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1Win32PCA9532PWMGPIODriver_1a992c36fcabfe87d83488ae8e41a7491c" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Drivers::Win32PCA9532PWMGPIODriver::MaxFrequency</definition>
+        <argsstring>() const override</argsstring>
+        <name>MaxFrequency</name>
+        <qualifiedname>HamJet::Drivers::Win32PCA9532PWMGPIODriver::MaxFrequency</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1PWMDriver_1abcd2ae3207fdf270b48299d2a2008bfe">MaxFrequency</reimplements>
+        <briefdescription>
+<para>Each driver defines the maximum value. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32PCA9532PWMGPIODriver.h" line="49" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32PCA9532PWMGPIODriver.h" bodystart="49" bodyend="49"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Interface to the PCA9532 combined PWM/GPIO implementation. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="4">
+        <label>HamJet::Drivers::GPIODriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1GPIODriver"/>
+      </node>
+      <node id="2">
+        <label>HamJet::Drivers::PWMDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1PWMDriver"/>
+      </node>
+      <node id="3">
+        <label>HamJet::Drivers::Win32GPIODriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1Win32GPIODriver"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>HamJet::Drivers::Win32PCA9532PWMGPIODriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1Win32PCA9532PWMGPIODriver"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="10">
+        <label>HamJet::Drivers::FormattedPipeDriver&lt; HamJet::Protocols::IPCProtocol::IOPinMessage &gt;</label>
+        <link refid="classHamJet_1_1Drivers_1_1FormattedPipeDriver"/>
+        <childnode refid="11" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>HamJet::Drivers::FormattedPipeDriverBase</label>
+        <link refid="classHamJet_1_1Drivers_1_1FormattedPipeDriverBase"/>
+        <childnode refid="12" relation="usage">
+          <edgelabel>_pipe</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>HamJet::Drivers::GPIODriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1GPIODriver"/>
+      </node>
+      <node id="2">
+        <label>HamJet::Drivers::PWMDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1PWMDriver"/>
+      </node>
+      <node id="7">
+        <label>HamJet::Drivers::Win32ChannelBasedDataHandler&lt; HamJet::Protocols::IPCProtocol::IOPinMessage, HamJet::Protocols::BaseProtocol::MessageFormat::IOPin, 110, true &gt;</label>
+        <link refid="classHamJet_1_1Drivers_1_1Win32ChannelBasedDataHandler"/>
+        <childnode refid="8" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>HamJet::Drivers::Win32GPIODataHandler</label>
+        <link refid="classHamJet_1_1Drivers_1_1Win32GPIODataHandler"/>
+        <childnode refid="7" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>HamJet::Drivers::Win32GPIODriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1Win32GPIODriver"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>_configs</edgelabel>
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>_dataHandler</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>HamJet::Drivers::Win32GPIODriver::Win32Config</label>
+        <link refid="structHamJet_1_1Drivers_1_1Win32GPIODriver_1_1Win32Config"/>
+      </node>
+      <node id="1">
+        <label>HamJet::Drivers::Win32PCA9532PWMGPIODriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1Win32PCA9532PWMGPIODriver"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>HamJet::Drivers::Win32PortBasedDataHandler&lt; HamJet::Protocols::IPCProtocol::IOPinMessage, Format, ReadingCapacity, HandleInput &gt;</label>
+        <link refid="classHamJet_1_1Drivers_1_1Win32PortBasedDataHandler"/>
+        <childnode refid="9" relation="public-inheritance">
+        </childnode>
+        <childnode refid="10" relation="usage">
+          <edgelabel>_ppipeDriver</edgelabel>
+        </childnode>
+      </node>
+      <node id="15">
+        <label>HamJet::RTE::Blocking::EventHandler</label>
+        <link refid="classHamJet_1_1RTE_1_1Blocking_1_1EventHandler"/>
+      </node>
+      <node id="12">
+        <label>HamJet::RTE::Comms::ClientPipe</label>
+        <link refid="classHamJet_1_1RTE_1_1Comms_1_1ClientPipe"/>
+        <childnode refid="13" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>HamJet::RTE::Comms::DataHandler</label>
+        <link refid="classHamJet_1_1RTE_1_1Comms_1_1DataHandler"/>
+      </node>
+      <node id="14">
+        <label>HamJet::RTE::Comms::EndPoint</label>
+        <link refid="classHamJet_1_1RTE_1_1Comms_1_1EndPoint"/>
+        <childnode refid="15" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>HamJet::RTE::Comms::Pipe</label>
+        <link refid="classHamJet_1_1RTE_1_1Comms_1_1Pipe"/>
+        <childnode refid="14" relation="public-inheritance">
+        </childnode>
+        <childnode refid="9" relation="usage">
+          <edgelabel>_pdataHandler</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32PCA9532PWMGPIODriver.h" line="21" column="1" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/Win32PCA9532PWMGPIODriver.h" bodystart="22" bodyend="61"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1Drivers_1_1Win32GPIODriver_1a47c727a827122121177cac730291e90c" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>_activeStates</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1Win32GPIODriver_1a04ec43b3b3d34a22015612fc2d7b735c" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>_configs</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1Win32GPIODriver_1ae1ac710ab83c265fc471b285715d8ff1" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>_dataHandler</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1Win32PCA9532PWMGPIODriver_1aedfb94d7e2aa1aa6ad7b8858d33d56ef" prot="private" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>_dutyCycle</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1Win32PCA9532PWMGPIODriver_1ac87e8f75b4356d577d6c4e1264cf48cf" prot="private" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>_enable</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1Win32PCA9532PWMGPIODriver_1ae303ad4b1c05b65aee095dc782580d08" prot="private" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>_frequency</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1Win32GPIODriver_1adff686a83ab5aa1daa7338c906391603" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>_nconfigs</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1Win32GPIODriver_1a42780704a866505962ae3b8a82ce05e3" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>_port</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1Win32PCA9532PWMGPIODriver_1a43a1aad6b46643574df0b1a33ce2d8cf" prot="private" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>_ppwmPipe</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1Win32PCA9532PWMGPIODriver_1a72f717e51d9ac70121033bc0ac1862f7" prot="private" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>_pwmPort</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1PWMDriver_1ab0cf818ac4a46bcc366e992312a98cd2" prot="protected" virt="non-virtual" ambiguityscope="HamJet::"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>_status</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a7141b98fc877555db9cceab425e14051" prot="protected" virt="non-virtual" ambiguityscope="HamJet::Drivers::Win32GPIODriver::"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>_status</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22ba892c9e77609008bbc2e62ecd6eeda3fa" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>Alternate</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22bac33949c7e1fcf75bd5a9082ed460b2f8" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>Alternate0</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22ba7ee8bd1db90dd64904ac33b22fe02a4f" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>Alternate1</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22ba1348919a87e9d9f4b4ea5f053f41f02e" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>Alternate10</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22ba2a7832c92b4259eecb3c6f63bc25269c" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>Alternate11</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22ba58bf1019724aa5623cac83c248d7b72e" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>Alternate12</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22baebb970945b9ead23f561b6c2f9bf4586" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>Alternate13</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22ba8ec8ec5c128d179bf587be00774a0c3b" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>Alternate14</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22bad648c3595aee98eb2b00e6fe9ae212e4" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>Alternate15</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22ba02f7021c4f6d09e23fe1ca678d616218" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>Alternate2</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22ba72f0036a98e2bd30c4b962a88a6aefb7" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>Alternate3</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22bada13e03bc7e9aef4134186576e01d92f" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>Alternate4</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22ba24b487aaad624aec4e18e841cfe6f596" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>Alternate5</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22ba0c581798682bcb726cbdbb5300233d44" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>Alternate6</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22ba7cd5acffadc2d15965045c57aef94281" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>Alternate7</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22ba1882e79b6885c3ec549ee580346abdf0" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>Alternate8</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22bab12123023844f910caf5ae1dc4c73747" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>Alternate9</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1PWMDriver_1ad6c39ae29a48b805fe1e774a8300ab63" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>BaseFSD</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22b" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>Config</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22ba75fed5733ef1bd7812b76ac410d62d36" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>DefaultConfig</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1PWMDriver_1a4bd8572eb3bc9d930900c23a60a28951" prot="public" virt="virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>DutyCycle</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1Win32PCA9532PWMGPIODriver_1a7bb1b6dffe5233700c41a45da7eb513a" prot="public" virt="virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>Enable</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1Win32PCA9532PWMGPIODriver_1aba89f57d1eeb365956f3ad7fa3f153b7" prot="public" virt="virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>Flush</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1PWMDriver_1ad4253d69d57e69d7760f7ce124efbe18" prot="public" virt="virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>Frequency</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1Win32PCA9532PWMGPIODriver_1a14718aaf16ab21e2e70f9496afd35d67" prot="public" virt="virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>FSD</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1aeb811323d6ae7228990cf8776c0c86c1" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>GPIODriver</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22babde224cbf4e881d096c7b5f2f33c550a" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>Initial</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22bafb4437eeb44ebc8bbfb58d1e91d6e216" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>InitialHigh</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22ba0c5cd4d2c9844d9795ef894fbce899b2" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>InitialLow</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1Win32PCA9532PWMGPIODriver_1a992c36fcabfe87d83488ae8e41a7491c" prot="public" virt="virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>MaxFrequency</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1Win32PCA9532PWMGPIODriver_1ae999a67c8bbdb095677052ee320feb64" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>MaxFrequencyLimit</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1Win32GPIODriver_1a3662622ed1ca0336ebafa050814385ad" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>MaxPinsPerPort</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1Win32GPIODriver_1a79dc16d4a9d40d69e0f012918cab4b4d" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>MaxPorts</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1PWMDriver_1a10fdf29df0626f630226a42c2179483e" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>MinFrequency</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1PWMDriver_1a6a000c590174556955b54d5aa9659092" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>MinFrequencyLimit</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22ba10164ed256f493e7a63087f636a9f8f4" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>Mode</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22bafd4c7358d82a5958793277baf1d418f0" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>ModeOpenDrain</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22bad54c5dfdf1104ab1cc1d8c0a322e881a" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>ModePushPull</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1Win32GPIODriver_1a68640c9bbb3b4e1793bf74ed9408a0ad" prot="public" virt="virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>PinCapacity</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1Win32GPIODriver_1ade250d548bc8a87d300c14ac3ded4c50" prot="public" virt="virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>PortCapacity</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22ba730890034d388599a2846b5f9c8d266b" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>Pull</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22ba02a4898afa2d6cb4da67c73a942c469c" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>PullDown</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22ba28ebf4b00cbebb734127d684ea30b918" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>PullNone</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22ba99253fde61f85a16fdecdf6f29de119c" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>PullUp</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1PWMDriver_1aaf3db030507688d3161efeab049a3a2d" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>PWMDriver</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1Win32GPIODriver_1ae808477ad91f4009b2ef917f68ac912c" prot="public" virt="virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>Read</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1Win32GPIODriver_1aaca51b36fda33b1177d30fba98af8110" prot="public" virt="virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>Reinitialise</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1Win32PCA9532PWMGPIODriver_1a92c5b16e558317e1c5630800b335ee55" prot="public" virt="virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>SetDutyCycle</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1Win32PCA9532PWMGPIODriver_1a5ca2f61d79814b0ae0ec6e0f935f050b" prot="public" virt="virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>SetFrequency</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1Win32PCA9532PWMGPIODriver_1a4f9e1b7e29a41b8f8dfe989ddbbb3ee4" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>SetupPWMDriver</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22bab420e73ac8c3fb780b19906b85549d02" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>Speed</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22ba48e54dc94c4d6a4248bb465f854bb0ad" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>SpeedFast</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22ba73194e9296f2ca1770099852abc49b87" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>SpeedHigh</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22ba5e27536f7e957f5f0e903566eb936c22" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>SpeedLow</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22ba89aa62b0b68caccfd02bd4d8b721c7fe" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>SpeedMedium</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1PWMDriver_1a0e4247c80cf7f8e74d0419aa00818de5" prot="public" virt="virtual" ambiguityscope="HamJet::"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>Status</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a726bd0cdf626fa22048e089449cbcad9" prot="public" virt="virtual" ambiguityscope="HamJet::Drivers::Win32GPIODriver::"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>Status</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1Win32GPIODriver_1aea220298a5e51d4a36e99e1304dc9fcb" prot="public" virt="virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>Toggle</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22bafe2071295ed6ebfc6b3658ca86a6c6f3" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>Type</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22baef27ba59a30a1193268bec15658afffa" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>TypeAlternate</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22ba5e3fbaecf5ee631bc48e95c58a582c95" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>TypeAnalog</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22ba3eecd87bea89f49a01a7613b233c75f7" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>TypeInput</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22ba3ca92d58420280555ed67967d8fed6b1" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>TypeOther</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1GPIODriver_1a1a55ab2320222d9846625be9ae56f22babc49001c842e30a56c43a4f7bf9be084" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>TypeOutput</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1Win32GPIODriver_1a3e316535aa868c5ff176915d9f27b959" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>Win32GPIODriver</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1Win32PCA9532PWMGPIODriver_1aea4c31a6dbb09bf02df506a39771a6a5" prot="public" virt="non-virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>Win32PCA9532PWMGPIODriver</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1Win32GPIODriver_1a3f8907c7849121260da9682d3b276c1e" prot="public" virt="virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>Write</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1Win32GPIODriver_1aa378354cdebb0447089bf06bcad6860a" prot="public" virt="virtual"><scope>HamJet::Drivers::Win32PCA9532PWMGPIODriver</scope><name>WriteMultiple</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

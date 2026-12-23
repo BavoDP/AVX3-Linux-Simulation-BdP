@@ -1,0 +1,190 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1Drivers_1_1MB85RSxxxFRAMNVDriver" kind="class" language="C++" prot="public">
+    <compoundname>HamJet::Drivers::MB85RSxxxFRAMNVDriver</compoundname>
+    <basecompoundref refid="classHamJet_1_1Drivers_1_1FRAMNVDriver" prot="public" virt="non-virtual">HamJet::Drivers::FRAMNVDriver</basecompoundref>
+    <includes refid="MB85RSxxxFRAMNVDriver_8h" local="no">MB85RSxxxFRAMNVDriver.h</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1MB85RSxxxFRAMNVDriver_1a44a91dd923cdf70232107ab516fe7c75" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::Drivers::MB85RSxxxFRAMNVDriver::MB85RSxxxFRAMNVDriver</definition>
+        <argsstring>(uint32_t capacity, SPIMasterDriver &amp;spi, GPIODriver &amp;csPort, uint32_t csPin, GPIODriver &amp;wpPort, uint32_t wpPin)</argsstring>
+        <name>MB85RSxxxFRAMNVDriver</name>
+        <qualifiedname>HamJet::Drivers::MB85RSxxxFRAMNVDriver::MB85RSxxxFRAMNVDriver</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>capacity</declname>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1Drivers_1_1SPIMasterDriver" kindref="compound">SPIMasterDriver</ref> &amp;</type>
+          <declname>spi</declname>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1Drivers_1_1GPIODriver" kindref="compound">GPIODriver</ref> &amp;</type>
+          <declname>csPort</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>csPin</declname>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1Drivers_1_1GPIODriver" kindref="compound">GPIODriver</ref> &amp;</type>
+          <declname>wpPort</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>wpPin</declname>
+        </param>
+        <briefdescription>
+<para>Create an FRAM NV driver that uses an SPI MB85RSxxx device. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Note that the SPI driver must be configured for datalength = 8, and clockmode = 0 or 3</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>capacity</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The capacity, in bytes, of the FRAM device </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>spi</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>SPI peripheral device driver </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>csPort</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>GPIO Port driver for the IO pin connected to the devices /SS line </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>csPin</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The Chip Select pin channel </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>wpPort</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>GPIO Port driver for the IO pin connected to the devices /WP line </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>wpPin</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The Write Protect pin channel </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/MB85RSxxxFRAMNVDriver.h" line="32" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1MB85RSxxxFRAMNVDriver_1afaf30c232177ad52dd361cb722a767a6" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool HamJet::Drivers::MB85RSxxxFRAMNVDriver::CheckDevice</definition>
+        <argsstring>() override</argsstring>
+        <name>CheckDevice</name>
+        <qualifiedname>HamJet::Drivers::MB85RSxxxFRAMNVDriver::CheckDevice</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1FRAMNVDriver_1a9dbecde083b9d95dd591ba7456e8b65d">CheckDevice</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classHamJet_1_1Drivers_1_1NVDriver_1a73a6430b8b8562a3298f49f994983fee" kindref="member">NVDriver::CheckDevice</ref></para>
+</simplesect>
+This function will return false if the device ID doesn&apos;t match an MB85RSxxx FRAM device. This function will return false if the capacity given is of a known device, and the device ID doesn&apos;t match. If the capacity given doesn&apos;t match a known device, it won&apos;t check the capacity and will return true. The currently known devices are: MB85RS1MT </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/MB85RSxxxFRAMNVDriver.h" line="45" column="14"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>HamJet::Drivers::FRAMNVDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1FRAMNVDriver"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>HamJet::Drivers::MB85RSxxxFRAMNVDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1MB85RSxxxFRAMNVDriver"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>HamJet::Drivers::NVDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1NVDriver"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>HamJet::Drivers::FRAMNVDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1FRAMNVDriver"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>_spiDriver</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>_csPortDriver</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>HamJet::Drivers::GPIODriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1GPIODriver"/>
+      </node>
+      <node id="1">
+        <label>HamJet::Drivers::MB85RSxxxFRAMNVDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1MB85RSxxxFRAMNVDriver"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>HamJet::Drivers::NVDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1NVDriver"/>
+      </node>
+      <node id="4">
+        <label>HamJet::Drivers::SPIMasterDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1SPIMasterDriver"/>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/MB85RSxxxFRAMNVDriver.h" line="15" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/MB85RSxxxFRAMNVDriver.h" bodystart="16" bodyend="47"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1Drivers_1_1FRAMNVDriver_1a41e38f84c35ffc63a02fd21c122c0194" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::MB85RSxxxFRAMNVDriver</scope><name>_Capacity</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FRAMNVDriver_1a7ad0f2ce19adf672e1d786d43c0062b1" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::MB85RSxxxFRAMNVDriver</scope><name>_CSPin</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FRAMNVDriver_1a51f33cd20bbf428170ed42e790548329" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::MB85RSxxxFRAMNVDriver</scope><name>_csPortDriver</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FRAMNVDriver_1a56e3ce7cde23c0459879fe90e0422e9b" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::MB85RSxxxFRAMNVDriver</scope><name>_spiDriver</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1NVDriver_1afcb9f3b34fa5574813ef7df2253ecd00" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::MB85RSxxxFRAMNVDriver</scope><name>_status</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FRAMNVDriver_1a97260e23cd066605d3bfb699891706fe" prot="public" virt="virtual"><scope>HamJet::Drivers::MB85RSxxxFRAMNVDriver</scope><name>Capacity</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1MB85RSxxxFRAMNVDriver_1afaf30c232177ad52dd361cb722a767a6" prot="public" virt="virtual"><scope>HamJet::Drivers::MB85RSxxxFRAMNVDriver</scope><name>CheckDevice</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FRAMNVDriver_1a43c3f0aa269f933cb0c44b118d41196c" prot="public" virt="virtual"><scope>HamJet::Drivers::MB85RSxxxFRAMNVDriver</scope><name>Erase</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FRAMNVDriver_1a0bc760de079b4217c209ac919ac8b15f" prot="public" virt="non-virtual"><scope>HamJet::Drivers::MB85RSxxxFRAMNVDriver</scope><name>FRAMNVDriver</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1MB85RSxxxFRAMNVDriver_1a44a91dd923cdf70232107ab516fe7c75" prot="public" virt="non-virtual"><scope>HamJet::Drivers::MB85RSxxxFRAMNVDriver</scope><name>MB85RSxxxFRAMNVDriver</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1NVDriver_1a04f5440835d1ec507d15bfc76c3f7834" prot="public" virt="non-virtual"><scope>HamJet::Drivers::MB85RSxxxFRAMNVDriver</scope><name>NVDriver</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FRAMNVDriver_1acde5743129de797d7a6c852711bfbbbb" prot="public" virt="virtual"><scope>HamJet::Drivers::MB85RSxxxFRAMNVDriver</scope><name>Read</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1NVDriver_1a42ecd869591d26c30f335c85ac2df74b" prot="public" virt="non-virtual"><scope>HamJet::Drivers::MB85RSxxxFRAMNVDriver</scope><name>Status</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FRAMNVDriver_1ac1a8f89bf6000e2e2075acf3c4f7942f" prot="public" virt="virtual"><scope>HamJet::Drivers::MB85RSxxxFRAMNVDriver</scope><name>Verify</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1FRAMNVDriver_1a7fed09b486c092c3a3937deb522d3cb7" prot="public" virt="virtual"><scope>HamJet::Drivers::MB85RSxxxFRAMNVDriver</scope><name>Write</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

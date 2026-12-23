@@ -1,0 +1,197 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1RTE_1_1Utilities_1_1MeanFilter" kind="class" language="C++" prot="public">
+    <compoundname>HamJet::RTE::Utilities::MeanFilter</compoundname>
+    <includes refid="MeanFilter_8h" local="no">MeanFilter.h</includes>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1RTE_1_1Utilities_1_1MeanFilter_1a4cabd9397b4954bd975d1335d733a981" prot="private" static="yes" mutable="no">
+        <type>const uint16_t</type>
+        <definition>const uint16_t HamJet::RTE::Utilities::MeanFilter::_Initial</definition>
+        <argsstring></argsstring>
+        <name>_Initial</name>
+        <qualifiedname>HamJet::RTE::Utilities::MeanFilter::_Initial</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/MeanFilter.h" line="58" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/MeanFilter.h" bodystart="58" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1RTE_1_1Utilities_1_1MeanFilter_1ac8766e58fb40e79e9bfb809594e68c3f" prot="private" static="yes" mutable="no">
+        <type>const uint_fast16_t</type>
+        <definition>const uint_fast16_t HamJet::RTE::Utilities::MeanFilter::_Taps</definition>
+        <argsstring></argsstring>
+        <name>_Taps</name>
+        <qualifiedname>HamJet::RTE::Utilities::MeanFilter::_Taps</qualifiedname>
+        <initializer>= 8</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/MeanFilter.h" line="59" column="36" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/MeanFilter.h" bodystart="59" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1RTE_1_1Utilities_1_1MeanFilter_1a055861439a6e94df1a496ae1acb71d8a" prot="private" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::RTE::Utilities::MeanFilter::_totalSum</definition>
+        <argsstring></argsstring>
+        <name>_totalSum</name>
+        <qualifiedname>HamJet::RTE::Utilities::MeanFilter::_totalSum</qualifiedname>
+        <briefdescription>
+<para>The total sum of all values within the filter. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/MeanFilter.h" line="62" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/MeanFilter.h" bodystart="62" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1RTE_1_1Utilities_1_1MeanFilter_1aef414a0743081364ac1a877e8408b0bf" prot="private" static="no" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t HamJet::RTE::Utilities::MeanFilter::_samples[_Taps]</definition>
+        <argsstring>[_Taps]</argsstring>
+        <name>_samples</name>
+        <qualifiedname>HamJet::RTE::Utilities::MeanFilter::_samples</qualifiedname>
+        <briefdescription>
+<para>All of the samples in historical order. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/MeanFilter.h" line="64" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/MeanFilter.h" bodystart="64" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1RTE_1_1Utilities_1_1MeanFilter_1ae7703c304ee1a71f0d30cd44662ccd61" prot="private" static="no" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t HamJet::RTE::Utilities::MeanFilter::_at</definition>
+        <argsstring></argsstring>
+        <name>_at</name>
+        <qualifiedname>HamJet::RTE::Utilities::MeanFilter::_at</qualifiedname>
+        <briefdescription>
+<para>The index of the oldest and soon to be newest sample. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/MeanFilter.h" line="66" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/MeanFilter.h" bodystart="66" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1MeanFilter_1afcad4cc156cd6f0a129b15df7afa5a95" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::RTE::Utilities::MeanFilter::MeanFilter</definition>
+        <argsstring>()</argsstring>
+        <name>MeanFilter</name>
+        <qualifiedname>HamJet::RTE::Utilities::MeanFilter::MeanFilter</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/MeanFilter.h" line="37" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1MeanFilter_1a3c773569eb146dc4aaa7ea67249ca83c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint16_t</type>
+        <definition>uint16_t HamJet::RTE::Utilities::MeanFilter::Add</definition>
+        <argsstring>(uint16_t sample)</argsstring>
+        <name>Add</name>
+        <qualifiedname>HamJet::RTE::Utilities::MeanFilter::Add</qualifiedname>
+        <param>
+          <type>uint16_t</type>
+          <declname>sample</declname>
+        </param>
+        <briefdescription>
+<para>Adds a new sample to the filter, returning the updated result. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/MeanFilter.h" line="42" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1MeanFilter_1a3e56bf207eabcd6502c1b864f1634723" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>uint16_t</type>
+        <definition>uint16_t HamJet::RTE::Utilities::MeanFilter::Value</definition>
+        <argsstring>() const</argsstring>
+        <name>Value</name>
+        <qualifiedname>HamJet::RTE::Utilities::MeanFilter::Value</qualifiedname>
+        <briefdescription>
+<para>Get the current filtered value. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/MeanFilter.h" line="45" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/MeanFilter.h" bodystart="45" bodyend="45"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1MeanFilter_1ab723790747bf2d948cd81b147aeeb33d" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint16_t</type>
+        <definition>static uint16_t HamJet::RTE::Utilities::MeanFilter::Filter</definition>
+        <argsstring>(const uint16_t *psamples, uint_fast16_t nsamples)</argsstring>
+        <name>Filter</name>
+        <qualifiedname>HamJet::RTE::Utilities::MeanFilter::Filter</qualifiedname>
+        <param>
+          <type>const uint16_t *</type>
+          <declname>psamples</declname>
+        </param>
+        <param>
+          <type>uint_fast16_t</type>
+          <declname>nsamples</declname>
+        </param>
+        <briefdescription>
+<para>Helper function that calculates the mean of a burst of samples. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>psamples</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the samples in time order </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>nsamples</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the number of samples</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>the mean of the samples </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/MeanFilter.h" line="55" column="25"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/MeanFilter.h" line="34" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/MeanFilter.h" bodystart="35" bodyend="67"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1MeanFilter_1ae7703c304ee1a71f0d30cd44662ccd61" prot="private" virt="non-virtual"><scope>HamJet::RTE::Utilities::MeanFilter</scope><name>_at</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1MeanFilter_1a4cabd9397b4954bd975d1335d733a981" prot="private" virt="non-virtual"><scope>HamJet::RTE::Utilities::MeanFilter</scope><name>_Initial</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1MeanFilter_1aef414a0743081364ac1a877e8408b0bf" prot="private" virt="non-virtual"><scope>HamJet::RTE::Utilities::MeanFilter</scope><name>_samples</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1MeanFilter_1ac8766e58fb40e79e9bfb809594e68c3f" prot="private" virt="non-virtual"><scope>HamJet::RTE::Utilities::MeanFilter</scope><name>_Taps</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1MeanFilter_1a055861439a6e94df1a496ae1acb71d8a" prot="private" virt="non-virtual"><scope>HamJet::RTE::Utilities::MeanFilter</scope><name>_totalSum</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1MeanFilter_1a3c773569eb146dc4aaa7ea67249ca83c" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::MeanFilter</scope><name>Add</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1MeanFilter_1ab723790747bf2d948cd81b147aeeb33d" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::MeanFilter</scope><name>Filter</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1MeanFilter_1afcad4cc156cd6f0a129b15df7afa5a95" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::MeanFilter</scope><name>MeanFilter</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1MeanFilter_1a3e56bf207eabcd6502c1b864f1634723" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::MeanFilter</scope><name>Value</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

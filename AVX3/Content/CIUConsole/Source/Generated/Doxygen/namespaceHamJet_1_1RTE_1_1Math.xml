@@ -1,0 +1,1599 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="namespaceHamJet_1_1RTE_1_1Math" kind="namespace" language="C++">
+    <compoundname>HamJet::RTE::Math</compoundname>
+    <innerclass refid="classHamJet_1_1RTE_1_1Math_1_1Average" prot="public">HamJet::RTE::Math::Average</innerclass>
+    <innerclass refid="classHamJet_1_1RTE_1_1Math_1_1Integrator" prot="public">HamJet::RTE::Math::Integrator</innerclass>
+    <innerclass refid="structHamJet_1_1RTE_1_1Math_1_1Quaternion" prot="public">HamJet::RTE::Math::Quaternion</innerclass>
+    <innerclass refid="classHamJet_1_1RTE_1_1Math_1_1Random" prot="public">HamJet::RTE::Math::Random</innerclass>
+    <innernamespace refid="namespaceHamJet_1_1RTE_1_1Math_1_1PeriodicWaveform">HamJet::RTE::Math::PeriodicWaveform</innernamespace>
+    <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="namespaceHamJet_1_1RTE_1_1Math_1a3b43d1e8ad2818eb58b70d4ce5041351" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+          <param>
+            <type>typename BaseT</type>
+          </param>
+          <param>
+            <type>uint32_t</type>
+            <declname>N</declname>
+            <defname>N</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classHamJet_1_1RTE_1_1Math_1_1Average" kindref="compound">Average</ref>&lt; T, BaseT, N, int64_t &gt;</type>
+        <definition>using HamJet::RTE::Math::IntegerAverage =  Average&lt;T, BaseT, N, int64_t&gt;</definition>
+        <argsstring></argsstring>
+        <name>IntegerAverage</name>
+        <qualifiedname>HamJet::RTE::Math::IntegerAverage</qualifiedname>
+        <briefdescription>
+<para>An <ref refid="classHamJet_1_1RTE_1_1Math_1_1Average" kindref="compound">Average</ref> that supports up to ( 64 - log2(N) ) bit wide signed types, and ( 63 - log2(N) ) bit wide unsigned types. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Rounds the final value to the nearest integer. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Average.h" line="107" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Average.h" bodystart="107" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="namespaceHamJet_1_1RTE_1_1Math_1adb13dc50053a619c9e09dbcad2376f02" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>uint32_t</type>
+            <declname>N</declname>
+            <defname>N</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classHamJet_1_1RTE_1_1Math_1_1Average" kindref="compound">Average</ref>&lt; float, float, N, float &gt;</type>
+        <definition>using HamJet::RTE::Math::FloatAverage =  Average&lt;float, float, N, float&gt;</definition>
+        <argsstring></argsstring>
+        <name>FloatAverage</name>
+        <qualifiedname>HamJet::RTE::Math::FloatAverage</qualifiedname>
+        <briefdescription>
+<para>An <ref refid="classHamJet_1_1RTE_1_1Math_1_1Average" kindref="compound">Average</ref> that supports floating point types. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>May lose precision with high N. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Average.h" line="113" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Average.h" bodystart="113" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="namespaceHamJet_1_1RTE_1_1Math_1a6bd08d8af488365491d0a7cdb016e5b1" prot="public" static="no" constexpr="yes" mutable="no">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T HamJet::RTE::Math::Pi</definition>
+        <argsstring></argsstring>
+        <name>Pi</name>
+        <qualifiedname>HamJet::RTE::Math::Pi</qualifiedname>
+        <initializer>= static_cast&lt;T&gt;( <ref refid="Geometry_8h_1ac58cbaeae310f551049f77b7c098599e" kindref="member">MATH_PI</ref> )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" line="23" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" bodystart="23" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespaceHamJet_1_1RTE_1_1Math_1a0743503f267beecef6b3afc608f59810" prot="public" static="no" constexpr="yes" mutable="no">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T HamJet::RTE::Math::TwoPi</definition>
+        <argsstring></argsstring>
+        <name>TwoPi</name>
+        <qualifiedname>HamJet::RTE::Math::TwoPi</qualifiedname>
+        <initializer>= static_cast&lt;T&gt;( <ref refid="Geometry_8h_1a56296334ffdd8edad8bb96c2062e2704" kindref="member">MATH_2PI</ref> )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" line="26" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespaceHamJet_1_1RTE_1_1Math_1ad49341b62cae39394e7639fd027f17f3" prot="public" static="no" constexpr="yes" mutable="no">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T HamJet::RTE::Math::RadiansToDegreesScale</definition>
+        <argsstring></argsstring>
+        <name>RadiansToDegreesScale</name>
+        <qualifiedname>HamJet::RTE::Math::RadiansToDegreesScale</qualifiedname>
+        <initializer>{ T{180} / <ref refid="namespaceHamJet_1_1RTE_1_1Math_1a6bd08d8af488365491d0a7cdb016e5b1" kindref="member">Pi</ref>&lt;T&gt; }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" line="29" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" bodystart="29" bodyend="29"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespaceHamJet_1_1RTE_1_1Math_1a7de302ea9856b8bfaf6b2f2131719073" prot="public" static="no" constexpr="yes" mutable="no">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T HamJet::RTE::Math::DegreesToRadiansScale</definition>
+        <argsstring></argsstring>
+        <name>DegreesToRadiansScale</name>
+        <qualifiedname>HamJet::RTE::Math::DegreesToRadiansScale</qualifiedname>
+        <initializer>{ <ref refid="namespaceHamJet_1_1RTE_1_1Math_1a6bd08d8af488365491d0a7cdb016e5b1" kindref="member">Pi</ref>&lt;T&gt; / T{180} }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" line="32" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" bodystart="32" bodyend="32"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespaceHamJet_1_1RTE_1_1Math_1adf28491dadac227b946d812cfc14d8c0" prot="public" static="no" extern="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Math_1_1Random" kindref="compound">Random</ref></type>
+        <definition>Random HamJet::RTE::Math::GlobalRandom</definition>
+        <argsstring></argsstring>
+        <name>GlobalRandom</name>
+        <qualifiedname>HamJet::RTE::Math::GlobalRandom</qualifiedname>
+        <briefdescription>
+<para>The Global <ref refid="classHamJet_1_1RTE_1_1Math_1_1Random" kindref="compound">Random</ref> Number Generator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Should be seeded with something unique to the Application, for example in embedded applications the Node GUID. This will make it more unique to the Application instance but also repeatable across power cycles and very predictable, which may be a positive or a negative depending on the use case. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Random.h" line="61" column="19" declfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Random.h" declline="61" declcolumn="19"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a7508c3e5ef5e4feafa20523e7c0d4c20" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>static T HamJet::RTE::Math::Max</definition>
+        <argsstring>(T left, T right)</argsstring>
+        <name>Max</name>
+        <qualifiedname>HamJet::RTE::Math::Max</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>left</declname>
+        </param>
+        <param>
+          <type>T</type>
+          <declname>right</declname>
+        </param>
+        <briefdescription>
+<para>Returns the maximum of two values. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Note that constant values may have to be cast to match the template type. This is deliberate as the annoyance of adding the cast is better than the accidental usage of a type-unsafe version.</para>
+<para>For example, use uint16_t a = Math::Max(b, uint16_t (MY_CONSTANT)) </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="29" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" bodystart="29" bodyend="29"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a547446815a25b2ff22316a92e77b8a78" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>static T HamJet::RTE::Math::Max</definition>
+        <argsstring>(T a, T b, T c)</argsstring>
+        <name>Max</name>
+        <qualifiedname>HamJet::RTE::Math::Max</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>a</declname>
+        </param>
+        <param>
+          <type>T</type>
+          <declname>b</declname>
+        </param>
+        <param>
+          <type>T</type>
+          <declname>c</declname>
+        </param>
+        <briefdescription>
+<para>Three parameter version of max. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="33" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" bodystart="33" bodyend="33"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1aafff1a15ef78a356c580bedeffe796c8" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>static T HamJet::RTE::Math::Max</definition>
+        <argsstring>(T a, T b, T c, T d)</argsstring>
+        <name>Max</name>
+        <qualifiedname>HamJet::RTE::Math::Max</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>a</declname>
+        </param>
+        <param>
+          <type>T</type>
+          <declname>b</declname>
+        </param>
+        <param>
+          <type>T</type>
+          <declname>c</declname>
+        </param>
+        <param>
+          <type>T</type>
+          <declname>d</declname>
+        </param>
+        <briefdescription>
+<para>Four parameter version of max. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="37" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" bodystart="37" bodyend="37"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a37abd7d0359b524329ecc7a96f227706" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+          <param>
+            <type>uint32_t</type>
+            <declname>Size</declname>
+            <defname>Size</defname>
+          </param>
+        </templateparamlist>
+        <type>uint32_t</type>
+        <definition>static uint32_t HamJet::RTE::Math::MaxIndex</definition>
+        <argsstring>(T(&amp;items)[Size])</argsstring>
+        <name>MaxIndex</name>
+        <qualifiedname>HamJet::RTE::Math::MaxIndex</qualifiedname>
+        <param>
+          <type>T(&amp;)</type>
+          <declname>items</declname>
+          <array>[Size]</array>
+        </param>
+        <briefdescription>
+<para>Return the index of the largest array item In the case of duplicate largest entries, returns the index of the first occurrence. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="42" column="21" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" bodystart="42" bodyend="55"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1ab598daee51418fed0627ef544c5003df" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>static T HamJet::RTE::Math::Min</definition>
+        <argsstring>(T left, T right)</argsstring>
+        <name>Min</name>
+        <qualifiedname>HamJet::RTE::Math::Min</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>left</declname>
+        </param>
+        <param>
+          <type>T</type>
+          <declname>right</declname>
+        </param>
+        <briefdescription>
+<para>Returns the minimum of two values. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para>Max </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="62" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" bodystart="62" bodyend="62"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a811523ae7e14c2d6a8c43ae0dde86003" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>static T HamJet::RTE::Math::Min</definition>
+        <argsstring>(T a, T b, T c)</argsstring>
+        <name>Min</name>
+        <qualifiedname>HamJet::RTE::Math::Min</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>a</declname>
+        </param>
+        <param>
+          <type>T</type>
+          <declname>b</declname>
+        </param>
+        <param>
+          <type>T</type>
+          <declname>c</declname>
+        </param>
+        <briefdescription>
+<para>Three parameter version of min. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="66" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" bodystart="66" bodyend="66"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1aa853e656012cbe4f51e86e02e8b60885" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>static T HamJet::RTE::Math::Min</definition>
+        <argsstring>(T a, T b, T c, T d)</argsstring>
+        <name>Min</name>
+        <qualifiedname>HamJet::RTE::Math::Min</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>a</declname>
+        </param>
+        <param>
+          <type>T</type>
+          <declname>b</declname>
+        </param>
+        <param>
+          <type>T</type>
+          <declname>c</declname>
+        </param>
+        <param>
+          <type>T</type>
+          <declname>d</declname>
+        </param>
+        <briefdescription>
+<para>Four parameter version of min. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="70" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" bodystart="70" bodyend="70"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1ab823b51e7d807a23962b5e758a9ad914" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>static T HamJet::RTE::Math::Limit</definition>
+        <argsstring>(T val, T min, T max)</argsstring>
+        <name>Limit</name>
+        <qualifiedname>HamJet::RTE::Math::Limit</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>val</declname>
+        </param>
+        <param>
+          <type>T</type>
+          <declname>min</declname>
+        </param>
+        <param>
+          <type>T</type>
+          <declname>max</declname>
+        </param>
+        <briefdescription>
+<para>Limit a value to between min and max. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="74" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" bodystart="74" bodyend="74"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a70cc8c20edfe6637addbaad298407982" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>static T HamJet::RTE::Math::LimitBipolar</definition>
+        <argsstring>(T val, T range)</argsstring>
+        <name>LimitBipolar</name>
+        <qualifiedname>HamJet::RTE::Math::LimitBipolar</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>val</declname>
+        </param>
+        <param>
+          <type>T</type>
+          <declname>range</declname>
+        </param>
+        <briefdescription>
+<para>Limit a value to between +/-range. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="78" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" bodystart="78" bodyend="78"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a8bcac694ed84e482d079b771a2985427" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>static T HamJet::RTE::Math::Abs</definition>
+        <argsstring>(T value)</argsstring>
+        <name>Abs</name>
+        <qualifiedname>HamJet::RTE::Math::Abs</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Returns the absolute value. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="82" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" bodystart="82" bodyend="89"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1aa06e1fd730d8d75eb171426f15e0ef18" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>static bool HamJet::RTE::Math::Equals</definition>
+        <argsstring>(T valueA, T valueB, T delta)</argsstring>
+        <name>Equals</name>
+        <qualifiedname>HamJet::RTE::Math::Equals</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>valueA</declname>
+        </param>
+        <param>
+          <type>T</type>
+          <declname>valueB</declname>
+        </param>
+        <param>
+          <type>T</type>
+          <declname>delta</declname>
+        </param>
+        <briefdescription>
+<para>Tests for equality between two values, up to a given delta. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If two values differ by exactly the delta, they are considered equal. Note that this implementation protects against cases where the difference is greater than the maximum size of the type T (possible with signed types). Something to be careful of with templates! </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="97" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" bodystart="97" bodyend="117"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1ab798ebbdb2f0d5f45e3a8c7102c035e2" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>static bool HamJet::RTE::Math::EqualsExclusive</definition>
+        <argsstring>(T valueA, T valueB, T delta)</argsstring>
+        <name>EqualsExclusive</name>
+        <qualifiedname>HamJet::RTE::Math::EqualsExclusive</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>valueA</declname>
+        </param>
+        <param>
+          <type>T</type>
+          <declname>valueB</declname>
+        </param>
+        <param>
+          <type>T</type>
+          <declname>delta</declname>
+        </param>
+        <briefdescription>
+<para>Tests for equality between two values, up to a given delta. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If two values differ by exactly the delta, they are considered unequal (hence, exclusive). Note that this implementation protects against cases where the difference is greater than the maximum size of the type T (possible with signed types). Something to be careful of with templates! </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="125" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" bodystart="125" bodyend="145"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1aff0e743b38def55d337674789c3a7970" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>int8_t</type>
+        <definition>static int8_t HamJet::RTE::Math::Sign</definition>
+        <argsstring>(T value)</argsstring>
+        <name>Sign</name>
+        <qualifiedname>HamJet::RTE::Math::Sign</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Returns the sign of a value. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="149" column="19" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" bodystart="149" bodyend="160"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a5290446ac933264ef6e93c9ead03cf31" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T HamJet::RTE::Math::SubtractOnlyToZero</definition>
+        <argsstring>(T a, T b)</argsstring>
+        <name>SubtractOnlyToZero</name>
+        <qualifiedname>HamJet::RTE::Math::SubtractOnlyToZero</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>a</declname>
+        </param>
+        <param>
+          <type>T</type>
+          <declname>b</declname>
+        </param>
+        <briefdescription>
+<para>Subtract b from a, however if the result would cross zero, saturate at zero instead. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Works for both signed and unsigned types.</para>
+<para>In the unsigned case this is actually a general saturating subtraction, as it always prevents underflow, and you can&apos;t overflow from subtracting two unsigned numbers. In the signed case, it is still possible to overflow at the max and min numeric limits of T, for signed T, and going past zero is not underflow, so it is not a saturating subtraction in the same sense as it is for unsigned T. However it can still be useful to model processes where an action hits a stop at 0, from either the positive or negative direction. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="172" column="7" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" bodystart="172" bodyend="210"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a4628923f842b3e22e48903811f6afcc0" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float HamJet::RTE::Math::Mod</definition>
+        <argsstring>(float x, float y)</argsstring>
+        <name>Mod</name>
+        <qualifiedname>HamJet::RTE::Math::Mod</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>y</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="212" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" bodystart="212" bodyend="215"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1ab78d4af34d648a0ea33a6415612fdb4a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>float</type>
+        <definition>float HamJet::RTE::Math::Modf</definition>
+        <argsstring>(float value, float &amp;integer)</argsstring>
+        <name>Modf</name>
+        <qualifiedname>HamJet::RTE::Math::Modf</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>float &amp;</type>
+          <declname>integer</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="217" column="11" declfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" declline="217" declcolumn="11"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1af682684bf4635f94427ff82cfabb1b95" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool HamJet::RTE::Math::IsFinite</definition>
+        <argsstring>(float value)</argsstring>
+        <name>IsFinite</name>
+        <qualifiedname>HamJet::RTE::Math::IsFinite</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="220" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" bodystart="220" bodyend="226"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1aa59dad50c5ea111715eb81d28a01f702" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool HamJet::RTE::Math::IsFinite</definition>
+        <argsstring>(double value)</argsstring>
+        <name>IsFinite</name>
+        <qualifiedname>HamJet::RTE::Math::IsFinite</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="228" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" bodystart="228" bodyend="234"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a137d881742411cb763a67d7947383881" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float HamJet::RTE::Math::FiniteOrElse</definition>
+        <argsstring>(float value, float otherwise)</argsstring>
+        <name>FiniteOrElse</name>
+        <qualifiedname>HamJet::RTE::Math::FiniteOrElse</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>otherwise</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="236" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" bodystart="236" bodyend="239"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a07bd5410bcf95cfaf6cf30461fb98423" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double HamJet::RTE::Math::FiniteOrElse</definition>
+        <argsstring>(double value, double otherwise)</argsstring>
+        <name>FiniteOrElse</name>
+        <qualifiedname>HamJet::RTE::Math::FiniteOrElse</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>otherwise</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="241" column="19" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" bodystart="241" bodyend="244"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a2f8b27faf50158af206139951789b677" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>static constexpr T HamJet::RTE::Math::Square</definition>
+        <argsstring>(T x)</argsstring>
+        <name>Square</name>
+        <qualifiedname>HamJet::RTE::Math::Square</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="247" column="24" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" bodystart="247" bodyend="251"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a071d8ebe9ab34b67e577f1640d0c5bfd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint16_t</type>
+        <definition>uint16_t HamJet::RTE::Math::SquareRoot</definition>
+        <argsstring>(uint32_t x)</argsstring>
+        <name>SquareRoot</name>
+        <qualifiedname>HamJet::RTE::Math::SquareRoot</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="253" column="14" declfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" declline="253" declcolumn="14"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1aceffeb3192d5f61a29bad778cd1433b1" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>static float HamJet::RTE::Math::SquareRoot</definition>
+        <argsstring>(float x)</argsstring>
+        <name>SquareRoot</name>
+        <qualifiedname>HamJet::RTE::Math::SquareRoot</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="255" column="25" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" bodystart="255" bodyend="258"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a1afeca34ab5d18ea5b4f0e12bd7550d6" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>static double HamJet::RTE::Math::SquareRoot</definition>
+        <argsstring>(double x)</argsstring>
+        <name>SquareRoot</name>
+        <qualifiedname>HamJet::RTE::Math::SquareRoot</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="260" column="26" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" bodystart="260" bodyend="263"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a2b41a10a0a29b090d60f7fe5da8fb4d9" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>static float HamJet::RTE::Math::CubeRoot</definition>
+        <argsstring>(float x)</argsstring>
+        <name>CubeRoot</name>
+        <qualifiedname>HamJet::RTE::Math::CubeRoot</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="265" column="25" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" bodystart="265" bodyend="268"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a645585a76ed5a747ed999638c6d6ee04" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>static double HamJet::RTE::Math::CubeRoot</definition>
+        <argsstring>(double x)</argsstring>
+        <name>CubeRoot</name>
+        <qualifiedname>HamJet::RTE::Math::CubeRoot</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="270" column="26" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" bodystart="270" bodyend="273"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a154e179d5587e70440324ee143662870" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>static T HamJet::RTE::Math::Cube</definition>
+        <argsstring>(T x)</argsstring>
+        <name>Cube</name>
+        <qualifiedname>HamJet::RTE::Math::Cube</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="276" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" bodystart="276" bodyend="280"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a9b8c9f4680a6fdd7619ab5c126b39057" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>static bool HamJet::RTE::Math::IsPowerOf2</definition>
+        <argsstring>(T x)</argsstring>
+        <name>IsPowerOf2</name>
+        <qualifiedname>HamJet::RTE::Math::IsPowerOf2</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="283" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" bodystart="283" bodyend="286"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a80e8776096bc11737fe4d8bdd67fc32f" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>static float HamJet::RTE::Math::Power</definition>
+        <argsstring>(float x, float y)</argsstring>
+        <name>Power</name>
+        <qualifiedname>HamJet::RTE::Math::Power</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>y</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="288" column="25" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" bodystart="288" bodyend="291"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a75ac5aabc7bc1c8cd8f05ab3756fb488" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>static float HamJet::RTE::Math::Log</definition>
+        <argsstring>(float x)</argsstring>
+        <name>Log</name>
+        <qualifiedname>HamJet::RTE::Math::Log</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="293" column="25" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" bodystart="293" bodyend="296"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a38cd785dbc97553fc7f4eeb82b9e6c64" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>static float HamJet::RTE::Math::Exp</definition>
+        <argsstring>(float x)</argsstring>
+        <name>Exp</name>
+        <qualifiedname>HamJet::RTE::Math::Exp</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="298" column="25" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" bodystart="298" bodyend="301"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a801bf21ef4d0795e2e8e99202485ed9f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>static T HamJet::RTE::Math::LogBase2</definition>
+        <argsstring>(T x)</argsstring>
+        <name>LogBase2</name>
+        <qualifiedname>HamJet::RTE::Math::LogBase2</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="304" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" bodystart="304" bodyend="309"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a1d99f2dbdf8949ac1f0c48ebaf130a4f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>static T HamJet::RTE::Math::Ceil</definition>
+        <argsstring>(T num, T div)</argsstring>
+        <name>Ceil</name>
+        <qualifiedname>HamJet::RTE::Math::Ceil</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>num</declname>
+        </param>
+        <param>
+          <type>T</type>
+          <declname>div</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="312" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" bodystart="312" bodyend="322"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a2c0874be0a91826f966ac68994745c4e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>static T HamJet::RTE::Math::Round</definition>
+        <argsstring>(T num, T div)</argsstring>
+        <name>Round</name>
+        <qualifiedname>HamJet::RTE::Math::Round</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>num</declname>
+        </param>
+        <param>
+          <type>T</type>
+          <declname>div</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="325" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" bodystart="325" bodyend="336"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1ac886d901492749e6e52b5d25baca1741" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T HamJet::RTE::Math::Divide</definition>
+        <argsstring>(T num, T div)</argsstring>
+        <name>Divide</name>
+        <qualifiedname>HamJet::RTE::Math::Divide</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>num</declname>
+        </param>
+        <param>
+          <type>T</type>
+          <declname>div</declname>
+        </param>
+        <briefdescription>
+<para>Divide one number by another. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Rounds to the nearest integer if the type requires it. May seem strange at first glance but it&apos;s useful in templated classes that need to deal with both integers and floats and want to round integer division but not floating point. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="345" column="7" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" bodystart="345" bodyend="348"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a525aa7d1d8eef862363118f345884458" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+        </templateparamlist>
+        <type>float</type>
+        <definition>float HamJet::RTE::Math::Divide</definition>
+        <argsstring>(float num, float div)</argsstring>
+        <name>Divide</name>
+        <qualifiedname>HamJet::RTE::Math::Divide</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>num</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>div</declname>
+        </param>
+        <briefdescription>
+<para>Explicit specialisation to not round floating point numbers to the nearest integer when dividing. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="354" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" bodystart="354" bodyend="357"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a3af565f9dea922efc2caa6be8bb2b3ac" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+        </templateparamlist>
+        <type>double</type>
+        <definition>double HamJet::RTE::Math::Divide</definition>
+        <argsstring>(double num, double div)</argsstring>
+        <name>Divide</name>
+        <qualifiedname>HamJet::RTE::Math::Divide</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>num</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>div</declname>
+        </param>
+        <briefdescription>
+<para>Explicit specialisation to not round double precision floating point numbers to the nearest integer when dividing. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="363" column="19" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" bodystart="363" bodyend="366"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a90218daf1e4e3afdba7d193f34d541e1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t HamJet::RTE::Math::RoundToInt32</definition>
+        <argsstring>(float value)</argsstring>
+        <name>RoundToInt32</name>
+        <qualifiedname>HamJet::RTE::Math::RoundToInt32</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="368" column="20" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" bodystart="368" bodyend="386"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1ac06d09d4a6fd355e8db8ecbb70538338" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>static constexpr bool HamJet::RTE::Math::AreEqual</definition>
+        <argsstring>(T a, T b)</argsstring>
+        <name>AreEqual</name>
+        <qualifiedname>HamJet::RTE::Math::AreEqual</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>a</declname>
+        </param>
+        <param>
+          <type>T</type>
+          <declname>b</declname>
+        </param>
+        <briefdescription>
+<para>Test whether two numbers are equal. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="391" column="27" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" bodystart="391" bodyend="394"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a7732018390079a61351fb2b595703be6" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+          <param>
+            <type>typename ...</type>
+            <declname>Ts</declname>
+            <defname>Ts</defname>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>static constexpr bool HamJet::RTE::Math::AreEqual</definition>
+        <argsstring>(T a, T b, Ts... bs)</argsstring>
+        <name>AreEqual</name>
+        <qualifiedname>HamJet::RTE::Math::AreEqual</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>a</declname>
+        </param>
+        <param>
+          <type>T</type>
+          <declname>b</declname>
+        </param>
+        <param>
+          <type>Ts...</type>
+          <declname>bs</declname>
+        </param>
+        <briefdescription>
+<para>Test whether an arbitrary number of numbers are equal. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="399" column="27" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" bodystart="399" bodyend="408"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a366a8fdb05eb7cc119a94fd41e2c6e54" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T HamJet::RTE::Math::CountSetBits</definition>
+        <argsstring>(T x)</argsstring>
+        <name>CountSetBits</name>
+        <qualifiedname>HamJet::RTE::Math::CountSetBits</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+<para>Get the count of set bits in x Most efficient when most bits are 0. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Binary.h" line="20" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Binary.h" bodystart="20" bodyend="31"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a95139537c1bf9c619e31a08f39d88120" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>uint8_t</type>
+        <definition>uint8_t HamJet::RTE::Math::LeastSetBit</definition>
+        <argsstring>(T x)</argsstring>
+        <name>LeastSetBit</name>
+        <qualifiedname>HamJet::RTE::Math::LeastSetBit</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+<para>Get the index of the least set bit in x, ie LeastSetBit( 1 &lt;&lt; N ) = N Returns sizeof(T) * 8 when none are set. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Binary.h" line="38" column="13" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Binary.h" bodystart="38" bodyend="49"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a0a0b187000642a8531776f5ca2a39158" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T HamJet::RTE::Math::ReverseBits</definition>
+        <argsstring>(T x)</argsstring>
+        <name>ReverseBits</name>
+        <qualifiedname>HamJet::RTE::Math::ReverseBits</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+<para>Reverse the bits of x. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Binary.h" line="54" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Binary.h" bodystart="54" bodyend="64"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a2b216200e1ae7a2a028d8ff6a0306f8c" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::RTE::Math::RoundBitsToByteBoundary</definition>
+        <argsstring>(uint32_t bitCount)</argsstring>
+        <name>RoundBitsToByteBoundary</name>
+        <qualifiedname>HamJet::RTE::Math::RoundBitsToByteBoundary</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>bitCount</declname>
+        </param>
+        <briefdescription>
+<para>Round the given number of bits up to the next byte boundary (multiple of 8). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If the number of bits is already a multiple of 8, this does nothing. If the number of bits is 0, this also does nothing (0 is a multiple of 8). This can be used to calculate the bit-width of byte-aligned serialised fields. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Binary.h" line="71" column="24" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Binary.h" bodystart="71" bodyend="76"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1aeecc28e772f5c3953b9b23d0b5ff38be" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>static T HamJet::RTE::Math::RadiansToDegrees</definition>
+        <argsstring>(T radians)</argsstring>
+        <name>RadiansToDegrees</name>
+        <qualifiedname>HamJet::RTE::Math::RadiansToDegrees</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>radians</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" line="35" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" bodystart="35" bodyend="39"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a20fed41dba1a1a16f277dbdd958b6997" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>static T HamJet::RTE::Math::DegreesToRadians</definition>
+        <argsstring>(T degrees)</argsstring>
+        <name>DegreesToRadians</name>
+        <qualifiedname>HamJet::RTE::Math::DegreesToRadians</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>degrees</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" line="42" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" bodystart="42" bodyend="46"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a713c307bb7b99201fde171e83df45450" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>float</type>
+        <definition>float HamJet::RTE::Math::Wrap</definition>
+        <argsstring>(float value)</argsstring>
+        <name>Wrap</name>
+        <qualifiedname>HamJet::RTE::Math::Wrap</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Wrap an arbitrary angle into the corresponding -180 to +179.9999. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Everything in radians of course (-PI to +PI)... </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" line="51" column="11" declfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" declline="51" declcolumn="11"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a54544d7876d94bfb30dc85670a70cb8e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>double</type>
+        <definition>double HamJet::RTE::Math::Wrap</definition>
+        <argsstring>(double value)</argsstring>
+        <name>Wrap</name>
+        <qualifiedname>HamJet::RTE::Math::Wrap</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Wrap an arbitrary angle into the corresponding -180 to +179.9999. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Everything in radians of course (-PI to +PI)... </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" line="56" column="12" declfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" declline="56" declcolumn="12"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a91a27072e6671e0e0d172ec07133bb1e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>float</type>
+        <definition>float HamJet::RTE::Math::ShortestAngularDistance</definition>
+        <argsstring>(float from, float to)</argsstring>
+        <name>ShortestAngularDistance</name>
+        <qualifiedname>HamJet::RTE::Math::ShortestAngularDistance</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>from</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>to</declname>
+        </param>
+        <briefdescription>
+<para>Get the shortest distance between two angles, from -180 to +180, Everything in radians of course (-PI to +PI)... </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" line="61" column="11" declfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" declline="61" declcolumn="11"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1ad0ac4a0ae484f404e016e975e4a25d43" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float HamJet::RTE::Math::Sin</definition>
+        <argsstring>(float value)</argsstring>
+        <name>Sin</name>
+        <qualifiedname>HamJet::RTE::Math::Sin</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" line="63" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" bodystart="63" bodyend="66"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a8828a5f285ca0bc5603e48f6ddcfe923" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double HamJet::RTE::Math::Sin</definition>
+        <argsstring>(double value)</argsstring>
+        <name>Sin</name>
+        <qualifiedname>HamJet::RTE::Math::Sin</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" line="68" column="19" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" bodystart="68" bodyend="71"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1aadd5486f8f37eb5230c08aec10e250d0" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float HamJet::RTE::Math::Cos</definition>
+        <argsstring>(float value)</argsstring>
+        <name>Cos</name>
+        <qualifiedname>HamJet::RTE::Math::Cos</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" line="73" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" bodystart="73" bodyend="76"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a8fbca2705ff6adb068b30735cb013ca0" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double HamJet::RTE::Math::Cos</definition>
+        <argsstring>(double value)</argsstring>
+        <name>Cos</name>
+        <qualifiedname>HamJet::RTE::Math::Cos</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" line="78" column="19" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" bodystart="78" bodyend="81"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a65b62f03ad82c4b2e9919f29f97873d3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float HamJet::RTE::Math::Tan</definition>
+        <argsstring>(float value)</argsstring>
+        <name>Tan</name>
+        <qualifiedname>HamJet::RTE::Math::Tan</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" line="83" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" bodystart="83" bodyend="86"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1af1e3a4af1ce0a49112287bba6be8b45b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double HamJet::RTE::Math::Tan</definition>
+        <argsstring>(double value)</argsstring>
+        <name>Tan</name>
+        <qualifiedname>HamJet::RTE::Math::Tan</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" line="88" column="19" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" bodystart="88" bodyend="91"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a8a156b5b7df82a0bb662320945048772" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>static float HamJet::RTE::Math::ACos</definition>
+        <argsstring>(float value)</argsstring>
+        <name>ACos</name>
+        <qualifiedname>HamJet::RTE::Math::ACos</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" line="93" column="25" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" bodystart="93" bodyend="96"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a89977a63ef79534cd94a055a6138ed15" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>static double HamJet::RTE::Math::ACos</definition>
+        <argsstring>(double value)</argsstring>
+        <name>ACos</name>
+        <qualifiedname>HamJet::RTE::Math::ACos</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" line="98" column="26" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" bodystart="98" bodyend="101"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1abb5208701061c1dc62331e34fd45f98f" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>static float HamJet::RTE::Math::ATan2</definition>
+        <argsstring>(float Y, float X)</argsstring>
+        <name>ATan2</name>
+        <qualifiedname>HamJet::RTE::Math::ATan2</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>Y</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>X</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" line="103" column="25" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" bodystart="103" bodyend="108"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1ae44cc0518a8a1bde39aa62e0bf453c36" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>static double HamJet::RTE::Math::ATan2</definition>
+        <argsstring>(double Y, double X)</argsstring>
+        <name>ATan2</name>
+        <qualifiedname>HamJet::RTE::Math::ATan2</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>Y</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>X</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" line="110" column="26" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" bodystart="110" bodyend="115"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceHamJet_1_1RTE_1_1Math_1a0fd815fa7639af8f35db2d3ed9fbb51e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>static T HamJet::RTE::Math::Magnitude</definition>
+        <argsstring>(T x, T y)</argsstring>
+        <name>Magnitude</name>
+        <qualifiedname>HamJet::RTE::Math::Magnitude</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>T</type>
+          <declname>y</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" line="118" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Geometry.h" bodystart="118" bodyend="121"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A very average class. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Provides constants and static methods for common binary functions. </para>
+    </detaileddescription>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Math/Arithmetic.h" line="17" column="1"/>
+  </compounddef>
+</doxygen>

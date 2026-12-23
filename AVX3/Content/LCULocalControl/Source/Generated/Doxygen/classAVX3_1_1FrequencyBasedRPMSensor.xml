@@ -1,0 +1,186 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1FrequencyBasedRPMSensor" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::FrequencyBasedRPMSensor</compoundname>
+    <basecompoundref refid="classAVX3_1_1Sensor" prot="public" virt="non-virtual">AVX3::Sensor&lt; HamJet::Types::HJTypes::RPM &gt;</basecompoundref>
+    <includes refid="RPMSensor_8h" local="no">RPMSensor.h</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1FrequencyBasedRPMSensor_1a397f5e8a39f716170f047cfb12f6e687" prot="private" static="no" mutable="no">
+        <type><ref refid="namespaceHamJet_1_1Drivers_1_1HWMap_1a7c4f6e6148ae21d4859ffde220049835" kindref="member">HamJet::Drivers::HWMap::PulseInChannel</ref></type>
+        <definition>HamJet::Drivers::HWMap::PulseInChannel AVX3::FrequencyBasedRPMSensor::_sensorChannel</definition>
+        <argsstring></argsstring>
+        <name>_sensorChannel</name>
+        <qualifiedname>AVX3::FrequencyBasedRPMSensor::_sensorChannel</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/RPMSensor.h" line="72" column="48" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/RPMSensor.h" bodystart="72" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1FrequencyBasedRPMSensor_1a64cbb5bc6f8ebe694904d74a9339fcf7" prot="private" static="no" mutable="no">
+        <type>HamJet::Types::HJTypes::Gain</type>
+        <definition>HamJet::Types::HJTypes::Gain AVX3::FrequencyBasedRPMSensor::_frequencyToRPMGain</definition>
+        <argsstring></argsstring>
+        <name>_frequencyToRPMGain</name>
+        <qualifiedname>AVX3::FrequencyBasedRPMSensor::_frequencyToRPMGain</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/RPMSensor.h" line="73" column="38" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/RPMSensor.h" bodystart="73" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1FrequencyBasedRPMSensor_1aa2bbf1b0d099aa0b722356c9992f8793" prot="private" static="no" mutable="no">
+        <type>HamJet::Types::HJTypes::RPMBipolar</type>
+        <definition>HamJet::Types::HJTypes::RPMBipolar AVX3::FrequencyBasedRPMSensor::_rpmOffset</definition>
+        <argsstring></argsstring>
+        <name>_rpmOffset</name>
+        <qualifiedname>AVX3::FrequencyBasedRPMSensor::_rpmOffset</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/RPMSensor.h" line="74" column="44" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/RPMSensor.h" bodystart="74" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classAVX3_1_1FrequencyBasedRPMSensor_1a3f2bf03c5c113b21a2c994d91c47da40" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::FrequencyBasedRPMSensor::FrequencyBasedRPMSensor</definition>
+        <argsstring>()</argsstring>
+        <name>FrequencyBasedRPMSensor</name>
+        <qualifiedname>AVX3::FrequencyBasedRPMSensor::FrequencyBasedRPMSensor</qualifiedname>
+        <briefdescription>
+<para>Create a new RPM <ref refid="classAVX3_1_1Sensor" kindref="compound">Sensor</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Starts with RPM::Error and stays there until <ref refid="classAVX3_1_1FrequencyBasedRPMSensor_1aa21c65b5b7aabdbcf720f800584e06b4" kindref="member">Update()</ref> is called with a valid set-up </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/RPMSensor.h" line="58" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1FrequencyBasedRPMSensor_1aa21c65b5b7aabdbcf720f800584e06b4" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void AVX3::FrequencyBasedRPMSensor::Update</definition>
+        <argsstring>() override</argsstring>
+        <name>Update</name>
+        <qualifiedname>AVX3::FrequencyBasedRPMSensor::Update</qualifiedname>
+        <reimplements refid="classAVX3_1_1SensorBase_1abec95fdb06a55f281bdeabd84976fa1b">Update</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classAVX3_1_1SensorBase_1abec95fdb06a55f281bdeabd84976fa1b" kindref="member">Sensor::Update</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/RPMSensor.h" line="61" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1FrequencyBasedRPMSensor_1a4edf7517448a59322a927572e11edb71" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::FrequencyBasedRPMSensor::Assign</definition>
+        <argsstring>(HamJet::Drivers::HWMap::PulseInChannel sensorChannel)</argsstring>
+        <name>Assign</name>
+        <qualifiedname>AVX3::FrequencyBasedRPMSensor::Assign</qualifiedname>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Drivers_1_1HWMap_1a7c4f6e6148ae21d4859ffde220049835" kindref="member">HamJet::Drivers::HWMap::PulseInChannel</ref></type>
+          <declname>sensorChannel</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/RPMSensor.h" line="66" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1FrequencyBasedRPMSensor_1af6bb1111884e8e4a6ea924a2df9aff87" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::FrequencyBasedRPMSensor::Configure</definition>
+        <argsstring>(HamJet::Types::HJTypes::Gain frequencyToRPMGain, HamJet::Types::HJTypes::RPMBipolar rpmAtZeroHz)</argsstring>
+        <name>Configure</name>
+        <qualifiedname>AVX3::FrequencyBasedRPMSensor::Configure</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::Gain</type>
+          <declname>frequencyToRPMGain</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::RPMBipolar</type>
+          <declname>rpmAtZeroHz</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/RPMSensor.h" line="68" column="14"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>AVX3::FrequencyBasedRPMSensor</label>
+        <link refid="classAVX3_1_1FrequencyBasedRPMSensor"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AVX3::Sensor&lt; HamJet::Types::HJTypes::RPM &gt;</label>
+        <link refid="classAVX3_1_1Sensor"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>AVX3::SensorBase</label>
+        <link refid="classAVX3_1_1SensorBase"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>AVX3::FrequencyBasedRPMSensor</label>
+        <link refid="classAVX3_1_1FrequencyBasedRPMSensor"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AVX3::Sensor&lt; HamJet::Types::HJTypes::RPM &gt;</label>
+        <link refid="classAVX3_1_1Sensor"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>AVX3::SensorBase</label>
+        <link refid="classAVX3_1_1SensorBase"/>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/RPMSensor.h" line="53" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/RPMSensor.h" bodystart="54" bodyend="75"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1FrequencyBasedRPMSensor_1a64cbb5bc6f8ebe694904d74a9339fcf7" prot="private" virt="non-virtual"><scope>AVX3::FrequencyBasedRPMSensor</scope><name>_frequencyToRPMGain</name></member>
+      <member refid="classAVX3_1_1Sensor_1acc1e93a7090f28daff0f8b5e504983f1" prot="protected" virt="non-virtual"><scope>AVX3::FrequencyBasedRPMSensor</scope><name>_hardwareInvalid</name></member>
+      <member refid="classAVX3_1_1FrequencyBasedRPMSensor_1aa2bbf1b0d099aa0b722356c9992f8793" prot="private" virt="non-virtual"><scope>AVX3::FrequencyBasedRPMSensor</scope><name>_rpmOffset</name></member>
+      <member refid="classAVX3_1_1FrequencyBasedRPMSensor_1a397f5e8a39f716170f047cfb12f6e687" prot="private" virt="non-virtual"><scope>AVX3::FrequencyBasedRPMSensor</scope><name>_sensorChannel</name></member>
+      <member refid="classAVX3_1_1Sensor_1a550f492b5c17f279983b6acc1bc16b80" prot="protected" virt="non-virtual"><scope>AVX3::FrequencyBasedRPMSensor</scope><name>_value</name></member>
+      <member refid="classAVX3_1_1FrequencyBasedRPMSensor_1a4edf7517448a59322a927572e11edb71" prot="public" virt="non-virtual"><scope>AVX3::FrequencyBasedRPMSensor</scope><name>Assign</name></member>
+      <member refid="classAVX3_1_1FrequencyBasedRPMSensor_1af6bb1111884e8e4a6ea924a2df9aff87" prot="public" virt="non-virtual"><scope>AVX3::FrequencyBasedRPMSensor</scope><name>Configure</name></member>
+      <member refid="classAVX3_1_1Sensor_1a9b1bb0a0a53e960d60f8486084728f61" prot="public" virt="non-virtual"><scope>AVX3::FrequencyBasedRPMSensor</scope><name>ErrorValue</name></member>
+      <member refid="classAVX3_1_1FrequencyBasedRPMSensor_1a3f2bf03c5c113b21a2c994d91c47da40" prot="public" virt="non-virtual"><scope>AVX3::FrequencyBasedRPMSensor</scope><name>FrequencyBasedRPMSensor</name></member>
+      <member refid="classAVX3_1_1Sensor_1afd0952cec64209286e36ba58133c9163" prot="protected" virt="non-virtual"><scope>AVX3::FrequencyBasedRPMSensor</scope><name>Invalidate</name></member>
+      <member refid="classAVX3_1_1SensorBase_1a8e1951df0b4742f95213e37054985ab7" prot="public" virt="non-virtual"><scope>AVX3::FrequencyBasedRPMSensor</scope><name>ResistorMax</name></member>
+      <member refid="classAVX3_1_1Sensor_1adad3ccac4991c909ee8ed16d85532456" prot="public" virt="non-virtual"><scope>AVX3::FrequencyBasedRPMSensor</scope><name>Sensor</name></member>
+      <member refid="classAVX3_1_1SensorBase_1a1fbb1f882c7289ef1f23ddf36e2b5aaf" prot="public" virt="virtual"><scope>AVX3::FrequencyBasedRPMSensor</scope><name>SensorState</name></member>
+      <member refid="classAVX3_1_1FrequencyBasedRPMSensor_1aa21c65b5b7aabdbcf720f800584e06b4" prot="public" virt="virtual"><scope>AVX3::FrequencyBasedRPMSensor</scope><name>Update</name></member>
+      <member refid="classAVX3_1_1Sensor_1a2a365fc24f779ef4b8333f0f892b5774" prot="public" virt="non-virtual"><scope>AVX3::FrequencyBasedRPMSensor</scope><name>Value</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

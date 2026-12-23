@@ -1,0 +1,96 @@
+## Template for the implementation of C# Version Number definition.
+##
+## @file VersionNumber.cs.tmpl
+## @date 15/02/2016
+##
+<% import sys %>\
+<% import os %>\
+<%
+    # Start with a pile of pre-processing to get things nicely arranged for easy use later...
+    doc = params['doc']
+    helpers = params['helpers']
+
+    defines = params['defines']
+    build = defines.get('BUILD_NUMBER', '0')
+    BuildNum = int(build, 0)
+
+    if doc.version.package is not None:
+        if doc.version.package.PatchNum is not None:
+            PackagePatchStr = '.' + str(doc.version.package.PatchNum)
+        else:
+            PackagePatchStr = ''
+%>\
+/// ${doc.version.description}.
+///
+/// Automagically generated - Do not edit!
+///
+/// For an explanation of Versioning in HJ code, see:
+/// "\\hamctl\Information Libraries\Activities Library\Asset Activities\Control Systems\AVX3\Development\Design\2015-01 Source Code Organisation\Deliverables\Software Versioning.pdf"
+///
+/// Generator:
+///     ${helpers.standardise_gen_path(sys.argv[0])}
+/// XML Model:
+///     ${helpers.standardise_gen_path(params['model'].__file__)}
+/// Generator Command Line:
+///     ${' '.join(sys.argv[1:])}
+///
+
+using System;
+
+namespace HamJet.Versioning
+{
+    // PENDING:(WLF:) This should be part of HamJet.Services.Characteristics.Identity...
+    enum VersionStage
+    {
+        Release = 0,
+        ReleaseCandidate,
+        Beta,
+        InDevelopment
+    }
+
+    class VersionNumber
+    {
+% if doc.version.group is not None:
+        public const UInt16 Major = ${doc.version.group.major};
+        public const UInt16 Minor = ${doc.version.group.minor};
+        /// '0' = 'Unpatched'; 1 is the first patch
+        public const UInt16 Patch = ${doc.version.group.patch};
+
+% elif doc.version.package is not None:
+        public const UInt16 Set = ${doc.version.package.set};
+    % if doc.version.package.PatchNum is not None:
+        /// '0' = 'Unpatched'; 1 is the first patch
+        public const UInt16 Patch = ${doc.version.package.patch};
+    % endif
+
+% else:
+% endif
+        public const UInt32 Build = ${build};
+% if doc.version.component is not None:
+
+        public const VersionStage Stage = VersionStage.${doc.version.component.stage};
+% endif
+
+% if doc.version.group is not None:
+        /// The Version as a Windows-compatible string - suitable for use
+        /// as 'AssemblyVersion' in AssemblyInfo files.
+        /// Note that AssemblyVersion does NOT include 'Build' and 'Patch' info.
+        public const String AssemblyVersion = "${doc.version.group.MajorNum}.${doc.version.group.MinorNum}.*";
+
+        /// The File Version as a Windows-compatible string - suitable for use
+        /// as 'AssemblyFileVersion' in AssemblyInfo files.
+        /// Note that 'Build' ALWAYS equals '0' for AssemblyFileVersion.
+        public const String FileVersion = "${doc.version.group.MajorNum}.${doc.version.group.MinorNum}.0.${doc.version.group.PatchNum}";
+
+        /// The FULL Product Version as a Windows-compatible string - suitable
+        /// for use as 'AssemblyInformationalVersion' in AssemblyInfo files,
+        /// and for presentation (in GUIs and as a response to '--version').
+    % if doc.version.component is not None:
+        public const String ProductVersion = "${doc.version.group.MajorNum}.${doc.version.group.MinorNum}.${BuildNum}.${doc.version.group.PatchNum}${doc.version.component.StageSuffix}";
+    % else:
+        public const String ProductVersion = "${doc.version.group.MajorNum}.${doc.version.group.MinorNum}.${BuildNum}.${doc.version.group.PatchNum}";
+    % endif
+
+% endif
+    }
+}

@@ -1,0 +1,1159 @@
+## Template for the implementation of a STM32F3xx HAL
+##
+##
+<%
+    import sys
+    arch = "STM32F3xx"
+    doc = params['doc']
+    uPClocks =[]
+    uP = None
+    AACs = []
+    ADCs = []
+    VRUs = []
+    CANs = []
+    DACs = []
+    GPIOs = []
+    GPSs = []
+    ExternalGPIOs = []
+    I2Cs = []
+    IMUs = []
+    NILs = []
+    NVs = []
+    Potentiometers = []
+    PulseIns = []
+    PulseOuts = []
+    PWMs = []
+    ExternalPWMs = []
+    SPIs = []
+    USARTs = []
+    Graphics = []
+
+    if hasattr(doc.hal, "uPClocks"):
+        uPClocks = [uPClock for uPClock in doc.hal.uPClocks]
+    ## There can be only one...
+    if hasattr(doc.hal, "uP"):
+        uP = doc.hal.uP
+    if hasattr(doc.hal, "AACs"):
+        AACs = [AAC for AAC in doc.hal.AACs]
+    if hasattr(doc.hal, "ADCs"):
+        ADCs = [ADC for ADC in doc.hal.ADCs]
+    if hasattr(doc.hal, "VRUs"):
+        VRUs = [VRU for VRU in doc.hal.VRUs]
+    if hasattr(doc.hal, "CANs"):
+        CANs = [CAN for CAN in doc.hal.CANs]
+    if hasattr(doc.hal, "DACs"):
+        DACs = [DAC for DAC in doc.hal.DACs]
+    if hasattr(doc.hal, "GPIOs"):
+        GPIOs = [GPIO for GPIO in doc.hal.GPIOs]
+        ExternalGPIOs = [GPIO for GPIO in doc.hal.GPIOs if GPIO.type != "Internal"]
+    if hasattr(doc.hal, "GPSs"):
+        GPSs = [GPS for GPS in doc.hal.GPSs]
+    if hasattr(doc.hal, "I2Cs"):
+        I2Cs = [I2C for I2C in doc.hal.I2Cs]
+    if hasattr(doc.hal, "IMUs"):
+        IMUs = [IMU for IMU in doc.hal.IMUs]
+    if hasattr(doc.hal, "NILs"):
+        NILs = [NIL for NIL in doc.hal.NILs]
+    if hasattr(doc.hal, "NVs"):
+        NVs = [NV for NV in doc.hal.NVs]
+    if hasattr(doc.hal, "Potentiometers"):
+        Potentiometers = [Potentiometer for Potentiometer in doc.hal.Potentiometers]
+    if hasattr(doc.hal, "PulseIns"):
+        PulseIns = [PulseIn for PulseIn in doc.hal.PulseIns]
+    if hasattr(doc.hal, "PulseOuts"):
+        PulseOuts = [PulseOut for PulseOut in doc.hal.PulseOuts]
+    if hasattr(doc.hal, "PWMs"):
+        PWMs = [PWM for PWM in doc.hal.PWMs]
+        ExternalPWMs = [PWM for PWM in doc.hal.PWMs if PWM.type != "Internal"]
+    if hasattr(doc.hal, "SPIs"):
+        SPIs = [SPI for SPI in doc.hal.SPIs]
+    if hasattr(doc.hal, "USARTs"):
+        USARTs = [USART for USART in doc.hal.USARTs]
+    if hasattr(doc.hal, "Graphics"):
+        Graphics = [Graphic for Graphic in doc.hal.Graphics]
+%>
+/// HAL configuration for STM32F3xx processors
+///
+/// STM32F3xx HAL implementation for the ${doc.hal.micro} micro on ${doc.hal.unit} hardware.
+/// ${doc.hal.description}
+///
+/// Automagically generated - Do not edit!
+///
+/// Generator:
+///     ${params['helpers'].standardise_gen_path(sys.argv[0])}
+/// XML Model:
+///     ${params['helpers'].standardise_gen_path(params['model'].__file__)}
+/// Generator Command Line:
+///     ${' '.join(sys.argv[1:])}
+///
+
+// Includes
+#include <stdint.h>
+
+#include "HWMap.h"
+
+#include "HJDataUtilities/DataHelpers.h"
+
+#include "HJHAL/Extensions/${arch}uPDriver.h"
+#include "HJHAL/Extensions/${arch}uPClockDriver.h"
+#include "HJHAL/Extensions/${arch}ADCDriver.h"
+#include "HJHAL/Extensions/${arch}BlockingI2CMasterDriver.h"
+% if ("DMAed" in [spi.method for spi in SPIs]):
+#include "HJHAL/Extensions/${arch}DMAedSPIMasterDriver.h"
+% endif
+% if ("Blocking" in [spi.method for spi in SPIs]):
+#include "HJHAL/Extensions/${arch}BlockingSPIMasterDriver.h"
+% endif
+#include "HJHAL/Extensions/${arch}CANDriver.h"
+#include "HJHAL/Extensions/${arch}GPIODriver.h"
+% if len(PulseIns) > 0:
+// There is no ${arch} PulseInDriver yet - implement as needed...
+#include "HJHAL/Extensions/${arch}PulseInDriver.h"
+% endif
+#include "HJHAL/Extensions/${arch}PulseOutDriver.h"
+#include "HJHAL/Extensions/${arch}PWMDriver.h"
+#include "HJHAL/Extensions/${arch}USARTDriver.h"
+% if ("DMAedRx" in [usart.type for usart in USARTs]):
+#include "HJHAL/Extensions/${arch}DMAedRxUSARTDriver.h"
+% endif
+#include "HJHAL/Extensions/${arch}RTCDriver.h"
+
+#include "HJHAL/AD514xPotentiometerDriver.h"
+#include "HJHAL/AD575xAACDriver.h"
+#include "HJHAL/AD5623RDACDriver.h"
+#include "HJHAL/CANOverNILDriver.h"
+#include "HJHAL/NILOverUSARTDriver.h"
+#include "HJHAL/PCA9655EGPIODriver.h"
+#include "HJHAL/TLC5971PWMDriver.h"
+% if ("AD7327" in [adc.type for adc in ADCs]):
+#include "HJHAL/AD7327ADCDriver.h"
+% endif
+% if ("MLX90316" in [adc.type for adc in ADCs]):
+#include "HJHAL/MLX90316ADCDriver.h"
+% endif
+% if ("MLX90333" in [adc.type for adc in ADCs]):
+#include "HJHAL/MLX90333ADCDriver.h"
+% endif
+% if ("ISL28023" in [adc.type for adc in ADCs]):
+#include "HJHAL/ISL28023ADCDriver.h"
+% endif
+% if ("CHIMU-JX" in [vru.type for vru in VRUs]):
+#include "HJHAL/CHIMUMicroVRUDriver.h"
+% endif
+% if (len(NVs) != 0):
+#include "HJHAL/FRAMNVDriver.h"
+    % if ("MB85RSxxx" in [nv.type for nv in NVs]):
+#include "HJHAL/MB85RSxxxFRAMNVDriver.h"
+    % endif
+% endif
+% if len(GPSs) > 0:
+#include "HJHAL/GPSDriver.h"
+% endif
+
+using namespace HamJet::RTE;
+using namespace HamJet::Drivers;
+using namespace HamJet::Types::HJTypes;
+
+
+// Defines and Macros
+#ifdef DEBUG
+#define ENABLE_DEBUG true
+#else
+#define ENABLE_DEBUG false
+#endif
+
+
+// Local Data
+
+uPDriver* HAL::_puPBase;
+
+##
+## Driver Pointer arrays - These are arranged in alphabetical order
+##
+const uint32_t HAL::_naacs =  ${len(AACs)};
+% if len(AACs) > 0:
+AACDriver* HAL::_pAAC[HAL::_naacs];
+% else:
+AACDriver* HAL::_pAAC[1];    // Really '0' but we can't have a zero-size array
+% endif
+
+const uint32_t HAL::_nadcs =  ${len(ADCs)};
+% if len(ADCs) > 0:
+ADCDriver* HAL::_pADC[HAL::_nadcs];
+% else:
+ADCDriver* HAL::_pADC[1];    // Really '0' but we can't have a zero-size array
+% endif
+
+const uint32_t HAL::_nvrus = ${len(VRUs)};
+% if len(VRUs) > 0:
+VRUDriver* HAL::_pVRU[HAL::_nvrus];
+% else:
+VRUDriver* HAL::_pVRU[1];    // Really '0' but we can't have a zero-size array
+% endif
+
+const uint32_t HAL::_ncans = ${len(CANs)};
+% if len(CANs) > 0:
+CANDriver* HAL::_pCAN[HAL::_ncans];
+% else:
+CANDriver* HAL::_pCAN[1];    // Really '0' but we can't have a zero-size array
+% endif
+
+const uint32_t HAL::_nRings = ${len([can for can in CANs if can.type in ("OverRing", "OverBridgedRing")])};
+% if ( len([can for can in CANs if can.type in ("OverRing", "OverBridgedRing")]) ) > 0:
+RingDriver* HAL::_pRing[HAL::_nRings];
+% else:
+RingDriver* HAL::_pRing[1];    // Really '0' but we can't have a zero-size array
+% endif
+
+const uint32_t HAL::_ndacs =  ${len(DACs)};
+% if len(DACs) > 0:
+DACDriver* HAL::_pDAC[HAL::_ndacs];
+% else:
+DACDriver* HAL::_pDAC[1];    // Really '0' but we can't have a zero-size array
+% endif
+
+// There is no ${arch} EthernetDriver yet - implement as needed...
+const uint32_t HAL::_nethernets = 0;
+EthernetDriver* HAL::_pEthernet[1];    // Really '0' but we can't have a zero-size array
+
+<%
+    ## Mapping from GPIO Port to Port Index - Biggest STM32F3xx has GPIOA - GPIOH
+    standardGPIO = dict([(port, index) for index, port in enumerate(["GPIOA", "GPIOB", "GPIOC", "GPIOD", "GPIOE", "GPIOF", "GPIOG", "GPIOH"])])
+%>\
+const uint32_t HAL::_ngpios = ${len(GPIOs)};
+% if len(GPIOs) > 0:
+GPIODriver* HAL::_pGPIO[HAL::_ngpios];
+const uint8_t HAL::_StandardGPIOPortIndex[HAL::_ngpios] =
+{
+%   for GPIO in GPIOs:
+    ${standardGPIO.get(GPIO.name, "UINT8_MAX")}, // ${GPIO.name}
+%   endfor
+};
+% else:
+GPIODriver* HAL::_pGPIO[1];    // Really '0' but we can't have a zero-size array
+const uint8_t HAL::_StandardGPIOPortIndex[1] = { UINT8_MAX };
+% endif
+
+const uint32_t HAL::_ngpss = ${len(GPSs)};
+% if len(GPSs) > 0:
+GPSDriver* HAL::_pGPS[HAL::_ngpss];
+% else:
+GPSDriver* HAL::_pGPS[1];    // Really '0' but we can't have a zero-size array
+% endif
+
+const uint32_t HAL::_ni2cs = ${len(I2Cs)};
+% if len(I2Cs) > 0:
+I2CMasterDriver* HAL::_pI2C[HAL::_ni2cs];
+% else:
+I2CMasterDriver* HAL::_pI2C[1];    // Really '0' but we can't have a zero-size array
+% endif
+
+const uint32_t HAL::_nimus = ${len(IMUs)+len(VRUs)};
+% if len(VRUs)+len(VRUs) > 0:
+IMUDriver* HAL::_pIMU[HAL::_nimus];
+% else:
+IMUDriver* HAL::_pIMU[1];    // Really '0' but we can't have a zero-size array
+% endif
+
+const uint32_t HAL::_nnils = ${len(NILs)};
+% if len(NILs) > 0:
+NILDriver* HAL::_pNIL[HAL::_nnils];
+% else:
+NILDriver* HAL::_pNIL[1];    // Really '0' but we can't have a zero-size array
+% endif
+
+const uint32_t HAL::_nnvs = ${len(NVs)};
+% if len(NVs) > 0:
+NVDriver* HAL::_pNV[HAL::_nnvs];
+% else:
+NVDriver* HAL::_pNV[1];    // Really '0' but we can't have a zero-size array
+% endif
+
+const uint32_t HAL::_npotentiometers = ${len(Potentiometers)};
+% if len(Potentiometers) > 0:
+PotentiometerDriver* HAL::_pPotentiometer[HAL::_npotentiometers];
+% else:
+PotentiometerDriver* HAL::_pPotentiometer[1];    // Really '0' but we can't have a zero-size array
+% endif
+
+const uint32_t HAL::_npulseins = ${len(PulseIns)};
+<% assert len(PulseIns) == 0, "There is no {0} PulseInDriver yet - You just volunteered to write it!".format( arch ) %> \
+% if len(PulseIns) > 0:
+PulseInDriver* HAL::_pPulseIn[HAL::_npulseins];
+% else:
+PulseInDriver* HAL::_pPulseIn[1];     // Really '0' but we can't have a zero-size array
+% endif
+
+const uint32_t HAL::_npulseouts = ${len(PulseOuts)};
+% if len(PulseOuts) > 0:
+PulseOutDriver* HAL::_pPulseOut[HAL::_npulseouts];
+% else:
+PulseOutDriver* HAL::_pPulseOut[1];     // Really '0' but we can't have a zero-size array
+% endif
+
+const uint32_t HAL::_npwms = ${len(PWMs)};
+% if len(PWMs) > 0:
+PWMDriver* HAL::_pPWM[HAL::_npwms];
+% else:
+PWMDriver* HAL::_pPWM[1];    // Really '0' but we can't have a zero-size array
+% endif
+
+RTCDriver* HAL::_prtc = nullptr;
+
+const uint32_t HAL::_nspis = ${len(SPIs)};
+% if len(SPIs) > 0:
+SPIMasterDriver* HAL::_pSPI[HAL::_nspis];
+% else:
+SPIMasterDriver* HAL::_pSPI[1];    // Really '0' but we can't have a zero-size array
+% endif
+
+const uint32_t HAL::_nusarts = ${len(USARTs)};
+% if len(USARTs) > 0:
+USARTDriver* HAL::_pUSART[HAL::_nusarts];
+% else:
+USARTDriver* HAL::_pUSART[1];    // Really '0' but we can't have a zero-size array
+% endif
+
+const uint32_t HAL::_ngraphics = ${len(Graphics)};
+% if len(Graphics) > 0:
+GraphicsDriver* HAL::_pGraphic[HAL::_ngraphics];
+static_assert( false, "No graphics drivers currently supported on F3's" );
+% else:
+GraphicsDriver* HAL::_pGraphic[1];    // Really '0' but we can't have a zero-size array
+% endif
+
+
+// Class Implementation
+
+/// HAL H/W Initialisation - Order is:
+///     - uPClockDriver
+///     - uPDriver
+///     - uP Internal RTC
+///     - uP Internal ADCs
+///     - uP Internal PWMs
+///     - uP Internal PulseOuts
+///     - uP Internal PulseIns
+///     - uP Internal SPIs
+///     - uP Internal GPIOs
+///     - uP Internal Captures
+///     - uP Internal ExternalInterrupts
+///     - uP Internal I2Cs
+///     - uP Internal CANs
+///     - CAN Over Rings (uses uP Internal CANs)
+///     - uP Internal USARTs
+///     - NIL Over USARTs
+///     - CAN Over NILs
+///     - External GPIOs
+///     - External NVs
+///     - External ADCs
+///     - External VRUs
+///     - External DACs
+///     - External AACs
+///     - External ConstantCurrents
+///     - External PWMs
+///     - External Potentiometers
+///     - External GPSs
+///
+void HAL::Init( Blocking::EventGroup* pEventGroup )
+{
+<%
+    clock = uPClocks[0]
+    clocklist = ["SYSCLK"]
+    clockvals = [str(clock.sysclk)]
+    for i in clock.clocks:
+        clocklist.append(i.name.upper())
+        clockvals.append(str(i.freq))
+%>
+    //                  ${",\t".join(clocklist)}
+    uint32_t freqs[] = { ${", ".join(clockvals)} };
+
+    % if clock.mode == "ExternalResonator":
+    static ${arch}uPClockDriver ${clock.name}(${clock.clk}, true, freqs, NUM_ELEMS(freqs));
+    % else:
+    static ${arch}uPClockDriver ${clock.name}(${clock.clk}, false, freqs, NUM_ELEMS(freqs));
+    % endif
+
+    static ${arch}uPDriver uPBase( ${arch}uPDriver::Port::${uP.timer.port}, ENABLE_DEBUG${", Voltage::FromConstant( " + str( uP.internaladcvref ) + " )" if uP.internaladcvref is not None else ""} );
+    _puPBase = &uPBase;
+
+##---------------------------------------
+##  - UP Internal Real Time Clock
+    static ${arch}RTCDriver rtc(${clock.clk});
+    _prtc = &rtc;
+
+    // Do the uP internal peripherals FIRST!!! BEFORE we connect their pins to them.
+    // EXCEPT FOR THE CAN, USART, & I2C DRIVERS - there's a wee problem with them - ask WLF...
+    // This way the pins get their initial state set by the peripheral we connect
+    // them to. See the note below...
+##---------------------------------------
+##  - uP Internal ADCs
+    % if len(ADCs) > 0:
+    {
+        // ${arch} ADC Drivers
+
+        % for adc in ADCs:
+            % if adc.type == "Internal":
+                % if adc.description != '':
+        // ${adc.description}
+                % endif
+        static ${arch}ADCDriver ${adc.port.lower()}( ${arch}ADCDriver::Port::${adc.port}, ${adc.sampletime} );
+
+            % endif
+        % endfor
+
+        % for adc in ADCs:
+            % if adc.type == "Internal":
+        _pADC[(uint32_t)HWMap::ADCPort::${adc.name}] = &${adc.port.lower()};
+            % endif
+        % endfor
+    }
+    % endif
+##---------------------------------------
+##  - uP Internal PWMs
+    % if len(PWMs) > 0:
+    {
+        // ${arch} PWM Drivers
+
+        % for pwm in PWMs:
+            % if pwm.type == "Internal":
+                % if pwm.description != '':
+        // ${pwm.description}
+                % endif
+            <%
+                channelMask = 0
+                invertedMask = 0
+                for channel in pwm.channels:
+                    # NOTE that Internal PWM Channels are 1-based, not 0-based!!!
+                    channelMask = channelMask + (1 << (channel.id - 1))
+                    if channel.sense == "Inverted":
+                        invertedMask = invertedMask + (1 << (channel.id - 1))
+            %> \
+        static ${arch}PWMDriver ${pwm.name.lower()}(${arch}PWMDriver::Port::${pwm.port}, ${channelMask}, ${invertedMask});
+                % if pwm.frequency != None:
+        ${pwm.name.lower()}.SetFrequency(${pwm.frequency});
+                % endif
+                % for channel in pwm.channels:
+                    % if channel.initial != 0:
+        ${pwm.name.lower()}.SetDutyCycle(${channel.name}, ${channel.initial});
+                    % endif
+                % endfor
+                % for channel in pwm.channels:
+                    % if channel.initial != 0:
+        ${pwm.name.lower()}.Enable(${channel.name}, true);
+                    % endif
+                % endfor
+
+            % endif
+        % endfor
+
+        % for pwm in PWMs:
+            % if pwm.type == "Internal":
+        _pPWM[(uint32_t)HWMap::PWMPort::${pwm.name}] = &${pwm.name.lower()};
+            % endif
+        % endfor
+    }
+    % endif
+##---------------------------------------
+##  - uP Internal PulseOuts
+    % if len(PulseOuts) > 0:
+    {
+        // ${arch} Pulse Out Drivers
+
+        % for pulse in PulseOuts:
+            % if pulse.type == "Internal":
+                % if pulse.description != '':
+        // ${pulse.description}
+                % endif
+                <%
+                    inverted = 'true' if pulse.sense == "Inverted" else 'false'
+                %>
+        static ${arch}PulseOutDriver ${pulse.name.lower()}( ${arch}GPIODriver::Port::${pulse.gpioPort}, ${arch}PulseOutDriver::TIMPort::${pulse.timer}, ${pulse.gpioPin}, ${inverted} );
+            % endif
+        % endfor
+
+        % for pulse in PulseOuts:
+            % if pulse.type == "Internal":
+        _pPulseOut[(uint32_t)HWMap::PulseOutPort::${pulse.name}] = &${pulse.name.lower()};
+            % endif
+        % endfor
+    }
+    %endif
+##---------------------------------------
+##  - uP Internal PulseIns
+    % if len(PulseIns) > 0:
+    {
+        // ${arch} PulseIn Drivers
+        // No PulseIn Drivers in ${arch} (yet)
+    }
+    %endif
+##---------------------------------------
+##  - uP Internal SPIs
+    % if len(SPIs) > 0:
+    {
+        // ${arch} SPI Drivers
+
+        % for spi in SPIs:
+            % if spi.type == "Internal":
+                <% driver = "SPI" + spi.form + "Driver" %> \
+                % if spi.description != '':
+        // ${spi.description}
+                % endif
+        ${driver}::Config ${spi.port.lower()}Config = (${driver}::Config)(${driver}::Config::ClockMode${spi.clockmode}
+        + ${driver}::Config::${spi.transfermode}
+        + ${driver}::Config::DataBits${spi.datalength}
+        + ${driver}::Config::${spi.endianness}
+        + ${driver}::Config::CRC${spi.crc});
+                <%
+                    drivername = arch
+                    if spi.method != "Interrupt":
+                        drivername += spi.method
+                    drivername += "SPI" + spi.form + "Driver"
+                %> \
+                % if spi.crc == "Disabled":
+        static ${drivername} ${spi.port.lower()}(${drivername}::Port::${spi.port}, ${spi.bitrate}, ${spi.port.lower()}Config);
+                % else:
+        static ${drivername} ${spi.port.lower()}(${drivername}::Port::${spi.port}, ${spi.bitrate}, ${spi.port.lower()}Config, ${spi.crcpoly});
+                %endif
+            %endif
+        % endfor
+
+        % for spi in SPIs:
+            % if spi.type == "Internal":
+        _pSPI[(uint32_t)HWMap::SPIPort::${spi.name}] = &${spi.port.lower()};
+            % endif
+        % endfor
+    }
+    % endif
+##---------------------------------------
+##  - uP Internal GPIOs
+    % if len(GPIOs) > 0:
+    {
+        // ${arch} GPIO Drivers
+        // For the STM32F1xx, if software configured a GPIO pin as Alternate Function
+        // Output, but the peripheral was not activated, the pin's output state was not
+        // specified. We are assuming the same for the ${arch} - although the Reference
+        // Manual does not state it directly.
+        // So we do these AFTER all the micro's internal peripherals, BUT before
+        // any External ones that may need working SPI/I2C etc...
+
+        % for gpio in GPIOs:
+            % if gpio.type == "Internal":
+                % if gpio.description != '':
+        // ${gpio.description}
+                % endif
+        GPIODriver::Config ${gpio.port.lower()}Config[] = {
+                % for channel in gpio.channels:
+                    <% # TODO: channels must be in the correct order from the XML,
+                       # there is no checking that they are correct!
+                    %>
+                    % if channel.name != '':
+        // ${gpio.name}${channel.id} = ${channel.name}\
+                    % else:
+        // ${gpio.name}${channel.id}\
+                    % endif
+                    % if channel.description != '':
+ (${channel.description})
+                    % else:
+
+                    % endif
+        (GPIODriver::Config)( GPIODriver::Config::Type${channel.type} \
+                    % if channel.alternateid != None:
++ GPIODriver::Config::Alternate${channel.alternateid} \
+                    % endif
+                    % if channel.mode != "NA":
++ GPIODriver::Config::Mode${channel.mode} \
+                    % endif
+                    % if channel.speed != "NA":
++ GPIODriver::Config::Speed${channel.speed} \
+                    % endif
++ GPIODriver::Config::Pull${channel.pull} \
+                    % if channel.type == "Output":
+                        % if channel.sense == "Normal":
+                            % if channel.initial == "Inactive":
++ GPIODriver::Config::InitialLow \
+                            % else:
++ GPIODriver::Config::InitialHigh \
+                            % endif
+                        % elif channel.sense == "Inverted":
+                            % if channel.initial == "Inactive":
++ GPIODriver::Config::InitialHigh \
+                            % else:
++ GPIODriver::Config::InitialLow \
+                            % endif
+                        % endif
+                    % endif
+),
+                % endfor
+                };
+        static ${arch}GPIODriver ${gpio.port.lower()}(${arch}GPIODriver::Port::${gpio.port}, ${gpio.port.lower()}Config, NUM_ELEMS(${gpio.port.lower()}Config));
+
+            % endif
+        % endfor
+
+        % for gpio in GPIOs:
+            % if gpio.type == "Internal":
+        _pGPIO[(uint32_t)HWMap::GPIOPort::${gpio.name}] = &${gpio.port.lower()};
+            % endif
+        % endfor
+    }
+    % endif
+##---------------------------------------
+##  - uP Internal Captures
+##  STM32F3xx has no uP Internal Capture Driver
+##  If it did it would go here...
+##
+##---------------------------------------
+##---------------------------------------
+##  - uP Internal ExternalInterrupts
+##  STM32F3xx has no uP Internal ExternalInterrupt Driver
+##  If it did it would go here...
+##
+##---------------------------------------
+##  - uP Internal I2Cs
+    % if len(I2Cs) > 0:
+    // Need to do I2C AFTER the GPIO as otherwise the peripheral can struggle
+    // to initialise itself - it may see the bus as 'BUSY'...
+    {
+        // ${arch} I2C Drivers
+
+        % for i2c in I2Cs:
+            % if i2c.type == "Internal":
+                <% driver = "I2C" + i2c.form + "Driver" %> \
+                % if i2c.description != '':
+        // ${i2c.description}
+                % endif
+        ${driver}::Config ${i2c.port.lower()}Config = (${driver}::Config)(${driver}::${i2c.mode}\
+                % if i2c.pec == "On":
+ + ${driver}::EnablePEC\
+                % endif
+);
+                <%
+                    drivername = arch
+                    if i2c.method != "Interrupt":
+                        drivername += i2c.method
+                    drivername += "I2C" + i2c.form + "Driver"
+                %>
+                % if drivername == "STM32F3xxBlockingI2CMasterDriver":
+        static ${drivername} ${i2c.port.lower()}(${drivername}::Port::${i2c.port}, ${i2c.bitrate}, ${i2c.port.lower()}Config);
+
+                % endif
+            %endif
+        % endfor
+
+        % for i2c in I2Cs:
+            % if i2c.type == "Internal":
+        _pI2C[(uint32_t)HWMap::I2CPort::${i2c.name}] = &${i2c.port.lower()};
+            % endif
+        % endfor
+    }
+    % endif
+##---------------------------------------
+##  - uP Internal CANs
+    % if (len(CANs) > 0) & ("Internal" in [can.type for can in CANs]):
+    // Need to do CAN AFTER the GPIO as otherwise the peripheral can struggle
+    // to initialise itself - apparently it needs the Rx Pin pre-configured so
+    // it can properly sense the bus...
+    {
+        // ${arch} CAN Drivers
+
+        <%
+            internalCANs = [can for can in CANs if can.type == "Internal"]
+            if len(internalCANs) > 1:
+                raise Exception('Too many internal CAN drivers defined, STM32F3xx can have at most 1')
+        %> \
+        % for can in CANs:
+            % if can.type == "Internal":
+                % if can.description != '':
+        // ${can.description}
+                % endif
+                <% driver = "CAN" + "Driver" %> \
+        static Blocking::Event ${can.port.lower()}Rx = pEventGroup->MakeEvent();
+        static Blocking::Event ${can.port.lower()}Tx = pEventGroup->MakeEvent();
+                <%
+                config = driver + "::Config::SendOrder" + can.sendorder
+                if can.form == "RxOnly":
+                    config += " + " + driver + "::Config::TestModeSilent"
+                %> \
+        ${driver}::Config ${can.port.lower()}Config = (${driver}::Config)(${config});
+        static ${arch}CANDriver::RawCANFrameQueue<${can.queuedepth}> ${can.port.lower()}Queue;
+        static ${arch}CANDriver can(&${can.port.lower()}Rx, &${can.port.lower()}Tx, ${can.bitrate}, ${can.port.lower()}Queue, ${can.port.lower()}Config);
+
+        _pCAN[(uint32_t)HWMap::CANPort::${can.name}] = &can;
+            % endif
+        % endfor
+    }
+    % endif
+##---------------------------------------
+##  - uP Internal USARTs
+    % if len(USARTs) > 0:
+    // Need to do UART AFTER the GPIO as otherwise the peripheral can receive
+    // false data due to a floating receive pin.
+    {
+        // ${arch} USART Drivers
+        % for usart in USARTs:
+            ## Internal USARTs
+            % if usart.type == "Internal":
+                % if usart.description != '':
+        // ${usart.description}
+                % endif
+                <% driver = "USART" + "Driver" %> \
+        static Blocking::Event ${usart.port.lower()}Rx = pEventGroup->MakeEvent();
+        ${driver}::Config ${usart.port.lower()}Config = (${driver}::Config)(${driver}::Config::${usart.mode}Mode
+        + ${driver}::Config::${usart.transfermode}
+                % if usart.mode == "Synchronous":
+        + ${driver}::Config::ClockMode${usart.clockmode}
+                % endif
+        + ${driver}::Config::DataBits${usart.datalength}
+                <%
+                    wholeStop, fractStop = usart.stopbits
+                    if usart.stopbits not in [(0, 5), (1, 0), (1, 5), (2, 0)]:
+                        raise Exception('Invalid number of USART stop bits defined, STM32F3xx can have 0.5, 1, 1.5 or 2')
+                %>
+        + ${driver}::Config::StopBits\
+                % if wholeStop != 0:
+${wholeStop}\
+                % endif
+                % if fractStop != 0:
+Half\
+                % endif
+
+        + ${driver}::Config::Parity${usart.parity}
+                % if usart.clocklastbit == "Enabled":
+        + ${driver}::Config::ClockLastBit
+                % endif
+        + ${driver}::Config::${usart.endianness});
+
+        static Collections::ByteMinQueue<${usart.rxBufferSize}> ${usart.port.lower()}RxBuffer;
+        static Collections::ByteMinQueue<${usart.txBufferSize}> ${usart.port.lower()}TxBuffer;
+        static ${arch}USARTDriver ${usart.port.lower()}(${arch}USARTDriver::Port::${usart.port},
+                                                        &${usart.port.lower()}Rx,
+                                                        ${usart.baud},
+                                                        ${usart.port.lower()}RxBuffer,
+                                                        ${usart.port.lower()}TxBuffer,
+                                                        ${usart.port.lower()}Config);
+            ## DMAedRx USARTs
+            % elif usart.type == "DMAedRx":
+                % if usart.description != '':
+        // ${usart.description}
+                % endif
+                <% driver = "USART" + "Driver" %> \
+        ${driver}::Config ${usart.port.lower()}Config = (${driver}::Config)(${driver}::Config::${usart.mode}Mode
+        + ${driver}::Config::${usart.transfermode}
+                % if usart.mode == "Synchronous":
+        + ${driver}::Config::ClockMode${usart.clockmode}
+                % endif
+        + ${driver}::Config::DataBits${usart.datalength}
+                <%
+                    wholeStop, fractStop = usart.stopbits
+                    if usart.stopbits not in [(0, 5), (1, 0), (1, 5), (2, 0)]:
+                        raise Exception('Invalid number of USART stop bits defined, STM32F3xx can have 0.5, 1, 1.5 or 2')
+                %>
+        + ${driver}::Config::StopBits\
+                % if wholeStop != 0:
+${wholeStop}\
+                % endif
+                % if fractStop != 0:
+Half\
+                % endif
+
+        + ${driver}::Config::Parity${usart.parity}
+                % if usart.clocklastbit == "Enabled":
+        + ${driver}::Config::ClockLastBit
+                % endif
+        + ${driver}::Config::${usart.endianness});
+
+        static Collections::ByteMinQueue<${usart.rxBufferSize}> ${usart.port.lower()}RxBuffer;
+        static Collections::ByteMinQueue<${usart.txBufferSize}> ${usart.port.lower()}TxBuffer;
+        static ${arch}DMAedRxUSARTDriver ${usart.port.lower()}(${arch}USARTDriver::Port::${usart.port},
+                                                               ${usart.baud},
+                                                               ${usart.port.lower()}RxBuffer,
+                                                               ${usart.port.lower()}TxBuffer,
+                                                               ${usart.port.lower()}Config);
+            % endif
+        % endfor
+
+        % for usart in USARTs:
+            % if usart.type == "Internal" or usart.type == "DMAedRx":
+        _pUSART[(uint32_t)HWMap::USARTPort::${usart.name}] = &${usart.port.lower()};
+            % endif
+        % endfor
+    }
+    % endif
+##---------------------------------------
+##  - NIL Over USARTs
+    % if ("OverUSART" in [nil.type for nil in NILs]):
+    {
+        // NIL over USART Drivers
+
+        % for nil in NILs:
+            % if nil.type == "OverUSART":
+                % if nil.description != '':
+        // ${nil.description}
+                % endif \
+                ## Find the USART port number
+                % for usart in USARTs:
+                    % if usart.name == nil.port:
+        static NILOverUSARTDriver nilOver${usart.port.upper()}(_pUSART[(uint32_t)HWMap::USARTPort::${nil.port}]);
+        _pNIL[(uint32_t)HWMap::NILPort::${nil.name}] = &nilOver${usart.port.upper()};
+                    % endif
+                % endfor
+            % endif
+        % endfor
+    }
+    % endif
+##---------------------------------------
+##  - CAN Over NILs
+    % if ("OverNIL" in [can.type for can in CANs]):
+    {
+        <%
+           i = 1;
+        %>\
+        // CAN over NIL Drivers
+
+        % for can in CANs:
+            % if can.type == "OverNIL":
+                % if can.description != '':
+        // ${can.description}
+                % endif
+        static CANOverNILDriver canOverNIL${i}(_pNIL[(uint32_t)HWMap::NILPort::${can.port}], NILDriver::${can.tunnel});
+        _pCAN[(uint32_t)HWMap::CANPort::${can.name}] = &canOverNIL${i};
+                <% i += 1 %>
+            % endif
+        % endfor
+    }
+    % endif
+##---------------------------------------
+##  - External GPIOs
+    % if len(ExternalGPIOs):
+    {
+        // External GPIO Drivers
+
+        % for gpio in ExternalGPIOs:
+            % if gpio.description != '':
+        // ${gpio.description}
+            % endif
+        GPIODriver::Config ${gpio.name.lower()}Config[] = {
+            % for channel in gpio.channels:
+                <% # TODO: channels must be in the correct order from the XML,
+                   # there is no checking that they are correct!
+                %>
+
+                <% # It's illegal to have an Input that is not Pull Up on PCA9655E
+                if gpio.type == "PCA9655E":
+                    if channel.type == "Input":
+                        if channel.pull != "Up":
+                            raise Exception("Error: " + gpio.name + " Input " + channel.name + " must have Pull of Up specified")
+                        endif
+                    endif
+                endif
+                %>\
+
+                % if channel.name != '':
+        // ${gpio.name}${channel.id} = ${channel.name}\
+                % else:
+        // ${gpio.name}${channel.id}\
+                % endif
+                % if channel.description != '':
+ (${channel.description})
+                % else:
+
+                % endif
+        (GPIODriver::Config)( GPIODriver::Config::Type${channel.type} \
+                % if channel.alternateid != None:
++ GPIODriver::Config::Alternate${channel.alternateid} \
+                % endif
+                % if channel.mode != "NA":
++ GPIODriver::Config::Mode${channel.mode} \
+                % endif
+                % if channel.speed != "NA":
++ GPIODriver::Config::Speed${channel.speed} \
+                % endif
++ GPIODriver::Config::Pull${channel.pull} \
+                % if channel.type == "Output":
+                    % if channel.sense == "Normal":
+                        % if channel.initial == "Inactive":
++ GPIODriver::Config::InitialLow \
+                        % else:
++ GPIODriver::Config::InitialHigh \
+                        % endif
+                    % elif channel.sense == "Inverted":
+                        % if channel.initial == "Inactive":
++ GPIODriver::Config::InitialHigh \
+                        % else:
++ GPIODriver::Config::InitialLow \
+                        % endif
+                    % endif
+                % endif
+),
+            % endfor
+                };
+            % if gpio.type == "PCA9655E":
+        static ${gpio.type}GPIODriver ${gpio.name.lower()}( *_pI2C[(uint32_t)HWMap::I2CPort::${gpio.port}], HWMap::I2CAddress::I2C${gpio.select}, ${gpio.name.lower()}Config, NUM_ELEMS(${gpio.name.lower()}Config) );
+            % endif
+        % endfor
+
+        % for gpio in ExternalGPIOs:
+            % if gpio.type == "PCA9655E":
+        _pGPIO[(uint32_t)HWMap::GPIOPort::${gpio.name}] = &${gpio.name.lower()};
+            % endif
+        % endfor
+    }
+    % endif
+##---------------------------------------
+##  - External NVs
+    % if len(NVs) > 0:
+    {
+        // External Non-Volatile Storage Drivers
+
+        % for i, nv in enumerate(NVs):
+            % if nv.type == "MB85RSxxx":
+                % if nv.description != '':
+        // ${nv.description}
+                % endif
+        static MB85RSxxxFRAMNVDriver framnv${i}(${nv.capacity}, *_pSPI[(uint32_t)HWMap::SPIPort::${nv.port}],
+                                        *_pGPIO[GPIOGetDriverNum(HWMap::OutputPin::Output${nv.select})], GPIOGetPinNum(HWMap::OutputPin::Output${nv.select}),
+                                        *_pGPIO[GPIOGetDriverNum(HWMap::OutputPin::Output${nv.protect})], GPIOGetPinNum(HWMap::OutputPin::Output${nv.protect}));
+            % else:
+        // Using the base FRAMNVDriver for type ${nv.type}
+        static FRAMNVDriver framnv${i}(${nv.capacity}, *_pSPI[(uint32_t)HWMap::SPIPort::${nv.port}],
+                                        *_pGPIO[GPIOGetDriverNum(HWMap::OutputPin::Output${nv.select})], GPIOGetPinNum(HWMap::OutputPin::Output${nv.select}),
+                                        *_pGPIO[GPIOGetDriverNum(HWMap::OutputPin::Output${nv.protect})], GPIOGetPinNum(HWMap::OutputPin::Output${nv.protect}));
+            % endif
+        % endfor
+
+        % for i, nv in enumerate(NVs):
+            % if nv.type == "MB85RSxxx":
+        _pNV[(uint32_t)HWMap::NVPort::${nv.name}] = &framnv${i};
+            % endif
+        % endfor
+    }
+    % endif
+##---------------------------------------
+##  - External ADCs
+    % if len(ADCs) > 0:
+    {
+        // External ADC Drivers
+
+        % for i, adc in enumerate(ADCs):
+            % if adc.type in ["MLX90316", "MLX90333"]:
+                % if adc.description != '':
+        // ${adc.description}
+                % endif
+        static ${adc.type}ADCDriver ${adc.type.lower()}adc${i}( *_pSPI[(uint32_t)HWMap::SPIPort::${adc.port}], *_pGPIO[GPIOGetDriverNum( HWMap::OutputPin::Output${adc.select} )],
+                                                                GPIOGetPinNum( HWMap::OutputPin::Output${adc.select} ) );
+            % elif adc.type == "AD7327":
+                % if adc.description != '':
+        // ${adc.description}
+                % endif
+        static ${adc.type}ADCDriver ${adc.type.lower()}adc${i}( *_pSPI[(uint32_t)HWMap::SPIPort::${adc.port}], *_pGPIO[GPIOGetDriverNum( HWMap::OutputPin::Output${adc.select} )],
+                                                                GPIOGetPinNum( HWMap::OutputPin::Output${adc.select} )${", Voltage::FromConstant( " + str( adc.fullscalevoltage ) + " )" if adc.fullscalevoltage is not None else ""} );
+            % elif adc.type == "ISL28023":
+                % if adc.description != '':
+        // ${adc.description}
+                % endif
+        static ${adc.type}ADCDriver ${adc.type.lower()}adc${i}( *_pI2C[(uint32_t)HWMap::I2CPort::${adc.port}], HWMap::I2CAddress::I2C${adc.select},
+                (ISL28023ADCDriver::Alert)(ISL28023ADCDriver::Alert::None\
+            % for a in adc.alerts:
+                % if a.id == 1:
+                    % if a.mode == "PushPull":
+ + ISL28023ADCDriver::Alert::OutputEnable\
+                    % endif
+                    % if a.sense == "Inverted":
+ + ISL28023ADCDriver::Alert::ActiveLow\
+                    % else:
+ + ISL28023ADCDriver::Alert::ActiveHigh\
+                    % endif
+                % endif
+            % endfor
+),
+                (ISL28023ADCDriver::Alert)(ISL28023ADCDriver::Alert::None\
+            % for a in adc.alerts:
+                % if a.id == 2:
+                    % if a.mode == "PushPull":
+ + ISL28023ADCDriver::Alert::OutputEnable\
+                    % endif
+                    % if a.sense == "Inverted":
+ + ISL28023ADCDriver::Alert::ActiveLow\
+                    % else:
+ + ISL28023ADCDriver::Alert::ActiveHigh\
+                    % endif
+                % endif
+            % endfor
+));
+            % endif
+        % endfor
+
+        % for i, adc in enumerate(ADCs):
+            % if adc.type in ("MLX90316", "MLX90333", "AD7327", "ISL28023"):
+        _pADC[(uint32_t)HWMap::ADCPort::${adc.name}] = &${adc.type.lower()}adc${i};
+            % endif
+        % endfor
+    }
+    % endif
+##---------------------------------------
+##  - External VRUs
+    % if len(VRUs) > 0:
+    {
+        // External VRU Drivers
+
+        % for i, vru in enumerate(VRUs):
+            % if vru.description != '':
+        // ${vru.description}
+            % endif
+            % if vru.type == "CHIMU-JX":
+                % if vru.device is None:
+        static CHIMUMicroVRUDriver chimuVRU${i}(_pUSART[(uint32_t)HWMap::USARTPort::${vru.port}], ${vru.rate});
+                % else:
+        static CHIMUMicroVRUDriver chimuVRU${i}(_pUSART[(uint32_t)HWMap::USARTPort::${vru.port}], ${vru.rate}, ${vru.device});
+                % endif
+            % endif
+        % endfor
+
+        % for i, vru in enumerate(VRUs):
+            % if vru.type in ("CHIMU-JX",):
+        _pVRU[(uint32_t)HWMap::VRUPort::${vru.name}] = &chimuVRU${i};
+        _pIMU[(uint32_t)HWMap::IMUPort::${vru.name}] = &chimuVRU${i};
+            % endif
+        % endfor
+    }
+    % endif
+##---------------------------------------
+##  - External DACs
+    % if len(DACs) > 0:
+    {
+        // External DAC Drivers
+
+        % for i, dac in enumerate(DACs):
+            % if dac.type != "Internal":
+        // ${dac.name}
+                % if dac.description != '':
+        // ${dac.description}
+                % endif
+                % if dac.type == "AD5623R":
+        AD5623RDACDriver::Config ${dac.name.lower()}Config = (AD5623RDACDriver::Config)(AD5623RDACDriver::Config::${dac.reference}Reference + AD5623RDACDriver::Config::SynchronousMode);
+        static AD5623RDACDriver ${dac.name.lower()}Driver(${dac.name.lower()}Config, _pSPI[(uint32_t)HWMap::SPIPort::${dac.port}], _pGPIO[GPIOGetDriverNum(HWMap::OutputPin::Output${dac.select})], GPIOGetPinNum(HWMap::OutputPin::Output${dac.select}));
+                % else:
+        // Unknown external DAC driver type
+        _DEBUG_ASSERT_(false);
+                %endif
+            % endif
+        % endfor
+
+        % for i, dac in enumerate(DACs):
+            % if dac.type != "Internal":
+        _pDAC[(uint32_t)HWMap::DACPort::${dac.name}] = &${dac.name.lower()}Driver;
+            % endif
+        % endfor
+    }
+    % endif
+##---------------------------------------
+##  - External AACs
+    % if len(AACs) > 0:
+    {
+        // External AAC Drivers
+
+        % for aac in AACs:
+            % if aac.type != "Internal":
+        // ${aac.name}
+                % if aac.description != '':
+        // ${aac.description}
+                % endif
+                % if aac.type == "AD575x":
+                    <%
+                        if len(aac.channels) != 1:
+                            raise Exception('Invalid number of AD575x channels defined, must have 1')
+                    %> \
+                    <% channel = aac.channels[0] %> \
+        AD575xAACDriver::Config ${channel.name.lower()}Config = (AD575xAACDriver::Config)(AD575xAACDriver::Config::Output${channel.mode} \
+                    % if channel.initial == "Inactive":
++ AD575xAACDriver::Config::InitialDisabled \
+                    % else:
++ AD575xAACDriver::Config::InitialEnabled \
+                   % endif
+);
+        static AD575xAACDriver ${aac.name.lower()}Driver( ${aac.address}, *_pSPI[(uint32_t)HWMap::SPIPort::${aac.port}], *_pGPIO[GPIOGetDriverNum(HWMap::OutputPin::Output${aac.select})], GPIOGetPinNum(HWMap::OutputPin::Output${aac.select}), ${channel.name.lower()}Config );
+                % else:
+        // Unknown external AAC driver type
+        _DEBUG_ASSERT_(false);
+                %endif
+            % endif
+        % endfor
+
+        % for aac in AACs:
+            % if aac.type != "Internal" and aac.scope == "Public":
+        _pAAC[(uint32_t)HWMap::AACPort::${aac.name}] = &${aac.name.lower()}Driver;
+            % endif
+        % endfor
+    }
+    % endif
+##---------------------------------------
+##  - External ConstantCurrents
+##  STM32F3xx does not support any External ConstantCurrent Drivers
+##  If it did they would go here...
+##
+##---------------------------------------
+##  - External PWMs
+    % if len(ExternalPWMs) > 0:
+    {
+        // External PWM Drivers
+
+        % for pwm in ExternalPWMs:
+            % if pwm.description != '':
+        // ${pwm.description}
+            % endif
+            % if pwm.type == "TLC5971":
+        static TLC5971PWMDriver ${pwm.name.lower()}(_pUSART[(uint32_t)HWMap::USARTPort::${pwm.port}], _pGPIO[GPIOGetDriverNum(HWMap::OutputPin::Output${pwm.select})], GPIOGetPinNum(HWMap::OutputPin::Output${pwm.select}), ${pwm.chainlength});
+            % endif
+            % for channel in pwm.channels:
+                <% assert channel.sense == "Normal", "PWM {0} does not support 'Inverted' channels (channel {1})".format( pwm.type, channel.id ) %> \
+            % endfor
+        % endfor
+
+        % for pwm in ExternalPWMs:
+            % if pwm.type == "TLC5971":
+        _pPWM[(uint32_t)HWMap::PWMPort::${pwm.name}] = &${pwm.name.lower()};
+            % endif
+        % endfor
+    }
+    % endif
+##---------------------------------------
+##  - External Potentiometers
+    % if len(Potentiometers) > 0:
+    {
+        // External Potentiometer Drivers
+
+        % for potentiometer in Potentiometers:
+            % if potentiometer.type != "Internal":
+                % if potentiometer.description != '':
+        // ${potentiometer.description}
+                % endif
+                % if potentiometer.type in ["AD5141"]:
+        static AD514xPotentiometerDriver ${potentiometer.name.lower()}Driver(AD514xPotentiometerDriver::Device::${potentiometer.type}, *_pSPI[(uint32_t)HWMap::SPIPort::${potentiometer.port}], *_pGPIO[GPIOGetDriverNum(HWMap::OutputPin::Output${potentiometer.select})], GPIOGetPinNum(HWMap::OutputPin::Output${potentiometer.select}));
+                % endif
+            % endif
+        % endfor
+
+        % for potentiometer in Potentiometers:
+            % if potentiometer.type != "Internal" and potentiometer.scope == "Public":
+        _pPotentiometer[(uint32_t)HWMap::PotentiometerPort::${potentiometer.name}] = &${potentiometer.name.lower()}Driver;
+            % endif
+        % endfor
+    }
+    % endif
+    ##---------------------------------------
+    ##  - External GPSs
+    % if len(GPSs) > 0:
+    {
+        // GPS Drivers
+
+        % for gps in GPSs:
+            % if gps.description != '':
+        // ${gps.description}
+            % endif
+        static GPSDriver ${gps.name.lower()}(_pUSART[(uint32_t)HWMap::USARTPort::${gps.port}]);
+        _pGPS[(uint32_t)HWMap::GPSPort::${gps.name}] = &${gps.name.lower()};
+        % endfor
+    }
+    % endif
+
+}

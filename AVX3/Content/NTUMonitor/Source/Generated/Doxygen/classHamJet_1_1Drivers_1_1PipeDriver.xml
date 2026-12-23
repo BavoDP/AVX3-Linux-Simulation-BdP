@@ -1,0 +1,195 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1Drivers_1_1PipeDriver" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>HamJet::Drivers::PipeDriver</compoundname>
+    <derivedcompoundref refid="classHamJet_1_1Drivers_1_1LinuxPipeDriver" prot="public" virt="non-virtual">HamJet::Drivers::LinuxPipeDriver</derivedcompoundref>
+    <derivedcompoundref refid="classHamJet_1_1Drivers_1_1LinuxPipeOverSocketDriver" prot="public" virt="non-virtual">HamJet::Drivers::LinuxPipeOverSocketDriver</derivedcompoundref>
+    <derivedcompoundref refid="classHamJet_1_1Drivers_1_1Win32PipeDriver" prot="public" virt="non-virtual">HamJet::Drivers::Win32PipeDriver</derivedcompoundref>
+    <derivedcompoundref refid="classHamJet_1_1Drivers_1_1Win32PipeToFileDriver" prot="public" virt="non-virtual">HamJet::Drivers::Win32PipeToFileDriver</derivedcompoundref>
+    <includes refid="PipeDriver_8h" local="no">PipeDriver.h</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1PipeDriver_1a052cbb6861dfdb718326750a9d6fdc02" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>uint32_t</type>
+        <definition>virtual uint32_t HamJet::Drivers::PipeDriver::Read</definition>
+        <argsstring>(uint8_t *pbuffer, uint32_t count)=0</argsstring>
+        <name>Read</name>
+        <qualifiedname>HamJet::Drivers::PipeDriver::Read</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1LinuxPipeDriver_1accf5648fdd84ef17d3ed8e5ad640c26c">Read</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1LinuxPipeOverSocketDriver_1ad2b36ad7538238132846437806fd0f47">Read</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1Win32PipeDriver_1a70e4f296cbac2eca2bb10062487b7a79">Read</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1Win32PipeToFileDriver_1abc8b20ab51b000d64e1954d6bd190c89">Read</reimplementedby>
+        <param>
+          <type>uint8_t *</type>
+          <declname>pbuffer</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>Read up to the specified number of bytes from the pipe. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If there are less than the requested number of bytes available - the driver reads what is there and returns immediately.</para>
+<para><simplesect kind="return"><para>number of bytes read. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/PipeDriver.h" line="29" column="26"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1PipeDriver_1a21fd49725c8d54c6955de69b585007fc" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>uint32_t</type>
+        <definition>virtual uint32_t HamJet::Drivers::PipeDriver::Write</definition>
+        <argsstring>(const uint8_t *pbuffer, uint32_t count)=0</argsstring>
+        <name>Write</name>
+        <qualifiedname>HamJet::Drivers::PipeDriver::Write</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1LinuxPipeDriver_1a008e21904d68672e90293cd98c520b14">Write</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1LinuxPipeOverSocketDriver_1aa543c756012d1b3d2ddac233de70cb39">Write</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1Win32PipeDriver_1a5ea42a8c6c048fbea44802c7543acee3">Write</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1Win32PipeToFileDriver_1ab8c4e21730813de8714decd8d0893105">Write</reimplementedby>
+        <param>
+          <type>const uint8_t *</type>
+          <declname>pbuffer</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>Write the specified number of bytes to the pipe. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If less than the specified number of bytes can be written - the driver writes what it can and returns immediately.</para>
+<para><simplesect kind="return"><para>number of bytes written. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/PipeDriver.h" line="37" column="26"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1PipeDriver_1a88db449c18889c03dffce3d278594003" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void HamJet::Drivers::PipeDriver::Flush</definition>
+        <argsstring>()=0</argsstring>
+        <name>Flush</name>
+        <qualifiedname>HamJet::Drivers::PipeDriver::Flush</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1LinuxPipeDriver_1a951af48c9e943db81ab6fc302045bf2b">Flush</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1LinuxPipeOverSocketDriver_1a928aeac6167488c208e08a0d829fc24a">Flush</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1Win32PipeDriver_1a8186c19ea9b64bb36fda49dc8547e25b">Flush</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1Win32PipeToFileDriver_1a3b20475270477f1c4637bd189496590a">Flush</reimplementedby>
+        <briefdescription>
+<para>Flush the pipe buffer. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This will block until ALL queued data has been sent and the transmit buffer is empty. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/PipeDriver.h" line="42" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1PipeDriver_1ae57f006b79b25c26dcbfbcbd81527b9b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>uint32_t</type>
+        <definition>virtual uint32_t HamJet::Drivers::PipeDriver::GetTxSize</definition>
+        <argsstring>() const =0</argsstring>
+        <name>GetTxSize</name>
+        <qualifiedname>HamJet::Drivers::PipeDriver::GetTxSize</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1LinuxPipeDriver_1abb05bd5028cf18afe7b22aa9ee82dfaf">GetTxSize</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1LinuxPipeOverSocketDriver_1ab95ffb93a3061dd7fc6abc8725f56a71">GetTxSize</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1Win32PipeDriver_1a4fd8c49235d72425ee8c9117e4b09537">GetTxSize</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1Win32PipeToFileDriver_1aff877b8091d55078a06ef67ca97dcd02">GetTxSize</reimplementedby>
+        <briefdescription>
+<para>Get the total size of the transmit buffer. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/PipeDriver.h" line="46" column="26"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1PipeDriver_1a1c4d0ee5ae7e8a1c35e7f20faed6edca" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>uint32_t</type>
+        <definition>virtual uint32_t HamJet::Drivers::PipeDriver::GetRxSize</definition>
+        <argsstring>() const =0</argsstring>
+        <name>GetRxSize</name>
+        <qualifiedname>HamJet::Drivers::PipeDriver::GetRxSize</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1LinuxPipeDriver_1ac5bd8b303d9eb0932274a01cbfda6b82">GetRxSize</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1LinuxPipeOverSocketDriver_1a9bde9c0a6dfb7dd646fd44783e763364">GetRxSize</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1Win32PipeDriver_1a0f87454d720d4fd5c4abdef9e45d8c45">GetRxSize</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1Win32PipeToFileDriver_1a4e45a20e8f5aece7999464f6de64e220">GetRxSize</reimplementedby>
+        <briefdescription>
+<para>Get the total size of the receive buffer. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/PipeDriver.h" line="50" column="26"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1PipeDriver_1aca2ef50bb340c6dca4e3c2f46376fc9e" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool HamJet::Drivers::PipeDriver::HasReceiveData</definition>
+        <argsstring>()=0</argsstring>
+        <name>HasReceiveData</name>
+        <qualifiedname>HamJet::Drivers::PipeDriver::HasReceiveData</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1LinuxPipeDriver_1a39a23843d22bc3b0c276c1892361c403">HasReceiveData</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1LinuxPipeOverSocketDriver_1ad06982cea8e85722a543a36dae6fb94f">HasReceiveData</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1Win32PipeDriver_1a51a68fe178226a6a1595eafc6191f8db">HasReceiveData</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1Win32PipeToFileDriver_1a71b71507df73c5420f8c571f300e0afc">HasReceiveData</reimplementedby>
+        <briefdescription>
+<para>Check the receive buffer for available bytes to read. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/PipeDriver.h" line="54" column="22"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>HamJet::Drivers::LinuxPipeDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1LinuxPipeDriver"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>HamJet::Drivers::LinuxPipeOverSocketDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1LinuxPipeOverSocketDriver"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>HamJet::Drivers::PipeDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1PipeDriver"/>
+      </node>
+      <node id="4">
+        <label>HamJet::Drivers::Win32PipeDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1Win32PipeDriver"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>HamJet::Drivers::Win32PipeToFileDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1Win32PipeToFileDriver"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/PipeDriver.h" line="20" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/PipeDriver.h" bodystart="21" bodyend="55"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1Drivers_1_1PipeDriver_1a88db449c18889c03dffce3d278594003" prot="public" virt="pure-virtual"><scope>HamJet::Drivers::PipeDriver</scope><name>Flush</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1PipeDriver_1a1c4d0ee5ae7e8a1c35e7f20faed6edca" prot="public" virt="pure-virtual"><scope>HamJet::Drivers::PipeDriver</scope><name>GetRxSize</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1PipeDriver_1ae57f006b79b25c26dcbfbcbd81527b9b" prot="public" virt="pure-virtual"><scope>HamJet::Drivers::PipeDriver</scope><name>GetTxSize</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1PipeDriver_1aca2ef50bb340c6dca4e3c2f46376fc9e" prot="public" virt="pure-virtual"><scope>HamJet::Drivers::PipeDriver</scope><name>HasReceiveData</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1PipeDriver_1a052cbb6861dfdb718326750a9d6fdc02" prot="public" virt="pure-virtual"><scope>HamJet::Drivers::PipeDriver</scope><name>Read</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1PipeDriver_1a21fd49725c8d54c6955de69b585007fc" prot="public" virt="pure-virtual"><scope>HamJet::Drivers::PipeDriver</scope><name>Write</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

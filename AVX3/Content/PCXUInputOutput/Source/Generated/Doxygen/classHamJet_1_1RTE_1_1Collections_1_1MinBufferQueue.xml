@@ -1,0 +1,218 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1RTE_1_1Collections_1_1MinBufferQueue" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>HamJet::RTE::Collections::MinBufferQueue</compoundname>
+    <derivedcompoundref refid="classHamJet_1_1RTE_1_1Collections_1_1MinBufferQueueN" prot="public" virt="non-virtual">HamJet::RTE::Collections::MinBufferQueueN&lt; BufferT, N &gt;</derivedcompoundref>
+    <includes refid="MinBufferQueue_8h" local="no">MinBufferQueue.h</includes>
+    <templateparamlist>
+      <param>
+        <type>class BufferT</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1RTE_1_1Collections_1_1MinBufferQueue_1afcf8425b39bc1b927105508edff5eb68" prot="protected" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::RTE::Collections::MinBufferQueue&lt; BufferT &gt;::_maxQueuedCount</definition>
+        <argsstring></argsstring>
+        <name>_maxQueuedCount</name>
+        <qualifiedname>HamJet::RTE::Collections::MinBufferQueue::_maxQueuedCount</qualifiedname>
+        <briefdescription>
+<para>All-time High-tide mark of items in the queue. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/MinBufferQueue.h" line="75" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/MinBufferQueue.h" bodystart="75" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1RTE_1_1Collections_1_1MinBufferQueue_1ab83412cb5befb097922f9a8319a8d176" prot="protected" static="no" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t HamJet::RTE::Collections::MinBufferQueue&lt; BufferT &gt;::_rejectedEnqueueCount</definition>
+        <argsstring></argsstring>
+        <name>_rejectedEnqueueCount</name>
+        <qualifiedname>HamJet::RTE::Collections::MinBufferQueue::_rejectedEnqueueCount</qualifiedname>
+        <briefdescription>
+<para>Number of times an <ref refid="classHamJet_1_1RTE_1_1Collections_1_1MinBufferQueue_1a3e9b9251c33cd24d06f4a7ad82cea88d" kindref="member">Enqueue()</ref> was rejected &apos;cos the queue was full. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/MinBufferQueue.h" line="77" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/MinBufferQueue.h" bodystart="77" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1MinBufferQueue_1a81e6d1ba40f6ad99ce9c026e9a86d4e7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::RTE::Collections::MinBufferQueue&lt; BufferT &gt;::MinBufferQueue</definition>
+        <argsstring>()</argsstring>
+        <name>MinBufferQueue</name>
+        <qualifiedname>HamJet::RTE::Collections::MinBufferQueue::MinBufferQueue</qualifiedname>
+        <briefdescription>
+<para>Just initialise the metrics to zero. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/MinBufferQueue.h" line="33" column="9" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/MinBufferQueue.h" bodystart="33" bodyend="36"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1MinBufferQueue_1a3e9b9251c33cd24d06f4a7ad82cea88d" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool HamJet::RTE::Collections::MinBufferQueue&lt; BufferT &gt;::Enqueue</definition>
+        <argsstring>(BufferT &amp;buffer)=0</argsstring>
+        <name>Enqueue</name>
+        <qualifiedname>HamJet::RTE::Collections::MinBufferQueue::Enqueue</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1RTE_1_1Collections_1_1MinBufferQueueN_1a46ba09defd59c4f380eef040e352a61c">Enqueue</reimplementedby>
+        <param>
+          <type>BufferT &amp;</type>
+          <declname>buffer</declname>
+        </param>
+        <briefdescription>
+<para>Enqueue a single buffer of type BufferT onto the queue. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The BufferT object will have it&apos;s reference count incremented.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>buffer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The buffer to add to this queue. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/MinBufferQueue.h" line="43" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1MinBufferQueue_1a92565c3ceaff9cceda2ef442835c8b6c" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>BufferT *</type>
+        <definition>virtual BufferT * HamJet::RTE::Collections::MinBufferQueue&lt; BufferT &gt;::Dequeue</definition>
+        <argsstring>(bool releaseClaim=false)=0</argsstring>
+        <name>Dequeue</name>
+        <qualifiedname>HamJet::RTE::Collections::MinBufferQueue::Dequeue</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1RTE_1_1Collections_1_1MinBufferQueueN_1ac55dc9a752cbeef22bfb32f0c107202f">Dequeue</reimplementedby>
+        <param>
+          <type>bool</type>
+          <declname>releaseClaim</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+<para>Dequeue a single buffer of type BufferT from this queue. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If desired, the BufferT object will have it&apos;s reference count decremented. However the normal expected operation is for the caller to decrement the reference count once it has finished with the object.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>releaseClaim</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Whether or not to decrement the object&apos;s reference count auto-magically (defaults to &apos;false&apos;).</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A pointer to the dequeued buffer. If a buffer cannot be dequeued &apos;nullptr&apos; will be returned. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/MinBufferQueue.h" line="56" column="25"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1MinBufferQueue_1ae6fb4e31a7ded1a1671a7217e4046df6" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>uint32_t</type>
+        <definition>virtual uint32_t HamJet::RTE::Collections::MinBufferQueue&lt; BufferT &gt;::Count</definition>
+        <argsstring>() const =0</argsstring>
+        <name>Count</name>
+        <qualifiedname>HamJet::RTE::Collections::MinBufferQueue::Count</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1RTE_1_1Collections_1_1MinBufferQueueN_1ae1982eb9cbaff1b2589330f787264214">Count</reimplementedby>
+        <briefdescription>
+<para>Get the number of buffers currently in the buffer queue. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/MinBufferQueue.h" line="60" column="26"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1MinBufferQueue_1aab67f771843bccccedbaea6a0b3b7e98" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>uint32_t</type>
+        <definition>virtual uint32_t HamJet::RTE::Collections::MinBufferQueue&lt; BufferT &gt;::Capacity</definition>
+        <argsstring>() const =0</argsstring>
+        <name>Capacity</name>
+        <qualifiedname>HamJet::RTE::Collections::MinBufferQueue::Capacity</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1RTE_1_1Collections_1_1MinBufferQueueN_1a2eac074e064f0ce5abf41ef4f921cb8e">Capacity</reimplementedby>
+        <briefdescription>
+<para>Get the maximum capacity of the buffer queue. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/MinBufferQueue.h" line="64" column="26"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1MinBufferQueue_1abe9db9fbe9114d4a4d7c00a0f2dd31e9" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::RTE::Collections::MinBufferQueue&lt; BufferT &gt;::MaxQueuedCount</definition>
+        <argsstring>() const</argsstring>
+        <name>MaxQueuedCount</name>
+        <qualifiedname>HamJet::RTE::Collections::MinBufferQueue::MaxQueuedCount</qualifiedname>
+        <briefdescription>
+<para>All-time High-tide mark of items in the queue. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/MinBufferQueue.h" line="68" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/MinBufferQueue.h" bodystart="68" bodyend="68"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Collections_1_1MinBufferQueue_1a2cbf99bfb45eaf459f37a71907d3f22d" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>uint16_t</type>
+        <definition>uint16_t HamJet::RTE::Collections::MinBufferQueue&lt; BufferT &gt;::RejectedQueueCount</definition>
+        <argsstring>() const</argsstring>
+        <name>RejectedQueueCount</name>
+        <qualifiedname>HamJet::RTE::Collections::MinBufferQueue::RejectedQueueCount</qualifiedname>
+        <briefdescription>
+<para>Number of times an <ref refid="classHamJet_1_1RTE_1_1Collections_1_1MinBufferQueue_1a3e9b9251c33cd24d06f4a7ad82cea88d" kindref="member">Enqueue()</ref> was rejected &apos;cos the queue was full. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/MinBufferQueue.h" line="70" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/MinBufferQueue.h" bodystart="70" bodyend="70"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>An abstract queue of pointers to objects of type BufferT (derived from <ref refid="structHamJet_1_1RTE_1_1Collections_1_1Buffer" kindref="compound">Buffer</ref>) </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>HamJet::RTE::Collections::MinBufferQueue&lt; BufferT &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Collections_1_1MinBufferQueue"/>
+      </node>
+      <node id="2">
+        <label>HamJet::RTE::Collections::MinBufferQueueN&lt; BufferT, N &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Collections_1_1MinBufferQueueN"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/MinBufferQueue.h" line="28" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Collections/MinBufferQueue.h" bodystart="29" bodyend="78"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1MinBufferQueue_1afcf8425b39bc1b927105508edff5eb68" prot="protected" virt="non-virtual"><scope>HamJet::RTE::Collections::MinBufferQueue</scope><name>_maxQueuedCount</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1MinBufferQueue_1ab83412cb5befb097922f9a8319a8d176" prot="protected" virt="non-virtual"><scope>HamJet::RTE::Collections::MinBufferQueue</scope><name>_rejectedEnqueueCount</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1MinBufferQueue_1aab67f771843bccccedbaea6a0b3b7e98" prot="public" virt="pure-virtual"><scope>HamJet::RTE::Collections::MinBufferQueue</scope><name>Capacity</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1MinBufferQueue_1ae6fb4e31a7ded1a1671a7217e4046df6" prot="public" virt="pure-virtual"><scope>HamJet::RTE::Collections::MinBufferQueue</scope><name>Count</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1MinBufferQueue_1a92565c3ceaff9cceda2ef442835c8b6c" prot="public" virt="pure-virtual"><scope>HamJet::RTE::Collections::MinBufferQueue</scope><name>Dequeue</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1MinBufferQueue_1a3e9b9251c33cd24d06f4a7ad82cea88d" prot="public" virt="pure-virtual"><scope>HamJet::RTE::Collections::MinBufferQueue</scope><name>Enqueue</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1MinBufferQueue_1abe9db9fbe9114d4a4d7c00a0f2dd31e9" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::MinBufferQueue</scope><name>MaxQueuedCount</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1MinBufferQueue_1a81e6d1ba40f6ad99ce9c026e9a86d4e7" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::MinBufferQueue</scope><name>MinBufferQueue</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1MinBufferQueue_1a2cbf99bfb45eaf459f37a71907d3f22d" prot="public" virt="non-virtual"><scope>HamJet::RTE::Collections::MinBufferQueue</scope><name>RejectedQueueCount</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

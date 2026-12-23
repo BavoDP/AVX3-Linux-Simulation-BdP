@@ -1,0 +1,57 @@
+##
+## Template for the LocalNotificationIDTextMap C++ implementation.
+##
+<% import sys %>\
+<% import os %>\
+/// A Mapping of Local Notification IDs to their respective display texts.
+///
+/// Automagically generated - Do not edit!
+///
+/// Generator:
+///     ${params['helpers'].standardise_gen_path(sys.argv[0])}
+/// XML Model:
+///     ${params['helpers'].standardise_gen_path(params['model'].__file__)}
+/// Generator Command Line:
+///     ${' '.join(sys.argv[1:])}
+///
+
+<%
+    doc = params['doc']
+    sections = doc.database.sections
+%>
+
+#include "LocalNotificationIDTextMap.h"
+#include "SummaryNotificationData.h"
+#include "GUI/ListScreen.h"
+#include "HJDataUtilities/DataHelpers.h"
+
+using namespace AVX3;
+using namespace HamJet::Types::AVX3Types;
+using namespace HamJet::RTE::Collections;
+
+// Constant data
+const LocalNotificationIDTextMap::NotificationIDTextMap LocalNotificationIDTextMap::_LocalNotificationIDtoTextMap[] =
+{
+% for section in sections:
+// ${section.name} Notifications:
+%   for notification in section.notifications:
+%       if len(notification.local.summary) > 0:
+    { NotificationID::${notification.codename}, "${notification.local.summary}" }, 
+%       endif
+%   endfor
+% endfor
+};\
+
+const uint_fast8_t LocalNotificationIDTextMap::_LocalNotificationIDtoTextMapCount = NUM_ELEMS( _LocalNotificationIDtoTextMap );
+
+// Data validation (strictly less than to account for the requirement for null terminator):
+// This is the maximum length currently available for an Overlay Screen and is set by the length of an internal buffer.
+// Alarm strings must also fit on a List Screen (which currently has a longer limit - rightly or wrongly...).
+% for section in sections:
+    // ${section.name} Notifications:
+%   for notification in section.notifications:
+%       if notification.local.maximumSummaryLength > 0:
+    static_assert( ${notification.local.maximumSummaryLength} < SummaryNotificationData::MaximumSummaryTextLength, "${notification.name} summary is too long to fit on Alarm/Warning Overlay Screen" );
+%       endif
+%   endfor
+% endfor

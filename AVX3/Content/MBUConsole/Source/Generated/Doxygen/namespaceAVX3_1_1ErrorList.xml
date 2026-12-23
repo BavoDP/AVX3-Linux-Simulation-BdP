@@ -1,0 +1,129 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="namespaceAVX3_1_1ErrorList" kind="namespace" language="C++">
+    <compoundname>AVX3::ErrorList</compoundname>
+    <innernamespace refid="namespaceAVX3_1_1ErrorList_1_1Internal">AVX3::ErrorList::Internal</innernamespace>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespaceAVX3_1_1ErrorList_1a45144ec61458923bb5e9b3a8b0579b65" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename ErrorID</type>
+          </param>
+          <param>
+            <type>typename ErrorListItemT</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool AVX3::ErrorList::CheckForErrors</definition>
+        <argsstring>(const HamJet::RTE::Collections::List&lt; ErrorListItemT &gt; &amp;errorList, HamJet::RTE::Collections::Span&lt; ErrorID * &gt; errorIDs)</argsstring>
+        <name>CheckForErrors</name>
+        <qualifiedname>AVX3::ErrorList::CheckForErrors</qualifiedname>
+        <param>
+          <type>const <ref refid="classHamJet_1_1RTE_1_1Collections_1_1List" kindref="compound">HamJet::RTE::Collections::List</ref>&lt; ErrorListItemT &gt; &amp;</type>
+          <declname>errorList</declname>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1RTE_1_1Collections_1_1Span" kindref="compound">HamJet::RTE::Collections::Span</ref>&lt; ErrorID * &gt;</type>
+          <declname>errorIDs</declname>
+        </param>
+        <briefdescription>
+<para>Check for Errors in the List, ignoring SubCode entirely. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ErrorList.h" line="55" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ErrorList.h" bodystart="55" bodyend="62"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceAVX3_1_1ErrorList_1a2a44bc13b71cefef1695e2e03432fb50" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename ErrorID</type>
+          </param>
+          <param>
+            <type>typename ErrorListItemT</type>
+          </param>
+          <param>
+            <type>typename Predicate</type>
+          </param>
+          <param>
+            <type>std::enable_if_t&lt; std::is_invocable_r_v&lt; bool, Predicate, decltype(ErrorListItemT::SubCode)&gt;, bool &gt;</type>
+            <defval>true</defval>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool AVX3::ErrorList::CheckForErrors</definition>
+        <argsstring>(const HamJet::RTE::Collections::List&lt; ErrorListItemT &gt; &amp;errorList, HamJet::RTE::Collections::Span&lt; ErrorID * &gt; errorIDs, Predicate subCodeMatch)</argsstring>
+        <name>CheckForErrors</name>
+        <qualifiedname>AVX3::ErrorList::CheckForErrors</qualifiedname>
+        <param>
+          <type>const <ref refid="classHamJet_1_1RTE_1_1Collections_1_1List" kindref="compound">HamJet::RTE::Collections::List</ref>&lt; ErrorListItemT &gt; &amp;</type>
+          <declname>errorList</declname>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1RTE_1_1Collections_1_1Span" kindref="compound">HamJet::RTE::Collections::Span</ref>&lt; ErrorID * &gt;</type>
+          <declname>errorIDs</declname>
+        </param>
+        <param>
+          <type>Predicate</type>
+          <declname>subCodeMatch</declname>
+        </param>
+        <briefdescription>
+<para>Check for Errors in the List, with a Predicate that takes a SubCode from the ErrorListItem and returns a bool. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ErrorList.h" line="68" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ErrorList.h" bodystart="68" bodyend="79"/>
+      </memberdef>
+      <memberdef kind="function" id="namespaceAVX3_1_1ErrorList_1a86fbba1ed420b761084a06a74b64ac8c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename ErrorID</type>
+          </param>
+          <param>
+            <type>typename ErrorListItemT</type>
+          </param>
+          <param>
+            <type>typename SubCodeT</type>
+          </param>
+          <param>
+            <type>std::enable_if_t&lt; std::is_same_v&lt; decltype(ErrorListItemT::SubCode), typename SubCodeT::KeyBaseT &gt;, bool &gt;</type>
+            <defval>true</defval>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool AVX3::ErrorList::CheckForErrors</definition>
+        <argsstring>(const HamJet::RTE::Collections::List&lt; ErrorListItemT &gt; &amp;errorList, HamJet::RTE::Collections::Span&lt; ErrorID * &gt; errorIDs, SubCodeT subCode)</argsstring>
+        <name>CheckForErrors</name>
+        <qualifiedname>AVX3::ErrorList::CheckForErrors</qualifiedname>
+        <param>
+          <type>const <ref refid="classHamJet_1_1RTE_1_1Collections_1_1List" kindref="compound">HamJet::RTE::Collections::List</ref>&lt; ErrorListItemT &gt; &amp;</type>
+          <declname>errorList</declname>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1RTE_1_1Collections_1_1Span" kindref="compound">HamJet::RTE::Collections::Span</ref>&lt; ErrorID * &gt;</type>
+          <declname>errorIDs</declname>
+        </param>
+        <param>
+          <type>SubCodeT</type>
+          <declname>subCode</declname>
+        </param>
+        <briefdescription>
+<para>Check for Errors in the List, with a SubCode to compare against directly. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ErrorList.h" line="85" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ErrorList.h" bodystart="85" bodyend="96"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ErrorList.h" line="15" column="1"/>
+  </compounddef>
+</doxygen>

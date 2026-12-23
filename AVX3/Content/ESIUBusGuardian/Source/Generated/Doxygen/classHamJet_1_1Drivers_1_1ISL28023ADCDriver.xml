@@ -1,0 +1,1377 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver" kind="class" language="C++" prot="public">
+    <compoundname>HamJet::Drivers::ISL28023ADCDriver</compoundname>
+    <basecompoundref refid="classHamJet_1_1Drivers_1_1ADCDriver" prot="public" virt="non-virtual">HamJet::Drivers::ADCDriver</basecompoundref>
+    <includes refid="ISL28023ADCDriver_8h" local="no">ISL28023ADCDriver.h</includes>
+    <innerclass refid="structHamJet_1_1Drivers_1_1ISL28023ADCDriver_1_1RegisterInfo" prot="private">HamJet::Drivers::ISL28023ADCDriver::RegisterInfo</innerclass>
+    <sectiondef kind="public-type">
+      <memberdef kind="enum" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a3cdb3c57fa03fc0d286ba93f22e08002" prot="public" static="no" strong="yes">
+        <type>uint16_t</type>
+        <name>Channel</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::Channel</qualifiedname>
+        <enumvalue id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a3cdb3c57fa03fc0d286ba93f22e08002a8e2cd5d62a5bba866c8b7177a3dbae9c" prot="public">
+          <name>READ_VBUS</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a3cdb3c57fa03fc0d286ba93f22e08002aeae82c24e40e0712409dc54845d15166" prot="public">
+          <name>READ_VSENSE</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a3cdb3c57fa03fc0d286ba93f22e08002afb1bcb3ff587607c076bc21263ba84d6" prot="public">
+          <name>READ_VBUS_AUX</name>
+          <initializer>= 2</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a3cdb3c57fa03fc0d286ba93f22e08002a4ebcafdce163fcf88bd0745d70172698" prot="public">
+          <name>READ_VSENSE_AUX</name>
+          <initializer>= 3</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a3cdb3c57fa03fc0d286ba93f22e08002acdb2ac571f642982427647b2f2f4b617" prot="public">
+          <name>READ_TEMP</name>
+          <initializer>= 4</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a3cdb3c57fa03fc0d286ba93f22e08002ae93f994f01c537c4e2f7d8528c3eb5e9" prot="public">
+          <name>Count</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="22" column="9" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="23" bodyend="30"/>
+      </memberdef>
+      <memberdef kind="enum" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a82cef77e94050b88a8731d40e9339df3" prot="public" static="no" strong="no">
+        <type>uint16_t</type>
+        <name>Alert</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::Alert</qualifiedname>
+        <enumvalue id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a82cef77e94050b88a8731d40e9339df3afe35925a087b220fa3f3f1bab486a722" prot="public">
+          <name>None</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a82cef77e94050b88a8731d40e9339df3a6a8c53991d88d9c9d3c7cd00a987fa6d" prot="public">
+          <name>OutputEnable</name>
+          <initializer>= 1 &lt;&lt; 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a82cef77e94050b88a8731d40e9339df3a3a96a9f0cee13c9c0b58de3a60fa230a" prot="public">
+          <name>ActiveLow</name>
+          <initializer>= 1 &lt;&lt; 1</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a82cef77e94050b88a8731d40e9339df3a9ea4ea09190e397b11b944cb8b76cfa3" prot="public">
+          <name>ActiveHigh</name>
+          <initializer>= 1 &lt;&lt; 2</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a82cef77e94050b88a8731d40e9339df3a7df819ab50103787f6c71a0e94ff810c" prot="public">
+          <name>OverVoltage</name>
+          <initializer>= 1 &lt;&lt; 3</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a82cef77e94050b88a8731d40e9339df3acdff5a9875c59796ffb8fc8ea7eb9584" prot="public">
+          <name>OverTemp</name>
+          <initializer>= 1 &lt;&lt; 4</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a82cef77e94050b88a8731d40e9339df3ab0ac27ae356d4e851d090ad8ac9cf8f3" prot="public">
+          <name>UnderVoltage</name>
+          <initializer>= 1 &lt;&lt; 5</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a82cef77e94050b88a8731d40e9339df3acf510039c4352452e93f892413228b14" prot="public">
+          <name>OVOTPassThrough</name>
+          <initializer>= 1 &lt;&lt; 6</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a82cef77e94050b88a8731d40e9339df3ad92081d22978a1d146292dc521389a2a" prot="public">
+          <name>UVPassThrough</name>
+          <initializer>= 1 &lt;&lt; 7</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="33" column="9" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="34" bodyend="44"/>
+      </memberdef>
+      <memberdef kind="enum" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a7e5e7b36890065e91cf325be995786cc" prot="public" static="no" strong="no">
+        <type>uint8_t</type>
+        <name>AlertFilterTime</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::AlertFilterTime</qualifiedname>
+        <enumvalue id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a7e5e7b36890065e91cf325be995786cca8698f310230a4c681989ccc7ed425fb2" prot="public">
+          <name>FilterTime0us</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a7e5e7b36890065e91cf325be995786ccabc3776eb9d1aab3cbdc11d4fb1d708e1" prot="public">
+          <name>FilterTime2us</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a7e5e7b36890065e91cf325be995786ccadbf284bcc1fa19b8b95b4e1771c16cf5" prot="public">
+          <name>FilterTime4us</name>
+          <initializer>= 2</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a7e5e7b36890065e91cf325be995786ccab9fa7a8a537e8e7cd50dcd7aa9a35ce5" prot="public">
+          <name>FilterTime8us</name>
+          <initializer>= 3</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="46" column="9" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="47" bodyend="52"/>
+      </memberdef>
+      <memberdef kind="enum" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a02aa11c52030a51fc35b4066e05dead3" prot="public" static="no" strong="no">
+        <type>uint8_t</type>
+        <name>VbusThresholdRange60V</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::VbusThresholdRange60V</qualifiedname>
+        <enumvalue id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a02aa11c52030a51fc35b4066e05dead3a10c9f67693026a926e73121f1df45a9c" prot="public">
+          <name>VBUS_48V</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a02aa11c52030a51fc35b4066e05dead3a651bf2ad37c6ae04e002a87bf42670e4" prot="public">
+          <name>VBUS_24V</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a02aa11c52030a51fc35b4066e05dead3a56d572d00efede6730d139d36822365a" prot="public">
+          <name>VBUS_12V</name>
+          <initializer>= 2</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a02aa11c52030a51fc35b4066e05dead3a804869d73f5a18eb71f2f5f28f98f1f9" prot="public">
+          <name>VBUS_5V</name>
+          <initializer>= 3</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a02aa11c52030a51fc35b4066e05dead3a9cc83aeae1ec9a1d1283396214f79c17" prot="public">
+          <name>VBUS_3V3</name>
+          <initializer>= 4</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a02aa11c52030a51fc35b4066e05dead3a824a7fa87bdaaf558bfef4b73dd52007" prot="public">
+          <name>VBUS_2V5</name>
+          <initializer>= 5</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="54" column="9" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="55" bodyend="62"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a1aa0dc9656db244e640b3d7b339bca3e" prot="private" static="no">
+        <type><ref refid="structHamJet_1_1RTE_1_1Collections_1_1StaticMap" kindref="compound">HamJet::RTE::Collections::StaticMap</ref>&lt; <ref refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a3cdb3c57fa03fc0d286ba93f22e08002" kindref="member">Channel</ref>, RegisterInfo &gt;</type>
+        <definition>using HamJet::Drivers::ISL28023ADCDriver::RegisterAddressMap =  HamJet::RTE::Collections::StaticMap&lt;Channel, RegisterInfo&gt;</definition>
+        <argsstring></argsstring>
+        <name>RegisterAddressMap</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::RegisterAddressMap</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="176" column="9" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="176" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a4263d394ecd780859f431fdb9b9254f2" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1Drivers_1_1I2CMasterDriver" kindref="compound">I2CMasterDriver</ref> &amp;</type>
+        <definition>I2CMasterDriver&amp; HamJet::Drivers::ISL28023ADCDriver::_i2cDriver</definition>
+        <argsstring></argsstring>
+        <name>_i2cDriver</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::_i2cDriver</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="163" column="25" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="163" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1ac1678c86721ea569b92a515d0110bd7c" prot="private" static="no" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t HamJet::Drivers::ISL28023ADCDriver::_I2CAddress</definition>
+        <argsstring></argsstring>
+        <name>_I2CAddress</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::_I2CAddress</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="164" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="164" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1aa5e7aff9a014f4175992cb9fa7109b14" prot="private" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t HamJet::Drivers::ISL28023ADCDriver::_retryCount</definition>
+        <argsstring></argsstring>
+        <name>_retryCount</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::_retryCount</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="180" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="180" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1ac07c1263d59f86ab50cb15abb45f1334" prot="private" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t HamJet::Drivers::ISL28023ADCDriver::_dpmModeConfigRegister</definition>
+        <argsstring></argsstring>
+        <name>_dpmModeConfigRegister</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::_dpmModeConfigRegister</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="187" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="187" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1ac8f27e397b4d64cc4a7f1bbedce97b0a" prot="private" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t HamJet::Drivers::ISL28023ADCDriver::_externalclockConfigRegister</definition>
+        <argsstring></argsstring>
+        <name>_externalclockConfigRegister</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::_externalclockConfigRegister</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="188" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="188" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1adb45ca8ec96834ec17122a5ac13f425a" prot="private" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t HamJet::Drivers::ISL28023ADCDriver::_forceFeedthroughAlertRegister</definition>
+        <argsstring></argsstring>
+        <name>_forceFeedthroughAlertRegister</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::_forceFeedthroughAlertRegister</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="189" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="189" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1ace7b0017eae2f40b80778cb9f3156678" prot="private" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t HamJet::Drivers::ISL28023ADCDriver::_overVoltageThresholdRegister[2]</definition>
+        <argsstring>[2]</argsstring>
+        <name>_overVoltageThresholdRegister</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::_overVoltageThresholdRegister</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="190" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="190" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1aa86747fb9e0524fa8113c0b06c60a975" prot="private" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t HamJet::Drivers::ISL28023ADCDriver::_underVoltageThresholdRegister</definition>
+        <argsstring></argsstring>
+        <name>_underVoltageThresholdRegister</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::_underVoltageThresholdRegister</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="191" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="191" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a672013c19be9636c2006d64f8a59649b" prot="private" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t HamJet::Drivers::ISL28023ADCDriver::_interruptConfigRegister[2]</definition>
+        <argsstring>[2]</argsstring>
+        <name>_interruptConfigRegister</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::_interruptConfigRegister</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="192" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="192" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1aa49c9e8c6cdbfe0067892d6a94fede50" prot="private" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t HamJet::Drivers::ISL28023ADCDriver::_alertStatusVoltageRegister</definition>
+        <argsstring></argsstring>
+        <name>_alertStatusVoltageRegister</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::_alertStatusVoltageRegister</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="193" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="193" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a2ef5305da2c941329f1fd0fba3cb1d37" prot="private" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t HamJet::Drivers::ISL28023ADCDriver::_alert2StatusVoltageRegister</definition>
+        <argsstring></argsstring>
+        <name>_alert2StatusVoltageRegister</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::_alert2StatusVoltageRegister</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="194" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="194" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1aa9b9cd6b637af05776ec0ddd70009bc7" prot="private" static="no" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t HamJet::Drivers::ISL28023ADCDriver::_channel</definition>
+        <argsstring></argsstring>
+        <name>_channel</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::_channel</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="196" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="196" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a9d90e6866506c05e0a876d52842529ac" prot="private" static="no" mutable="no">
+        <type><ref refid="namespaceHamJet_1_1RTE_1_1Patterns_1ae4015b52680c5142416288e2fd83d29b" kindref="member">HamJet::RTE::Patterns::IFunctor2</ref>&lt; void, bool, int32_t &gt; *</type>
+        <definition>HamJet::RTE::Patterns::IFunctor2&lt;void, bool, int32_t&gt;* HamJet::Drivers::ISL28023ADCDriver::_pcallback</definition>
+        <argsstring></argsstring>
+        <name>_pcallback</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::_pcallback</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="197" column="42" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="197" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1aebe16bef0b35e6d01a777bf8b06f5489" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Patterns_1_1Functor" kindref="compound">HamJet::RTE::Patterns::Functor</ref>&lt; <ref refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver" kindref="compound">ISL28023ADCDriver</ref>, void, uint8_t *, uint32_t &gt;</type>
+        <definition>HamJet::RTE::Patterns::Functor&lt;ISL28023ADCDriver, void, uint8_t*, uint32_t&gt; HamJet::Drivers::ISL28023ADCDriver::_readConfigCallback</definition>
+        <argsstring></argsstring>
+        <name>_readConfigCallback</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::_readConfigCallback</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="199" column="40" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="199" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1ab938e7ab2b96efbba3bff8689305788c" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Patterns_1_1Functor" kindref="compound">HamJet::RTE::Patterns::Functor</ref>&lt; <ref refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver" kindref="compound">ISL28023ADCDriver</ref>, void, uint8_t *, uint32_t &gt;</type>
+        <definition>HamJet::RTE::Patterns::Functor&lt;ISL28023ADCDriver, void, uint8_t*, uint32_t&gt; HamJet::Drivers::ISL28023ADCDriver::_readFinishedCallback</definition>
+        <argsstring></argsstring>
+        <name>_readFinishedCallback</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::_readFinishedCallback</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="200" column="40" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="200" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a536389beee44d37e68480841c66c1f28" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Patterns_1_1Functor" kindref="compound">HamJet::RTE::Patterns::Functor</ref>&lt; <ref refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver" kindref="compound">ISL28023ADCDriver</ref>, void, bool &gt;</type>
+        <definition>HamJet::RTE::Patterns::Functor&lt;ISL28023ADCDriver, void, bool&gt; HamJet::Drivers::ISL28023ADCDriver::_writeConfigureExternalClockRegister</definition>
+        <argsstring></argsstring>
+        <name>_writeConfigureExternalClockRegister</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::_writeConfigureExternalClockRegister</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="201" column="40" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="201" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1aef9a34f1a03c830c6fbc57bd71cd0607" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Patterns_1_1Functor" kindref="compound">HamJet::RTE::Patterns::Functor</ref>&lt; <ref refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver" kindref="compound">ISL28023ADCDriver</ref>, void, bool &gt;</type>
+        <definition>HamJet::RTE::Patterns::Functor&lt;ISL28023ADCDriver, void, bool&gt; HamJet::Drivers::ISL28023ADCDriver::_writeForceFeedthroughAlertRegister</definition>
+        <argsstring></argsstring>
+        <name>_writeForceFeedthroughAlertRegister</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::_writeForceFeedthroughAlertRegister</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="202" column="40" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="202" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a886c347901f35c8fad0b7f2b15ded96b" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Patterns_1_1Functor" kindref="compound">HamJet::RTE::Patterns::Functor</ref>&lt; <ref refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver" kindref="compound">ISL28023ADCDriver</ref>, void, bool &gt;</type>
+        <definition>HamJet::RTE::Patterns::Functor&lt;ISL28023ADCDriver, void, bool&gt; HamJet::Drivers::ISL28023ADCDriver::_writeOverVoltageThresholdRegister</definition>
+        <argsstring></argsstring>
+        <name>_writeOverVoltageThresholdRegister</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::_writeOverVoltageThresholdRegister</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="203" column="40" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="203" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1acaabf540820b47194f0c03b8cad7fb61" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Patterns_1_1Functor" kindref="compound">HamJet::RTE::Patterns::Functor</ref>&lt; <ref refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver" kindref="compound">ISL28023ADCDriver</ref>, void, bool &gt;</type>
+        <definition>HamJet::RTE::Patterns::Functor&lt;ISL28023ADCDriver, void, bool&gt; HamJet::Drivers::ISL28023ADCDriver::_writeUnderVoltageThresholdRegister</definition>
+        <argsstring></argsstring>
+        <name>_writeUnderVoltageThresholdRegister</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::_writeUnderVoltageThresholdRegister</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="204" column="40" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="204" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1ac21f2ae9eece2176c28e5a68714d3a92" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Patterns_1_1Functor" kindref="compound">HamJet::RTE::Patterns::Functor</ref>&lt; <ref refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver" kindref="compound">ISL28023ADCDriver</ref>, void, bool &gt;</type>
+        <definition>HamJet::RTE::Patterns::Functor&lt;ISL28023ADCDriver, void, bool&gt; HamJet::Drivers::ISL28023ADCDriver::_writeConfigureInterruptsRegister</definition>
+        <argsstring></argsstring>
+        <name>_writeConfigureInterruptsRegister</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::_writeConfigureInterruptsRegister</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="205" column="40" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="205" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a80d69543b41ba606d9fe5f8c9465d9ee" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Patterns_1_1Functor" kindref="compound">HamJet::RTE::Patterns::Functor</ref>&lt; <ref refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver" kindref="compound">ISL28023ADCDriver</ref>, void, bool &gt;</type>
+        <definition>HamJet::RTE::Patterns::Functor&lt;ISL28023ADCDriver, void, bool&gt; HamJet::Drivers::ISL28023ADCDriver::_writeAlertMaskRegister</definition>
+        <argsstring></argsstring>
+        <name>_writeAlertMaskRegister</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::_writeAlertMaskRegister</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="206" column="40" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="206" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1ab10a4abea3ba451e75f58e0783ee9bf2" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Patterns_1_1Functor" kindref="compound">HamJet::RTE::Patterns::Functor</ref>&lt; <ref refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver" kindref="compound">ISL28023ADCDriver</ref>, void, bool &gt;</type>
+        <definition>HamJet::RTE::Patterns::Functor&lt;ISL28023ADCDriver, void, bool&gt; HamJet::Drivers::ISL28023ADCDriver::_writeAlert2MaskRegister</definition>
+        <argsstring></argsstring>
+        <name>_writeAlert2MaskRegister</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::_writeAlert2MaskRegister</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="207" column="40" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="207" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a63516c9202fcdd6b86fd848c2ab61293" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Patterns_1_1Functor" kindref="compound">HamJet::RTE::Patterns::Functor</ref>&lt; <ref refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver" kindref="compound">ISL28023ADCDriver</ref>, void, bool &gt;</type>
+        <definition>HamJet::RTE::Patterns::Functor&lt;ISL28023ADCDriver, void, bool&gt; HamJet::Drivers::ISL28023ADCDriver::_writeConfigFinishedCallback</definition>
+        <argsstring></argsstring>
+        <name>_writeConfigFinishedCallback</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::_writeConfigFinishedCallback</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="208" column="40" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="208" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1ae2fd4da6c8c5ffb16298e771f0f156e7" prot="private" static="no" mutable="no">
+        <type><ref refid="structHamJet_1_1Drivers_1_1ADCChannelDiagnostics" kindref="compound">ADCChannelDiagnostics</ref></type>
+        <definition>ADCChannelDiagnostics HamJet::Drivers::ISL28023ADCDriver::_channelDiagnostics[(uint32_t) Channel::Count]</definition>
+        <argsstring>[(uint32_t) Channel::Count]</argsstring>
+        <name>_channelDiagnostics</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::_channelDiagnostics</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="210" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="210" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a4e1d569a6a8f092e940ae4a535b9ac52" prot="private" static="yes" mutable="no">
+        <type>const <ref refid="structHamJet_1_1RTE_1_1Collections_1_1StaticMap" kindref="compound">RegisterAddressMap</ref></type>
+        <definition>const RegisterAddressMap HamJet::Drivers::ISL28023ADCDriver::RegisterMap[]</definition>
+        <argsstring>[]</argsstring>
+        <name>RegisterMap</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::RegisterMap</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="177" column="41" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="177" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1aa5f5d0472946b1f490c1237ecd468e1b" prot="private" static="yes" mutable="no">
+        <type>const uint8_t</type>
+        <definition>const uint8_t HamJet::Drivers::ISL28023ADCDriver::_MaxRetryCount</definition>
+        <argsstring></argsstring>
+        <name>_MaxRetryCount</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::_MaxRetryCount</qualifiedname>
+        <initializer>= 3</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="179" column="30" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="179" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a184257da86fc5feb23751b8227deecfc" prot="private" static="yes" mutable="no">
+        <type>const uint16_t</type>
+        <definition>const uint16_t HamJet::Drivers::ISL28023ADCDriver::_OverVoltageFullScaleMax</definition>
+        <argsstring></argsstring>
+        <name>_OverVoltageFullScaleMax</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::_OverVoltageFullScaleMax</qualifiedname>
+        <initializer>= 125</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="182" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="182" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1ab882e02ec3122a0df8f9d448f95abc5f" prot="private" static="yes" mutable="no">
+        <type>const uint16_t</type>
+        <definition>const uint16_t HamJet::Drivers::ISL28023ADCDriver::_UnderVoltageFullScaleMax</definition>
+        <argsstring></argsstring>
+        <name>_UnderVoltageFullScaleMax</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::_UnderVoltageFullScaleMax</qualifiedname>
+        <initializer>= 100</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="183" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="183" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a15fc2150b1a200124ad1f3b9e59d5048" prot="private" static="yes" mutable="no">
+        <type>const uint16_t</type>
+        <definition>const uint16_t HamJet::Drivers::ISL28023ADCDriver::_VoltageFullScaleFactor</definition>
+        <argsstring></argsstring>
+        <name>_VoltageFullScaleFactor</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::_VoltageFullScaleFactor</qualifiedname>
+        <initializer>= 0x3F</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="184" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="184" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a15f506fd3c08f4fa862527c351393404" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::Drivers::ISL28023ADCDriver::ISL28023ADCDriver</definition>
+        <argsstring>(I2CMasterDriver &amp;i2c, uint16_t i2cAddress, Alert alert1Config, Alert alert2Config, bool selectOverTemp=false, VbusThresholdRange60V voltageRange=VbusThresholdRange60V::VBUS_48V, uint8_t overThresholdPercent=125, uint8_t underVThresholdPercent=0, AlertFilterTime overVoltageFilterTime=AlertFilterTime::FilterTime0us, AlertFilterTime underVoltageFilterTime=AlertFilterTime::FilterTime0us)</argsstring>
+        <name>ISL28023ADCDriver</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::ISL28023ADCDriver</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Drivers_1_1I2CMasterDriver" kindref="compound">I2CMasterDriver</ref> &amp;</type>
+          <declname>i2c</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>i2cAddress</declname>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a82cef77e94050b88a8731d40e9339df3" kindref="member">Alert</ref></type>
+          <declname>alert1Config</declname>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a82cef77e94050b88a8731d40e9339df3" kindref="member">Alert</ref></type>
+          <declname>alert2Config</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>selectOverTemp</declname>
+          <defval>false</defval>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a02aa11c52030a51fc35b4066e05dead3" kindref="member">VbusThresholdRange60V</ref></type>
+          <declname>voltageRange</declname>
+          <defval><ref refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a02aa11c52030a51fc35b4066e05dead3a10c9f67693026a926e73121f1df45a9c" kindref="member">VbusThresholdRange60V::VBUS_48V</ref></defval>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>overThresholdPercent</declname>
+          <defval>125</defval>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>underVThresholdPercent</declname>
+          <defval>0</defval>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a7e5e7b36890065e91cf325be995786cc" kindref="member">AlertFilterTime</ref></type>
+          <declname>overVoltageFilterTime</declname>
+          <defval><ref refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a7e5e7b36890065e91cf325be995786cca8698f310230a4c681989ccc7ed425fb2" kindref="member">AlertFilterTime::FilterTime0us</ref></defval>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a7e5e7b36890065e91cf325be995786cc" kindref="member">AlertFilterTime</ref></type>
+          <declname>underVoltageFilterTime</declname>
+          <defval><ref refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a7e5e7b36890065e91cf325be995786cca8698f310230a4c681989ccc7ed425fb2" kindref="member">AlertFilterTime::FilterTime0us</ref></defval>
+        </param>
+        <briefdescription>
+<para><ref refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver" kindref="compound">ISL28023ADCDriver</ref> Constructor NOTE: Have not set this up for configuration of all the threshold detection that is available i.e current threshold is not implemented. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>i2c</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>I2C peripheral device driver </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>i2cAddress</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>I2C Address of the ISL2802 device </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>alert1Config</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Configuration of alert1 output </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>alert2Config</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Configuration of alert2 output </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>selectOverTemp</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Selection of Over voltage or OverTemp alert, false select Over Voltage </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>voltageRange</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Configuration of voltage range </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>overThresholdPercent</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Configuration of over voltage/temp threshold 0-125% </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>underVThresholdPercent</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Configuration of under voltage threshold 0-100% </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>overVoltageFilterTime</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>over voltage filter time </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>underVoltageFilterTime</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>under voltage filter time </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="79" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a8ed3be888f94f6ab3a2dcbdab4ff3b31" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool HamJet::Drivers::ISL28023ADCDriver::Reinitialise</definition>
+        <argsstring>() override</argsstring>
+        <name>Reinitialise</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::Reinitialise</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1ADCDriver_1a072009d0082b922ca4c0455f341bc089">Reinitialise</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classHamJet_1_1Drivers_1_1ADCDriver_1a072009d0082b922ca4c0455f341bc089" kindref="member">ADCDriver::Reinitialise()</ref> for additional details </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="87" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a5a4ae62f587c2be1098aae94e61e5fd3" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool HamJet::Drivers::ISL28023ADCDriver::Read</definition>
+        <argsstring>(uint16_t channel, int32_t &amp;reading) override</argsstring>
+        <name>Read</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::Read</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1ADCDriver_1a3dc2fe53e0ffcb98222c22b23dedc0af">Read</reimplements>
+        <param>
+          <type>uint16_t</type>
+          <declname>channel</declname>
+        </param>
+        <param>
+          <type>int32_t &amp;</type>
+          <declname>reading</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classHamJet_1_1Drivers_1_1ADCDriver_1a3dc2fe53e0ffcb98222c22b23dedc0af" kindref="member">ADCDriver::Read()</ref> for additional details</para>
+</simplesect>
+<simplesect kind="return"><para>true for success; false for failure. In the case false, reading will contain the error code ErrorDefaulted - chip is communicating, but due to power failure, a conversion is not yet available. retry read after 2.048 ms. ErrorDevice - unable to communicate with chip (either chip is defective or it is not being powered) </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="96" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1ad508abd8a7a234b42de34d08d5049539" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool HamJet::Drivers::ISL28023ADCDriver::Read</definition>
+        <argsstring>(uint16_t channel, HamJet::RTE::Patterns::IFunctor2&lt; void, bool, int32_t &gt; &amp;callback) override</argsstring>
+        <name>Read</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::Read</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1ADCDriver_1a2110373a753ef4aa902fb6c3548c692b">Read</reimplements>
+        <param>
+          <type>uint16_t</type>
+          <declname>channel</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1RTE_1_1Patterns_1ae4015b52680c5142416288e2fd83d29b" kindref="member">HamJet::RTE::Patterns::IFunctor2</ref>&lt; void, bool, int32_t &gt; &amp;</type>
+          <declname>callback</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classHamJet_1_1Drivers_1_1ADCDriver_1a3dc2fe53e0ffcb98222c22b23dedc0af" kindref="member">ADCDriver::Read()</ref> for additional details Start an asynchronous read from a single channel with the ADC Device. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="101" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a3ba41a17303277800a52a666725408d3" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool HamJet::Drivers::ISL28023ADCDriver::ReadBurst</definition>
+        <argsstring>(uint16_t channel, int32_t *preadings, uint16_t count) override</argsstring>
+        <name>ReadBurst</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::ReadBurst</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1ADCDriver_1a057cd9a2ece56fa6182f1d4fb2868fad">ReadBurst</reimplements>
+        <param>
+          <type>uint16_t</type>
+          <declname>channel</declname>
+        </param>
+        <param>
+          <type>int32_t *</type>
+          <declname>preadings</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classHamJet_1_1Drivers_1_1ADCDriver_1a057cd9a2ece56fa6182f1d4fb2868fad" kindref="member">ADCDriver::ReadBurst()</ref> Take multiple singular readings from a single ADC channel with the ADC Device. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="106" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a204a3990302f63527caaa766fa04af16" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>HamJet::Types::HJTypes::Voltage</type>
+        <definition>HamJet::Types::HJTypes::Voltage HamJet::Drivers::ISL28023ADCDriver::MaximumVoltage</definition>
+        <argsstring>() const override</argsstring>
+        <name>MaximumVoltage</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::MaximumVoltage</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1ADCDriver_1a0bf5b02985f6053559fc98f1a9b5baf7">MaximumVoltage</reimplements>
+        <briefdescription>
+<para>Report the maximum Voltage reading capability of the ADC Device. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>We can actually go above this to the full 65.535 V - but 65.5 V should be enough for anybody... Not all channels have this range tho&apos; - for this device the range is specific to the channel. <simplesect kind="see"><para><ref refid="classHamJet_1_1Drivers_1_1ADCDriver_1a0bf5b02985f6053559fc98f1a9b5baf7" kindref="member">ADCDriver::MaximumVoltage()</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="114" column="41" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="114" bodyend="117"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1af04553fdb2c001fa7ece2a6f45bdfe32" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type>HamJet::Types::HJTypes::VoltageBipolarLong</type>
+        <definition>HamJet::Types::HJTypes::VoltageBipolarLong HamJet::Drivers::ISL28023ADCDriver::FullScaleVoltage</definition>
+        <argsstring>(uint_fast16_t channel) const override</argsstring>
+        <name>FullScaleVoltage</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::FullScaleVoltage</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1ADCDriver_1a36291d1e6e4574b6b3e3bdc355ff0d83">FullScaleVoltage</reimplements>
+        <param>
+          <type>uint_fast16_t</type>
+          <declname>channel</declname>
+        </param>
+        <briefdescription>
+<para>Report the full-scale voltage of a specified channel. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>For this device the range is specific to the channel. <simplesect kind="see"><para><ref refid="classHamJet_1_1Drivers_1_1ADCDriver_1a36291d1e6e4574b6b3e3bdc355ff0d83" kindref="member">ADCDriver::FullScaleVoltage()</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="123" column="52"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a9139c80dbc209df826709c395b1e0124" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>uint16_t</type>
+        <definition>uint16_t HamJet::Drivers::ISL28023ADCDriver::FSD</definition>
+        <argsstring>() const override</argsstring>
+        <name>FSD</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::FSD</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1ADCDriver_1a0343c4e29ed47daf55f81f8b7077c540">FSD</reimplements>
+        <briefdescription>
+<para>Get the FSD value of this type of ADC. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>ISL28023 is a 16-bit ADC. <simplesect kind="see"><para><ref refid="classHamJet_1_1Drivers_1_1ADCDriver_1a0343c4e29ed47daf55f81f8b7077c540" kindref="member">ADCDriver::FSD()</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="130" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="130" bodyend="130"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a179e38eba4e27cf05da7504270bb8150" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>uint8_t</type>
+        <definition>uint8_t HamJet::Drivers::ISL28023ADCDriver::SignBitPosition</definition>
+        <argsstring>() const override</argsstring>
+        <name>SignBitPosition</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::SignBitPosition</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1ADCDriver_1a7deceab581a07fb3805f27f1ac44ad71">SignBitPosition</reimplements>
+        <briefdescription>
+<para>Note that this only applies when the channel is in signed mode. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>When in unsigned mode, the raw reading is unsigned 16-bit. <simplesect kind="see"><para><ref refid="classHamJet_1_1Drivers_1_1ADCDriver_1a7deceab581a07fb3805f27f1ac44ad71" kindref="member">ADCDriver::SignBitPosition()</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="136" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="136" bodyend="136"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a4439e0b2190b3a4346e972c93f288632" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type>const <ref refid="structHamJet_1_1Drivers_1_1ADCChannelDiagnostics" kindref="compound">ADCChannelDiagnostics</ref> *</type>
+        <definition>const ADCChannelDiagnostics * HamJet::Drivers::ISL28023ADCDriver::ChannelDiagnostics</definition>
+        <argsstring>(uint16_t channel) const override</argsstring>
+        <name>ChannelDiagnostics</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::ChannelDiagnostics</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1ADCDriverDiagnostics_1a6bbdedf265b4f8cc4d23b3f213a1ac05">ChannelDiagnostics</reimplements>
+        <param>
+          <type>uint16_t</type>
+          <declname>channel</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classHamJet_1_1Drivers_1_1ADCDriverDiagnostics_1a6bbdedf265b4f8cc4d23b3f213a1ac05" kindref="member">ADCDriverDiagnostics::ChannelDiagnostics()</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="140" column="37"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-func">
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a476d951ba3f6434a519aae1c4c3f4647" prot="protected" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>bool HamJet::Drivers::ISL28023ADCDriver::IsBipolar</definition>
+        <argsstring>() const override</argsstring>
+        <name>IsBipolar</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::IsBipolar</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1ADCDriver_1a4b0519edf8be589512157a6fe41efe38">IsBipolar</reimplements>
+        <briefdescription>
+<para>&apos;<ref refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a476d951ba3f6434a519aae1c4c3f4647" kindref="member">IsBipolar()</ref>&apos; will essentially have no effect as this is natively a 16-bit ADC - but it is correct(ish) to call it a Bipolar ADC... </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="144" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="144" bodyend="144"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a85bf923383b40205c5567dcdf3398f0c" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::ISL28023ADCDriver::ReadConfig</definition>
+        <argsstring>(uint8_t *pdata, uint32_t dataLength)</argsstring>
+        <name>ReadConfig</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::ReadConfig</qualifiedname>
+        <param>
+          <type>uint8_t *</type>
+          <declname>pdata</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>dataLength</declname>
+        </param>
+        <briefdescription>
+<para>Initialise the device. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This is necessary on initial power-up and if the output that the chip is monitoring is temporarily shorted which will cause the chip to reset. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="152" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a2fe68b8bdbfa19ca3b0ed8317068a01a" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::ISL28023ADCDriver::ReadFinished</definition>
+        <argsstring>(uint8_t *pdata, uint32_t dataLength)</argsstring>
+        <name>ReadFinished</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::ReadFinished</qualifiedname>
+        <param>
+          <type>uint8_t *</type>
+          <declname>pdata</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>dataLength</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="153" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a95fabc6769d112c96dbd7bbbc43593f3" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::ISL28023ADCDriver::WriteConfigureExternalClockRegister</definition>
+        <argsstring>(bool success)</argsstring>
+        <name>WriteConfigureExternalClockRegister</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::WriteConfigureExternalClockRegister</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>success</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="154" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a4498a33aefa975a688cfa3ba624dd8c5" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::ISL28023ADCDriver::WriteForceFeedthroughAlertRegister</definition>
+        <argsstring>(bool success)</argsstring>
+        <name>WriteForceFeedthroughAlertRegister</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::WriteForceFeedthroughAlertRegister</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>success</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="155" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a3d6e065841a3258fe0c53d7f51ae258e" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::ISL28023ADCDriver::WriteOverVoltageThresholdRegister</definition>
+        <argsstring>(bool success)</argsstring>
+        <name>WriteOverVoltageThresholdRegister</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::WriteOverVoltageThresholdRegister</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>success</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="156" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1aa857a5d0da697906a4b107398e39dfc4" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::ISL28023ADCDriver::WriteUnderVoltageThresholdRegister</definition>
+        <argsstring>(bool success)</argsstring>
+        <name>WriteUnderVoltageThresholdRegister</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::WriteUnderVoltageThresholdRegister</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>success</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="157" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1ad22d3d0805f7f5d7e2b12c102731a964" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::ISL28023ADCDriver::WriteConfigureInterruptsRegister</definition>
+        <argsstring>(bool success)</argsstring>
+        <name>WriteConfigureInterruptsRegister</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::WriteConfigureInterruptsRegister</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>success</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="158" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a87648f034cfffc37266c49d6dab66286" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::ISL28023ADCDriver::WriteAlertMaskRegister</definition>
+        <argsstring>(bool success)</argsstring>
+        <name>WriteAlertMaskRegister</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::WriteAlertMaskRegister</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>success</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="159" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1aacfe694d260000b2c1337326edda649f" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::ISL28023ADCDriver::WriteAlert2MaskRegister</definition>
+        <argsstring>(bool success)</argsstring>
+        <name>WriteAlert2MaskRegister</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::WriteAlert2MaskRegister</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>success</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="160" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a7ea31230c53b8727e43f54af039e7765" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::ISL28023ADCDriver::WriteConfigFinished</definition>
+        <argsstring>(bool success)</argsstring>
+        <name>WriteConfigFinished</name>
+        <qualifiedname>HamJet::Drivers::ISL28023ADCDriver::WriteConfigFinished</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>success</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="161" column="14"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>HamJet::Drivers::ADCDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1ADCDriver"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>HamJet::Drivers::ADCDriverDiagnostics</label>
+        <link refid="classHamJet_1_1Drivers_1_1ADCDriverDiagnostics"/>
+      </node>
+      <node id="1">
+        <label>HamJet::Drivers::ISL28023ADCDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>HamJet::Drivers::ADCDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1ADCDriver"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>HamJet::Drivers::ADCDriverDiagnostics</label>
+        <link refid="classHamJet_1_1Drivers_1_1ADCDriverDiagnostics"/>
+      </node>
+      <node id="1">
+        <label>HamJet::Drivers::ISL28023ADCDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" line="18" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ISL28023ADCDriver.h" bodystart="19" bodyend="211"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a2ef5305da2c941329f1fd0fba3cb1d37" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>_alert2StatusVoltageRegister</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1aa49c9e8c6cdbfe0067892d6a94fede50" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>_alertStatusVoltageRegister</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1aa9b9cd6b637af05776ec0ddd70009bc7" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>_channel</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1ae2fd4da6c8c5ffb16298e771f0f156e7" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>_channelDiagnostics</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1ac07c1263d59f86ab50cb15abb45f1334" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>_dpmModeConfigRegister</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1ac8f27e397b4d64cc4a7f1bbedce97b0a" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>_externalclockConfigRegister</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1adb45ca8ec96834ec17122a5ac13f425a" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>_forceFeedthroughAlertRegister</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1ac1678c86721ea569b92a515d0110bd7c" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>_I2CAddress</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a4263d394ecd780859f431fdb9b9254f2" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>_i2cDriver</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a672013c19be9636c2006d64f8a59649b" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>_interruptConfigRegister</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1aa5f5d0472946b1f490c1237ecd468e1b" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>_MaxRetryCount</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a184257da86fc5feb23751b8227deecfc" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>_OverVoltageFullScaleMax</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1ace7b0017eae2f40b80778cb9f3156678" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>_overVoltageThresholdRegister</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a9d90e6866506c05e0a876d52842529ac" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>_pcallback</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1aebe16bef0b35e6d01a777bf8b06f5489" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>_readConfigCallback</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1ab938e7ab2b96efbba3bff8689305788c" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>_readFinishedCallback</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1aa5e7aff9a014f4175992cb9fa7109b14" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>_retryCount</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1ac7fbffb4c915bec1d45b76d741802aaa" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>_status</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1ab882e02ec3122a0df8f9d448f95abc5f" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>_UnderVoltageFullScaleMax</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1aa86747fb9e0524fa8113c0b06c60a975" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>_underVoltageThresholdRegister</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a15fc2150b1a200124ad1f3b9e59d5048" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>_VoltageFullScaleFactor</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1ab10a4abea3ba451e75f58e0783ee9bf2" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>_writeAlert2MaskRegister</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a80d69543b41ba606d9fe5f8c9465d9ee" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>_writeAlertMaskRegister</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a63516c9202fcdd6b86fd848c2ab61293" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>_writeConfigFinishedCallback</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a536389beee44d37e68480841c66c1f28" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>_writeConfigureExternalClockRegister</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1ac21f2ae9eece2176c28e5a68714d3a92" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>_writeConfigureInterruptsRegister</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1aef9a34f1a03c830c6fbc57bd71cd0607" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>_writeForceFeedthroughAlertRegister</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a886c347901f35c8fad0b7f2b15ded96b" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>_writeOverVoltageThresholdRegister</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1acaabf540820b47194f0c03b8cad7fb61" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>_writeUnderVoltageThresholdRegister</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a82cef77e94050b88a8731d40e9339df3a9ea4ea09190e397b11b944cb8b76cfa3" prot="public" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>ActiveHigh</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a82cef77e94050b88a8731d40e9339df3a3a96a9f0cee13c9c0b58de3a60fa230a" prot="public" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>ActiveLow</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1abb5efc5c46c8292d7187db0d4512719e" prot="public" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>ADCDriver</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriverDiagnostics_1adea7616e04db9233277d536e22319e8a" prot="public" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>ADCDriverDiagnostics</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a82cef77e94050b88a8731d40e9339df3" prot="public" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>Alert</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a7e5e7b36890065e91cf325be995786cc" prot="public" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>AlertFilterTime</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1ace09674e5f9f62420009d7c398fa774f" prot="public" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>BaseFSD</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a3cdb3c57fa03fc0d286ba93f22e08002" prot="public" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>Channel</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a4439e0b2190b3a4346e972c93f288632" prot="public" virt="virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>ChannelDiagnostics</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1abad8b32de9ed9c37f27cce8091d5639e" prot="public" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>ConfigureInput</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1ac3cd0e25858f4cc0e227121cd64faf5a" prot="public" virt="virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>ConfigureInput</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1a00af7820cb07af0db91249cdfa9a64b1" prot="public" virt="virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>DenormaliseADCReading</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1a42f80c8101c0d46f46f2291e5d07b4b2" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>DenormaliseADCReading</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a7e5e7b36890065e91cf325be995786cca8698f310230a4c681989ccc7ed425fb2" prot="public" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>FilterTime0us</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a7e5e7b36890065e91cf325be995786ccabc3776eb9d1aab3cbdc11d4fb1d708e1" prot="public" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>FilterTime2us</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a7e5e7b36890065e91cf325be995786ccadbf284bcc1fa19b8b95b4e1771c16cf5" prot="public" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>FilterTime4us</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a7e5e7b36890065e91cf325be995786ccab9fa7a8a537e8e7cd50dcd7aa9a35ce5" prot="public" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>FilterTime8us</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a9139c80dbc209df826709c395b1e0124" prot="public" virt="virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>FSD</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1af04553fdb2c001fa7ece2a6f45bdfe32" prot="public" virt="virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>FullScaleVoltage</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a476d951ba3f6434a519aae1c4c3f4647" prot="protected" virt="virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>IsBipolar</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a15f506fd3c08f4fa862527c351393404" prot="public" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>ISL28023ADCDriver</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a204a3990302f63527caaa766fa04af16" prot="public" virt="virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>MaximumVoltage</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a82cef77e94050b88a8731d40e9339df3afe35925a087b220fa3f3f1bab486a722" prot="public" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>None</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1a79b85a7e70142f4d7176f2f2a6f5c3e7" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>NormaliseToBaseFSD</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a82cef77e94050b88a8731d40e9339df3a6a8c53991d88d9c9d3c7cd00a987fa6d" prot="public" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>OutputEnable</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a82cef77e94050b88a8731d40e9339df3acdff5a9875c59796ffb8fc8ea7eb9584" prot="public" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>OverTemp</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a82cef77e94050b88a8731d40e9339df3a7df819ab50103787f6c71a0e94ff810c" prot="public" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>OverVoltage</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a82cef77e94050b88a8731d40e9339df3acf510039c4352452e93f892413228b14" prot="public" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>OVOTPassThrough</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a5a4ae62f587c2be1098aae94e61e5fd3" prot="public" virt="virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>Read</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1ad508abd8a7a234b42de34d08d5049539" prot="public" virt="virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>Read</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a3ba41a17303277800a52a666725408d3" prot="public" virt="virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>ReadBurst</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a85bf923383b40205c5567dcdf3398f0c" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>ReadConfig</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a2fe68b8bdbfa19ca3b0ed8317068a01a" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>ReadFinished</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1aea834f960be02d6993c3b6e50f942451" prot="public" virt="virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>ReadMultiple</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1a5911061c1a953c79b611d4a9b96db2d6" prot="public" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>ReadVoltage</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a1aa0dc9656db244e640b3d7b339bca3e" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>RegisterAddressMap</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a4e1d569a6a8f092e940ae4a535b9ac52" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>RegisterMap</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a8ed3be888f94f6ab3a2dcbdab4ff3b31" prot="public" virt="virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>Reinitialise</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriverDiagnostics_1a8588c41846b27d0dc80789f43bd636b7" prot="protected" virt="virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>SetChannelDiagnostics</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a179e38eba4e27cf05da7504270bb8150" prot="public" virt="virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>SignBitPosition</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1a438f0962b1468aae17eeeb0a366ac15a" prot="public" virt="virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>Status</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a82cef77e94050b88a8731d40e9339df3ab0ac27ae356d4e851d090ad8ac9cf8f3" prot="public" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>UnderVoltage</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a82cef77e94050b88a8731d40e9339df3ad92081d22978a1d146292dc521389a2a" prot="public" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>UVPassThrough</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a02aa11c52030a51fc35b4066e05dead3a56d572d00efede6730d139d36822365a" prot="public" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>VBUS_12V</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a02aa11c52030a51fc35b4066e05dead3a651bf2ad37c6ae04e002a87bf42670e4" prot="public" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>VBUS_24V</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a02aa11c52030a51fc35b4066e05dead3a824a7fa87bdaaf558bfef4b73dd52007" prot="public" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>VBUS_2V5</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a02aa11c52030a51fc35b4066e05dead3a9cc83aeae1ec9a1d1283396214f79c17" prot="public" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>VBUS_3V3</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a02aa11c52030a51fc35b4066e05dead3a10c9f67693026a926e73121f1df45a9c" prot="public" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>VBUS_48V</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a02aa11c52030a51fc35b4066e05dead3a804869d73f5a18eb71f2f5f28f98f1f9" prot="public" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>VBUS_5V</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a02aa11c52030a51fc35b4066e05dead3" prot="public" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>VbusThresholdRange60V</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1aacfe694d260000b2c1337326edda649f" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>WriteAlert2MaskRegister</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a87648f034cfffc37266c49d6dab66286" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>WriteAlertMaskRegister</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a7ea31230c53b8727e43f54af039e7765" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>WriteConfigFinished</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a95fabc6769d112c96dbd7bbbc43593f3" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>WriteConfigureExternalClockRegister</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1ad22d3d0805f7f5d7e2b12c102731a964" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>WriteConfigureInterruptsRegister</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a4498a33aefa975a688cfa3ba624dd8c5" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>WriteForceFeedthroughAlertRegister</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1a3d6e065841a3258fe0c53d7f51ae258e" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>WriteOverVoltageThresholdRegister</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ISL28023ADCDriver_1aa857a5d0da697906a4b107398e39dfc4" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ISL28023ADCDriver</scope><name>WriteUnderVoltageThresholdRegister</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,129 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1RTE_1_1Utilities_1_1SHA256" kind="class" language="C++" prot="public">
+    <compoundname>HamJet::RTE::Utilities::SHA256</compoundname>
+    <includes refid="SHA256_8h" local="no">SHA256.h</includes>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1RTE_1_1Utilities_1_1SHA256_1a1166fbaf1cc5675333aa0239a46f42f4" prot="public" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t HamJet::RTE::Utilities::SHA256::HashLength</definition>
+        <argsstring></argsstring>
+        <name>HashLength</name>
+        <qualifiedname>HamJet::RTE::Utilities::SHA256::HashLength</qualifiedname>
+        <initializer>= ( 256 / 8 )</initializer>
+        <briefdescription>
+<para>The length of the computed hash. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/SHA256.h" line="38" column="27" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/SHA256.h" bodystart="38" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1RTE_1_1Utilities_1_1SHA256_1a69f028156365f0d845be71b51267551f" prot="public" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t HamJet::RTE::Utilities::SHA256::MaximumDataLength</definition>
+        <argsstring></argsstring>
+        <name>MaximumDataLength</name>
+        <qualifiedname>HamJet::RTE::Utilities::SHA256::MaximumDataLength</qualifiedname>
+        <initializer>= 200</initializer>
+        <briefdescription>
+<para>Some implementations have limits on the maximum amount of data that can be passed in, for practical reasons. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This limit is applied to ALL implementations so that all implementations will have the same behaviour. The real theoretical limit of <ref refid="classHamJet_1_1RTE_1_1Utilities_1_1SHA256" kindref="compound">SHA256</ref> is UINT64_MAX. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/SHA256.h" line="46" column="27" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/SHA256.h" bodystart="46" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1RTE_1_1Utilities_1_1SHA256_1ae4a13c799278da63e467712144ac02b6" prot="private" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t HamJet::RTE::Utilities::SHA256::_hash[HashLength]</definition>
+        <argsstring>[HashLength]</argsstring>
+        <name>_hash</name>
+        <qualifiedname>HamJet::RTE::Utilities::SHA256::_hash</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/SHA256.h" line="49" column="13" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/SHA256.h" bodystart="49" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1SHA256_1a4e26656ae22d5bdadf658ef99d8fa598" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::RTE::Utilities::SHA256::SHA256</definition>
+        <argsstring>(const uint8_t *pdata, uint32_t length)</argsstring>
+        <name>SHA256</name>
+        <qualifiedname>HamJet::RTE::Utilities::SHA256::SHA256</qualifiedname>
+        <param>
+          <type>const uint8_t *</type>
+          <declname>pdata</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>length</declname>
+        </param>
+        <briefdescription>
+<para>Create a new SHA-256 instance and update using the given data. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If the length is greater than MaximumDataLength, the input data will be truncated.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pdata</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the data to hash </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>length</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>length of the data in bytes </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/SHA256.h" line="30" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1RTE_1_1Utilities_1_1SHA256_1ac6b3efd3a0743ac99ff51ba04b698bcb" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const uint8_t *</type>
+        <definition>const uint8_t * HamJet::RTE::Utilities::SHA256::Hash</definition>
+        <argsstring>() const</argsstring>
+        <name>Hash</name>
+        <qualifiedname>HamJet::RTE::Utilities::SHA256::Hash</qualifiedname>
+        <briefdescription>
+<para>The current computed <ref refid="classHamJet_1_1RTE_1_1Utilities_1_1CRC" kindref="compound">CRC</ref> value. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/SHA256.h" line="34" column="19" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/SHA256.h" bodystart="34" bodyend="34"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/SHA256.h" line="20" column="1" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HamRTime/Interface/HamRTime/Utilities/SHA256.h" bodystart="21" bodyend="50"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1SHA256_1ae4a13c799278da63e467712144ac02b6" prot="private" virt="non-virtual"><scope>HamJet::RTE::Utilities::SHA256</scope><name>_hash</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1SHA256_1ac6b3efd3a0743ac99ff51ba04b698bcb" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::SHA256</scope><name>Hash</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1SHA256_1a1166fbaf1cc5675333aa0239a46f42f4" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::SHA256</scope><name>HashLength</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1SHA256_1a69f028156365f0d845be71b51267551f" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::SHA256</scope><name>MaximumDataLength</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Utilities_1_1SHA256_1a4e26656ae22d5bdadf658ef99d8fa598" prot="public" virt="non-virtual"><scope>HamJet::RTE::Utilities::SHA256</scope><name>SHA256</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

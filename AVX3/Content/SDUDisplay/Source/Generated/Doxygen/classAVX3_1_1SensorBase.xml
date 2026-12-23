@@ -1,0 +1,209 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1SensorBase" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>AVX3::SensorBase</compoundname>
+    <derivedcompoundref refid="classAVX3_1_1Sensor" prot="public" virt="non-virtual">AVX3::Sensor&lt; HamJet::Types::HJTypes::CurrentUltraLow &gt;</derivedcompoundref>
+    <derivedcompoundref refid="classAVX3_1_1Sensor" prot="public" virt="non-virtual">AVX3::Sensor&lt; HamJet::Types::HJTypes::Discrete &gt;</derivedcompoundref>
+    <derivedcompoundref refid="classAVX3_1_1Sensor" prot="public" virt="non-virtual">AVX3::Sensor&lt; HamJet::Types::HJTypes::ResistanceVeryLow &gt;</derivedcompoundref>
+    <derivedcompoundref refid="classAVX3_1_1Sensor" prot="public" virt="non-virtual">AVX3::Sensor&lt; HamJet::Types::HJTypes::Voltage &gt;</derivedcompoundref>
+    <derivedcompoundref refid="classAVX3_1_1Sensor" prot="public" virt="non-virtual">AVX3::Sensor&lt; HamJet::Types::HJTypes::RPM &gt;</derivedcompoundref>
+    <derivedcompoundref refid="classAVX3_1_1Sensor" prot="public" virt="non-virtual">AVX3::Sensor&lt; HamJet::Types::HJTypes::Ratio &gt;</derivedcompoundref>
+    <derivedcompoundref refid="classAVX3_1_1Sensor" prot="public" virt="non-virtual">AVX3::Sensor&lt; ValueT &gt;</derivedcompoundref>
+    <includes refid="Sensor_8h" local="no">Sensor.h</includes>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1SensorBase_1a8e1951df0b4742f95213e37054985ab7" prot="public" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t AVX3::SensorBase::ResistorMax</definition>
+        <argsstring></argsstring>
+        <name>ResistorMax</name>
+        <qualifiedname>AVX3::SensorBase::ResistorMax</qualifiedname>
+        <initializer>= 65500u</initializer>
+        <briefdescription>
+<para>The Maximum value for any of the resistor divider configurations. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>There is no real mathematical reason for this - and you can use any scale you like really - but this lines up with all of the <ref refid="namespaceAVX3" kindref="compound">AVX3</ref> Types &apos;Resistance&apos; Maximum values; and so it will detect passing in ResistanceHigh::Error, ResistanceVeryHigh::NotFitted, etc. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sensor.h" line="26" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sensor.h" bodystart="26" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classAVX3_1_1SensorBase_1a1fbb1f882c7289ef1f23ddf36e2b5aaf" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>HamJet::Types::HJTypes::Discrete</type>
+        <definition>virtual HamJet::Types::HJTypes::Discrete AVX3::SensorBase::SensorState</definition>
+        <argsstring>() const</argsstring>
+        <name>SensorState</name>
+        <qualifiedname>AVX3::SensorBase::SensorState</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1AbsoluteSensor_1a12036108577373ff28f17906976b47f4">SensorState</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1AbsoluteSensor_1a12036108577373ff28f17906976b47f4">SensorState</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1AbsoluteSensor_1a12036108577373ff28f17906976b47f4">SensorState</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1AbsoluteSensor_1a12036108577373ff28f17906976b47f4">SensorState</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1AbsoluteSensor_1a12036108577373ff28f17906976b47f4">SensorState</reimplementedby>
+        <briefdescription>
+<para>Current state of the sensor. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Discrete::On - No fault detected Discrete::Off - <ref refid="classAVX3_1_1Sensor" kindref="compound">Sensor</ref> unplugged Discrete::Error - Other error Discrete::NotFitted - Not initialised </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sensor.h" line="39" column="50" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sensor.h" bodystart="39" bodyend="39"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1SensorBase_1abec95fdb06a55f281bdeabd84976fa1b" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void AVX3::SensorBase::Update</definition>
+        <argsstring>()=0</argsstring>
+        <name>Update</name>
+        <qualifiedname>AVX3::SensorBase::Update</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1AbsoluteSensor_1aca8ea436fb591c31b5f4c287dee80eba">Update</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1AbsoluteSensor_1aca8ea436fb591c31b5f4c287dee80eba">Update</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1AbsoluteSensor_1aca8ea436fb591c31b5f4c287dee80eba">Update</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1AbsoluteSensor_1aca8ea436fb591c31b5f4c287dee80eba">Update</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1AbsoluteSensor_1aca8ea436fb591c31b5f4c287dee80eba">Update</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1FrequencyBasedRPMSensor_1aa21c65b5b7aabdbcf720f800584e06b4">Update</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1PulseSequenceBasedRPMSensor_1ad37f5dd9024002ea1a948f61f9592bb5">Update</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1RatiometricSensor_1ac49ba2ba1594f3614e88e43392db6a06">Update</reimplementedby>
+        <briefdescription>
+<para>Update the current value of the sensor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sensor.h" line="43" column="22"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="3">
+        <label>AVX3::AbsoluteSensor&lt; HamJet::Types::HJTypes::CurrentUltraLow &gt;</label>
+        <link refid="classAVX3_1_1AbsoluteSensor"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>AVX3::AbsoluteSensor&lt; HamJet::Types::HJTypes::Discrete &gt;</label>
+        <link refid="classAVX3_1_1AbsoluteSensor"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>AVX3::AbsoluteSensor&lt; HamJet::Types::HJTypes::ResistanceVeryLow &gt;</label>
+        <link refid="classAVX3_1_1AbsoluteSensor"/>
+        <childnode refid="8" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>AVX3::AbsoluteSensor&lt; HamJet::Types::HJTypes::Voltage &gt;</label>
+        <link refid="classAVX3_1_1AbsoluteSensor"/>
+        <childnode refid="11" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="20">
+        <label>AVX3::AbsoluteSensor&lt; ValueT &gt;</label>
+        <link refid="classAVX3_1_1AbsoluteSensor"/>
+        <childnode refid="19" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>AVX3::AbsoluteSensorCurrent</label>
+        <link refid="classAVX3_1_1AbsoluteSensorCurrent"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>AVX3::AbsoluteSensorDiscrete</label>
+        <link refid="classAVX3_1_1AbsoluteSensorDiscrete"/>
+        <childnode refid="6" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>AVX3::AbsoluteSensorResistance</label>
+        <link refid="classAVX3_1_1AbsoluteSensorResistance"/>
+        <childnode refid="9" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>AVX3::AbsoluteSensorVoltage</label>
+        <link refid="classAVX3_1_1AbsoluteSensorVoltage"/>
+        <childnode refid="12" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="15">
+        <label>AVX3::FrequencyBasedRPMSensor</label>
+        <link refid="classAVX3_1_1FrequencyBasedRPMSensor"/>
+        <childnode refid="14" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>AVX3::PulseSequenceBasedRPMSensor</label>
+        <link refid="classAVX3_1_1PulseSequenceBasedRPMSensor"/>
+        <childnode refid="14" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="18">
+        <label>AVX3::RatiometricSensor</label>
+        <link refid="classAVX3_1_1RatiometricSensor"/>
+        <childnode refid="17" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="19">
+        <label>AVX3::Sensor&lt; ValueT &gt;</label>
+        <link refid="classAVX3_1_1Sensor"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AVX3::Sensor&lt; HamJet::Types::HJTypes::CurrentUltraLow &gt;</label>
+        <link refid="classAVX3_1_1Sensor"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>AVX3::Sensor&lt; HamJet::Types::HJTypes::Discrete &gt;</label>
+        <link refid="classAVX3_1_1Sensor"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="14">
+        <label>AVX3::Sensor&lt; HamJet::Types::HJTypes::RPM &gt;</label>
+        <link refid="classAVX3_1_1Sensor"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="17">
+        <label>AVX3::Sensor&lt; HamJet::Types::HJTypes::Ratio &gt;</label>
+        <link refid="classAVX3_1_1Sensor"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>AVX3::Sensor&lt; HamJet::Types::HJTypes::ResistanceVeryLow &gt;</label>
+        <link refid="classAVX3_1_1Sensor"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>AVX3::Sensor&lt; HamJet::Types::HJTypes::Voltage &gt;</label>
+        <link refid="classAVX3_1_1Sensor"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>AVX3::SensorBase</label>
+        <link refid="classAVX3_1_1SensorBase"/>
+      </node>
+    </inheritancegraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sensor.h" line="17" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Sensor.h" bodystart="18" bodyend="44"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1SensorBase_1a8e1951df0b4742f95213e37054985ab7" prot="public" virt="non-virtual"><scope>AVX3::SensorBase</scope><name>ResistorMax</name></member>
+      <member refid="classAVX3_1_1SensorBase_1a1fbb1f882c7289ef1f23ddf36e2b5aaf" prot="public" virt="virtual"><scope>AVX3::SensorBase</scope><name>SensorState</name></member>
+      <member refid="classAVX3_1_1SensorBase_1abec95fdb06a55f281bdeabd84976fa1b" prot="public" virt="pure-virtual"><scope>AVX3::SensorBase</scope><name>Update</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

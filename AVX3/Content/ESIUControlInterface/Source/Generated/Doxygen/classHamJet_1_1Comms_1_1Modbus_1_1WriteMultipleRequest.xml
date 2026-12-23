@@ -1,0 +1,228 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1Comms_1_1Modbus_1_1WriteMultipleRequest" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>HamJet::Comms::Modbus::WriteMultipleRequest</compoundname>
+    <basecompoundref refid="classHamJet_1_1Comms_1_1Modbus_1_1Request" prot="public" virt="non-virtual">HamJet::Comms::Modbus::Request</basecompoundref>
+    <derivedcompoundref refid="classHamJet_1_1Comms_1_1Modbus_1_1WriteMultipleCoilsRequest" prot="public" virt="non-virtual">HamJet::Comms::Modbus::WriteMultipleCoilsRequest</derivedcompoundref>
+    <derivedcompoundref refid="classHamJet_1_1Comms_1_1Modbus_1_1WriteMultipleRegistersRequest" prot="public" virt="non-virtual">HamJet::Comms::Modbus::WriteMultipleRegistersRequest</derivedcompoundref>
+    <includes refid="ModbusComms_2Interface_2ModbusComms_2Protocol_8h" local="no">Protocol.h</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Modbus_1_1WriteMultipleRequest_1af5d7af03a698d90afe4ee2976f703e3c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>uint8_t</type>
+        <definition>virtual uint8_t HamJet::Comms::Modbus::WriteMultipleRequest::ByteCount</definition>
+        <argsstring>() const =0</argsstring>
+        <name>ByteCount</name>
+        <qualifiedname>HamJet::Comms::Modbus::WriteMultipleRequest::ByteCount</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Comms_1_1Modbus_1_1WriteMultipleCoilsRequest_1a46624ab73f59889271e0b279ffcbd9c7">ByteCount</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Comms_1_1Modbus_1_1WriteMultipleRegistersRequest_1a0b929dc5827a7a703157eab455a22060">ByteCount</reimplementedby>
+        <briefdescription>
+<para>Number of bytes of &quot;Output&quot; data following this field. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/ModbusComms/Interface/ModbusComms/Protocol.h" line="184" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Modbus_1_1WriteMultipleRequest_1a824a519ed04ae53c1e4a798ae76d974a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Comms::Modbus::WriteMultipleRequest::EncodedSize</definition>
+        <argsstring>() const override</argsstring>
+        <name>EncodedSize</name>
+        <qualifiedname>HamJet::Comms::Modbus::WriteMultipleRequest::EncodedSize</qualifiedname>
+        <reimplements refid="classHamJet_1_1Comms_1_1Modbus_1_1PDU_1a18dff05dc266a486325678ec9d2d4e56">EncodedSize</reimplements>
+        <briefdescription>
+<para>The &quot;Output&quot; data are not accessed directly - use the &quot;Apply&quot; method to apply it to the relevant data items. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The total encoded size of this parameter group in bytes. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/ModbusComms/Interface/ModbusComms/Protocol.h" line="191" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/ModbusComms/Interface/ModbusComms/Protocol.h" bodystart="191" bodyend="191"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Modbus_1_1WriteMultipleRequest_1a7e208ed585d452ee2136fbe1b0ba9a31" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool HamJet::Comms::Modbus::WriteMultipleRequest::Apply</definition>
+        <argsstring>(const uint8_t *pbuffer, uint32_t bufferLength)=0</argsstring>
+        <name>Apply</name>
+        <qualifiedname>HamJet::Comms::Modbus::WriteMultipleRequest::Apply</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Comms_1_1Modbus_1_1WriteMultipleCoilsRequest_1addacc05f727a8967d871a304d4fa403f">Apply</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Comms_1_1Modbus_1_1WriteMultipleRegistersRequest_1aabfaa54f36b805ed2878aed0b52f940a">Apply</reimplementedby>
+        <param>
+          <type>const uint8_t *</type>
+          <declname>pbuffer</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>bufferLength</declname>
+        </param>
+        <briefdescription>
+<para>Apply the requested values to the specified DataItems Call this with the exact same values as UnpackFromBytes - i.e. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>buffer including the Address / Quantity of Registers / ByteCount fields </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/ModbusComms/Interface/ModbusComms/Protocol.h" line="197" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Modbus_1_1WriteMultipleRequest_1a6556b07432be124ed08a8004253d07c1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::Comms::Modbus::Request::Request</definition>
+        <argsstring>(TransactionIdentifier transactionIdentifier, FunctionCode code, DataItem &amp;firstDataItem, uint16_t addressCount)</argsstring>
+        <name>Request</name>
+        <qualifiedname>HamJet::Comms::Modbus::WriteMultipleRequest::Request</qualifiedname>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Modbus_1a380ac65da2e94327d3ce7d125e738fd5" kindref="member">TransactionIdentifier</ref></type>
+          <declname>transactionIdentifier</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Modbus_1a909459e369b021d573e37cad1fe5350d" kindref="member">FunctionCode</ref></type>
+          <declname>code</declname>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1Comms_1_1Modbus_1_1DataItem" kindref="compound">DataItem</ref> &amp;</type>
+          <declname>firstDataItem</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>addressCount</declname>
+        </param>
+        <briefdescription>
+<para>Create a <ref refid="classHamJet_1_1Comms_1_1Modbus_1_1Request" kindref="compound">Request</ref> for sending a request. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/ModbusComms/Interface/ModbusComms/Protocol.h" line="180" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/ModbusComms/Interface/ModbusComms/Protocol.h" bodystart="32" bodyend="35"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Modbus_1_1WriteMultipleRequest_1a63533c19af44bfe8897cec4c83016614" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::Comms::Modbus::Request::Request</definition>
+        <argsstring>(TransactionIdentifier transactionIdentifier, FunctionCode code)</argsstring>
+        <name>Request</name>
+        <qualifiedname>HamJet::Comms::Modbus::WriteMultipleRequest::Request</qualifiedname>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Modbus_1a380ac65da2e94327d3ce7d125e738fd5" kindref="member">TransactionIdentifier</ref></type>
+          <declname>transactionIdentifier</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Modbus_1a909459e369b021d573e37cad1fe5350d" kindref="member">FunctionCode</ref></type>
+          <declname>code</declname>
+        </param>
+        <briefdescription>
+<para>Create a <ref refid="classHamJet_1_1Comms_1_1Modbus_1_1Request" kindref="compound">Request</ref> for receiving a request. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/ModbusComms/Interface/ModbusComms/Protocol.h" line="180" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/ModbusComms/Interface/ModbusComms/Protocol.h" bodystart="38" bodyend="41"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Base class for write requests -see <ref refid="classHamJet_1_1Comms_1_1Modbus_1_1WriteMultipleCoilsRequest" kindref="compound">WriteMultipleCoilsRequest</ref> and <ref refid="classHamJet_1_1Comms_1_1Modbus_1_1WriteMultipleRegistersRequest" kindref="compound">WriteMultipleRegistersRequest</ref>. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="3">
+        <label>HamJet::Comms::Modbus::PDU</label>
+        <link refid="classHamJet_1_1Comms_1_1Modbus_1_1PDU"/>
+      </node>
+      <node id="2">
+        <label>HamJet::Comms::Modbus::Request</label>
+        <link refid="classHamJet_1_1Comms_1_1Modbus_1_1Request"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>HamJet::Comms::Modbus::WriteMultipleCoilsRequest</label>
+        <link refid="classHamJet_1_1Comms_1_1Modbus_1_1WriteMultipleCoilsRequest"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>HamJet::Comms::Modbus::WriteMultipleRegistersRequest</label>
+        <link refid="classHamJet_1_1Comms_1_1Modbus_1_1WriteMultipleRegistersRequest"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>HamJet::Comms::Modbus::WriteMultipleRequest</label>
+        <link refid="classHamJet_1_1Comms_1_1Modbus_1_1WriteMultipleRequest"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="4">
+        <label>HamJet::Comms::Modbus::DataItem</label>
+        <link refid="classHamJet_1_1Comms_1_1Modbus_1_1DataItem"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>_status</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>HamJet::Comms::Modbus::PDU</label>
+        <link refid="classHamJet_1_1Comms_1_1Modbus_1_1PDU"/>
+      </node>
+      <node id="2">
+        <label>HamJet::Comms::Modbus::Request</label>
+        <link refid="classHamJet_1_1Comms_1_1Modbus_1_1Request"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>_pfirstItem</edgelabel>
+        </childnode>
+      </node>
+      <node id="1">
+        <label>HamJet::Comms::Modbus::WriteMultipleRequest</label>
+        <link refid="classHamJet_1_1Comms_1_1Modbus_1_1WriteMultipleRequest"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>HamJet::RTE::Collections::FlagsN&lt; FlagID, uint8_t &gt;&lt; StatusFlagID &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Collections_1_1FlagsN"/>
+      </node>
+      <node id="5">
+        <label>HamJet::RTE::Collections::SinglyLinkedListNode</label>
+        <link refid="classHamJet_1_1RTE_1_1Collections_1_1SinglyLinkedListNode"/>
+        <childnode refid="5" relation="usage">
+          <edgelabel>pNext</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/ModbusComms/Interface/ModbusComms/Protocol.h" line="177" column="1" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/ModbusComms/Interface/ModbusComms/Protocol.h" bodystart="178" bodyend="198"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1Comms_1_1Modbus_1_1Request_1a4e06c3e84ca62735002a01967a53f531" prot="protected" virt="non-virtual"><scope>HamJet::Comms::Modbus::WriteMultipleRequest</scope><name>_address</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Modbus_1_1Request_1a69e497fbe41ead337c473b2735f22915" prot="protected" virt="non-virtual"><scope>HamJet::Comms::Modbus::WriteMultipleRequest</scope><name>_addressCount</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Modbus_1_1Request_1ad51b5c2874ae3de4c9720961eb2538c8" prot="protected" virt="non-virtual"><scope>HamJet::Comms::Modbus::WriteMultipleRequest</scope><name>_pfirstItem</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Modbus_1_1WriteMultipleRequest_1a7e208ed585d452ee2136fbe1b0ba9a31" prot="public" virt="pure-virtual"><scope>HamJet::Comms::Modbus::WriteMultipleRequest</scope><name>Apply</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Modbus_1_1WriteMultipleRequest_1af5d7af03a698d90afe4ee2976f703e3c" prot="public" virt="pure-virtual"><scope>HamJet::Comms::Modbus::WriteMultipleRequest</scope><name>ByteCount</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Modbus_1_1WriteMultipleRequest_1a824a519ed04ae53c1e4a798ae76d974a" prot="public" virt="virtual"><scope>HamJet::Comms::Modbus::WriteMultipleRequest</scope><name>EncodedSize</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Modbus_1_1Request_1a96edcf735df6415d38d3f725eb3eff18" prot="public" virt="non-virtual"><scope>HamJet::Comms::Modbus::WriteMultipleRequest</scope><name>FirstItem</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Modbus_1_1PDU_1a90f177daa32926acdb28cb7bcba25262" prot="public" virt="non-virtual"><scope>HamJet::Comms::Modbus::WriteMultipleRequest</scope><name>Function</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Modbus_1_1Request_1ac31d1e4f71ed98ddcfbf286b45c0614b" prot="public" virt="non-virtual"><scope>HamJet::Comms::Modbus::WriteMultipleRequest</scope><name>IsRead</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Modbus_1_1Request_1aedc02107e54e62455a1110744754a6fe" prot="public" virt="non-virtual"><scope>HamJet::Comms::Modbus::WriteMultipleRequest</scope><name>IsValid</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Modbus_1_1Request_1a35a6686f7bc665d372e0c0a8004d264f" prot="public" virt="non-virtual"><scope>HamJet::Comms::Modbus::WriteMultipleRequest</scope><name>IsWrite</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Modbus_1_1Request_1ac408db65ce0bb736fc2a7a5775029804" prot="public" virt="non-virtual"><scope>HamJet::Comms::Modbus::WriteMultipleRequest</scope><name>MaximumRequestQuantity</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Modbus_1_1PDU_1ab64e64f46861fc51adff387a67adfcc1" prot="public" virt="pure-virtual"><scope>HamJet::Comms::Modbus::WriteMultipleRequest</scope><name>PackIntoBytes</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Modbus_1_1PDU_1a9dee80a371b624c6eb854de1ced65019" prot="protected" virt="non-virtual"><scope>HamJet::Comms::Modbus::WriteMultipleRequest</scope><name>PDU</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Modbus_1_1Request_1a944798c338478ba30b88474655b22874" prot="public" virt="non-virtual"><scope>HamJet::Comms::Modbus::WriteMultipleRequest</scope><name>Quantity</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Modbus_1_1WriteMultipleRequest_1a6556b07432be124ed08a8004253d07c1" prot="public" virt="non-virtual"><scope>HamJet::Comms::Modbus::WriteMultipleRequest</scope><name>Request</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Modbus_1_1WriteMultipleRequest_1a63533c19af44bfe8897cec4c83016614" prot="public" virt="non-virtual"><scope>HamJet::Comms::Modbus::WriteMultipleRequest</scope><name>Request</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Modbus_1_1Request_1a73a1316db00e75d46b68bcab88e00815" prot="public" virt="non-virtual"><scope>HamJet::Comms::Modbus::WriteMultipleRequest</scope><name>SetFirstItem</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Modbus_1_1Request_1aa7d17a329f93c9387436a7abe484cc0e" prot="public" virt="non-virtual"><scope>HamJet::Comms::Modbus::WriteMultipleRequest</scope><name>StartingAddress</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Modbus_1_1PDU_1ab25a1e4047b7eac19302e25293550fb6" prot="public" virt="non-virtual"><scope>HamJet::Comms::Modbus::WriteMultipleRequest</scope><name>TransactionID</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Modbus_1_1Request_1a488d3ea3787a36a775b04a3c90db13b7" prot="public" virt="pure-virtual"><scope>HamJet::Comms::Modbus::WriteMultipleRequest</scope><name>UnpackFromBytes</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1Drivers_1_1PulseOutDriver" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>HamJet::Drivers::PulseOutDriver</compoundname>
+    <derivedcompoundref refid="classHamJet_1_1Drivers_1_1STM32F3xxPulseOutDriver" prot="public" virt="non-virtual">HamJet::Drivers::STM32F3xxPulseOutDriver</derivedcompoundref>
+    <derivedcompoundref refid="classHamJet_1_1Drivers_1_1STM32F4xxPulseOutDriver" prot="public" virt="non-virtual">HamJet::Drivers::STM32F4xxPulseOutDriver</derivedcompoundref>
+    <derivedcompoundref refid="classHamJet_1_1Drivers_1_1Win32PulseOutDriver" prot="public" virt="non-virtual">HamJet::Drivers::Win32PulseOutDriver</derivedcompoundref>
+    <includes refid="PulseOutDriver_8h" local="no">PulseOutDriver.h</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1PulseOutDriver_1aeac8b4125edad5d1cbb6dfcb36820c88" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool HamJet::Drivers::PulseOutDriver::SetFrequency</definition>
+        <argsstring>(int32_t milliHertz=INT32_MAX)=0</argsstring>
+        <name>SetFrequency</name>
+        <qualifiedname>HamJet::Drivers::PulseOutDriver::SetFrequency</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1STM32F3xxPulseOutDriver_1ac39753c07df06640d377d010b3b5a16f">SetFrequency</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1STM32F4xxPulseOutDriver_1a8cc0c1fe74525eb351352e7709996931">SetFrequency</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1Win32PulseOutDriver_1a03c0f267688ab05377c732a54d1aca60">SetFrequency</reimplementedby>
+        <param>
+          <type>int32_t</type>
+          <declname>milliHertz</declname>
+          <defval>INT32_MAX</defval>
+        </param>
+        <briefdescription>
+<para>Set the output PulseOut freq is the desired full sequence frequency in mHz. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>A negative frequency reverses the sequence. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/PulseOutDriver.h" line="25" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1PulseOutDriver_1a09d8fc193bb5933ec59489c250082dfb" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool HamJet::Drivers::PulseOutDriver::SetSequence</definition>
+        <argsstring>(const uint16_t *psequence=nullptr, uint_fast8_t seqLength=0)=0</argsstring>
+        <name>SetSequence</name>
+        <qualifiedname>HamJet::Drivers::PulseOutDriver::SetSequence</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1STM32F3xxPulseOutDriver_1a0f950148c33729010459f79e98ec6332">SetSequence</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1STM32F4xxPulseOutDriver_1a386bf6e957da5e7a8fb575cbeafca985">SetSequence</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1Win32PulseOutDriver_1a17295bdc7ce1f5633da0b43ebb9da31b">SetSequence</reimplementedby>
+        <param>
+          <type>const uint16_t *</type>
+          <declname>psequence</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>uint_fast8_t</type>
+          <declname>seqLength</declname>
+          <defval>0</defval>
+        </param>
+        <briefdescription>
+<para>Set the PulseOut sequencing Where sequence is an array containing the sequence pattern, which is an array of relative wait lengths between setting the output high/low. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Even entries (and the 0th) correspond to the output being high, and odd entries to the output low So a sequence of { 1, 8, 1, 8, 1, 8 } corresponds to a sequence of three short pulses where the gap between pulses is eight times longer than the pulse. The actual delays are scaled so that the sequence repeats with the specified frequency. seqLength is the pattern length. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/PulseOutDriver.h" line="34" column="22"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>HamJet::Drivers::PulseOutDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1PulseOutDriver"/>
+      </node>
+      <node id="2">
+        <label>HamJet::Drivers::STM32F3xxPulseOutDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1STM32F3xxPulseOutDriver"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>HamJet::Drivers::STM32F4xxPulseOutDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1STM32F4xxPulseOutDriver"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>HamJet::Drivers::Win32PulseOutDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1Win32PulseOutDriver"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/PulseOutDriver.h" line="19" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/PulseOutDriver.h" bodystart="20" bodyend="35"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1Drivers_1_1PulseOutDriver_1aeac8b4125edad5d1cbb6dfcb36820c88" prot="public" virt="pure-virtual"><scope>HamJet::Drivers::PulseOutDriver</scope><name>SetFrequency</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1PulseOutDriver_1a09d8fc193bb5933ec59489c250082dfb" prot="public" virt="pure-virtual"><scope>HamJet::Drivers::PulseOutDriver</scope><name>SetSequence</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

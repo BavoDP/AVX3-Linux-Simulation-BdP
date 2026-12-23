@@ -1,0 +1,454 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1SystemUnitMonitor" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::SystemUnitMonitor</compoundname>
+    <includes refid="SystemUnitMonitor_8h" local="no">SystemUnitMonitor.h</includes>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classAVX3_1_1SystemUnitMonitor_1a80f49a49bf5644c317860af7d0b6ec37" prot="private" static="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Collections_1_1List" kindref="compound">HamJet::RTE::Collections::List</ref>&lt; <ref refid="structHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitStatusListItem" kindref="compound">HamJet::Models::SystemModels::AVX3::UnitStatusListItem</ref> &gt;</type>
+        <definition>using AVX3::SystemUnitMonitor::UnitStatusList =  HamJet::RTE::Collections::List&lt;HamJet::Models::SystemModels::AVX3::UnitStatusListItem&gt;</definition>
+        <argsstring></argsstring>
+        <name>UnitStatusList</name>
+        <qualifiedname>AVX3::SystemUnitMonitor::UnitStatusList</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/SystemUnitMonitor.h" line="69" column="9" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/SystemUnitMonitor.h" bodystart="69" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classAVX3_1_1SystemUnitMonitor_1a4449f87c973c0bc25ee65730b8b0ba2a" prot="private" static="no">
+        <type>bool(const <ref refid="structHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitStatusListItem" kindref="compound">HamJet::Models::SystemModels::AVX3::UnitStatusListItem</ref> &amp;)</type>
+        <definition>using AVX3::SystemUnitMonitor::UnitStatusPredicate =  bool( const HamJet::Models::SystemModels::AVX3::UnitStatusListItem&amp; )</definition>
+        <argsstring></argsstring>
+        <name>UnitStatusPredicate</name>
+        <qualifiedname>AVX3::SystemUnitMonitor::UnitStatusPredicate</qualifiedname>
+        <briefdescription>
+<para>A predicate that takes a UnitStatusListItem Deliberately not using HamRTime::Patterns::Functor to get the benefit of concise usage with a lambda. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/SystemUnitMonitor.h" line="74" column="9" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/SystemUnitMonitor.h" bodystart="74" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classAVX3_1_1SystemUnitMonitor_1a3b489b746e31825510d689bfe30951d5" prot="private" static="no">
+        <type>bool(const <ref refid="structHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitStatusListItem" kindref="compound">HamJet::Models::SystemModels::AVX3::UnitStatusListItem</ref> &amp;, const <ref refid="classHamJet_1_1RTE_1_1Collections_1_1List" kindref="compound">UnitStatusList</ref> &amp;)</type>
+        <definition>using AVX3::SystemUnitMonitor::UnitStatusAndListPredicate =  bool( const HamJet::Models::SystemModels::AVX3::UnitStatusListItem&amp;,
+                                                 const UnitStatusList&amp; )</definition>
+        <argsstring></argsstring>
+        <name>UnitStatusAndListPredicate</name>
+        <qualifiedname>AVX3::SystemUnitMonitor::UnitStatusAndListPredicate</qualifiedname>
+        <briefdescription>
+<para>A predicate that takes a UnitStatusListItem and the OTHER list (so it can check if that unit is found there). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Deliberately not using HamRTime::Patterns::Functor to get the benefit of concise usage with a lambda. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/SystemUnitMonitor.h" line="79" column="9" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/SystemUnitMonitor.h" bodystart="79" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1SystemUnitMonitor_1afcde9fd87066bebdb030d3e41565226b" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::SystemUnitMonitor::_MaximumMissingUnits</definition>
+        <argsstring></argsstring>
+        <name>_MaximumMissingUnits</name>
+        <qualifiedname>AVX3::SystemUnitMonitor::_MaximumMissingUnits</qualifiedname>
+        <initializer>= <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SystemConstraints_1a100a82d1b16b1322e9e862a24ee3804e" kindref="member">HamJet::Models::SystemModels::AVX3::SystemConstraints::MaximumMissingUnitsPerSystem</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/SystemUnitMonitor.h" line="110" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/SystemUnitMonitor.h" bodystart="110" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1SystemUnitMonitor_1ab0fe9676c28d5aa0c1e4d53bf7d77756" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::SystemUnitMonitor::_MaximumUnexpectedUnits</definition>
+        <argsstring></argsstring>
+        <name>_MaximumUnexpectedUnits</name>
+        <qualifiedname>AVX3::SystemUnitMonitor::_MaximumUnexpectedUnits</qualifiedname>
+        <initializer>= <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SystemConstraints_1af811cef90db40fe24faa09d78a7f0c15" kindref="member">HamJet::Models::SystemModels::AVX3::SystemConstraints::MaximumUnexpectedUnitsPerSystem</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/SystemUnitMonitor.h" line="111" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/SystemUnitMonitor.h" bodystart="111" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1SystemUnitMonitor_1aafc43b6c617cb8fc74b189a3319f4824" prot="private" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::SystemUnitMonitor::_missingUnitCount</definition>
+        <argsstring></argsstring>
+        <name>_missingUnitCount</name>
+        <qualifiedname>AVX3::SystemUnitMonitor::_missingUnitCount</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/SystemUnitMonitor.h" line="112" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/SystemUnitMonitor.h" bodystart="112" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1SystemUnitMonitor_1a8c310f2b23e7eb6f35623a48f18a016c" prot="private" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::SystemUnitMonitor::_unexpectedUnitCount</definition>
+        <argsstring></argsstring>
+        <name>_unexpectedUnitCount</name>
+        <qualifiedname>AVX3::SystemUnitMonitor::_unexpectedUnitCount</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/SystemUnitMonitor.h" line="113" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/SystemUnitMonitor.h" bodystart="113" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1SystemUnitMonitor_1a5e20d41cdbd1d3917d06d8c896e9f662" prot="private" static="no" mutable="no">
+        <type><ref refid="structAVX3_1_1MissingUnit" kindref="compound">AVX3::MissingUnit</ref></type>
+        <definition>AVX3::MissingUnit AVX3::SystemUnitMonitor::_missingUnits[_MaximumMissingUnits]</definition>
+        <argsstring>[_MaximumMissingUnits]</argsstring>
+        <name>_missingUnits</name>
+        <qualifiedname>AVX3::SystemUnitMonitor::_missingUnits</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/SystemUnitMonitor.h" line="114" column="27" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/SystemUnitMonitor.h" bodystart="114" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1SystemUnitMonitor_1a18345216ad2f8f27080a7faccb0a943e" prot="private" static="no" mutable="no">
+        <type><ref refid="structAVX3_1_1UnexpectedUnit" kindref="compound">AVX3::UnexpectedUnit</ref></type>
+        <definition>AVX3::UnexpectedUnit AVX3::SystemUnitMonitor::_unexpectedUnits[_MaximumUnexpectedUnits]</definition>
+        <argsstring>[_MaximumUnexpectedUnits]</argsstring>
+        <name>_unexpectedUnits</name>
+        <qualifiedname>AVX3::SystemUnitMonitor::_unexpectedUnits</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/SystemUnitMonitor.h" line="115" column="30" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/SystemUnitMonitor.h" bodystart="115" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classAVX3_1_1SystemUnitMonitor_1a66422462fbb352972e3a61d205de5c12" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::SystemUnitMonitor::SystemUnitMonitor</definition>
+        <argsstring>()</argsstring>
+        <name>SystemUnitMonitor</name>
+        <qualifiedname>AVX3::SystemUnitMonitor::SystemUnitMonitor</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/SystemUnitMonitor.h" line="45" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1SystemUnitMonitor_1adffec6e069b93f70e8748352a15f7118" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::SystemUnitMonitor::Clear</definition>
+        <argsstring>()</argsstring>
+        <name>Clear</name>
+        <qualifiedname>AVX3::SystemUnitMonitor::Clear</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/SystemUnitMonitor.h" line="47" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1SystemUnitMonitor_1afeab145a0f3f5629e5a3345b1357bfb9" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::SystemUnitMonitor::MissingUnitCount</definition>
+        <argsstring>() const</argsstring>
+        <name>MissingUnitCount</name>
+        <qualifiedname>AVX3::SystemUnitMonitor::MissingUnitCount</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/SystemUnitMonitor.h" line="49" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1SystemUnitMonitor_1ac534128c8abd9b7fd5979dfb199630a7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structAVX3_1_1MissingUnit" kindref="compound">AVX3::MissingUnit</ref> &amp;</type>
+        <definition>AVX3::MissingUnit &amp; AVX3::SystemUnitMonitor::MissingUnit</definition>
+        <argsstring>(uint32_t index)</argsstring>
+        <name>MissingUnit</name>
+        <qualifiedname>AVX3::SystemUnitMonitor::MissingUnit</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/SystemUnitMonitor.h" line="51" column="27"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1SystemUnitMonitor_1a0e2a2dbbf3c89d4fc171686e8f9ae0b7" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::SystemUnitMonitor::UnexpectedUnitCount</definition>
+        <argsstring>() const</argsstring>
+        <name>UnexpectedUnitCount</name>
+        <qualifiedname>AVX3::SystemUnitMonitor::UnexpectedUnitCount</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/SystemUnitMonitor.h" line="53" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1SystemUnitMonitor_1a537e3c6b3391ab877ddd0b8f0e986ca2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structAVX3_1_1UnexpectedUnit" kindref="compound">AVX3::UnexpectedUnit</ref> &amp;</type>
+        <definition>AVX3::UnexpectedUnit &amp; AVX3::SystemUnitMonitor::UnexpectedUnit</definition>
+        <argsstring>(uint32_t index)</argsstring>
+        <name>UnexpectedUnit</name>
+        <qualifiedname>AVX3::SystemUnitMonitor::UnexpectedUnit</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/SystemUnitMonitor.h" line="55" column="30"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1SystemUnitMonitor_1ab7937b54f331b8012a4e03d9b3f2ef2a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::SystemUnitMonitor::CheckCombinedRemoteControllers</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::RemoteController *plocalRemoteController, HamJet::Models::SystemModels::AVX3::RemoteController *ppeerRemoteController)</argsstring>
+        <name>CheckCombinedRemoteControllers</name>
+        <qualifiedname>AVX3::SystemUnitMonitor::CheckCombinedRemoteControllers</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteController" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteController</ref> *</type>
+          <declname>plocalRemoteController</declname>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteController" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteController</ref> *</type>
+          <declname>ppeerRemoteController</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/SystemUnitMonitor.h" line="57" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1SystemUnitMonitor_1a294846b3cacbb73b222d605cbf24ed5f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::SystemUnitMonitor::CheckRemoteControllers</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::RemoteController *plocalRemoteController, HamJet::Models::SystemModels::AVX3::RemoteController *ppeerRemoteController)</argsstring>
+        <name>CheckRemoteControllers</name>
+        <qualifiedname>AVX3::SystemUnitMonitor::CheckRemoteControllers</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteController" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteController</ref> *</type>
+          <declname>plocalRemoteController</declname>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteController" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteController</ref> *</type>
+          <declname>ppeerRemoteController</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/SystemUnitMonitor.h" line="60" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1SystemUnitMonitor_1a6399c01b5f2b65328f0589208bf894de" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::SystemUnitMonitor::CheckRemoteNetworkExtenderPair</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::RemoteNetworkExtender &amp;localNetwork, HamJet::Models::SystemModels::AVX3::RemoteNetworkExtender &amp;peerNetwork)</argsstring>
+        <name>CheckRemoteNetworkExtenderPair</name>
+        <qualifiedname>AVX3::SystemUnitMonitor::CheckRemoteNetworkExtenderPair</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteNetworkExtender" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteNetworkExtender</ref> &amp;</type>
+          <declname>localNetwork</declname>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteNetworkExtender" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteNetworkExtender</ref> &amp;</type>
+          <declname>peerNetwork</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/SystemUnitMonitor.h" line="63" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1SystemUnitMonitor_1a37a136913d1627f3d0e3e9082c3f2dba" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::SystemUnitMonitor::CheckPropulsionLine</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::PropulsionLine &amp;propulsionLine)</argsstring>
+        <name>CheckPropulsionLine</name>
+        <qualifiedname>AVX3::SystemUnitMonitor::CheckPropulsionLine</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1PropulsionLine" kindref="compound">HamJet::Models::SystemModels::AVX3::PropulsionLine</ref> &amp;</type>
+          <declname>propulsionLine</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/SystemUnitMonitor.h" line="66" column="14"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classAVX3_1_1SystemUnitMonitor_1a32c749237dfef86b4ed8bf788b26d3b1" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::SystemUnitMonitor::ForEachItemAddIf</definition>
+        <argsstring>(const UnitStatusList &amp;unitStatusList, UnitStatusPredicate *ppredicate)</argsstring>
+        <name>ForEachItemAddIf</name>
+        <qualifiedname>AVX3::SystemUnitMonitor::ForEachItemAddIf</qualifiedname>
+        <param>
+          <type>const <ref refid="classHamJet_1_1RTE_1_1Collections_1_1List" kindref="compound">UnitStatusList</ref> &amp;</type>
+          <declname>unitStatusList</declname>
+        </param>
+        <param>
+          <type>UnitStatusPredicate *</type>
+          <declname>ppredicate</declname>
+        </param>
+        <briefdescription>
+<para>Add the Unit to the Missing or Unexpected Unit List if the predicate is met. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>nullptr defaults to true </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/SystemUnitMonitor.h" line="85" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1SystemUnitMonitor_1a729ec5d9f043014f7ddfe236d0c2fd2f" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::SystemUnitMonitor::ForEachItemAddIf</definition>
+        <argsstring>(const UnitStatusList &amp;unitStatusListA, const UnitStatusList &amp;unitStatusListB, UnitStatusAndListPredicate *ppredicate)</argsstring>
+        <name>ForEachItemAddIf</name>
+        <qualifiedname>AVX3::SystemUnitMonitor::ForEachItemAddIf</qualifiedname>
+        <param>
+          <type>const <ref refid="classHamJet_1_1RTE_1_1Collections_1_1List" kindref="compound">UnitStatusList</ref> &amp;</type>
+          <declname>unitStatusListA</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classHamJet_1_1RTE_1_1Collections_1_1List" kindref="compound">UnitStatusList</ref> &amp;</type>
+          <declname>unitStatusListB</declname>
+        </param>
+        <param>
+          <type>UnitStatusAndListPredicate *</type>
+          <declname>ppredicate</declname>
+        </param>
+        <briefdescription>
+<para>Add the Unit to the Missing or Unexpected Unit List if the predicate is met. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>nullptr defaults to true </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/SystemUnitMonitor.h" line="91" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1SystemUnitMonitor_1a0c8b453ce86475b9955d0a9a12350693" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::SystemUnitMonitor::AddUnit</definition>
+        <argsstring>(const HamJet::Models::SystemModels::AVX3::UnitStatusListItem &amp;unit)</argsstring>
+        <name>AddUnit</name>
+        <qualifiedname>AVX3::SystemUnitMonitor::AddUnit</qualifiedname>
+        <param>
+          <type>const <ref refid="structHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitStatusListItem" kindref="compound">HamJet::Models::SystemModels::AVX3::UnitStatusListItem</ref> &amp;</type>
+          <declname>unit</declname>
+        </param>
+        <briefdescription>
+<para>Add the Unit to the Missing or Unexpected Unit List, depending on its Status. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/SystemUnitMonitor.h" line="97" column="14"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classAVX3_1_1SystemUnitMonitor_1ac70b29ade0dfabd8d730e236c1af18c6" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::SystemUnitMonitor::UnitHasTheSameStatusInTheOtherList</definition>
+        <argsstring>(const HamJet::Models::SystemModels::AVX3::UnitStatusListItem &amp;unit, const UnitStatusList &amp;otherUnitList)</argsstring>
+        <name>UnitHasTheSameStatusInTheOtherList</name>
+        <qualifiedname>AVX3::SystemUnitMonitor::UnitHasTheSameStatusInTheOtherList</qualifiedname>
+        <param>
+          <type>const <ref refid="structHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1UnitStatusListItem" kindref="compound">HamJet::Models::SystemModels::AVX3::UnitStatusListItem</ref> &amp;</type>
+          <declname>unit</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classHamJet_1_1RTE_1_1Collections_1_1List" kindref="compound">UnitStatusList</ref> &amp;</type>
+          <declname>otherUnitList</declname>
+        </param>
+        <briefdescription>
+<para>A pre-baked predicate for the most common check: </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>true if the unit given is found in the other list and has the same status, false otherwise </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/SystemUnitMonitor.h" line="102" column="21"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/SystemUnitMonitor.h" line="41" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/SystemUnitMonitor.h" bodystart="42" bodyend="116"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1SystemUnitMonitor_1afcde9fd87066bebdb030d3e41565226b" prot="private" virt="non-virtual"><scope>AVX3::SystemUnitMonitor</scope><name>_MaximumMissingUnits</name></member>
+      <member refid="classAVX3_1_1SystemUnitMonitor_1ab0fe9676c28d5aa0c1e4d53bf7d77756" prot="private" virt="non-virtual"><scope>AVX3::SystemUnitMonitor</scope><name>_MaximumUnexpectedUnits</name></member>
+      <member refid="classAVX3_1_1SystemUnitMonitor_1aafc43b6c617cb8fc74b189a3319f4824" prot="private" virt="non-virtual"><scope>AVX3::SystemUnitMonitor</scope><name>_missingUnitCount</name></member>
+      <member refid="classAVX3_1_1SystemUnitMonitor_1a5e20d41cdbd1d3917d06d8c896e9f662" prot="private" virt="non-virtual"><scope>AVX3::SystemUnitMonitor</scope><name>_missingUnits</name></member>
+      <member refid="classAVX3_1_1SystemUnitMonitor_1a8c310f2b23e7eb6f35623a48f18a016c" prot="private" virt="non-virtual"><scope>AVX3::SystemUnitMonitor</scope><name>_unexpectedUnitCount</name></member>
+      <member refid="classAVX3_1_1SystemUnitMonitor_1a18345216ad2f8f27080a7faccb0a943e" prot="private" virt="non-virtual"><scope>AVX3::SystemUnitMonitor</scope><name>_unexpectedUnits</name></member>
+      <member refid="classAVX3_1_1SystemUnitMonitor_1a0c8b453ce86475b9955d0a9a12350693" prot="private" virt="non-virtual"><scope>AVX3::SystemUnitMonitor</scope><name>AddUnit</name></member>
+      <member refid="classAVX3_1_1SystemUnitMonitor_1ab7937b54f331b8012a4e03d9b3f2ef2a" prot="public" virt="non-virtual"><scope>AVX3::SystemUnitMonitor</scope><name>CheckCombinedRemoteControllers</name></member>
+      <member refid="classAVX3_1_1SystemUnitMonitor_1a37a136913d1627f3d0e3e9082c3f2dba" prot="public" virt="non-virtual"><scope>AVX3::SystemUnitMonitor</scope><name>CheckPropulsionLine</name></member>
+      <member refid="classAVX3_1_1SystemUnitMonitor_1a294846b3cacbb73b222d605cbf24ed5f" prot="public" virt="non-virtual"><scope>AVX3::SystemUnitMonitor</scope><name>CheckRemoteControllers</name></member>
+      <member refid="classAVX3_1_1SystemUnitMonitor_1a6399c01b5f2b65328f0589208bf894de" prot="public" virt="non-virtual"><scope>AVX3::SystemUnitMonitor</scope><name>CheckRemoteNetworkExtenderPair</name></member>
+      <member refid="classAVX3_1_1SystemUnitMonitor_1adffec6e069b93f70e8748352a15f7118" prot="public" virt="non-virtual"><scope>AVX3::SystemUnitMonitor</scope><name>Clear</name></member>
+      <member refid="classAVX3_1_1SystemUnitMonitor_1a32c749237dfef86b4ed8bf788b26d3b1" prot="private" virt="non-virtual"><scope>AVX3::SystemUnitMonitor</scope><name>ForEachItemAddIf</name></member>
+      <member refid="classAVX3_1_1SystemUnitMonitor_1a729ec5d9f043014f7ddfe236d0c2fd2f" prot="private" virt="non-virtual"><scope>AVX3::SystemUnitMonitor</scope><name>ForEachItemAddIf</name></member>
+      <member refid="classAVX3_1_1SystemUnitMonitor_1ac534128c8abd9b7fd5979dfb199630a7" prot="public" virt="non-virtual"><scope>AVX3::SystemUnitMonitor</scope><name>MissingUnit</name></member>
+      <member refid="classAVX3_1_1SystemUnitMonitor_1afeab145a0f3f5629e5a3345b1357bfb9" prot="public" virt="non-virtual"><scope>AVX3::SystemUnitMonitor</scope><name>MissingUnitCount</name></member>
+      <member refid="classAVX3_1_1SystemUnitMonitor_1a66422462fbb352972e3a61d205de5c12" prot="public" virt="non-virtual"><scope>AVX3::SystemUnitMonitor</scope><name>SystemUnitMonitor</name></member>
+      <member refid="classAVX3_1_1SystemUnitMonitor_1a537e3c6b3391ab877ddd0b8f0e986ca2" prot="public" virt="non-virtual"><scope>AVX3::SystemUnitMonitor</scope><name>UnexpectedUnit</name></member>
+      <member refid="classAVX3_1_1SystemUnitMonitor_1a0e2a2dbbf3c89d4fc171686e8f9ae0b7" prot="public" virt="non-virtual"><scope>AVX3::SystemUnitMonitor</scope><name>UnexpectedUnitCount</name></member>
+      <member refid="classAVX3_1_1SystemUnitMonitor_1ac70b29ade0dfabd8d730e236c1af18c6" prot="private" virt="non-virtual"><scope>AVX3::SystemUnitMonitor</scope><name>UnitHasTheSameStatusInTheOtherList</name></member>
+      <member refid="classAVX3_1_1SystemUnitMonitor_1a3b489b746e31825510d689bfe30951d5" prot="private" virt="non-virtual"><scope>AVX3::SystemUnitMonitor</scope><name>UnitStatusAndListPredicate</name></member>
+      <member refid="classAVX3_1_1SystemUnitMonitor_1a80f49a49bf5644c317860af7d0b6ec37" prot="private" virt="non-virtual"><scope>AVX3::SystemUnitMonitor</scope><name>UnitStatusList</name></member>
+      <member refid="classAVX3_1_1SystemUnitMonitor_1a4449f87c973c0bc25ee65730b8b0ba2a" prot="private" virt="non-virtual"><scope>AVX3::SystemUnitMonitor</scope><name>UnitStatusPredicate</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

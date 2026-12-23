@@ -1,0 +1,888 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver" kind="class" language="C++" prot="public">
+    <compoundname>HamJet::Drivers::ADS1015ADCDriver</compoundname>
+    <basecompoundref refid="classHamJet_1_1Drivers_1_1ADCDriver" prot="public" virt="non-virtual">HamJet::Drivers::ADCDriver</basecompoundref>
+    <includes refid="ADS1015ADCDriver_8h" local="no">ADS1015ADCDriver.h</includes>
+    <sectiondef kind="private-type">
+      <memberdef kind="enum" id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a1f7491fe36994b58442d82e6842f7694" prot="private" static="no" strong="no">
+        <type>uint16_t</type>
+        <name>RegisterAddress</name>
+        <qualifiedname>HamJet::Drivers::ADS1015ADCDriver::RegisterAddress</qualifiedname>
+        <enumvalue id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a1f7491fe36994b58442d82e6842f7694ab359b4f39855a74581ba47adcc55a531" prot="private">
+          <name>Conversion</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a1f7491fe36994b58442d82e6842f7694affa616035a62574bca03cdf26c9243fb" prot="private">
+          <name>Config</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a1f7491fe36994b58442d82e6842f7694a08da8bf556579a927439d843652a2a55" prot="private">
+          <name>LoThresh</name>
+          <initializer>= 2</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a1f7491fe36994b58442d82e6842f7694ab99814793a4d1bf399ae15900e70202b" prot="private">
+          <name>HiThresh</name>
+          <initializer>= 3</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>Helper types. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" line="90" column="9" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" bodystart="91" bodyend="96"/>
+      </memberdef>
+      <memberdef kind="enum" id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1adeece8352ec63292bd6a012a69b7573a" prot="private" static="no" strong="no">
+        <type>uint16_t</type>
+        <name>ConfigRegisterBitDefinitions</name>
+        <qualifiedname>HamJet::Drivers::ADS1015ADCDriver::ConfigRegisterBitDefinitions</qualifiedname>
+        <enumvalue id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1adeece8352ec63292bd6a012a69b7573aab52cffd7d750ca2c1729b9cd75d18d64" prot="private">
+          <name>OS</name>
+          <initializer>= 0x8000</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1adeece8352ec63292bd6a012a69b7573aa35e59802f6d042c8f5d66ae662cb067a" prot="private">
+          <name>MUX</name>
+          <initializer>= 0x7000</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1adeece8352ec63292bd6a012a69b7573aaef8ffcd66b3d7413811b2f929068157d" prot="private">
+          <name>PGA</name>
+          <initializer>= 0x0E00</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1adeece8352ec63292bd6a012a69b7573aa1e35889e7079e1176dcddd8b712e65d9" prot="private">
+          <name>MODE</name>
+          <initializer>= 0x0100</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1adeece8352ec63292bd6a012a69b7573aab8a2307d9070d8fdaef4617b337169d3" prot="private">
+          <name>DR</name>
+          <initializer>= 0x00E0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1adeece8352ec63292bd6a012a69b7573aa6bf0ed91da742c4834ee51f45ce03d7d" prot="private">
+          <name>COMP_MODE</name>
+          <initializer>= 0x0010</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1adeece8352ec63292bd6a012a69b7573aadcfdda1b1f14a70ce2e98bc77d759fb7" prot="private">
+          <name>COMP_POL</name>
+          <initializer>= 0x0008</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1adeece8352ec63292bd6a012a69b7573aa686e16dcda443435687cf6d977990f63" prot="private">
+          <name>COMP_LAT</name>
+          <initializer>= 0x0004</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1adeece8352ec63292bd6a012a69b7573aa1f9360f1795a891c2b242d9bcfd27835" prot="private">
+          <name>COMP_QUE</name>
+          <initializer>= 0x0003</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" line="98" column="9" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" bodystart="99" bodyend="109"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a307b4975fe2b9c0a356e5d46949f578f" prot="private" static="no">
+        <type><ref refid="structHamJet_1_1RTE_1_1Collections_1_1StaticMap" kindref="compound">HamJet::RTE::Collections::StaticMap</ref>&lt; uint32_t, uint8_t &gt;</type>
+        <definition>typedef HamJet::RTE::Collections::StaticMap&lt;uint32_t, uint8_t&gt; HamJet::Drivers::ADS1015ADCDriver::SampleTimeRegisterMap</definition>
+        <argsstring></argsstring>
+        <name>SampleTimeRegisterMap</name>
+        <qualifiedname>HamJet::Drivers::ADS1015ADCDriver::SampleTimeRegisterMap</qualifiedname>
+        <briefdescription>
+<para>Static data. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" line="113" column="53" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" bodystart="113" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1ae8010689fca27320083d585daf1d2799" prot="private" static="no">
+        <type><ref refid="structHamJet_1_1RTE_1_1Collections_1_1StaticMap" kindref="compound">HamJet::RTE::Collections::StaticMap</ref>&lt; uint16_t, uint8_t &gt;</type>
+        <definition>typedef HamJet::RTE::Collections::StaticMap&lt;uint16_t, uint8_t&gt; HamJet::Drivers::ADS1015ADCDriver::FullScaleRangeRegisterMap</definition>
+        <argsstring></argsstring>
+        <name>FullScaleRangeRegisterMap</name>
+        <qualifiedname>HamJet::Drivers::ADS1015ADCDriver::FullScaleRangeRegisterMap</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" line="116" column="53" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" bodystart="116" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a1b0ac63af5e8697e0cf12303077c5103" prot="private" static="yes" mutable="no">
+        <type>const <ref refid="structHamJet_1_1RTE_1_1Collections_1_1StaticMap" kindref="compound">SampleTimeRegisterMap</ref></type>
+        <definition>const SampleTimeRegisterMap HamJet::Drivers::ADS1015ADCDriver::_sampleTimeRegisterMap[]</definition>
+        <argsstring>[]</argsstring>
+        <name>_sampleTimeRegisterMap</name>
+        <qualifiedname>HamJet::Drivers::ADS1015ADCDriver::_sampleTimeRegisterMap</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" line="114" column="44" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" bodystart="114" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a7ea1958686718a630f2a01a0405cc91f" prot="private" static="yes" mutable="no">
+        <type>const <ref refid="structHamJet_1_1RTE_1_1Collections_1_1StaticMap" kindref="compound">FullScaleRangeRegisterMap</ref></type>
+        <definition>const FullScaleRangeRegisterMap HamJet::Drivers::ADS1015ADCDriver::_fullScaleRangeRegisterMap[]</definition>
+        <argsstring>[]</argsstring>
+        <name>_fullScaleRangeRegisterMap</name>
+        <qualifiedname>HamJet::Drivers::ADS1015ADCDriver::_fullScaleRangeRegisterMap</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" line="117" column="48" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" bodystart="117" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1ac1f05594c0b650edda1941ed1740125e" prot="private" static="yes" mutable="no">
+        <type>const uint_fast16_t</type>
+        <definition>const uint_fast16_t HamJet::Drivers::ADS1015ADCDriver::_ChannelCapacity</definition>
+        <argsstring></argsstring>
+        <name>_ChannelCapacity</name>
+        <qualifiedname>HamJet::Drivers::ADS1015ADCDriver::_ChannelCapacity</qualifiedname>
+        <initializer>= 4</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" line="119" column="36" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" bodystart="119" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1aa1115f4ec4a7127f1c7fe6d22644cb73" prot="private" static="yes" mutable="no">
+        <type>const uint_fast8_t</type>
+        <definition>const uint_fast8_t HamJet::Drivers::ADS1015ADCDriver::_MaxRetryCount</definition>
+        <argsstring></argsstring>
+        <name>_MaxRetryCount</name>
+        <qualifiedname>HamJet::Drivers::ADS1015ADCDriver::_MaxRetryCount</qualifiedname>
+        <initializer>= 3</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" line="120" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" bodystart="120" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a108a3db6b2535164965ae49c8b2200de" prot="private" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t HamJet::Drivers::ADS1015ADCDriver::_ConversionTimeHeadroom</definition>
+        <argsstring></argsstring>
+        <name>_ConversionTimeHeadroom</name>
+        <qualifiedname>HamJet::Drivers::ADS1015ADCDriver::_ConversionTimeHeadroom</qualifiedname>
+        <initializer>= 500</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" line="122" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" bodystart="122" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a486cca180f14529581f994856c83f4ad" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1Drivers_1_1I2CMasterDriver" kindref="compound">I2CMasterDriver</ref> &amp;</type>
+        <definition>I2CMasterDriver&amp; HamJet::Drivers::ADS1015ADCDriver::_i2cDriver</definition>
+        <argsstring></argsstring>
+        <name>_i2cDriver</name>
+        <qualifiedname>HamJet::Drivers::ADS1015ADCDriver::_i2cDriver</qualifiedname>
+        <briefdescription>
+<para>Configuration. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" line="137" column="25" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" bodystart="137" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a49a38edc657148ab388e37cef7f8c775" prot="private" static="no" mutable="no">
+        <type>const uint16_t</type>
+        <definition>const uint16_t HamJet::Drivers::ADS1015ADCDriver::_I2CAddress</definition>
+        <argsstring></argsstring>
+        <name>_I2CAddress</name>
+        <qualifiedname>HamJet::Drivers::ADS1015ADCDriver::_I2CAddress</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" line="138" column="24" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" bodystart="138" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1af2c9f10bb6df790fb1e1913fe264a5af" prot="private" static="no" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t HamJet::Drivers::ADS1015ADCDriver::_config</definition>
+        <argsstring></argsstring>
+        <name>_config</name>
+        <qualifiedname>HamJet::Drivers::ADS1015ADCDriver::_config</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" line="139" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" bodystart="139" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a26de054fb771f5d26bb29738d4fea2bc" prot="private" static="no" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t HamJet::Drivers::ADS1015ADCDriver::_ConversionDelayMicroSeconds</definition>
+        <argsstring></argsstring>
+        <name>_ConversionDelayMicroSeconds</name>
+        <qualifiedname>HamJet::Drivers::ADS1015ADCDriver::_ConversionDelayMicroSeconds</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" line="140" column="24" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" bodystart="140" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a0fadeff9c38fb9ac078f0c80543a16a7" prot="private" static="no" mutable="no">
+        <type>const HamJet::Types::HJTypes::VoltageBipolarLong</type>
+        <definition>const HamJet::Types::HJTypes::VoltageBipolarLong HamJet::Drivers::ADS1015ADCDriver::_FullScaleVoltage</definition>
+        <argsstring></argsstring>
+        <name>_FullScaleVoltage</name>
+        <qualifiedname>HamJet::Drivers::ADS1015ADCDriver::_FullScaleVoltage</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" line="142" column="58" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" bodystart="142" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a5245612c2d90f4b9d6deeecb3db84bcc" prot="private" static="no" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t HamJet::Drivers::ADS1015ADCDriver::_channel</definition>
+        <argsstring></argsstring>
+        <name>_channel</name>
+        <qualifiedname>HamJet::Drivers::ADS1015ADCDriver::_channel</qualifiedname>
+        <briefdescription>
+<para>State variables. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" line="146" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" bodystart="146" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1ab9d900a02d9abcaca4d0a629c6bcdc2d" prot="private" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t HamJet::Drivers::ADS1015ADCDriver::_retryCount</definition>
+        <argsstring></argsstring>
+        <name>_retryCount</name>
+        <qualifiedname>HamJet::Drivers::ADS1015ADCDriver::_retryCount</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" line="147" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" bodystart="147" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a6a4d3de2a259073f6fa4334fa5ce9fd7" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool HamJet::Drivers::ADS1015ADCDriver::_conversionInProgress</definition>
+        <argsstring></argsstring>
+        <name>_conversionInProgress</name>
+        <qualifiedname>HamJet::Drivers::ADS1015ADCDriver::_conversionInProgress</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" line="148" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" bodystart="148" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a5554236a3bf812f9ff794cbfd176904f" prot="private" static="no" mutable="no">
+        <type><ref refid="namespaceHamJet_1_1RTE_1_1Patterns_1ae4015b52680c5142416288e2fd83d29b" kindref="member">HamJet::RTE::Patterns::IFunctor2</ref>&lt; void, bool, int32_t &gt; *</type>
+        <definition>HamJet::RTE::Patterns::IFunctor2&lt;void, bool, int32_t&gt;* HamJet::Drivers::ADS1015ADCDriver::_pcallback</definition>
+        <argsstring></argsstring>
+        <name>_pcallback</name>
+        <qualifiedname>HamJet::Drivers::ADS1015ADCDriver::_pcallback</qualifiedname>
+        <briefdescription>
+<para>Callbacks &amp; timers. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" line="152" column="42" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" bodystart="152" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a11aa2878f6325b9c1fbf1c10c1374443" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Patterns_1_1Functor" kindref="compound">HamJet::RTE::Patterns::Functor</ref>&lt; <ref refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver" kindref="compound">ADS1015ADCDriver</ref>, void &gt;</type>
+        <definition>HamJet::RTE::Patterns::Functor&lt;ADS1015ADCDriver, void&gt; HamJet::Drivers::ADS1015ADCDriver::_conversionDelayElapsedCallback</definition>
+        <argsstring></argsstring>
+        <name>_conversionDelayElapsedCallback</name>
+        <qualifiedname>HamJet::Drivers::ADS1015ADCDriver::_conversionDelayElapsedCallback</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" line="153" column="40" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" bodystart="153" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a9412acb8c4214ab4a0e6b6416a693e81" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Timing_1_1Timer" kindref="compound">HamJet::RTE::Timing::Timer</ref></type>
+        <definition>HamJet::RTE::Timing::Timer HamJet::Drivers::ADS1015ADCDriver::_conversionDelayTimer</definition>
+        <argsstring></argsstring>
+        <name>_conversionDelayTimer</name>
+        <qualifiedname>HamJet::Drivers::ADS1015ADCDriver::_conversionDelayTimer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" line="154" column="36" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" bodystart="154" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1abd123d12ef59150ab6ca252b297dcb1d" prot="private" static="no" mutable="no">
+        <type><ref refid="structHamJet_1_1Drivers_1_1ADCChannelDiagnostics" kindref="compound">ADCChannelDiagnostics</ref></type>
+        <definition>ADCChannelDiagnostics HamJet::Drivers::ADS1015ADCDriver::_channelDiagnostics[_ChannelCapacity]</definition>
+        <argsstring>[_ChannelCapacity]</argsstring>
+        <name>_channelDiagnostics</name>
+        <qualifiedname>HamJet::Drivers::ADS1015ADCDriver::_channelDiagnostics</qualifiedname>
+        <briefdescription>
+<para>Diagnostics. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" line="158" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" bodystart="158" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1ad575a2ce074d81de1daeba37ea0870aa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::Drivers::ADS1015ADCDriver::ADS1015ADCDriver</definition>
+        <argsstring>(I2CMasterDriver &amp;i2c, uint16_t i2cAddress, uint32_t sampleTime, HamJet::Types::HJTypes::Voltage fullScaleVoltage)</argsstring>
+        <name>ADS1015ADCDriver</name>
+        <qualifiedname>HamJet::Drivers::ADS1015ADCDriver::ADS1015ADCDriver</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Drivers_1_1I2CMasterDriver" kindref="compound">I2CMasterDriver</ref> &amp;</type>
+          <declname>i2c</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>i2cAddress</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>sampleTime</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::Voltage</type>
+          <declname>fullScaleVoltage</declname>
+        </param>
+        <briefdescription>
+<para><ref refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver" kindref="compound">ADS1015ADCDriver</ref> Constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>i2c</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>I2C peripheral device driver </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>i2cAddress</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>I2C Address of the PCA9655E device </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>sampleTime</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Time interval (in nanoseconds) for the sample time. The same time is used for every channel. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>fullScaleVoltage</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Full Scale voltage. This sets the gain of the PGA used in the chip and must be one of the supported values of the device (+/-6.144 V; +/-4.096 V; +/-2.048 V; +/-1.024 V; +/-0.512 V; +/-0.256 V). All readings will be relative to this voltage, and note that this Driver only supports unipolar readings (&gt;= 0 V). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" line="32" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1abecf9c24e12750822cf3726d594b2fdb" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool HamJet::Drivers::ADS1015ADCDriver::Reinitialise</definition>
+        <argsstring>() override</argsstring>
+        <name>Reinitialise</name>
+        <qualifiedname>HamJet::Drivers::ADS1015ADCDriver::Reinitialise</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1ADCDriver_1a072009d0082b922ca4c0455f341bc089">Reinitialise</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classHamJet_1_1Drivers_1_1ADCDriver_1a072009d0082b922ca4c0455f341bc089" kindref="member">ADCDriver::Reinitialise()</ref> for additional details </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" line="36" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1aa10d74ae83be0c6511e957c4a5095c95" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool HamJet::Drivers::ADS1015ADCDriver::Read</definition>
+        <argsstring>(uint16_t channel, int32_t &amp;reading) override</argsstring>
+        <name>Read</name>
+        <qualifiedname>HamJet::Drivers::ADS1015ADCDriver::Read</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1ADCDriver_1a3dc2fe53e0ffcb98222c22b23dedc0af">Read</reimplements>
+        <param>
+          <type>uint16_t</type>
+          <declname>channel</declname>
+        </param>
+        <param>
+          <type>int32_t &amp;</type>
+          <declname>reading</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classHamJet_1_1Drivers_1_1ADCDriver_1a3dc2fe53e0ffcb98222c22b23dedc0af" kindref="member">ADCDriver::Read()</ref> for additional details</para>
+</simplesect>
+<simplesect kind="return"><para>true for success; false for failure. In the case false, reading will contain the error code </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" line="42" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1ada16ba5ec1e6dc48f4ebcc150cc4e7dd" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool HamJet::Drivers::ADS1015ADCDriver::Read</definition>
+        <argsstring>(uint16_t channel, HamJet::RTE::Patterns::IFunctor2&lt; void, bool, int32_t &gt; &amp;callback) override</argsstring>
+        <name>Read</name>
+        <qualifiedname>HamJet::Drivers::ADS1015ADCDriver::Read</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1ADCDriver_1a2110373a753ef4aa902fb6c3548c692b">Read</reimplements>
+        <param>
+          <type>uint16_t</type>
+          <declname>channel</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1RTE_1_1Patterns_1ae4015b52680c5142416288e2fd83d29b" kindref="member">HamJet::RTE::Patterns::IFunctor2</ref>&lt; void, bool, int32_t &gt; &amp;</type>
+          <declname>callback</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classHamJet_1_1Drivers_1_1ADCDriver_1a3dc2fe53e0ffcb98222c22b23dedc0af" kindref="member">ADCDriver::Read()</ref> for additional details Start an asynchronous read from a single channel with the ADC Device. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" line="47" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1af48db1737cf0a069346eb4407ac848ce" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool HamJet::Drivers::ADS1015ADCDriver::ReadBurst</definition>
+        <argsstring>(uint16_t channel, int32_t *preadings, uint16_t count) override</argsstring>
+        <name>ReadBurst</name>
+        <qualifiedname>HamJet::Drivers::ADS1015ADCDriver::ReadBurst</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1ADCDriver_1a057cd9a2ece56fa6182f1d4fb2868fad">ReadBurst</reimplements>
+        <param>
+          <type>uint16_t</type>
+          <declname>channel</declname>
+        </param>
+        <param>
+          <type>int32_t *</type>
+          <declname>preadings</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classHamJet_1_1Drivers_1_1ADCDriver_1a057cd9a2ece56fa6182f1d4fb2868fad" kindref="member">ADCDriver::ReadBurst()</ref> Take multiple singular readings from a single ADC channel with the ADC Device. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" line="52" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a939dba1156ac38d83849b2c8e7f1bd59" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>HamJet::Types::HJTypes::Voltage</type>
+        <definition>HamJet::Types::HJTypes::Voltage HamJet::Drivers::ADS1015ADCDriver::MaximumVoltage</definition>
+        <argsstring>() const override</argsstring>
+        <name>MaximumVoltage</name>
+        <qualifiedname>HamJet::Drivers::ADS1015ADCDriver::MaximumVoltage</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1ADCDriver_1a0bf5b02985f6053559fc98f1a9b5baf7">MaximumVoltage</reimplements>
+        <briefdescription>
+<para>Report the maximum Voltage reading capability of the ADC Device. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Corresponds to FSD. <simplesect kind="see"><para><ref refid="classHamJet_1_1Drivers_1_1ADCDriver_1a0bf5b02985f6053559fc98f1a9b5baf7" kindref="member">ADCDriver::MaximumVoltage()</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" line="59" column="41" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" bodystart="59" bodyend="62"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1acfe592b7e9f87f645e187dd8a355e67e" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>HamJet::Types::HJTypes::VoltageBipolarLong</type>
+        <definition>HamJet::Types::HJTypes::VoltageBipolarLong HamJet::Drivers::ADS1015ADCDriver::FullScaleVoltage</definition>
+        <argsstring>(uint_fast16_t channel) const override</argsstring>
+        <name>FullScaleVoltage</name>
+        <qualifiedname>HamJet::Drivers::ADS1015ADCDriver::FullScaleVoltage</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1ADCDriver_1a36291d1e6e4574b6b3e3bdc355ff0d83">FullScaleVoltage</reimplements>
+        <param>
+          <type>uint_fast16_t</type>
+          <declname>channel</declname>
+        </param>
+        <briefdescription>
+<para>Report the full-scale voltage of a specified channel. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Same for ALL channels in this driver. <simplesect kind="see"><para><ref refid="classHamJet_1_1Drivers_1_1ADCDriver_1a36291d1e6e4574b6b3e3bdc355ff0d83" kindref="member">ADCDriver::FullScaleVoltage()</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" line="68" column="52" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" bodystart="68" bodyend="72"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1ab76a23c512ebf7e34f6e2b8e6d80ffa0" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>uint16_t</type>
+        <definition>uint16_t HamJet::Drivers::ADS1015ADCDriver::FSD</definition>
+        <argsstring>() const override</argsstring>
+        <name>FSD</name>
+        <qualifiedname>HamJet::Drivers::ADS1015ADCDriver::FSD</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1ADCDriver_1a0343c4e29ed47daf55f81f8b7077c540">FSD</reimplements>
+        <briefdescription>
+<para>Get the FSD value of this type of ADC. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The ADS1015 is a 12-bit bipolar ADC, however this driver only supports single-ended (non differential) setups. So the reading is always positive, so it&apos;s essentially 11-bit.</para>
+<para><simplesect kind="see"><para><ref refid="classHamJet_1_1Drivers_1_1ADCDriver_1a0343c4e29ed47daf55f81f8b7077c540" kindref="member">ADCDriver::FSD()</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" line="81" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" bodystart="81" bodyend="81"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1aae92b03612bbd6ae785bc1fa78a54859" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type>const <ref refid="structHamJet_1_1Drivers_1_1ADCChannelDiagnostics" kindref="compound">ADCChannelDiagnostics</ref> *</type>
+        <definition>const ADCChannelDiagnostics * HamJet::Drivers::ADS1015ADCDriver::ChannelDiagnostics</definition>
+        <argsstring>(uint16_t channel) const override</argsstring>
+        <name>ChannelDiagnostics</name>
+        <qualifiedname>HamJet::Drivers::ADS1015ADCDriver::ChannelDiagnostics</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1ADCDriverDiagnostics_1a6bbdedf265b4f8cc4d23b3f213a1ac05">ChannelDiagnostics</reimplements>
+        <param>
+          <type>uint16_t</type>
+          <declname>channel</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classHamJet_1_1Drivers_1_1ADCDriverDiagnostics_1a6bbdedf265b4f8cc4d23b3f213a1ac05" kindref="member">ADCDriverDiagnostics::ChannelDiagnostics()</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" line="85" column="37"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1ac9098c13bbaa13f0e53ca93122bb8f74" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="ErrorNo_8h_1ab953c509ebed17f413898dff3bd07248" kindref="member">ErrorNo</ref></type>
+        <definition>ErrorNo HamJet::Drivers::ADS1015ADCDriver::StartConversion</definition>
+        <argsstring>(uint16_t channel)</argsstring>
+        <name>StartConversion</name>
+        <qualifiedname>HamJet::Drivers::ADS1015ADCDriver::StartConversion</qualifiedname>
+        <param>
+          <type>uint16_t</type>
+          <declname>channel</declname>
+        </param>
+        <briefdescription>
+<para>Methods. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" line="126" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1add97a0ca629925359d49a8ba76578ecf" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="ErrorNo_8h_1ab953c509ebed17f413898dff3bd07248" kindref="member">ErrorNo</ref></type>
+        <definition>ErrorNo HamJet::Drivers::ADS1015ADCDriver::ReadConversion</definition>
+        <argsstring>(uint16_t channel, uint16_t &amp;rawReading)</argsstring>
+        <name>ReadConversion</name>
+        <qualifiedname>HamJet::Drivers::ADS1015ADCDriver::ReadConversion</qualifiedname>
+        <param>
+          <type>uint16_t</type>
+          <declname>channel</declname>
+        </param>
+        <param>
+          <type>uint16_t &amp;</type>
+          <declname>rawReading</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" line="127" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a7cbd9f38817830ee52f7793ad4759186" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t HamJet::Drivers::ADS1015ADCDriver::ProcessRawReading</definition>
+        <argsstring>(uint16_t rawReading, uint16_t channel, ErrorNo result)</argsstring>
+        <name>ProcessRawReading</name>
+        <qualifiedname>HamJet::Drivers::ADS1015ADCDriver::ProcessRawReading</qualifiedname>
+        <param>
+          <type>uint16_t</type>
+          <declname>rawReading</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>channel</declname>
+        </param>
+        <param>
+          <type><ref refid="ErrorNo_8h_1ab953c509ebed17f413898dff3bd07248" kindref="member">ErrorNo</ref></type>
+          <declname>result</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" line="128" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a5750f87e9b68d65a88cb199a784cc9bb" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::ADS1015ADCDriver::OnConversionDelayElapsed</definition>
+        <argsstring>()</argsstring>
+        <name>OnConversionDelayElapsed</name>
+        <qualifiedname>HamJet::Drivers::ADS1015ADCDriver::OnConversionDelayElapsed</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" line="129" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a43daa134564a6b15e98e607b7d476251" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::ADS1015ADCDriver::SetChannelDiagnostics</definition>
+        <argsstring>(uint16_t channel, int32_t reading, ErrorNo status) override</argsstring>
+        <name>SetChannelDiagnostics</name>
+        <qualifiedname>HamJet::Drivers::ADS1015ADCDriver::SetChannelDiagnostics</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1ADCDriverDiagnostics_1a8588c41846b27d0dc80789f43bd636b7">SetChannelDiagnostics</reimplements>
+        <param>
+          <type>uint16_t</type>
+          <declname>channel</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>reading</declname>
+        </param>
+        <param>
+          <type><ref refid="ErrorNo_8h_1ab953c509ebed17f413898dff3bd07248" kindref="member">ErrorNo</ref></type>
+          <declname>status</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classHamJet_1_1Drivers_1_1ADCDriverDiagnostics_1a8588c41846b27d0dc80789f43bd636b7" kindref="member">ADCDriverDiagnostics::SetChannelDiagnostics</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" line="133" column="14"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>HamJet::Drivers::ADCDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1ADCDriver"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>HamJet::Drivers::ADCDriverDiagnostics</label>
+        <link refid="classHamJet_1_1Drivers_1_1ADCDriverDiagnostics"/>
+      </node>
+      <node id="1">
+        <label>HamJet::Drivers::ADS1015ADCDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>HamJet::Drivers::ADCDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1ADCDriver"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>HamJet::Drivers::ADCDriverDiagnostics</label>
+        <link refid="classHamJet_1_1Drivers_1_1ADCDriverDiagnostics"/>
+      </node>
+      <node id="1">
+        <label>HamJet::Drivers::ADS1015ADCDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" line="18" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/ADS1015ADCDriver.h" bodystart="19" bodyend="159"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a5245612c2d90f4b9d6deeecb3db84bcc" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>_channel</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1ac1f05594c0b650edda1941ed1740125e" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>_ChannelCapacity</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1abd123d12ef59150ab6ca252b297dcb1d" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>_channelDiagnostics</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1af2c9f10bb6df790fb1e1913fe264a5af" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>_config</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a11aa2878f6325b9c1fbf1c10c1374443" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>_conversionDelayElapsedCallback</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a26de054fb771f5d26bb29738d4fea2bc" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>_ConversionDelayMicroSeconds</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a9412acb8c4214ab4a0e6b6416a693e81" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>_conversionDelayTimer</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a6a4d3de2a259073f6fa4334fa5ce9fd7" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>_conversionInProgress</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a108a3db6b2535164965ae49c8b2200de" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>_ConversionTimeHeadroom</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a7ea1958686718a630f2a01a0405cc91f" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>_fullScaleRangeRegisterMap</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a0fadeff9c38fb9ac078f0c80543a16a7" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>_FullScaleVoltage</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a49a38edc657148ab388e37cef7f8c775" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>_I2CAddress</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a486cca180f14529581f994856c83f4ad" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>_i2cDriver</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1aa1115f4ec4a7127f1c7fe6d22644cb73" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>_MaxRetryCount</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a5554236a3bf812f9ff794cbfd176904f" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>_pcallback</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1ab9d900a02d9abcaca4d0a629c6bcdc2d" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>_retryCount</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a1b0ac63af5e8697e0cf12303077c5103" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>_sampleTimeRegisterMap</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1ac7fbffb4c915bec1d45b76d741802aaa" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>_status</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1abb5efc5c46c8292d7187db0d4512719e" prot="public" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>ADCDriver</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriverDiagnostics_1adea7616e04db9233277d536e22319e8a" prot="public" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>ADCDriverDiagnostics</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1ad575a2ce074d81de1daeba37ea0870aa" prot="public" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>ADS1015ADCDriver</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1ace09674e5f9f62420009d7c398fa774f" prot="public" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>BaseFSD</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1aae92b03612bbd6ae785bc1fa78a54859" prot="public" virt="virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>ChannelDiagnostics</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1adeece8352ec63292bd6a012a69b7573aa686e16dcda443435687cf6d977990f63" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>COMP_LAT</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1adeece8352ec63292bd6a012a69b7573aa6bf0ed91da742c4834ee51f45ce03d7d" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>COMP_MODE</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1adeece8352ec63292bd6a012a69b7573aadcfdda1b1f14a70ce2e98bc77d759fb7" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>COMP_POL</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1adeece8352ec63292bd6a012a69b7573aa1f9360f1795a891c2b242d9bcfd27835" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>COMP_QUE</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a1f7491fe36994b58442d82e6842f7694affa616035a62574bca03cdf26c9243fb" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>Config</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1adeece8352ec63292bd6a012a69b7573a" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>ConfigRegisterBitDefinitions</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1abad8b32de9ed9c37f27cce8091d5639e" prot="public" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>ConfigureInput</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1ac3cd0e25858f4cc0e227121cd64faf5a" prot="public" virt="virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>ConfigureInput</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a1f7491fe36994b58442d82e6842f7694ab359b4f39855a74581ba47adcc55a531" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>Conversion</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1a00af7820cb07af0db91249cdfa9a64b1" prot="public" virt="virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>DenormaliseADCReading</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1a42f80c8101c0d46f46f2291e5d07b4b2" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>DenormaliseADCReading</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1adeece8352ec63292bd6a012a69b7573aab8a2307d9070d8fdaef4617b337169d3" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>DR</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1ab76a23c512ebf7e34f6e2b8e6d80ffa0" prot="public" virt="virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>FSD</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1ae8010689fca27320083d585daf1d2799" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>FullScaleRangeRegisterMap</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1acfe592b7e9f87f645e187dd8a355e67e" prot="public" virt="virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>FullScaleVoltage</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a1f7491fe36994b58442d82e6842f7694ab99814793a4d1bf399ae15900e70202b" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>HiThresh</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1a4b0519edf8be589512157a6fe41efe38" prot="protected" virt="virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>IsBipolar</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a1f7491fe36994b58442d82e6842f7694a08da8bf556579a927439d843652a2a55" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>LoThresh</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a939dba1156ac38d83849b2c8e7f1bd59" prot="public" virt="virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>MaximumVoltage</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1adeece8352ec63292bd6a012a69b7573aa1e35889e7079e1176dcddd8b712e65d9" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>MODE</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1adeece8352ec63292bd6a012a69b7573aa35e59802f6d042c8f5d66ae662cb067a" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>MUX</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1a79b85a7e70142f4d7176f2f2a6f5c3e7" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>NormaliseToBaseFSD</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a5750f87e9b68d65a88cb199a784cc9bb" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>OnConversionDelayElapsed</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1adeece8352ec63292bd6a012a69b7573aab52cffd7d750ca2c1729b9cd75d18d64" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>OS</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1adeece8352ec63292bd6a012a69b7573aaef8ffcd66b3d7413811b2f929068157d" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>PGA</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a7cbd9f38817830ee52f7793ad4759186" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>ProcessRawReading</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1aa10d74ae83be0c6511e957c4a5095c95" prot="public" virt="virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>Read</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1ada16ba5ec1e6dc48f4ebcc150cc4e7dd" prot="public" virt="virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>Read</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1af48db1737cf0a069346eb4407ac848ce" prot="public" virt="virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>ReadBurst</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1add97a0ca629925359d49a8ba76578ecf" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>ReadConversion</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1aea834f960be02d6993c3b6e50f942451" prot="public" virt="virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>ReadMultiple</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1a5911061c1a953c79b611d4a9b96db2d6" prot="public" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>ReadVoltage</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a1f7491fe36994b58442d82e6842f7694" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>RegisterAddress</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1abecf9c24e12750822cf3726d594b2fdb" prot="public" virt="virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>Reinitialise</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a307b4975fe2b9c0a356e5d46949f578f" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>SampleTimeRegisterMap</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1a43daa134564a6b15e98e607b7d476251" prot="private" virt="virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>SetChannelDiagnostics</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1a7deceab581a07fb3805f27f1ac44ad71" prot="public" virt="virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>SignBitPosition</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADS1015ADCDriver_1ac9098c13bbaa13f0e53ca93122bb8f74" prot="private" virt="non-virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>StartConversion</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1ADCDriver_1a438f0962b1468aae17eeeb0a366ac15a" prot="public" virt="virtual"><scope>HamJet::Drivers::ADS1015ADCDriver</scope><name>Status</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

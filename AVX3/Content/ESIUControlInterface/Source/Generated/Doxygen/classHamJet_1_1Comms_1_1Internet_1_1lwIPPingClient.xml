@@ -1,0 +1,414 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient" kind="class" language="C++" prot="public">
+    <compoundname>HamJet::Comms::Internet::lwIPPingClient</compoundname>
+    <basecompoundref refid="classHamJet_1_1RTE_1_1Patterns_1_1Highlander" prot="public" virt="non-virtual">HamJet::RTE::Patterns::Highlander&lt; lwIPPingClient &gt;</basecompoundref>
+    <includes refid="lwIPPingClient_8h" local="no">lwIPPingClient.h</includes>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1a6668d83e951b04289f531c1dde8b4fb2" prot="private" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t HamJet::Comms::Internet::lwIPPingClient::_PingDataSize</definition>
+        <argsstring></argsstring>
+        <name>_PingDataSize</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPPingClient::_PingDataSize</qualifiedname>
+        <initializer>= 32</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPPingClient.h" line="56" column="27" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPPingClient.h" bodystart="56" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1a0acc81e3cd7e904864ead725b3a8e18a" prot="private" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t HamJet::Comms::Internet::lwIPPingClient::_DefaultPingInterval</definition>
+        <argsstring></argsstring>
+        <name>_DefaultPingInterval</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPPingClient::_DefaultPingInterval</qualifiedname>
+        <initializer>= 5</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPPingClient.h" line="58" column="27" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPPingClient.h" bodystart="58" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1a0d7f1061d474f75cc617e0c4353ebb88" prot="private" static="yes" mutable="no">
+        <type>const uint16_t</type>
+        <definition>const uint16_t HamJet::Comms::Internet::lwIPPingClient::_Identifer</definition>
+        <argsstring></argsstring>
+        <name>_Identifer</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPPingClient::_Identifer</qualifiedname>
+        <initializer>= 0xF0F0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPPingClient.h" line="63" column="27" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPPingClient.h" bodystart="63" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1a7e032476d583c1c9da7718e2e0f93f1e" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Timing_1_1ExpiryTimer" kindref="compound">HamJet::RTE::Timing::ExpiryTimer</ref></type>
+        <definition>HamJet::RTE::Timing::ExpiryTimer HamJet::Comms::Internet::lwIPPingClient::_timer</definition>
+        <argsstring></argsstring>
+        <name>_timer</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPPingClient::_timer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPPingClient.h" line="70" column="38" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPPingClient.h" bodystart="70" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1aba5a445f17b0a2ece33775a4ce40353b" prot="private" static="no" mutable="no">
+        <type><ref refid="namespaceHamJet_1_1Comms_1_1Internet_1ac7a663c58b58fb23ae03e9fd82034177" kindref="member">PingResponseHandler</ref> *</type>
+        <definition>PingResponseHandler* HamJet::Comms::Internet::lwIPPingClient::_presponseHandler</definition>
+        <argsstring></argsstring>
+        <name>_presponseHandler</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPPingClient::_presponseHandler</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPPingClient.h" line="72" column="25" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPPingClient.h" bodystart="72" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1a78de662c663034a3e40ba7ecdde039a9" prot="private" static="no" mutable="no">
+        <type>HamJet::Types::HJTypes::IPv4Address</type>
+        <definition>HamJet::Types::HJTypes::IPv4Address HamJet::Comms::Internet::lwIPPingClient::_target</definition>
+        <argsstring></argsstring>
+        <name>_target</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPPingClient::_target</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPPingClient.h" line="74" column="41" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPPingClient.h" bodystart="74" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1ac83f411dc72e7f7d48f746ef65f5e247" prot="private" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Comms::Internet::lwIPPingClient::_timeout</definition>
+        <argsstring></argsstring>
+        <name>_timeout</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPPingClient::_timeout</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPPingClient.h" line="75" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPPingClient.h" bodystart="75" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1a1be6d517e7a7e8081e26ef8f703feafb" prot="private" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Comms::Internet::lwIPPingClient::_pingSendTime</definition>
+        <argsstring></argsstring>
+        <name>_pingSendTime</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPPingClient::_pingSendTime</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPPingClient.h" line="76" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPPingClient.h" bodystart="76" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1a19cac62e47c0965022a0c6d1c5a67ddc" prot="private" static="no" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t HamJet::Comms::Internet::lwIPPingClient::_sendCount</definition>
+        <argsstring></argsstring>
+        <name>_sendCount</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPPingClient::_sendCount</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPPingClient.h" line="77" column="13" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPPingClient.h" bodystart="77" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1a54c6ddcc9ae989ce62e05eecbbfd12ab" prot="private" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Comms::Internet::lwIPPingClient::_pingInterval</definition>
+        <argsstring></argsstring>
+        <name>_pingInterval</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPPingClient::_pingInterval</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPPingClient.h" line="78" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPPingClient.h" bodystart="78" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1a0f7f8be976982e503a8132e8953d7bdf" prot="private" static="no" mutable="no">
+        <type>const bool *</type>
+        <definition>const bool* HamJet::Comms::Internet::lwIPPingClient::_pcancel</definition>
+        <argsstring></argsstring>
+        <name>_pcancel</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPPingClient::_pcancel</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPPingClient.h" line="79" column="16" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPPingClient.h" bodystart="79" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1aecd4e3eaae93637c16db2ee593155213" prot="private" static="no" mutable="no">
+        <type>raw_pcb *</type>
+        <definition>raw_pcb* HamJet::Comms::Internet::lwIPPingClient::_ppcb</definition>
+        <argsstring></argsstring>
+        <name>_ppcb</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPPingClient::_ppcb</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPPingClient.h" line="80" column="13" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPPingClient.h" bodystart="80" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1a21f5e3b0bcc8ab922af734ae0e7fed69" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::Comms::Internet::lwIPPingClient::lwIPPingClient</definition>
+        <argsstring>()</argsstring>
+        <name>lwIPPingClient</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPPingClient::lwIPPingClient</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPPingClient.h" line="32" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1a9baaad219381ba1322c7a30b21dd9d38" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool HamJet::Comms::Internet::lwIPPingClient::Ping</definition>
+        <argsstring>(HamJet::Types::HJTypes::IPv4Address target, uint32_t time, PingResponseHandler &amp;responseHandler, int32_t sendCount=1, uint32_t pingInterval=_DefaultPingInterval, const bool *pcancel=nullptr)</argsstring>
+        <name>Ping</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPPingClient::Ping</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::IPv4Address</type>
+          <declname>target</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>time</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Internet_1ac7a663c58b58fb23ae03e9fd82034177" kindref="member">PingResponseHandler</ref> &amp;</type>
+          <declname>responseHandler</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>sendCount</declname>
+          <defval>1</defval>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>pingInterval</declname>
+          <defval>_DefaultPingInterval</defval>
+        </param>
+        <param>
+          <type>const bool *</type>
+          <declname>pcancel</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>Request to send a ping to the given target with a given timeout. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>May be called from ANY thread - the ping is scheduled and sent on the next call to Tick. Optionally specify a number of pings to send, with any value less than zero indicating infinite If sending more than one ping can also specify the interval (in ms) and &quot;cancellation token&quot; - a pointer to a boolean which will cause sending pings to stop when set to true. Returns false if a ping request is already in progress. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPPingClient.h" line="42" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1a48902a060587285ffa1dba3338f215b1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Comms::Internet::lwIPPingClient::Tick</definition>
+        <argsstring>()</argsstring>
+        <name>Tick</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPPingClient::Tick</qualifiedname>
+        <briefdescription>
+<para>Tick the client to check timer expiries MUST only be called from the thread calling <ref refid="classHamJet_1_1Comms_1_1Internet_1_1InternetStack" kindref="compound">InternetStack</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPPingClient.h" line="48" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1a7c5e14f23bf64055ab60a797a6875eb9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool HamJet::Comms::Internet::lwIPPingClient::InUse</definition>
+        <argsstring>()</argsstring>
+        <name>InUse</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPPingClient::InUse</qualifiedname>
+        <briefdescription>
+<para>Is the ping client currently in use? </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Don&apos;t try and call Ping if this returns true! </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPPingClient.h" line="53" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1a9b07e00ab9f26f649d9cd91c26446da9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool HamJet::Comms::Internet::lwIPPingClient::lwIPRawReceive</definition>
+        <argsstring>(raw_pcb *ppcb, pbuf *ppbuf, const ip_addr_t *paddr)</argsstring>
+        <name>lwIPRawReceive</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPPingClient::lwIPRawReceive</qualifiedname>
+        <param>
+          <type>raw_pcb *</type>
+          <declname>ppcb</declname>
+        </param>
+        <param>
+          <type>pbuf *</type>
+          <declname>ppbuf</declname>
+        </param>
+        <param>
+          <type>const ip_addr_t *</type>
+          <declname>paddr</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPPingClient.h" line="85" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1a9c38d80e0dbedb8cedced68b93735c16" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Comms::Internet::lwIPPingClient::HandleTimerExpiry</definition>
+        <argsstring>()</argsstring>
+        <name>HandleTimerExpiry</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPPingClient::HandleTimerExpiry</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPPingClient.h" line="65" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1aca998e053afe0af2235164a755ceecd6" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Comms::Internet::lwIPPingClient::SendPing</definition>
+        <argsstring>()</argsstring>
+        <name>SendPing</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPPingClient::SendPing</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPPingClient.h" line="66" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1a557c0ec479450b29489599c1c373c188" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Comms::Internet::lwIPPingClient::Reset</definition>
+        <argsstring>()</argsstring>
+        <name>Reset</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPPingClient::Reset</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPPingClient.h" line="67" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1af170add0b16e67a3e6984005a5d3fecf" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool HamJet::Comms::Internet::lwIPPingClient::AwaitingResponse</definition>
+        <argsstring>()</argsstring>
+        <name>AwaitingResponse</name>
+        <qualifiedname>HamJet::Comms::Internet::lwIPPingClient::AwaitingResponse</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPPingClient.h" line="68" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>HamJet::Comms::Internet::lwIPPingClient</label>
+        <link refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>HamJet::RTE::Patterns::Highlander&lt; lwIPPingClient &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Patterns_1_1Highlander"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>HamJet::Comms::Internet::lwIPPingClient</label>
+        <link refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>HamJet::RTE::Patterns::Highlander&lt; lwIPPingClient &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Patterns_1_1Highlander"/>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPPingClient.h" line="29" column="1" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJInternetComms/Interface/HJInternetComms/Extensions/lwIPPingClient.h" bodystart="30" bodyend="87"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1a0acc81e3cd7e904864ead725b3a8e18a" prot="private" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPPingClient</scope><name>_DefaultPingInterval</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1a0d7f1061d474f75cc617e0c4353ebb88" prot="private" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPPingClient</scope><name>_Identifer</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1a0f7f8be976982e503a8132e8953d7bdf" prot="private" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPPingClient</scope><name>_pcancel</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1a6668d83e951b04289f531c1dde8b4fb2" prot="private" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPPingClient</scope><name>_PingDataSize</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1a54c6ddcc9ae989ce62e05eecbbfd12ab" prot="private" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPPingClient</scope><name>_pingInterval</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1a1be6d517e7a7e8081e26ef8f703feafb" prot="private" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPPingClient</scope><name>_pingSendTime</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1aecd4e3eaae93637c16db2ee593155213" prot="private" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPPingClient</scope><name>_ppcb</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1aba5a445f17b0a2ece33775a4ce40353b" prot="private" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPPingClient</scope><name>_presponseHandler</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1a19cac62e47c0965022a0c6d1c5a67ddc" prot="private" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPPingClient</scope><name>_sendCount</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1a78de662c663034a3e40ba7ecdde039a9" prot="private" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPPingClient</scope><name>_target</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1ac83f411dc72e7f7d48f746ef65f5e247" prot="private" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPPingClient</scope><name>_timeout</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1a7e032476d583c1c9da7718e2e0f93f1e" prot="private" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPPingClient</scope><name>_timer</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1af170add0b16e67a3e6984005a5d3fecf" prot="private" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPPingClient</scope><name>AwaitingResponse</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Patterns_1_1Highlander_1a41afd84aa2602a37a58503ca42f99368" prot="public" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPPingClient</scope><name>Exists</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Patterns_1_1Highlander_1a4e8c239c5b6becb2c62cbcec959981d3" prot="public" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPPingClient</scope><name>GetInstance</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1a9c38d80e0dbedb8cedced68b93735c16" prot="private" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPPingClient</scope><name>HandleTimerExpiry</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Patterns_1_1Highlander_1a2514e290af88518bcd0f313ebba8cc33" prot="public" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPPingClient</scope><name>Highlander</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Patterns_1_1Highlander_1ab3b6c517d0a5201f048d441cc907fb63" prot="public" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPPingClient</scope><name>Instance</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1a7c5e14f23bf64055ab60a797a6875eb9" prot="public" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPPingClient</scope><name>InUse</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1a21f5e3b0bcc8ab922af734ae0e7fed69" prot="public" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPPingClient</scope><name>lwIPPingClient</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1a9b07e00ab9f26f649d9cd91c26446da9" prot="public" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPPingClient</scope><name>lwIPRawReceive</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1a9baaad219381ba1322c7a30b21dd9d38" prot="public" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPPingClient</scope><name>Ping</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1a557c0ec479450b29489599c1c373c188" prot="private" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPPingClient</scope><name>Reset</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1aca998e053afe0af2235164a755ceecd6" prot="private" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPPingClient</scope><name>SendPing</name></member>
+      <member refid="classHamJet_1_1Comms_1_1Internet_1_1lwIPPingClient_1a48902a060587285ffa1dba3338f215b1" prot="public" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPPingClient</scope><name>Tick</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Patterns_1_1Highlander_1a1755e618352db23e9c9383d680217254" prot="public" virt="non-virtual"><scope>HamJet::Comms::Internet::lwIPPingClient</scope><name>~Highlander</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

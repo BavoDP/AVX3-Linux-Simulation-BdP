@@ -1,0 +1,779 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver" kind="class" language="C++" prot="public">
+    <compoundname>HamJet::Drivers::STM32F3xxCANDriver</compoundname>
+    <basecompoundref refid="classHamJet_1_1Drivers_1_1CANDriver" prot="public" virt="non-virtual">HamJet::Drivers::CANDriver</basecompoundref>
+    <includes refid="STM32F3xxCANDriver_8h" local="no">STM32F3xxCANDriver.h</includes>
+    <innerclass refid="structHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1_1RawCANFrame" prot="protected">HamJet::Drivers::STM32F3xxCANDriver::RawCANFrame</innerclass>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1a4194e2609281df1cb515abbed32d366a" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>uint32_t</type>
+            <declname>N</declname>
+            <defname>N</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classHamJet_1_1RTE_1_1Collections_1_1MinQueue" kindref="compound">RTE::Collections::MinQueue</ref>&lt; <ref refid="structHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1_1RawCANFrame" kindref="compound">RawCANFrame</ref>, N &gt;</type>
+        <definition>using HamJet::Drivers::STM32F3xxCANDriver::RawCANFrameQueue =  RTE::Collections::MinQueue&lt;RawCANFrame, N&gt;</definition>
+        <argsstring></argsstring>
+        <name>RawCANFrameQueue</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxCANDriver::RawCANFrameQueue</qualifiedname>
+        <briefdescription>
+<para>Use this type to construct the rxFrameQueue to pass to the constructor Declaring a using alias like this means we don&apos;t explicitly expose the <ref refid="structHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1_1RawCANFrame" kindref="compound">RawCANFrame</ref> type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" line="36" column="9" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" bodystart="36" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-static-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1a56d226c4b7d2a895425ee386ad597ea6" prot="protected" static="yes" mutable="no">
+        <type>CANRegisters *const</type>
+        <definition>CANRegisters* const HamJet::Drivers::STM32F3xxCANDriver::CANBase</definition>
+        <argsstring></argsstring>
+        <name>CANBase</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxCANDriver::CANBase</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" line="67" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" bodystart="67" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1a24f304b38cdb6ec7c465550ba0b0222b" prot="protected" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t HamJet::Drivers::STM32F3xxCANDriver::TXPrePriority</definition>
+        <argsstring></argsstring>
+        <name>TXPrePriority</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxCANDriver::TXPrePriority</qualifiedname>
+        <initializer>= 1</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" line="95" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" bodystart="95" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1afbf1057eae6492c12dab03a2864d4ea0" prot="protected" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t HamJet::Drivers::STM32F3xxCANDriver::TXSubPriority</definition>
+        <argsstring></argsstring>
+        <name>TXSubPriority</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxCANDriver::TXSubPriority</qualifiedname>
+        <initializer>= 2</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" line="96" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" bodystart="96" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1a3a2949792f691d93828ab121590b1d39" prot="protected" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t HamJet::Drivers::STM32F3xxCANDriver::RX0PrePriority</definition>
+        <argsstring></argsstring>
+        <name>RX0PrePriority</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxCANDriver::RX0PrePriority</qualifiedname>
+        <initializer>= 1</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" line="97" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" bodystart="97" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1aacfb25f4e1ccb453b079b25c937b9d19" prot="protected" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t HamJet::Drivers::STM32F3xxCANDriver::RX0SubPriority</definition>
+        <argsstring></argsstring>
+        <name>RX0SubPriority</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxCANDriver::RX0SubPriority</qualifiedname>
+        <initializer>= 2</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" line="98" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" bodystart="98" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1aa5f1f61531b99220e697303a3ebf5a8d" prot="protected" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t HamJet::Drivers::STM32F3xxCANDriver::RX1PrePriority</definition>
+        <argsstring></argsstring>
+        <name>RX1PrePriority</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxCANDriver::RX1PrePriority</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" line="99" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" bodystart="99" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1ae09f0220d2bfdd11bea61f4d2687bb03" prot="protected" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t HamJet::Drivers::STM32F3xxCANDriver::RX1SubPriority</definition>
+        <argsstring></argsstring>
+        <name>RX1SubPriority</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxCANDriver::RX1SubPriority</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" line="100" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" bodystart="100" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1af8a7ee6d944d920b7f4e9d185d9b1674" prot="protected" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t HamJet::Drivers::STM32F3xxCANDriver::SCEPrePriority</definition>
+        <argsstring></argsstring>
+        <name>SCEPrePriority</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxCANDriver::SCEPrePriority</qualifiedname>
+        <initializer>= 7</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" line="101" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" bodystart="101" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1a300ccfedd90278dd63f2ac2ae9007bc6" prot="protected" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t HamJet::Drivers::STM32F3xxCANDriver::SCESubPriority</definition>
+        <argsstring></argsstring>
+        <name>SCESubPriority</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxCANDriver::SCESubPriority</qualifiedname>
+        <initializer>= 7</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" line="102" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" bodystart="102" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1aa86d1321dad8b959ae456644d5ce4668" prot="protected" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t HamJet::Drivers::STM32F3xxCANDriver::BitRateSJW</definition>
+        <argsstring></argsstring>
+        <name>BitRateSJW</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxCANDriver::BitRateSJW</qualifiedname>
+        <initializer>= 2</initializer>
+        <briefdescription>
+<para>Fixed value of SJW (in Time Quanta) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" line="105" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" bodystart="105" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1a0c52c26af7b15d9e75c4101b19b5badf" prot="protected" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t HamJet::Drivers::STM32F3xxCANDriver::TxMailboxCapacity</definition>
+        <argsstring></argsstring>
+        <name>TxMailboxCapacity</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxCANDriver::TxMailboxCapacity</qualifiedname>
+        <initializer>= 3</initializer>
+        <briefdescription>
+<para>Total Number of Tx Mailboxes available. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" line="107" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" bodystart="107" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1a015041827b66c09bd9278f90cb824182" prot="protected" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t HamJet::Drivers::STM32F3xxCANDriver::PriorityOffset</definition>
+        <argsstring></argsstring>
+        <name>PriorityOffset</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxCANDriver::PriorityOffset</qualifiedname>
+        <initializer>= 26</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" line="109" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" bodystart="109" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1a8eba3f8fa061cdb01747ec6c9241d444" prot="protected" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t HamJet::Drivers::STM32F3xxCANDriver::PriorityThreshold</definition>
+        <argsstring></argsstring>
+        <name>PriorityThreshold</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxCANDriver::PriorityThreshold</qualifiedname>
+        <initializer>= 5 &lt;&lt; <ref refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1a015041827b66c09bd9278f90cb824182" kindref="member">PriorityOffset</ref></initializer>
+        <briefdescription>
+<para>Identifiers with a value less than 0x14000000 are high priority and use mailboxes 0 and 1. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Identifiers with a value equal or higher are low priority and use mailbox 2. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" line="112" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" bodystart="112" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1a023205b69e8d4fe092d80a61c704c8e7" prot="protected" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t HamJet::Drivers::STM32F3xxCANDriver::ErrorActiveThreshold</definition>
+        <argsstring></argsstring>
+        <name>ErrorActiveThreshold</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxCANDriver::ErrorActiveThreshold</qualifiedname>
+        <initializer>= 96</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" line="114" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" bodystart="114" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1abf8ff17d17e4a545a873b7897087344e" prot="protected" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Collections_1_1BaseMinQueue" kindref="compound">RTE::Collections::BaseMinQueue</ref>&lt; <ref refid="structHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1_1RawCANFrame" kindref="compound">RawCANFrame</ref> &gt; &amp;</type>
+        <definition>RTE::Collections::BaseMinQueue&lt;RawCANFrame&gt;&amp; HamJet::Drivers::STM32F3xxCANDriver::_rxFrameQueue</definition>
+        <argsstring></argsstring>
+        <name>_rxFrameQueue</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxCANDriver::_rxFrameQueue</qualifiedname>
+        <briefdescription>
+<para>This CAN Driver uses a Q containing &quot;raw&quot; Rx message frames. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>They are read out from the CAN into the Q in the receive interrupt. Queue depth is set at construction - and it&apos;s a MinQueue so the The queue itself is allocated elsewhere. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" line="87" column="40" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" bodystart="87" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1af749d7b990a54e81cd35424851102a22" prot="protected" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Drivers::STM32F3xxCANDriver::_filterIndex</definition>
+        <argsstring></argsstring>
+        <name>_filterIndex</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxCANDriver::_filterIndex</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" line="89" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" bodystart="89" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1a3e63d51274da4d8bf02886314eaad8a5" prot="public" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver" kindref="compound">STM32F3xxCANDriver</ref> *</type>
+        <definition>STM32F3xxCANDriver* HamJet::Drivers::STM32F3xxCANDriver::_pcan</definition>
+        <argsstring></argsstring>
+        <name>_pcan</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxCANDriver::_pcan</qualifiedname>
+        <briefdescription>
+<para>Store a pointer to this object statically for access from the ISRs. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" line="127" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" bodystart="127" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1a42da3b216ad4d2f26937e018a790bbb8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::Drivers::STM32F3xxCANDriver::STM32F3xxCANDriver</definition>
+        <argsstring>(HamJet::RTE::Blocking::ISettable *prxEvent, HamJet::RTE::Blocking::ISettable *ptxEvent, uint32_t bitRate, RTE::Collections::BaseMinQueue&lt; RawCANFrame &gt; &amp;rxFrameQueue, CANDriver::Config config=CANDriver::Config::DefaultConfig)</argsstring>
+        <name>STM32F3xxCANDriver</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxCANDriver::STM32F3xxCANDriver</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1RTE_1_1Blocking_1_1ISettable" kindref="compound">HamJet::RTE::Blocking::ISettable</ref> *</type>
+          <declname>prxEvent</declname>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1RTE_1_1Blocking_1_1ISettable" kindref="compound">HamJet::RTE::Blocking::ISettable</ref> *</type>
+          <declname>ptxEvent</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>bitRate</declname>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1RTE_1_1Collections_1_1BaseMinQueue" kindref="compound">RTE::Collections::BaseMinQueue</ref>&lt; <ref refid="structHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1_1RawCANFrame" kindref="compound">RawCANFrame</ref> &gt; &amp;</type>
+          <declname>rxFrameQueue</declname>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1Drivers_1_1CANDriver_1a5258dd4d3786094205b69b3c5fb4ef34" kindref="member">CANDriver::Config</ref></type>
+          <declname>config</declname>
+          <defval><ref refid="classHamJet_1_1Drivers_1_1CANDriver_1a5258dd4d3786094205b69b3c5fb4ef34a722b80d02b37e71363de8032f07832c5" kindref="member">CANDriver::Config::DefaultConfig</ref></defval>
+        </param>
+        <briefdescription>
+<para><ref refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver" kindref="compound">STM32F3xxCANDriver</ref> Constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>NOTE that the Rx Queue is made on the HEAP<itemizedlist>
+<listitem><para>HEAP Usage = sizeof(RawCANFrame) * (rxQueueSize + 1)</para>
+</listitem></itemizedlist>
+</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>prxEvent</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Event used to signal messages in the Rx Queue - may be &apos;nullptr&apos; </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ptxEvent</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Event used to signal space available in the Tx Mailboxes - may be &apos;nullptr&apos; </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>bitRate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>CAN bit rate to use in bits per second </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>rxFrameQueue</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Receive buffer queue (initialise using <ref refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1a4194e2609281df1cb515abbed32d366a" kindref="member">RawCANFrameQueue</ref> type) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>config</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The selected configuration options for the driver instance </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" line="48" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1a73ca59ca081ee2a22a139d6169d7a4a4" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool HamJet::Drivers::STM32F3xxCANDriver::Fetch</definition>
+        <argsstring>(HamJet::Protocols::BaseProtocol::CANFrame &amp;) override</argsstring>
+        <name>Fetch</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxCANDriver::Fetch</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1CANDriver_1a46408ba40d6ddd16b53cbfb2f649107e">Fetch</reimplements>
+        <param>
+          <type>HamJet::Protocols::BaseProtocol::CANFrame &amp;</type>
+          <declname>frame</declname>
+        </param>
+        <briefdescription>
+<para>Fetch a single CAN frame from the queue of received frames. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>frame</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Frame to copy received data into.</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if frame retrieved from driver Rx queue; false if driver Rx queue is empty </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" line="54" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1a1de87e456bd9dac4498a5c88ca9e9bb8" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool HamJet::Drivers::STM32F3xxCANDriver::Send</definition>
+        <argsstring>(const HamJet::Protocols::BaseProtocol::CANFrame &amp;) override</argsstring>
+        <name>Send</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxCANDriver::Send</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1CANDriver_1a86f333d49234a1dc6ffb187bef514f55">Send</reimplements>
+        <param>
+          <type>const HamJet::Protocols::BaseProtocol::CANFrame &amp;</type>
+          <declname>frame</declname>
+        </param>
+        <briefdescription>
+<para>Send a single CAN frame via the CAN transport mechanism. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>frame</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Frame to send.</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if driver Tx queue is not full and frame was added to the queue, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" line="55" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1a517cf0d21d34a30191d408e0f617405f" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool HamJet::Drivers::STM32F3xxCANDriver::HasFramesToFetch</definition>
+        <argsstring>() override</argsstring>
+        <name>HasFramesToFetch</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxCANDriver::HasFramesToFetch</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1CANDriver_1a52e10f7439793b018f62728de2031ec9">HasFramesToFetch</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>True if there are frames on the driver Rx queue to fetch, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" line="56" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1ac35dfeba1e89e1e8276985ea4b7687b0" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::STM32F3xxCANDriver::DumpCounters</definition>
+        <argsstring>() override</argsstring>
+        <name>DumpCounters</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxCANDriver::DumpCounters</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1CANDriver_1a3fe764676e868fe43afb29666d7e3ba0">DumpCounters</reimplements>
+        <briefdescription>
+<para>Prints counters for testing purposes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" line="57" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1afb54463d36e8e5fd096539b416fe7e5a" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void HamJet::Drivers::STM32F3xxCANDriver::ApplyFilter</definition>
+        <argsstring>(CANFrameFilter filter) override</argsstring>
+        <name>ApplyFilter</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxCANDriver::ApplyFilter</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1CANDriver_1a7d14adcb151789f05bcb8d96f07712c0">ApplyFilter</reimplements>
+        <param>
+          <type><ref refid="structHamJet_1_1Drivers_1_1CANDriver_1_1CANFrameFilter" kindref="compound">CANFrameFilter</ref></type>
+          <declname>filter</declname>
+        </param>
+        <briefdescription>
+<para>Applies an identifier filter on received frames. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" line="58" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1aec10073b08846005e0060918650e52a2" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool HamJet::Drivers::STM32F3xxCANDriver::HasFault</definition>
+        <argsstring>() const override</argsstring>
+        <name>HasFault</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxCANDriver::HasFault</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1CANDriverDiagnostics_1a924b5d65d570c802ae386b92bfc9a8db">HasFault</reimplements>
+        <briefdescription>
+<para>Check whether the CAN peripheral has a fault or not. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Implemented in the driver if needed. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" line="59" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1af1dc59d96fb11efc3ff5a6cb3ce4d7da" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type>uint16_t</type>
+        <definition>uint16_t HamJet::Drivers::STM32F3xxCANDriver::DeviceReceiveErrors</definition>
+        <argsstring>() const override</argsstring>
+        <name>DeviceReceiveErrors</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxCANDriver::DeviceReceiveErrors</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1CANDriverDiagnostics_1a6c32c8b2e6479f8dbd33fae8d7ea4f4b">DeviceReceiveErrors</reimplements>
+        <briefdescription>
+<para>The REC count of the CAN Device. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" line="61" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1a283ce4a5a89428780a07c4fb45849937" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type>uint16_t</type>
+        <definition>uint16_t HamJet::Drivers::STM32F3xxCANDriver::DeviceTransmitErrors</definition>
+        <argsstring>() const override</argsstring>
+        <name>DeviceTransmitErrors</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxCANDriver::DeviceTransmitErrors</qualifiedname>
+        <reimplements refid="classHamJet_1_1Drivers_1_1CANDriverDiagnostics_1a181976f6c7b178b61f4892b82ce136b4">DeviceTransmitErrors</reimplements>
+        <briefdescription>
+<para>The TEC count of the CAN Device. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" line="62" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1ae020260af8d91ef0a8ff2c67d3c99ca8" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>virtual void HamJet::Drivers::STM32F3xxCANDriver::TxIsrFunc</definition>
+        <argsstring>()</argsstring>
+        <name>TxIsrFunc</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxCANDriver::TxIsrFunc</qualifiedname>
+        <briefdescription>
+<para>Instance-specific IRQ handlers. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Virtual so they can be over-ridden by STM32F3xx CAN Driver sub-classes. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" line="121" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1ab60d01ed605e86e83a53187a713ba620" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>virtual void HamJet::Drivers::STM32F3xxCANDriver::Rx0IsrFunc</definition>
+        <argsstring>()</argsstring>
+        <name>Rx0IsrFunc</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxCANDriver::Rx0IsrFunc</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" line="122" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1ab829f96cc1cc76e003fc5995b4681eaf" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>virtual void HamJet::Drivers::STM32F3xxCANDriver::Rx1IsrFunc</definition>
+        <argsstring>()</argsstring>
+        <name>Rx1IsrFunc</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxCANDriver::Rx1IsrFunc</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" line="123" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1af4008eb89898b77580757828d69c83f5" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>virtual void HamJet::Drivers::STM32F3xxCANDriver::StatusIsrFunc</definition>
+        <argsstring>()</argsstring>
+        <name>StatusIsrFunc</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxCANDriver::StatusIsrFunc</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" line="124" column="22"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-static-func">
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1a54f4df80bf44305db2a9a7cff767cbbd" prot="protected" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>static uint32_t HamJet::Drivers::STM32F3xxCANDriver::DetermineBTR</definition>
+        <argsstring>(uint32_t pclk, uint32_t bitRate)</argsstring>
+        <name>DetermineBTR</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxCANDriver::DetermineBTR</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>pclk</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>bitRate</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" line="91" column="25"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1a6521000c5233be71347fee9f6e72c96a" prot="protected" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void HamJet::Drivers::STM32F3xxCANDriver::InitialiseFilter</definition>
+        <argsstring>(uint32_t index, uint32_t identifier, uint32_t mask, bool useFIFO1)</argsstring>
+        <name>InitialiseFilter</name>
+        <qualifiedname>HamJet::Drivers::STM32F3xxCANDriver::InitialiseFilter</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>index</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>identifier</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>mask</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>useFIFO1</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" line="92" column="21"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>STM32F3xx CAN Driver interface implementation. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>HamJet::Drivers::CANDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1CANDriver"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>HamJet::Drivers::CANDriverDiagnostics</label>
+        <link refid="classHamJet_1_1Drivers_1_1CANDriverDiagnostics"/>
+      </node>
+      <node id="1">
+        <label>HamJet::Drivers::STM32F3xxCANDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>HamJet::Drivers::CANDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1CANDriver"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>_prxEvent</edgelabel>
+          <edgelabel>_ptxEvent</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>HamJet::Drivers::CANDriverDiagnostics</label>
+        <link refid="classHamJet_1_1Drivers_1_1CANDriverDiagnostics"/>
+      </node>
+      <node id="1">
+        <label>HamJet::Drivers::STM32F3xxCANDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>_rxFrameQueue</edgelabel>
+        </childnode>
+        <childnode refid="1" relation="usage">
+          <edgelabel>_pcan</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>HamJet::RTE::Blocking::ISettable</label>
+        <link refid="classHamJet_1_1RTE_1_1Blocking_1_1ISettable"/>
+      </node>
+      <node id="5">
+        <label>HamJet::RTE::Collections::BaseMinQueue&lt; HamJet::Drivers::STM32F3xxCANDriver::RawCANFrame &gt;</label>
+        <link refid="classHamJet_1_1RTE_1_1Collections_1_1BaseMinQueue"/>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" line="24" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/Extensions/STM32F3xxCANDriver.h" bodystart="25" bodyend="128"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1af749d7b990a54e81cd35424851102a22" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>_filterIndex</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1a3e63d51274da4d8bf02886314eaad8a5" prot="public" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>_pcan</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1CANDriver_1aff5c0fbcecc9aec4cf08d0039f18c360" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>_prxEvent</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1CANDriver_1a95cd096e7dbc116ec03671c499fa4af8" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>_ptxEvent</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1abf8ff17d17e4a545a873b7897087344e" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>_rxFrameQueue</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1afb54463d36e8e5fd096539b416fe7e5a" prot="public" virt="virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>ApplyFilter</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1aa86d1321dad8b959ae456644d5ce4668" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>BitRateSJW</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1CANDriverDiagnostics_1a123d514ccbc778aed2d7a59890feb697" prot="public" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>BusOffs</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1a56d226c4b7d2a895425ee386ad597ea6" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>CANBase</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1CANDriver_1a07cf304792b1171a0ccdabcad4bdb180" prot="public" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>CANDriver</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1CANDriverDiagnostics_1a0f2adc7fa9ba72a075d0ace8ce0de498" prot="public" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>CANDriverDiagnostics</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1CANDriver_1a5258dd4d3786094205b69b3c5fb4ef34" prot="public" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>Config</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1CANDriver_1a5258dd4d3786094205b69b3c5fb4ef34a722b80d02b37e71363de8032f07832c5" prot="public" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>DefaultConfig</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1a54f4df80bf44305db2a9a7cff767cbbd" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>DetermineBTR</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1af1dc59d96fb11efc3ff5a6cb3ce4d7da" prot="public" virt="virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>DeviceReceiveErrors</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1a283ce4a5a89428780a07c4fb45849937" prot="public" virt="virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>DeviceTransmitErrors</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1ac35dfeba1e89e1e8276985ea4b7687b0" prot="public" virt="virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>DumpCounters</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1a023205b69e8d4fe092d80a61c704c8e7" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>ErrorActiveThreshold</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1a73ca59ca081ee2a22a139d6169d7a4a4" prot="public" virt="virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>Fetch</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1aec10073b08846005e0060918650e52a2" prot="public" virt="virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>HasFault</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1a517cf0d21d34a30191d408e0f617405f" prot="public" virt="virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>HasFramesToFetch</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1CANDriverDiagnostics_1a822dfae2c11bbd05a3d4649aa007e1b7" prot="public" virt="virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>HasPowerFault</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1a6521000c5233be71347fee9f6e72c96a" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>InitialiseFilter</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1CANDriverDiagnostics_1aa3815617cca1f3b6e3c19a6811b20c39" prot="public" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>MissingAcks</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1CANDriverDiagnostics_1ac26f0d9001de670fddb5d8037a907970" prot="public" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>ModeChanges</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1a015041827b66c09bd9278f90cb824182" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>PriorityOffset</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1a8eba3f8fa061cdb01747ec6c9241d444" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>PriorityThreshold</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1a4194e2609281df1cb515abbed32d366a" prot="public" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>RawCANFrameQueue</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1CANDriverDiagnostics_1ac133ca37d48c2125a570bd45144ef4d3" prot="public" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>ReceivedAndQueued</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1CANDriverDiagnostics_1ae3e18ab09d217e2d925660ac0dc7fc53" prot="public" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>ReceiveErrors</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1ab60d01ed605e86e83a53187a713ba620" prot="public" virt="virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>Rx0IsrFunc</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1a3a2949792f691d93828ab121590b1d39" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>RX0PrePriority</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1aacfb25f4e1ccb453b079b25c937b9d19" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>RX0SubPriority</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1ab829f96cc1cc76e003fc5995b4681eaf" prot="public" virt="virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>Rx1IsrFunc</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1aa5f1f61531b99220e697303a3ebf5a8d" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>RX1PrePriority</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1ae09f0220d2bfdd11bea61f4d2687bb03" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>RX1SubPriority</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1CANDriverDiagnostics_1a4a2ead5fc4b063b1e5f45284f1618381" prot="public" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>RxOverruns</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1af8a7ee6d944d920b7f4e9d185d9b1674" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>SCEPrePriority</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1a300ccfedd90278dd63f2ac2ae9007bc6" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>SCESubPriority</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1a1de87e456bd9dac4498a5c88ca9e9bb8" prot="public" virt="virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>Send</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1CANDriver_1a5258dd4d3786094205b69b3c5fb4ef34aab4c3544217b361817fb7dd4a67f569b" prot="public" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>SendOrder</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1CANDriver_1a5258dd4d3786094205b69b3c5fb4ef34a024be5bcebdbd1e9f95a6ed296aec534" prot="public" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>SendOrderChronological</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1CANDriver_1a5258dd4d3786094205b69b3c5fb4ef34a96db807ce5af9f088cd0bf25e92f4ed4" prot="public" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>SendOrderPriority</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1af4008eb89898b77580757828d69c83f5" prot="public" virt="virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>StatusIsrFunc</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1a42da3b216ad4d2f26937e018a790bbb8" prot="public" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>STM32F3xxCANDriver</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1CANDriver_1a5258dd4d3786094205b69b3c5fb4ef34af370f7598326f8bcde89b81bb02459a7" prot="public" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>TestMode</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1CANDriver_1a5258dd4d3786094205b69b3c5fb4ef34ad100b1f08343df683c2a833d30aee017" prot="public" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>TestModeLoopback</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1CANDriver_1a5258dd4d3786094205b69b3c5fb4ef34a364871454d4b9ce59dcb049c78d20abb" prot="public" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>TestModeNone</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1CANDriver_1a5258dd4d3786094205b69b3c5fb4ef34a73123a4018d0a8e696fdbb8c2f136b4b" prot="public" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>TestModeSilent</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1CANDriver_1a5258dd4d3786094205b69b3c5fb4ef34af88025fe591d517eddeeed8907f36bce" prot="public" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>TestModeStandAlone</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1CANDriverDiagnostics_1a952a7bd3f86a1539d1001c5bbd59e23e" prot="public" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>TransmitErrors</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1CANDriverDiagnostics_1a8d180b14f96db5563c29ed3047f75c21" prot="public" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>Transmitted</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1ae020260af8d91ef0a8ff2c67d3c99ca8" prot="public" virt="virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>TxIsrFunc</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1a0c52c26af7b15d9e75c4101b19b5badf" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>TxMailboxCapacity</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1a24f304b38cdb6ec7c465550ba0b0222b" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>TXPrePriority</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1STM32F3xxCANDriver_1afbf1057eae6492c12dab03a2864d4ea0" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::STM32F3xxCANDriver</scope><name>TXSubPriority</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

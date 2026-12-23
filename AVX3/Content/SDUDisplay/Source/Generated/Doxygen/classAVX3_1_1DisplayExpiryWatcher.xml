@@ -1,0 +1,239 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1DisplayExpiryWatcher" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::DisplayExpiryWatcher</compoundname>
+    <includes refid="DisplayExpiryWatcher_8h" local="no">DisplayExpiryWatcher.h</includes>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1DisplayExpiryWatcher_1a191b3fbde0b02803fb1cf5d4188d60e5" prot="private" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t AVX3::DisplayExpiryWatcher::_GracePeriod</definition>
+        <argsstring></argsstring>
+        <name>_GracePeriod</name>
+        <qualifiedname>AVX3::DisplayExpiryWatcher::_GracePeriod</qualifiedname>
+        <initializer>= 5</initializer>
+        <briefdescription>
+<para>The number of Ticks the <ref refid="classAVX3_1_1DisplayExpiryWatcher" kindref="compound">DisplayExpiryWatcher</ref> will allow after Init is called before it will reset when not seeing DisplayController button inputs being updated This is set to 5 seconds under normal conditions or 20 if we think the SDU consoles are being rebooted for external programming The 20 seconds is set to match the timeout used by the <ref refid="classAVX3_1_1SDUDisplay" kindref="compound">SDUDisplay</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/DisplayExpiryWatcher.h" line="68" column="27" bodyfile="Source/DisplayExpiryWatcher.h" bodystart="68" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1DisplayExpiryWatcher_1a78da7b7e22002f5f279c035922edf030" prot="private" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t AVX3::DisplayExpiryWatcher::_ProgrammingRebootGracePeriod</definition>
+        <argsstring></argsstring>
+        <name>_ProgrammingRebootGracePeriod</name>
+        <qualifiedname>AVX3::DisplayExpiryWatcher::_ProgrammingRebootGracePeriod</qualifiedname>
+        <initializer>= 20</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/DisplayExpiryWatcher.h" line="69" column="27" bodyfile="Source/DisplayExpiryWatcher.h" bodystart="69" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1DisplayExpiryWatcher_1a5c5f76c66639f58209a2deaca3e7c369" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::DisplayExpiryWatcher::_rebootingForProgramming</definition>
+        <argsstring></argsstring>
+        <name>_rebootingForProgramming</name>
+        <qualifiedname>AVX3::DisplayExpiryWatcher::_rebootingForProgramming</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/DisplayExpiryWatcher.h" line="70" column="17" bodyfile="Source/DisplayExpiryWatcher.h" bodystart="70" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1DisplayExpiryWatcher_1af40797d9bcfceebd4cf54f83c28bed62" prot="private" static="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::DisplayExpiryWatcher::_initialGraceRemaining</definition>
+        <argsstring></argsstring>
+        <name>_initialGraceRemaining</name>
+        <qualifiedname>AVX3::DisplayExpiryWatcher::_initialGraceRemaining</qualifiedname>
+        <briefdescription>
+<para>The amount of grace period remaining. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>As soon as the first DisplayController update happens this will be set to zero. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/DisplayExpiryWatcher.h" line="74" column="21" bodyfile="Source/DisplayExpiryWatcher.h" bodystart="74" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classAVX3_1_1DisplayExpiryWatcher_1a5c6688655453650f48bbba494e83ac12" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::DisplayExpiryWatcher::HandleSystemModelUpdated</definition>
+        <argsstring>()</argsstring>
+        <name>HandleSystemModelUpdated</name>
+        <qualifiedname>AVX3::DisplayExpiryWatcher::HandleSystemModelUpdated</qualifiedname>
+        <briefdescription>
+<para>Handle the System Model being updated. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(SystemModelUpdated, Function )</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/DisplayExpiryWatcher.h" line="26" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1DisplayExpiryWatcher_1a96e9e8b1512ab264b603c61c5d0f4618" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::DisplayExpiryWatcher::Tick</definition>
+        <argsstring>()</argsstring>
+        <name>Tick</name>
+        <qualifiedname>AVX3::DisplayExpiryWatcher::Tick</qualifiedname>
+        <briefdescription>
+<para>Count down the grace period. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 1000)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/DisplayExpiryWatcher.h" line="32" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1DisplayExpiryWatcher_1af922106e0cd94ae1ebabb86a04ac34f7" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::DisplayExpiryWatcher::HandleDisplayButtonInputsUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::DisplayController &amp;displayController, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleDisplayButtonInputsUpdated</name>
+        <qualifiedname>AVX3::DisplayExpiryWatcher::HandleDisplayButtonInputsUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1DisplayController" kindref="compound">HamJet::Models::SystemModels::AVX3::DisplayController</ref> &amp;</type>
+          <declname>displayController</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+<para>Handle DisplayButtonInputsUpdated function. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(DisplayButtonInputsUpdated, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/DisplayExpiryWatcher.h" line="38" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1DisplayExpiryWatcher_1a9f5dc186f22c1813c213e733878d7797" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::DisplayExpiryWatcher::RebootingForProgramming</definition>
+        <argsstring>(bool rebootings)</argsstring>
+        <name>RebootingForProgramming</name>
+        <qualifiedname>AVX3::DisplayExpiryWatcher::RebootingForProgramming</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>rebootings</declname>
+        </param>
+        <briefdescription>
+<para>Inform the <ref refid="classAVX3_1_1DisplayExpiryWatcher" kindref="compound">DisplayExpiryWatcher</ref> if we believe that the SDU consoles is rebooting and that we should not expect to see messages from the Display buttons. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/DisplayExpiryWatcher.h" line="44" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classAVX3_1_1DisplayExpiryWatcher_1af0c534db6c20cfefbff142b07a7aa903" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::DisplayExpiryWatcher::DisplayExpiryWatcher</definition>
+        <argsstring>()</argsstring>
+        <name>DisplayExpiryWatcher</name>
+        <qualifiedname>AVX3::DisplayExpiryWatcher::DisplayExpiryWatcher</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/DisplayExpiryWatcher.h" line="48" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1DisplayExpiryWatcher_1a168beddc8cb6746ac2d89801ac6b656c" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::DisplayExpiryWatcher::~DisplayExpiryWatcher</definition>
+        <argsstring>()</argsstring>
+        <name>~DisplayExpiryWatcher</name>
+        <qualifiedname>AVX3::DisplayExpiryWatcher::~DisplayExpiryWatcher</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/DisplayExpiryWatcher.h" line="49" column="5"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classAVX3_1_1DisplayExpiryWatcher_1a948b9f96639c834682f1dedef4e88f27" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::DisplayExpiryWatcher::ResetIfWifiIsOff</definition>
+        <argsstring>(bool toServiceMode)</argsstring>
+        <name>ResetIfWifiIsOff</name>
+        <qualifiedname>AVX3::DisplayExpiryWatcher::ResetIfWifiIsOff</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>toServiceMode</declname>
+        </param>
+        <briefdescription>
+<para>Reset due to expiry. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If the reason is serious enough, it can reset to service mode directly otherwise it will just reset and allow the monitor to decide whether to restart it. Will have no effect if the Wifi is on (or turning on). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/DisplayExpiryWatcher.h" line="55" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1DisplayExpiryWatcher_1ae50a554dafd95acbc59bc5f3fc01c5e0" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::DisplayExpiryWatcher::WatchedSourcesExist</definition>
+        <argsstring>()</argsstring>
+        <name>WatchedSourcesExist</name>
+        <qualifiedname>AVX3::DisplayExpiryWatcher::WatchedSourcesExist</qualifiedname>
+        <briefdescription>
+<para>Check that the System-Model has a Local Display Controller and the watched button sources created. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/DisplayExpiryWatcher.h" line="60" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Source/DisplayExpiryWatcher.h" line="19" column="1" bodyfile="Source/DisplayExpiryWatcher.h" bodystart="20" bodyend="76"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1DisplayExpiryWatcher_1a191b3fbde0b02803fb1cf5d4188d60e5" prot="private" virt="non-virtual"><scope>AVX3::DisplayExpiryWatcher</scope><name>_GracePeriod</name></member>
+      <member refid="classAVX3_1_1DisplayExpiryWatcher_1af40797d9bcfceebd4cf54f83c28bed62" prot="private" virt="non-virtual"><scope>AVX3::DisplayExpiryWatcher</scope><name>_initialGraceRemaining</name></member>
+      <member refid="classAVX3_1_1DisplayExpiryWatcher_1a78da7b7e22002f5f279c035922edf030" prot="private" virt="non-virtual"><scope>AVX3::DisplayExpiryWatcher</scope><name>_ProgrammingRebootGracePeriod</name></member>
+      <member refid="classAVX3_1_1DisplayExpiryWatcher_1a5c5f76c66639f58209a2deaca3e7c369" prot="private" virt="non-virtual"><scope>AVX3::DisplayExpiryWatcher</scope><name>_rebootingForProgramming</name></member>
+      <member refid="classAVX3_1_1DisplayExpiryWatcher_1af0c534db6c20cfefbff142b07a7aa903" prot="private" virt="non-virtual"><scope>AVX3::DisplayExpiryWatcher</scope><name>DisplayExpiryWatcher</name></member>
+      <member refid="classAVX3_1_1DisplayExpiryWatcher_1af922106e0cd94ae1ebabb86a04ac34f7" prot="public" virt="non-virtual"><scope>AVX3::DisplayExpiryWatcher</scope><name>HandleDisplayButtonInputsUpdated</name></member>
+      <member refid="classAVX3_1_1DisplayExpiryWatcher_1a5c6688655453650f48bbba494e83ac12" prot="public" virt="non-virtual"><scope>AVX3::DisplayExpiryWatcher</scope><name>HandleSystemModelUpdated</name></member>
+      <member refid="classAVX3_1_1DisplayExpiryWatcher_1a9f5dc186f22c1813c213e733878d7797" prot="public" virt="non-virtual"><scope>AVX3::DisplayExpiryWatcher</scope><name>RebootingForProgramming</name></member>
+      <member refid="classAVX3_1_1DisplayExpiryWatcher_1a948b9f96639c834682f1dedef4e88f27" prot="private" virt="non-virtual"><scope>AVX3::DisplayExpiryWatcher</scope><name>ResetIfWifiIsOff</name></member>
+      <member refid="classAVX3_1_1DisplayExpiryWatcher_1a96e9e8b1512ab264b603c61c5d0f4618" prot="public" virt="non-virtual"><scope>AVX3::DisplayExpiryWatcher</scope><name>Tick</name></member>
+      <member refid="classAVX3_1_1DisplayExpiryWatcher_1ae50a554dafd95acbc59bc5f3fc01c5e0" prot="private" virt="non-virtual"><scope>AVX3::DisplayExpiryWatcher</scope><name>WatchedSourcesExist</name></member>
+      <member refid="classAVX3_1_1DisplayExpiryWatcher_1a168beddc8cb6746ac2d89801ac6b656c" prot="private" virt="non-virtual"><scope>AVX3::DisplayExpiryWatcher</scope><name>~DisplayExpiryWatcher</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,274 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="structHamJet_1_1Comms_1_1DataLink_1_1ICANFrameBufferPort" kind="struct" language="C++" prot="public" abstract="yes">
+    <compoundname>HamJet::Comms::DataLink::ICANFrameBufferPort</compoundname>
+    <basecompoundref refid="structHamJet_1_1Comms_1_1DataLink_1_1CANFrameBufferPortDiagnostics" prot="public" virt="non-virtual">HamJet::Comms::DataLink::CANFrameBufferPortDiagnostics</basecompoundref>
+    <derivedcompoundref refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge" prot="public" virt="non-virtual">HamJet::Comms::DataLink::BusBridge</derivedcompoundref>
+    <derivedcompoundref refid="classHamJet_1_1Comms_1_1DataLink_1_1BusPort" prot="public" virt="non-virtual">HamJet::Comms::DataLink::BusPort</derivedcompoundref>
+    <derivedcompoundref refid="classHamJet_1_1Comms_1_1DataLink_1_1MockCANFrameBufferPort" prot="public" virt="non-virtual">HamJet::Comms::DataLink::MockCANFrameBufferPort</derivedcompoundref>
+    <includes refid="ICANFrameBufferPort_8h" local="no">ICANFrameBufferPort.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structHamJet_1_1Comms_1_1DataLink_1_1ICANFrameBufferPort_1a2c6952c780faf0ee544a00363e165a65" prot="public" static="no" mutable="no">
+        <type><ref refid="namespaceHamJet_1_1Drivers_1_1HWMap_1a8caf12fd30abe756ebfe4c20749d1719" kindref="member">HamJet::Drivers::HWMap::CANPort</ref></type>
+        <definition>HamJet::Drivers::HWMap::CANPort HamJet::Comms::DataLink::ICANFrameBufferPort::PortID</definition>
+        <argsstring></argsstring>
+        <name>PortID</name>
+        <qualifiedname>HamJet::Comms::DataLink::ICANFrameBufferPort::PortID</qualifiedname>
+        <briefdescription>
+<para>ID of the port. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJDataLinkComms/Interface/HJDataLinkComms/ICANFrameBufferPort.h" line="71" column="41" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJDataLinkComms/Interface/HJDataLinkComms/ICANFrameBufferPort.h" bodystart="71" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structHamJet_1_1Comms_1_1DataLink_1_1ICANFrameBufferPort_1af95a14ff04d5937f1019024f007334cd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::Comms::DataLink::ICANFrameBufferPort::ICANFrameBufferPort</definition>
+        <argsstring>()</argsstring>
+        <name>ICANFrameBufferPort</name>
+        <qualifiedname>HamJet::Comms::DataLink::ICANFrameBufferPort::ICANFrameBufferPort</qualifiedname>
+        <briefdescription>
+<para>Initialises the CANFrameBufferPort counters. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJDataLinkComms/Interface/HJDataLinkComms/ICANFrameBufferPort.h" line="27" column="9" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJDataLinkComms/Interface/HJDataLinkComms/ICANFrameBufferPort.h" bodystart="27" bodyend="30"/>
+      </memberdef>
+      <memberdef kind="function" id="structHamJet_1_1Comms_1_1DataLink_1_1ICANFrameBufferPort_1ab3f5380e2b3fc8d1aa41c3e6d86d3d19" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool HamJet::Comms::DataLink::ICANFrameBufferPort::Send</definition>
+        <argsstring>(CANFrameBuffer &amp;frameBuffer)=0</argsstring>
+        <name>Send</name>
+        <qualifiedname>HamJet::Comms::DataLink::ICANFrameBufferPort::Send</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1a96efe381c8606c4490a62ee172034d7d">Send</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Comms_1_1DataLink_1_1BusPort_1a23e2e6a2673a3c514dcfcc94339cd831">Send</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Comms_1_1DataLink_1_1MockCANFrameBufferPort_1ac4cadb9abb4dd9d5cc13681e46361bcf">Send</reimplementedby>
+        <param>
+          <type><ref refid="classHamJet_1_1Comms_1_1DataLink_1_1CANFrameBuffer" kindref="compound">CANFrameBuffer</ref> &amp;</type>
+          <declname>frameBuffer</declname>
+        </param>
+        <briefdescription>
+<para>Send a single CANFrame Buffer via the underlying transport. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>NOTE that it is up to the caller to release the claim on the Buffer.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>frameBuffer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>CANFrame Buffer to send.</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if framebuffer accepted, false if all unable to send </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJDataLinkComms/Interface/HJDataLinkComms/ICANFrameBufferPort.h" line="39" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="structHamJet_1_1Comms_1_1DataLink_1_1ICANFrameBufferPort_1a487f4ab5dc1e88d8dc11a72eb3a5cfc9" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classHamJet_1_1Comms_1_1DataLink_1_1CANFrameBuffer" kindref="compound">CANFrameBuffer</ref> *</type>
+        <definition>virtual CANFrameBuffer * HamJet::Comms::DataLink::ICANFrameBufferPort::Fetch</definition>
+        <argsstring>()=0</argsstring>
+        <name>Fetch</name>
+        <qualifiedname>HamJet::Comms::DataLink::ICANFrameBufferPort::Fetch</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1a471ee059ba9da0cd3686cb9ed479d84d">Fetch</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Comms_1_1DataLink_1_1BusPort_1a1fd705e282aa88cfab53a93c176df696">Fetch</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Comms_1_1DataLink_1_1GuardedBusPort_1a498320e09c6098a9a4e94adc3f6a1ff8">Fetch</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Comms_1_1DataLink_1_1MockCANFrameBufferPort_1a09a6593328ed0e3b4d3e6a04b8ae7407">Fetch</reimplementedby>
+        <briefdescription>
+<para>Fetch a single CAN framebuffer containing a CAN frame from the CAN driver. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The fetched CAN framebuffer containing a CAN frame fetched from the CAN driver if one was available, Null otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJDataLinkComms/Interface/HJDataLinkComms/ICANFrameBufferPort.h" line="46" column="32"/>
+      </memberdef>
+      <memberdef kind="function" id="structHamJet_1_1Comms_1_1DataLink_1_1ICANFrameBufferPort_1aacf95ef4a99e89a90e6de3e2a85bb3d3" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void HamJet::Comms::DataLink::ICANFrameBufferPort::Flush</definition>
+        <argsstring>()=0</argsstring>
+        <name>Flush</name>
+        <qualifiedname>HamJet::Comms::DataLink::ICANFrameBufferPort::Flush</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1a1c7b690f9a407f6611c9cfa2367c35b7">Flush</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Comms_1_1DataLink_1_1BusPort_1ac71f5beb261ae8728abf4df9ce578844">Flush</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Comms_1_1DataLink_1_1MockCANFrameBufferPort_1aed30fcfd6abfdeff586318732b6709f8">Flush</reimplementedby>
+        <briefdescription>
+<para>Send CAN framebuffers that are stored in the send queue until the driver is full. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJDataLinkComms/Interface/HJDataLinkComms/ICANFrameBufferPort.h" line="51" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="structHamJet_1_1Comms_1_1DataLink_1_1ICANFrameBufferPort_1a72e5ae1a06a5e2a95a1d37c110bec82e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool HamJet::Comms::DataLink::ICANFrameBufferPort::HasFrameBuffersToSend</definition>
+        <argsstring>() const =0</argsstring>
+        <name>HasFrameBuffersToSend</name>
+        <qualifiedname>HamJet::Comms::DataLink::ICANFrameBufferPort::HasFrameBuffersToSend</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1ac9067dd7c8c6c00136913abd2ebc3fb6">HasFrameBuffersToSend</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Comms_1_1DataLink_1_1BusPort_1a577f52aff81712a87bc508df05eaa757">HasFrameBuffersToSend</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Comms_1_1DataLink_1_1MockCANFrameBufferPort_1a541e5d76f16444c0d6397b1541e9a415">HasFrameBuffersToSend</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>True if there are framebuffers in the send queue to send, False otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJDataLinkComms/Interface/HJDataLinkComms/ICANFrameBufferPort.h" line="55" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="structHamJet_1_1Comms_1_1DataLink_1_1ICANFrameBufferPort_1a4e258452ba153b8194d3ec7c9e72fd2e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool HamJet::Comms::DataLink::ICANFrameBufferPort::HasFrameBuffersToFetch</definition>
+        <argsstring>() const =0</argsstring>
+        <name>HasFrameBuffersToFetch</name>
+        <qualifiedname>HamJet::Comms::DataLink::ICANFrameBufferPort::HasFrameBuffersToFetch</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1af98c1be554308725a85611d7c0837b18">HasFrameBuffersToFetch</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Comms_1_1DataLink_1_1BusPort_1afe851131a6a944731942170548856c44">HasFrameBuffersToFetch</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Comms_1_1DataLink_1_1MockCANFrameBufferPort_1a4461b45a165341f32d31782e5b29474b">HasFrameBuffersToFetch</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>True if there are framebuffers to fetch, False otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJDataLinkComms/Interface/HJDataLinkComms/ICANFrameBufferPort.h" line="59" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="structHamJet_1_1Comms_1_1DataLink_1_1ICANFrameBufferPort_1a67d5c1de3b81432788cc0f58e47a7a44" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool HamJet::Comms::DataLink::ICANFrameBufferPort::HasCommsConnected</definition>
+        <argsstring>() const =0</argsstring>
+        <name>HasCommsConnected</name>
+        <qualifiedname>HamJet::Comms::DataLink::ICANFrameBufferPort::HasCommsConnected</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1a2bcecf307f6290661895aaa9b05ee2c8">HasCommsConnected</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Comms_1_1DataLink_1_1BusPort_1a1de6daeea052e5826af90cfb765f45e7">HasCommsConnected</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Comms_1_1DataLink_1_1MockCANFrameBufferPort_1a37796362ac4500178d916659a86a3e4f">HasCommsConnected</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>True if the port has connected since the last call to this function, False otherwise. This is a one shot flag. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJDataLinkComms/Interface/HJDataLinkComms/ICANFrameBufferPort.h" line="64" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="structHamJet_1_1Comms_1_1DataLink_1_1ICANFrameBufferPort_1a01211d8bb8e68e470d02347a16993b57" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void HamJet::Comms::DataLink::ICANFrameBufferPort::DumpCounters</definition>
+        <argsstring>() const =0</argsstring>
+        <name>DumpCounters</name>
+        <qualifiedname>HamJet::Comms::DataLink::ICANFrameBufferPort::DumpCounters</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1a2e0a0c8851a993268165a4a56a0403eb">DumpCounters</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Comms_1_1DataLink_1_1BusPort_1af13f2f54522235ca834914ed39f04948">DumpCounters</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Comms_1_1DataLink_1_1MockCANFrameBufferPort_1aea5e5f2d0c90dbe2157defb0e4d346ea">DumpCounters</reimplementedby>
+        <briefdescription>
+<para>Debug print the counters for testing purposes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJDataLinkComms/Interface/HJDataLinkComms/ICANFrameBufferPort.h" line="68" column="22"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Interface definition for CANFrameBufferPort classes that send and fetch CAN framebuffers. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="3">
+        <label>HamJet::Comms::DataLink::BusBridge</label>
+        <link refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>HamJet::Comms::DataLink::BusPort</label>
+        <link refid="classHamJet_1_1Comms_1_1DataLink_1_1BusPort"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>HamJet::Comms::DataLink::CANFrameBufferPortDiagnostics</label>
+        <link refid="structHamJet_1_1Comms_1_1DataLink_1_1CANFrameBufferPortDiagnostics"/>
+      </node>
+      <node id="6">
+        <label>HamJet::Comms::DataLink::GuardedBusPort</label>
+        <link refid="classHamJet_1_1Comms_1_1DataLink_1_1GuardedBusPort"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>HamJet::Comms::DataLink::ICANFrameBufferPort</label>
+        <link refid="structHamJet_1_1Comms_1_1DataLink_1_1ICANFrameBufferPort"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>HamJet::Comms::DataLink::MockCANFrameBufferPort</label>
+        <link refid="classHamJet_1_1Comms_1_1DataLink_1_1MockCANFrameBufferPort"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>HamJet::Comms::DataLink::MonitoringBusBridge</label>
+        <link refid="classHamJet_1_1Comms_1_1DataLink_1_1MonitoringBusBridge"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>HamJet::Comms::DataLink::CANFrameBufferPortDiagnostics</label>
+        <link refid="structHamJet_1_1Comms_1_1DataLink_1_1CANFrameBufferPortDiagnostics"/>
+      </node>
+      <node id="1">
+        <label>HamJet::Comms::DataLink::ICANFrameBufferPort</label>
+        <link refid="structHamJet_1_1Comms_1_1DataLink_1_1ICANFrameBufferPort"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HJDataLinkComms/Interface/HJDataLinkComms/ICANFrameBufferPort.h" line="24" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJDataLinkComms/Interface/HJDataLinkComms/ICANFrameBufferPort.h" bodystart="25" bodyend="73"/>
+    <listofallmembers>
+      <member refid="structHamJet_1_1Comms_1_1DataLink_1_1CANFrameBufferPortDiagnostics_1af12c33bbc724ffe85dc0b035ddd621dd" prot="public" virt="non-virtual"><scope>HamJet::Comms::DataLink::ICANFrameBufferPort</scope><name>CANFrameBufferPortDiagnostics</name></member>
+      <member refid="structHamJet_1_1Comms_1_1DataLink_1_1ICANFrameBufferPort_1a01211d8bb8e68e470d02347a16993b57" prot="public" virt="pure-virtual"><scope>HamJet::Comms::DataLink::ICANFrameBufferPort</scope><name>DumpCounters</name></member>
+      <member refid="structHamJet_1_1Comms_1_1DataLink_1_1ICANFrameBufferPort_1a487f4ab5dc1e88d8dc11a72eb3a5cfc9" prot="public" virt="pure-virtual"><scope>HamJet::Comms::DataLink::ICANFrameBufferPort</scope><name>Fetch</name></member>
+      <member refid="structHamJet_1_1Comms_1_1DataLink_1_1ICANFrameBufferPort_1aacf95ef4a99e89a90e6de3e2a85bb3d3" prot="public" virt="pure-virtual"><scope>HamJet::Comms::DataLink::ICANFrameBufferPort</scope><name>Flush</name></member>
+      <member refid="structHamJet_1_1Comms_1_1DataLink_1_1CANFrameBufferPortDiagnostics_1a794cff2b61d75f5290b4589698efb3ed" prot="public" virt="virtual"><scope>HamJet::Comms::DataLink::ICANFrameBufferPort</scope><name>FramesFetched</name></member>
+      <member refid="structHamJet_1_1Comms_1_1DataLink_1_1CANFrameBufferPortDiagnostics_1a8bed876d17b0b21d5f57079cd7a1a943" prot="public" virt="virtual"><scope>HamJet::Comms::DataLink::ICANFrameBufferPort</scope><name>FramesSent</name></member>
+      <member refid="structHamJet_1_1Comms_1_1DataLink_1_1CANFrameBufferPortDiagnostics_1ae4c1a55b429f03c0a74786d3e63325ac" prot="public" virt="virtual"><scope>HamJet::Comms::DataLink::ICANFrameBufferPort</scope><name>FramesUnfetched</name></member>
+      <member refid="structHamJet_1_1Comms_1_1DataLink_1_1CANFrameBufferPortDiagnostics_1a7aef841932f524a9dd999fbb2bf9747c" prot="public" virt="virtual"><scope>HamJet::Comms::DataLink::ICANFrameBufferPort</scope><name>FramesUnsent</name></member>
+      <member refid="structHamJet_1_1Comms_1_1DataLink_1_1ICANFrameBufferPort_1a67d5c1de3b81432788cc0f58e47a7a44" prot="public" virt="pure-virtual"><scope>HamJet::Comms::DataLink::ICANFrameBufferPort</scope><name>HasCommsConnected</name></member>
+      <member refid="structHamJet_1_1Comms_1_1DataLink_1_1ICANFrameBufferPort_1a4e258452ba153b8194d3ec7c9e72fd2e" prot="public" virt="pure-virtual"><scope>HamJet::Comms::DataLink::ICANFrameBufferPort</scope><name>HasFrameBuffersToFetch</name></member>
+      <member refid="structHamJet_1_1Comms_1_1DataLink_1_1ICANFrameBufferPort_1a72e5ae1a06a5e2a95a1d37c110bec82e" prot="public" virt="pure-virtual"><scope>HamJet::Comms::DataLink::ICANFrameBufferPort</scope><name>HasFrameBuffersToSend</name></member>
+      <member refid="structHamJet_1_1Comms_1_1DataLink_1_1ICANFrameBufferPort_1af95a14ff04d5937f1019024f007334cd" prot="public" virt="non-virtual"><scope>HamJet::Comms::DataLink::ICANFrameBufferPort</scope><name>ICANFrameBufferPort</name></member>
+      <member refid="structHamJet_1_1Comms_1_1DataLink_1_1ICANFrameBufferPort_1a2c6952c780faf0ee544a00363e165a65" prot="public" virt="non-virtual"><scope>HamJet::Comms::DataLink::ICANFrameBufferPort</scope><name>PortID</name></member>
+      <member refid="structHamJet_1_1Comms_1_1DataLink_1_1ICANFrameBufferPort_1ab3f5380e2b3fc8d1aa41c3e6d86d3d19" prot="public" virt="pure-virtual"><scope>HamJet::Comms::DataLink::ICANFrameBufferPort</scope><name>Send</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

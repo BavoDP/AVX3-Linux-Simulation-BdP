@@ -1,0 +1,169 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1SupportFunctionsLock" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::SupportFunctionsLock</compoundname>
+    <includes refid="SupportFunctionsLock_8h" local="no">SupportFunctionsLock.h</includes>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1SupportFunctionsLock_1aa65e3f5126150294355fb55b28d2e052" prot="private" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t AVX3::SupportFunctionsLock::_LockTime</definition>
+        <argsstring></argsstring>
+        <name>_LockTime</name>
+        <qualifiedname>AVX3::SupportFunctionsLock::_LockTime</qualifiedname>
+        <initializer>= ( 30 * 60 * 1000 )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SupportFunctionsLock.h" line="59" column="31" bodyfile="Source/SupportFunctionsLock.h" bodystart="59" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1SupportFunctionsLock_1af6d4691072df88b3b1ec4a038947812b" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::SupportFunctionsLock::_locked</definition>
+        <argsstring></argsstring>
+        <name>_locked</name>
+        <qualifiedname>AVX3::SupportFunctionsLock::_locked</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SupportFunctionsLock.h" line="61" column="21" bodyfile="Source/SupportFunctionsLock.h" bodystart="61" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1SupportFunctionsLock_1acea54e371dfc010a7216d80ebbc8d0ad" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::SupportFunctionsLock::_startLockTimer</definition>
+        <argsstring></argsstring>
+        <name>_startLockTimer</name>
+        <qualifiedname>AVX3::SupportFunctionsLock::_startLockTimer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SupportFunctionsLock.h" line="65" column="21" bodyfile="Source/SupportFunctionsLock.h" bodystart="65" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1SupportFunctionsLock_1a39850ae6e829ab48784477c2cc65d7f7" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Timing_1_1ExpiryTimer" kindref="compound">HamJet::RTE::Timing::ExpiryTimer</ref></type>
+        <definition>HamJet::RTE::Timing::ExpiryTimer AVX3::SupportFunctionsLock::_lockTimer</definition>
+        <argsstring></argsstring>
+        <name>_lockTimer</name>
+        <qualifiedname>AVX3::SupportFunctionsLock::_lockTimer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SupportFunctionsLock.h" line="66" column="49" bodyfile="Source/SupportFunctionsLock.h" bodystart="66" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classAVX3_1_1SupportFunctionsLock_1a5fd5070870bd382c0df01c758f83c4ff" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::SupportFunctionsLock::Tick</definition>
+        <argsstring>()</argsstring>
+        <name>Tick</name>
+        <qualifiedname>AVX3::SupportFunctionsLock::Tick</qualifiedname>
+        <briefdescription>
+<para>Tick the <ref refid="classAVX3_1_1SupportFunctionsLock" kindref="compound">SupportFunctionsLock</ref> to check for timer expiry. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 500)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SupportFunctionsLock.h" line="27" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1SupportFunctionsLock_1ac5d269cd4431a56e60341bf51e4a0a7d" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::SupportFunctionsLock::IsLocked</definition>
+        <argsstring>()</argsstring>
+        <name>IsLocked</name>
+        <qualifiedname>AVX3::SupportFunctionsLock::IsLocked</qualifiedname>
+        <briefdescription>
+<para>Check whether the Support functions are currently Locked, awaiting a call to Unlock with the correct Passcode. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SupportFunctionsLock.h" line="32" column="21" bodyfile="Source/SupportFunctionsLock.h" bodystart="32" bodyend="32"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1SupportFunctionsLock_1abb6de5abb9a989725171a181e9567a84" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::SupportFunctionsLock::Unlock</definition>
+        <argsstring>(HamJet::Types::HJTypes::FourDigitPIN passcodeAttempt)</argsstring>
+        <name>Unlock</name>
+        <qualifiedname>AVX3::SupportFunctionsLock::Unlock</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::FourDigitPIN</type>
+          <declname>passcodeAttempt</declname>
+        </param>
+        <briefdescription>
+<para>Attempt to Unlock the Support functions with a given Passcode. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Will return true if the Passcode was correct, false if not.</para>
+<para>FourDigitPin::NotFitted acts as a &quot;master&quot; key that the software can use to unlock the Support Lock. This is greater than four digits so can never be entered by a user. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SupportFunctionsLock.h" line="41" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1SupportFunctionsLock_1ae7c8dbaac81e0eb94df46a2d088560e0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::SupportFunctionsLock::StartLockTimer</definition>
+        <argsstring>()</argsstring>
+        <name>StartLockTimer</name>
+        <qualifiedname>AVX3::SupportFunctionsLock::StartLockTimer</qualifiedname>
+        <briefdescription>
+<para>Start the timer to Lock the Support functions. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This timer will only really start once/if the SDU is not Overridden, to allow for support tools to keep Wifi open indefinitely. Once the Lock Timer expires, current operations will continue but further calls to Start or Stop will fail. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SupportFunctionsLock.h" line="49" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1SupportFunctionsLock_1af32ce98a932b2c246e92d13f36477e7e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::SupportFunctionsLock::CancelLockTimer</definition>
+        <argsstring>()</argsstring>
+        <name>CancelLockTimer</name>
+        <qualifiedname>AVX3::SupportFunctionsLock::CancelLockTimer</qualifiedname>
+        <briefdescription>
+<para>Cancel the Lock timer. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SupportFunctionsLock.h" line="53" column="21"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Source/SupportFunctionsLock.h" line="19" column="5" bodyfile="Source/SupportFunctionsLock.h" bodystart="20" bodyend="68"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1SupportFunctionsLock_1af6d4691072df88b3b1ec4a038947812b" prot="private" virt="non-virtual"><scope>AVX3::SupportFunctionsLock</scope><name>_locked</name></member>
+      <member refid="classAVX3_1_1SupportFunctionsLock_1aa65e3f5126150294355fb55b28d2e052" prot="private" virt="non-virtual"><scope>AVX3::SupportFunctionsLock</scope><name>_LockTime</name></member>
+      <member refid="classAVX3_1_1SupportFunctionsLock_1a39850ae6e829ab48784477c2cc65d7f7" prot="private" virt="non-virtual"><scope>AVX3::SupportFunctionsLock</scope><name>_lockTimer</name></member>
+      <member refid="classAVX3_1_1SupportFunctionsLock_1acea54e371dfc010a7216d80ebbc8d0ad" prot="private" virt="non-virtual"><scope>AVX3::SupportFunctionsLock</scope><name>_startLockTimer</name></member>
+      <member refid="classAVX3_1_1SupportFunctionsLock_1af32ce98a932b2c246e92d13f36477e7e" prot="public" virt="non-virtual"><scope>AVX3::SupportFunctionsLock</scope><name>CancelLockTimer</name></member>
+      <member refid="classAVX3_1_1SupportFunctionsLock_1ac5d269cd4431a56e60341bf51e4a0a7d" prot="public" virt="non-virtual"><scope>AVX3::SupportFunctionsLock</scope><name>IsLocked</name></member>
+      <member refid="classAVX3_1_1SupportFunctionsLock_1ae7c8dbaac81e0eb94df46a2d088560e0" prot="public" virt="non-virtual"><scope>AVX3::SupportFunctionsLock</scope><name>StartLockTimer</name></member>
+      <member refid="classAVX3_1_1SupportFunctionsLock_1a5fd5070870bd382c0df01c758f83c4ff" prot="public" virt="non-virtual"><scope>AVX3::SupportFunctionsLock</scope><name>Tick</name></member>
+      <member refid="classAVX3_1_1SupportFunctionsLock_1abb6de5abb9a989725171a181e9567a84" prot="public" virt="non-virtual"><scope>AVX3::SupportFunctionsLock</scope><name>Unlock</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

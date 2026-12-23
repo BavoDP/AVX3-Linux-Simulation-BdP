@@ -1,0 +1,1578 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1VesselKinematicsMonitor" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::VesselKinematicsMonitor</compoundname>
+    <includes refid="VesselKinematicsMonitor_8h" local="no">VesselKinematicsMonitor.h</includes>
+    <innerclass refid="structAVX3_1_1VesselKinematicsMonitor_1_1EastingNorthingsPlane" prot="private">AVX3::VesselKinematicsMonitor::EastingNorthingsPlane</innerclass>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1a7b70e0d74340c82c7640fc9d7ee7d8b0" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>float</type>
+        <definition>float AVX3::VesselKinematicsMonitor::ControlTimeStep</definition>
+        <argsstring></argsstring>
+        <name>ControlTimeStep</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::ControlTimeStep</qualifiedname>
+        <initializer>= ( 100.0f / 1000.0f )</initializer>
+        <briefdescription>
+<para>IMPORTANT: Keep aligned with <ref refid="classAVX3_1_1VesselKinematicsMonitor_1acc2120458e7026578d17b89d912b1a48" kindref="member">Update()</ref> periodic. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="49" column="32" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="49" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1aa96bf48e5f00af27cf0ba15c7db76707" prot="public" static="yes" mutable="no">
+        <type><ref refid="ErrorNo_8h_1ab953c509ebed17f413898dff3bd07248" kindref="member">ErrorNo</ref></type>
+        <definition>ErrorNo AVX3::VesselKinematicsMonitor::Status</definition>
+        <argsstring></argsstring>
+        <name>Status</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::Status</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="140" column="24" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="140" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1a54a7bba1b87d4246a88d3ee46051d53a" prot="private" static="yes" mutable="no">
+        <type>const double</type>
+        <definition>const double AVX3::VesselKinematicsMonitor::_LatitudeMetresPerDegreeMinimum</definition>
+        <argsstring></argsstring>
+        <name>_LatitudeMetresPerDegreeMinimum</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::_LatitudeMetresPerDegreeMinimum</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="173" column="29" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="173" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1ae95479ecda7e8c876bb955d7089e3f2e" prot="private" static="yes" mutable="no">
+        <type>const double</type>
+        <definition>const double AVX3::VesselKinematicsMonitor::_LatitudeMetresPerDegreeMaximum</definition>
+        <argsstring></argsstring>
+        <name>_LatitudeMetresPerDegreeMaximum</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::_LatitudeMetresPerDegreeMaximum</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="174" column="29" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="174" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1a229aeaf1b6bddf220b955c2c08d2caae" prot="private" static="yes" mutable="no">
+        <type>const double</type>
+        <definition>const double AVX3::VesselKinematicsMonitor::_LatitudeMetresPerDegreeDefault</definition>
+        <argsstring></argsstring>
+        <name>_LatitudeMetresPerDegreeDefault</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::_LatitudeMetresPerDegreeDefault</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="176" column="29" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="176" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1a811c321e441df2dc4571b946d4874f08" prot="private" static="yes" mutable="no">
+        <type>const double</type>
+        <definition>const double AVX3::VesselKinematicsMonitor::_LongitudeMetresPerDegreeDefault</definition>
+        <argsstring></argsstring>
+        <name>_LongitudeMetresPerDegreeDefault</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::_LongitudeMetresPerDegreeDefault</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="177" column="29" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="177" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1a8e7858cec3694f06bf550039a6fbdf81" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1Drivers_1_1GPSDriver" kindref="compound">HamJet::Drivers::GPSDriver</ref> *</type>
+        <definition>HamJet::Drivers::GPSDriver* AVX3::VesselKinematicsMonitor::_pgps</definition>
+        <argsstring></argsstring>
+        <name>_pgps</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::_pgps</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="212" column="43" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="212" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1a9c2e450b8fd73ba20ddddfbfcc70118d" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1Drivers_1_1VRUDriver" kindref="compound">HamJet::Drivers::VRUDriver</ref> *</type>
+        <definition>HamJet::Drivers::VRUDriver* AVX3::VesselKinematicsMonitor::_pvru</definition>
+        <argsstring></argsstring>
+        <name>_pvru</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::_pvru</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="213" column="43" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="213" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1acdc1bb013b9fa1f96e4514d625c14fc9" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceHamJet_1_1RTE_1_1Utilities_1af5855b5ff4034cf388e7473c43142509" kindref="member">HamJet::RTE::Utilities::DelayLineDouble</ref></type>
+        <definition>HamJet::RTE::Utilities::DelayLineDouble AVX3::VesselKinematicsMonitor::_latitudeDelay</definition>
+        <argsstring></argsstring>
+        <name>_latitudeDelay</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::_latitudeDelay</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="223" column="56" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="223" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1aedb5a48fa72fe0dfbb08dd3f54d3f147" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceHamJet_1_1RTE_1_1Utilities_1af5855b5ff4034cf388e7473c43142509" kindref="member">HamJet::RTE::Utilities::DelayLineDouble</ref></type>
+        <definition>HamJet::RTE::Utilities::DelayLineDouble AVX3::VesselKinematicsMonitor::_longitudeDelay</definition>
+        <argsstring></argsstring>
+        <name>_longitudeDelay</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::_longitudeDelay</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="224" column="56" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="224" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1a5cde53e628aff66d59ca116ac2f3c2c3" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Utilities_1_1WrapFilter" kindref="compound">HamJet::RTE::Utilities::WrapFilter</ref></type>
+        <definition>HamJet::RTE::Utilities::WrapFilter AVX3::VesselKinematicsMonitor::_latitude</definition>
+        <argsstring></argsstring>
+        <name>_latitude</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::_latitude</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="225" column="51" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="225" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1a51a9153b10ee91bf17972c903a780f77" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Utilities_1_1WrapFilter" kindref="compound">HamJet::RTE::Utilities::WrapFilter</ref></type>
+        <definition>HamJet::RTE::Utilities::WrapFilter AVX3::VesselKinematicsMonitor::_longitude</definition>
+        <argsstring></argsstring>
+        <name>_longitude</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::_longitude</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="226" column="51" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="226" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1a1d720d658f7c9bb7f879925ea07588b4" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Utilities_1_1JumpFilter" kindref="compound">HamJet::RTE::Utilities::JumpFilter</ref>&lt; double &gt;</type>
+        <definition>HamJet::RTE::Utilities::JumpFilter&lt;double&gt; AVX3::VesselKinematicsMonitor::_northingsJumpFilter</definition>
+        <argsstring></argsstring>
+        <name>_northingsJumpFilter</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::_northingsJumpFilter</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="228" column="51" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="228" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1aae56980746efe0c6f67e5faea9852bcc" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Utilities_1_1JumpFilter" kindref="compound">HamJet::RTE::Utilities::JumpFilter</ref>&lt; double &gt;</type>
+        <definition>HamJet::RTE::Utilities::JumpFilter&lt;double&gt; AVX3::VesselKinematicsMonitor::_eastingsJumpFilter</definition>
+        <argsstring></argsstring>
+        <name>_eastingsJumpFilter</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::_eastingsJumpFilter</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="229" column="51" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="229" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1a9c4954f15890c4a29434644e67e401e1" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceHamJet_1_1RTE_1_1Utilities_1a74d8c4cecbb8c79127a4dd71e0754036" kindref="member">HamJet::RTE::Utilities::DelayLine</ref></type>
+        <definition>HamJet::RTE::Utilities::DelayLine AVX3::VesselKinematicsMonitor::_rollDelay</definition>
+        <argsstring></argsstring>
+        <name>_rollDelay</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::_rollDelay</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="232" column="50" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="232" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1a791b2c748e64b825d7fdad139ba9f2dd" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceHamJet_1_1RTE_1_1Utilities_1a74d8c4cecbb8c79127a4dd71e0754036" kindref="member">HamJet::RTE::Utilities::DelayLine</ref></type>
+        <definition>HamJet::RTE::Utilities::DelayLine AVX3::VesselKinematicsMonitor::_pitchDelay</definition>
+        <argsstring></argsstring>
+        <name>_pitchDelay</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::_pitchDelay</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="233" column="50" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="233" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1a1d4ee310a525b796031ac0f991a9574e" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter" kindref="compound">HamJet::RTE::Utilities::FirstOrderFilter</ref></type>
+        <definition>HamJet::RTE::Utilities::FirstOrderFilter AVX3::VesselKinematicsMonitor::_rollFilter</definition>
+        <argsstring></argsstring>
+        <name>_rollFilter</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::_rollFilter</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="234" column="57" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="234" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1a709983b71c31820a92c9f39e7f4eebc2" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter" kindref="compound">HamJet::RTE::Utilities::FirstOrderFilter</ref></type>
+        <definition>HamJet::RTE::Utilities::FirstOrderFilter AVX3::VesselKinematicsMonitor::_pitchFilter</definition>
+        <argsstring></argsstring>
+        <name>_pitchFilter</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::_pitchFilter</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="235" column="57" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="235" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1af6118c79b620b265d5ad639b919cce18" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceHamJet_1_1RTE_1_1Utilities_1a74d8c4cecbb8c79127a4dd71e0754036" kindref="member">HamJet::RTE::Utilities::DelayLine</ref></type>
+        <definition>HamJet::RTE::Utilities::DelayLine AVX3::VesselKinematicsMonitor::_yawDelay</definition>
+        <argsstring></argsstring>
+        <name>_yawDelay</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::_yawDelay</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="237" column="50" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="237" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1a6a53dde20293b62943b736a8ad04ee14" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Utilities_1_1WrapFilter" kindref="compound">HamJet::RTE::Utilities::WrapFilter</ref></type>
+        <definition>HamJet::RTE::Utilities::WrapFilter AVX3::VesselKinematicsMonitor::_yawWrapFilter</definition>
+        <argsstring></argsstring>
+        <name>_yawWrapFilter</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::_yawWrapFilter</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="238" column="51" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="238" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1aecff8949b32052f5fdc21b1fd94f6cdc" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Utilities_1_1JumpFilter" kindref="compound">HamJet::RTE::Utilities::JumpFilter</ref>&lt; float &gt;</type>
+        <definition>HamJet::RTE::Utilities::JumpFilter&lt;float&gt; AVX3::VesselKinematicsMonitor::_yawJumpFilter</definition>
+        <argsstring></argsstring>
+        <name>_yawJumpFilter</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::_yawJumpFilter</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="239" column="51" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="239" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1a5878db2b10db71d88cb71571f6833cd3" prot="private" static="yes" mutable="no">
+        <type>float</type>
+        <definition>float AVX3::VesselKinematicsMonitor::_rawHeading</definition>
+        <argsstring></argsstring>
+        <name>_rawHeading</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::_rawHeading</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="240" column="22" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="240" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1a491b9a1119bc12aac24e0887430f3587" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter" kindref="compound">HamJet::RTE::Utilities::FirstOrderFilter</ref></type>
+        <definition>HamJet::RTE::Utilities::FirstOrderFilter AVX3::VesselKinematicsMonitor::_rollBiasFilter</definition>
+        <argsstring></argsstring>
+        <name>_rollBiasFilter</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::_rollBiasFilter</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="242" column="57" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="242" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1a8265a3d18d917110d97a9a2b19167573" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter" kindref="compound">HamJet::RTE::Utilities::FirstOrderFilter</ref></type>
+        <definition>HamJet::RTE::Utilities::FirstOrderFilter AVX3::VesselKinematicsMonitor::_pitchBiasFilter</definition>
+        <argsstring></argsstring>
+        <name>_pitchBiasFilter</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::_pitchBiasFilter</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="243" column="57" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="243" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1acb0a1f2dda4629082ac00329ea41abb4" prot="private" static="yes" mutable="no">
+        <type>const uint8_t</type>
+        <definition>const uint8_t AVX3::VesselKinematicsMonitor::_BiasTimeConstant</definition>
+        <argsstring></argsstring>
+        <name>_BiasTimeConstant</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::_BiasTimeConstant</qualifiedname>
+        <initializer>= 5</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="244" column="30" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="244" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1a63e1fd2e879533d0d18fef4c57acfcb4" prot="private" static="yes" mutable="no">
+        <type>const uint8_t</type>
+        <definition>const uint8_t AVX3::VesselKinematicsMonitor::_VelocityBiasTimeConstant</definition>
+        <argsstring></argsstring>
+        <name>_VelocityBiasTimeConstant</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::_VelocityBiasTimeConstant</qualifiedname>
+        <initializer>= 35</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="245" column="30" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="245" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1a7b0086c8e36864d9d44a10327e53f285" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceHamJet_1_1RTE_1_1Utilities_1a74d8c4cecbb8c79127a4dd71e0754036" kindref="member">HamJet::RTE::Utilities::DelayLine</ref></type>
+        <definition>HamJet::RTE::Utilities::DelayLine AVX3::VesselKinematicsMonitor::_rollVelocityDelay</definition>
+        <argsstring></argsstring>
+        <name>_rollVelocityDelay</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::_rollVelocityDelay</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="248" column="50" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="248" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1a29224f1a880c8a6cb4e1c68c1cc63cee" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceHamJet_1_1RTE_1_1Utilities_1a74d8c4cecbb8c79127a4dd71e0754036" kindref="member">HamJet::RTE::Utilities::DelayLine</ref></type>
+        <definition>HamJet::RTE::Utilities::DelayLine AVX3::VesselKinematicsMonitor::_pitchVelocityDelay</definition>
+        <argsstring></argsstring>
+        <name>_pitchVelocityDelay</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::_pitchVelocityDelay</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="249" column="50" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="249" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1a8255fe7add5f2b02d9c670f92fd31527" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceHamJet_1_1RTE_1_1Utilities_1a74d8c4cecbb8c79127a4dd71e0754036" kindref="member">HamJet::RTE::Utilities::DelayLine</ref></type>
+        <definition>HamJet::RTE::Utilities::DelayLine AVX3::VesselKinematicsMonitor::_yawVelocityDelay</definition>
+        <argsstring></argsstring>
+        <name>_yawVelocityDelay</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::_yawVelocityDelay</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="250" column="50" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="250" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1a0599e0bd9db1438a4fa5888895da0ddb" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter" kindref="compound">HamJet::RTE::Utilities::FirstOrderFilter</ref></type>
+        <definition>HamJet::RTE::Utilities::FirstOrderFilter AVX3::VesselKinematicsMonitor::_rollVelocityFilter</definition>
+        <argsstring></argsstring>
+        <name>_rollVelocityFilter</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::_rollVelocityFilter</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="251" column="57" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="251" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1a04f76bc624cbc6aaec98a194ee3287a5" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter" kindref="compound">HamJet::RTE::Utilities::FirstOrderFilter</ref></type>
+        <definition>HamJet::RTE::Utilities::FirstOrderFilter AVX3::VesselKinematicsMonitor::_rollVelocityBiasFilter</definition>
+        <argsstring></argsstring>
+        <name>_rollVelocityBiasFilter</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::_rollVelocityBiasFilter</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="252" column="57" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="252" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1a37b0656df436334e05a2e4164123db64" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter" kindref="compound">HamJet::RTE::Utilities::FirstOrderFilter</ref></type>
+        <definition>HamJet::RTE::Utilities::FirstOrderFilter AVX3::VesselKinematicsMonitor::_pitchVelocityFilter</definition>
+        <argsstring></argsstring>
+        <name>_pitchVelocityFilter</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::_pitchVelocityFilter</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="253" column="57" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="253" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1aaf1d7276f2a00f829d218485ea2341b0" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter" kindref="compound">HamJet::RTE::Utilities::FirstOrderFilter</ref></type>
+        <definition>HamJet::RTE::Utilities::FirstOrderFilter AVX3::VesselKinematicsMonitor::_pitchVelocityBiasFilter</definition>
+        <argsstring></argsstring>
+        <name>_pitchVelocityBiasFilter</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::_pitchVelocityBiasFilter</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="254" column="57" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="254" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1aa531b771b274c3cdf27900a264d67f2a" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter" kindref="compound">HamJet::RTE::Utilities::FirstOrderFilter</ref></type>
+        <definition>HamJet::RTE::Utilities::FirstOrderFilter AVX3::VesselKinematicsMonitor::_netVRURotationalVelocity</definition>
+        <argsstring></argsstring>
+        <name>_netVRURotationalVelocity</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::_netVRURotationalVelocity</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="255" column="57" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="255" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1a87068f44698fb76ec44d4dc97f905533" prot="private" static="yes" mutable="no">
+        <type>const uint8_t</type>
+        <definition>const uint8_t AVX3::VesselKinematicsMonitor::_NetVRURotationalVelocityTimeConstant</definition>
+        <argsstring></argsstring>
+        <name>_NetVRURotationalVelocityTimeConstant</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::_NetVRURotationalVelocityTimeConstant</qualifiedname>
+        <initializer>= 3</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="256" column="30" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="256" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1a1be78633e21e2894b11a4abcacf7b756" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceHamJet_1_1RTE_1_1Utilities_1a74d8c4cecbb8c79127a4dd71e0754036" kindref="member">HamJet::RTE::Utilities::DelayLine</ref></type>
+        <definition>HamJet::RTE::Utilities::DelayLine AVX3::VesselKinematicsMonitor::_northVelocityDelay</definition>
+        <argsstring></argsstring>
+        <name>_northVelocityDelay</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::_northVelocityDelay</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="259" column="50" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="259" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1ac9c7ed9a40d3a89599f616c80218c4d4" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceHamJet_1_1RTE_1_1Utilities_1a74d8c4cecbb8c79127a4dd71e0754036" kindref="member">HamJet::RTE::Utilities::DelayLine</ref></type>
+        <definition>HamJet::RTE::Utilities::DelayLine AVX3::VesselKinematicsMonitor::_eastVelocityDelay</definition>
+        <argsstring></argsstring>
+        <name>_eastVelocityDelay</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::_eastVelocityDelay</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="260" column="50" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="260" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1af414783458cf65e980943eed0369456b" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter" kindref="compound">HamJet::RTE::Utilities::FirstOrderFilter</ref></type>
+        <definition>HamJet::RTE::Utilities::FirstOrderFilter AVX3::VesselKinematicsMonitor::_northVelocityFilter</definition>
+        <argsstring></argsstring>
+        <name>_northVelocityFilter</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::_northVelocityFilter</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="261" column="57" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="261" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselKinematicsMonitor_1a7a2c34f40b186b485adf7fc81e90bb49" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Utilities_1_1FirstOrderFilter" kindref="compound">HamJet::RTE::Utilities::FirstOrderFilter</ref></type>
+        <definition>HamJet::RTE::Utilities::FirstOrderFilter AVX3::VesselKinematicsMonitor::_eastVelocityFilter</definition>
+        <argsstring></argsstring>
+        <name>_eastVelocityFilter</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::_eastVelocityFilter</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="262" column="57" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="262" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1af8bb796c87c672ecad2f6b849bb659a8" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::VesselKinematicsMonitor::Init</definition>
+        <argsstring>()</argsstring>
+        <name>Init</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::Init</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="51" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a7ad819ef70c3311c3e380f5e01ccc264" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::VesselKinematicsMonitor::UpdateVRU</definition>
+        <argsstring>()</argsstring>
+        <name>UpdateVRU</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::UpdateVRU</qualifiedname>
+        <briefdescription>
+<para>Trigger the VRU updates. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Important, this should match the sample rate expected by the VRU filters (100Hz) <simplesect kind="par"><title>Attribute: Handler(CommandTick, 10)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="58" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1acc2120458e7026578d17b89d912b1a48" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::VesselKinematicsMonitor::Update</definition>
+        <argsstring>()</argsstring>
+        <name>Update</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::Update</qualifiedname>
+        <briefdescription>
+<para>Update the Vessel Kinematics from the VRU and the GPS. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>IMPORTANT: Keep the periodic time aligned with ControlTimeStep <simplesect kind="par"><title>Attribute: Handler(CommandTick, 100)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="65" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a9adcc6163eb0a6827c503be7dd360919" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::VesselKinematicsMonitor::UpdateEastingsNorthingsPlane</definition>
+        <argsstring>()</argsstring>
+        <name>UpdateEastingsNorthingsPlane</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::UpdateEastingsNorthingsPlane</qualifiedname>
+        <briefdescription>
+<para>Updates the pre-calculated values for the local Eastings-Northings tangent plane. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This should only be called while no SetPoints are active as this can cause jumps and distortions. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="71" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a3c42e1dd86888b7962e5c414e0cb8ccf" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::VesselKinematicsMonitor::InvalidateEastingsNorthingsPlane</definition>
+        <argsstring>()</argsstring>
+        <name>InvalidateEastingsNorthingsPlane</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::InvalidateEastingsNorthingsPlane</qualifiedname>
+        <briefdescription>
+<para>Invalidate the values for the local Eastings-Northings tangent plane. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Until UpdateEastingsNorthingsPlane is called again, all Eastings and Northings (raw and diagnostic) will return 0 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="77" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a1bb865d6e2b82eda21f2a0ae4a764eaa" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::AngleDegreesBipolarLong</type>
+        <definition>static HamJet::Types::HJTypes::AngleDegreesBipolarLong AVX3::VesselKinematicsMonitor::Latitude</definition>
+        <argsstring>()</argsstring>
+        <name>Latitude</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::Latitude</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="80" column="64"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a092b0bd3ad421293f760af6ff928e7ad" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::AngleDegreesBipolarLong</type>
+        <definition>static HamJet::Types::HJTypes::AngleDegreesBipolarLong AVX3::VesselKinematicsMonitor::Longitude</definition>
+        <argsstring>()</argsstring>
+        <name>Longitude</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::Longitude</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="81" column="64"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a2679f41a8aafd63b791541e0198e0b19" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>float</type>
+        <definition>static float AVX3::VesselKinematicsMonitor::RawRoll</definition>
+        <argsstring>()</argsstring>
+        <name>RawRoll</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::RawRoll</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="84" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a89c33883da4316867b4b3c97619c052a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>float</type>
+        <definition>static float AVX3::VesselKinematicsMonitor::RawPitch</definition>
+        <argsstring>()</argsstring>
+        <name>RawPitch</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::RawPitch</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="85" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a548fcc3630ac3a09a343a163095432d0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>float</type>
+        <definition>static float AVX3::VesselKinematicsMonitor::RawHeading</definition>
+        <argsstring>()</argsstring>
+        <name>RawHeading</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::RawHeading</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="86" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a21f404b1e359ea9df668f61cdad4dcd7" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>float</type>
+        <definition>static float AVX3::VesselKinematicsMonitor::RawContiguousHeading</definition>
+        <argsstring>()</argsstring>
+        <name>RawContiguousHeading</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::RawContiguousHeading</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="87" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a9c223a317e731e66ae0e878703651c75" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::AngularVelocityBipolar</type>
+        <definition>static HamJet::Types::HJTypes::AngularVelocityBipolar AVX3::VesselKinematicsMonitor::RollVelocity</definition>
+        <argsstring>()</argsstring>
+        <name>RollVelocity</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::RollVelocity</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="90" column="63"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a878f5ae36acd5246de773b50189d5dea" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::AngularVelocityBipolar</type>
+        <definition>static HamJet::Types::HJTypes::AngularVelocityBipolar AVX3::VesselKinematicsMonitor::PitchVelocity</definition>
+        <argsstring>()</argsstring>
+        <name>PitchVelocity</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::PitchVelocity</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="91" column="63"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a8e4dbbeb88c35ee0ed31297ba2887817" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>float</type>
+        <definition>static float AVX3::VesselKinematicsMonitor::RawYawVelocity</definition>
+        <argsstring>()</argsstring>
+        <name>RawYawVelocity</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::RawYawVelocity</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="92" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1af2e0608d7386d6503692cc7e2baee696" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>float</type>
+        <definition>static float AVX3::VesselKinematicsMonitor::RawSurgeVelocity</definition>
+        <argsstring>()</argsstring>
+        <name>RawSurgeVelocity</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::RawSurgeVelocity</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="95" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a1893a61f40ac080625181a4233e941c2" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>float</type>
+        <definition>static float AVX3::VesselKinematicsMonitor::RawSwayVelocity</definition>
+        <argsstring>()</argsstring>
+        <name>RawSwayVelocity</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::RawSwayVelocity</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="96" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a89e73a5c62e83629a6aa98863df6ce74" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>float</type>
+        <definition>static float AVX3::VesselKinematicsMonitor::RawHeaveVelocity</definition>
+        <argsstring>()</argsstring>
+        <name>RawHeaveVelocity</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::RawHeaveVelocity</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="97" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a3bf0da687c625e97e06ee3b2176ee418" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>double</type>
+        <definition>static double AVX3::VesselKinematicsMonitor::RawNorthings</definition>
+        <argsstring>()</argsstring>
+        <name>RawNorthings</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::RawNorthings</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="102" column="23"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1aac1a62231d96dcc9fcee42ec2236c0d3" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>double</type>
+        <definition>static double AVX3::VesselKinematicsMonitor::RawEastings</definition>
+        <argsstring>()</argsstring>
+        <name>RawEastings</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::RawEastings</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="103" column="23"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a10b703aaea6319b415a61f3aebe5b0e7" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::AccelerationBipolar</type>
+        <definition>static HamJet::Types::HJTypes::AccelerationBipolar AVX3::VesselKinematicsMonitor::SurgeAcceleration</definition>
+        <argsstring>()</argsstring>
+        <name>SurgeAcceleration</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::SurgeAcceleration</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="106" column="60"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a20aaad22576a97d99f9d48b4ba8936de" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::AccelerationBipolar</type>
+        <definition>static HamJet::Types::HJTypes::AccelerationBipolar AVX3::VesselKinematicsMonitor::SwayAcceleration</definition>
+        <argsstring>()</argsstring>
+        <name>SwayAcceleration</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::SwayAcceleration</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="107" column="60"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1af76d804ce3aad7948e01c3041297ae5b" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::AccelerationBipolar</type>
+        <definition>static HamJet::Types::HJTypes::AccelerationBipolar AVX3::VesselKinematicsMonitor::HeaveAcceleration</definition>
+        <argsstring>()</argsstring>
+        <name>HeaveAcceleration</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::HeaveAcceleration</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="108" column="60"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a4cc7c8864e91279559a045bb5e2bbece" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::DistanceSuperHighBipolarLong</type>
+        <definition>static HamJet::Types::HJTypes::DistanceSuperHighBipolarLong AVX3::VesselKinematicsMonitor::Northings</definition>
+        <argsstring>()</argsstring>
+        <name>Northings</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::Northings</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="111" column="69"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a840568d68c80cd8ff0ddfc1ff2fd35ae" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::DistanceSuperHighBipolarLong</type>
+        <definition>static HamJet::Types::HJTypes::DistanceSuperHighBipolarLong AVX3::VesselKinematicsMonitor::Eastings</definition>
+        <argsstring>()</argsstring>
+        <name>Eastings</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::Eastings</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="112" column="69"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1ab8169004986889134f9085860618ec76" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::VelocityBipolar</type>
+        <definition>static HamJet::Types::HJTypes::VelocityBipolar AVX3::VesselKinematicsMonitor::NorthVelocity</definition>
+        <argsstring>()</argsstring>
+        <name>NorthVelocity</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::NorthVelocity</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="115" column="56"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a7b169bad18117e607504614885230fad" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::VelocityBipolar</type>
+        <definition>static HamJet::Types::HJTypes::VelocityBipolar AVX3::VesselKinematicsMonitor::EastVelocity</definition>
+        <argsstring>()</argsstring>
+        <name>EastVelocity</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::EastVelocity</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="116" column="56"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1ab591a6494a2f646837f36278b48e4302" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::AngularVelocityCoarse</type>
+        <definition>static HamJet::Types::HJTypes::AngularVelocityCoarse AVX3::VesselKinematicsMonitor::NetVRURotationalVelocity</definition>
+        <argsstring>()</argsstring>
+        <name>NetVRURotationalVelocity</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::NetVRURotationalVelocity</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="119" column="62"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a716eda6573f9b802afa1539a557c4e4b" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::VelocityBipolar</type>
+        <definition>static HamJet::Types::HJTypes::VelocityBipolar AVX3::VesselKinematicsMonitor::SurgeVelocity</definition>
+        <argsstring>()</argsstring>
+        <name>SurgeVelocity</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::SurgeVelocity</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="122" column="56"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a54e6b7f4d90be7cc88b4ec935084d2d1" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::VelocityBipolar</type>
+        <definition>static HamJet::Types::HJTypes::VelocityBipolar AVX3::VesselKinematicsMonitor::SwayVelocity</definition>
+        <argsstring>()</argsstring>
+        <name>SwayVelocity</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::SwayVelocity</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="123" column="56"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a77d9c392db1c8b364ef1796256ca4416" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::VelocityBipolar</type>
+        <definition>static HamJet::Types::HJTypes::VelocityBipolar AVX3::VesselKinematicsMonitor::HeaveVelocity</definition>
+        <argsstring>()</argsstring>
+        <name>HeaveVelocity</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::HeaveVelocity</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="124" column="56"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a68602a8326de1e95edb2ebfbba01ebc2" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::DistanceSuperHighBipolarLong</type>
+        <definition>static HamJet::Types::HJTypes::DistanceSuperHighBipolarLong AVX3::VesselKinematicsMonitor::NorthingsError</definition>
+        <argsstring>()</argsstring>
+        <name>NorthingsError</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::NorthingsError</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="127" column="69"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a5f917e94b0c98fbe49372bbb677a7ba1" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::DistanceSuperHighBipolarLong</type>
+        <definition>static HamJet::Types::HJTypes::DistanceSuperHighBipolarLong AVX3::VesselKinematicsMonitor::EastingsError</definition>
+        <argsstring>()</argsstring>
+        <name>EastingsError</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::EastingsError</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="128" column="69"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1aa879bd1ed95b1091cc04deeff32f5e7f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::VelocityBipolar</type>
+        <definition>static HamJet::Types::HJTypes::VelocityBipolar AVX3::VesselKinematicsMonitor::SurgeVelocityError</definition>
+        <argsstring>()</argsstring>
+        <name>SurgeVelocityError</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::SurgeVelocityError</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="129" column="56"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1acbe165bcecfc9eff42010d94502ce387" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::VelocityBipolar</type>
+        <definition>static HamJet::Types::HJTypes::VelocityBipolar AVX3::VesselKinematicsMonitor::SwayVelocityError</definition>
+        <argsstring>()</argsstring>
+        <name>SwayVelocityError</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::SwayVelocityError</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="130" column="56"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1aa872e2e7227969a9d0303efb9f901355" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::VelocityBipolar</type>
+        <definition>static HamJet::Types::HJTypes::VelocityBipolar AVX3::VesselKinematicsMonitor::HeaveVelocityError</definition>
+        <argsstring>()</argsstring>
+        <name>HeaveVelocityError</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::HeaveVelocityError</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="131" column="56"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a789070a4f97214a7c7425fdfb961ca26" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::LengthBipolar</type>
+        <definition>static HamJet::Types::HJTypes::LengthBipolar AVX3::VesselKinematicsMonitor::AntennaOffsetX</definition>
+        <argsstring>()</argsstring>
+        <name>AntennaOffsetX</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::AntennaOffsetX</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="134" column="54"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a01fc48aa18384b031faf8b63147c7fc9" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::LengthBipolar</type>
+        <definition>static HamJet::Types::HJTypes::LengthBipolar AVX3::VesselKinematicsMonitor::AntennaOffsetY</definition>
+        <argsstring>()</argsstring>
+        <name>AntennaOffsetY</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::AntennaOffsetY</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="135" column="54"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a0cc894b1dcd7c4a08007d23ea56d9d13" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::LengthBipolar</type>
+        <definition>static HamJet::Types::HJTypes::LengthBipolar AVX3::VesselKinematicsMonitor::AntennaOffsetZ</definition>
+        <argsstring>()</argsstring>
+        <name>AntennaOffsetZ</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::AntennaOffsetZ</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="136" column="54"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1ae3f4fa5d7b4cf97ed303727b2d19ed54" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::VesselKinematicsMonitor::NorthingsJumped</definition>
+        <argsstring>()</argsstring>
+        <name>NorthingsJumped</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::NorthingsJumped</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="141" column="21" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="141" bodyend="141"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1adb4541751e89d87deacc21f78c1a6ab6" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::VesselKinematicsMonitor::EastingsJumped</definition>
+        <argsstring>()</argsstring>
+        <name>EastingsJumped</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::EastingsJumped</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="142" column="21" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="142" bodyend="142"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1abb0e3c438cf93576f0826b63196e9ec2" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::VesselKinematicsMonitor::YawJumped</definition>
+        <argsstring>()</argsstring>
+        <name>YawJumped</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::YawJumped</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="143" column="21" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="143" bodyend="143"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a6e667b45f3565bf8c445f64e77f270da" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>static float AVX3::VesselKinematicsMonitor::RollBias</definition>
+        <argsstring>()</argsstring>
+        <name>RollBias</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::RollBias</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="144" column="22" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="144" bodyend="144"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1ac41073350aeef995119a87cf2996daa5" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>static float AVX3::VesselKinematicsMonitor::PitchBias</definition>
+        <argsstring>()</argsstring>
+        <name>PitchBias</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::PitchBias</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="145" column="22" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="145" bodyend="145"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a224e9fb8e26cfefcfd04eebed70c68ed" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::VesselKinematicsMonitor::GetVelocityFeedback</definition>
+        <argsstring>(HamJet::Types::AVX3Types::FrameReference reference, HamJet::Types::HJTypes::VelocityBipolar &amp;surge, HamJet::Types::HJTypes::VelocityBipolar &amp;sway)</argsstring>
+        <name>GetVelocityFeedback</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::GetVelocityFeedback</qualifiedname>
+        <param>
+          <type>HamJet::Types::AVX3Types::FrameReference</type>
+          <declname>reference</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::VelocityBipolar &amp;</type>
+          <declname>surge</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::VelocityBipolar &amp;</type>
+          <declname>sway</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="147" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a5fc39d45316a633d464003b5a2d925a8" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::VesselKinematicsMonitor::HandleNewParametersLoaded</definition>
+        <argsstring>()</argsstring>
+        <name>HandleNewParametersLoaded</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::HandleNewParametersLoaded</qualifiedname>
+        <briefdescription>
+<para>Re-initialise all internal variables from the current Parameters. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(NewParametersLoaded, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="156" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a447870fddd8f3b59d7b27ed5028ef847" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::VesselKinematicsMonitor::HandleMeasurementsUpdated</definition>
+        <argsstring>()</argsstring>
+        <name>HandleMeasurementsUpdated</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::HandleMeasurementsUpdated</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(MeasurementsUpdated, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="160" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a199804fe6c4b206cc09ff6263fad7c4c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::VesselKinematicsMonitor::HandleExternalKinematicsInterfaceChanged</definition>
+        <argsstring>(HamJet::Drivers::GPSDriver *pgpsDriver, HamJet::Drivers::VRUDriver *pvruDriver)</argsstring>
+        <name>HandleExternalKinematicsInterfaceChanged</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::HandleExternalKinematicsInterfaceChanged</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Drivers_1_1GPSDriver" kindref="compound">HamJet::Drivers::GPSDriver</ref> *</type>
+          <declname>pgpsDriver</declname>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1Drivers_1_1VRUDriver" kindref="compound">HamJet::Drivers::VRUDriver</ref> *</type>
+          <declname>pvruDriver</declname>
+        </param>
+        <briefdescription>
+<para>Connect to a GPS Driver Port and VRU Driver Port. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(ExternalKinematicsInterfaceChanged, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="166" column="21"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a0a6f2800e4029034c1f44a4155c962ce" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::VesselKinematicsMonitor::VesselKinematicsMonitor</definition>
+        <argsstring>()=delete</argsstring>
+        <name>VesselKinematicsMonitor</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::VesselKinematicsMonitor</qualifiedname>
+        <briefdescription>
+<para>Private constructor as this is a static class. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="170" column="9"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a069e228e711a79513d5f13481de1f7bc" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::VesselKinematicsMonitor::Reset</definition>
+        <argsstring>()</argsstring>
+        <name>Reset</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::Reset</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="180" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1ab45b124b0ca80a2080f28a3ed1b0dd4b" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::VesselKinematicsMonitor::VesselKinematicsUpdated</definition>
+        <argsstring>()</argsstring>
+        <name>VesselKinematicsUpdated</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::VesselKinematicsUpdated</qualifiedname>
+        <briefdescription>
+<para>Notify other classes that the Vessel Kinematics has been updated. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Trigger(VesselKinematicsUpdated, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="186" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a86f391b3411bb1227b5057c3656f7f4d" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::VesselKinematicsMonitor::LocalGPSStatusUpdated</definition>
+        <argsstring>(HamJet::Types::HJTypes::PositionFixStatus positionFixStatus, HamJet::Types::HJTypes::CountShorter satellites, HamJet::Types::HJTypes::PercentageLowShort hdop, HamJet::Types::HJTypes::TimeIntervalUltraHigh fixStatusTime, HamJet::Types::HJTypes::HeadingMode headingMode)</argsstring>
+        <name>LocalGPSStatusUpdated</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::LocalGPSStatusUpdated</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::PositionFixStatus</type>
+          <declname>positionFixStatus</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::CountShorter</type>
+          <declname>satellites</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::PercentageLowShort</type>
+          <declname>hdop</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::TimeIntervalUltraHigh</type>
+          <declname>fixStatusTime</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::HeadingMode</type>
+          <declname>headingMode</declname>
+        </param>
+        <briefdescription>
+<para>Notify other classes that the GPS Status has been updated. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Trigger(LocalGPSStatusUpdated, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="192" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a51491ece577a98a2a7644f844e0a8e1d" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::VesselKinematicsMonitor::UpdateGPSStatus</definition>
+        <argsstring>()</argsstring>
+        <name>UpdateGPSStatus</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::UpdateGPSStatus</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="198" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1adc47a55e96551d7ad6399d0486cdf5f1" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::VesselKinematicsMonitor::UpdateGeographicPosition</definition>
+        <argsstring>()</argsstring>
+        <name>UpdateGeographicPosition</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::UpdateGeographicPosition</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="199" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a1af6653b56696d4ec20d1a41b1ba3f99" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::VesselKinematicsMonitor::UpdateCartesianPosition</definition>
+        <argsstring>(bool resetBeforeUpdate=false)</argsstring>
+        <name>UpdateCartesianPosition</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::UpdateCartesianPosition</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>resetBeforeUpdate</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="200" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1adf10f10f0c92ca59fccfc71e1a806e2f" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::VesselKinematicsMonitor::UpdateOrientation</definition>
+        <argsstring>()</argsstring>
+        <name>UpdateOrientation</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::UpdateOrientation</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="201" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a2eb5b0e2c98d9142a31b72b0ecdfb538" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::VesselKinematicsMonitor::UpdateLinearVelocity</definition>
+        <argsstring>()</argsstring>
+        <name>UpdateLinearVelocity</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::UpdateLinearVelocity</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="202" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a0f1621c1720f79c971147e15c9d387db" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::VesselKinematicsMonitor::UpdateRotationalVelocity</definition>
+        <argsstring>()</argsstring>
+        <name>UpdateRotationalVelocity</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::UpdateRotationalVelocity</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="203" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1ac651a0d895e1130e35f8cdbbad525001" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::VesselKinematicsMonitor::UpdateAcceleration</definition>
+        <argsstring>()</argsstring>
+        <name>UpdateAcceleration</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::UpdateAcceleration</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="204" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselKinematicsMonitor_1a864cf5452a3276a2b9f76dfbb61dc6a6" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::VesselKinematicsMonitor::ApplyAntennaOffsetCompensation</definition>
+        <argsstring>()</argsstring>
+        <name>ApplyAntennaOffsetCompensation</name>
+        <qualifiedname>AVX3::VesselKinematicsMonitor::ApplyAntennaOffsetCompensation</qualifiedname>
+        <briefdescription>
+<para>Update Eastings and Northings position and the body-frame velocities from the current filtered Latitude/Longitude and North/East/Up Velocities, taking into account the orientation of the vessel. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselKinematicsMonitor.h" line="209" column="21"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Source/VesselKinematicsMonitor.h" line="44" column="5" bodyfile="Source/VesselKinematicsMonitor.h" bodystart="45" bodyend="263"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1acb0a1f2dda4629082ac00329ea41abb4" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>_BiasTimeConstant</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1aae56980746efe0c6f67e5faea9852bcc" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>_eastingsJumpFilter</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1ac9c7ed9a40d3a89599f616c80218c4d4" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>_eastVelocityDelay</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a7a2c34f40b186b485adf7fc81e90bb49" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>_eastVelocityFilter</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a5cde53e628aff66d59ca116ac2f3c2c3" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>_latitude</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1acdc1bb013b9fa1f96e4514d625c14fc9" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>_latitudeDelay</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a229aeaf1b6bddf220b955c2c08d2caae" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>_LatitudeMetresPerDegreeDefault</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1ae95479ecda7e8c876bb955d7089e3f2e" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>_LatitudeMetresPerDegreeMaximum</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a54a7bba1b87d4246a88d3ee46051d53a" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>_LatitudeMetresPerDegreeMinimum</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a51a9153b10ee91bf17972c903a780f77" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>_longitude</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1aedb5a48fa72fe0dfbb08dd3f54d3f147" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>_longitudeDelay</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a811c321e441df2dc4571b946d4874f08" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>_LongitudeMetresPerDegreeDefault</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1aa531b771b274c3cdf27900a264d67f2a" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>_netVRURotationalVelocity</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a87068f44698fb76ec44d4dc97f905533" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>_NetVRURotationalVelocityTimeConstant</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a1d720d658f7c9bb7f879925ea07588b4" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>_northingsJumpFilter</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a1be78633e21e2894b11a4abcacf7b756" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>_northVelocityDelay</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1af414783458cf65e980943eed0369456b" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>_northVelocityFilter</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a8e7858cec3694f06bf550039a6fbdf81" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>_pgps</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a8265a3d18d917110d97a9a2b19167573" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>_pitchBiasFilter</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a791b2c748e64b825d7fdad139ba9f2dd" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>_pitchDelay</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a709983b71c31820a92c9f39e7f4eebc2" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>_pitchFilter</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1aaf1d7276f2a00f829d218485ea2341b0" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>_pitchVelocityBiasFilter</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a29224f1a880c8a6cb4e1c68c1cc63cee" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>_pitchVelocityDelay</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a37b0656df436334e05a2e4164123db64" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>_pitchVelocityFilter</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a9c2e450b8fd73ba20ddddfbfcc70118d" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>_pvru</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a5878db2b10db71d88cb71571f6833cd3" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>_rawHeading</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a491b9a1119bc12aac24e0887430f3587" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>_rollBiasFilter</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a9c4954f15890c4a29434644e67e401e1" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>_rollDelay</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a1d4ee310a525b796031ac0f991a9574e" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>_rollFilter</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a04f76bc624cbc6aaec98a194ee3287a5" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>_rollVelocityBiasFilter</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a7b0086c8e36864d9d44a10327e53f285" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>_rollVelocityDelay</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a0599e0bd9db1438a4fa5888895da0ddb" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>_rollVelocityFilter</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a63e1fd2e879533d0d18fef4c57acfcb4" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>_VelocityBiasTimeConstant</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1af6118c79b620b265d5ad639b919cce18" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>_yawDelay</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1aecff8949b32052f5fdc21b1fd94f6cdc" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>_yawJumpFilter</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a8255fe7add5f2b02d9c670f92fd31527" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>_yawVelocityDelay</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a6a53dde20293b62943b736a8ad04ee14" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>_yawWrapFilter</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a789070a4f97214a7c7425fdfb961ca26" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>AntennaOffsetX</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a01fc48aa18384b031faf8b63147c7fc9" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>AntennaOffsetY</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a0cc894b1dcd7c4a08007d23ea56d9d13" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>AntennaOffsetZ</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a864cf5452a3276a2b9f76dfbb61dc6a6" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>ApplyAntennaOffsetCompensation</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a7b70e0d74340c82c7640fc9d7ee7d8b0" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>ControlTimeStep</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a840568d68c80cd8ff0ddfc1ff2fd35ae" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>Eastings</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a5f917e94b0c98fbe49372bbb677a7ba1" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>EastingsError</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1adb4541751e89d87deacc21f78c1a6ab6" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>EastingsJumped</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a7b169bad18117e607504614885230fad" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>EastVelocity</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a224e9fb8e26cfefcfd04eebed70c68ed" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>GetVelocityFeedback</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a199804fe6c4b206cc09ff6263fad7c4c" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>HandleExternalKinematicsInterfaceChanged</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a447870fddd8f3b59d7b27ed5028ef847" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>HandleMeasurementsUpdated</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a5fc39d45316a633d464003b5a2d925a8" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>HandleNewParametersLoaded</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1af76d804ce3aad7948e01c3041297ae5b" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>HeaveAcceleration</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a77d9c392db1c8b364ef1796256ca4416" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>HeaveVelocity</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1aa872e2e7227969a9d0303efb9f901355" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>HeaveVelocityError</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1af8bb796c87c672ecad2f6b849bb659a8" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>Init</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a3c42e1dd86888b7962e5c414e0cb8ccf" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>InvalidateEastingsNorthingsPlane</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a1bb865d6e2b82eda21f2a0ae4a764eaa" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>Latitude</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a86f391b3411bb1227b5057c3656f7f4d" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>LocalGPSStatusUpdated</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a092b0bd3ad421293f760af6ff928e7ad" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>Longitude</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1ab591a6494a2f646837f36278b48e4302" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>NetVRURotationalVelocity</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a4cc7c8864e91279559a045bb5e2bbece" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>Northings</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a68602a8326de1e95edb2ebfbba01ebc2" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>NorthingsError</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1ae3f4fa5d7b4cf97ed303727b2d19ed54" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>NorthingsJumped</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1ab8169004986889134f9085860618ec76" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>NorthVelocity</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1ac41073350aeef995119a87cf2996daa5" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>PitchBias</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a878f5ae36acd5246de773b50189d5dea" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>PitchVelocity</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a21f404b1e359ea9df668f61cdad4dcd7" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>RawContiguousHeading</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1aac1a62231d96dcc9fcee42ec2236c0d3" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>RawEastings</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a548fcc3630ac3a09a343a163095432d0" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>RawHeading</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a89e73a5c62e83629a6aa98863df6ce74" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>RawHeaveVelocity</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a3bf0da687c625e97e06ee3b2176ee418" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>RawNorthings</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a89c33883da4316867b4b3c97619c052a" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>RawPitch</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a2679f41a8aafd63b791541e0198e0b19" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>RawRoll</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1af2e0608d7386d6503692cc7e2baee696" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>RawSurgeVelocity</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a1893a61f40ac080625181a4233e941c2" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>RawSwayVelocity</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a8e4dbbeb88c35ee0ed31297ba2887817" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>RawYawVelocity</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a069e228e711a79513d5f13481de1f7bc" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>Reset</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a6e667b45f3565bf8c445f64e77f270da" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>RollBias</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a9c223a317e731e66ae0e878703651c75" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>RollVelocity</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1aa96bf48e5f00af27cf0ba15c7db76707" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>Status</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a10b703aaea6319b415a61f3aebe5b0e7" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>SurgeAcceleration</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a716eda6573f9b802afa1539a557c4e4b" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>SurgeVelocity</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1aa879bd1ed95b1091cc04deeff32f5e7f" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>SurgeVelocityError</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a20aaad22576a97d99f9d48b4ba8936de" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>SwayAcceleration</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a54e6b7f4d90be7cc88b4ec935084d2d1" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>SwayVelocity</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1acbe165bcecfc9eff42010d94502ce387" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>SwayVelocityError</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1acc2120458e7026578d17b89d912b1a48" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>Update</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1ac651a0d895e1130e35f8cdbbad525001" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>UpdateAcceleration</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a1af6653b56696d4ec20d1a41b1ba3f99" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>UpdateCartesianPosition</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a9adcc6163eb0a6827c503be7dd360919" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>UpdateEastingsNorthingsPlane</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1adc47a55e96551d7ad6399d0486cdf5f1" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>UpdateGeographicPosition</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a51491ece577a98a2a7644f844e0a8e1d" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>UpdateGPSStatus</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a2eb5b0e2c98d9142a31b72b0ecdfb538" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>UpdateLinearVelocity</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1adf10f10f0c92ca59fccfc71e1a806e2f" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>UpdateOrientation</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a0f1621c1720f79c971147e15c9d387db" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>UpdateRotationalVelocity</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a7ad819ef70c3311c3e380f5e01ccc264" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>UpdateVRU</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1a0a6f2800e4029034c1f44a4155c962ce" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>VesselKinematicsMonitor</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1ab45b124b0ca80a2080f28a3ed1b0dd4b" prot="private" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>VesselKinematicsUpdated</name></member>
+      <member refid="classAVX3_1_1VesselKinematicsMonitor_1abb0e3c438cf93576f0826b63196e9ec2" prot="public" virt="non-virtual"><scope>AVX3::VesselKinematicsMonitor</scope><name>YawJumped</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

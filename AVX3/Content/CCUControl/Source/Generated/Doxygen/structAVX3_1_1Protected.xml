@@ -1,0 +1,218 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="structAVX3_1_1Protected" kind="struct" language="C++" prot="public">
+    <compoundname>AVX3::Protected</compoundname>
+    <includes refid="JetMechanics_8h" local="no">JetMechanics.h</includes>
+    <templateparamlist>
+      <param>
+        <type>typename T</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="structAVX3_1_1Protected_1a985d3b436f68b4406b8aa198f6fafd98" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>typename U</type>
+          </param>
+        </templateparamlist>
+        <type>U(T)</type>
+        <definition>using AVX3::Protected&lt; T &gt;::Transformation =  U( T )</definition>
+        <argsstring></argsstring>
+        <name>Transformation</name>
+        <qualifiedname>AVX3::Protected::Transformation</qualifiedname>
+        <briefdescription>
+<para>Transform to a new type by applying the same transformation to both the Ideal and the Limit. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/JetMechanics.h" line="48" column="9" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/JetMechanics.h" bodystart="48" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structAVX3_1_1Protected_1aeff63b1a8d739a5c719a3083ecb240e4" prot="public" static="no" mutable="no">
+        <type><ref refid="namespaceAVX3_1ad7c48e1e8b7118b715ba342b403ee078" kindref="member">Unlimited</ref>&lt; T &gt;</type>
+        <definition>Unlimited&lt;T&gt; AVX3::Protected&lt; T &gt;::Ideal</definition>
+        <argsstring></argsstring>
+        <name>Ideal</name>
+        <qualifiedname>AVX3::Protected::Ideal</qualifiedname>
+        <briefdescription>
+<para>The &quot;ideal&quot; value is the value without any limits applied. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Not called &quot;Value&quot; to avoid Value.Value chains, as well as to avoid the assumption that Protected::Value is a protected value. It is not, it is the ideal value we would have were there no Limits applied.</para>
+<para>This is just exposed plainly as there are no invariants to enforce on the Ideal value, and allowing non-const references to be taken to this field is convenient for already existing code. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/JetMechanics.h" line="63" column="19" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/JetMechanics.h" bodystart="63" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="structAVX3_1_1Protected_1a0d9ad1833330f5ac23cf90cbbb7ab957" prot="private" static="no" mutable="no">
+        <type>T</type>
+        <definition>T AVX3::Protected&lt; T &gt;::_limit</definition>
+        <argsstring></argsstring>
+        <name>_limit</name>
+        <qualifiedname>AVX3::Protected::_limit</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/JetMechanics.h" line="118" column="11" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/JetMechanics.h" bodystart="118" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structAVX3_1_1Protected_1a92ab1ad9d431328548cfcd3f8af1d86b" prot="public" static="no" constexpr="yes" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type>constexpr</type>
+        <definition>AVX3::Protected&lt; T &gt;::Protected</definition>
+        <argsstring>(T value)</argsstring>
+        <name>Protected</name>
+        <qualifiedname>AVX3::Protected::Protected</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/JetMechanics.h" line="35" column="28" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/JetMechanics.h" bodystart="35" bodyend="37"/>
+      </memberdef>
+      <memberdef kind="function" id="structAVX3_1_1Protected_1a1c2c9e91cbec2374e1717cc9c9a034ee" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>constexpr</type>
+        <definition>AVX3::Protected&lt; T &gt;::Protected</definition>
+        <argsstring>(T value, T limit)</argsstring>
+        <name>Protected</name>
+        <qualifiedname>AVX3::Protected::Protected</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>T</type>
+          <declname>limit</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/JetMechanics.h" line="40" column="19" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/JetMechanics.h" bodystart="40" bodyend="43"/>
+      </memberdef>
+      <memberdef kind="function" id="structAVX3_1_1Protected_1a6b6f1531a5c0b905b4b739fb184a1693" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename U</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="structAVX3_1_1Protected" kindref="compound">Protected</ref>&lt; U &gt;</type>
+        <definition>Protected&lt; U &gt; AVX3::Protected&lt; T &gt;::Transform</definition>
+        <argsstring>(Transformation&lt; U &gt; *ptransform) const</argsstring>
+        <name>Transform</name>
+        <qualifiedname>AVX3::Protected::Transform</qualifiedname>
+        <param>
+          <type><ref refid="structAVX3_1_1Protected_1a985d3b436f68b4406b8aa198f6fafd98" kindref="member">Transformation</ref>&lt; U &gt; *</type>
+          <declname>ptransform</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/JetMechanics.h" line="51" column="19" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/JetMechanics.h" bodystart="51" bodyend="54"/>
+      </memberdef>
+      <memberdef kind="function" id="structAVX3_1_1Protected_1af21cbc13f7385b46d9e3ff6b435eaa1e" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>T</type>
+        <definition>T AVX3::Protected&lt; T &gt;::Limited</definition>
+        <argsstring>() const</argsstring>
+        <name>Limited</name>
+        <qualifiedname>AVX3::Protected::Limited</qualifiedname>
+        <briefdescription>
+<para>Get the value that is obeying all limits that have been added. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/JetMechanics.h" line="67" column="11" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/JetMechanics.h" bodystart="67" bodyend="77"/>
+      </memberdef>
+      <memberdef kind="function" id="structAVX3_1_1Protected_1a18f60d6e011528d337b93a962a75c132" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::Protected&lt; T &gt;::ClearLimits</definition>
+        <argsstring>()</argsstring>
+        <name>ClearLimits</name>
+        <qualifiedname>AVX3::Protected::ClearLimits</qualifiedname>
+        <briefdescription>
+<para>Clear all limits, so that whatever limits are added start from a clean slate. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/JetMechanics.h" line="81" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/JetMechanics.h" bodystart="81" bodyend="84"/>
+      </memberdef>
+      <memberdef kind="function" id="structAVX3_1_1Protected_1a09a9fa11a63635552578202e21b59d17" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::Protected&lt; T &gt;::AddLimit</definition>
+        <argsstring>(T limit)</argsstring>
+        <name>AddLimit</name>
+        <qualifiedname>AVX3::Protected::AddLimit</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>limit</declname>
+        </param>
+        <briefdescription>
+<para>Add a limit. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Does not affect the Ideal value. If the limit is higher than the existing limit, or not InRange, this will have no effect. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/JetMechanics.h" line="89" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/JetMechanics.h" bodystart="89" bodyend="104"/>
+      </memberdef>
+      <memberdef kind="function" id="structAVX3_1_1Protected_1a9e5b6bbce5957bc1cef685931df40e59" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AVX3::Protected&lt; T &gt;::LimitIsActive</definition>
+        <argsstring>() const</argsstring>
+        <name>LimitIsActive</name>
+        <qualifiedname>AVX3::Protected::LimitIsActive</qualifiedname>
+        <briefdescription>
+<para>Whatever Limit is set, it is only considered Active if it actually results in a reduction in the value when applied. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/JetMechanics.h" line="108" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/JetMechanics.h" bodystart="108" bodyend="115"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Designed to work with either <ref refid="namespaceHamJet" kindref="compound">HamJet</ref> Types or any of the types above that define the comparison operators. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Allows a safety limit to be determined (i.e. the output <ref refid="structAVX3_1_1Protected" kindref="compound">Protected</ref> by a limit) but the application of that limit to be deferred. Note that this limit is only ever an upper limit, so this is not suitable for use by Bipolar types. </para>
+    </detaileddescription>
+    <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/JetMechanics.h" line="32" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/JetMechanics.h" bodystart="33" bodyend="119"/>
+    <listofallmembers>
+      <member refid="structAVX3_1_1Protected_1a0d9ad1833330f5ac23cf90cbbb7ab957" prot="private" virt="non-virtual"><scope>AVX3::Protected</scope><name>_limit</name></member>
+      <member refid="structAVX3_1_1Protected_1a09a9fa11a63635552578202e21b59d17" prot="public" virt="non-virtual"><scope>AVX3::Protected</scope><name>AddLimit</name></member>
+      <member refid="structAVX3_1_1Protected_1a18f60d6e011528d337b93a962a75c132" prot="public" virt="non-virtual"><scope>AVX3::Protected</scope><name>ClearLimits</name></member>
+      <member refid="structAVX3_1_1Protected_1aeff63b1a8d739a5c719a3083ecb240e4" prot="public" virt="non-virtual"><scope>AVX3::Protected</scope><name>Ideal</name></member>
+      <member refid="structAVX3_1_1Protected_1af21cbc13f7385b46d9e3ff6b435eaa1e" prot="public" virt="non-virtual"><scope>AVX3::Protected</scope><name>Limited</name></member>
+      <member refid="structAVX3_1_1Protected_1a9e5b6bbce5957bc1cef685931df40e59" prot="public" virt="non-virtual"><scope>AVX3::Protected</scope><name>LimitIsActive</name></member>
+      <member refid="structAVX3_1_1Protected_1a92ab1ad9d431328548cfcd3f8af1d86b" prot="public" virt="non-virtual"><scope>AVX3::Protected</scope><name>Protected</name></member>
+      <member refid="structAVX3_1_1Protected_1a1c2c9e91cbec2374e1717cc9c9a034ee" prot="public" virt="non-virtual"><scope>AVX3::Protected</scope><name>Protected</name></member>
+      <member refid="structAVX3_1_1Protected_1a6b6f1531a5c0b905b4b739fb184a1693" prot="public" virt="non-virtual"><scope>AVX3::Protected</scope><name>Transform</name></member>
+      <member refid="structAVX3_1_1Protected_1a985d3b436f68b4406b8aa198f6fafd98" prot="public" virt="non-virtual"><scope>AVX3::Protected</scope><name>Transformation</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

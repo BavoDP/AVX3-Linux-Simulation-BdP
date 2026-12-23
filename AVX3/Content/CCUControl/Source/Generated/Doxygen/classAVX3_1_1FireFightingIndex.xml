@@ -1,0 +1,186 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1FireFightingIndex" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::FireFightingIndex</compoundname>
+    <includes refid="FireFightingIndex_8h" local="no">FireFightingIndex.h</includes>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1FireFightingIndex_1acd67c03216a278b92c4bc4a0b4948b45" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::FireFightingIndex::MaximumFireFightingControlSetCount</definition>
+        <argsstring></argsstring>
+        <name>MaximumFireFightingControlSetCount</name>
+        <qualifiedname>AVX3::FireFightingIndex::MaximumFireFightingControlSetCount</qualifiedname>
+        <initializer>= <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SystemConstraints_1a5f53a6fb594329dad8e46fbf071fbf0d" kindref="member">HamJet::Models::SystemModels::AVX3::SystemConstraints::MaximumFireFightingControlSets</ref></initializer>
+        <briefdescription>
+<para>For consistency, use SystemConstraints to limit the maximum number of FireFightingControlSet. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/FireFightingIndex.h" line="51" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/FireFightingIndex.h" bodystart="51" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1FireFightingIndex_1a95f38d03edcb66c8948fdad661d09c60" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Collections_1_1ReferenceVector" kindref="compound">HamJet::RTE::Collections::ReferenceVector</ref>&lt; <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1FireFightingControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::FireFightingControlSet</ref>, <ref refid="classAVX3_1_1FireFightingIndex_1acd67c03216a278b92c4bc4a0b4948b45" kindref="member">MaximumFireFightingControlSetCount</ref> &gt;</type>
+        <definition>HamJet::RTE::Collections::ReferenceVector&lt;HamJet::Models::SystemModels::AVX3::FireFightingControlSet, MaximumFireFightingControlSetCount&gt; AVX3::FireFightingIndex::_fifiControlSets</definition>
+        <argsstring></argsstring>
+        <name>_fifiControlSets</name>
+        <qualifiedname>AVX3::FireFightingIndex::_fifiControlSets</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/FireFightingIndex.h" line="59" column="2" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/FireFightingIndex.h" bodystart="59" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classAVX3_1_1FireFightingIndex_1a8a801b6b54079b78af362e562a54c475" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::FireFightingIndex::Init</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::SystemModel &amp;model)</argsstring>
+        <name>Init</name>
+        <qualifiedname>AVX3::FireFightingIndex::Init</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SystemModel" kindref="compound">HamJet::Models::SystemModels::AVX3::SystemModel</ref> &amp;</type>
+          <declname>model</declname>
+        </param>
+        <briefdescription>
+<para>Initialise the global collection of Fire Fighting Control Sets. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Must be done every time the SystemModel is updated, but is done by hand not using a trigger because we need to make sure it happens before any of the other SystemModelUpdated handlers. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/FireFightingIndex.h" line="26" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1FireFightingIndex_1aa4eb006e0b4c095584a06f210727db6a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::FireFightingIndex::Clear</definition>
+        <argsstring>()</argsstring>
+        <name>Clear</name>
+        <qualifiedname>AVX3::FireFightingIndex::Clear</qualifiedname>
+        <briefdescription>
+<para>Clears the Fire Fighting control set pointers Resets fire fighting control set count to 0. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/FireFightingIndex.h" line="31" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1FireFightingIndex_1a90485d7c6b9dad65fd9d1e618de4cf85" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>static uint32_t AVX3::FireFightingIndex::FindIndex</definition>
+        <argsstring>(HamJet::Types::HJTypes::AreaIndex areaIndex, HamJet::Types::HJTypes::ControlStationIndex controlStationIndex, HamJet::Types::HJTypes::PropulsionLineLocation location)</argsstring>
+        <name>FindIndex</name>
+        <qualifiedname>AVX3::FireFightingIndex::FindIndex</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::AreaIndex</type>
+          <declname>areaIndex</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::ControlStationIndex</type>
+          <declname>controlStationIndex</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::PropulsionLineLocation</type>
+          <declname>location</declname>
+        </param>
+        <briefdescription>
+<para>Find the index of the FiFi Control Set belonging to the given Area, ControlStation and Location Returns MaximumFireFightingControlSets on failure. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/FireFightingIndex.h" line="36" column="25"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1FireFightingIndex_1a234c7c322807466b3088a54771c14342" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1FireFightingControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::FireFightingControlSet</ref> *</type>
+        <definition>static HamJet::Models::SystemModels::AVX3::FireFightingControlSet * AVX3::FireFightingIndex::ItemIfExists</definition>
+        <argsstring>(uint32_t index)</argsstring>
+        <name>ItemIfExists</name>
+        <qualifiedname>AVX3::FireFightingIndex::ItemIfExists</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+<para>Get the Fire Fighting Control Set at a given index Returns nullptr on failure. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/FireFightingIndex.h" line="43" column="75"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1FireFightingIndex_1a39168dd3863f034314996cb5fc8b8c05" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>static uint32_t AVX3::FireFightingIndex::Count</definition>
+        <argsstring>()</argsstring>
+        <name>Count</name>
+        <qualifiedname>AVX3::FireFightingIndex::Count</qualifiedname>
+        <briefdescription>
+<para>Get a count of how many Fire Fighting Control Sets are in the System. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/FireFightingIndex.h" line="47" column="25" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/FireFightingIndex.h" bodystart="47" bodyend="47"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classAVX3_1_1FireFightingIndex_1a9890dae33ab186b4101e5366422dd3d5" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::FireFightingIndex::FireFightingIndex</definition>
+        <argsstring>()=delete</argsstring>
+        <name>FireFightingIndex</name>
+        <qualifiedname>AVX3::FireFightingIndex::FireFightingIndex</qualifiedname>
+        <briefdescription>
+<para>Private constructor as this is a static class. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/FireFightingIndex.h" line="55" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1FireFightingIndex_1ae40602b5c56e67615936b6a978f80396" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::FireFightingIndex::~FireFightingIndex</definition>
+        <argsstring>()=delete</argsstring>
+        <name>~FireFightingIndex</name>
+        <qualifiedname>AVX3::FireFightingIndex::~FireFightingIndex</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/FireFightingIndex.h" line="56" column="9"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/FireFightingIndex.h" line="18" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/FireFightingIndex.h" bodystart="19" bodyend="60"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1FireFightingIndex_1a95f38d03edcb66c8948fdad661d09c60" prot="private" virt="non-virtual"><scope>AVX3::FireFightingIndex</scope><name>_fifiControlSets</name></member>
+      <member refid="classAVX3_1_1FireFightingIndex_1aa4eb006e0b4c095584a06f210727db6a" prot="public" virt="non-virtual"><scope>AVX3::FireFightingIndex</scope><name>Clear</name></member>
+      <member refid="classAVX3_1_1FireFightingIndex_1a39168dd3863f034314996cb5fc8b8c05" prot="public" virt="non-virtual"><scope>AVX3::FireFightingIndex</scope><name>Count</name></member>
+      <member refid="classAVX3_1_1FireFightingIndex_1a90485d7c6b9dad65fd9d1e618de4cf85" prot="public" virt="non-virtual"><scope>AVX3::FireFightingIndex</scope><name>FindIndex</name></member>
+      <member refid="classAVX3_1_1FireFightingIndex_1a9890dae33ab186b4101e5366422dd3d5" prot="private" virt="non-virtual"><scope>AVX3::FireFightingIndex</scope><name>FireFightingIndex</name></member>
+      <member refid="classAVX3_1_1FireFightingIndex_1a8a801b6b54079b78af362e562a54c475" prot="public" virt="non-virtual"><scope>AVX3::FireFightingIndex</scope><name>Init</name></member>
+      <member refid="classAVX3_1_1FireFightingIndex_1a234c7c322807466b3088a54771c14342" prot="public" virt="non-virtual"><scope>AVX3::FireFightingIndex</scope><name>ItemIfExists</name></member>
+      <member refid="classAVX3_1_1FireFightingIndex_1acd67c03216a278b92c4bc4a0b4948b45" prot="public" virt="non-virtual"><scope>AVX3::FireFightingIndex</scope><name>MaximumFireFightingControlSetCount</name></member>
+      <member refid="classAVX3_1_1FireFightingIndex_1ae40602b5c56e67615936b6a978f80396" prot="private" virt="non-virtual"><scope>AVX3::FireFightingIndex</scope><name>~FireFightingIndex</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

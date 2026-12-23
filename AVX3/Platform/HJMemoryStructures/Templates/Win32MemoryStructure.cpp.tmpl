@@ -1,0 +1,152 @@
+## Template for the Win32 Memory Structure C++ Source implementation.
+##
+<% import sys %>\
+<% import os %>\
+<% import MemoryStructureModel %>\
+<% from StandardTypes import Types as StandardTypes %>\
+<%
+    doc = params['doc']
+    datadocs = params['datadocs']
+    memorystructure = doc.memorystructure
+
+    typesnamespaces = ( "HamJet::Types::HJTypes", "HamJet::Types" )
+%>\
+<%
+    def isFloat(s):
+        try:
+            float(s)
+            return True
+        except ValueError:
+            pass
+        return False
+
+    def isInteger(s):
+        try:
+            int(s)
+            return True
+        except ValueError:
+            pass
+        return False
+
+    def shortenTypeName(name):
+        for namespace in typesnamespaces:
+            prefix = namespace + "::"
+            if name.startswith(prefix):
+                return name.replace(prefix, "", 1)
+        return name
+
+%>\
+<%def name="setFieldValue(field, value)">\
+    % for line in field.simcomment.splitlines():
+    // ${line.strip()}
+    % endfor
+    % if field.type in StandardTypes:
+    win32Structure.${field.codename} = ${value};
+    % elif isInteger(value) or isFloat(value):
+    win32Structure.${field.codename} = Convert::ConstantTo<${shortenTypeName(field.typedetails['type'])}>( ${value} );
+    % else:
+    win32Structure.${field.codename} = ${value};
+    % endif
+</%def>\
+<%def name="assignField(field)">\
+    % if not isinstance( field, MemoryStructureModel.Pad ) and not isinstance( field, MemoryStructureModel.Fill ) :
+${setFieldValue(field, field.simdefault)}\
+        % for unitconfig in field.unitconfigs:
+    if ( (UnitType != nullptr) && (strcmp( UnitType, "${unitconfig.unittype}") == 0) )
+    {
+    ${setFieldValue(field, unitconfig.simdefault)}\
+    }
+        % endfor
+        % if field.configuration != "":
+<% getterFunc = 'GetInt' if field.typedetails['signed'] else 'GetUInt' %>\
+    win32Structure.${field.codename} = Configuration::${getterFunc}( "${field.configurationclass}", "${field.configurationname}", nullptr, win32Structure.${field.codename} );
+
+        % endif
+    % endif
+</%def>\
+% for line in memorystructure.comment.splitlines():
+/// ${line.strip()}
+% endfor
+/// Win32 specific implementation.
+///
+/// Get() returns a pointer to a static structure with the fields filled according to Configuration options or simdefault defaults.
+///
+/// Automagically generated - Do not edit!
+///
+/// Generator:
+///     ${params['helpers'].standardise_gen_path(sys.argv[0])}
+/// XML Model:
+///     ${params['helpers'].standardise_gen_path(params['model'].__file__)}
+/// Generator Command Line:
+///     ${' '.join(sys.argv[1:])}
+///
+
+// Includes
+#include <stdint.h>
+% if memorystructure.hasUnitConfigs:
+// This is required for 'strcmp'
+#include <string.h>
+% endif
+
+#include "${memorystructure.namespace}/${memorystructure.codename}.h"
+#include "HJDataUtilities/Convert.h"
+#include "HJConsoleApp/Configuration.h"
+
+using namespace HamJet::Structures::${memorystructure.namespace};
+using namespace HamJet::Data::Utilities;
+% for namespace in typesnamespaces:
+using namespace ${namespace};
+% endfor
+
+// Local data
+// Create ${memorystructure.codename} at file scope, with internal linkage to prevent others
+// accessing it directly before it is initialised
+static ${memorystructure.codename} win32Structure;
+
+
+// Local functions
+static void Init();
+
+/// Get a pointer to a ${memorystructure.codename}.
+/// The first time this method is called the table is populated according to Configuration options.
+const ${memorystructure.codename}* ${memorystructure.codename}::Get()
+{
+    static bool initialised = false;
+    if (!initialised)
+    {
+        // Initialise the first time this is called
+        Init();
+        initialised = true;
+    }
+
+    return &win32Structure;
+}
+
+static void Init()
+{
+    // Set the format
+    win32Structure.Header.Format.Major = ${memorystructure.codename}::FormatMajor;
+    win32Structure.Header.Format.Minor = ${memorystructure.codename}::FormatMinor;
+
+    // Set the length. Not strictly necessary for Win32 as the length check always returns true
+    win32Structure.Header.Length = sizeof( ${memorystructure.codename} );
+
+% if memorystructure.hasUnitConfigs:
+    const char* UnitType = Configuration::Get( "HW", "unittype" );
+
+% endif
+    // Set the fields
+% for field in memorystructure.fields:
+${assignField(field)}\
+% endfor
+% for extension in memorystructure.extensions:
+
+    // EXTENSION ${memorystructure.version}.${extension.version}
+    % for line in extension.comment.splitlines():
+    // ${line.strip()}
+    % endfor
+    % for field in extension.fields:
+${assignField(field)}\
+    % endfor
+% endfor
+}

@@ -1,0 +1,239 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1Comms_1_1DataLink_1_1MonitoringBusBridge" kind="class" language="C++" prot="public">
+    <compoundname>HamJet::Comms::DataLink::MonitoringBusBridge</compoundname>
+    <basecompoundref refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge" prot="public" virt="non-virtual">HamJet::Comms::DataLink::BusBridge</basecompoundref>
+    <includes refid="MonitoringBusBridge_8h" local="no">MonitoringBusBridge.h</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1DataLink_1_1MonitoringBusBridge_1aa08f3b23b6583e6e78882c8ba5c17830" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::Comms::DataLink::MonitoringBusBridge::MonitoringBusBridge</definition>
+        <argsstring>(uint32_t portCount)</argsstring>
+        <name>MonitoringBusBridge</name>
+        <qualifiedname>HamJet::Comms::DataLink::MonitoringBusBridge::MonitoringBusBridge</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>portCount</declname>
+        </param>
+        <briefdescription>
+<para>Constructor does nothing extra. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>portCount</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The number of ports this bridge is going to handle </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJDataLinkComms/Interface/HJDataLinkComms/MonitoringBusBridge.h" line="29" column="9" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJDataLinkComms/Interface/HJDataLinkComms/MonitoringBusBridge.h" bodystart="29" bodyend="29"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1DataLink_1_1MonitoringBusBridge_1ae7b1b8c866d3bf5312ff3b9c87d65a24" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool HamJet::Comms::DataLink::MonitoringBusBridge::AddCANFrameBufferPort</definition>
+        <argsstring>(ICANFrameBufferPort &amp;frameBufferPort, HamJet::Drivers::HWMap::CANPort portID)</argsstring>
+        <name>AddCANFrameBufferPort</name>
+        <qualifiedname>HamJet::Comms::DataLink::MonitoringBusBridge::AddCANFrameBufferPort</qualifiedname>
+        <param>
+          <type><ref refid="structHamJet_1_1Comms_1_1DataLink_1_1ICANFrameBufferPort" kindref="compound">ICANFrameBufferPort</ref> &amp;</type>
+          <declname>frameBufferPort</declname>
+        </param>
+        <param>
+          <type>HamJet::Drivers::HWMap::CANPort</type>
+          <declname>portID</declname>
+        </param>
+        <briefdescription>
+<para>Add a CANFrameBufferPort, this time with a port number so we can create a correctly numbered <ref refid="classHamJet_1_1Comms_1_1DataLink_1_1AddressRecorder" kindref="compound">AddressRecorder</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Specify CANPort as HWMAP::PortNone to forgo creating an <ref refid="classHamJet_1_1Comms_1_1DataLink_1_1AddressRecorder" kindref="compound">AddressRecorder</ref> for this port while still bridging all ports and recording addresses on other ports. <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>frameBufferPort</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The port to add </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>portID</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The number of the added port </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJDataLinkComms/Interface/HJDataLinkComms/MonitoringBusBridge.h" line="37" column="14"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1DataLink_1_1MonitoringBusBridge_1a17e5fa570dee14660fe60c5e41f2b1b3" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void HamJet::Comms::DataLink::MonitoringBusBridge::ProcessFrame</definition>
+        <argsstring>(const HamJet::Protocols::ISO11783Protocol::CANFrame &amp;frame, HamJet::Drivers::HWMap::CANPort portID) override</argsstring>
+        <name>ProcessFrame</name>
+        <qualifiedname>HamJet::Comms::DataLink::MonitoringBusBridge::ProcessFrame</qualifiedname>
+        <reimplements refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1ad1175ad51ce4c65f1233550da4d5a0a9">ProcessFrame</reimplements>
+        <param>
+          <type>const HamJet::Protocols::ISO11783Protocol::CANFrame &amp;</type>
+          <declname>frame</declname>
+        </param>
+        <param>
+          <type>HamJet::Drivers::HWMap::CANPort</type>
+          <declname>portID</declname>
+        </param>
+        <briefdescription>
+<para>Let the <ref refid="classHamJet_1_1Comms_1_1DataLink_1_1NodeMonitor" kindref="compound">NodeMonitor</ref> know we saw an Address on a Port. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Called in the base HJComms <ref refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge" kindref="compound">BusBridge</ref> Fetch function. <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>frame</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The frame from which the source address will be pulled </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>portID</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The port number the frame is from </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJDataLinkComms/Interface/HJDataLinkComms/MonitoringBusBridge.h" line="45" column="14"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Defines a class that inherits from the HJDataLinkComms <ref refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge" kindref="compound">BusBridge</ref>. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Provides support for usage of <ref refid="classHamJet_1_1Comms_1_1DataLink_1_1NodeMonitor" kindref="compound">NodeMonitor</ref>. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>HamJet::Comms::DataLink::BusBridge</label>
+        <link refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>HamJet::Comms::DataLink::BusBridgeDiagnostics</label>
+        <link refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridgeDiagnostics"/>
+      </node>
+      <node id="4">
+        <label>HamJet::Comms::DataLink::CANFrameBufferPortDiagnostics</label>
+        <link refid="structHamJet_1_1Comms_1_1DataLink_1_1CANFrameBufferPortDiagnostics"/>
+      </node>
+      <node id="3">
+        <label>HamJet::Comms::DataLink::ICANFrameBufferPort</label>
+        <link refid="structHamJet_1_1Comms_1_1DataLink_1_1ICANFrameBufferPort"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>HamJet::Comms::DataLink::MonitoringBusBridge</label>
+        <link refid="classHamJet_1_1Comms_1_1DataLink_1_1MonitoringBusBridge"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>HamJet::Comms::DataLink::BusBridge</label>
+        <link refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>HamJet::Comms::DataLink::BusBridgeDiagnostics</label>
+        <link refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridgeDiagnostics"/>
+      </node>
+      <node id="4">
+        <label>HamJet::Comms::DataLink::CANFrameBufferPortDiagnostics</label>
+        <link refid="structHamJet_1_1Comms_1_1DataLink_1_1CANFrameBufferPortDiagnostics"/>
+      </node>
+      <node id="3">
+        <label>HamJet::Comms::DataLink::ICANFrameBufferPort</label>
+        <link refid="structHamJet_1_1Comms_1_1DataLink_1_1ICANFrameBufferPort"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>HamJet::Comms::DataLink::MonitoringBusBridge</label>
+        <link refid="classHamJet_1_1Comms_1_1DataLink_1_1MonitoringBusBridge"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HJDataLinkComms/Interface/HJDataLinkComms/MonitoringBusBridge.h" line="22" column="1" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJDataLinkComms/Interface/HJDataLinkComms/MonitoringBusBridge.h" bodystart="23" bodyend="46"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridgeDiagnostics_1ae6d9af5929322611e30fe515d2e176ac" prot="protected" virt="non-virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>_bridged</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridgeDiagnostics_1a8a71ea6b5a9b470f7233e2c899f3a746" prot="protected" virt="non-virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>_bridgingErrors</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1a9612feab595f55845893b0f7339ef2ac" prot="protected" virt="non-virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>_fetched</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1a244983705221f2a9853ae2e8b8df3d02" prot="protected" virt="non-virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>_Trace</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1MonitoringBusBridge_1ae7b1b8c866d3bf5312ff3b9c87d65a24" prot="public" virt="non-virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>AddCANFrameBufferPort</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1afd2d151ed790378ecf08768da5a1a441" prot="public" virt="non-virtual" ambiguityscope="HamJet::Comms::DataLink::BusBridge::"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>AddCANFrameBufferPort</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1a0f2301fa991636dcc3043ede193e9b17" prot="public" virt="non-virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>BridgedFrameFilter</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1a1689c5b7816cbbf2c43c4c2a84632ec4" prot="public" virt="non-virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>BridgedFrameFilterFunction</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1af0ffb7172499c0e7b2564b5f6303a1cf" prot="public" virt="non-virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>BridgedFrameFilterFunctor</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1a2955e2d52e10d997d5b20a181bc9c243" prot="public" virt="non-virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>BridgedFrameFilterLambda</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1ad813389d357670badbc1d4197b47ca49" prot="public" virt="non-virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>BusBridge</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridgeDiagnostics_1a39294eadee432a0eefb99a50c738ade7" prot="public" virt="non-virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>BusBridgeDiagnostics</name></member>
+      <member refid="structHamJet_1_1Comms_1_1DataLink_1_1CANFrameBufferPortDiagnostics_1af12c33bbc724ffe85dc0b035ddd621dd" prot="public" virt="non-virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>CANFrameBufferPortDiagnostics</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1a2e0a0c8851a993268165a4a56a0403eb" prot="public" virt="virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>DumpCounters</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1a471ee059ba9da0cd3686cb9ed479d84d" prot="public" virt="virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>Fetch</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1a1c7b690f9a407f6611c9cfa2367c35b7" prot="public" virt="virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>Flush</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1a636bcd07ba20271068ef24adbd863658" prot="public" virt="non-virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>FrameProxy</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1a3bbea03f9f712f37020cef38d2ad0f4f" prot="public" virt="non-virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>FrameProxyFunction</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1aec63b90a309035eaf7aa6102c89225ed" prot="public" virt="non-virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>FrameProxyFunctor</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1af07caa9df7525c28a7782b1452809cb0" prot="public" virt="non-virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>FrameProxyLambda</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridgeDiagnostics_1ace0ace15e808c3ac03eafa4c36d45e2b" prot="public" virt="non-virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>FramesBridged</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1ac19d5e689dc33e1bf4cc99d9422407a2" prot="public" virt="virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>FramesFetched</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1a82d379bf344558a9c3394cc6c1e66178" prot="public" virt="virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>FramesSent</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridgeDiagnostics_1a5923e7561337f0b2e7b87ba4d1aae6e9" prot="public" virt="non-virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>FramesUnbridged</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1a7f0603b1169e394fe1a06444a7151d9c" prot="public" virt="virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>FramesUnfetched</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1a0b7fc9d3a14b03e5113762c3a7d61571" prot="public" virt="virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>FramesUnsent</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1a2bcecf307f6290661895aaa9b05ee2c8" prot="public" virt="virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>HasCommsConnected</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1af98c1be554308725a85611d7c0837b18" prot="public" virt="virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>HasFrameBuffersToFetch</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1ac9067dd7c8c6c00136913abd2ebc3fb6" prot="public" virt="virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>HasFrameBuffersToSend</name></member>
+      <member refid="structHamJet_1_1Comms_1_1DataLink_1_1ICANFrameBufferPort_1af95a14ff04d5937f1019024f007334cd" prot="public" virt="non-virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>ICANFrameBufferPort</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1MonitoringBusBridge_1aa08f3b23b6583e6e78882c8ba5c17830" prot="public" virt="non-virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>MonitoringBusBridge</name></member>
+      <member refid="structHamJet_1_1Comms_1_1DataLink_1_1ICANFrameBufferPort_1a2c6952c780faf0ee544a00363e165a65" prot="public" virt="non-virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>PortID</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1MonitoringBusBridge_1a17e5fa570dee14660fe60c5e41f2b1b3" prot="private" virt="virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>ProcessFrame</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1a7ef98995fb5c625101461f3f5098a9a4" prot="public" virt="non-virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>ReceivedFrameFilter</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1aca437e69461d1a649a224caca495ab74" prot="public" virt="non-virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>ReceivedFrameFilterFunction</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1ab5f9ca4525d0075475d750a74dfe8e1d" prot="public" virt="non-virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>ReceivedFrameFilterFunctor</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1a764152878201481c063158beeab44aa5" prot="public" virt="non-virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>ReceivedFrameFilterLambda</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1a96efe381c8606c4490a62ee172034d7d" prot="public" virt="virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>Send</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1a503aa2fba989d800b87daa1bb7ea6f96" prot="public" virt="non-virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>SentFrameFilter</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1ac4cc308a8f21842075f908109e9fc101" prot="public" virt="non-virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>SentFrameFilterFunction</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1a843c144afdf4401ab931776b5b516968" prot="public" virt="non-virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>SentFrameFilterFunctor</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1a1a48f3384d3397b7f344fbaaafa5670e" prot="public" virt="non-virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>SentFrameFilterLambda</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1ab747f83bcbbdfdef8258433db7dfe376" prot="public" virt="non-virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>SetBridgedFrameFilter</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1ae460aac7163575ca374205824f558ac2" prot="public" virt="non-virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>SetFrameProxy</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1a5e7fd66bb255b9c6aac579e1c94ebf20" prot="public" virt="non-virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>SetReceivedFrameFilter</name></member>
+      <member refid="classHamJet_1_1Comms_1_1DataLink_1_1BusBridge_1aff062087975c16eb1d20e000a2ee3bae" prot="public" virt="non-virtual"><scope>HamJet::Comms::DataLink::MonitoringBusBridge</scope><name>SetSentFrameFilter</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

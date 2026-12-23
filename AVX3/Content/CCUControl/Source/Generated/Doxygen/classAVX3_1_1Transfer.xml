@@ -1,0 +1,1105 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1Transfer" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::Transfer</compoundname>
+    <includes refid="Transfer_8h" local="no">Transfer.h</includes>
+    <innerclass refid="structAVX3_1_1Transfer_1_1ButtonID" prot="private">AVX3::Transfer::ButtonID</innerclass>
+    <sectiondef kind="public-type">
+      <memberdef kind="enum" id="classAVX3_1_1Transfer_1a83dacc14c7613c67413a52fd1d76ba30" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>ControlSetState</name>
+        <qualifiedname>AVX3::Transfer::ControlSetState</qualifiedname>
+        <enumvalue id="classAVX3_1_1Transfer_1a83dacc14c7613c67413a52fd1d76ba30ad3d57868b6ff9839eff631d2cc8acbce" prot="public">
+          <name>Unsafe</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1Transfer_1a83dacc14c7613c67413a52fd1d76ba30ac6eea0560cd6f377e78dff2c85cc9122" prot="public">
+          <name>Safe</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1Transfer_1a83dacc14c7613c67413a52fd1d76ba30ab4080bdf74febf04d578ff105cce9d3f" prot="public">
+          <name>Unsupported</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="36" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" bodystart="37" bodyend="41"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-type">
+      <memberdef kind="enum" id="classAVX3_1_1Transfer_1a318d659e63301391fd6d49c0d20ffcf1" prot="private" static="no" strong="yes">
+        <type></type>
+        <name>AlignmentResult</name>
+        <qualifiedname>AVX3::Transfer::AlignmentResult</qualifiedname>
+        <enumvalue id="classAVX3_1_1Transfer_1a318d659e63301391fd6d49c0d20ffcf1ada3b8c94688664ec726008f688312857" prot="private">
+          <name>NotPossible</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1Transfer_1a318d659e63301391fd6d49c0d20ffcf1a8e5af8c43d5b3acc97de4f3cbffb96f1" prot="private">
+          <name>NotAligned</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1Transfer_1a318d659e63301391fd6d49c0d20ffcf1a1d5b772bea21e5e949413e09eedf17de" prot="private">
+          <name>Aligned</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>The result of an Alignment check We need to show the user different things depending on whether alignment is possible. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="105" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" bodystart="106" bodyend="110"/>
+      </memberdef>
+      <memberdef kind="enum" id="classAVX3_1_1Transfer_1a974ac8403f728d2574e28b22c348481f" prot="private" static="no" strong="yes">
+        <type></type>
+        <name>TransferResult</name>
+        <qualifiedname>AVX3::Transfer::TransferResult</qualifiedname>
+        <enumvalue id="classAVX3_1_1Transfer_1a974ac8403f728d2574e28b22c348481fab4080bdf74febf04d578ff105cce9d3f" prot="private">
+          <name>Unsupported</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1Transfer_1a974ac8403f728d2574e28b22c348481fabb5fe5cd9c8c778e81b05ef53c166612" prot="private">
+          <name>Allowed</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1Transfer_1a974ac8403f728d2574e28b22c348481fa0aa0a6e66602eb1960f7b3917d177605" prot="private">
+          <name>NeedsZeroSpeedIdle</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1Transfer_1a974ac8403f728d2574e28b22c348481fa2cc4c9fa7628e27075f1d32ea413d947" prot="private">
+          <name>NeedsCentredController</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1Transfer_1a974ac8403f728d2574e28b22c348481fae68747d43fa6c1d1e13e6db253f8801b" prot="private">
+          <name>NeedsStandardAlignment</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1Transfer_1a974ac8403f728d2574e28b22c348481fa7f54d2e4cf492c94c8f12d94e356c7fc" prot="private">
+          <name>NeedsUnlock</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1Transfer_1a974ac8403f728d2574e28b22c348481fad8d1464ab943220ddd99891e97060f88" prot="private">
+          <name>NeedsNeutralIdle</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1Transfer_1a974ac8403f728d2574e28b22c348481fa23d96b8bfdba493f367b785dbbc47607" prot="private">
+          <name>NeedsNeutralCentredController</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAVX3_1_1Transfer_1a974ac8403f728d2574e28b22c348481fab6ae124329ab68187b19839375bdabb6" prot="private">
+          <name>UnAlignable</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="112" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" bodystart="113" bodyend="123"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1Transfer_1ac75ca40abba539871074644133814afe" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::Transfer::_Trace</definition>
+        <argsstring></argsstring>
+        <name>_Trace</name>
+        <qualifiedname>AVX3::Transfer::_Trace</qualifiedname>
+        <initializer>= true</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="100" column="27" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" bodystart="100" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Transfer_1a11fe61a816e3785b39ca902ca10009f2" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>HamJet::Types::HJTypes::InputTarget</type>
+        <definition>HamJet::Types::HJTypes::InputTarget AVX3::Transfer::_AllTargets[]</definition>
+        <argsstring>[]</argsstring>
+        <name>_AllTargets</name>
+        <qualifiedname>AVX3::Transfer::_AllTargets</qualifiedname>
+        <initializer>= { HamJet::Types::HJTypes::InputTarget::Centre,
+                                                                           HamJet::Types::HJTypes::InputTarget::Port,
+                                                                           HamJet::Types::HJTypes::InputTarget::Starboard,
+                                                                           HamJet::Types::HJTypes::InputTarget::All
+                                                                         }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="125" column="58" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" bodystart="125" bodyend="129"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Transfer_1aa7d851039174ebb7cff28cb4e1281a28" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>const char *</type>
+        <definition>const char* AVX3::Transfer::_TransferResultStrings[]</definition>
+        <argsstring>[]</argsstring>
+        <name>_TransferResultStrings</name>
+        <qualifiedname>AVX3::Transfer::_TransferResultStrings</qualifiedname>
+        <initializer>= { &quot;Unsupported&quot;, &quot;Allowed&quot;, &quot;NeedsZeroSpeedIdle&quot;,
+                                                              &quot;NeedsCentredController&quot;, &quot;NeedsStandardAlignment&quot;,
+                                                              &quot;NeedsUnlock&quot;,
+                                                              &quot;NeedsNeutralIdle&quot;, &quot;NeedsNeutralCentredController&quot;,
+                                                              &quot;UnAlignable&quot; }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="130" column="33" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" bodystart="130" bodyend="134"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Transfer_1a4cc209645c7268a627b18ac6bf5b2e9f" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceAVX3_1ac49905ddcf2f799226e04c17d73e22dc" kindref="member">LatchingButtonStateReceiver</ref>&lt; ButtonID &gt;</type>
+        <definition>LatchingButtonStateReceiver&lt;ButtonID&gt; AVX3::Transfer::_takeControlButton</definition>
+        <argsstring></argsstring>
+        <name>_takeControlButton</name>
+        <qualifiedname>AVX3::Transfer::_takeControlButton</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="264" column="40" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" bodystart="264" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Transfer_1aae1a2fd11db28e391defca1fd5dc5df7" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteControlSet</ref> *</type>
+        <definition>HamJet::Models::SystemModels::AVX3::RemoteControlSet* AVX3::Transfer::_pcontrolSetInControl</definition>
+        <argsstring></argsstring>
+        <name>_pcontrolSetInControl</name>
+        <qualifiedname>AVX3::Transfer::_pcontrolSetInControl</qualifiedname>
+        <initializer>= nullptr</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="267" column="72" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" bodystart="267" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Transfer_1a5838224c33710e30eecda7c7bc3dc8d8" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::Transfer::_systemModelLoaded</definition>
+        <argsstring></argsstring>
+        <name>_systemModelLoaded</name>
+        <qualifiedname>AVX3::Transfer::_systemModelLoaded</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="268" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" bodystart="268" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Transfer_1ae694288d7683b3fac2f41f4af428c014" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::Transfer::_controlTransferLocked</definition>
+        <argsstring></argsstring>
+        <name>_controlTransferLocked</name>
+        <qualifiedname>AVX3::Transfer::_controlTransferLocked</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="269" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" bodystart="269" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Transfer_1ab95b5ea305053ac1d6d1446af9cd4202" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::Transfer::_lockingIsForbidden</definition>
+        <argsstring></argsstring>
+        <name>_lockingIsForbidden</name>
+        <qualifiedname>AVX3::Transfer::_lockingIsForbidden</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="270" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" bodystart="270" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Transfer_1ae1f52f60a5a2a22cc0836ee1a8d80131" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::Transfer::_swayInputIsFitted</definition>
+        <argsstring></argsstring>
+        <name>_swayInputIsFitted</name>
+        <qualifiedname>AVX3::Transfer::_swayInputIsFitted</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="271" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" bodystart="271" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Transfer_1a5d36ed27d905b7596a1f5d7e9a900922" prot="private" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto AVX3::Transfer::_NVDirectoryID</definition>
+        <argsstring></argsstring>
+        <name>_NVDirectoryID</name>
+        <qualifiedname>AVX3::Transfer::_NVDirectoryID</qualifiedname>
+        <initializer>= (<ref refid="classHamJet_1_1DataAccess_1_1File_1aeaad90e86b4cbef37a95ad879704170e" kindref="member">HamJet::DataAccess::File::DirectoryID</ref>)HamJet::Types::AVX3Types::DirectoryID::PersistentVariables</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="273" column="23" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" bodystart="273" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Transfer_1a2da8ffc78f8151fe26f14ae2d0187984" prot="private" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto AVX3::Transfer::_NVInControlSetContextID</definition>
+        <argsstring></argsstring>
+        <name>_NVInControlSetContextID</name>
+        <qualifiedname>AVX3::Transfer::_NVInControlSetContextID</qualifiedname>
+        <initializer>= <ref refid="File_8h_1a29c67f79d9e6def60288ca5339ddf419" kindref="member">HJ_FILEID_FROM_PGN</ref>( <ref refid="namespaceHamJet_1_1Protocols_1_1AVX3Protocol_1a7c9227c8dcc3745094f09adfb5af914da80e7ad417f909a1a8e30114d66d9d275" kindref="member">HamJet::Protocols::AVX3Protocol::PGNControlSync</ref>)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="274" column="23" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" bodystart="274" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Transfer_1a86a5d5077ab9657b2b3ddd8f35049ca2" prot="private" static="yes" mutable="no">
+        <type>const uint8_t</type>
+        <definition>const uint8_t AVX3::Transfer::_NVFileMajorVersion</definition>
+        <argsstring></argsstring>
+        <name>_NVFileMajorVersion</name>
+        <qualifiedname>AVX3::Transfer::_NVFileMajorVersion</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="275" column="26" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" bodystart="275" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1Transfer_1a7ebd08a7d187797e57797489c82824e6" prot="private" static="yes" mutable="no">
+        <type>const uint8_t</type>
+        <definition>const uint8_t AVX3::Transfer::_NVFileMinorVersion</definition>
+        <argsstring></argsstring>
+        <name>_NVFileMinorVersion</name>
+        <qualifiedname>AVX3::Transfer::_NVFileMinorVersion</qualifiedname>
+        <initializer>= 2</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="276" column="26" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" bodystart="276" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classAVX3_1_1Transfer_1a73ed86dbe49934ce6f3301ac34346ecb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class ::TestThreeAxisControlSetProcessor</definition>
+        <argsstring></argsstring>
+        <name>::TestThreeAxisControlSetProcessor</name>
+        <qualifiedname>AVX3::Transfer::TestThreeAxisControlSetProcessor</qualifiedname>
+        <param>
+          <type>::TestThreeAxisControlSetProcessor</type>
+        </param>
+        <briefdescription>
+<para>Change History: 0.0: InControlSet assumes StandardControlSet 0.1: Added ControlSetType to InControlSet 0.2: Original ControlSetType was DEPRECATED in HJTypes and replaced with an extended version. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="282" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" bodystart="282" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="friend" id="classAVX3_1_1Transfer_1abc78f364e02c30b917b2ae2f716a966f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class ::TestGearboxSTMManager</definition>
+        <argsstring></argsstring>
+        <name>::TestGearboxSTMManager</name>
+        <qualifiedname>AVX3::Transfer::TestGearboxSTMManager</qualifiedname>
+        <param>
+          <type>::TestGearboxSTMManager</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="283" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" bodystart="283" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classAVX3_1_1Transfer_1a18c664a8d43577569c1081ed120d0092" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::Transfer::Tick</definition>
+        <argsstring>()</argsstring>
+        <name>Tick</name>
+        <qualifiedname>AVX3::Transfer::Tick</qualifiedname>
+        <briefdescription>
+<para>Periodically check that the In Control Set is not provided by an HRIU with a Failsafe Disconnected fault. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>We want to unlock and not allow locking in this state (until the Failsafe is reconnected or control is transferred away). While this is safety critical, it does not have to be overly responsive.</para>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 500)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="49" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Transfer_1aa0a75d7c3d2bf5cc82cd4f28236f66c3" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteControlSet</ref> *</type>
+        <definition>static HamJet::Models::SystemModels::AVX3::RemoteControlSet * AVX3::Transfer::ControlSetInControl</definition>
+        <argsstring>()</argsstring>
+        <name>ControlSetInControl</name>
+        <qualifiedname>AVX3::Transfer::ControlSetInControl</qualifiedname>
+        <briefdescription>
+<para>Get the currently In-Control RemoteControlSet. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="53" column="65" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" bodystart="53" bodyend="53"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Transfer_1a6f20de8c0455a09f1db16c4c60ab65ea" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::Transfer::ControlTransferLocked</definition>
+        <argsstring>()</argsstring>
+        <name>ControlTransferLocked</name>
+        <qualifiedname>AVX3::Transfer::ControlTransferLocked</qualifiedname>
+        <briefdescription>
+<para>Getter for Control <ref refid="classAVX3_1_1Transfer" kindref="compound">Transfer</ref> Locked. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="56" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" bodystart="56" bodyend="56"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Transfer_1aa03a4d2619ee44a7dc3c4da1f5bca4b1" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classAVX3_1_1Transfer_1a83dacc14c7613c67413a52fd1d76ba30" kindref="member">ControlSetState</ref></type>
+        <definition>static ControlSetState AVX3::Transfer::ControlSetInSafeState</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::RemoteControlSet &amp;controlSet)</argsstring>
+        <name>ControlSetInSafeState</name>
+        <qualifiedname>AVX3::Transfer::ControlSetInSafeState</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteControlSet</ref> &amp;</type>
+          <declname>controlSet</declname>
+        </param>
+        <briefdescription>
+<para>Check if the given RemoteControlSet is in a safe state to transfer to or to allow override. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>For a Standard Control Set this means it has its reverse levers at Zero Speed and throttles at Idle. For a Three <ref refid="classAVX3_1_1Axis" kindref="compound">Axis</ref> Control Set this means all axes are at centre. For a Navigation Control Set this means NEVER!!! An unsupported Control Set should not be transferred to, but should be override-able. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="64" column="28"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Transfer_1a4f6049a5ee61ac4683b21d4714392e12" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::Transfer::IsSynchronised</definition>
+        <argsstring>()</argsstring>
+        <name>IsSynchronised</name>
+        <qualifiedname>AVX3::Transfer::IsSynchronised</qualifiedname>
+        <briefdescription>
+<para>Check if the Peer RemoteController is Synchronised with us when it comes to the Control Set In-Control. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="68" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Transfer_1a7da7b8a17b64c5fda69979f1bff6b5df" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::Transfer::SetSwayInputIsFitted</definition>
+        <argsstring>(bool swayInputIsFitted)</argsstring>
+        <name>SetSwayInputIsFitted</name>
+        <qualifiedname>AVX3::Transfer::SetSwayInputIsFitted</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>swayInputIsFitted</declname>
+        </param>
+        <briefdescription>
+<para>Set whether system is single jet so transfer rules can ignore sway input. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="72" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" bodystart="72" bodyend="72"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Transfer_1af86421242a0bf7b95f583d138224d3cc" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::Transfer::HandleSystemModelUpdated</definition>
+        <argsstring>()</argsstring>
+        <name>HandleSystemModelUpdated</name>
+        <qualifiedname>AVX3::Transfer::HandleSystemModelUpdated</qualifiedname>
+        <briefdescription>
+<para>Handle the System Model being updated. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(SystemModelUpdated, Function )</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="78" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Transfer_1afdacaf4ff6410f3a87984717325639eb" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::Transfer::HandleTakeControlInputUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::RemoteControlSet &amp;controlSet, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleTakeControlInputUpdated</name>
+        <qualifiedname>AVX3::Transfer::HandleTakeControlInputUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteControlSet</ref> &amp;</type>
+          <declname>controlSet</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(TakeControlInputUpdated, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="82" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Transfer_1ab427df3dde91ce7d6d4ca071326801b3" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::Transfer::HandleControlTransferLockedUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::RemoteController &amp;remoteController, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleControlTransferLockedUpdated</name>
+        <qualifiedname>AVX3::Transfer::HandleControlTransferLockedUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteController" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteController</ref> &amp;</type>
+          <declname>remoteController</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+<para>Handle when the ControlTransferLocked is updated (either by our own Sync or by the Active RemoteController) </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(ControlTransferLockedUpdated, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="89" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Transfer_1a5a1d50bba4d80477fc8e132c793c183b" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::Transfer::HandleInControlSetUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::RemoteController &amp;remoteController, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleInControlSetUpdated</name>
+        <qualifiedname>AVX3::Transfer::HandleInControlSetUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteController" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteController</ref> &amp;</type>
+          <declname>remoteController</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+<para>Handle when the Control Set In-Control is updated (either by our own Sync or by the Active RemoteController) </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(InControlSetUpdated, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="96" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classAVX3_1_1Transfer_1abf767c325235f2aaef315de7a24da2b3" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::Transfer::ControlTransferredOrReasserted</definition>
+        <argsstring>()</argsstring>
+        <name>ControlTransferredOrReasserted</name>
+        <qualifiedname>AVX3::Transfer::ControlTransferredOrReasserted</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Trigger(ControlTransferredOrReasserted, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="138" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Transfer_1a258e6a661bbb899ca2fbf3792b735551" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::Transfer::AllCombinedInputsAtZeroSpeedIdle</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::StandardControlSet &amp;controlSet)</argsstring>
+        <name>AllCombinedInputsAtZeroSpeedIdle</name>
+        <qualifiedname>AVX3::Transfer::AllCombinedInputsAtZeroSpeedIdle</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1StandardControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::StandardControlSet</ref> &amp;</type>
+          <declname>controlSet</declname>
+        </param>
+        <briefdescription>
+<para>Check if the given StandardControlSet has its combined levers at Zero Speed/Idle. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="142" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Transfer_1a542953a5e050fb3fb7bf62670eff67e8" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::Transfer::AllReverseInputsAtZeroSpeed</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::StandardControlSet &amp;controlSet)</argsstring>
+        <name>AllReverseInputsAtZeroSpeed</name>
+        <qualifiedname>AVX3::Transfer::AllReverseInputsAtZeroSpeed</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1StandardControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::StandardControlSet</ref> &amp;</type>
+          <declname>controlSet</declname>
+        </param>
+        <briefdescription>
+<para>Check if the given StandardControlSet has its reverse levers at Zero Speed. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="146" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Transfer_1a6e0f26a86c64774a87fe3b8f11f6bfb5" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::Transfer::AllThrottleInputsAtIdle</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::StandardControlSet &amp;controlSet)</argsstring>
+        <name>AllThrottleInputsAtIdle</name>
+        <qualifiedname>AVX3::Transfer::AllThrottleInputsAtIdle</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1StandardControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::StandardControlSet</ref> &amp;</type>
+          <declname>controlSet</declname>
+        </param>
+        <briefdescription>
+<para>Check if the given StandardControlSet has its throttle levers at Idle. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="150" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Transfer_1a996c3d1e592c37cd0c4a727fc5d2c868" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::Transfer::AllSteeringInputsOK</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::TargetedControlSet &amp;controlSet)</argsstring>
+        <name>AllSteeringInputsOK</name>
+        <qualifiedname>AVX3::Transfer::AllSteeringInputsOK</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1TargetedControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::TargetedControlSet</ref> &amp;</type>
+          <declname>controlSet</declname>
+        </param>
+        <briefdescription>
+<para>Check if the given TargetedControlSet has functional steering inputs. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="154" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Transfer_1a9a312fa8c8a632ddb842e5f2fd2869dc" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::Transfer::AllReverseInputsAtZeroSpeed</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::TargetedControlSet &amp;controlSet)</argsstring>
+        <name>AllReverseInputsAtZeroSpeed</name>
+        <qualifiedname>AVX3::Transfer::AllReverseInputsAtZeroSpeed</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1TargetedControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::TargetedControlSet</ref> &amp;</type>
+          <declname>controlSet</declname>
+        </param>
+        <briefdescription>
+<para>Check if the given TargetedControlSet has its reverse inputs at Zero Speed. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="158" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Transfer_1aaf2cc63007038670d5eee30a22a15dec" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::Transfer::AllThrottleInputsAtIdle</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::TargetedControlSet &amp;controlSet)</argsstring>
+        <name>AllThrottleInputsAtIdle</name>
+        <qualifiedname>AVX3::Transfer::AllThrottleInputsAtIdle</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1TargetedControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::TargetedControlSet</ref> &amp;</type>
+          <declname>controlSet</declname>
+        </param>
+        <briefdescription>
+<para>Check if the given TargetedControlSet has its throttle inputs at Idle. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="162" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Transfer_1ae2b179c449cd15bd505ff0a31c64051c" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::Transfer::SurgeInputAtCentre</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::ThreeAxisControlSet &amp;controlSet)</argsstring>
+        <name>SurgeInputAtCentre</name>
+        <qualifiedname>AVX3::Transfer::SurgeInputAtCentre</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1ThreeAxisControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::ThreeAxisControlSet</ref> &amp;</type>
+          <declname>controlSet</declname>
+        </param>
+        <briefdescription>
+<para>Check if the given ThreeAxisControlSet has its surge input at centre. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="166" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Transfer_1a548782b26c13c093b7934b71b9489567" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::Transfer::SwayInputAtCentre</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::ThreeAxisControlSet &amp;controlSet)</argsstring>
+        <name>SwayInputAtCentre</name>
+        <qualifiedname>AVX3::Transfer::SwayInputAtCentre</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1ThreeAxisControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::ThreeAxisControlSet</ref> &amp;</type>
+          <declname>controlSet</declname>
+        </param>
+        <briefdescription>
+<para>Check if the given ThreeAxisControlSet has its sway input at centre. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="170" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Transfer_1a7dbd776ff6c3cf70aaa4875337767ec4" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::Transfer::YawInputAtCentre</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::ThreeAxisControlSet &amp;controlSet)</argsstring>
+        <name>YawInputAtCentre</name>
+        <qualifiedname>AVX3::Transfer::YawInputAtCentre</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1ThreeAxisControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::ThreeAxisControlSet</ref> &amp;</type>
+          <declname>controlSet</declname>
+        </param>
+        <briefdescription>
+<para>Check if the given ThreeAxisControlSet has its yaw input at centre. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="174" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Transfer_1aa089cfdc9903afa3cd624c5a59d517f3" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>TransferResult</type>
+        <definition>static TransferResult AVX3::Transfer::TransferIsAllowed</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::RemoteControlSet &amp;toControlSet)</argsstring>
+        <name>TransferIsAllowed</name>
+        <qualifiedname>AVX3::Transfer::TransferIsAllowed</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteControlSet</ref> &amp;</type>
+          <declname>toControlSet</declname>
+        </param>
+        <briefdescription>
+<para>Check if the given RemoteControlSet can be transferred to from the currently In-Control Remote Control Set. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="178" column="27"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Transfer_1a5b8610418e61c79328e7c381b4b9c3d1" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::Transfer::TargetIsInTheSameStation</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::RemoteControlSet &amp;toControlSet)</argsstring>
+        <name>TargetIsInTheSameStation</name>
+        <qualifiedname>AVX3::Transfer::TargetIsInTheSameStation</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteControlSet</ref> &amp;</type>
+          <declname>toControlSet</declname>
+        </param>
+        <briefdescription>
+<para>Check if the target control set we are transferring to is in the same station as the current control set. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="182" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Transfer_1aa490518b4fc549f4173fc3d6e5a6f8f0" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::Transfer::AllGearboxesInNeutral</definition>
+        <argsstring>()</argsstring>
+        <name>AllGearboxesInNeutral</name>
+        <qualifiedname>AVX3::Transfer::AllGearboxesInNeutral</qualifiedname>
+        <briefdescription>
+<para>Check if (for all gearboxes that are fitted) that the ShaftEngagementOutput (i.e. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>the demand for the current mode) and ControlShaftEngagementFeedback are both Neutral </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="187" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Transfer_1a8f3a1af8a3a048da452c86ea30f7892a" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>AlignmentResult</type>
+        <definition>static AlignmentResult AVX3::Transfer::AllReverseInputsAligned</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::StandardControlSet &amp;toControlSet, HamJet::Models::SystemModels::AVX3::StandardControlSet &amp;inControl)</argsstring>
+        <name>AllReverseInputsAligned</name>
+        <qualifiedname>AVX3::Transfer::AllReverseInputsAligned</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1StandardControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::StandardControlSet</ref> &amp;</type>
+          <declname>toControlSet</declname>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1StandardControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::StandardControlSet</ref> &amp;</type>
+          <declname>inControl</declname>
+        </param>
+        <briefdescription>
+<para>Check if the given StandardControlSet has its reverse levers aligned with the currently in control StandardControlSet. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="191" column="28"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Transfer_1afad5451c0675241f0a2de01748a5f6e6" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>AlignmentResult</type>
+        <definition>static AlignmentResult AVX3::Transfer::AllThrottleInputsAligned</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::StandardControlSet &amp;toControlSet, HamJet::Models::SystemModels::AVX3::StandardControlSet &amp;inControl)</argsstring>
+        <name>AllThrottleInputsAligned</name>
+        <qualifiedname>AVX3::Transfer::AllThrottleInputsAligned</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1StandardControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::StandardControlSet</ref> &amp;</type>
+          <declname>toControlSet</declname>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1StandardControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::StandardControlSet</ref> &amp;</type>
+          <declname>inControl</declname>
+        </param>
+        <briefdescription>
+<para>Check if the given StandardControlSet has its throttle levers aligned with the currently in control StandardControlSet. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="196" column="28"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Transfer_1a0dfbf068f9585a0b6e562e396d21e489" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>AlignmentResult</type>
+        <definition>static AlignmentResult AVX3::Transfer::AllCombinedInputsAligned</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::StandardControlSet &amp;toControlSet, HamJet::Models::SystemModels::AVX3::StandardControlSet &amp;inControl)</argsstring>
+        <name>AllCombinedInputsAligned</name>
+        <qualifiedname>AVX3::Transfer::AllCombinedInputsAligned</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1StandardControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::StandardControlSet</ref> &amp;</type>
+          <declname>toControlSet</declname>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1StandardControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::StandardControlSet</ref> &amp;</type>
+          <declname>inControl</declname>
+        </param>
+        <briefdescription>
+<para>Check if the given StandardControlSet has its combined levers aligned with the currently in control StandardControlSet. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The given StandardControlSet MUST have Combined Reverse and Throttle Inputs (so check first). if the In-Control Standard Control Set does not, it will return NotPossible. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="203" column="28"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Transfer_1a956205d5e48ad06fe9f39455bc9deab8" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>AlignmentResult</type>
+        <definition>static AlignmentResult AVX3::Transfer::AllInputsAlignedForSurface</definition>
+        <argsstring>(HamJet::Types::HJTypes::ControlSurface surface, HamJet::Models::SystemModels::AVX3::StandardControlSet &amp;toControlSet, HamJet::Models::SystemModels::AVX3::StandardControlSet &amp;inControl)</argsstring>
+        <name>AllInputsAlignedForSurface</name>
+        <qualifiedname>AVX3::Transfer::AllInputsAlignedForSurface</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::ControlSurface</type>
+          <declname>surface</declname>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1StandardControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::StandardControlSet</ref> &amp;</type>
+          <declname>toControlSet</declname>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1StandardControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::StandardControlSet</ref> &amp;</type>
+          <declname>inControl</declname>
+        </param>
+        <briefdescription>
+<para>Check if the given StandardControlSet has its combined levers aligned with the currently in control StandardControlSet. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The given StandardControlSet MUST have Combined Reverse and Throttle Inputs (so check first). if the In-Control Standard Control Set does not, it will return NotPossible. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="210" column="28"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Transfer_1ad1f454816ebf0a092af19f5438c5727b" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>AlignmentResult</type>
+        <definition>static AlignmentResult AVX3::Transfer::AllReverseInputsAlignedToFeedback</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::TargetedControlSet &amp;toControlSet)</argsstring>
+        <name>AllReverseInputsAlignedToFeedback</name>
+        <qualifiedname>AVX3::Transfer::AllReverseInputsAlignedToFeedback</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1TargetedControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::TargetedControlSet</ref> &amp;</type>
+          <declname>toControlSet</declname>
+        </param>
+        <briefdescription>
+<para>Check if the given TargetedControlSet has its reverse inputs aligned with the current FEEDBACK. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Targeted Control Sets are matched to Feedback as this works better with External Controls. See &apos;86216_c HamiltonJet External Control Protocol - J1939 Binding&apos; : Application Notes : 14.6 How can I transfer while moving? &quot;So to transfer while moving the external controller should take the steering, reverse, and
+    throttle status, send those as demands, and then perform a matched transfer.&quot; Steering, Reverse, and Throttle Status come from FEEDBACK - not Demand. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="221" column="28"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Transfer_1a22ad7058bf9d1407832b2ab15e458165" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>AlignmentResult</type>
+        <definition>static AlignmentResult AVX3::Transfer::AllThrottleInputsAlignedToFeedback</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::TargetedControlSet &amp;toControlSet)</argsstring>
+        <name>AllThrottleInputsAlignedToFeedback</name>
+        <qualifiedname>AVX3::Transfer::AllThrottleInputsAlignedToFeedback</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1TargetedControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::TargetedControlSet</ref> &amp;</type>
+          <declname>toControlSet</declname>
+        </param>
+        <briefdescription>
+<para>Check if the given TargetedControlSet has its throttle inputs aligned with the current FEEDBACK Targeted Control Sets are matched to Feedback as this works better with External Controls. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>See &apos;86216_c HamiltonJet External Control Protocol - J1939 Binding&apos; : Application Notes : 14.6 How can I transfer while moving? &quot;So to transfer while moving the external controller should take the steering, reverse, and
+    throttle status, send those as demands, and then perform a matched transfer.&quot; Steering, Reverse, and Throttle Status come from FEEDBACK - not Demand. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="230" column="28"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Transfer_1a9e9ae98568e3bafead7692424b587e3b" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>AlignmentResult</type>
+        <definition>static AlignmentResult AVX3::Transfer::HeadingAndVelocityInputsAlignedToFeedback</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::NavigationControlSet &amp;toControlSet)</argsstring>
+        <name>HeadingAndVelocityInputsAlignedToFeedback</name>
+        <qualifiedname>AVX3::Transfer::HeadingAndVelocityInputsAlignedToFeedback</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1NavigationControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::NavigationControlSet</ref> &amp;</type>
+          <declname>toControlSet</declname>
+        </param>
+        <briefdescription>
+<para>Check if the given NavigationControlSet has its Heading and Velocity inputs aligned with the current VESSEL FEEDBACK. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="234" column="28"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Transfer_1a6ae82fcb6dae7c448662dad49cdefe8f" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::Transfer::UpdateControlSetInControl</definition>
+        <argsstring>(const HamJet::Models::SystemModels::AVX3::ControlSetContext &amp;inControl)</argsstring>
+        <name>UpdateControlSetInControl</name>
+        <qualifiedname>AVX3::Transfer::UpdateControlSetInControl</qualifiedname>
+        <param>
+          <type>const <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1ControlSetContext" kindref="compound">HamJet::Models::SystemModels::AVX3::ControlSetContext</ref> &amp;</type>
+          <declname>inControl</declname>
+        </param>
+        <briefdescription>
+<para>Update the Control Set pointer to match the given InControlSet Indices Used when recovering the last In-Control Set at power-up. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="239" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Transfer_1ab35d2e583b32ff8d8b4814a232a6327d" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::Transfer::SetLockedAndNotify</definition>
+        <argsstring>(bool locked)</argsstring>
+        <name>SetLockedAndNotify</name>
+        <qualifiedname>AVX3::Transfer::SetLockedAndNotify</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>locked</declname>
+        </param>
+        <briefdescription>
+<para>Set control transfer locked and notify user the lock state. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="243" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1Transfer_1a610618d80f1afaf86df0dde1b58bc405" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::Transfer::SaveCurrentState</definition>
+        <argsstring>()</argsstring>
+        <name>SaveCurrentState</name>
+        <qualifiedname>AVX3::Transfer::SaveCurrentState</qualifiedname>
+        <briefdescription>
+<para>Save the current state to Non-Volatile storage To avoid unnecessary writes, this should only be called when the state changes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="248" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" line="33" column="1" bodyfile="C:/Development/AVX3Linux/AVX3/Content/VesselControlCommon/Interface/Transfer.h" bodystart="34" bodyend="284"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1Transfer_1abc78f364e02c30b917b2ae2f716a966f" prot="public" virt="non-virtual"><scope>AVX3::Transfer</scope><name>::TestGearboxSTMManager</name></member>
+      <member refid="classAVX3_1_1Transfer_1a73ed86dbe49934ce6f3301ac34346ecb" prot="public" virt="non-virtual"><scope>AVX3::Transfer</scope><name>::TestThreeAxisControlSetProcessor</name></member>
+      <member refid="classAVX3_1_1Transfer_1a11fe61a816e3785b39ca902ca10009f2" prot="private" virt="non-virtual"><scope>AVX3::Transfer</scope><name>_AllTargets</name></member>
+      <member refid="classAVX3_1_1Transfer_1ae694288d7683b3fac2f41f4af428c014" prot="private" virt="non-virtual"><scope>AVX3::Transfer</scope><name>_controlTransferLocked</name></member>
+      <member refid="classAVX3_1_1Transfer_1ab95b5ea305053ac1d6d1446af9cd4202" prot="private" virt="non-virtual"><scope>AVX3::Transfer</scope><name>_lockingIsForbidden</name></member>
+      <member refid="classAVX3_1_1Transfer_1a5d36ed27d905b7596a1f5d7e9a900922" prot="private" virt="non-virtual"><scope>AVX3::Transfer</scope><name>_NVDirectoryID</name></member>
+      <member refid="classAVX3_1_1Transfer_1a86a5d5077ab9657b2b3ddd8f35049ca2" prot="private" virt="non-virtual"><scope>AVX3::Transfer</scope><name>_NVFileMajorVersion</name></member>
+      <member refid="classAVX3_1_1Transfer_1a7ebd08a7d187797e57797489c82824e6" prot="private" virt="non-virtual"><scope>AVX3::Transfer</scope><name>_NVFileMinorVersion</name></member>
+      <member refid="classAVX3_1_1Transfer_1a2da8ffc78f8151fe26f14ae2d0187984" prot="private" virt="non-virtual"><scope>AVX3::Transfer</scope><name>_NVInControlSetContextID</name></member>
+      <member refid="classAVX3_1_1Transfer_1aae1a2fd11db28e391defca1fd5dc5df7" prot="private" virt="non-virtual"><scope>AVX3::Transfer</scope><name>_pcontrolSetInControl</name></member>
+      <member refid="classAVX3_1_1Transfer_1ae1f52f60a5a2a22cc0836ee1a8d80131" prot="private" virt="non-virtual"><scope>AVX3::Transfer</scope><name>_swayInputIsFitted</name></member>
+      <member refid="classAVX3_1_1Transfer_1a5838224c33710e30eecda7c7bc3dc8d8" prot="private" virt="non-virtual"><scope>AVX3::Transfer</scope><name>_systemModelLoaded</name></member>
+      <member refid="classAVX3_1_1Transfer_1a4cc209645c7268a627b18ac6bf5b2e9f" prot="private" virt="non-virtual"><scope>AVX3::Transfer</scope><name>_takeControlButton</name></member>
+      <member refid="classAVX3_1_1Transfer_1ac75ca40abba539871074644133814afe" prot="private" virt="non-virtual"><scope>AVX3::Transfer</scope><name>_Trace</name></member>
+      <member refid="classAVX3_1_1Transfer_1aa7d851039174ebb7cff28cb4e1281a28" prot="private" virt="non-virtual"><scope>AVX3::Transfer</scope><name>_TransferResultStrings</name></member>
+      <member refid="classAVX3_1_1Transfer_1a318d659e63301391fd6d49c0d20ffcf1" prot="private" virt="non-virtual"><scope>AVX3::Transfer</scope><name>AlignmentResult</name></member>
+      <member refid="classAVX3_1_1Transfer_1a0dfbf068f9585a0b6e562e396d21e489" prot="private" virt="non-virtual"><scope>AVX3::Transfer</scope><name>AllCombinedInputsAligned</name></member>
+      <member refid="classAVX3_1_1Transfer_1a258e6a661bbb899ca2fbf3792b735551" prot="private" virt="non-virtual"><scope>AVX3::Transfer</scope><name>AllCombinedInputsAtZeroSpeedIdle</name></member>
+      <member refid="classAVX3_1_1Transfer_1aa490518b4fc549f4173fc3d6e5a6f8f0" prot="private" virt="non-virtual"><scope>AVX3::Transfer</scope><name>AllGearboxesInNeutral</name></member>
+      <member refid="classAVX3_1_1Transfer_1a956205d5e48ad06fe9f39455bc9deab8" prot="private" virt="non-virtual"><scope>AVX3::Transfer</scope><name>AllInputsAlignedForSurface</name></member>
+      <member refid="classAVX3_1_1Transfer_1a8f3a1af8a3a048da452c86ea30f7892a" prot="private" virt="non-virtual"><scope>AVX3::Transfer</scope><name>AllReverseInputsAligned</name></member>
+      <member refid="classAVX3_1_1Transfer_1ad1f454816ebf0a092af19f5438c5727b" prot="private" virt="non-virtual"><scope>AVX3::Transfer</scope><name>AllReverseInputsAlignedToFeedback</name></member>
+      <member refid="classAVX3_1_1Transfer_1a542953a5e050fb3fb7bf62670eff67e8" prot="private" virt="non-virtual"><scope>AVX3::Transfer</scope><name>AllReverseInputsAtZeroSpeed</name></member>
+      <member refid="classAVX3_1_1Transfer_1a9a312fa8c8a632ddb842e5f2fd2869dc" prot="private" virt="non-virtual"><scope>AVX3::Transfer</scope><name>AllReverseInputsAtZeroSpeed</name></member>
+      <member refid="classAVX3_1_1Transfer_1a996c3d1e592c37cd0c4a727fc5d2c868" prot="private" virt="non-virtual"><scope>AVX3::Transfer</scope><name>AllSteeringInputsOK</name></member>
+      <member refid="classAVX3_1_1Transfer_1afad5451c0675241f0a2de01748a5f6e6" prot="private" virt="non-virtual"><scope>AVX3::Transfer</scope><name>AllThrottleInputsAligned</name></member>
+      <member refid="classAVX3_1_1Transfer_1a22ad7058bf9d1407832b2ab15e458165" prot="private" virt="non-virtual"><scope>AVX3::Transfer</scope><name>AllThrottleInputsAlignedToFeedback</name></member>
+      <member refid="classAVX3_1_1Transfer_1a6e0f26a86c64774a87fe3b8f11f6bfb5" prot="private" virt="non-virtual"><scope>AVX3::Transfer</scope><name>AllThrottleInputsAtIdle</name></member>
+      <member refid="classAVX3_1_1Transfer_1aaf2cc63007038670d5eee30a22a15dec" prot="private" virt="non-virtual"><scope>AVX3::Transfer</scope><name>AllThrottleInputsAtIdle</name></member>
+      <member refid="classAVX3_1_1Transfer_1aa0a75d7c3d2bf5cc82cd4f28236f66c3" prot="public" virt="non-virtual"><scope>AVX3::Transfer</scope><name>ControlSetInControl</name></member>
+      <member refid="classAVX3_1_1Transfer_1aa03a4d2619ee44a7dc3c4da1f5bca4b1" prot="public" virt="non-virtual"><scope>AVX3::Transfer</scope><name>ControlSetInSafeState</name></member>
+      <member refid="classAVX3_1_1Transfer_1a83dacc14c7613c67413a52fd1d76ba30" prot="public" virt="non-virtual"><scope>AVX3::Transfer</scope><name>ControlSetState</name></member>
+      <member refid="classAVX3_1_1Transfer_1a6f20de8c0455a09f1db16c4c60ab65ea" prot="public" virt="non-virtual"><scope>AVX3::Transfer</scope><name>ControlTransferLocked</name></member>
+      <member refid="classAVX3_1_1Transfer_1abf767c325235f2aaef315de7a24da2b3" prot="private" virt="non-virtual"><scope>AVX3::Transfer</scope><name>ControlTransferredOrReasserted</name></member>
+      <member refid="classAVX3_1_1Transfer_1ab427df3dde91ce7d6d4ca071326801b3" prot="public" virt="non-virtual"><scope>AVX3::Transfer</scope><name>HandleControlTransferLockedUpdated</name></member>
+      <member refid="classAVX3_1_1Transfer_1a5a1d50bba4d80477fc8e132c793c183b" prot="public" virt="non-virtual"><scope>AVX3::Transfer</scope><name>HandleInControlSetUpdated</name></member>
+      <member refid="classAVX3_1_1Transfer_1af86421242a0bf7b95f583d138224d3cc" prot="public" virt="non-virtual"><scope>AVX3::Transfer</scope><name>HandleSystemModelUpdated</name></member>
+      <member refid="classAVX3_1_1Transfer_1afdacaf4ff6410f3a87984717325639eb" prot="public" virt="non-virtual"><scope>AVX3::Transfer</scope><name>HandleTakeControlInputUpdated</name></member>
+      <member refid="classAVX3_1_1Transfer_1a9e9ae98568e3bafead7692424b587e3b" prot="private" virt="non-virtual"><scope>AVX3::Transfer</scope><name>HeadingAndVelocityInputsAlignedToFeedback</name></member>
+      <member refid="classAVX3_1_1Transfer_1a4f6049a5ee61ac4683b21d4714392e12" prot="public" virt="non-virtual"><scope>AVX3::Transfer</scope><name>IsSynchronised</name></member>
+      <member refid="classAVX3_1_1Transfer_1a610618d80f1afaf86df0dde1b58bc405" prot="private" virt="non-virtual"><scope>AVX3::Transfer</scope><name>SaveCurrentState</name></member>
+      <member refid="classAVX3_1_1Transfer_1ab35d2e583b32ff8d8b4814a232a6327d" prot="private" virt="non-virtual"><scope>AVX3::Transfer</scope><name>SetLockedAndNotify</name></member>
+      <member refid="classAVX3_1_1Transfer_1a7da7b8a17b64c5fda69979f1bff6b5df" prot="public" virt="non-virtual"><scope>AVX3::Transfer</scope><name>SetSwayInputIsFitted</name></member>
+      <member refid="classAVX3_1_1Transfer_1ae2b179c449cd15bd505ff0a31c64051c" prot="private" virt="non-virtual"><scope>AVX3::Transfer</scope><name>SurgeInputAtCentre</name></member>
+      <member refid="classAVX3_1_1Transfer_1a548782b26c13c093b7934b71b9489567" prot="private" virt="non-virtual"><scope>AVX3::Transfer</scope><name>SwayInputAtCentre</name></member>
+      <member refid="classAVX3_1_1Transfer_1a5b8610418e61c79328e7c381b4b9c3d1" prot="private" virt="non-virtual"><scope>AVX3::Transfer</scope><name>TargetIsInTheSameStation</name></member>
+      <member refid="classAVX3_1_1Transfer_1a18c664a8d43577569c1081ed120d0092" prot="public" virt="non-virtual"><scope>AVX3::Transfer</scope><name>Tick</name></member>
+      <member refid="classAVX3_1_1Transfer_1aa089cfdc9903afa3cd624c5a59d517f3" prot="private" virt="non-virtual"><scope>AVX3::Transfer</scope><name>TransferIsAllowed</name></member>
+      <member refid="classAVX3_1_1Transfer_1a974ac8403f728d2574e28b22c348481f" prot="private" virt="non-virtual"><scope>AVX3::Transfer</scope><name>TransferResult</name></member>
+      <member refid="classAVX3_1_1Transfer_1a6ae82fcb6dae7c448662dad49cdefe8f" prot="private" virt="non-virtual"><scope>AVX3::Transfer</scope><name>UpdateControlSetInControl</name></member>
+      <member refid="classAVX3_1_1Transfer_1a7dbd776ff6c3cf70aaa4875337767ec4" prot="private" virt="non-virtual"><scope>AVX3::Transfer</scope><name>YawInputAtCentre</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

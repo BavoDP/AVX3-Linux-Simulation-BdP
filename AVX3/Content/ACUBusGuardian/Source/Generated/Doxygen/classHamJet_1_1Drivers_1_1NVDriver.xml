@@ -1,0 +1,386 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1Drivers_1_1NVDriver" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>HamJet::Drivers::NVDriver</compoundname>
+    <derivedcompoundref refid="classHamJet_1_1Drivers_1_1FRAMNVDriver" prot="public" virt="non-virtual">HamJet::Drivers::FRAMNVDriver</derivedcompoundref>
+    <derivedcompoundref refid="classHamJet_1_1Drivers_1_1LinuxNVDriver" prot="public" virt="non-virtual">HamJet::Drivers::LinuxNVDriver</derivedcompoundref>
+    <derivedcompoundref refid="classHamJet_1_1Drivers_1_1MockNVDriver" prot="public" virt="non-virtual">HamJet::Drivers::MockNVDriver</derivedcompoundref>
+    <derivedcompoundref refid="classHamJet_1_1Drivers_1_1Win32NVDriver" prot="public" virt="non-virtual">HamJet::Drivers::Win32NVDriver</derivedcompoundref>
+    <includes refid="NVDriver_8h" local="no">NVDriver.h</includes>
+    <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1Drivers_1_1NVDriver_1afcb9f3b34fa5574813ef7df2253ecd00" prot="protected" static="no" mutable="no">
+        <type><ref refid="ErrorNo_8h_1ab953c509ebed17f413898dff3bd07248" kindref="member">ErrorNo</ref></type>
+        <definition>ErrorNo HamJet::Drivers::NVDriver::_status</definition>
+        <argsstring></argsstring>
+        <name>_status</name>
+        <qualifiedname>HamJet::Drivers::NVDriver::_status</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/NVDriver.h" line="91" column="13" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/NVDriver.h" bodystart="91" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1NVDriver_1a04f5440835d1ec507d15bfc76c3f7834" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::Drivers::NVDriver::NVDriver</definition>
+        <argsstring>()</argsstring>
+        <name>NVDriver</name>
+        <qualifiedname>HamJet::Drivers::NVDriver::NVDriver</qualifiedname>
+        <briefdescription>
+<para>Initialises the status of this driver. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/NVDriver.h" line="22" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/NVDriver.h" bodystart="22" bodyend="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1NVDriver_1a608c84771f4d053c8623fcf35a55fe98" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>uint32_t</type>
+        <definition>virtual uint32_t HamJet::Drivers::NVDriver::Erase</definition>
+        <argsstring>(uint32_t address, uint32_t count)=0</argsstring>
+        <name>Erase</name>
+        <qualifiedname>HamJet::Drivers::NVDriver::Erase</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1FRAMNVDriver_1a43c3f0aa269f933cb0c44b118d41196c">Erase</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1LinuxNVDriver_1af0cde2b29491a35586187dcc62447d99">Erase</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1MockNVDriver_1a254d36969c055427ec361fb14121611f">Erase</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1Win32NVDriver_1a25abeadc87b8d9dde96d083c80c76d70">Erase</reimplementedby>
+        <param>
+          <type>uint32_t</type>
+          <declname>address</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>Erase a number of bytes starting at the given address. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>In the case of memory with sectors this may erase more than requested.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>address</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The Address to start the erase </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The number of bytes to erase</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The number of bytes actually erased. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/NVDriver.h" line="33" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1NVDriver_1a7279308afd75b380791ca43b33b3ee4c" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>uint32_t</type>
+        <definition>virtual uint32_t HamJet::Drivers::NVDriver::Write</definition>
+        <argsstring>(uint32_t address, const uint8_t *pbuffer, uint32_t count)=0</argsstring>
+        <name>Write</name>
+        <qualifiedname>HamJet::Drivers::NVDriver::Write</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1FRAMNVDriver_1a7fed09b486c092c3a3937deb522d3cb7">Write</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1LinuxNVDriver_1a6e1d34fe666f5f26464f91c1639eaa91">Write</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1MockNVDriver_1adc67af582fbf7504a77490374825ef5e">Write</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1Win32NVDriver_1ad7df15575909e369bfb333396dab2893">Write</reimplementedby>
+        <param>
+          <type>uint32_t</type>
+          <declname>address</declname>
+        </param>
+        <param>
+          <type>const uint8_t *</type>
+          <declname>pbuffer</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>Write a block of data to the device. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The data to be written may cross sector boundaries if any. WARNING - Some implementations may use DMA to write the data, so pdata must point to a memory location accessible by DMA (i.e. on STM32 F4, not in DATA_SRAM and on the F3, not in CCM_RAM).</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>address</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The Address to start the write </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>pbuffer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The data to write </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The size of the data in bytes</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The number of bytes actually written </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/NVDriver.h" line="47" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1NVDriver_1a621aadafc53855fad456fd35d8dd9541" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>uint32_t</type>
+        <definition>virtual uint32_t HamJet::Drivers::NVDriver::Read</definition>
+        <argsstring>(uint32_t address, uint8_t *pbuffer, uint32_t count)=0</argsstring>
+        <name>Read</name>
+        <qualifiedname>HamJet::Drivers::NVDriver::Read</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1FRAMNVDriver_1acde5743129de797d7a6c852711bfbbbb">Read</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1LinuxNVDriver_1a960450670eacb4b1c3a02ae134a3983a">Read</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1MockNVDriver_1a4240c8ddacdd8ff55f065523b3e47fe4">Read</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1Win32NVDriver_1a0492d054759856e7f200a2db4dd1f426">Read</reimplementedby>
+        <param>
+          <type>uint32_t</type>
+          <declname>address</declname>
+        </param>
+        <param>
+          <type>uint8_t *</type>
+          <declname>pbuffer</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>Read data from the device into an array WARNING - Some implementations may use DMA to read the data, so pdata must point to a memory location accessible by DMA (i.e. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>on STM32 F4, not in DATA_SRAM and on the F3, not in CCM_RAM).</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>address</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The address to read from </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>pbuffer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A pointer to an array in which the data will be stored </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Size of the data in bytes to access</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The number of bytes read from storage and placed into pbuffer </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/NVDriver.h" line="60" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1NVDriver_1a6c193bc29142a4c3f25cbbd166e57379" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool HamJet::Drivers::NVDriver::Verify</definition>
+        <argsstring>(uint32_t address, const uint8_t *pbuffer, uint32_t count)=0</argsstring>
+        <name>Verify</name>
+        <qualifiedname>HamJet::Drivers::NVDriver::Verify</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1FRAMNVDriver_1ac1a8f89bf6000e2e2075acf3c4f7942f">Verify</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1LinuxNVDriver_1a99a188ad7dce8c97f16a01171a0ba97a">Verify</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1MockNVDriver_1ab2904c35ca7650b2362b052980c90d3d">Verify</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1Win32NVDriver_1a17088af0144f5c03f67f160b86876b0f">Verify</reimplementedby>
+        <param>
+          <type>uint32_t</type>
+          <declname>address</declname>
+        </param>
+        <param>
+          <type>const uint8_t *</type>
+          <declname>pbuffer</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>Verify data read from the device against expected data. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>address</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The address to read from </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>pbuffer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A pointer to an array containing the expected data </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Size of the data in bytes to verify</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if the data on the device matches the data in pbuffer, false otherwise </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/NVDriver.h" line="71" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1NVDriver_1afe55d998e8da3e8f600ea197d45a015c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>uint32_t</type>
+        <definition>virtual uint32_t HamJet::Drivers::NVDriver::Capacity</definition>
+        <argsstring>() const =0</argsstring>
+        <name>Capacity</name>
+        <qualifiedname>HamJet::Drivers::NVDriver::Capacity</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1FRAMNVDriver_1a97260e23cd066605d3bfb699891706fe">Capacity</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1LinuxNVDriver_1a2bd526b677a536ea67a80f94c68f2f88">Capacity</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1MockNVDriver_1a9f7bb9739f66e28f1f9a5caa46b379d3">Capacity</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1Win32NVDriver_1a010c6e1b1c9ffe1a215bb30882ec26a6">Capacity</reimplementedby>
+        <briefdescription>
+<para>Get the total capacity of the device. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Total storage size in bytes </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/NVDriver.h" line="77" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1NVDriver_1a73a6430b8b8562a3298f49f994983fee" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool HamJet::Drivers::NVDriver::CheckDevice</definition>
+        <argsstring>()=0</argsstring>
+        <name>CheckDevice</name>
+        <qualifiedname>HamJet::Drivers::NVDriver::CheckDevice</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1FRAMNVDriver_1a9dbecde083b9d95dd591ba7456e8b65d">CheckDevice</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1LinuxNVDriver_1af39923cfd4188525452617e61ad6e2dc">CheckDevice</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1MB85RSxxxFRAMNVDriver_1afaf30c232177ad52dd361cb722a767a6">CheckDevice</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1MockNVDriver_1aacdb9c7284a10d1117156b622b26221e">CheckDevice</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Drivers_1_1Win32NVDriver_1a0f9d1323aacaa8f842f2f1d87256eda3">CheckDevice</reimplementedby>
+        <briefdescription>
+<para>Check the status of the Non-Volatile storage device. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If possible it will set the Status of the device depending on the outcome.</para>
+<para><simplesect kind="return"><para>True if the device is OK, false otherwise </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/NVDriver.h" line="84" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Drivers_1_1NVDriver_1a42ecd869591d26c30f335c85ac2df74b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="ErrorNo_8h_1ab953c509ebed17f413898dff3bd07248" kindref="member">ErrorNo</ref></type>
+        <definition>ErrorNo HamJet::Drivers::NVDriver::Status</definition>
+        <argsstring>() const</argsstring>
+        <name>Status</name>
+        <qualifiedname>HamJet::Drivers::NVDriver::Status</qualifiedname>
+        <briefdescription>
+<para>Get the status of the device. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/NVDriver.h" line="88" column="13" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/NVDriver.h" bodystart="88" bodyend="88"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Interface to a Non-Volatile storage device (e.g. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>EEPROM, FLASH, etc). </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>HamJet::Drivers::FRAMNVDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1FRAMNVDriver"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>HamJet::Drivers::LinuxNVDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1LinuxNVDriver"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>HamJet::Drivers::MB85RSxxxFRAMNVDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1MB85RSxxxFRAMNVDriver"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>HamJet::Drivers::MockNVDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1MockNVDriver"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>HamJet::Drivers::NVDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1NVDriver"/>
+      </node>
+      <node id="6">
+        <label>HamJet::Drivers::Win32NVDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1Win32NVDriver"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/NVDriver.h" line="17" column="1" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/HJHAL/Interface/HJHAL/NVDriver.h" bodystart="18" bodyend="93"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1Drivers_1_1NVDriver_1afcb9f3b34fa5574813ef7df2253ecd00" prot="protected" virt="non-virtual"><scope>HamJet::Drivers::NVDriver</scope><name>_status</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1NVDriver_1afe55d998e8da3e8f600ea197d45a015c" prot="public" virt="pure-virtual"><scope>HamJet::Drivers::NVDriver</scope><name>Capacity</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1NVDriver_1a73a6430b8b8562a3298f49f994983fee" prot="public" virt="pure-virtual"><scope>HamJet::Drivers::NVDriver</scope><name>CheckDevice</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1NVDriver_1a608c84771f4d053c8623fcf35a55fe98" prot="public" virt="pure-virtual"><scope>HamJet::Drivers::NVDriver</scope><name>Erase</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1NVDriver_1a04f5440835d1ec507d15bfc76c3f7834" prot="public" virt="non-virtual"><scope>HamJet::Drivers::NVDriver</scope><name>NVDriver</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1NVDriver_1a621aadafc53855fad456fd35d8dd9541" prot="public" virt="pure-virtual"><scope>HamJet::Drivers::NVDriver</scope><name>Read</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1NVDriver_1a42ecd869591d26c30f335c85ac2df74b" prot="public" virt="non-virtual"><scope>HamJet::Drivers::NVDriver</scope><name>Status</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1NVDriver_1a6c193bc29142a4c3f25cbbd166e57379" prot="public" virt="pure-virtual"><scope>HamJet::Drivers::NVDriver</scope><name>Verify</name></member>
+      <member refid="classHamJet_1_1Drivers_1_1NVDriver_1a7279308afd75b380791ca43b33b3ee4c" prot="public" virt="pure-virtual"><scope>HamJet::Drivers::NVDriver</scope><name>Write</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

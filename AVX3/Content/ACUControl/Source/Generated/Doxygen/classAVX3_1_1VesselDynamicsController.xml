@@ -1,0 +1,937 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1VesselDynamicsController" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::VesselDynamicsController</compoundname>
+    <includes refid="VesselDynamicsController_8h" local="no">VesselDynamicsController.h</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classAVX3_1_1VesselDynamicsController_1a04d1f3fc95a0aa156d5c07370dc15120" prot="public" static="no">
+        <type>void(float &amp;surgeThrust, float &amp;swayThrust, float &amp;yawThrust, const HamJet::Types::HJTypes::VesselThrustAllocationEnvelope &amp;maximumThrust, const HamJet::Types::HJTypes::VesselThrustAllocationEnvelope &amp;controllerThrust)</type>
+        <definition>using AVX3::VesselDynamicsController::ThrustPostProcessor =  void( float&amp; surgeThrust, float&amp; swayThrust, float&amp; yawThrust,
+                                          const HamJet::Types::HJTypes::VesselThrustAllocationEnvelope&amp; maximumThrust,
+                                          const HamJet::Types::HJTypes::VesselThrustAllocationEnvelope&amp; controllerThrust )</definition>
+        <argsstring></argsstring>
+        <name>ThrustPostProcessor</name>
+        <qualifiedname>AVX3::VesselDynamicsController::ThrustPostProcessor</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="70" column="9" bodyfile="Source/VesselDynamicsController.h" bodystart="70" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1VesselDynamicsController_1a8ce2dfc63264d76ff46550142548ace3" prot="private" static="no" mutable="no">
+        <type><ref refid="classAVX3_1_1AxisController" kindref="compound">AxisController</ref></type>
+        <definition>AxisController AVX3::VesselDynamicsController::_surgeController</definition>
+        <argsstring></argsstring>
+        <name>_surgeController</name>
+        <qualifiedname>AVX3::VesselDynamicsController::_surgeController</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="197" column="24" bodyfile="Source/VesselDynamicsController.h" bodystart="197" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselDynamicsController_1a29d4598efb19177378934454351cd957" prot="private" static="no" mutable="no">
+        <type><ref refid="classAVX3_1_1AxisController" kindref="compound">AxisController</ref></type>
+        <definition>AxisController AVX3::VesselDynamicsController::_swayController</definition>
+        <argsstring></argsstring>
+        <name>_swayController</name>
+        <qualifiedname>AVX3::VesselDynamicsController::_swayController</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="198" column="24" bodyfile="Source/VesselDynamicsController.h" bodystart="198" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselDynamicsController_1a59d5dc6f299c1e4cffb5459ef14d8378" prot="private" static="no" mutable="no">
+        <type><ref refid="classAVX3_1_1AxisController" kindref="compound">AxisController</ref></type>
+        <definition>AxisController AVX3::VesselDynamicsController::_antiSwayController</definition>
+        <argsstring></argsstring>
+        <name>_antiSwayController</name>
+        <qualifiedname>AVX3::VesselDynamicsController::_antiSwayController</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="199" column="24" bodyfile="Source/VesselDynamicsController.h" bodystart="199" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselDynamicsController_1a1476bc3aa9c6e008e51e5b6e2353fb5b" prot="private" static="no" mutable="no">
+        <type><ref refid="classAVX3_1_1AxisController" kindref="compound">AxisController</ref></type>
+        <definition>AxisController AVX3::VesselDynamicsController::_yawController</definition>
+        <argsstring></argsstring>
+        <name>_yawController</name>
+        <qualifiedname>AVX3::VesselDynamicsController::_yawController</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="200" column="24" bodyfile="Source/VesselDynamicsController.h" bodystart="200" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselDynamicsController_1a7623acfeb3393489226ad9f877362033" prot="private" static="no" mutable="no">
+        <type><ref refid="classAVX3_1_1AxisController" kindref="compound">AxisController</ref> *</type>
+        <definition>AxisController* AVX3::VesselDynamicsController::_pactiveSurgeController</definition>
+        <argsstring></argsstring>
+        <name>_pactiveSurgeController</name>
+        <qualifiedname>AVX3::VesselDynamicsController::_pactiveSurgeController</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="202" column="24" bodyfile="Source/VesselDynamicsController.h" bodystart="202" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselDynamicsController_1aa71e68931aa3e585820eceb68ff0b860" prot="private" static="no" mutable="no">
+        <type><ref refid="classAVX3_1_1AxisController" kindref="compound">AxisController</ref> *</type>
+        <definition>AxisController* AVX3::VesselDynamicsController::_pactiveSwayController</definition>
+        <argsstring></argsstring>
+        <name>_pactiveSwayController</name>
+        <qualifiedname>AVX3::VesselDynamicsController::_pactiveSwayController</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="203" column="24" bodyfile="Source/VesselDynamicsController.h" bodystart="203" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselDynamicsController_1a3d521d2e862db63dfb412aa0054dc607" prot="private" static="no" mutable="no">
+        <type><ref refid="classAVX3_1_1AxisController" kindref="compound">AxisController</ref> *</type>
+        <definition>AxisController* AVX3::VesselDynamicsController::_pactiveYawController</definition>
+        <argsstring></argsstring>
+        <name>_pactiveYawController</name>
+        <qualifiedname>AVX3::VesselDynamicsController::_pactiveYawController</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="204" column="24" bodyfile="Source/VesselDynamicsController.h" bodystart="204" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselDynamicsController_1a018d681f6e9e7c4c1fc89b018171a1d5" prot="private" static="no" mutable="no">
+        <type>float</type>
+        <definition>float AVX3::VesselDynamicsController::_surge</definition>
+        <argsstring></argsstring>
+        <name>_surge</name>
+        <qualifiedname>AVX3::VesselDynamicsController::_surge</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="206" column="15" bodyfile="Source/VesselDynamicsController.h" bodystart="206" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselDynamicsController_1a63aea4b81269001294de0b2ae95f6739" prot="private" static="no" mutable="no">
+        <type>float</type>
+        <definition>float AVX3::VesselDynamicsController::_sway</definition>
+        <argsstring></argsstring>
+        <name>_sway</name>
+        <qualifiedname>AVX3::VesselDynamicsController::_sway</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="207" column="15" bodyfile="Source/VesselDynamicsController.h" bodystart="207" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselDynamicsController_1a28e241733d0f7ad80ad23400ff76412e" prot="private" static="no" mutable="no">
+        <type>float</type>
+        <definition>float AVX3::VesselDynamicsController::_yaw</definition>
+        <argsstring></argsstring>
+        <name>_yaw</name>
+        <qualifiedname>AVX3::VesselDynamicsController::_yaw</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="208" column="15" bodyfile="Source/VesselDynamicsController.h" bodystart="208" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselDynamicsController_1a845cee63a33aa7fcade3e1ce767b0eb0" prot="private" static="no" mutable="no">
+        <type>HamJet::Types::HJTypes::PercentageBipolar</type>
+        <definition>HamJet::Types::HJTypes::PercentageBipolar AVX3::VesselDynamicsController::_surgeThrust</definition>
+        <argsstring></argsstring>
+        <name>_surgeThrust</name>
+        <qualifiedname>AVX3::VesselDynamicsController::_surgeThrust</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="210" column="51" bodyfile="Source/VesselDynamicsController.h" bodystart="210" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselDynamicsController_1ac825bc0e2e40861096dbf937f3292fae" prot="private" static="no" mutable="no">
+        <type>HamJet::Types::HJTypes::PercentageBipolar</type>
+        <definition>HamJet::Types::HJTypes::PercentageBipolar AVX3::VesselDynamicsController::_swayThrust</definition>
+        <argsstring></argsstring>
+        <name>_swayThrust</name>
+        <qualifiedname>AVX3::VesselDynamicsController::_swayThrust</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="211" column="51" bodyfile="Source/VesselDynamicsController.h" bodystart="211" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1VesselDynamicsController_1ad6a64cb6d94a7bed3b044a87365a9721" prot="private" static="no" mutable="no">
+        <type>HamJet::Types::HJTypes::PercentageBipolar</type>
+        <definition>HamJet::Types::HJTypes::PercentageBipolar AVX3::VesselDynamicsController::_yawThrust</definition>
+        <argsstring></argsstring>
+        <name>_yawThrust</name>
+        <qualifiedname>AVX3::VesselDynamicsController::_yawThrust</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="212" column="51" bodyfile="Source/VesselDynamicsController.h" bodystart="212" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classAVX3_1_1VesselDynamicsController_1a93c4fab65e39b04558abe20e4bf8b8bd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::VesselDynamicsController::VesselDynamicsController</definition>
+        <argsstring>()</argsstring>
+        <name>VesselDynamicsController</name>
+        <qualifiedname>AVX3::VesselDynamicsController::VesselDynamicsController</qualifiedname>
+        <briefdescription>
+<para>Create a Controller that wraps all of the AxisControllers and can be stepped in several interesting ways. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Defaults all <ref refid="classAVX3_1_1AxisController" kindref="compound">AxisController</ref> gains to zero. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="52" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselDynamicsController_1a62c0baf03cdb9f3b7d5bbba81b1755ff" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::VesselDynamicsController::SetSurgeGains</definition>
+        <argsstring>(float positionKp, float rateKp, float rateKi, float rateKaw, float rateKffp, float rateKffn, float rateKfftb, float timeStep)</argsstring>
+        <name>SetSurgeGains</name>
+        <qualifiedname>AVX3::VesselDynamicsController::SetSurgeGains</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>positionKp</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>rateKp</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>rateKi</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>rateKaw</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>rateKffp</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>rateKffn</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>rateKfftb</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>timeStep</declname>
+        </param>
+        <briefdescription>
+<para>Set the gains for the Surge <ref refid="classAVX3_1_1Axis" kindref="compound">Axis</ref> Controller. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="56" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselDynamicsController_1acbfebcd65dfadc684e10978f1b3011af" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::VesselDynamicsController::SetSwayGains</definition>
+        <argsstring>(float positionKp, float rateKp, float rateKi, float rateKaw, float timeStep)</argsstring>
+        <name>SetSwayGains</name>
+        <qualifiedname>AVX3::VesselDynamicsController::SetSwayGains</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>positionKp</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>rateKp</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>rateKi</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>rateKaw</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>timeStep</declname>
+        </param>
+        <briefdescription>
+<para>Set the gains for the Sway <ref refid="classAVX3_1_1Axis" kindref="compound">Axis</ref> Controller. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="60" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselDynamicsController_1aade4c5dd7c05aa8c9708ace296136c76" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::VesselDynamicsController::SetAntiSwayGains</definition>
+        <argsstring>(float rateKp)</argsstring>
+        <name>SetAntiSwayGains</name>
+        <qualifiedname>AVX3::VesselDynamicsController::SetAntiSwayGains</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>rateKp</declname>
+        </param>
+        <briefdescription>
+<para>Set the gains for the Anti-Sway <ref refid="classAVX3_1_1Axis" kindref="compound">Axis</ref> Controller. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="64" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselDynamicsController_1aa80cf969f7665b123e2ccd05a9118fc8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::VesselDynamicsController::SetYawGains</definition>
+        <argsstring>(float positionKp, float rateKp, float rateKi, float rateKaw, float rateKffp, float rateKffn, float rateKfftb, float timeStep)</argsstring>
+        <name>SetYawGains</name>
+        <qualifiedname>AVX3::VesselDynamicsController::SetYawGains</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>positionKp</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>rateKp</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>rateKi</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>rateKaw</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>rateKffp</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>rateKffn</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>rateKfftb</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>timeStep</declname>
+        </param>
+        <briefdescription>
+<para>Set the gains for the Yaw <ref refid="classAVX3_1_1Axis" kindref="compound">Axis</ref> Controller. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="68" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselDynamicsController_1a3a8d596e6fce74380930d549a606d6de" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::VesselDynamicsController::StepPositionAndHeadingControl</definition>
+        <argsstring>(const VesselSetPoint &amp;setPoint, const VesselVelocity &amp;velocity, float appliedThrustScalingFactor, const HamJet::Types::HJTypes::VesselThrustAllocationEnvelope &amp;maximumThrust, const HamJet::Types::HJTypes::VesselThrustAllocationEnvelope &amp;controllerThrust, const MaximumVesselVelocity &amp;maximumVelocity)</argsstring>
+        <name>StepPositionAndHeadingControl</name>
+        <qualifiedname>AVX3::VesselDynamicsController::StepPositionAndHeadingControl</qualifiedname>
+        <param>
+          <type>const <ref refid="classAVX3_1_1VesselSetPoint" kindref="compound">VesselSetPoint</ref> &amp;</type>
+          <declname>setPoint</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classAVX3_1_1VesselVelocity" kindref="compound">VesselVelocity</ref> &amp;</type>
+          <declname>velocity</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>appliedThrustScalingFactor</declname>
+        </param>
+        <param>
+          <type>const HamJet::Types::HJTypes::VesselThrustAllocationEnvelope &amp;</type>
+          <declname>maximumThrust</declname>
+        </param>
+        <param>
+          <type>const HamJet::Types::HJTypes::VesselThrustAllocationEnvelope &amp;</type>
+          <declname>controllerThrust</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structAVX3_1_1MaximumVesselVelocity" kindref="compound">MaximumVesselVelocity</ref> &amp;</type>
+          <declname>maximumVelocity</declname>
+        </param>
+        <briefdescription>
+<para>Step the Controllers to control Position and Heading to attempt to remain at the given SetPoint, taking into account the current <ref refid="classAVX3_1_1VesselVelocity" kindref="compound">VesselVelocity</ref> and the ThrustScalingFactor actually applied the last time around. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="78" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselDynamicsController_1a5b1b8982b2f0504b88a5d376b557f0db" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::VesselDynamicsController::StepMooringControl</definition>
+        <argsstring>(const VesselSetPoint &amp;setPoint, const VesselVelocity &amp;velocity, float appliedThrustScalingFactor, const HamJet::Types::HJTypes::VesselThrustAllocationEnvelope &amp;maximumThrust, const HamJet::Types::HJTypes::VesselThrustAllocationEnvelope &amp;controllerThrust, const MaximumVesselVelocity &amp;maximumVelocity)</argsstring>
+        <name>StepMooringControl</name>
+        <qualifiedname>AVX3::VesselDynamicsController::StepMooringControl</qualifiedname>
+        <param>
+          <type>const <ref refid="classAVX3_1_1VesselSetPoint" kindref="compound">VesselSetPoint</ref> &amp;</type>
+          <declname>setPoint</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classAVX3_1_1VesselVelocity" kindref="compound">VesselVelocity</ref> &amp;</type>
+          <declname>velocity</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>appliedThrustScalingFactor</declname>
+        </param>
+        <param>
+          <type>const HamJet::Types::HJTypes::VesselThrustAllocationEnvelope &amp;</type>
+          <declname>maximumThrust</declname>
+        </param>
+        <param>
+          <type>const HamJet::Types::HJTypes::VesselThrustAllocationEnvelope &amp;</type>
+          <declname>controllerThrust</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structAVX3_1_1MaximumVesselVelocity" kindref="compound">MaximumVesselVelocity</ref> &amp;</type>
+          <declname>maximumVelocity</declname>
+        </param>
+        <briefdescription>
+<para>Step the Controllers to control Position and Heading to remain at the given Set Point, while only correcting for Sway Velocity using the Anti-Sway controller, taking into account the current <ref refid="classAVX3_1_1VesselVelocity" kindref="compound">VesselVelocity</ref> and the ThrustScalingFactor actually applied the last time around. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="89" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselDynamicsController_1a4db97da8ff64df307e085a9b798a97c0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::VesselDynamicsController::StepHeadingAndVelocityControl</definition>
+        <argsstring>(const VesselSetPoint &amp;setPoint, const ManoeuvringInput &amp;input, const VesselVelocity &amp;velocity, float appliedThrustScalingFactor, const HamJet::Types::HJTypes::VesselThrustAllocationEnvelope &amp;maximumThrust, const HamJet::Types::HJTypes::VesselThrustAllocationEnvelope &amp;controllerThrust, const MaximumVesselVelocity &amp;maximumVelocity)</argsstring>
+        <name>StepHeadingAndVelocityControl</name>
+        <qualifiedname>AVX3::VesselDynamicsController::StepHeadingAndVelocityControl</qualifiedname>
+        <param>
+          <type>const <ref refid="classAVX3_1_1VesselSetPoint" kindref="compound">VesselSetPoint</ref> &amp;</type>
+          <declname>setPoint</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classAVX3_1_1ManoeuvringInput" kindref="compound">ManoeuvringInput</ref> &amp;</type>
+          <declname>input</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classAVX3_1_1VesselVelocity" kindref="compound">VesselVelocity</ref> &amp;</type>
+          <declname>velocity</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>appliedThrustScalingFactor</declname>
+        </param>
+        <param>
+          <type>const HamJet::Types::HJTypes::VesselThrustAllocationEnvelope &amp;</type>
+          <declname>maximumThrust</declname>
+        </param>
+        <param>
+          <type>const HamJet::Types::HJTypes::VesselThrustAllocationEnvelope &amp;</type>
+          <declname>controllerThrust</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structAVX3_1_1MaximumVesselVelocity" kindref="compound">MaximumVesselVelocity</ref> &amp;</type>
+          <declname>maximumVelocity</declname>
+        </param>
+        <briefdescription>
+<para>Step the Controllers to control Heading and Velocity to remain at the given Heading and matching the given <ref refid="classAVX3_1_1ManoeuvringInput" kindref="compound">ManoeuvringInput</ref> for surge, taking into account the current <ref refid="classAVX3_1_1VesselVelocity" kindref="compound">VesselVelocity</ref> and the ThrustScalingFactor actually applied the last time around. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="99" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselDynamicsController_1ad7ad4b927f6c5794ad1d50e8145b90d8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::VesselDynamicsController::StepHeadingAndSurgeVelocityControl</definition>
+        <argsstring>(const VesselSetPoint &amp;setPoint, const ManoeuvringInput &amp;input, const VesselVelocity &amp;velocity, float appliedThrustScalingFactor, const HamJet::Types::HJTypes::VesselThrustAllocationEnvelope &amp;maximumThrust, const HamJet::Types::HJTypes::VesselThrustAllocationEnvelope &amp;controllerThrust, const MaximumVesselVelocity &amp;maximumVelocity, ThrustPostProcessor *pthrustPostProcessor)</argsstring>
+        <name>StepHeadingAndSurgeVelocityControl</name>
+        <qualifiedname>AVX3::VesselDynamicsController::StepHeadingAndSurgeVelocityControl</qualifiedname>
+        <param>
+          <type>const <ref refid="classAVX3_1_1VesselSetPoint" kindref="compound">VesselSetPoint</ref> &amp;</type>
+          <declname>setPoint</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classAVX3_1_1ManoeuvringInput" kindref="compound">ManoeuvringInput</ref> &amp;</type>
+          <declname>input</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classAVX3_1_1VesselVelocity" kindref="compound">VesselVelocity</ref> &amp;</type>
+          <declname>velocity</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>appliedThrustScalingFactor</declname>
+        </param>
+        <param>
+          <type>const HamJet::Types::HJTypes::VesselThrustAllocationEnvelope &amp;</type>
+          <declname>maximumThrust</declname>
+        </param>
+        <param>
+          <type>const HamJet::Types::HJTypes::VesselThrustAllocationEnvelope &amp;</type>
+          <declname>controllerThrust</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structAVX3_1_1MaximumVesselVelocity" kindref="compound">MaximumVesselVelocity</ref> &amp;</type>
+          <declname>maximumVelocity</declname>
+        </param>
+        <param>
+          <type><ref refid="classAVX3_1_1VesselDynamicsController_1a04d1f3fc95a0aa156d5c07370dc15120" kindref="member">ThrustPostProcessor</ref> *</type>
+          <declname>pthrustPostProcessor</declname>
+        </param>
+        <briefdescription>
+<para>Step the Controllers to control Heading and Surge Velocity to remain at the given Heading and matching the given <ref refid="classAVX3_1_1ManoeuvringInput" kindref="compound">ManoeuvringInput</ref> for surge, taking into account the current <ref refid="classAVX3_1_1VesselVelocity" kindref="compound">VesselVelocity</ref> and the ThrustScalingFactor actually applied the last time around. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="110" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselDynamicsController_1a62f61428a825bc04a115671fdbb2a1db" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::VesselDynamicsController::StepVelocityControl</definition>
+        <argsstring>(const ManoeuvringInput &amp;input, const VesselVelocity &amp;velocity, float appliedThrustScalingFactor, const HamJet::Types::HJTypes::VesselThrustAllocationEnvelope &amp;maximumThrust, const HamJet::Types::HJTypes::VesselThrustAllocationEnvelope &amp;controllerThrust, const MaximumVesselVelocity &amp;maximumVelocity)</argsstring>
+        <name>StepVelocityControl</name>
+        <qualifiedname>AVX3::VesselDynamicsController::StepVelocityControl</qualifiedname>
+        <param>
+          <type>const <ref refid="classAVX3_1_1ManoeuvringInput" kindref="compound">ManoeuvringInput</ref> &amp;</type>
+          <declname>input</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classAVX3_1_1VesselVelocity" kindref="compound">VesselVelocity</ref> &amp;</type>
+          <declname>velocity</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>appliedThrustScalingFactor</declname>
+        </param>
+        <param>
+          <type>const HamJet::Types::HJTypes::VesselThrustAllocationEnvelope &amp;</type>
+          <declname>maximumThrust</declname>
+        </param>
+        <param>
+          <type>const HamJet::Types::HJTypes::VesselThrustAllocationEnvelope &amp;</type>
+          <declname>controllerThrust</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structAVX3_1_1MaximumVesselVelocity" kindref="compound">MaximumVesselVelocity</ref> &amp;</type>
+          <declname>maximumVelocity</declname>
+        </param>
+        <briefdescription>
+<para>Step the Controllers to control Velocity to match the given <ref refid="classAVX3_1_1ManoeuvringInput" kindref="compound">ManoeuvringInput</ref>, taking into account the current <ref refid="classAVX3_1_1VesselVelocity" kindref="compound">VesselVelocity</ref> and the ThrustScalingFactor actually applied the last time around. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="122" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselDynamicsController_1a5036c61084b9c590f404c0bb1464ffbf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::VesselDynamicsController::StepZeroThrustControl</definition>
+        <argsstring>(const HamJet::Types::HJTypes::VesselThrustAllocationEnvelope &amp;maximumThrust)</argsstring>
+        <name>StepZeroThrustControl</name>
+        <qualifiedname>AVX3::VesselDynamicsController::StepZeroThrustControl</qualifiedname>
+        <param>
+          <type>const HamJet::Types::HJTypes::VesselThrustAllocationEnvelope &amp;</type>
+          <declname>maximumThrust</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="128" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselDynamicsController_1a270d52b18b700eef4db90c4b881fa577" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::VesselDynamicsController::StepThrustControl</definition>
+        <argsstring>(CommandedThrust command, const HamJet::Types::HJTypes::VesselThrustAllocationEnvelope &amp;maximumThrust, const HamJet::Types::HJTypes::VesselThrustAllocationEnvelope &amp;controllerThrust)</argsstring>
+        <name>StepThrustControl</name>
+        <qualifiedname>AVX3::VesselDynamicsController::StepThrustControl</qualifiedname>
+        <param>
+          <type><ref refid="structAVX3_1_1CommandedThrust" kindref="compound">CommandedThrust</ref></type>
+          <declname>command</declname>
+        </param>
+        <param>
+          <type>const HamJet::Types::HJTypes::VesselThrustAllocationEnvelope &amp;</type>
+          <declname>maximumThrust</declname>
+        </param>
+        <param>
+          <type>const HamJet::Types::HJTypes::VesselThrustAllocationEnvelope &amp;</type>
+          <declname>controllerThrust</declname>
+        </param>
+        <briefdescription>
+<para>Set the internal control variables to provide a given thrust, without using any controllers. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="132" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselDynamicsController_1a8f9e638ff34e004f97309989532d4946" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::VesselDynamicsController::StepThrustAndYawVelocityControl</definition>
+        <argsstring>(CommandedThrustAndYawVelocity command, const VesselVelocity &amp;velocity, float appliedThrustScalingFactor, const HamJet::Types::HJTypes::VesselThrustAllocationEnvelope &amp;maximumThrust, const HamJet::Types::HJTypes::VesselThrustAllocationEnvelope &amp;controllerThrust, const MaximumVesselVelocity &amp;maximumVelocity)</argsstring>
+        <name>StepThrustAndYawVelocityControl</name>
+        <qualifiedname>AVX3::VesselDynamicsController::StepThrustAndYawVelocityControl</qualifiedname>
+        <param>
+          <type><ref refid="structAVX3_1_1CommandedThrustAndYawVelocity" kindref="compound">CommandedThrustAndYawVelocity</ref></type>
+          <declname>command</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classAVX3_1_1VesselVelocity" kindref="compound">VesselVelocity</ref> &amp;</type>
+          <declname>velocity</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>appliedThrustScalingFactor</declname>
+        </param>
+        <param>
+          <type>const HamJet::Types::HJTypes::VesselThrustAllocationEnvelope &amp;</type>
+          <declname>maximumThrust</declname>
+        </param>
+        <param>
+          <type>const HamJet::Types::HJTypes::VesselThrustAllocationEnvelope &amp;</type>
+          <declname>controllerThrust</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structAVX3_1_1MaximumVesselVelocity" kindref="compound">MaximumVesselVelocity</ref> &amp;</type>
+          <declname>maximumVelocity</declname>
+        </param>
+        <briefdescription>
+<para>Set the internal control variables to provide a given surge and sway thrust, while simultaneously attempting to maintain a constant yaw velocity using the yaw controller. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="139" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselDynamicsController_1a982fe852fb2566e843c4218c9eefce60" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::VesselDynamicsController::Deactivate</definition>
+        <argsstring>()</argsstring>
+        <name>Deactivate</name>
+        <qualifiedname>AVX3::VesselDynamicsController::Deactivate</qualifiedname>
+        <briefdescription>
+<para>Deactivate all Controllers. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>All Thrusts will return 0 until the next time this Processor is Stepped </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="149" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselDynamicsController_1a32c672dadbe4e784cf18b289dca4e4f5" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const <ref refid="classAVX3_1_1AxisController" kindref="compound">AxisController</ref> *</type>
+        <definition>const AxisController * AVX3::VesselDynamicsController::ActiveSurgeController</definition>
+        <argsstring>() const</argsstring>
+        <name>ActiveSurgeController</name>
+        <qualifiedname>AVX3::VesselDynamicsController::ActiveSurgeController</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="151" column="30" bodyfile="Source/VesselDynamicsController.h" bodystart="151" bodyend="151"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselDynamicsController_1a6d9ab3e3fe9709aebcf8967bdf059a0c" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const <ref refid="classAVX3_1_1AxisController" kindref="compound">AxisController</ref> *</type>
+        <definition>const AxisController * AVX3::VesselDynamicsController::ActiveSwayController</definition>
+        <argsstring>() const</argsstring>
+        <name>ActiveSwayController</name>
+        <qualifiedname>AVX3::VesselDynamicsController::ActiveSwayController</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="152" column="30" bodyfile="Source/VesselDynamicsController.h" bodystart="152" bodyend="152"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselDynamicsController_1acbdff7f9ef99e4d669fcbea442460aff" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const <ref refid="classAVX3_1_1AxisController" kindref="compound">AxisController</ref> *</type>
+        <definition>const AxisController * AVX3::VesselDynamicsController::ActiveYawController</definition>
+        <argsstring>() const</argsstring>
+        <name>ActiveYawController</name>
+        <qualifiedname>AVX3::VesselDynamicsController::ActiveYawController</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="153" column="30" bodyfile="Source/VesselDynamicsController.h" bodystart="153" bodyend="153"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselDynamicsController_1a148042bca42611ac5995f3ff4160727d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::PercentageBipolar</type>
+        <definition>HamJet::Types::HJTypes::PercentageBipolar AVX3::VesselDynamicsController::SurgeThrust</definition>
+        <argsstring>() const</argsstring>
+        <name>SurgeThrust</name>
+        <qualifiedname>AVX3::VesselDynamicsController::SurgeThrust</qualifiedname>
+        <briefdescription>
+<para>Get the Surge Thrust to send out after Stepping the Processor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="157" column="51"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselDynamicsController_1adb33d635cffa63c31b423ffc9122cc2f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::PercentageBipolar</type>
+        <definition>HamJet::Types::HJTypes::PercentageBipolar AVX3::VesselDynamicsController::SwayThrust</definition>
+        <argsstring>() const</argsstring>
+        <name>SwayThrust</name>
+        <qualifiedname>AVX3::VesselDynamicsController::SwayThrust</qualifiedname>
+        <briefdescription>
+<para>Get the Sway <ref refid="classAVX3_1_1Input" kindref="compound">Input</ref> to send out after Stepping the Processor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="161" column="51"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselDynamicsController_1a70ae32065ce4c9bda26dbe8e87a361d6" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::PercentageBipolar</type>
+        <definition>HamJet::Types::HJTypes::PercentageBipolar AVX3::VesselDynamicsController::YawThrust</definition>
+        <argsstring>() const</argsstring>
+        <name>YawThrust</name>
+        <qualifiedname>AVX3::VesselDynamicsController::YawThrust</qualifiedname>
+        <briefdescription>
+<para>Get the Yaw <ref refid="classAVX3_1_1Input" kindref="compound">Input</ref> to send out after Stepping the Processor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="165" column="51"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classAVX3_1_1VesselDynamicsController_1a3e2c0648d4c162b0c3d91bde1854a8ed" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::VesselDynamicsController::ScaleToAppliedThrust</definition>
+        <argsstring>(float appliedThrustScalingFactor)</argsstring>
+        <name>ScaleToAppliedThrust</name>
+        <qualifiedname>AVX3::VesselDynamicsController::ScaleToAppliedThrust</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>appliedThrustScalingFactor</declname>
+        </param>
+        <briefdescription>
+<para>Set the internal control variables to some fraction of their current value, given the ThrustScalingFactor that was applied when the last inputs were sent. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This is to avoid winding up the controllers from unachievable thrusts. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="172" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselDynamicsController_1ae2a6bbdce35c97d960a99c2a7c1bc1d7" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::VesselDynamicsController::ScaleToZeroThrust</definition>
+        <argsstring>()</argsstring>
+        <name>ScaleToZeroThrust</name>
+        <qualifiedname>AVX3::VesselDynamicsController::ScaleToZeroThrust</qualifiedname>
+        <briefdescription>
+<para>Set the internal control variables to zero thrust. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Should be used when thrusts are being set directly without using the controllers, so no anti-windup is required. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="178" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselDynamicsController_1a0f3e5c2c10eb75f35f574221e6613a13" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::VesselDynamicsController::ScaleToAppliedYawThrust</definition>
+        <argsstring>(float appliedThrustScalingFactor)</argsstring>
+        <name>ScaleToAppliedYawThrust</name>
+        <qualifiedname>AVX3::VesselDynamicsController::ScaleToAppliedYawThrust</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>appliedThrustScalingFactor</declname>
+        </param>
+        <briefdescription>
+<para>Set the internal yaw control variable to some fraction of its current value, given the ThrustScalingFactor that was applied when the last inputs were sent. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This is to avoid winding up the yaw controller from unachievable thrust.</para>
+<para>Scales the surge and sway control variables to zero, so should be used when those thrusts are being set directly without using the controllers. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="187" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselDynamicsController_1acf2897cf6c80b29565ea6726c116eff7" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::VesselDynamicsController::UpdateThrustFromControlVariables</definition>
+        <argsstring>(const HamJet::Types::HJTypes::VesselThrustAllocationEnvelope &amp;maximumThrust)</argsstring>
+        <name>UpdateThrustFromControlVariables</name>
+        <qualifiedname>AVX3::VesselDynamicsController::UpdateThrustFromControlVariables</qualifiedname>
+        <param>
+          <type>const HamJet::Types::HJTypes::VesselThrustAllocationEnvelope &amp;</type>
+          <declname>maximumThrust</declname>
+        </param>
+        <briefdescription>
+<para>Update the values of [Surge,Sway,Yaw]Thrust from [_surge,_sway,_yaw] Control Variables. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="191" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselDynamicsController_1a373935f0a7f3f65fc5e4ac6ab8fbe726" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::VesselDynamicsController::DeactivateSurge</definition>
+        <argsstring>()</argsstring>
+        <name>DeactivateSurge</name>
+        <qualifiedname>AVX3::VesselDynamicsController::DeactivateSurge</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="193" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselDynamicsController_1acaaa2f575c8b6257005c39ffd3e9f59a" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::VesselDynamicsController::DeactivateSway</definition>
+        <argsstring>()</argsstring>
+        <name>DeactivateSway</name>
+        <qualifiedname>AVX3::VesselDynamicsController::DeactivateSway</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="194" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1VesselDynamicsController_1aebbc291f833bf17658252e1932e32e8a" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::VesselDynamicsController::DeactivateYaw</definition>
+        <argsstring>()</argsstring>
+        <name>DeactivateYaw</name>
+        <qualifiedname>AVX3::VesselDynamicsController::DeactivateYaw</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/VesselDynamicsController.h" line="195" column="14"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Source/VesselDynamicsController.h" line="46" column="5" bodyfile="Source/VesselDynamicsController.h" bodystart="47" bodyend="214"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1VesselDynamicsController_1a59d5dc6f299c1e4cffb5459ef14d8378" prot="private" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>_antiSwayController</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1a7623acfeb3393489226ad9f877362033" prot="private" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>_pactiveSurgeController</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1aa71e68931aa3e585820eceb68ff0b860" prot="private" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>_pactiveSwayController</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1a3d521d2e862db63dfb412aa0054dc607" prot="private" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>_pactiveYawController</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1a018d681f6e9e7c4c1fc89b018171a1d5" prot="private" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>_surge</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1a8ce2dfc63264d76ff46550142548ace3" prot="private" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>_surgeController</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1a845cee63a33aa7fcade3e1ce767b0eb0" prot="private" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>_surgeThrust</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1a63aea4b81269001294de0b2ae95f6739" prot="private" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>_sway</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1a29d4598efb19177378934454351cd957" prot="private" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>_swayController</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1ac825bc0e2e40861096dbf937f3292fae" prot="private" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>_swayThrust</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1a28e241733d0f7ad80ad23400ff76412e" prot="private" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>_yaw</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1a1476bc3aa9c6e008e51e5b6e2353fb5b" prot="private" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>_yawController</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1ad6a64cb6d94a7bed3b044a87365a9721" prot="private" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>_yawThrust</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1a32c672dadbe4e784cf18b289dca4e4f5" prot="public" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>ActiveSurgeController</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1a6d9ab3e3fe9709aebcf8967bdf059a0c" prot="public" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>ActiveSwayController</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1acbdff7f9ef99e4d669fcbea442460aff" prot="public" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>ActiveYawController</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1a982fe852fb2566e843c4218c9eefce60" prot="public" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>Deactivate</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1a373935f0a7f3f65fc5e4ac6ab8fbe726" prot="private" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>DeactivateSurge</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1acaaa2f575c8b6257005c39ffd3e9f59a" prot="private" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>DeactivateSway</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1aebbc291f833bf17658252e1932e32e8a" prot="private" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>DeactivateYaw</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1a3e2c0648d4c162b0c3d91bde1854a8ed" prot="private" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>ScaleToAppliedThrust</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1a0f3e5c2c10eb75f35f574221e6613a13" prot="private" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>ScaleToAppliedYawThrust</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1ae2a6bbdce35c97d960a99c2a7c1bc1d7" prot="private" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>ScaleToZeroThrust</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1aade4c5dd7c05aa8c9708ace296136c76" prot="public" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>SetAntiSwayGains</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1a62c0baf03cdb9f3b7d5bbba81b1755ff" prot="public" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>SetSurgeGains</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1acbfebcd65dfadc684e10978f1b3011af" prot="public" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>SetSwayGains</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1aa80cf969f7665b123e2ccd05a9118fc8" prot="public" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>SetYawGains</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1ad7ad4b927f6c5794ad1d50e8145b90d8" prot="public" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>StepHeadingAndSurgeVelocityControl</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1a4db97da8ff64df307e085a9b798a97c0" prot="public" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>StepHeadingAndVelocityControl</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1a5b1b8982b2f0504b88a5d376b557f0db" prot="public" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>StepMooringControl</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1a3a8d596e6fce74380930d549a606d6de" prot="public" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>StepPositionAndHeadingControl</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1a8f9e638ff34e004f97309989532d4946" prot="public" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>StepThrustAndYawVelocityControl</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1a270d52b18b700eef4db90c4b881fa577" prot="public" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>StepThrustControl</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1a62f61428a825bc04a115671fdbb2a1db" prot="public" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>StepVelocityControl</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1a5036c61084b9c590f404c0bb1464ffbf" prot="public" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>StepZeroThrustControl</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1a148042bca42611ac5995f3ff4160727d" prot="public" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>SurgeThrust</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1adb33d635cffa63c31b423ffc9122cc2f" prot="public" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>SwayThrust</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1a04d1f3fc95a0aa156d5c07370dc15120" prot="public" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>ThrustPostProcessor</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1acf2897cf6c80b29565ea6726c116eff7" prot="private" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>UpdateThrustFromControlVariables</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1a93c4fab65e39b04558abe20e4bf8b8bd" prot="public" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>VesselDynamicsController</name></member>
+      <member refid="classAVX3_1_1VesselDynamicsController_1a70ae32065ce4c9bda26dbe8e87a361d6" prot="public" virt="non-virtual"><scope>AVX3::VesselDynamicsController</scope><name>YawThrust</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

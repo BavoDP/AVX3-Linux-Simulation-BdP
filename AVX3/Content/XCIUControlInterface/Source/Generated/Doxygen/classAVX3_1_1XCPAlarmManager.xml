@@ -1,0 +1,575 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1XCPAlarmManager" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::XCPAlarmManager</compoundname>
+    <includes refid="XCPAlarmManager_8h" local="no">XCPAlarmManager.h</includes>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classAVX3_1_1XCPAlarmManager_1ad4b345b93635bccd9b8a349ff2e97429" prot="private" static="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Collections_1_1FixedSizeList" kindref="compound">HamJet::RTE::Collections::FixedSizeList</ref>&lt; <ref refid="structAVX3_1_1TrackedAlarm" kindref="compound">TrackedAlarm</ref>, _MaxAlarms &gt;</type>
+        <definition>using AVX3::XCPAlarmManager::TrackedAlarmList =  HamJet::RTE::Collections::FixedSizeList&lt;TrackedAlarm, _MaxAlarms &gt;</definition>
+        <argsstring></argsstring>
+        <name>TrackedAlarmList</name>
+        <qualifiedname>AVX3::XCPAlarmManager::TrackedAlarmList</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPAlarmManager.h" line="103" column="9" bodyfile="Source/XCPAlarmManager.h" bodystart="103" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1XCPAlarmManager_1a82d8e58cf380b9f8fd8c6aa95c474e6d" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::XCPAlarmManager::_Trace</definition>
+        <argsstring></argsstring>
+        <name>_Trace</name>
+        <qualifiedname>AVX3::XCPAlarmManager::_Trace</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPAlarmManager.h" line="100" column="31" bodyfile="Source/XCPAlarmManager.h" bodystart="100" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPAlarmManager_1a47ec4936e077ae3538c0d3cf4e1600bc" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint_fast8_t</type>
+        <definition>uint_fast8_t AVX3::XCPAlarmManager::_MaxAlarms</definition>
+        <argsstring></argsstring>
+        <name>_MaxAlarms</name>
+        <qualifiedname>AVX3::XCPAlarmManager::_MaxAlarms</qualifiedname>
+        <initializer>= <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteNotificationController_1aa0186b3cc0d197eaf5acf6233308f377" kindref="member">HamJet::Models::SystemModels::AVX3::RemoteNotificationController::NotificationListCapacity</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPAlarmManager.h" line="102" column="39" bodyfile="Source/XCPAlarmManager.h" bodystart="102" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPAlarmManager_1af0483847f0b8c2ae194488d55414e547" prot="private" static="yes" mutable="no">
+        <type><ref refid="classAVX3_1_1SummaryNotificationDatabase" kindref="compound">SummaryNotificationDatabase</ref></type>
+        <definition>SummaryNotificationDatabase AVX3::XCPAlarmManager::_notificationDatabase</definition>
+        <argsstring></argsstring>
+        <name>_notificationDatabase</name>
+        <qualifiedname>AVX3::XCPAlarmManager::_notificationDatabase</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPAlarmManager.h" line="115" column="44" bodyfile="Source/XCPAlarmManager.h" bodystart="115" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPAlarmManager_1a5d4fa8e236c6fe2cca799f69ea305b7f" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Collections_1_1FixedSizeList" kindref="compound">TrackedAlarmList</ref></type>
+        <definition>TrackedAlarmList AVX3::XCPAlarmManager::_trackedAlarmList</definition>
+        <argsstring></argsstring>
+        <name>_trackedAlarmList</name>
+        <qualifiedname>AVX3::XCPAlarmManager::_trackedAlarmList</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPAlarmManager.h" line="116" column="33" bodyfile="Source/XCPAlarmManager.h" bodystart="116" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPAlarmManager_1a0f66abd26375226f379ea1210e09fcb8" prot="private" static="yes" mutable="no">
+        <type>HamJet::Protocols::ISO11783Protocol::Address</type>
+        <definition>HamJet::Protocols::ISO11783Protocol::Address AVX3::XCPAlarmManager::_textingSource</definition>
+        <argsstring></argsstring>
+        <name>_textingSource</name>
+        <qualifiedname>AVX3::XCPAlarmManager::_textingSource</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPAlarmManager.h" line="118" column="61" bodyfile="Source/XCPAlarmManager.h" bodystart="118" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPAlarmManager_1aa1a2aa19cff0608144cce3ecd993af5a" prot="private" static="yes" mutable="no">
+        <type>HamJet::Protocols::ISO11783Protocol::Address</type>
+        <definition>HamJet::Protocols::ISO11783Protocol::Address AVX3::XCPAlarmManager::_textDestination</definition>
+        <argsstring></argsstring>
+        <name>_textDestination</name>
+        <qualifiedname>AVX3::XCPAlarmManager::_textDestination</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPAlarmManager.h" line="119" column="61" bodyfile="Source/XCPAlarmManager.h" bodystart="119" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPAlarmManager_1a2d6eb2c0828ba206f1112516520b8cad" prot="private" static="yes" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t AVX3::XCPAlarmManager::_nextAlarmToText</definition>
+        <argsstring></argsstring>
+        <name>_nextAlarmToText</name>
+        <qualifiedname>AVX3::XCPAlarmManager::_nextAlarmToText</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPAlarmManager.h" line="120" column="24" bodyfile="Source/XCPAlarmManager.h" bodystart="120" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPAlarmManager_1a22df1f958090d13494c4256c7e3fd453" prot="private" static="yes" mutable="no">
+        <type><ref refid="classAVX3_1_1RateLimitedSender" kindref="compound">RateLimitedSender</ref></type>
+        <definition>RateLimitedSender AVX3::XCPAlarmManager::_acknowledgeSender</definition>
+        <argsstring></argsstring>
+        <name>_acknowledgeSender</name>
+        <qualifiedname>AVX3::XCPAlarmManager::_acknowledgeSender</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPAlarmManager.h" line="123" column="34" bodyfile="Source/XCPAlarmManager.h" bodystart="123" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classAVX3_1_1XCPAlarmManager_1a8a2cd388fc0835717ad2e4f29fc331c4" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPAlarmManager::HandleSystemModelUpdated</definition>
+        <argsstring>()</argsstring>
+        <name>HandleSystemModelUpdated</name>
+        <qualifiedname>AVX3::XCPAlarmManager::HandleSystemModelUpdated</qualifiedname>
+        <briefdescription>
+<para>Get notified when the System Model has been set-up by an attempt to load a NodeRecord. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(SystemModelUpdated, Function) </title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPAlarmManager.h" line="27" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPAlarmManager_1a99ba1f2fcf81f037e2fa8b3ad844fc4d" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPAlarmManager::TickAlarms</definition>
+        <argsstring>()</argsstring>
+        <name>TickAlarms</name>
+        <qualifiedname>AVX3::XCPAlarmManager::TickAlarms</qualifiedname>
+        <briefdescription>
+<para>Send the next Alarm in the list. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Should cycle through all Alarms in 3 s. So Period is chosen to be 3000 ms / NotificationListCapacity =&gt; 25 ms</para>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 25) </title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPAlarmManager.h" line="33" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPAlarmManager_1a8ad9d11e98c11d17e59084f3a0da3985" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPAlarmManager::TickAlarmText</definition>
+        <argsstring>()</argsstring>
+        <name>TickAlarmText</name>
+        <qualifiedname>AVX3::XCPAlarmManager::TickAlarmText</qualifiedname>
+        <briefdescription>
+<para>If a request is in-progress, send the next Alarm Text in the list. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Only 1 Connected-Mode message can be in flight at any one time, so we time this to allow a decent period between them.</para>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 100) </title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPAlarmManager.h" line="41" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPAlarmManager_1a4f120a5d388e8e9ef82cb7dcd8523344" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPAlarmManager::TickAlarmAcknowledge</definition>
+        <argsstring>()</argsstring>
+        <name>TickAlarmAcknowledge</name>
+        <qualifiedname>AVX3::XCPAlarmManager::TickAlarmAcknowledge</qualifiedname>
+        <briefdescription>
+<para>Alarm Acknowledge is a Source - so we need to send it regularly or else suffer the LOSR Alarm! </para>
+        </briefdescription>
+        <detaileddescription>
+<para>!!</para>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 200) </title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPAlarmManager.h" line="46" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPAlarmManager_1ad8aeaeff69b196f7232b672176aa5195" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::XCPAlarmManager::HandleAlarmTextRequest</definition>
+        <argsstring>(HamJet::Comms::Network::NetworkPortReference sourceNetwork, HamJet::Protocols::ISO11783Protocol::Address sourceAddress, HamJet::Protocols::ISO11783Protocol::Address destinationAddress, HamJet::Protocols::ISO11783Protocol::AcknowledgementMessage &amp;ack)</argsstring>
+        <name>HandleAlarmTextRequest</name>
+        <qualifiedname>AVX3::XCPAlarmManager::HandleAlarmTextRequest</qualifiedname>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+          <declname>sourceNetwork</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::ISO11783Protocol::Address</type>
+          <declname>sourceAddress</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::ISO11783Protocol::Address</type>
+          <declname>destinationAddress</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::ISO11783Protocol::AcknowledgementMessage &amp;</type>
+          <declname>ack</declname>
+        </param>
+        <briefdescription>
+<para>Handle a request for Alarm Text from the External Controller (XCP-side). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>NOTE that a single request is directed at an XCP-Node instance, and therefore for the Text of ALL Alarms managed by that instance.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>sourceNetwork</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Network on which the request was received </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>sourceAddress</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Address from which the request was received </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>destinationAddress</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Address the Request was directed at (must NOT be &apos;Global&apos;) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ack</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Acknowledgement message that can be filled out by the function</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Whether or not to send the Acknowledgement (&apos;true&apos; means &apos;Send ACK/NACK&apos;).</para>
+</simplesect>
+<simplesect kind="par"><title>Attribute: Handler(Request, HamJet::Protocols::XCProtocol::PGNumber::PGNAlarmText) </title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPAlarmManager.h" line="60" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPAlarmManager_1afc031155b9bf392d74b16dfdd574beba" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPAlarmManager::HandleAlarmAcknowledgeMessage</definition>
+        <argsstring>(const HamJet::Protocols::XCProtocol::AlarmAcknowledge &amp;message, HamJet::Comms::Network::NetworkPortReference sourceNetwork, HamJet::Protocols::ISO11783Protocol::Address sourceAddress)</argsstring>
+        <name>HandleAlarmAcknowledgeMessage</name>
+        <qualifiedname>AVX3::XCPAlarmManager::HandleAlarmAcknowledgeMessage</qualifiedname>
+        <param>
+          <type>const HamJet::Protocols::XCProtocol::AlarmAcknowledge &amp;</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+          <declname>sourceNetwork</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::ISO11783Protocol::Address</type>
+          <declname>sourceAddress</declname>
+        </param>
+        <briefdescription>
+<para>Handle a command for Alarm Acknowledgement from the External Controller (XCP-Side). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandPG, HamJet::Protocols::XCProtocol::PGNumber::PGNAlarmAcknowledge) </title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPAlarmManager.h" line="68" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPAlarmManager_1a8429e55d84ddccc467c1bae25f45fa61" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPAlarmManager::HandleRemoteNotificationListUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::RemoteNotificationController &amp;remoteNotificationController, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleRemoteNotificationListUpdated</name>
+        <qualifiedname>AVX3::XCPAlarmManager::HandleRemoteNotificationListUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteNotificationController" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteNotificationController</ref> &amp;</type>
+          <declname>remoteNotificationController</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+<para>Handle when an item in the RemoteNotificationList is updated. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(RemoteNotificationListUpdated, Function) </title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPAlarmManager.h" line="76" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPAlarmManager_1adb2683b55fa39efaf8f81e1b5039b670" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classAVX3_1_1NotificationDatabase" kindref="compound">AVX3::NotificationDatabase</ref> &amp;</type>
+        <definition>static AVX3::NotificationDatabase &amp; AVX3::XCPAlarmManager::NotificationDatabase</definition>
+        <argsstring>()</argsstring>
+        <name>NotificationDatabase</name>
+        <qualifiedname>AVX3::XCPAlarmManager::NotificationDatabase</qualifiedname>
+        <briefdescription>
+<para>Get a reference to the <ref refid="structAVX3_1_1Notification" kindref="compound">Notification</ref> Database being used by the Alarm Manager. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPAlarmManager.h" line="82" column="43" bodyfile="Source/XCPAlarmManager.h" bodystart="82" bodyend="82"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPAlarmManager_1a702f84e6e080d4b22e35941954684b2b" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::XCPAlarmManager::NotificationIsPresent</definition>
+        <argsstring>(HamJet::Types::AVX3Types::NotificationID id)</argsstring>
+        <name>NotificationIsPresent</name>
+        <qualifiedname>AVX3::XCPAlarmManager::NotificationIsPresent</qualifiedname>
+        <param>
+          <type>HamJet::Types::AVX3Types::NotificationID</type>
+          <declname>id</declname>
+        </param>
+        <briefdescription>
+<para>Determine if the notification ID is present on the tracked alarm list. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>If the notification is present return True, otherwise False </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPAlarmManager.h" line="88" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPAlarmManager_1a1930c6101cd3a55babf58e2deafd26f5" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>const <ref refid="structAVX3_1_1TrackedAlarm" kindref="compound">TrackedAlarm</ref> *</type>
+        <definition>static const TrackedAlarm * AVX3::XCPAlarmManager::FindAlarm</definition>
+        <argsstring>(const HamJet::Protocols::XCProtocol::SubSystemReset &amp;resetMessage)</argsstring>
+        <name>FindAlarm</name>
+        <qualifiedname>AVX3::XCPAlarmManager::FindAlarm</qualifiedname>
+        <param>
+          <type>const HamJet::Protocols::XCProtocol::SubSystemReset &amp;</type>
+          <declname>resetMessage</declname>
+        </param>
+        <briefdescription>
+<para>Find a tracked alarm corresponding to the given AlarmReset message Will return nullptr if the alarm is not found. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPAlarmManager.h" line="93" column="35"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classAVX3_1_1XCPAlarmManager_1a8890cd53c7fe4a269f866b07c9b9467b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::XCPAlarmManager::XCPAlarmManager</definition>
+        <argsstring>()=delete</argsstring>
+        <name>XCPAlarmManager</name>
+        <qualifiedname>AVX3::XCPAlarmManager::XCPAlarmManager</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPAlarmManager.h" line="97" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPAlarmManager_1a5922c19fa20853a43ff09a41ae674fcd" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::XCPAlarmManager::~XCPAlarmManager</definition>
+        <argsstring>()=default</argsstring>
+        <name>~XCPAlarmManager</name>
+        <qualifiedname>AVX3::XCPAlarmManager::~XCPAlarmManager</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPAlarmManager.h" line="98" column="9"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classAVX3_1_1XCPAlarmManager_1a72781ece8a8a640d5187854976dc103b" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPAlarmManager::Send</definition>
+        <argsstring>(const TrackedAlarm &amp;alarm)</argsstring>
+        <name>Send</name>
+        <qualifiedname>AVX3::XCPAlarmManager::Send</qualifiedname>
+        <param>
+          <type>const <ref refid="structAVX3_1_1TrackedAlarm" kindref="compound">TrackedAlarm</ref> &amp;</type>
+          <declname>alarm</declname>
+        </param>
+        <briefdescription>
+<para>Announce the Alarm on the External Network (XCP-side) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPAlarmManager.h" line="106" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPAlarmManager_1a310fd105f6a5fbef9394c163e692cfd1" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::XCPAlarmManager::SendText</definition>
+        <argsstring>(const TrackedAlarm &amp;alarm, HamJet::Protocols::ISO11783Protocol::Address source, HamJet::Protocols::ISO11783Protocol::Address destination)</argsstring>
+        <name>SendText</name>
+        <qualifiedname>AVX3::XCPAlarmManager::SendText</qualifiedname>
+        <param>
+          <type>const <ref refid="structAVX3_1_1TrackedAlarm" kindref="compound">TrackedAlarm</ref> &amp;</type>
+          <declname>alarm</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::ISO11783Protocol::Address</type>
+          <declname>source</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::ISO11783Protocol::Address</type>
+          <declname>destination</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPAlarmManager.h" line="107" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPAlarmManager_1a50cc0240dc7b9522cadc4d18f47f5ec6" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::XCPAlarmManager::MatchAlarm</definition>
+        <argsstring>(const TrackedAlarm &amp;item, const HamJet::Models::SystemModels::AVX3::NotificationListItem &amp;notification)</argsstring>
+        <name>MatchAlarm</name>
+        <qualifiedname>AVX3::XCPAlarmManager::MatchAlarm</qualifiedname>
+        <param>
+          <type>const <ref refid="structAVX3_1_1TrackedAlarm" kindref="compound">TrackedAlarm</ref> &amp;</type>
+          <declname>item</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1NotificationListItem" kindref="compound">HamJet::Models::SystemModels::AVX3::NotificationListItem</ref> &amp;</type>
+          <declname>notification</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPAlarmManager.h" line="110" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPAlarmManager_1ae00b026785c897c723081b0183b1d780" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::XCPAlarmManager::MatchAlarm</definition>
+        <argsstring>(const TrackedAlarm &amp;item, const HamJet::Protocols::XCProtocol::AlarmAcknowledge &amp;acknowledge)</argsstring>
+        <name>MatchAlarm</name>
+        <qualifiedname>AVX3::XCPAlarmManager::MatchAlarm</qualifiedname>
+        <param>
+          <type>const <ref refid="structAVX3_1_1TrackedAlarm" kindref="compound">TrackedAlarm</ref> &amp;</type>
+          <declname>item</declname>
+        </param>
+        <param>
+          <type>const HamJet::Protocols::XCProtocol::AlarmAcknowledge &amp;</type>
+          <declname>acknowledge</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPAlarmManager.h" line="111" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPAlarmManager_1a601ad8777a4819794adc163f78993df5" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::XCPAlarmManager::MatchAlarm</definition>
+        <argsstring>(const TrackedAlarm &amp;item, const HamJet::Protocols::XCProtocol::SubSystemReset &amp;acknowledge)</argsstring>
+        <name>MatchAlarm</name>
+        <qualifiedname>AVX3::XCPAlarmManager::MatchAlarm</qualifiedname>
+        <param>
+          <type>const <ref refid="structAVX3_1_1TrackedAlarm" kindref="compound">TrackedAlarm</ref> &amp;</type>
+          <declname>item</declname>
+        </param>
+        <param>
+          <type>const HamJet::Protocols::XCProtocol::SubSystemReset &amp;</type>
+          <declname>acknowledge</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPAlarmManager.h" line="112" column="21"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Management of System Alarms between the <ref refid="namespaceAVX3" kindref="compound">AVX3</ref> System and J1939/ISO11783 Network in an AVX XCP-based System. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Source/XCPAlarmManager.h" line="21" column="5" bodyfile="Source/XCPAlarmManager.h" bodystart="22" bodyend="124"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1XCPAlarmManager_1a22df1f958090d13494c4256c7e3fd453" prot="private" virt="non-virtual"><scope>AVX3::XCPAlarmManager</scope><name>_acknowledgeSender</name></member>
+      <member refid="classAVX3_1_1XCPAlarmManager_1a47ec4936e077ae3538c0d3cf4e1600bc" prot="private" virt="non-virtual"><scope>AVX3::XCPAlarmManager</scope><name>_MaxAlarms</name></member>
+      <member refid="classAVX3_1_1XCPAlarmManager_1a2d6eb2c0828ba206f1112516520b8cad" prot="private" virt="non-virtual"><scope>AVX3::XCPAlarmManager</scope><name>_nextAlarmToText</name></member>
+      <member refid="classAVX3_1_1XCPAlarmManager_1af0483847f0b8c2ae194488d55414e547" prot="private" virt="non-virtual"><scope>AVX3::XCPAlarmManager</scope><name>_notificationDatabase</name></member>
+      <member refid="classAVX3_1_1XCPAlarmManager_1aa1a2aa19cff0608144cce3ecd993af5a" prot="private" virt="non-virtual"><scope>AVX3::XCPAlarmManager</scope><name>_textDestination</name></member>
+      <member refid="classAVX3_1_1XCPAlarmManager_1a0f66abd26375226f379ea1210e09fcb8" prot="private" virt="non-virtual"><scope>AVX3::XCPAlarmManager</scope><name>_textingSource</name></member>
+      <member refid="classAVX3_1_1XCPAlarmManager_1a82d8e58cf380b9f8fd8c6aa95c474e6d" prot="private" virt="non-virtual"><scope>AVX3::XCPAlarmManager</scope><name>_Trace</name></member>
+      <member refid="classAVX3_1_1XCPAlarmManager_1a5d4fa8e236c6fe2cca799f69ea305b7f" prot="private" virt="non-virtual"><scope>AVX3::XCPAlarmManager</scope><name>_trackedAlarmList</name></member>
+      <member refid="classAVX3_1_1XCPAlarmManager_1a1930c6101cd3a55babf58e2deafd26f5" prot="public" virt="non-virtual"><scope>AVX3::XCPAlarmManager</scope><name>FindAlarm</name></member>
+      <member refid="classAVX3_1_1XCPAlarmManager_1afc031155b9bf392d74b16dfdd574beba" prot="public" virt="non-virtual"><scope>AVX3::XCPAlarmManager</scope><name>HandleAlarmAcknowledgeMessage</name></member>
+      <member refid="classAVX3_1_1XCPAlarmManager_1ad8aeaeff69b196f7232b672176aa5195" prot="public" virt="non-virtual"><scope>AVX3::XCPAlarmManager</scope><name>HandleAlarmTextRequest</name></member>
+      <member refid="classAVX3_1_1XCPAlarmManager_1a8429e55d84ddccc467c1bae25f45fa61" prot="public" virt="non-virtual"><scope>AVX3::XCPAlarmManager</scope><name>HandleRemoteNotificationListUpdated</name></member>
+      <member refid="classAVX3_1_1XCPAlarmManager_1a8a2cd388fc0835717ad2e4f29fc331c4" prot="public" virt="non-virtual"><scope>AVX3::XCPAlarmManager</scope><name>HandleSystemModelUpdated</name></member>
+      <member refid="classAVX3_1_1XCPAlarmManager_1a50cc0240dc7b9522cadc4d18f47f5ec6" prot="private" virt="non-virtual"><scope>AVX3::XCPAlarmManager</scope><name>MatchAlarm</name></member>
+      <member refid="classAVX3_1_1XCPAlarmManager_1ae00b026785c897c723081b0183b1d780" prot="private" virt="non-virtual"><scope>AVX3::XCPAlarmManager</scope><name>MatchAlarm</name></member>
+      <member refid="classAVX3_1_1XCPAlarmManager_1a601ad8777a4819794adc163f78993df5" prot="private" virt="non-virtual"><scope>AVX3::XCPAlarmManager</scope><name>MatchAlarm</name></member>
+      <member refid="classAVX3_1_1XCPAlarmManager_1adb2683b55fa39efaf8f81e1b5039b670" prot="public" virt="non-virtual"><scope>AVX3::XCPAlarmManager</scope><name>NotificationDatabase</name></member>
+      <member refid="classAVX3_1_1XCPAlarmManager_1a702f84e6e080d4b22e35941954684b2b" prot="public" virt="non-virtual"><scope>AVX3::XCPAlarmManager</scope><name>NotificationIsPresent</name></member>
+      <member refid="classAVX3_1_1XCPAlarmManager_1a72781ece8a8a640d5187854976dc103b" prot="private" virt="non-virtual"><scope>AVX3::XCPAlarmManager</scope><name>Send</name></member>
+      <member refid="classAVX3_1_1XCPAlarmManager_1a310fd105f6a5fbef9394c163e692cfd1" prot="private" virt="non-virtual"><scope>AVX3::XCPAlarmManager</scope><name>SendText</name></member>
+      <member refid="classAVX3_1_1XCPAlarmManager_1a4f120a5d388e8e9ef82cb7dcd8523344" prot="public" virt="non-virtual"><scope>AVX3::XCPAlarmManager</scope><name>TickAlarmAcknowledge</name></member>
+      <member refid="classAVX3_1_1XCPAlarmManager_1a99ba1f2fcf81f037e2fa8b3ad844fc4d" prot="public" virt="non-virtual"><scope>AVX3::XCPAlarmManager</scope><name>TickAlarms</name></member>
+      <member refid="classAVX3_1_1XCPAlarmManager_1a8ad9d11e98c11d17e59084f3a0da3985" prot="public" virt="non-virtual"><scope>AVX3::XCPAlarmManager</scope><name>TickAlarmText</name></member>
+      <member refid="classAVX3_1_1XCPAlarmManager_1ad4b345b93635bccd9b8a349ff2e97429" prot="private" virt="non-virtual"><scope>AVX3::XCPAlarmManager</scope><name>TrackedAlarmList</name></member>
+      <member refid="classAVX3_1_1XCPAlarmManager_1a8890cd53c7fe4a269f866b07c9b9467b" prot="private" virt="non-virtual"><scope>AVX3::XCPAlarmManager</scope><name>XCPAlarmManager</name></member>
+      <member refid="classAVX3_1_1XCPAlarmManager_1a5922c19fa20853a43ff09a41ae674fcd" prot="private" virt="non-virtual"><scope>AVX3::XCPAlarmManager</scope><name>~XCPAlarmManager</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

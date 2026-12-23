@@ -1,0 +1,248 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1ListViewModel" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::ListViewModel</compoundname>
+    <basecompoundref refid="classAVX3_1_1BaseListViewModel" prot="public" virt="non-virtual">AVX3::BaseListViewModel</basecompoundref>
+    <includes refid="ListViewModel_8h" local="no">ListViewModel.h</includes>
+    <templateparamlist>
+      <param>
+        <type>uint32_t</type>
+        <declname>C</declname>
+        <defname>C</defname>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1ListViewModel_1aa711d1222525d6d3255b742728967552" prot="private" static="no" mutable="no">
+        <type><ref refid="classAVX3_1_1GUIAttributeList" kindref="compound">GUIAttributeList</ref>&lt; const char *, C &gt;</type>
+        <definition>GUIAttributeList&lt;const char*, C&gt; AVX3::ListViewModel&lt; C &gt;::_text</definition>
+        <argsstring></argsstring>
+        <name>_text</name>
+        <qualifiedname>AVX3::ListViewModel::_text</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/GUI/MainArea/MenuScreens/ListViewModel.h" line="183" column="22" bodyfile="Source/GUI/MainArea/MenuScreens/ListViewModel.h" bodystart="183" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1ListViewModel_1a63580b66aac670ac7be6f59693dd04d2" prot="private" static="no" mutable="no">
+        <type>char</type>
+        <definition>char AVX3::ListViewModel&lt; C &gt;::_textBuffer[C][MaximumTextLength]</definition>
+        <argsstring>[C][MaximumTextLength]</argsstring>
+        <name>_textBuffer</name>
+        <qualifiedname>AVX3::ListViewModel::_textBuffer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/GUI/MainArea/MenuScreens/ListViewModel.h" line="184" column="10" bodyfile="Source/GUI/MainArea/MenuScreens/ListViewModel.h" bodystart="184" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classAVX3_1_1ListViewModel_1aace80351063280cd459a5ce844f47e9e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::ListViewModel&lt; C &gt;::ListViewModel</definition>
+        <argsstring>(const char *name, Mode mode, uint32_t itemCount, bool wrap)</argsstring>
+        <name>ListViewModel</name>
+        <qualifiedname>AVX3::ListViewModel::ListViewModel</qualifiedname>
+        <param>
+          <type>const char *</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type><ref refid="classAVX3_1_1BaseListViewModel_1aa3ed37926b95880efdf622f8c86f49c0" kindref="member">Mode</ref></type>
+          <declname>mode</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>itemCount</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>wrap</declname>
+        </param>
+        <briefdescription>
+<para>Construct a <ref refid="classAVX3_1_1ListViewModel" kindref="compound">ListViewModel</ref> with a given name, mode, initial item count, and wrap configuration. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Depending on the <ref refid="classAVX3_1_1BaseListViewModel_1aa3ed37926b95880efdf622f8c86f49c0" kindref="member">Mode</ref> certain operations will have no effect (some aspects are hard-coded in the GUI). If wrap is true, the cursor will wrap back to the start when SelectionDown is called at the end, and vice-versa </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/GUI/MainArea/MenuScreens/ListViewModel.h" line="115" column="5" bodyfile="Source/GUI/MainArea/MenuScreens/ListViewModel.h" bodystart="115" bodyend="117"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ListViewModel_1a7be16380154acbc9aca97d8f546fa9bb" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>void AVX3::ListViewModel&lt; C &gt;::Refresh</definition>
+        <argsstring>() override</argsstring>
+        <name>Refresh</name>
+        <qualifiedname>AVX3::ListViewModel::Refresh</qualifiedname>
+        <reimplements refid="classAVX3_1_1BaseListViewModel_1a1d7b53c159dcbb084af18259b85111e2">Refresh</reimplements>
+        <reimplementedby refid="classAVX3_1_1SelectionListViewModel_1a511174b1fe0cdd5eada180b083712047">Refresh</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classAVX3_1_1ViewModel_1a002fcea7583e254379d6f78ed70316f1" kindref="member">ViewModel::Refresh</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/GUI/MainArea/MenuScreens/ListViewModel.h" line="121" column="10" bodyfile="Source/GUI/MainArea/MenuScreens/ListViewModel.h" bodystart="121" bodyend="129"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ListViewModel_1a87ad87a8131e3d49dda4d308820c0709" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AVX3::ListViewModel&lt; C &gt;::SetText</definition>
+        <argsstring>(uint8_t index, const char *pvalue)</argsstring>
+        <name>SetText</name>
+        <qualifiedname>AVX3::ListViewModel::SetText</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>index</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>pvalue</declname>
+        </param>
+        <briefdescription>
+<para>Set the text in the Text attribute for the given item Note this will copy the value string into a local buffer up to MaximumTextLength. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Note this is independent of the itemCount, you can get a text field that is past the ItemCount index (and therefore inactive) </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/GUI/MainArea/MenuScreens/ListViewModel.h" line="138" column="10" bodyfile="Source/GUI/MainArea/MenuScreens/ListViewModel.h" bodystart="138" bodyend="151"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ListViewModel_1a38f528c00984fc8d79c95aa69e0cc35e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AVX3::ListViewModel&lt; C &gt;::FormatText</definition>
+        <argsstring>(uint8_t index, const char *pformat,...)</argsstring>
+        <name>FormatText</name>
+        <qualifiedname>AVX3::ListViewModel::FormatText</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>index</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>pformat</declname>
+        </param>
+        <param>
+          <type>...</type>
+        </param>
+        <briefdescription>
+<para>Set the text in the Text attribute for the given item Note this will format the value string, and arguments provided, into a local buffer up to MaximumTextLength. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Note this is independent of the itemCount, you can get a text field that is past the ItemCount index (and therefore inactive) </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/GUI/MainArea/MenuScreens/ListViewModel.h" line="160" column="10" bodyfile="Source/GUI/MainArea/MenuScreens/ListViewModel.h" bodystart="160" bodyend="178"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>AVX3::BaseListViewModel</label>
+        <link refid="classAVX3_1_1BaseListViewModel"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>AVX3::ListViewModel&lt; C &gt;</label>
+        <link refid="classAVX3_1_1ListViewModel"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>AVX3::ViewModel</label>
+        <link refid="classAVX3_1_1ViewModel"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="5">
+        <label>AVX3::BaseGUIAttribute</label>
+        <link refid="classAVX3_1_1BaseGUIAttribute"/>
+        <childnode refid="6" relation="usage">
+          <edgelabel>_pdriver</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AVX3::BaseListViewModel</label>
+        <link refid="classAVX3_1_1BaseListViewModel"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>_titleText</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="usage">
+          <edgelabel>_cursor</edgelabel>
+          <edgelabel>_itemCount</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>AVX3::GUIAttribute&lt; const char * &gt;</label>
+        <link refid="classAVX3_1_1GUIAttribute"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>AVX3::GUIAttribute&lt; uint32_t &gt;</label>
+        <link refid="classAVX3_1_1GUIAttribute"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>AVX3::ListViewModel&lt; C &gt;</label>
+        <link refid="classAVX3_1_1ListViewModel"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>AVX3::ViewModel</label>
+        <link refid="classAVX3_1_1ViewModel"/>
+      </node>
+      <node id="6">
+        <label>HamJet::Drivers::PipeDriver</label>
+        <link refid="classHamJet_1_1Drivers_1_1PipeDriver"/>
+      </node>
+    </collaborationgraph>
+    <location file="Source/GUI/MainArea/MenuScreens/ListViewModel.h" line="107" column="1" bodyfile="Source/GUI/MainArea/MenuScreens/ListViewModel.h" bodystart="108" bodyend="185"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1BaseListViewModel_1a48cd8aa571d610773e5af88216fe35a7" prot="protected" virt="non-virtual"><scope>AVX3::ListViewModel</scope><name>_cursor</name></member>
+      <member refid="classAVX3_1_1BaseListViewModel_1ae3aa6bd76cd6ecfddf8731d5a798a81f" prot="protected" virt="non-virtual"><scope>AVX3::ListViewModel</scope><name>_itemCount</name></member>
+      <member refid="classAVX3_1_1BaseListViewModel_1a2d84ef7275c39c30b9757bcf302fed73" prot="protected" virt="non-virtual"><scope>AVX3::ListViewModel</scope><name>_MaximumItemCount</name></member>
+      <member refid="classAVX3_1_1BaseListViewModel_1ad0af91604cc1531a97784f09cee5295e" prot="protected" virt="non-virtual"><scope>AVX3::ListViewModel</scope><name>_Mode</name></member>
+      <member refid="classAVX3_1_1ListViewModel_1aa711d1222525d6d3255b742728967552" prot="private" virt="non-virtual"><scope>AVX3::ListViewModel</scope><name>_text</name></member>
+      <member refid="classAVX3_1_1ListViewModel_1a63580b66aac670ac7be6f59693dd04d2" prot="private" virt="non-virtual"><scope>AVX3::ListViewModel</scope><name>_textBuffer</name></member>
+      <member refid="classAVX3_1_1BaseListViewModel_1a079ba070456f8aecc1d46fdcf965fb04" prot="protected" virt="non-virtual"><scope>AVX3::ListViewModel</scope><name>_titleText</name></member>
+      <member refid="classAVX3_1_1BaseListViewModel_1ad1576b881b73440787dccec23d22f76c" prot="protected" virt="non-virtual"><scope>AVX3::ListViewModel</scope><name>_titleTextBuffer</name></member>
+      <member refid="classAVX3_1_1BaseListViewModel_1a3355c52e4712b31462d50f6f52db73f3" prot="protected" virt="non-virtual"><scope>AVX3::ListViewModel</scope><name>_Wrap</name></member>
+      <member refid="classAVX3_1_1BaseListViewModel_1a9043720bf36fe561baa04ab100a3df63" prot="public" virt="non-virtual"><scope>AVX3::ListViewModel</scope><name>BaseListViewModel</name></member>
+      <member refid="classAVX3_1_1BaseListViewModel_1ae3b0593463aca170b1536b5022697a60" prot="public" virt="non-virtual"><scope>AVX3::ListViewModel</scope><name>Cursor</name></member>
+      <member refid="classAVX3_1_1BaseListViewModel_1ab4b7b6eaeaec57652cf1cc194608aaf9" prot="public" virt="non-virtual"><scope>AVX3::ListViewModel</scope><name>CursorDown</name></member>
+      <member refid="classAVX3_1_1BaseListViewModel_1a32a5acecff4532c3d076b5eccf93810e" prot="public" virt="non-virtual"><scope>AVX3::ListViewModel</scope><name>CursorUp</name></member>
+      <member refid="classAVX3_1_1ListViewModel_1a38f528c00984fc8d79c95aa69e0cc35e" prot="public" virt="non-virtual"><scope>AVX3::ListViewModel</scope><name>FormatText</name></member>
+      <member refid="classAVX3_1_1BaseListViewModel_1a0f37e901265a37e6c03ec2068f0c2de5" prot="public" virt="non-virtual"><scope>AVX3::ListViewModel</scope><name>IsEmpty</name></member>
+      <member refid="classAVX3_1_1BaseListViewModel_1a14af9d4acdafeb6ca7308486021fb2d0" prot="public" virt="non-virtual"><scope>AVX3::ListViewModel</scope><name>ItemCount</name></member>
+      <member refid="classAVX3_1_1ListViewModel_1aace80351063280cd459a5ce844f47e9e" prot="public" virt="non-virtual"><scope>AVX3::ListViewModel</scope><name>ListViewModel</name></member>
+      <member refid="classAVX3_1_1BaseListViewModel_1aa1265552d8e0ce54b94aaa01c97a03bc" prot="public" virt="non-virtual"><scope>AVX3::ListViewModel</scope><name>MaximumItemCount</name></member>
+      <member refid="classAVX3_1_1BaseListViewModel_1a6ee93f572cf1098143a7b3c7dd04afc9" prot="public" virt="non-virtual"><scope>AVX3::ListViewModel</scope><name>MaximumTextLength</name></member>
+      <member refid="classAVX3_1_1BaseListViewModel_1af528310bbee80a0a7fac4502e0c5e9ba" prot="public" virt="non-virtual"><scope>AVX3::ListViewModel</scope><name>MaximumTitleTextLength</name></member>
+      <member refid="classAVX3_1_1BaseListViewModel_1aa3ed37926b95880efdf622f8c86f49c0" prot="public" virt="non-virtual"><scope>AVX3::ListViewModel</scope><name>Mode</name></member>
+      <member refid="classAVX3_1_1ListViewModel_1a7be16380154acbc9aca97d8f546fa9bb" prot="public" virt="virtual"><scope>AVX3::ListViewModel</scope><name>Refresh</name></member>
+      <member refid="classAVX3_1_1BaseListViewModel_1a9409a59680f42d0783a92299331edb96" prot="public" virt="non-virtual"><scope>AVX3::ListViewModel</scope><name>SetCursor</name></member>
+      <member refid="classAVX3_1_1BaseListViewModel_1a2c7aede0da4cd1de487923414cac65ec" prot="public" virt="non-virtual"><scope>AVX3::ListViewModel</scope><name>SetItemCount</name></member>
+      <member refid="classAVX3_1_1ListViewModel_1a87ad87a8131e3d49dda4d308820c0709" prot="public" virt="non-virtual"><scope>AVX3::ListViewModel</scope><name>SetText</name></member>
+      <member refid="classAVX3_1_1BaseListViewModel_1a75068ef8b0dcf580edf9a31a0c8e72ec" prot="public" virt="non-virtual"><scope>AVX3::ListViewModel</scope><name>SetTitleText</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

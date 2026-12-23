@@ -1,0 +1,171 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1HJECSElectricMachineInterface" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::HJECSElectricMachineInterface</compoundname>
+    <basecompoundref refid="classAVX3_1_1ElectricMachineInterface" prot="public" virt="non-virtual">AVX3::ElectricMachineInterface</basecompoundref>
+    <includes refid="HJECSElectricMachineInterface_8h" local="no">HJECSElectricMachineInterface.h</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classAVX3_1_1HJECSElectricMachineInterface_1a4648ce89c794a647c98eb86a51f3f2d3" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::HJECSElectricMachineInterface::HJECSElectricMachineInterface</definition>
+        <argsstring>(HamJet::Types::HJTypes::PropulsionLineLocation location)</argsstring>
+        <name>HJECSElectricMachineInterface</name>
+        <qualifiedname>AVX3::HJECSElectricMachineInterface::HJECSElectricMachineInterface</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::PropulsionLineLocation</type>
+          <declname>location</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/HJECSElectricMachineInterface.h" line="13" column="14" bodyfile="Source/HJECSElectricMachineInterface.h" bodystart="13" bodyend="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1HJECSElectricMachineInterface_1ab73774c1c9be949905e457bb1cee53ba" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool AVX3::HJECSElectricMachineInterface::SetElectricMachineOutput</definition>
+        <argsstring>(HamJet::Types::HJTypes::ElectricMachineMode &amp;mode, HamJet::Types::HJTypes::RPMBipolar rpm, HamJet::Types::HJTypes::PowerUltraHighBipolar power, HamJet::Types::HJTypes::TorqueBipolar torque) override</argsstring>
+        <name>SetElectricMachineOutput</name>
+        <qualifiedname>AVX3::HJECSElectricMachineInterface::SetElectricMachineOutput</qualifiedname>
+        <reimplements refid="classAVX3_1_1ElectricMachineInterface_1aacfda635cea56a0f64d9f39882c8a825">SetElectricMachineOutput</reimplements>
+        <param>
+          <type>HamJet::Types::HJTypes::ElectricMachineMode &amp;</type>
+          <declname>mode</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::RPMBipolar</type>
+          <declname>rpm</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::PowerUltraHighBipolar</type>
+          <declname>power</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::TorqueBipolar</type>
+          <declname>torque</declname>
+        </param>
+        <briefdescription>
+<para>Determines and applies the appropriate output mode and corresponding reference values( RPM, Power, Torque ) to the electric propulsion line, based on system readiness and current feedback. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>mode</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Desired electric machine mode. May be modified to Off if conditions are not met </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>rpm</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>RPM demand </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>power</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Power demand </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>torque</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Torque demand</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>true if the output was successfully set; false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/HJECSElectricMachineInterface.h" line="18" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1HJECSElectricMachineInterface_1acd667ebd28942f4bd3bf63e69fcfd214" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void AVX3::HJECSElectricMachineInterface::PopulateElectricMachineFeedback</definition>
+        <argsstring>(HamJet::Protocols::AVX3Protocol::ElectricMachineFeedback &amp;message) override</argsstring>
+        <name>PopulateElectricMachineFeedback</name>
+        <qualifiedname>AVX3::HJECSElectricMachineInterface::PopulateElectricMachineFeedback</qualifiedname>
+        <reimplements refid="classAVX3_1_1ElectricMachineInterface_1a925d536a22928fe11f04b63465e276ea">PopulateElectricMachineFeedback</reimplements>
+        <param>
+          <type><ref refid="structHamJet_1_1Protocols_1_1AVX3Protocol_1_1ElectricMachineFeedback" kindref="compound">HamJet::Protocols::AVX3Protocol::ElectricMachineFeedback</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/HJECSElectricMachineInterface.h" line="23" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1HJECSElectricMachineInterface_1a9ea81db1d7c33403c82a7f8601ebc772" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>bool AVX3::HJECSElectricMachineInterface::PropulsionPowerLimitIsActive</definition>
+        <argsstring>() const override</argsstring>
+        <name>PropulsionPowerLimitIsActive</name>
+        <qualifiedname>AVX3::HJECSElectricMachineInterface::PropulsionPowerLimitIsActive</qualifiedname>
+        <reimplements refid="classAVX3_1_1ElectricMachineInterface_1ace706b47097e32380b5b46f72000128d">PropulsionPowerLimitIsActive</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/HJECSElectricMachineInterface.h" line="25" column="10" bodyfile="Source/HJECSElectricMachineInterface.h" bodystart="25" bodyend="25"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>AVX3::ElectricMachineInterface</label>
+        <link refid="classAVX3_1_1ElectricMachineInterface"/>
+      </node>
+      <node id="1">
+        <label>AVX3::HJECSElectricMachineInterface</label>
+        <link refid="classAVX3_1_1HJECSElectricMachineInterface"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>AVX3::ElectricMachineInterface</label>
+        <link refid="classAVX3_1_1ElectricMachineInterface"/>
+      </node>
+      <node id="1">
+        <label>AVX3::HJECSElectricMachineInterface</label>
+        <link refid="classAVX3_1_1HJECSElectricMachineInterface"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="Source/HJECSElectricMachineInterface.h" line="10" column="1" bodyfile="Source/HJECSElectricMachineInterface.h" bodystart="11" bodyend="26"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1ElectricMachineInterface_1acfde71c52d976ccfd024733ab756fe1d" prot="protected" virt="non-virtual"><scope>AVX3::HJECSElectricMachineInterface</scope><name>_location</name></member>
+      <member refid="classAVX3_1_1ElectricMachineInterface_1a4ad216a43d4a8aaf78339a70bad25a24" prot="public" virt="non-virtual"><scope>AVX3::HJECSElectricMachineInterface</scope><name>ElectricMachineInterface</name></member>
+      <member refid="classAVX3_1_1ElectricMachineInterface_1a6e2afec4d49376f8ca1e568415d96b0e" prot="public" virt="non-virtual"><scope>AVX3::HJECSElectricMachineInterface</scope><name>ExpectedTickRate</name></member>
+      <member refid="classAVX3_1_1HJECSElectricMachineInterface_1a4648ce89c794a647c98eb86a51f3f2d3" prot="public" virt="non-virtual"><scope>AVX3::HJECSElectricMachineInterface</scope><name>HJECSElectricMachineInterface</name></member>
+      <member refid="classAVX3_1_1ElectricMachineInterface_1a0eaf98acedc279197e29f81dcb66047c" prot="public" virt="non-virtual"><scope>AVX3::HJECSElectricMachineInterface</scope><name>Location</name></member>
+      <member refid="classAVX3_1_1HJECSElectricMachineInterface_1acd667ebd28942f4bd3bf63e69fcfd214" prot="public" virt="virtual"><scope>AVX3::HJECSElectricMachineInterface</scope><name>PopulateElectricMachineFeedback</name></member>
+      <member refid="classAVX3_1_1HJECSElectricMachineInterface_1a9ea81db1d7c33403c82a7f8601ebc772" prot="public" virt="virtual"><scope>AVX3::HJECSElectricMachineInterface</scope><name>PropulsionPowerLimitIsActive</name></member>
+      <member refid="classAVX3_1_1HJECSElectricMachineInterface_1ab73774c1c9be949905e457bb1cee53ba" prot="public" virt="virtual"><scope>AVX3::HJECSElectricMachineInterface</scope><name>SetElectricMachineOutput</name></member>
+      <member refid="classAVX3_1_1ElectricMachineInterface_1a3f2a86ce30c4cb3077b780baf5ccbe98" prot="public" virt="virtual"><scope>AVX3::HJECSElectricMachineInterface</scope><name>Tick</name></member>
+      <member refid="classAVX3_1_1ElectricMachineInterface_1a6510cdf1fc71d636de0d46ea22525496" prot="public" virt="virtual"><scope>AVX3::HJECSElectricMachineInterface</scope><name>~ElectricMachineInterface</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

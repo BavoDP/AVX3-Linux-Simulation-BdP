@@ -1,0 +1,372 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1ElectionMonitor" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::ElectionMonitor</compoundname>
+    <includes refid="ElectionMonitor_8h" local="no">ElectionMonitor.h</includes>
+    <innerclass refid="structAVX3_1_1ElectionMonitor_1_1CandidateTracker" prot="public">AVX3::ElectionMonitor::CandidateTracker</innerclass>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classAVX3_1_1ElectionMonitor_1a5dd76d1309bce3c1fca535c6651d9d56" prot="public" static="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Collections_1_1FixedSizeList" kindref="compound">HamJet::RTE::Collections::FixedSizeList</ref>&lt; HamJet::Types::HJTypes::GUID32, <ref refid="classAVX3_1_1ElectionMonitor_1ab1ae34e8542451af1471e549d7d8764c" kindref="member">MaxNonLeaderCount</ref> &gt;</type>
+        <definition>using AVX3::ElectionMonitor::CandidateLeaderNodesList =  HamJet::RTE::Collections::FixedSizeList&lt;HamJet::Types::HJTypes::GUID32, MaxNonLeaderCount&gt;</definition>
+        <argsstring></argsstring>
+        <name>CandidateLeaderNodesList</name>
+        <qualifiedname>AVX3::ElectionMonitor::CandidateLeaderNodesList</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ElectionMonitor.h" line="59" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ElectionMonitor.h" bodystart="59" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1ElectionMonitor_1ab1ae34e8542451af1471e549d7d8764c" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::ElectionMonitor::MaxNonLeaderCount</definition>
+        <argsstring></argsstring>
+        <name>MaxNonLeaderCount</name>
+        <qualifiedname>AVX3::ElectionMonitor::MaxNonLeaderCount</qualifiedname>
+        <initializer>= 3</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ElectionMonitor.h" line="58" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ElectionMonitor.h" bodystart="58" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1ElectionMonitor_1abc136cfe1b40b5d5e55e5198a784864f" prot="private" static="yes" mutable="no">
+        <type>const bool</type>
+        <definition>const bool AVX3::ElectionMonitor::_Trace</definition>
+        <argsstring></argsstring>
+        <name>_Trace</name>
+        <qualifiedname>AVX3::ElectionMonitor::_Trace</qualifiedname>
+        <initializer>= true</initializer>
+        <briefdescription>
+<para>True to turn debug/trace messages on. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ElectionMonitor.h" line="79" column="23" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ElectionMonitor.h" bodystart="79" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1ElectionMonitor_1a80f0eed29796a69023f2dc816ad4c91b" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::ElectionMonitor::_LeaderExpiryTimeout</definition>
+        <argsstring></argsstring>
+        <name>_LeaderExpiryTimeout</name>
+        <qualifiedname>AVX3::ElectionMonitor::_LeaderExpiryTimeout</qualifiedname>
+        <initializer>= 200</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ElectionMonitor.h" line="86" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ElectionMonitor.h" bodystart="86" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1ElectionMonitor_1ac8fba9c5665ee71eec1c2a98101dad64" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::ElectionMonitor::_NonLeaderExpiryTimeout</definition>
+        <argsstring></argsstring>
+        <name>_NonLeaderExpiryTimeout</name>
+        <qualifiedname>AVX3::ElectionMonitor::_NonLeaderExpiryTimeout</qualifiedname>
+        <initializer>= 3000</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ElectionMonitor.h" line="87" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ElectionMonitor.h" bodystart="87" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1ElectionMonitor_1a3839c878b336f62ed6c8c074ffa129bf" prot="private" static="no" mutable="no">
+        <type><ref refid="structAVX3_1_1ElectionMonitor_1_1CandidateTracker" kindref="compound">CandidateTracker</ref></type>
+        <definition>CandidateTracker AVX3::ElectionMonitor::_leaderNodeTracker</definition>
+        <argsstring></argsstring>
+        <name>_leaderNodeTracker</name>
+        <qualifiedname>AVX3::ElectionMonitor::_leaderNodeTracker</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ElectionMonitor.h" line="81" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ElectionMonitor.h" bodystart="81" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1ElectionMonitor_1ad45b7ac3d0e46549d53a9255ef7cb6d6" prot="private" static="no" mutable="no">
+        <type><ref refid="structAVX3_1_1ElectionMonitor_1_1CandidateTracker" kindref="compound">CandidateTracker</ref></type>
+        <definition>CandidateTracker AVX3::ElectionMonitor::_nonLeaderNodesTracker[MaxNonLeaderCount]</definition>
+        <argsstring>[MaxNonLeaderCount]</argsstring>
+        <name>_nonLeaderNodesTracker</name>
+        <qualifiedname>AVX3::ElectionMonitor::_nonLeaderNodesTracker</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ElectionMonitor.h" line="82" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ElectionMonitor.h" bodystart="82" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1ElectionMonitor_1a989ad1b7c86ddeaca0b9c4d0e4e68e3d" prot="private" static="no" mutable="no">
+        <type>HamJet::Types::HJTypes::Key32</type>
+        <definition>HamJet::Types::HJTypes::Key32 AVX3::ElectionMonitor::_currentSystemKey</definition>
+        <argsstring></argsstring>
+        <name>_currentSystemKey</name>
+        <qualifiedname>AVX3::ElectionMonitor::_currentSystemKey</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ElectionMonitor.h" line="89" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ElectionMonitor.h" bodystart="89" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1ElectionMonitor_1a86858cbe5286197edd7bbd169c2ee28a" prot="private" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t AVX3::ElectionMonitor::_leadersTrustingMemberCount</definition>
+        <argsstring></argsstring>
+        <name>_leadersTrustingMemberCount</name>
+        <qualifiedname>AVX3::ElectionMonitor::_leadersTrustingMemberCount</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ElectionMonitor.h" line="90" column="13" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ElectionMonitor.h" bodystart="90" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1ElectionMonitor_1abb961dac9d932a5506237be12ce2cb3a" prot="private" static="no" mutable="no">
+        <type>HamJet::Types::AVX3Types::Group</type>
+        <definition>HamJet::Types::AVX3Types::Group AVX3::ElectionMonitor::_leaderGroupToTrack</definition>
+        <argsstring></argsstring>
+        <name>_leaderGroupToTrack</name>
+        <qualifiedname>AVX3::ElectionMonitor::_leaderGroupToTrack</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ElectionMonitor.h" line="91" column="37" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ElectionMonitor.h" bodystart="91" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classAVX3_1_1ElectionMonitor_1af298cacd5dd1f2887576a875a9958a8b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::ElectionMonitor::ElectionMonitor</definition>
+        <argsstring>()</argsstring>
+        <name>ElectionMonitor</name>
+        <qualifiedname>AVX3::ElectionMonitor::ElectionMonitor</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ElectionMonitor.h" line="42" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectionMonitor_1a616111dcef2eab0bdbe2968c8b346217" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::ElectionMonitor::ElectionMonitor</definition>
+        <argsstring>(HamJet::Types::AVX3Types::Group leaderGroupToTrack)</argsstring>
+        <name>ElectionMonitor</name>
+        <qualifiedname>AVX3::ElectionMonitor::ElectionMonitor</qualifiedname>
+        <param>
+          <type>HamJet::Types::AVX3Types::Group</type>
+          <declname>leaderGroupToTrack</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ElectionMonitor.h" line="43" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectionMonitor_1ac95c40c6e3624c50819b029479f630dc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::ElectionMonitor::SetLeaderGroup</definition>
+        <argsstring>(HamJet::Types::AVX3Types::Group leaderGroupToTrack)</argsstring>
+        <name>SetLeaderGroup</name>
+        <qualifiedname>AVX3::ElectionMonitor::SetLeaderGroup</qualifiedname>
+        <param>
+          <type>HamJet::Types::AVX3Types::Group</type>
+          <declname>leaderGroupToTrack</declname>
+        </param>
+        <briefdescription>
+<para>Set the Group Type we wish to track the Leader of. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ElectionMonitor.h" line="47" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectionMonitor_1a5242a3a261161802bad601e641107c58" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::ElectionMonitor::CheckTimers</definition>
+        <argsstring>()</argsstring>
+        <name>CheckTimers</name>
+        <qualifiedname>AVX3::ElectionMonitor::CheckTimers</qualifiedname>
+        <briefdescription>
+<para>Check the Leader expiry timers. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ElectionMonitor.h" line="51" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectionMonitor_1a31f6320619c67f24b9b5ff8489466242" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const HamJet::Types::HJTypes::GUID32</type>
+        <definition>const HamJet::Types::HJTypes::GUID32 AVX3::ElectionMonitor::RightfulLeaderNode</definition>
+        <argsstring>() const</argsstring>
+        <name>RightfulLeaderNode</name>
+        <qualifiedname>AVX3::ElectionMonitor::RightfulLeaderNode</qualifiedname>
+        <briefdescription>
+<para>Return the currently followed &quot;Leader&quot; <ref refid="classAVX3_1_1Node" kindref="compound">Node</ref> (if any) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ElectionMonitor.h" line="55" column="42" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ElectionMonitor.h" bodystart="55" bodyend="55"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectionMonitor_1aaf1bec3695936f99c05af1a396536586" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classAVX3_1_1ElectionMonitor_1a5dd76d1309bce3c1fca535c6651d9d56" kindref="member">CandidateLeaderNodesList</ref></type>
+        <definition>CandidateLeaderNodesList AVX3::ElectionMonitor::CandidateLeaderNodes</definition>
+        <argsstring>(HamJet::Types::HJTypes::GUID28 unitGUID=HamJet::Types::HJTypes::GUID28::None) const</argsstring>
+        <name>CandidateLeaderNodes</name>
+        <qualifiedname>AVX3::ElectionMonitor::CandidateLeaderNodes</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::GUID28</type>
+          <declname>unitGUID</declname>
+          <defval>HamJet::Types::HJTypes::GUID28::None</defval>
+        </param>
+        <briefdescription>
+<para>Return a list of detected &quot;Leader&quot; Nodes that we are NOT following (if any) from a particular unit Passing with no parameters (or GUID28::None) will return the entire Candidate (read as &apos;not-leading&apos;) list. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This is used for unit-tests, but probably not useful otherwise. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ElectionMonitor.h" line="64" column="30"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectionMonitor_1afc75b3e59ed0cfbd1b5fd37ee5a5c00f" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::ElectionMonitor::LeadersTrustingMemberCount</definition>
+        <argsstring>() const</argsstring>
+        <name>LeadersTrustingMemberCount</name>
+        <qualifiedname>AVX3::ElectionMonitor::LeadersTrustingMemberCount</qualifiedname>
+        <briefdescription>
+<para>Return the leader&apos;s trusting member count. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ElectionMonitor.h" line="68" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ElectionMonitor.h" bodystart="68" bodyend="68"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectionMonitor_1a1e888c69aed8352ae519445f97ff6151" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::ElectionMonitor::UpdateLeaderStatus</definition>
+        <argsstring>(const HamJet::Types::HJTypes::GUID32 nodeGUID, HamJet::Types::AVX3Types::Group senderGroup, HamJet::Types::AVX3Types::LeadershipState senderState, uint_fast8_t senderTrustCount)</argsstring>
+        <name>UpdateLeaderStatus</name>
+        <qualifiedname>AVX3::ElectionMonitor::UpdateLeaderStatus</qualifiedname>
+        <param>
+          <type>const HamJet::Types::HJTypes::GUID32</type>
+          <declname>nodeGUID</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::AVX3Types::Group</type>
+          <declname>senderGroup</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::AVX3Types::LeadershipState</type>
+          <declname>senderState</declname>
+        </param>
+        <param>
+          <type>uint_fast8_t</type>
+          <declname>senderTrustCount</declname>
+        </param>
+        <briefdescription>
+<para>Update the <ref refid="classAVX3_1_1Leadership" kindref="compound">Leadership</ref> Status of a Leader this class has been told to track Called on reception of LeadershipStatus. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ElectionMonitor.h" line="72" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classAVX3_1_1ElectionMonitor_1aeea56fa444219a125452fc9e2b951915" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structAVX3_1_1ElectionMonitor_1_1CandidateTracker" kindref="compound">ElectionMonitor::CandidateTracker</ref> *</type>
+        <definition>ElectionMonitor::CandidateTracker * AVX3::ElectionMonitor::FindTrackedNonLeader</definition>
+        <argsstring>(const HamJet::Types::HJTypes::GUID32 nodeGUID)</argsstring>
+        <name>FindTrackedNonLeader</name>
+        <qualifiedname>AVX3::ElectionMonitor::FindTrackedNonLeader</qualifiedname>
+        <param>
+          <type>const HamJet::Types::HJTypes::GUID32</type>
+          <declname>nodeGUID</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ElectionMonitor.h" line="93" column="39"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectionMonitor_1a3745b0fc444d534993848ed993a95760" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structAVX3_1_1ElectionMonitor_1_1CandidateTracker" kindref="compound">CandidateTracker</ref> *</type>
+        <definition>CandidateTracker * AVX3::ElectionMonitor::FindEmptyTrackingSlot</definition>
+        <argsstring>()</argsstring>
+        <name>FindEmptyTrackingSlot</name>
+        <qualifiedname>AVX3::ElectionMonitor::FindEmptyTrackingSlot</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ElectionMonitor.h" line="94" column="22"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ElectionMonitor.h" line="20" column="1" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/ElectionMonitor.h" bodystart="21" bodyend="95"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1ElectionMonitor_1a989ad1b7c86ddeaca0b9c4d0e4e68e3d" prot="private" virt="non-virtual"><scope>AVX3::ElectionMonitor</scope><name>_currentSystemKey</name></member>
+      <member refid="classAVX3_1_1ElectionMonitor_1a80f0eed29796a69023f2dc816ad4c91b" prot="private" virt="non-virtual"><scope>AVX3::ElectionMonitor</scope><name>_LeaderExpiryTimeout</name></member>
+      <member refid="classAVX3_1_1ElectionMonitor_1abb961dac9d932a5506237be12ce2cb3a" prot="private" virt="non-virtual"><scope>AVX3::ElectionMonitor</scope><name>_leaderGroupToTrack</name></member>
+      <member refid="classAVX3_1_1ElectionMonitor_1a3839c878b336f62ed6c8c074ffa129bf" prot="private" virt="non-virtual"><scope>AVX3::ElectionMonitor</scope><name>_leaderNodeTracker</name></member>
+      <member refid="classAVX3_1_1ElectionMonitor_1a86858cbe5286197edd7bbd169c2ee28a" prot="private" virt="non-virtual"><scope>AVX3::ElectionMonitor</scope><name>_leadersTrustingMemberCount</name></member>
+      <member refid="classAVX3_1_1ElectionMonitor_1ac8fba9c5665ee71eec1c2a98101dad64" prot="private" virt="non-virtual"><scope>AVX3::ElectionMonitor</scope><name>_NonLeaderExpiryTimeout</name></member>
+      <member refid="classAVX3_1_1ElectionMonitor_1ad45b7ac3d0e46549d53a9255ef7cb6d6" prot="private" virt="non-virtual"><scope>AVX3::ElectionMonitor</scope><name>_nonLeaderNodesTracker</name></member>
+      <member refid="classAVX3_1_1ElectionMonitor_1abc136cfe1b40b5d5e55e5198a784864f" prot="private" virt="non-virtual"><scope>AVX3::ElectionMonitor</scope><name>_Trace</name></member>
+      <member refid="classAVX3_1_1ElectionMonitor_1aaf1bec3695936f99c05af1a396536586" prot="public" virt="non-virtual"><scope>AVX3::ElectionMonitor</scope><name>CandidateLeaderNodes</name></member>
+      <member refid="classAVX3_1_1ElectionMonitor_1a5dd76d1309bce3c1fca535c6651d9d56" prot="public" virt="non-virtual"><scope>AVX3::ElectionMonitor</scope><name>CandidateLeaderNodesList</name></member>
+      <member refid="classAVX3_1_1ElectionMonitor_1a5242a3a261161802bad601e641107c58" prot="public" virt="non-virtual"><scope>AVX3::ElectionMonitor</scope><name>CheckTimers</name></member>
+      <member refid="classAVX3_1_1ElectionMonitor_1af298cacd5dd1f2887576a875a9958a8b" prot="public" virt="non-virtual"><scope>AVX3::ElectionMonitor</scope><name>ElectionMonitor</name></member>
+      <member refid="classAVX3_1_1ElectionMonitor_1a616111dcef2eab0bdbe2968c8b346217" prot="public" virt="non-virtual"><scope>AVX3::ElectionMonitor</scope><name>ElectionMonitor</name></member>
+      <member refid="classAVX3_1_1ElectionMonitor_1a3745b0fc444d534993848ed993a95760" prot="private" virt="non-virtual"><scope>AVX3::ElectionMonitor</scope><name>FindEmptyTrackingSlot</name></member>
+      <member refid="classAVX3_1_1ElectionMonitor_1aeea56fa444219a125452fc9e2b951915" prot="private" virt="non-virtual"><scope>AVX3::ElectionMonitor</scope><name>FindTrackedNonLeader</name></member>
+      <member refid="classAVX3_1_1ElectionMonitor_1afc75b3e59ed0cfbd1b5fd37ee5a5c00f" prot="public" virt="non-virtual"><scope>AVX3::ElectionMonitor</scope><name>LeadersTrustingMemberCount</name></member>
+      <member refid="classAVX3_1_1ElectionMonitor_1ab1ae34e8542451af1471e549d7d8764c" prot="public" virt="non-virtual"><scope>AVX3::ElectionMonitor</scope><name>MaxNonLeaderCount</name></member>
+      <member refid="classAVX3_1_1ElectionMonitor_1a31f6320619c67f24b9b5ff8489466242" prot="public" virt="non-virtual"><scope>AVX3::ElectionMonitor</scope><name>RightfulLeaderNode</name></member>
+      <member refid="classAVX3_1_1ElectionMonitor_1ac95c40c6e3624c50819b029479f630dc" prot="public" virt="non-virtual"><scope>AVX3::ElectionMonitor</scope><name>SetLeaderGroup</name></member>
+      <member refid="classAVX3_1_1ElectionMonitor_1a1e888c69aed8352ae519445f97ff6151" prot="public" virt="non-virtual"><scope>AVX3::ElectionMonitor</scope><name>UpdateLeaderStatus</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

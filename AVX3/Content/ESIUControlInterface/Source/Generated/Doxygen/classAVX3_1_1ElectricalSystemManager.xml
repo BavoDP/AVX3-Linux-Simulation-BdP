@@ -1,0 +1,1006 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1ElectricalSystemManager" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>AVX3::ElectricalSystemManager</compoundname>
+    <basecompoundref refid="classAVX3_1_1ElectricalSystemManagerDiagnostics" prot="public" virt="non-virtual">AVX3::ElectricalSystemManagerDiagnostics</basecompoundref>
+    <derivedcompoundref refid="classAVX3_1_1DanfossElectricalSystemManager" prot="public" virt="non-virtual">AVX3::DanfossElectricalSystemManager</derivedcompoundref>
+    <derivedcompoundref refid="classAVX3_1_1HJECSElectricalSystemManager" prot="public" virt="non-virtual">AVX3::HJECSElectricalSystemManager</derivedcompoundref>
+    <derivedcompoundref refid="classAVX3_1_1XCPElectricalSystemManager" prot="public" virt="non-virtual">AVX3::XCPElectricalSystemManager</derivedcompoundref>
+    <includes refid="ElectricalSystemManager_8h" local="no">ElectricalSystemManager.h</includes>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1ElectricalSystemManager_1aa72687503c42d2c43997755833c9c1eb" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::ElectricalSystemManager::ExpectedTickRate</definition>
+        <argsstring></argsstring>
+        <name>ExpectedTickRate</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::ExpectedTickRate</qualifiedname>
+        <initializer>= 100</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="64" column="31" bodyfile="Source/ElectricalSystemManager.h" bodystart="64" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1a48285d7ccea5bf513d16c10f6e7922bb" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual AVX3::ElectricalSystemManager::~ElectricalSystemManager</definition>
+        <argsstring>()=default</argsstring>
+        <name>~ElectricalSystemManager</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::~ElectricalSystemManager</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="59" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1ac103a8b54009247e74f90d3431562232" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void AVX3::ElectricalSystemManager::Tick</definition>
+        <argsstring>()=0</argsstring>
+        <name>Tick</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::Tick</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossElectricalSystemManager_1ae9c5cbc18eca9ad28598b6cd119f7906">Tick</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1HJECSElectricalSystemManager_1ae3846f7bc308622cec437cf1e5351ba5">Tick</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1XCPElectricalSystemManager_1a0f3a40595aa82f0907bc0463adb93eb1">Tick</reimplementedby>
+        <briefdescription>
+<para>Tick the manager - expected to be called every 100 ms. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="63" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1a69c10a73c20cd9508ebb75d307e7834a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::ElectricalSystemManager::ECSTimeout</definition>
+        <argsstring>() const =0</argsstring>
+        <name>ECSTimeout</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::ECSTimeout</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossElectricalSystemManager_1aeda07ddb74d94a570c043d70512fe6c4">ECSTimeout</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1HJECSElectricalSystemManager_1ab4babad85f16c332e82349f07da36873">ECSTimeout</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1XCPElectricalSystemManager_1a7ee87e06d6274421c2c535385e1a8323">ECSTimeout</reimplementedby>
+        <briefdescription>
+<para>Returns true if the ECS Timeout Fault should be triggered. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="68" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1ad4d593f79600b2ba972259516fbc58b0" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="namespaceAVX3_1af93ef964b89b1cb7def0cb3e1ac1c773" kindref="member">ExternalSystemInterface</ref></type>
+        <definition>virtual ExternalSystemInterface AVX3::ElectricalSystemManager::ExternalCommunicationInterface</definition>
+        <argsstring>() const =0</argsstring>
+        <name>ExternalCommunicationInterface</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::ExternalCommunicationInterface</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossElectricalSystemManager_1a72db263ebfef140c5ed3cdfa28dbd581">ExternalCommunicationInterface</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1HJECSElectricalSystemManager_1a15baf1bcef2a6bcfb5c123703aa8dd1f">ExternalCommunicationInterface</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1XCPElectricalSystemManager_1af2e54cd82911f4f9f9af824e980901ad">ExternalCommunicationInterface</reimplementedby>
+        <briefdescription>
+<para>Returns the interface used for communicating with the External System. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="72" column="37"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1a9f4f93983f9120b3395a298ad77fecba" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>HamJet::Types::HJTypes::OperationalStatus</type>
+        <definition>virtual HamJet::Types::HJTypes::OperationalStatus AVX3::ElectricalSystemManager::DCLinkStatus</definition>
+        <argsstring>() const =0</argsstring>
+        <name>DCLinkStatus</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::DCLinkStatus</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossElectricMachineOnlyElectricalSystemManager_1af5f7fb56cd0828996d98f9f28d4bdc8a">DCLinkStatus</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1DanfossParallelElectricalSystemManager_1aa20a805772137ad10482a7fdde6111a6">DCLinkStatus</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1DanfossSeriesElectricalSystemManager_1ac212daeeee229977e28fa4449142bb15">DCLinkStatus</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1HJECSElectricalSystemManager_1a8b06d7e98a789d12576dd5779ec9a843">DCLinkStatus</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1XCPElectricalSystemManager_1a389c15d1ae5958e63d7a53957a28704f">DCLinkStatus</reimplementedby>
+        <briefdescription>
+<para>Is the electrical system ready to use (e.g. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>we can start using or generating power). May be NotFitted when the Electrical System Integration does not include the means to detect (or influence) this. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="77" column="55"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1af31a4e75c32bcb38c4eb70f51b4aeb18" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::ElectricalSystemManager::ExpectNominalDCLinkVoltage</definition>
+        <argsstring>() const =0</argsstring>
+        <name>ExpectNominalDCLinkVoltage</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::ExpectNominalDCLinkVoltage</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossElectricalSystemManager_1abbc25d7e10df63292e338a5c06106c24">ExpectNominalDCLinkVoltage</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1HJECSElectricalSystemManager_1abaf53f203be06c378d2881088ae7ea49">ExpectNominalDCLinkVoltage</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1XCPElectricalSystemManager_1a504e63245f389929023c565652d3b4db">ExpectNominalDCLinkVoltage</reimplementedby>
+        <briefdescription>
+<para>Should we expect to see nominal voltage on the DC-Link? </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Will return false if the Electrical System Integration does not include the means to detect this </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="82" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1a621bb6b09960abb625861948045300ad" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>HamJet::Types::HJTypes::OperationalStatus</type>
+        <definition>virtual HamJet::Types::HJTypes::OperationalStatus AVX3::ElectricalSystemManager::HouseLoadStatus</definition>
+        <argsstring>() const =0</argsstring>
+        <name>HouseLoadStatus</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::HouseLoadStatus</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossElectricMachineOnlyElectricalSystemManager_1a1c5d1bac68fe7f8c638eab68355ad0f7">HouseLoadStatus</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1DanfossParallelElectricalSystemManager_1acc41a447d5d283429f5ffd162f0fcd8e">HouseLoadStatus</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1DanfossSeriesElectricalSystemManager_1a5555db6ed15f97ec1e7785a7d6fa3130">HouseLoadStatus</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1HJECSElectricalSystemManager_1a154fd29bb95b85aa43f4e20a46e01604">HouseLoadStatus</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1XCPElectricalSystemManager_1aece12f1ddd9b6a86bd9bbad29d44cfd4">HouseLoadStatus</reimplementedby>
+        <briefdescription>
+<para>The Status of the House Load Inverter(s) (supplying the Hotel from this Electrical System&apos;s DC-Link). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>May be NotFitted when the Electrical System has no Hotel Inverter, or when the Integration does not include the means to detect this. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="88" column="55"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1aa694746a8caca4a8698238f9f3825c66" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>HamJet::Types::HJTypes::OperationalStatus</type>
+        <definition>virtual HamJet::Types::HJTypes::OperationalStatus AVX3::ElectricalSystemManager::GensetEngineStatus</definition>
+        <argsstring>() const =0</argsstring>
+        <name>GensetEngineStatus</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::GensetEngineStatus</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossElectricMachineOnlyElectricalSystemManager_1a33e83034e72effa174544e02a9fabe60">GensetEngineStatus</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1DanfossParallelElectricalSystemManager_1a4f0d3fab06bd95bbd2ac59891ef6363e">GensetEngineStatus</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1DanfossSeriesElectricalSystemManager_1ab11ea0c0b07d6b4a154b514b81ad91b8">GensetEngineStatus</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1HJECSElectricalSystemManager_1a4e6765cad5a68e29d0c474ee773f8bb5">GensetEngineStatus</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1XCPElectricalSystemManager_1af80fa2d2700082aebaf9db721d08af7d">GensetEngineStatus</reimplementedby>
+        <briefdescription>
+<para>The Status of the Genset Engine (supplying power to this Electrical System&apos;s DC-Link). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>May be NotFitted when the Electrical System has no Genset, or when the Integration does not include the means to detect this. PendingOnline in this case specifically means that the Engine is running, but not yet ready to load. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="95" column="55"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1a55ee245ba3c5623274886b1c847892f5" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>HamJet::Types::HJTypes::OperationalStatus</type>
+        <definition>virtual HamJet::Types::HJTypes::OperationalStatus AVX3::ElectricalSystemManager::GensetInverterStatus</definition>
+        <argsstring>() const =0</argsstring>
+        <name>GensetInverterStatus</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::GensetInverterStatus</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossElectricMachineOnlyElectricalSystemManager_1a69fe2e24d346e68600e8b9e5f3745440">GensetInverterStatus</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1DanfossParallelElectricalSystemManager_1a5cb09c79af32df66d5903e8d85e6fb9a">GensetInverterStatus</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1DanfossSeriesElectricalSystemManager_1a60186abd6d3bf08b0d23e5d184f144f1">GensetInverterStatus</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1HJECSElectricalSystemManager_1a3a2c2394016dddd8da836f9274975dbd">GensetInverterStatus</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1XCPElectricalSystemManager_1a3531f873764405a5272551b931be09c8">GensetInverterStatus</reimplementedby>
+        <briefdescription>
+<para>The Status of the Genset Inverter(s) (supplying power to this Electrical System&apos;s DC-Link)? </para>
+        </briefdescription>
+        <detaileddescription>
+<para>May be NotFitted when the Electrical System has no Genset, or when the Integration does not include the means to detect this. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="101" column="55"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1abf3ea0bdf869ab04eb707bb1f2a63c7e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>HamJet::Types::HJTypes::Discrete</type>
+        <definition>virtual HamJet::Types::HJTypes::Discrete AVX3::ElectricalSystemManager::SwitchboardAvailability</definition>
+        <argsstring>() const =0</argsstring>
+        <name>SwitchboardAvailability</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::SwitchboardAvailability</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossElectricMachineOnlyElectricalSystemManager_1a3935fa2ee5e9f41d87d76c4b6227e59f">SwitchboardAvailability</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1DanfossParallelElectricalSystemManager_1abf70b4b144ecd59d8d998cacfc85b3a6">SwitchboardAvailability</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1DanfossSeriesElectricalSystemManager_1a11f734a4e49c5498b34f060d2c805cfb">SwitchboardAvailability</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1HJECSElectricalSystemManager_1a214a94a1b4688de286e51d4a8dfca291">SwitchboardAvailability</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1XCPElectricalSystemManager_1a14e6eae60b6ad4197e09da963764a00f">SwitchboardAvailability</reimplementedby>
+        <briefdescription>
+<para>Do we have Switchboard power available to use (to power the ESS controllers)? </para>
+        </briefdescription>
+        <detaileddescription>
+<para>May be NotFitted when the Electrical System Integration does not include the means to detect (or influence) this, or when there is no Switchboard Power fitted. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="107" column="46"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1aa70c16c83b538eb8da8c9debd8e26e2a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>HamJet::Types::HJTypes::Discrete</type>
+        <definition>virtual HamJet::Types::HJTypes::Discrete AVX3::ElectricalSystemManager::GensetAvailability</definition>
+        <argsstring>() const =0</argsstring>
+        <name>GensetAvailability</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::GensetAvailability</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossElectricMachineOnlyElectricalSystemManager_1ab7683b9c7519a200a6553716edfc6716">GensetAvailability</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1DanfossParallelElectricalSystemManager_1ad921b3d35716fb3442318d669d952f58">GensetAvailability</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1DanfossSeriesElectricalSystemManager_1a6799bccaf1aa617f752e90053747f7d3">GensetAvailability</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1HJECSElectricalSystemManager_1aae23d9d5613cb1f3f24c769b8379c0b6">GensetAvailability</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1XCPElectricalSystemManager_1a26b4c79a938f6dfc933b01f010e46645">GensetAvailability</reimplementedby>
+        <briefdescription>
+<para>Do we have Gensets available to use (including to bring up the DC-Link and Switchboard from a dead-ship scenario)? </para>
+        </briefdescription>
+        <detaileddescription>
+<para>May be NotFitted when the Electrical System Integration does not include the means to detect (or influence) this, or when there are no Gensets fitted. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="113" column="46"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1abd4e3dfe2508256655333a655abba69c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>HamJet::Types::HJTypes::Discrete</type>
+        <definition>virtual HamJet::Types::HJTypes::Discrete AVX3::ElectricalSystemManager::EnergyStorageSystemStatus</definition>
+        <argsstring>() const =0</argsstring>
+        <name>EnergyStorageSystemStatus</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::EnergyStorageSystemStatus</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossElectricalSystemManager_1a675b5b7f730802d8befed2faab79a447">EnergyStorageSystemStatus</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1HJECSElectricalSystemManager_1ac7ef8c52059176f11ee2b37429425e9a">EnergyStorageSystemStatus</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1XCPElectricalSystemManager_1aaa667ead2572e6dcd000cd7ec2bea85e">EnergyStorageSystemStatus</reimplementedby>
+        <briefdescription>
+<para>Is the electrical system ready to use (e.g. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>we can start power flow into/out of the batteries). May be NotFitted when the Energy Storage System Integration does not include the means to detect (or influence) this. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="118" column="46"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1a933d2345b380d08ff4732c26142b694a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>HamJet::Types::AVX3Types::ElectricalSystemStartStopStatus</type>
+        <definition>virtual HamJet::Types::AVX3Types::ElectricalSystemStartStopStatus AVX3::ElectricalSystemManager::StartStopStatus</definition>
+        <argsstring>() const =0</argsstring>
+        <name>StartStopStatus</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::StartStopStatus</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossElectricalSystemManager_1ad71531d0a58a181952d7c5d4bff0c1fe">StartStopStatus</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1DanfossElectricMachineOnlyElectricalSystemManager_1af3025693c68fdfa90de9658567f5f3db">StartStopStatus</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1HJECSElectricalSystemManager_1af353e86832f3fbc0d5b7964bf66a1d6a">StartStopStatus</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1XCPElectricalSystemManager_1a035cf47fbbde225bf9ac8dbb61a5037d">StartStopStatus</reimplementedby>
+        <briefdescription>
+<para>Reports the status of any in progress Electrical System Start/Stop (either via Switchboard or Genset). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Will be None when no Start/Stop Operation is in progress. Will be NotFitted when the Electrical System Integration does not include the means to detect (or influence) this. If there is no Start/Stop Operation in progress, the final state of the Electrical System can be determined by the DC-Link Status. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="125" column="71"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1afec35867cef410a6d079bc75f148d321" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>HamJet::Types::HJTypes::Discrete</type>
+        <definition>virtual HamJet::Types::HJTypes::Discrete AVX3::ElectricalSystemManager::GensetWarmUpStatus</definition>
+        <argsstring>() const =0</argsstring>
+        <name>GensetWarmUpStatus</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::GensetWarmUpStatus</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossElectricMachineOnlyElectricalSystemManager_1aceb96e21eb3787dfdbc9a67c9425ac9e">GensetWarmUpStatus</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1DanfossParallelElectricalSystemManager_1a902a7e000c73e1ae9524d8c7ea8f08f6">GensetWarmUpStatus</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1DanfossSeriesElectricalSystemManager_1ad7fff3ab43e2cc73ef6a7e56e8833acd">GensetWarmUpStatus</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1HJECSElectricalSystemManager_1a3d771cc942aa18ad4cc982ea45a624c8">GensetWarmUpStatus</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1XCPElectricalSystemManager_1a14d4bfa7b1871a1ff34498d63235541f">GensetWarmUpStatus</reimplementedby>
+        <briefdescription>
+<para>The Status of the Genset, specifically as regards to the Warm-Up operation. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Reports whether there is currently a Warm-Up in progress, or if the Genset is Online/Offline. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="130" column="46"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1a7ec314acac9c8ce906ae113245450c8b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>HamJet::Types::HJTypes::ElectricalSystemScope</type>
+        <definition>virtual HamJet::Types::HJTypes::ElectricalSystemScope AVX3::ElectricalSystemManager::Scope</definition>
+        <argsstring>() const =0</argsstring>
+        <name>Scope</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::Scope</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossElectricalSystemManager_1aa4e09c59ac37c208f39c7a5ddaa6591f">Scope</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1HJECSElectricalSystemManager_1a1a08796112987d1a846a8c33153eb775">Scope</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1XCPElectricalSystemManager_1af054080fc1275f1476cb96c41ed82207">Scope</reimplementedby>
+        <briefdescription>
+<para>The Scope of the Electrical System managed by this manager. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="134" column="59"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1ab223381af42d774cf7e5bd91f0ea15ec" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::ElectricalSystemManager::PowerplantIsRequired</definition>
+        <argsstring>() const</argsstring>
+        <name>PowerplantIsRequired</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::PowerplantIsRequired</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossParallelElectricalSystemManager_1a6fa23a61375991512e0629365497c5e2">PowerplantIsRequired</reimplementedby>
+        <briefdescription>
+<para>Get whether the Powerplant is currently required. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Does not include the effect of any possible delays on actually enabling or disabling the powerplant, this represents the simple condition of whether it&apos;s required.</para>
+<para>This does not make sense for all Electrical System types, as some do not provide the means to enable or disable the Powerplant. Therefore there is a default implementation provided, but this is not expected to be needed at runtime. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="143" column="18" bodyfile="Source/ElectricalSystemManager.h" bodystart="143" bodyend="143"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1a176d21cd8c189ae4b02d766ebf581fb9" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void AVX3::ElectricalSystemManager::HandleOperatingConditionSTMStateChanged</definition>
+        <argsstring>(const OperatingConditionSTM *psignallingSTM, OperatingConditionSTM::State previous, OperatingConditionSTM::State current)=0</argsstring>
+        <name>HandleOperatingConditionSTMStateChanged</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::HandleOperatingConditionSTMStateChanged</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossElectricalSystemManager_1a49f955081a06378c4862fb9499f54243">HandleOperatingConditionSTMStateChanged</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1HJECSElectricalSystemManager_1a1693aad88b7e510919a331fbe4f15334">HandleOperatingConditionSTMStateChanged</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1XCPElectricalSystemManager_1a369fedb1feb5300025e105e31fd4dfed">HandleOperatingConditionSTMStateChanged</reimplementedby>
+        <param>
+          <type>const <ref refid="classAVX3_1_1OperatingConditionSTM" kindref="compound">OperatingConditionSTM</ref> *</type>
+          <declname>psignallingSTM</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceAVX3_1a1e48b683fd29f5a6725aefd9d2d61335" kindref="member">OperatingConditionSTM::State</ref></type>
+          <declname>previous</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceAVX3_1a1e48b683fd29f5a6725aefd9d2d61335" kindref="member">OperatingConditionSTM::State</ref></type>
+          <declname>current</declname>
+        </param>
+        <briefdescription>
+<para>Handler for changes to the Operating Condition to clear any commands on existing Stopped. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="147" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1ac4bf925f96f23779f8487a3bf0aed074" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void AVX3::ElectricalSystemManager::HandleElectricMachineModeOutputUpdated</definition>
+        <argsstring>(HamJet::Types::HJTypes::PropulsionLineLocation location, HamJet::Types::HJTypes::ElectricMachineMode currentMode)=0</argsstring>
+        <name>HandleElectricMachineModeOutputUpdated</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::HandleElectricMachineModeOutputUpdated</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossElectricalSystemManager_1a944f456f44872687b9c474653700d8b8">HandleElectricMachineModeOutputUpdated</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1DanfossParallelElectricalSystemManager_1a7ce5dd57605533272e9cfcf558d5806d">HandleElectricMachineModeOutputUpdated</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1HJECSElectricalSystemManager_1a5b7dbed212036ab87580aef1f537135e">HandleElectricMachineModeOutputUpdated</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1XCPElectricalSystemManager_1ae02d23a4ad593de68d88d0926890fe5b">HandleElectricMachineModeOutputUpdated</reimplementedby>
+        <param>
+          <type>HamJet::Types::HJTypes::PropulsionLineLocation</type>
+          <declname>location</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::ElectricMachineMode</type>
+          <declname>currentMode</declname>
+        </param>
+        <briefdescription>
+<para>Handle the Electric Machine Mode Ouput being updated. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="153" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1a3312262fe7f0f9f2dc6def9e74632daa" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void AVX3::ElectricalSystemManager::HandleElectricalSystemDemandUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::ElectricalSystemController &amp;electricalSystemController, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleElectricalSystemDemandUpdated</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::HandleElectricalSystemDemandUpdated</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossElectricalSystemManager_1a20ed77db22b8613602e8ef6abdbb2f68">HandleElectricalSystemDemandUpdated</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1XCPElectricalSystemManager_1a6edea7af0c2099c75fbae301eb7d07a6">HandleElectricalSystemDemandUpdated</reimplementedby>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1ElectricalSystemController" kindref="compound">HamJet::Models::SystemModels::AVX3::ElectricalSystemController</ref> &amp;</type>
+          <declname>electricalSystemController</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+<para>Handle the Electrical System Demand being updated. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="158" column="18" bodyfile="Source/ElectricalSystemManager.h" bodystart="158" bodyend="159"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1a6c51480e6ccb04cd1e3deac52da881c2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::ElectricalSystemManager::HandleCommand</definition>
+        <argsstring>(const HamJet::Protocols::AVX3Protocol::ElectricalSystemControlOutputParameterPairs &amp;fields, HamJet::Protocols::NMEA2000Protocol::AcknowledgeGroupFunction &amp;ack)</argsstring>
+        <name>HandleCommand</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::HandleCommand</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossElectricalSystemManager_1a729fa18726cc73effcdf3311ee80dc1f">HandleCommand</reimplementedby>
+        <param>
+          <type>const <ref refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1ElectricalSystemControlOutputParameterPairs" kindref="compound">HamJet::Protocols::AVX3Protocol::ElectricalSystemControlOutputParameterPairs</ref> &amp;</type>
+          <declname>fields</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::NMEA2000Protocol::AcknowledgeGroupFunction &amp;</type>
+          <declname>ack</declname>
+        </param>
+        <briefdescription>
+<para>Command Handlers: All named <computeroutput>HandleCommand</computeroutput>, varying only by the Fields type, to create a uniform overload set. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>These are all only obeyed when stopped. Not all Electrical Systems will support all commands, so a default &quot;Nack&quot; implementation is provided here. Manually control the electrical system requests (e.g. module manual enable/disable, clear faults) </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="167" column="18" bodyfile="Source/ElectricalSystemManager.h" bodystart="167" bodyend="172"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1a21655183e3dfe6cb24e81defb13f8f29" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::ElectricalSystemManager::HandleCommand</definition>
+        <argsstring>(const HamJet::Protocols::AVX3Protocol::ElectricalSystemParametersOutputParameterPairs &amp;fields, HamJet::Protocols::NMEA2000Protocol::AcknowledgeGroupFunction &amp;ack)</argsstring>
+        <name>HandleCommand</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::HandleCommand</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossElectricalSystemManager_1a060463c7ec7138f329e966a5e6be398c">HandleCommand</reimplementedby>
+        <param>
+          <type>const <ref refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1ElectricalSystemParametersOutputParameterPairs" kindref="compound">HamJet::Protocols::AVX3Protocol::ElectricalSystemParametersOutputParameterPairs</ref> &amp;</type>
+          <declname>fields</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::NMEA2000Protocol::AcknowledgeGroupFunction &amp;</type>
+          <declname>ack</declname>
+        </param>
+        <briefdescription>
+<para>Manually control the electrical system parameters. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="176" column="18" bodyfile="Source/ElectricalSystemManager.h" bodystart="176" bodyend="181"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1a45018f871aa723bef32b039a4de34c8a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::ElectricalSystemManager::HandleCommand</definition>
+        <argsstring>(const HamJet::Protocols::AVX3Protocol::ElectricalSystemSeriesHybridOutputParameterPairs &amp;fields, HamJet::Protocols::NMEA2000Protocol::AcknowledgeGroupFunction &amp;ack)</argsstring>
+        <name>HandleCommand</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::HandleCommand</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossSeriesElectricalSystemManager_1ae40f960c91c69f1fb52dfdcc1fb09a09">HandleCommand</reimplementedby>
+        <param>
+          <type>const <ref refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1ElectricalSystemSeriesHybridOutputParameterPairs" kindref="compound">HamJet::Protocols::AVX3Protocol::ElectricalSystemSeriesHybridOutputParameterPairs</ref> &amp;</type>
+          <declname>fields</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::NMEA2000Protocol::AcknowledgeGroupFunction &amp;</type>
+          <declname>ack</declname>
+        </param>
+        <briefdescription>
+<para>Manually control the electrical system series hybrid outputs. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="185" column="18" bodyfile="Source/ElectricalSystemManager.h" bodystart="185" bodyend="190"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1a1c080de5df65bc149040a47ce8d896b5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::ElectricalSystemManager::HandleCommand</definition>
+        <argsstring>(const HamJet::Protocols::AVX3Protocol::ElectricalSystemModuleManualControlOutputParameterPairs &amp;fields, HamJet::Protocols::NMEA2000Protocol::AcknowledgeGroupFunction &amp;ack)</argsstring>
+        <name>HandleCommand</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::HandleCommand</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossElectricalSystemManager_1a4f2b7af0c8c8a78074323af224145bad">HandleCommand</reimplementedby>
+        <param>
+          <type>const <ref refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1ElectricalSystemModuleManualControlOutputParameterPairs" kindref="compound">HamJet::Protocols::AVX3Protocol::ElectricalSystemModuleManualControlOutputParameterPairs</ref> &amp;</type>
+          <declname>fields</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::NMEA2000Protocol::AcknowledgeGroupFunction &amp;</type>
+          <declname>ack</declname>
+        </param>
+        <briefdescription>
+<para>Manually control individual electrical system module control outputs. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="194" column="18" bodyfile="Source/ElectricalSystemManager.h" bodystart="194" bodyend="199"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1abbe827ebc7fe954b939bad067831b62f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::ElectricalSystemManager::HandleResetRequest</definition>
+        <argsstring>(const ResetRequest &amp;request)</argsstring>
+        <name>HandleResetRequest</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::HandleResetRequest</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossElectricalSystemManager_1a15ae9a2f04d4cc270edad8f8876166a8">HandleResetRequest</reimplementedby>
+        <param>
+          <type>const <ref refid="structAVX3_1_1ResetRequest" kindref="compound">ResetRequest</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <briefdescription>
+<para>Handlers for Electrical System Operations. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Expected to be called ONCE per new request. Simply ignored if not supported. HandleResetRequest will only be called for components relevant to the Electrical System, and returns true if the request was handled </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="206" column="18" bodyfile="Source/ElectricalSystemManager.h" bodystart="206" bodyend="206"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1acbf08f270baa3b76a8c56ca1e5e4a002" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void AVX3::ElectricalSystemManager::HandleStartStopRequest</definition>
+        <argsstring>(const StartStopRequest &amp;request)</argsstring>
+        <name>HandleStartStopRequest</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::HandleStartStopRequest</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossElectricalSystemManager_1ad63d7e869fcb0f357687d324b35426a0">HandleStartStopRequest</reimplementedby>
+        <param>
+          <type>const <ref refid="structAVX3_1_1StartStopRequest" kindref="compound">StartStopRequest</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="207" column="18" bodyfile="Source/ElectricalSystemManager.h" bodystart="207" bodyend="207"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1a815c03d487ac562b8c68ffbc4730fd62" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void AVX3::ElectricalSystemManager::HandleGensetWarmUpRequest</definition>
+        <argsstring>(const GensetWarmUpRequest &amp;request)</argsstring>
+        <name>HandleGensetWarmUpRequest</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::HandleGensetWarmUpRequest</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossSeriesElectricalSystemManager_1a224827955e04392a79695a1a71fed5a0">HandleGensetWarmUpRequest</reimplementedby>
+        <param>
+          <type>const <ref refid="structAVX3_1_1GensetWarmUpRequest" kindref="compound">GensetWarmUpRequest</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="208" column="18" bodyfile="Source/ElectricalSystemManager.h" bodystart="208" bodyend="208"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1a237819e47de1dd3a3bdd7d214dbaead8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void AVX3::ElectricalSystemManager::AnyResetRequestHandled</definition>
+        <argsstring>()</argsstring>
+        <name>AnyResetRequestHandled</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::AnyResetRequestHandled</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossSeriesElectricalSystemManager_1a8bec84741b40fe3ac734bbe07417cd8c">AnyResetRequestHandled</reimplementedby>
+        <briefdescription>
+<para>Inform the Electrical System Manager that a Reset has been handled. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This may or may not have been for a component related to the Electrical System </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="213" column="18" bodyfile="Source/ElectricalSystemManager.h" bodystart="213" bodyend="213"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1aabe458cc39686dab73166fe41d4a63fc" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::ElectricalSystemManager::SystemResetIsRequired</definition>
+        <argsstring>() const</argsstring>
+        <name>SystemResetIsRequired</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::SystemResetIsRequired</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossElectricalSystemManager_1ab4b17b5e2d0f70a4d11fca20f51aa147">SystemResetIsRequired</reimplementedby>
+        <briefdescription>
+<para>Returns true if we expect that a system-level reset can be asserted. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>A system level reset is available if any latched fault has occurred which can potentially be cleared via a reset. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="219" column="18" bodyfile="Source/ElectricalSystemManager.h" bodystart="219" bodyend="219"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1a0737ff954f55f889343d69c043032513" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>HamJet::Types::HJTypes::ElectricMachineModeFlags</type>
+        <definition>virtual HamJet::Types::HJTypes::ElectricMachineModeFlags AVX3::ElectricalSystemManager::AvailableElectricMachineModes</definition>
+        <argsstring>(HamJet::Types::HJTypes::PropulsionLineLocation location)=0</argsstring>
+        <name>AvailableElectricMachineModes</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::AvailableElectricMachineModes</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossElectricalSystemManager_1a711e8fbfb96566b7d0adaccfc9734933">AvailableElectricMachineModes</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1DanfossParallelElectricalSystemManager_1af444cc43edd5cdcb3cf8e9baf420bd48">AvailableElectricMachineModes</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1HJECSElectricalSystemManager_1a91a1b8ae8ad9c23b261c8f8d357479b4">AvailableElectricMachineModes</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1XCPElectricalSystemManager_1af66dd5cac4636ef767c245cf50300e5c">AvailableElectricMachineModes</reimplementedby>
+        <param>
+          <type>HamJet::Types::HJTypes::PropulsionLineLocation</type>
+          <declname>location</declname>
+        </param>
+        <briefdescription>
+<para>Determine which Electric Machine Modes are currently available based on the state of the Electrical System. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="224" column="62"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1a74de94a6cfefdcf724e46d62a5f65d41" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>HamJet::Types::HJTypes::VoltageVeryHigh</type>
+        <definition>virtual HamJet::Types::HJTypes::VoltageVeryHigh AVX3::ElectricalSystemManager::DCLinkVoltage</definition>
+        <argsstring>() const =0</argsstring>
+        <name>DCLinkVoltage</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::DCLinkVoltage</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossElectricalSystemManager_1ac490957e3b4e3bebf385a3161bf5dc37">DCLinkVoltage</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1HJECSElectricalSystemManager_1ab40afd039923d00ee0a7a58c513bd289">DCLinkVoltage</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1XCPElectricalSystemManager_1a3f1155638ad13d6f7590770e09ce6883">DCLinkVoltage</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="226" column="53"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1a905e0d6c6577e13e4a680b36587467d0" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::ElectricalSystemManager::IsReadyForShoreCharging</definition>
+        <argsstring>() const =0</argsstring>
+        <name>IsReadyForShoreCharging</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::IsReadyForShoreCharging</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossElectricMachineOnlyElectricalSystemManager_1ad1a9bc03db2b7e8edcc8ff5ef8ee4e98">IsReadyForShoreCharging</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1DanfossParallelElectricalSystemManager_1a920ef7f333f4179413afcccf1b264ac6">IsReadyForShoreCharging</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1DanfossSeriesElectricalSystemManager_1ab462d3377d9431478d24964a403101d1">IsReadyForShoreCharging</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1HJECSElectricalSystemManager_1a528d88e9e431ad02845f9a5f0d7bcc2d">IsReadyForShoreCharging</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1XCPElectricalSystemManager_1a1d8084ffad527a6c032692caf0fca6ba">IsReadyForShoreCharging</reimplementedby>
+        <briefdescription>
+<para>Is the Electrical System ready for Shore Charging? </para>
+        </briefdescription>
+        <detaileddescription>
+<para>At a minimum, requires the Energy Storage System to be connected and the DC-Link voltage to be nominal. Depending on the integration this may also involve interlocks on other producers/consumers, or transitioning to the correct mode to be ready to accept power from the shore. These conditions may be satisfied by user actions, or performed autonomously in response to the Plug being Locked.</para>
+<para>This is used to report the &quot;HV Ready&quot; status flag to the charge controller, which triggers the Shore side to pre-charge.</para>
+<para>This does not include the Insulation Monitor State, which is used later in the sequence for &quot;Charge Permission&quot;, triggering the Charge Controller to close to contactors between the vessel DC-Link and the Shore supply.</para>
+<para>If this becomes false during Shore Charging, the charge sequence will be stopped by the controller as an E-Stop. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="241" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1a4051e81c1b70206fc04f00fdb8552081" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::ElectricalSystemManager::AllowShoreCharging</definition>
+        <argsstring>() const</argsstring>
+        <name>AllowShoreCharging</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::AllowShoreCharging</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossElectricalSystemManager_1a9dc7a4aea0a711e8a6566d9d92ebb964">AllowShoreCharging</reimplementedby>
+        <briefdescription>
+<para>Does the Electrical System currently allow shore charging? </para>
+        </briefdescription>
+        <detaileddescription>
+<para>An Electrical System can be ready for shore charging, but still need to prevent it. For example, it may need to not allow it temporarily while it is disabling the insulation monitor. It may also wish to stop Shore Charging from continuing due to a fault.</para>
+<para>This is used to condition the &quot;Charge Permission&quot; status flag to the charge controller, which allows the transition from pre-charge to charge.</para>
+<para>If this becomes false during Shore Charging, the charge sequence will be stopped by the controller using a normal stop. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="253" column="18" bodyfile="Source/ElectricalSystemManager.h" bodystart="253" bodyend="253"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1a82111c9ad750ea133cbb35c89cd269f8" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>HamJet::Types::HJTypes::CurrentBipolarUltraHigh</type>
+        <definition>virtual HamJet::Types::HJTypes::CurrentBipolarUltraHigh AVX3::ElectricalSystemManager::ShoreChargingCurrentLimit</definition>
+        <argsstring>() const =0</argsstring>
+        <name>ShoreChargingCurrentLimit</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::ShoreChargingCurrentLimit</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossElectricalSystemManager_1aa9b97baf8bc9a5ad2b098e09307a86fb">ShoreChargingCurrentLimit</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1HJECSElectricalSystemManager_1a69cd4e044bd1e7f5a5e557a83360fc55">ShoreChargingCurrentLimit</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1XCPElectricalSystemManager_1a76df83e905fc9b3bc54aa9f5f66f114a">ShoreChargingCurrentLimit</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="255" column="61"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1a0ffb4a191d7fe1ae8532562723e2f546" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>HamJet::Types::AVX3Types::ElectricalSystemPowerMode</type>
+        <definition>virtual HamJet::Types::AVX3Types::ElectricalSystemPowerMode AVX3::ElectricalSystemManager::ElectricalSystemPowerModeFeedback</definition>
+        <argsstring>() const =0</argsstring>
+        <name>ElectricalSystemPowerModeFeedback</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::ElectricalSystemPowerModeFeedback</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossElectricalSystemManager_1a863053791acd30804a58b8faee543dbb">ElectricalSystemPowerModeFeedback</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1DanfossSeriesElectricalSystemManager_1ac3ae9c99211d23803d7e3870127cf4ea">ElectricalSystemPowerModeFeedback</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1HJECSElectricalSystemManager_1a779ab380fff14a4da85720424ec30296">ElectricalSystemPowerModeFeedback</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1XCPElectricalSystemManager_1a346f2863bf19a03eb15503fa2127a948">ElectricalSystemPowerModeFeedback</reimplementedby>
+        <briefdescription>
+<para>Returns the currently active power mode, i.e., the active energy source. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="259" column="65"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1ab920c32a7254c46c9c4e42e7b88341ce" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::ElectricalSystemManager::EnergyStorageSystemHasFault</definition>
+        <argsstring>() const</argsstring>
+        <name>EnergyStorageSystemHasFault</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::EnergyStorageSystemHasFault</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossElectricalSystemManager_1ac65d73197560ca57f536d43d2b434c36">EnergyStorageSystemHasFault</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="261" column="18" bodyfile="Source/ElectricalSystemManager.h" bodystart="261" bodyend="261"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1acb8d457bfbbe8bd34e6d80550c24dae7" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::ElectricalSystemManager::BatteryStringIsDeadFlatAndGeneratorStarted</definition>
+        <argsstring>(const BatteryStringCycler &amp;cycler) const</argsstring>
+        <name>BatteryStringIsDeadFlatAndGeneratorStarted</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::BatteryStringIsDeadFlatAndGeneratorStarted</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossSeriesElectricalSystemManager_1a1f96bf838757aff03eaec27321f779c9">BatteryStringIsDeadFlatAndGeneratorStarted</reimplementedby>
+        <param>
+          <type>const <ref refid="classAVX3_1_1BatteryStringCycler" kindref="compound">BatteryStringCycler</ref> &amp;</type>
+          <declname>cycler</declname>
+        </param>
+        <briefdescription>
+<para>Return true if the Battery String referred to by the cycler has SOC at or below the &quot;dead flat&quot; limit, and the Generator has been started to prevent further discharge Once true, this will latch until the SOC is above the &quot;flat&quot; limit again. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="267" column="18" bodyfile="Source/ElectricalSystemManager.h" bodystart="267" bodyend="267"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1ade1d3bedb329a5680c6b28f37fb0474f" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::ElectricalSystemManager::BatteryStringIsDeadFlatAndGeneratorAlreadyRunningOrFailedToStart</definition>
+        <argsstring>(const BatteryStringCycler &amp;cycler) const</argsstring>
+        <name>BatteryStringIsDeadFlatAndGeneratorAlreadyRunningOrFailedToStart</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::BatteryStringIsDeadFlatAndGeneratorAlreadyRunningOrFailedToStart</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossSeriesElectricalSystemManager_1a2bfed0cb5adb8a7fa0ff7b22429330d3">BatteryStringIsDeadFlatAndGeneratorAlreadyRunningOrFailedToStart</reimplementedby>
+        <param>
+          <type>const <ref refid="classAVX3_1_1BatteryStringCycler" kindref="compound">BatteryStringCycler</ref> &amp;</type>
+          <declname>cycler</declname>
+        </param>
+        <briefdescription>
+<para>Return true if the Battery String referred to by the cycler has SOC at or below the &quot;dead flat&quot; limit, but the Generator has not been started - either because it failed to start, or because it was already running. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Once true, this will latch until the SOC is above the &quot;flat&quot; limit again </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="274" column="18" bodyfile="Source/ElectricalSystemManager.h" bodystart="274" bodyend="274"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1a329fbf75238660e5df9c7c33d8c8a415" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::ElectricalSystemManager::BatteryStringIsFlat</definition>
+        <argsstring>(const BatteryStringCycler &amp;cycler) const</argsstring>
+        <name>BatteryStringIsFlat</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::BatteryStringIsFlat</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossSeriesElectricalSystemManager_1abeefb121c39abbde4bb7db4864fd33ec">BatteryStringIsFlat</reimplementedby>
+        <param>
+          <type>const <ref refid="classAVX3_1_1BatteryStringCycler" kindref="compound">BatteryStringCycler</ref> &amp;</type>
+          <declname>cycler</declname>
+        </param>
+        <briefdescription>
+<para>Return true if the Battery String referred to by the cycler has SOC at or below the &quot;flat&quot; limit. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Will return false if either of the DeadFlat methods return true. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="280" column="18" bodyfile="Source/ElectricalSystemManager.h" bodystart="280" bodyend="280"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1abebae080ce7000d8d08da19f88762f4b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::ElectricalSystemManager::GeneratorStartedUnexpectedly</definition>
+        <argsstring>() const</argsstring>
+        <name>GeneratorStartedUnexpectedly</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::GeneratorStartedUnexpectedly</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossSeriesElectricalSystemManager_1a6b2f0141226132771eafabba2c784cd8">GeneratorStartedUnexpectedly</reimplementedby>
+        <briefdescription>
+<para>This is used to trigger AlarmGeneratorStartedUnexpectedly. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="284" column="18" bodyfile="Source/ElectricalSystemManager.h" bodystart="284" bodyend="284"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1a64fa1b7400b9c295cd2b042fa39dbf94" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::ElectricalSystemManager::GeneratorStoppedUnexpectedly</definition>
+        <argsstring>() const</argsstring>
+        <name>GeneratorStoppedUnexpectedly</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::GeneratorStoppedUnexpectedly</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossSeriesElectricalSystemManager_1a1baeb712270731507c6f0241594d8be1">GeneratorStoppedUnexpectedly</reimplementedby>
+        <briefdescription>
+<para>This is used to trigger AlarmGeneratorStoppedUnexpectedly. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="288" column="18" bodyfile="Source/ElectricalSystemManager.h" bodystart="288" bodyend="288"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1a444326659f80ca933381e432c35f0d17" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::ElectricalSystemManager::GeneratorStartedDueToBatteryFault</definition>
+        <argsstring>() const</argsstring>
+        <name>GeneratorStartedDueToBatteryFault</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::GeneratorStartedDueToBatteryFault</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1DanfossSeriesElectricalSystemManager_1a02b408b5acc4bb3634a1205cbb477981">GeneratorStartedDueToBatteryFault</reimplementedby>
+        <briefdescription>
+<para>This is used to trigger AlarmGeneratorEmergencyStart. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="292" column="18" bodyfile="Source/ElectricalSystemManager.h" bodystart="292" bodyend="292"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-static-func">
+      <memberdef kind="function" id="classAVX3_1_1ElectricalSystemManager_1a6c36ea0d9097af2216626659e21282b1" prot="protected" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::ElectricalSystemManager::StartStopOperationConcluded</definition>
+        <argsstring>(bool operationSucceeded)</argsstring>
+        <name>StartStopOperationConcluded</name>
+        <qualifiedname>AVX3::ElectricalSystemManager::StartStopOperationConcluded</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>operationSucceeded</declname>
+        </param>
+        <briefdescription>
+<para>Signal, to anyone that cares, that a Start/Stop operation has been concluded either successfully or unsuccessfully. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Trigger(StartStopOperationConcluded, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/ElectricalSystemManager.h" line="301" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="4">
+        <label>AVX3::DanfossElectricMachineOnlyElectricalSystemManager</label>
+        <link refid="classAVX3_1_1DanfossElectricMachineOnlyElectricalSystemManager"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>AVX3::DanfossElectricalSystemManager</label>
+        <link refid="classAVX3_1_1DanfossElectricalSystemManager"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>AVX3::DanfossParallelElectricalSystemManager</label>
+        <link refid="classAVX3_1_1DanfossParallelElectricalSystemManager"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>AVX3::DanfossSeriesElectricalSystemManager</label>
+        <link refid="classAVX3_1_1DanfossSeriesElectricalSystemManager"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>AVX3::ElectricalSystemManager</label>
+        <link refid="classAVX3_1_1ElectricalSystemManager"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AVX3::ElectricalSystemManagerDiagnostics</label>
+        <link refid="classAVX3_1_1ElectricalSystemManagerDiagnostics"/>
+      </node>
+      <node id="7">
+        <label>AVX3::HJECSElectricalSystemManager</label>
+        <link refid="classAVX3_1_1HJECSElectricalSystemManager"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>AVX3::XCPElectricalSystemManager</label>
+        <link refid="classAVX3_1_1XCPElectricalSystemManager"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>AVX3::ElectricalSystemManager</label>
+        <link refid="classAVX3_1_1ElectricalSystemManager"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AVX3::ElectricalSystemManagerDiagnostics</label>
+        <link refid="classAVX3_1_1ElectricalSystemManagerDiagnostics"/>
+      </node>
+    </collaborationgraph>
+    <location file="Source/ElectricalSystemManager.h" line="55" column="1" bodyfile="Source/ElectricalSystemManager.h" bodystart="56" bodyend="302"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1a4051e81c1b70206fc04f00fdb8552081" prot="public" virt="virtual"><scope>AVX3::ElectricalSystemManager</scope><name>AllowShoreCharging</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1a237819e47de1dd3a3bdd7d214dbaead8" prot="public" virt="virtual"><scope>AVX3::ElectricalSystemManager</scope><name>AnyResetRequestHandled</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1a0737ff954f55f889343d69c043032513" prot="public" virt="pure-virtual"><scope>AVX3::ElectricalSystemManager</scope><name>AvailableElectricMachineModes</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1ade1d3bedb329a5680c6b28f37fb0474f" prot="public" virt="virtual"><scope>AVX3::ElectricalSystemManager</scope><name>BatteryStringIsDeadFlatAndGeneratorAlreadyRunningOrFailedToStart</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1acb8d457bfbbe8bd34e6d80550c24dae7" prot="public" virt="virtual"><scope>AVX3::ElectricalSystemManager</scope><name>BatteryStringIsDeadFlatAndGeneratorStarted</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1a329fbf75238660e5df9c7c33d8c8a415" prot="public" virt="virtual"><scope>AVX3::ElectricalSystemManager</scope><name>BatteryStringIsFlat</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManagerDiagnostics_1a7ece5e667522fbec3e6898e2d6599cdf" prot="public" virt="virtual"><scope>AVX3::ElectricalSystemManager</scope><name>ChangedToModeUnexpectedly</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManagerDiagnostics_1a48da80be2bb9ede19b61255a1bcee32a" prot="public" virt="virtual"><scope>AVX3::ElectricalSystemManager</scope><name>CommandToModeNotAccepted</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManagerDiagnostics_1a73435a24dc49c0eb87f4db3cdf50b7dc" prot="public" virt="virtual"><scope>AVX3::ElectricalSystemManager</scope><name>CommandToModeTimedOut</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManagerDiagnostics_1aa59ebafb64afbb2330d9c453bbb2631d" prot="public" virt="virtual"><scope>AVX3::ElectricalSystemManager</scope><name>DCLinkFailedToGoOffline</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManagerDiagnostics_1a8272e168f5549225daefb8a98ee10a45" prot="public" virt="virtual"><scope>AVX3::ElectricalSystemManager</scope><name>DCLinkHighVoltageIsPresent</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManagerDiagnostics_1a380ed9b50b91df25dfe26b90711deaed" prot="public" virt="virtual"><scope>AVX3::ElectricalSystemManager</scope><name>DCLinkHighVoltageWarningIsPresent</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManagerDiagnostics_1a6b8e97885c695a69dc9f1866cdaa7197" prot="public" virt="virtual"><scope>AVX3::ElectricalSystemManager</scope><name>DCLinkLowVoltageIsPresent</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManagerDiagnostics_1a24478f18fa730af51ef35c4e6aed72a7" prot="public" virt="virtual"><scope>AVX3::ElectricalSystemManager</scope><name>DCLinkLowVoltageWarningIsPresent</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1a9f4f93983f9120b3395a298ad77fecba" prot="public" virt="pure-virtual"><scope>AVX3::ElectricalSystemManager</scope><name>DCLinkStatus</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1a74de94a6cfefdcf724e46d62a5f65d41" prot="public" virt="pure-virtual"><scope>AVX3::ElectricalSystemManager</scope><name>DCLinkVoltage</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManagerDiagnostics_1a2822e3ec5d847d08b726030b5fe2c438" prot="public" virt="virtual"><scope>AVX3::ElectricalSystemManager</scope><name>DCLinkVoltageMeasurementFaultIsPresent</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1a69c10a73c20cd9508ebb75d307e7834a" prot="public" virt="pure-virtual"><scope>AVX3::ElectricalSystemManager</scope><name>ECSTimeout</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1a0ffb4a191d7fe1ae8532562723e2f546" prot="public" virt="pure-virtual"><scope>AVX3::ElectricalSystemManager</scope><name>ElectricalSystemPowerModeFeedback</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManagerDiagnostics_1a07b73b9078a96d96198d9808657484d7" prot="public" virt="virtual"><scope>AVX3::ElectricalSystemManager</scope><name>EnergyStorageSystemFailedToConnect</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManagerDiagnostics_1a3b1b319b9bcaa15ca6c9c58a932aeceb" prot="public" virt="virtual"><scope>AVX3::ElectricalSystemManager</scope><name>EnergyStorageSystemFailedToFullyConnect</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1ab920c32a7254c46c9c4e42e7b88341ce" prot="public" virt="virtual"><scope>AVX3::ElectricalSystemManager</scope><name>EnergyStorageSystemHasFault</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1abd4e3dfe2508256655333a655abba69c" prot="public" virt="pure-virtual"><scope>AVX3::ElectricalSystemManager</scope><name>EnergyStorageSystemStatus</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1aa72687503c42d2c43997755833c9c1eb" prot="public" virt="non-virtual"><scope>AVX3::ElectricalSystemManager</scope><name>ExpectedTickRate</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1af31a4e75c32bcb38c4eb70f51b4aeb18" prot="public" virt="pure-virtual"><scope>AVX3::ElectricalSystemManager</scope><name>ExpectNominalDCLinkVoltage</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1ad4d593f79600b2ba972259516fbc58b0" prot="public" virt="pure-virtual"><scope>AVX3::ElectricalSystemManager</scope><name>ExternalCommunicationInterface</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManagerDiagnostics_1abfbd7183c30b91b5eeb5ccd4658b36c2" prot="public" virt="virtual"><scope>AVX3::ElectricalSystemManager</scope><name>GeneratorFailedToStart</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1a444326659f80ca933381e432c35f0d17" prot="public" virt="virtual"><scope>AVX3::ElectricalSystemManager</scope><name>GeneratorStartedDueToBatteryFault</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1abebae080ce7000d8d08da19f88762f4b" prot="public" virt="virtual"><scope>AVX3::ElectricalSystemManager</scope><name>GeneratorStartedUnexpectedly</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1a64fa1b7400b9c295cd2b042fa39dbf94" prot="public" virt="virtual"><scope>AVX3::ElectricalSystemManager</scope><name>GeneratorStoppedUnexpectedly</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1aa70c16c83b538eb8da8c9debd8e26e2a" prot="public" virt="pure-virtual"><scope>AVX3::ElectricalSystemManager</scope><name>GensetAvailability</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1aa694746a8caca4a8698238f9f3825c66" prot="public" virt="pure-virtual"><scope>AVX3::ElectricalSystemManager</scope><name>GensetEngineStatus</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1a55ee245ba3c5623274886b1c847892f5" prot="public" virt="pure-virtual"><scope>AVX3::ElectricalSystemManager</scope><name>GensetInverterStatus</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1afec35867cef410a6d079bc75f148d321" prot="public" virt="pure-virtual"><scope>AVX3::ElectricalSystemManager</scope><name>GensetWarmUpStatus</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1a6c51480e6ccb04cd1e3deac52da881c2" prot="public" virt="virtual"><scope>AVX3::ElectricalSystemManager</scope><name>HandleCommand</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1a21655183e3dfe6cb24e81defb13f8f29" prot="public" virt="virtual"><scope>AVX3::ElectricalSystemManager</scope><name>HandleCommand</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1a45018f871aa723bef32b039a4de34c8a" prot="public" virt="virtual"><scope>AVX3::ElectricalSystemManager</scope><name>HandleCommand</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1a1c080de5df65bc149040a47ce8d896b5" prot="public" virt="virtual"><scope>AVX3::ElectricalSystemManager</scope><name>HandleCommand</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1a3312262fe7f0f9f2dc6def9e74632daa" prot="public" virt="virtual"><scope>AVX3::ElectricalSystemManager</scope><name>HandleElectricalSystemDemandUpdated</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1ac4bf925f96f23779f8487a3bf0aed074" prot="public" virt="pure-virtual"><scope>AVX3::ElectricalSystemManager</scope><name>HandleElectricMachineModeOutputUpdated</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1a815c03d487ac562b8c68ffbc4730fd62" prot="public" virt="virtual"><scope>AVX3::ElectricalSystemManager</scope><name>HandleGensetWarmUpRequest</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1a176d21cd8c189ae4b02d766ebf581fb9" prot="public" virt="pure-virtual"><scope>AVX3::ElectricalSystemManager</scope><name>HandleOperatingConditionSTMStateChanged</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1abbe827ebc7fe954b939bad067831b62f" prot="public" virt="virtual"><scope>AVX3::ElectricalSystemManager</scope><name>HandleResetRequest</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1acbf08f270baa3b76a8c56ca1e5e4a002" prot="public" virt="virtual"><scope>AVX3::ElectricalSystemManager</scope><name>HandleStartStopRequest</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1a621bb6b09960abb625861948045300ad" prot="public" virt="pure-virtual"><scope>AVX3::ElectricalSystemManager</scope><name>HouseLoadStatus</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManagerDiagnostics_1a7388c6cb1b821e9d447ce11d3fda372c" prot="public" virt="virtual"><scope>AVX3::ElectricalSystemManager</scope><name>InsulationMonitorState</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1a905e0d6c6577e13e4a680b36587467d0" prot="public" virt="pure-virtual"><scope>AVX3::ElectricalSystemManager</scope><name>IsReadyForShoreCharging</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManagerDiagnostics_1a575c2d3393aa314a3f4bdfbad9aff5cb" prot="public" virt="virtual"><scope>AVX3::ElectricalSystemManager</scope><name>ModuleManualDisableRequestCount</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManagerDiagnostics_1a044b141a2240ebff8917a3df5e5e04e5" prot="public" virt="virtual"><scope>AVX3::ElectricalSystemManager</scope><name>ModuleManualEnableRequestCount</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1ab223381af42d774cf7e5bd91f0ea15ec" prot="public" virt="virtual"><scope>AVX3::ElectricalSystemManager</scope><name>PowerplantIsRequired</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManagerDiagnostics_1ab6c281987c720b05f0046a82dedf912e" prot="public" virt="virtual"><scope>AVX3::ElectricalSystemManager</scope><name>ResetToModeNotAccepted</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManagerDiagnostics_1a054343f24fa7830ba140137a6ba8c5cd" prot="public" virt="virtual"><scope>AVX3::ElectricalSystemManager</scope><name>ResetToModeTimedOut</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1a7ec314acac9c8ce906ae113245450c8b" prot="public" virt="pure-virtual"><scope>AVX3::ElectricalSystemManager</scope><name>Scope</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1a82111c9ad750ea133cbb35c89cd269f8" prot="public" virt="pure-virtual"><scope>AVX3::ElectricalSystemManager</scope><name>ShoreChargingCurrentLimit</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1a6c36ea0d9097af2216626659e21282b1" prot="protected" virt="non-virtual"><scope>AVX3::ElectricalSystemManager</scope><name>StartStopOperationConcluded</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1a933d2345b380d08ff4732c26142b694a" prot="public" virt="pure-virtual"><scope>AVX3::ElectricalSystemManager</scope><name>StartStopStatus</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1abf3ea0bdf869ab04eb707bb1f2a63c7e" prot="public" virt="pure-virtual"><scope>AVX3::ElectricalSystemManager</scope><name>SwitchboardAvailability</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1aabe458cc39686dab73166fe41d4a63fc" prot="public" virt="virtual"><scope>AVX3::ElectricalSystemManager</scope><name>SystemResetIsRequired</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1ac103a8b54009247e74f90d3431562232" prot="public" virt="pure-virtual"><scope>AVX3::ElectricalSystemManager</scope><name>Tick</name></member>
+      <member refid="classAVX3_1_1ElectricalSystemManager_1a48285d7ccea5bf513d16c10f6e7922bb" prot="public" virt="virtual"><scope>AVX3::ElectricalSystemManager</scope><name>~ElectricalSystemManager</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

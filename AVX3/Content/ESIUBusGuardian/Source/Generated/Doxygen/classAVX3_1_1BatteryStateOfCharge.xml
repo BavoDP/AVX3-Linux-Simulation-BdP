@@ -1,0 +1,298 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1BatteryStateOfCharge" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::BatteryStateOfCharge</compoundname>
+    <includes refid="BatteryStateOfCharge_8h" local="no">BatteryStateOfCharge.h</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classAVX3_1_1BatteryStateOfCharge_1a93fedfe38f61b85a60cc28bf2b42cc4a" prot="public" static="no">
+        <type>HamJet::Types::HJTypes::BatteryChargeLevel</type>
+        <definition>using AVX3::BatteryStateOfCharge::QualitativeLevel =  HamJet::Types::HJTypes::BatteryChargeLevel</definition>
+        <argsstring></argsstring>
+        <name>QualitativeLevel</name>
+        <qualifiedname>AVX3::BatteryStateOfCharge::QualitativeLevel</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/BatteryStateOfCharge.h" line="18" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/BatteryStateOfCharge.h" bodystart="18" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1BatteryStateOfCharge_1ab59b9cb1259be725a304465294489702" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::BatteryStateOfCharge::_initialisationValid</definition>
+        <argsstring></argsstring>
+        <name>_initialisationValid</name>
+        <qualifiedname>AVX3::BatteryStateOfCharge::_initialisationValid</qualifiedname>
+        <initializer>{ false }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/BatteryStateOfCharge.h" line="37" column="10" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/BatteryStateOfCharge.h" bodystart="37" bodyend="37"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1BatteryStateOfCharge_1a3f41860c0b8048671ffc5901e58f0ed1" prot="private" static="no" mutable="no">
+        <type>HamJet::Types::HJTypes::Signal</type>
+        <definition>HamJet::Types::HJTypes::Signal AVX3::BatteryStateOfCharge::_fullIfBelowReportedSOC</definition>
+        <argsstring></argsstring>
+        <name>_fullIfBelowReportedSOC</name>
+        <qualifiedname>AVX3::BatteryStateOfCharge::_fullIfBelowReportedSOC</qualifiedname>
+        <initializer>{ HamJet::Types::HJTypes::Signal::Error }</initializer>
+        <briefdescription>
+<para>Parameters. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Converting reported SOC to user-facing SOC is a linear calibration where the reported SOC will be scaled to 100% at &apos;fullIfBelowReportedSOC&apos; and 0% at &apos;deadFlatIfBelowReportedSOC&apos; - valid reported SOC values outside this range get mapped to NominalMinimum/NominalMaximum. Reported SOC below which the battery is considered &apos;full&apos; - used to scale reported SOC to user SOC. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/BatteryStateOfCharge.h" line="49" column="36" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/BatteryStateOfCharge.h" bodystart="49" bodyend="49"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1BatteryStateOfCharge_1a5f9e7b7e70bad9f820784ee54e9bb28f" prot="private" static="no" mutable="no">
+        <type>HamJet::Types::HJTypes::Signal</type>
+        <definition>HamJet::Types::HJTypes::Signal AVX3::BatteryStateOfCharge::_deadFlatIfBelowReportedSOC</definition>
+        <argsstring></argsstring>
+        <name>_deadFlatIfBelowReportedSOC</name>
+        <qualifiedname>AVX3::BatteryStateOfCharge::_deadFlatIfBelowReportedSOC</qualifiedname>
+        <initializer>{ HamJet::Types::HJTypes::Signal::Error }</initializer>
+        <briefdescription>
+<para>Reported SOC below which the battery is considered totally empty - used to scale reported SOC to user SOC. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/BatteryStateOfCharge.h" line="54" column="36" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/BatteryStateOfCharge.h" bodystart="54" bodyend="54"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1BatteryStateOfCharge_1a94117e69f198914d92dd5c5a9dee62d8" prot="private" static="no" mutable="no">
+        <type>HamJet::Types::HJTypes::Signal</type>
+        <definition>HamJet::Types::HJTypes::Signal AVX3::BatteryStateOfCharge::_flatIfBelowReportedSOC</definition>
+        <argsstring></argsstring>
+        <name>_flatIfBelowReportedSOC</name>
+        <qualifiedname>AVX3::BatteryStateOfCharge::_flatIfBelowReportedSOC</qualifiedname>
+        <initializer>{ HamJet::Types::HJTypes::Signal::Error }</initializer>
+        <briefdescription>
+<para>Reported SOC below which the battery is considered &apos;flat&apos;. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Used to determine the qualitative level. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/BatteryStateOfCharge.h" line="59" column="36" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/BatteryStateOfCharge.h" bodystart="59" bodyend="59"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1BatteryStateOfCharge_1a9ca3023f0ea7941e4698a31dc35b5233" prot="private" static="no" mutable="no">
+        <type>HamJet::Types::HJTypes::Signal</type>
+        <definition>HamJet::Types::HJTypes::Signal AVX3::BatteryStateOfCharge::_mediumIfBelowUserSOC</definition>
+        <argsstring></argsstring>
+        <name>_mediumIfBelowUserSOC</name>
+        <qualifiedname>AVX3::BatteryStateOfCharge::_mediumIfBelowUserSOC</qualifiedname>
+        <initializer>{ HamJet::Types::HJTypes::Signal::Error }</initializer>
+        <briefdescription>
+<para>User facing percentage below which the battery is considered to be medium Just used for determining the qualitative level - NOT used as a control point in scaling reported to user facing SOC. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/BatteryStateOfCharge.h" line="65" column="36" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/BatteryStateOfCharge.h" bodystart="65" bodyend="65"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1BatteryStateOfCharge_1a4fa13ab8743d187a7e580aa19a66be8e" prot="private" static="no" mutable="no">
+        <type>HamJet::Types::HJTypes::Signal</type>
+        <definition>HamJet::Types::HJTypes::Signal AVX3::BatteryStateOfCharge::_lowIfBelowUserSOC</definition>
+        <argsstring></argsstring>
+        <name>_lowIfBelowUserSOC</name>
+        <qualifiedname>AVX3::BatteryStateOfCharge::_lowIfBelowUserSOC</qualifiedname>
+        <initializer>{ HamJet::Types::HJTypes::Signal::Error }</initializer>
+        <briefdescription>
+<para>User facing percentage below which the battery is considered to be low Just used for determining the qualitative level - NOT used as a control point in scaling reported to user facing SOC. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/BatteryStateOfCharge.h" line="71" column="36" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/BatteryStateOfCharge.h" bodystart="71" bodyend="71"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1BatteryStateOfCharge_1a9282052689d0e917c97c5ff6fb34a857" prot="private" static="no" mutable="no">
+        <type>HamJet::Types::HJTypes::Signal</type>
+        <definition>HamJet::Types::HJTypes::Signal AVX3::BatteryStateOfCharge::_flatIfBelowUserSOC</definition>
+        <argsstring></argsstring>
+        <name>_flatIfBelowUserSOC</name>
+        <qualifiedname>AVX3::BatteryStateOfCharge::_flatIfBelowUserSOC</qualifiedname>
+        <initializer>{ HamJet::Types::HJTypes::Signal::Error }</initializer>
+        <briefdescription>
+<para>Calculated based on parameters. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/BatteryStateOfCharge.h" line="75" column="36" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/BatteryStateOfCharge.h" bodystart="75" bodyend="75"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1BatteryStateOfCharge_1a54476cb51124db36717cd7a149f0bae1" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>HamJet::Types::HJTypes::Signal</type>
+        <definition>HamJet::Types::HJTypes::Signal AVX3::BatteryStateOfCharge::_HighIfBelowUserSOC</definition>
+        <argsstring></argsstring>
+        <name>_HighIfBelowUserSOC</name>
+        <qualifiedname>AVX3::BatteryStateOfCharge::_HighIfBelowUserSOC</qualifiedname>
+        <initializer>= static_cast&lt;HamJet::Types::HJTypes::Signal&gt;( HamJet::Types::HJTypes::Signal::NominalMaximum -1 )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/BatteryStateOfCharge.h" line="78" column="53" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/BatteryStateOfCharge.h" bodystart="78" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classAVX3_1_1BatteryStateOfCharge_1af40bf08a7a0a6f36c5bd21ff4d395b61" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::BatteryStateOfCharge::BatteryStateOfCharge</definition>
+        <argsstring>()=default</argsstring>
+        <name>BatteryStateOfCharge</name>
+        <qualifiedname>AVX3::BatteryStateOfCharge::BatteryStateOfCharge</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/BatteryStateOfCharge.h" line="16" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1BatteryStateOfCharge_1a016678a7b53f177e953841edd4077f99" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AVX3::BatteryStateOfCharge::Init</definition>
+        <argsstring>(HamJet::Types::HJTypes::PercentageShortish deadFlatIfBelowReportedSOC, HamJet::Types::HJTypes::PercentageShortish flatIfBelowReportedSOC, HamJet::Types::HJTypes::PercentageShortish fullIfBelowReportedSOC, HamJet::Types::HJTypes::PercentageShortish lowIfBelowUserSOC, HamJet::Types::HJTypes::PercentageShortish mediumIfBelowUserSOC)</argsstring>
+        <name>Init</name>
+        <qualifiedname>AVX3::BatteryStateOfCharge::Init</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::PercentageShortish</type>
+          <declname>deadFlatIfBelowReportedSOC</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::PercentageShortish</type>
+          <declname>flatIfBelowReportedSOC</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::PercentageShortish</type>
+          <declname>fullIfBelowReportedSOC</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::PercentageShortish</type>
+          <declname>lowIfBelowUserSOC</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::PercentageShortish</type>
+          <declname>mediumIfBelowUserSOC</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/BatteryStateOfCharge.h" line="20" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1BatteryStateOfCharge_1a94d17adeea83cf5de866b76913894232" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classAVX3_1_1BatteryStateOfCharge_1a93fedfe38f61b85a60cc28bf2b42cc4a" kindref="member">QualitativeLevel</ref></type>
+        <definition>QualitativeLevel AVX3::BatteryStateOfCharge::StateOfChargeToLevel</definition>
+        <argsstring>(HamJet::Types::HJTypes::Signal stateOfCharge)</argsstring>
+        <name>StateOfChargeToLevel</name>
+        <qualifiedname>AVX3::BatteryStateOfCharge::StateOfChargeToLevel</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::Signal</type>
+          <declname>stateOfCharge</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/BatteryStateOfCharge.h" line="32" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1BatteryStateOfCharge_1ac9685ede62fe12e217e10e190b974f72" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::Signal</type>
+        <definition>HamJet::Types::HJTypes::Signal AVX3::BatteryStateOfCharge::StateOfChargeToUserFacing</definition>
+        <argsstring>(HamJet::Types::HJTypes::Signal reportedSOC)</argsstring>
+        <name>StateOfChargeToUserFacing</name>
+        <qualifiedname>AVX3::BatteryStateOfCharge::StateOfChargeToUserFacing</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::Signal</type>
+          <declname>reportedSOC</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/BatteryStateOfCharge.h" line="34" column="36"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classAVX3_1_1BatteryStateOfCharge_1ab84d907dfd54207f1cafdc3261a2a742" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::BatteryStateOfCharge::ParametersAreValid</definition>
+        <argsstring>(HamJet::Types::HJTypes::PercentageShortish deadFlatIfBelowReportedSOC, HamJet::Types::HJTypes::PercentageShortish flatIfBelowReportedSOC, HamJet::Types::HJTypes::PercentageShortish fullIfBelowReportedSOC, HamJet::Types::HJTypes::PercentageShortish lowIfBelowUserSOC, HamJet::Types::HJTypes::PercentageShortish mediumIfBelowUserSOC)</argsstring>
+        <name>ParametersAreValid</name>
+        <qualifiedname>AVX3::BatteryStateOfCharge::ParametersAreValid</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::PercentageShortish</type>
+          <declname>deadFlatIfBelowReportedSOC</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::PercentageShortish</type>
+          <declname>flatIfBelowReportedSOC</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::PercentageShortish</type>
+          <declname>fullIfBelowReportedSOC</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::PercentageShortish</type>
+          <declname>lowIfBelowUserSOC</declname>
+        </param>
+        <param>
+          <type>HamJet::Types::HJTypes::PercentageShortish</type>
+          <declname>mediumIfBelowUserSOC</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/BatteryStateOfCharge.h" line="26" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/BatteryStateOfCharge.h" line="13" column="1" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/BatteryStateOfCharge.h" bodystart="14" bodyend="79"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1BatteryStateOfCharge_1a5f9e7b7e70bad9f820784ee54e9bb28f" prot="private" virt="non-virtual"><scope>AVX3::BatteryStateOfCharge</scope><name>_deadFlatIfBelowReportedSOC</name></member>
+      <member refid="classAVX3_1_1BatteryStateOfCharge_1a94117e69f198914d92dd5c5a9dee62d8" prot="private" virt="non-virtual"><scope>AVX3::BatteryStateOfCharge</scope><name>_flatIfBelowReportedSOC</name></member>
+      <member refid="classAVX3_1_1BatteryStateOfCharge_1a9282052689d0e917c97c5ff6fb34a857" prot="private" virt="non-virtual"><scope>AVX3::BatteryStateOfCharge</scope><name>_flatIfBelowUserSOC</name></member>
+      <member refid="classAVX3_1_1BatteryStateOfCharge_1a3f41860c0b8048671ffc5901e58f0ed1" prot="private" virt="non-virtual"><scope>AVX3::BatteryStateOfCharge</scope><name>_fullIfBelowReportedSOC</name></member>
+      <member refid="classAVX3_1_1BatteryStateOfCharge_1a54476cb51124db36717cd7a149f0bae1" prot="private" virt="non-virtual"><scope>AVX3::BatteryStateOfCharge</scope><name>_HighIfBelowUserSOC</name></member>
+      <member refid="classAVX3_1_1BatteryStateOfCharge_1ab59b9cb1259be725a304465294489702" prot="private" virt="non-virtual"><scope>AVX3::BatteryStateOfCharge</scope><name>_initialisationValid</name></member>
+      <member refid="classAVX3_1_1BatteryStateOfCharge_1a4fa13ab8743d187a7e580aa19a66be8e" prot="private" virt="non-virtual"><scope>AVX3::BatteryStateOfCharge</scope><name>_lowIfBelowUserSOC</name></member>
+      <member refid="classAVX3_1_1BatteryStateOfCharge_1a9ca3023f0ea7941e4698a31dc35b5233" prot="private" virt="non-virtual"><scope>AVX3::BatteryStateOfCharge</scope><name>_mediumIfBelowUserSOC</name></member>
+      <member refid="classAVX3_1_1BatteryStateOfCharge_1af40bf08a7a0a6f36c5bd21ff4d395b61" prot="public" virt="non-virtual"><scope>AVX3::BatteryStateOfCharge</scope><name>BatteryStateOfCharge</name></member>
+      <member refid="classAVX3_1_1BatteryStateOfCharge_1a016678a7b53f177e953841edd4077f99" prot="public" virt="non-virtual"><scope>AVX3::BatteryStateOfCharge</scope><name>Init</name></member>
+      <member refid="classAVX3_1_1BatteryStateOfCharge_1ab84d907dfd54207f1cafdc3261a2a742" prot="public" virt="non-virtual"><scope>AVX3::BatteryStateOfCharge</scope><name>ParametersAreValid</name></member>
+      <member refid="classAVX3_1_1BatteryStateOfCharge_1a93fedfe38f61b85a60cc28bf2b42cc4a" prot="public" virt="non-virtual"><scope>AVX3::BatteryStateOfCharge</scope><name>QualitativeLevel</name></member>
+      <member refid="classAVX3_1_1BatteryStateOfCharge_1a94d17adeea83cf5de866b76913894232" prot="public" virt="non-virtual"><scope>AVX3::BatteryStateOfCharge</scope><name>StateOfChargeToLevel</name></member>
+      <member refid="classAVX3_1_1BatteryStateOfCharge_1ac9685ede62fe12e217e10e190b974f72" prot="public" virt="non-virtual"><scope>AVX3::BatteryStateOfCharge</scope><name>StateOfChargeToUserFacing</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

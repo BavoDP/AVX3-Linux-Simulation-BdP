@@ -1,0 +1,137 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1IJob" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>AVX3::IJob</compoundname>
+    <derivedcompoundref refid="classAVX3_1_1Job" prot="public" virt="non-virtual">AVX3::Job</derivedcompoundref>
+    <derivedcompoundref refid="classAVX3_1_1Job1" prot="public" virt="non-virtual">AVX3::Job1&lt; A &gt;</derivedcompoundref>
+    <includes refid="Job_8h" local="no">Job.h</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classAVX3_1_1IJob_1aac99da67cbce4e6d08a09d73aa2b7af6" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::IJob::NeedsWork</definition>
+        <argsstring>()=0</argsstring>
+        <name>NeedsWork</name>
+        <qualifiedname>AVX3::IJob::NeedsWork</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1Job1_1a8bdf028faad17a6e54b638128fd1480e">NeedsWork</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1Job_1af03dbdae2010179bfe5935a7570bda47">NeedsWork</reimplementedby>
+        <briefdescription>
+<para>Return true if work should be done. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Job.h" line="31" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1IJob_1aeac56ba54ecd997c8cd8bfe53ec75632" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool AVX3::IJob::DoWork</definition>
+        <argsstring>()=0</argsstring>
+        <name>DoWork</name>
+        <qualifiedname>AVX3::IJob::DoWork</qualifiedname>
+        <reimplementedby refid="classAVX3_1_1Job1_1a20a282d6b2074b8abfddb658082cf14e">DoWork</reimplementedby>
+        <reimplementedby refid="classAVX3_1_1Job_1ab0e71b2afc55b4f49ced7d745cdd2c0d">DoWork</reimplementedby>
+        <briefdescription>
+<para>Return true if more work should be done (not if the work worked) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Job.h" line="36" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1IJob_1acb9aae008beb3780bff45a5db9f71f3c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>const char *</type>
+        <definition>virtual const char * AVX3::IJob::Name</definition>
+        <argsstring>() const =0</argsstring>
+        <name>Name</name>
+        <qualifiedname>AVX3::IJob::Name</qualifiedname>
+        <briefdescription>
+<para>Should be overridden to provide a useful name for this job for the purposes of diagnostics and trace statements The <ref refid="classAVX3_1_1IJob_1acb9aae008beb3780bff45a5db9f71f3c" kindref="member">Name()</ref> should avoid the &apos;Handle&apos; prefix and &apos;<ref refid="classAVX3_1_1Job" kindref="compound">Job</ref>&apos; suffix in order to reduce clutter on the FieldSupport diagnostics screens. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Job.h" line="43" column="28"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1IJob_1a60c913602dabad65ca18f49cc66db352" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void AVX3::IJob::GetDescription</definition>
+        <argsstring>(char *pdescription, uint32_t descriptionSize) const</argsstring>
+        <name>GetDescription</name>
+        <qualifiedname>AVX3::IJob::GetDescription</qualifiedname>
+        <param>
+          <type>char *</type>
+          <declname>pdescription</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>descriptionSize</declname>
+        </param>
+        <briefdescription>
+<para>This is used by the diagnostic infrastructure to fetch a description of the last executed <ref refid="classAVX3_1_1Job" kindref="compound">Job</ref> i.e. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The work performed in the last DoWork call. This call should populate the pdescription buffer with either a static name of the job or, for tick and PDU processing type jobs, a string detailing the work performed. (see overridden implementations for examples) The default implementation here just uses the job name </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Job.h" line="52" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Job.h" bodystart="52" bodyend="55"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>AVX3::IJob</label>
+        <link refid="classAVX3_1_1IJob"/>
+      </node>
+      <node id="2">
+        <label>AVX3::Job</label>
+        <link refid="classAVX3_1_1Job"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>AVX3::Job1&lt; A &gt;</label>
+        <link refid="classAVX3_1_1Job1"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>AVX3::OneShotJob</label>
+        <link refid="classAVX3_1_1OneShotJob"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>AVX3::OneShotUnconditionalJob</label>
+        <link refid="classAVX3_1_1OneShotUnconditionalJob"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>AVX3::OneShotUnconditionalJob1&lt; A &gt;</label>
+        <link refid="classAVX3_1_1OneShotUnconditionalJob1"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>AVX3::UnconditionalJob</label>
+        <link refid="classAVX3_1_1UnconditionalJob"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Job.h" line="26" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Content/Common/Interface/Job.h" bodystart="27" bodyend="56"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1IJob_1aeac56ba54ecd997c8cd8bfe53ec75632" prot="public" virt="pure-virtual"><scope>AVX3::IJob</scope><name>DoWork</name></member>
+      <member refid="classAVX3_1_1IJob_1a60c913602dabad65ca18f49cc66db352" prot="public" virt="virtual"><scope>AVX3::IJob</scope><name>GetDescription</name></member>
+      <member refid="classAVX3_1_1IJob_1acb9aae008beb3780bff45a5db9f71f3c" prot="public" virt="pure-virtual"><scope>AVX3::IJob</scope><name>Name</name></member>
+      <member refid="classAVX3_1_1IJob_1aac99da67cbce4e6d08a09d73aa2b7af6" prot="public" virt="pure-virtual"><scope>AVX3::IJob</scope><name>NeedsWork</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

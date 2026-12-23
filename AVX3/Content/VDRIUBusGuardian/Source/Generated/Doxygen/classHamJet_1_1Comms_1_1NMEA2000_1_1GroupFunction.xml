@@ -1,0 +1,909 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction" kind="class" language="C++" prot="public">
+    <compoundname>HamJet::Comms::NMEA2000::GroupFunction</compoundname>
+    <basecompoundref refid="classHamJet_1_1RTE_1_1Collections_1_1LinkedListNode" prot="public" virt="non-virtual">HamJet::RTE::Collections::LinkedListNode</basecompoundref>
+    <derivedcompoundref refid="classHamJet_1_1Comms_1_1NMEA2000_1_1Commander" prot="public" virt="non-virtual">HamJet::Comms::NMEA2000::Commander</derivedcompoundref>
+    <derivedcompoundref refid="classHamJet_1_1Comms_1_1NMEA2000_1_1Requestor" prot="public" virt="non-virtual">HamJet::Comms::NMEA2000::Requestor</derivedcompoundref>
+    <includes refid="GroupFunction_8h" local="no">GroupFunction.h</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="enum" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a7b5371b0aec3d9ecac278149b2eb07e4" prot="public" static="no" strong="no">
+        <type></type>
+        <name>StateType</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::StateType</qualifiedname>
+        <enumvalue id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a7b5371b0aec3d9ecac278149b2eb07e4a6d81e2d246cc6788aaf2c2bf31cc6fdc" prot="public">
+          <name>Idle</name>
+          <briefdescription>
+<para>Just created and never used. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a7b5371b0aec3d9ecac278149b2eb07e4a2182e72e8f8c6df2007ec976418cff9d" prot="public">
+          <name>Running</name>
+          <briefdescription>
+<para>Currently running a function. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a7b5371b0aec3d9ecac278149b2eb07e4a0e0b7a34c1673f06d3508c89ce536c82" prot="public">
+          <name>Succeeded</name>
+          <briefdescription>
+<para>Ran a function which succeeded. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a7b5371b0aec3d9ecac278149b2eb07e4a199ab29537cfa70e9e4b431944f5b695" prot="public">
+          <name>Error</name>
+          <briefdescription>
+<para>Got an error from the target. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a7b5371b0aec3d9ecac278149b2eb07e4abd1df29b1c324828c0fb3ca3a56ce8ce" prot="public">
+          <name>TimedOut</name>
+          <briefdescription>
+<para>No response from the target. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>Overall state of the function. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="43" column="9" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" bodystart="44" bodyend="55"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-static-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a0588907dba273c9374efbf1a125154c1" prot="protected" static="yes" mutable="no">
+        <type>const uint16_t</type>
+        <definition>const uint16_t HamJet::Comms::NMEA2000::GroupFunction::RetransmitTime</definition>
+        <argsstring></argsstring>
+        <name>RetransmitTime</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::RetransmitTime</qualifiedname>
+        <initializer>= 1000</initializer>
+        <briefdescription>
+<para>The default retransmit time. May be changed by the call to Start(). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="111" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" bodystart="111" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a9928f835245d9d449795c65e12476bc1" prot="protected" static="no" mutable="no">
+        <type><ref refid="structHamJet_1_1Comms_1_1ISO11783_1_1IPDUBufferPort" kindref="compound">HamJet::Comms::ISO11783::IPDUBufferPort</ref> *</type>
+        <definition>HamJet::Comms::ISO11783::IPDUBufferPort* HamJet::Comms::NMEA2000::GroupFunction::_ppduPort</definition>
+        <argsstring></argsstring>
+        <name>_ppduPort</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::_ppduPort</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="168" column="49" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" bodystart="168" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a44fc7f6611bfaa0c32de099321b7bc83" prot="protected" static="no" mutable="no">
+        <type>HamJet::Protocols::ISO11783Protocol::Address</type>
+        <definition>HamJet::Protocols::ISO11783Protocol::Address HamJet::Comms::NMEA2000::GroupFunction::_address</definition>
+        <argsstring></argsstring>
+        <name>_address</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::_address</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="170" column="54" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" bodystart="170" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a4878ebd796a62d0d569fb40897215168" prot="protected" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Comms::NMEA2000::GroupFunction::_networkPortReference</definition>
+        <argsstring></argsstring>
+        <name>_networkPortReference</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::_networkPortReference</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="171" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" bodystart="171" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a4b2ddaaa7ba5f061c81e99b4d36e2a9c" prot="protected" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Comms::NMEA2000::GroupFunction::_pgn</definition>
+        <argsstring></argsstring>
+        <name>_pgn</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::_pgn</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="173" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" bodystart="173" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a053cc9aa01b4db516aa8aa0936072d67" prot="protected" static="no" mutable="no">
+        <type>HamJet::Protocols::BaseProtocol::BaseParameterPairs *</type>
+        <definition>HamJet::Protocols::BaseProtocol::BaseParameterPairs* HamJet::Comms::NMEA2000::GroupFunction::_pfields</definition>
+        <argsstring></argsstring>
+        <name>_pfields</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::_pfields</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="174" column="61" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" bodystart="174" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a1bc44d01e4862490e2178bc59695df64" prot="protected" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a7b5371b0aec3d9ecac278149b2eb07e4" kindref="member">StateType</ref></type>
+        <definition>StateType HamJet::Comms::NMEA2000::GroupFunction::_state</definition>
+        <argsstring></argsstring>
+        <name>_state</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::_state</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="175" column="19" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" bodystart="175" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1ac175f289cf17a92b0fb850e797a777cd" prot="protected" static="no" mutable="no">
+        <type><ref refid="ErrorNo_8h_1ab953c509ebed17f413898dff3bd07248" kindref="member">ErrorNo</ref></type>
+        <definition>ErrorNo HamJet::Comms::NMEA2000::GroupFunction::_lastError</definition>
+        <argsstring></argsstring>
+        <name>_lastError</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::_lastError</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="176" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" bodystart="176" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a274b19ff17417f614ef665f8e1406a62" prot="private" static="yes" mutable="no">
+        <type>const bool</type>
+        <definition>const bool HamJet::Comms::NMEA2000::GroupFunction::_Trace</definition>
+        <argsstring></argsstring>
+        <name>_Trace</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::_Trace</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="179" column="27" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" bodystart="179" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1aef51385f74eed7719c140e6837afc5d6" prot="private" static="yes" mutable="no">
+        <type>const uint8_t</type>
+        <definition>const uint8_t HamJet::Comms::NMEA2000::GroupFunction::_Retries</definition>
+        <argsstring></argsstring>
+        <name>_Retries</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::_Retries</qualifiedname>
+        <initializer>= 3</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="180" column="30" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" bodystart="180" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1aeb346fe9959fa10e3d6dc0b529bcd8c0" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class GroupFunctionManager</definition>
+        <argsstring></argsstring>
+        <name>GroupFunctionManager</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::GroupFunctionManager</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunctionManager" kindref="compound">GroupFunctionManager</ref></type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="182" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" bodystart="182" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1ab77757a1782e48f0756eadf45f261bae" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Patterns_1_1Functor" kindref="compound">HamJet::RTE::Patterns::Functor</ref>&lt; <ref refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction" kindref="compound">GroupFunction</ref>, void &gt;</type>
+        <definition>HamJet::RTE::Patterns::Functor&lt;GroupFunction, void&gt; HamJet::Comms::NMEA2000::GroupFunction::_functor</definition>
+        <argsstring></argsstring>
+        <name>_functor</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::_functor</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="192" column="40" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" bodystart="192" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1acf060980bcfe0622f7f0fd38f0445003" prot="private" static="no" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Timing_1_1Timer" kindref="compound">HamJet::RTE::Timing::Timer</ref></type>
+        <definition>HamJet::RTE::Timing::Timer HamJet::Comms::NMEA2000::GroupFunction::_timer</definition>
+        <argsstring></argsstring>
+        <name>_timer</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::_timer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="193" column="36" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" bodystart="193" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1ac7ed3906c27dbd4a59e7955c6dbd1910" prot="private" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t HamJet::Comms::NMEA2000::GroupFunction::_tries</definition>
+        <argsstring></argsstring>
+        <name>_tries</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::_tries</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="194" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" bodystart="194" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a8fbe3bedeb2fb5718bd5a81694c31172" prot="private" static="no" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t HamJet::Comms::NMEA2000::GroupFunction::_retransmitTime</definition>
+        <argsstring></argsstring>
+        <name>_retransmitTime</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::_retransmitTime</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="195" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" bodystart="195" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a762e27ff3c7aab234338c3f743386091" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual HamJet::Comms::NMEA2000::GroupFunction::~GroupFunction</definition>
+        <argsstring>()</argsstring>
+        <name>~GroupFunction</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::~GroupFunction</qualifiedname>
+        <briefdescription>
+<para>Destructor that automatically stops the function. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="58" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a3364a07028e5ae96bee833b03b8be2c2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Comms::NMEA2000::GroupFunction::Done</definition>
+        <argsstring>()</argsstring>
+        <name>Done</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::Done</qualifiedname>
+        <briefdescription>
+<para>Called by the user when a matching PGN comes in. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="61" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a3b78b56c3a44038c542701fd898d63ec" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Comms::NMEA2000::GroupFunction::Cancel</definition>
+        <argsstring>()</argsstring>
+        <name>Cancel</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::Cancel</qualifiedname>
+        <briefdescription>
+<para>Cancel this function. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>May be called at any time, even if the request hasn&apos;t been started. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="66" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a9a4101420dd162af614a3c5fb40afe27" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a7b5371b0aec3d9ecac278149b2eb07e4" kindref="member">StateType</ref></type>
+        <definition>StateType HamJet::Comms::NMEA2000::GroupFunction::State</definition>
+        <argsstring>() const</argsstring>
+        <name>State</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::State</qualifiedname>
+        <briefdescription>
+<para>The current state of this request/command. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Used by higher level applications to group requests/commands. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="70" column="19" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" bodystart="70" bodyend="70"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a0837e0e5042ff80bb9abbe92358c4dc7" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool HamJet::Comms::NMEA2000::GroupFunction::IsRunning</definition>
+        <argsstring>() const</argsstring>
+        <name>IsRunning</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::IsRunning</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="72" column="14" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" bodystart="72" bodyend="72"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a32ed71a275941d6ba3f90b7cd558690a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="ErrorNo_8h_1ab953c509ebed17f413898dff3bd07248" kindref="member">ErrorNo</ref></type>
+        <definition>ErrorNo HamJet::Comms::NMEA2000::GroupFunction::LastError</definition>
+        <argsstring>() const</argsstring>
+        <name>LastError</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::LastError</qualifiedname>
+        <briefdescription>
+<para>Last error this request/command has had, one of: </para>
+        </briefdescription>
+        <detaileddescription>
+<para><itemizedlist>
+<listitem><para>ErrorOK last request worked fine</para>
+</listitem><listitem><para>ErrorUnknown no requests have finished yet</para>
+</listitem><listitem><para>ErrorTimeout last request timed out</para>
+</listitem><listitem><para>ErrorAccess last request gave &quot;access denied&quot;</para>
+</listitem><listitem><para>ErrorAgain responder busy, try again later</para>
+</listitem><listitem><para>ErrorNotSupported PGN or request not supported</para>
+</listitem><listitem><para>ErrorInternal address change occurred during the request </para>
+</listitem></itemizedlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="83" column="17" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" bodystart="83" bodyend="83"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a74572b4365e7f4c311fbdc306b527ee9" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Comms::NMEA2000::GroupFunction::PGN</definition>
+        <argsstring>() const</argsstring>
+        <name>PGN</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::PGN</qualifiedname>
+        <briefdescription>
+<para>The PGN of this request/command. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="86" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" bodystart="86" bodyend="86"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a34d06798f8ccffe7f2ff8854cf118f45" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t HamJet::Comms::NMEA2000::GroupFunction::NetworkPortReference</definition>
+        <argsstring>() const</argsstring>
+        <name>NetworkPortReference</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::NetworkPortReference</qualifiedname>
+        <briefdescription>
+<para>The Network/Address we&apos;re requesting from / commanding to. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="89" column="18" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" bodystart="89" bodyend="89"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a386d145827ba6a3d9c7c1307ceb42d0a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>HamJet::Protocols::ISO11783Protocol::Address</type>
+        <definition>HamJet::Protocols::ISO11783Protocol::Address HamJet::Comms::NMEA2000::GroupFunction::Address</definition>
+        <argsstring>() const</argsstring>
+        <name>Address</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::Address</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="90" column="54" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" bodystart="90" bodyend="90"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1ae3ab493baf9aae72d7463ef0abd233c0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void HamJet::Comms::NMEA2000::GroupFunction::DispatchError</definition>
+        <argsstring>(GroupFunction *pfunction)</argsstring>
+        <name>DispatchError</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::DispatchError</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction" kindref="compound">GroupFunction</ref> *</type>
+          <declname>pfunction</declname>
+        </param>
+        <briefdescription>
+<para>Called when an error occurs with any group function. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Trigger(GroupFunctionError, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="96" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1ade21d1338ebe90f6e1bbd6199da7ea41" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void HamJet::Comms::NMEA2000::GroupFunction::DispatchSuccess</definition>
+        <argsstring>(GroupFunction *pfunction)</argsstring>
+        <name>DispatchSuccess</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::DispatchSuccess</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction" kindref="compound">GroupFunction</ref> *</type>
+          <declname>pfunction</declname>
+        </param>
+        <briefdescription>
+<para>Called when any group function succeeds. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Trigger(GroupFunctionSuccess, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="102" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1ae0a4771e3335e12b5c5a9533b10ffe8e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::NMEA2000Types::GroupFunction</type>
+        <definition>static HamJet::Types::NMEA2000Types::GroupFunction HamJet::Comms::NMEA2000::GroupFunction::GroupFunctionType</definition>
+        <argsstring>(const HamJet::Comms::ISO11783::PDU &amp;pdu)</argsstring>
+        <name>GroupFunctionType</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::GroupFunctionType</qualifiedname>
+        <param>
+          <type>const <ref refid="classHamJet_1_1Comms_1_1ISO11783_1_1PDU" kindref="compound">HamJet::Comms::ISO11783::PDU</ref> &amp;</type>
+          <declname>pdu</declname>
+        </param>
+        <briefdescription>
+<para>Helper method to determining the group function code of a received PDU, without having to unpack the whole PDU. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="107" column="60"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-func">
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a166099d377705ccbc497f502ab8910d5" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>HamJet::Comms::NMEA2000::GroupFunction::GroupFunction</definition>
+        <argsstring>()</argsstring>
+        <name>GroupFunction</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::GroupFunction</qualifiedname>
+        <briefdescription>
+<para>Create a new idle group function. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="114" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1aaecb1296219eae62fbde2168fccc4ba1" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Comms::NMEA2000::GroupFunction::StartInternal</definition>
+        <argsstring>(uint32_t pgn, GroupFunctionTarget target, HamJet::Protocols::BaseProtocol::BaseParameterPairs *pfields=nullptr, uint16_t timeout=RetransmitTime)</argsstring>
+        <name>StartInternal</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::StartInternal</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>pgn</declname>
+        </param>
+        <param>
+          <type><ref refid="structHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunctionTarget" kindref="compound">GroupFunctionTarget</ref></type>
+          <declname>target</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::BaseProtocol::BaseParameterPairs *</type>
+          <declname>pfields</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>timeout</declname>
+          <defval><ref refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a0588907dba273c9374efbf1a125154c1" kindref="member">RetransmitTime</ref></defval>
+        </param>
+        <briefdescription>
+<para>Start a function running against a node. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Note that the supplied command fields must be usable for the life of the request as they may be sent multiple times.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pgn</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the PGN to request </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>target</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the network and address to run against </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>pfields</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>fields to send in the function (optional for <ref refid="classHamJet_1_1Comms_1_1NMEA2000_1_1Requestor" kindref="compound">Requestor</ref>, required for <ref refid="classHamJet_1_1Comms_1_1NMEA2000_1_1Commander" kindref="compound">Commander</ref>) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>timeout</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the retransmission timeout in ms </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="126" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a5b19f9d4318670111d41be1420cb92de" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Comms::NMEA2000::GroupFunction::Stop</definition>
+        <argsstring>()</argsstring>
+        <name>Stop</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::Stop</qualifiedname>
+        <briefdescription>
+<para>Called to stop a running function. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Called when errors occur and when acknowledgements are received. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="133" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1abfd45ac894052ff7ae7b355a247361ff" prot="protected" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>virtual void HamJet::Comms::NMEA2000::GroupFunction::OnError</definition>
+        <argsstring>()</argsstring>
+        <name>OnError</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::OnError</qualifiedname>
+        <briefdescription>
+<para>Called when an error occurs. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Override in derived classes to call the language specific callback. Calls <ref refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1ae3ab493baf9aae72d7463ef0abd233c0" kindref="member">DispatchError()</ref> in the base version. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="139" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1ad3e333e02e8ebcd9f4eb92738bf25140" prot="protected" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>virtual void HamJet::Comms::NMEA2000::GroupFunction::OnSuccess</definition>
+        <argsstring>()</argsstring>
+        <name>OnSuccess</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::OnSuccess</qualifiedname>
+        <briefdescription>
+<para>Called when a a group function finishes. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Override in derived classes to call the language specific callback. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="144" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1ae473b26d6ba52a42f54dab005fe7984a" prot="protected" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>virtual void HamJet::Comms::NMEA2000::GroupFunction::OnAdded</definition>
+        <argsstring>()</argsstring>
+        <name>OnAdded</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::OnAdded</qualifiedname>
+        <briefdescription>
+<para>Called when this function is added to the managers list. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Used to maintain a reference in C# </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="149" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1aa28268fcd4bf4aed202e2452d0b40c39" prot="protected" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>virtual void HamJet::Comms::NMEA2000::GroupFunction::OnRemoved</definition>
+        <argsstring>()</argsstring>
+        <name>OnRemoved</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::OnRemoved</qualifiedname>
+        <briefdescription>
+<para>Called when this function is removed from the managers list. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Used to maintain a reference in C# </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="154" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a71bcb36faea35d76f9ce793a87103a13" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Comms::NMEA2000::GroupFunction::SetState</definition>
+        <argsstring>(StateType value)</argsstring>
+        <name>SetState</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::SetState</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a7b5371b0aec3d9ecac278149b2eb07e4" kindref="member">StateType</ref></type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Pulled out into a function so that you can put a breakpoint on it. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="157" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a3d8681ba3c5d9d168d492cd887b99ca0" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void HamJet::Comms::NMEA2000::GroupFunction::Send</definition>
+        <argsstring>()</argsstring>
+        <name>Send</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::Send</qualifiedname>
+        <reimplementedby refid="classHamJet_1_1Comms_1_1NMEA2000_1_1Commander_1afd22c2038bf90d0d172467b9a4233ddd">Send</reimplementedby>
+        <reimplementedby refid="classHamJet_1_1Comms_1_1NMEA2000_1_1Requestor_1aacef51b897c7569b5dd4247b9fb623d3">Send</reimplementedby>
+        <briefdescription>
+<para>Overridden by derived classes to actually send the message. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Would be pure virtual but cannot have a List of an abstract class so it has a null implementation instead... </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="162" column="22" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" bodystart="162" bodyend="165"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a715310b9d33028dbc828896466295976" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Comms::NMEA2000::GroupFunction::Begin</definition>
+        <argsstring>()</argsstring>
+        <name>Begin</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::Begin</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="184" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a4160cb9ba3627aa0b6a7ed5aebfc74cd" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Comms::NMEA2000::GroupFunction::Advance</definition>
+        <argsstring>()</argsstring>
+        <name>Advance</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::Advance</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="185" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a3a6292d3dbcd196e30f073b3c6bbf6b2" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Comms::NMEA2000::GroupFunction::RefreshTimeout</definition>
+        <argsstring>()</argsstring>
+        <name>RefreshTimeout</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::RefreshTimeout</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="186" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a0d95fc3ee39035e0e387ab5f7b2312bc" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Comms::NMEA2000::GroupFunction::HandleTimeout</definition>
+        <argsstring>()</argsstring>
+        <name>HandleTimeout</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::HandleTimeout</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="188" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a91cedb948c51f7ab657f2c9448ffce2e" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Comms::NMEA2000::GroupFunction::HandleAcknowledge</definition>
+        <argsstring>(const HamJet::Protocols::ISO11783Protocol::AcknowledgementMessage &amp;msg)</argsstring>
+        <name>HandleAcknowledge</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::HandleAcknowledge</qualifiedname>
+        <param>
+          <type>const HamJet::Protocols::ISO11783Protocol::AcknowledgementMessage &amp;</type>
+          <declname>msg</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="189" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a17543ecb605c18871a3ac166acbb1ca0" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void HamJet::Comms::NMEA2000::GroupFunction::HandleAcknowledge</definition>
+        <argsstring>(const HamJet::Protocols::NMEA2000Protocol::AcknowledgeGroupFunction &amp;msg)</argsstring>
+        <name>HandleAcknowledge</name>
+        <qualifiedname>HamJet::Comms::NMEA2000::GroupFunction::HandleAcknowledge</qualifiedname>
+        <param>
+          <type>const HamJet::Protocols::NMEA2000Protocol::AcknowledgeGroupFunction &amp;</type>
+          <declname>msg</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="190" column="14"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Runs a group function against a target. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classHamJet_1_1Comms_1_1NMEA2000_1_1Requestor" kindref="compound">Requestor</ref>, <ref refid="classHamJet_1_1Comms_1_1NMEA2000_1_1Commander" kindref="compound">Commander</ref> </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="3">
+        <label>HamJet::Comms::NMEA2000::Commander</label>
+        <link refid="classHamJet_1_1Comms_1_1NMEA2000_1_1Commander"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>HamJet::Comms::NMEA2000::GroupFunction</label>
+        <link refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>HamJet::Comms::NMEA2000::Requestor</label>
+        <link refid="classHamJet_1_1Comms_1_1NMEA2000_1_1Requestor"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>HamJet::RTE::Collections::LinkedListNode</label>
+        <link refid="classHamJet_1_1RTE_1_1Collections_1_1LinkedListNode"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="3">
+        <label>HamJet::Comms::ISO11783::IPDUBufferPort</label>
+        <link refid="structHamJet_1_1Comms_1_1ISO11783_1_1IPDUBufferPort"/>
+      </node>
+      <node id="1">
+        <label>HamJet::Comms::NMEA2000::GroupFunction</label>
+        <link refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>_ppduPort</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>HamJet::RTE::Collections::LinkedListNode</label>
+        <link refid="classHamJet_1_1RTE_1_1Collections_1_1LinkedListNode"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>pNext</edgelabel>
+          <edgelabel>pPrevious</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" line="39" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Platform/NMEA2000Comms/Interface/NMEA2000Comms/GroupFunction.h" bodystart="40" bodyend="198"/>
+    <listofallmembers>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a44fc7f6611bfaa0c32de099321b7bc83" prot="protected" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>_address</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1ab77757a1782e48f0756eadf45f261bae" prot="private" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>_functor</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1ac175f289cf17a92b0fb850e797a777cd" prot="protected" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>_lastError</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a4878ebd796a62d0d569fb40897215168" prot="protected" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>_networkPortReference</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a053cc9aa01b4db516aa8aa0936072d67" prot="protected" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>_pfields</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a4b2ddaaa7ba5f061c81e99b4d36e2a9c" prot="protected" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>_pgn</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a9928f835245d9d449795c65e12476bc1" prot="protected" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>_ppduPort</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a8fbe3bedeb2fb5718bd5a81694c31172" prot="private" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>_retransmitTime</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1aef51385f74eed7719c140e6837afc5d6" prot="private" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>_Retries</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a1bc44d01e4862490e2178bc59695df64" prot="protected" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>_state</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1acf060980bcfe0622f7f0fd38f0445003" prot="private" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>_timer</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a274b19ff17417f614ef665f8e1406a62" prot="private" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>_Trace</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1ac7ed3906c27dbd4a59e7955c6dbd1910" prot="private" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>_tries</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a386d145827ba6a3d9c7c1307ceb42d0a" prot="public" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>Address</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a4160cb9ba3627aa0b6a7ed5aebfc74cd" prot="private" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>Advance</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a715310b9d33028dbc828896466295976" prot="private" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>Begin</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a3b78b56c3a44038c542701fd898d63ec" prot="public" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>Cancel</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1ae3ab493baf9aae72d7463ef0abd233c0" prot="public" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>DispatchError</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1ade21d1338ebe90f6e1bbd6199da7ea41" prot="public" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>DispatchSuccess</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a3364a07028e5ae96bee833b03b8be2c2" prot="public" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>Done</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a7b5371b0aec3d9ecac278149b2eb07e4a199ab29537cfa70e9e4b431944f5b695" prot="public" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>Error</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a166099d377705ccbc497f502ab8910d5" prot="protected" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>GroupFunction</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1aeb346fe9959fa10e3d6dc0b529bcd8c0" prot="private" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>GroupFunctionManager</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1ae0a4771e3335e12b5c5a9533b10ffe8e" prot="public" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>GroupFunctionType</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a91cedb948c51f7ab657f2c9448ffce2e" prot="private" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>HandleAcknowledge</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a17543ecb605c18871a3ac166acbb1ca0" prot="private" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>HandleAcknowledge</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a0d95fc3ee39035e0e387ab5f7b2312bc" prot="private" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>HandleTimeout</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a7b5371b0aec3d9ecac278149b2eb07e4a6d81e2d246cc6788aaf2c2bf31cc6fdc" prot="public" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>Idle</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a0837e0e5042ff80bb9abbe92358c4dc7" prot="public" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>IsRunning</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a32ed71a275941d6ba3f90b7cd558690a" prot="public" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>LastError</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1LinkedListNode_1a7877d0bca8db16b624707de88fe1510d" prot="protected" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>LinkedListNode</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a34d06798f8ccffe7f2ff8854cf118f45" prot="public" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>NetworkPortReference</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1ae473b26d6ba52a42f54dab005fe7984a" prot="protected" virt="virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>OnAdded</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1abfd45ac894052ff7ae7b355a247361ff" prot="protected" virt="virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>OnError</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1aa28268fcd4bf4aed202e2452d0b40c39" prot="protected" virt="virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>OnRemoved</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1ad3e333e02e8ebcd9f4eb92738bf25140" prot="protected" virt="virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>OnSuccess</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a74572b4365e7f4c311fbdc306b527ee9" prot="public" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>PGN</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1LinkedListNode_1a9d0da3a23ebd8890e754dfdd23036fab" prot="public" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>pNext</name></member>
+      <member refid="classHamJet_1_1RTE_1_1Collections_1_1LinkedListNode_1ac17376d34d7cbe62c35a279be8b8d6c3" prot="public" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>pPrevious</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a3a6292d3dbcd196e30f073b3c6bbf6b2" prot="private" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>RefreshTimeout</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a0588907dba273c9374efbf1a125154c1" prot="protected" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>RetransmitTime</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a7b5371b0aec3d9ecac278149b2eb07e4a2182e72e8f8c6df2007ec976418cff9d" prot="public" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>Running</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a3d8681ba3c5d9d168d492cd887b99ca0" prot="protected" virt="virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>Send</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a71bcb36faea35d76f9ce793a87103a13" prot="protected" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>SetState</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1aaecb1296219eae62fbde2168fccc4ba1" prot="protected" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>StartInternal</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a9a4101420dd162af614a3c5fb40afe27" prot="public" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>State</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a7b5371b0aec3d9ecac278149b2eb07e4" prot="public" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>StateType</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a5b19f9d4318670111d41be1420cb92de" prot="protected" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>Stop</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a7b5371b0aec3d9ecac278149b2eb07e4a0e0b7a34c1673f06d3508c89ce536c82" prot="public" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>Succeeded</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a7b5371b0aec3d9ecac278149b2eb07e4abd1df29b1c324828c0fb3ca3a56ce8ce" prot="public" virt="non-virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>TimedOut</name></member>
+      <member refid="classHamJet_1_1Comms_1_1NMEA2000_1_1GroupFunction_1a762e27ff3c7aab234338c3f743386091" prot="public" virt="virtual"><scope>HamJet::Comms::NMEA2000::GroupFunction</scope><name>~GroupFunction</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

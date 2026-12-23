@@ -1,0 +1,496 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1ACUControlDiagnostics" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::ACUControlDiagnostics</compoundname>
+    <includes refid="ACUControlDiagnostics_8h" local="no">ACUControlDiagnostics.h</includes>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1ACUControlDiagnostics_1a0da7da2209ffd58df288c26837e51505" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SystemModel" kindref="compound">HamJet::Models::SystemModels::AVX3::SystemModel</ref> *</type>
+        <definition>HamJet::Models::SystemModels::AVX3::SystemModel* AVX3::ACUControlDiagnostics::_psystemModel</definition>
+        <argsstring></argsstring>
+        <name>_psystemModel</name>
+        <qualifiedname>AVX3::ACUControlDiagnostics::_psystemModel</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Generated/ACUControlDiagnostics.h" line="138" column="60" bodyfile="Source/Generated/ACUControlDiagnostics.h" bodystart="138" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classAVX3_1_1ACUControlDiagnostics_1ab7abafecbcfff10b136b7d64682d50e7" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::ACUControlDiagnostics::SetSystemModel</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::SystemModel &amp;systemModel)</argsstring>
+        <name>SetSystemModel</name>
+        <qualifiedname>AVX3::ACUControlDiagnostics::SetSystemModel</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SystemModel" kindref="compound">HamJet::Models::SystemModels::AVX3::SystemModel</ref> &amp;</type>
+          <declname>systemModel</declname>
+        </param>
+        <briefdescription>
+<para>Set System Model. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Generated/ACUControlDiagnostics.h" line="41" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ACUControlDiagnostics_1a0d62513059b76dd1c47ead47e77bc91a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::ACUControlDiagnostics::HandleValueDiagnosticRequest</definition>
+        <argsstring>(const HamJet::Protocols::HJProtocol::ValueDiagnosticParameterPairs &amp;fields, HamJet::Comms::Network::NetworkPortReference sourceNetwork, HamJet::Protocols::ISO11783Protocol::Address sourceAddress, HamJet::Protocols::NMEA2000Protocol::AcknowledgeGroupFunction &amp;ack)</argsstring>
+        <name>HandleValueDiagnosticRequest</name>
+        <qualifiedname>AVX3::ACUControlDiagnostics::HandleValueDiagnosticRequest</qualifiedname>
+        <param>
+          <type>const HamJet::Protocols::HJProtocol::ValueDiagnosticParameterPairs &amp;</type>
+          <declname>fields</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+          <declname>sourceNetwork</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::ISO11783Protocol::Address</type>
+          <declname>sourceAddress</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::NMEA2000Protocol::AcknowledgeGroupFunction &amp;</type>
+          <declname>ack</declname>
+        </param>
+        <briefdescription>
+<para>Handle a request for ANY Value Diagnostic. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>fields</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>const reference to the Parameter Pairs defining the request </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>sourceNetwork</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the network on which the request was received </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>sourceAddress</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the address from which the request was received </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ack</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>acknowledgement message that can be filled out by the function</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>whether or not to send the acknowledgement.</para>
+</simplesect>
+<simplesect kind="par"><title>Attribute: Handler(ComplexRequest, HamJet::Protocols::HJProtocol::PGNumber::PGNValueDiagnostic)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Generated/ACUControlDiagnostics.h" line="58" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ACUControlDiagnostics_1a9782ddee7332ee6baf0c1958cf679af0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::ACUControlDiagnostics::HandleLevelDiagnosticRequest</definition>
+        <argsstring>(const HamJet::Protocols::HJProtocol::LevelDiagnosticParameterPairs &amp;fields, HamJet::Comms::Network::NetworkPortReference sourceNetwork, HamJet::Protocols::ISO11783Protocol::Address sourceAddress, HamJet::Protocols::NMEA2000Protocol::AcknowledgeGroupFunction &amp;ack)</argsstring>
+        <name>HandleLevelDiagnosticRequest</name>
+        <qualifiedname>AVX3::ACUControlDiagnostics::HandleLevelDiagnosticRequest</qualifiedname>
+        <param>
+          <type>const HamJet::Protocols::HJProtocol::LevelDiagnosticParameterPairs &amp;</type>
+          <declname>fields</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+          <declname>sourceNetwork</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::ISO11783Protocol::Address</type>
+          <declname>sourceAddress</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::NMEA2000Protocol::AcknowledgeGroupFunction &amp;</type>
+          <declname>ack</declname>
+        </param>
+        <briefdescription>
+<para>Handle a request for ANY Level Diagnostic. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>fields</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>const reference to the Parameter Pairs defining the request </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>sourceNetwork</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the network on which the request was received </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>sourceAddress</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the address from which the request was received </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ack</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>acknowledgement message that can be filled out by the function</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>whether or not to send the acknowledgement.</para>
+</simplesect>
+<simplesect kind="par"><title>Attribute: Handler(ComplexRequest, HamJet::Protocols::HJProtocol::PGNumber::PGNLevelDiagnostic)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Generated/ACUControlDiagnostics.h" line="74" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ACUControlDiagnostics_1a54fe3a63e44fde4a0080c7338b858a74" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::ACUControlDiagnostics::HandleLevelDiagnosticRangeRequest</definition>
+        <argsstring>(const HamJet::Protocols::HJProtocol::LevelDiagnosticRangeParameterPairs &amp;fields, HamJet::Comms::Network::NetworkPortReference sourceNetwork, HamJet::Protocols::ISO11783Protocol::Address sourceAddress, HamJet::Protocols::NMEA2000Protocol::AcknowledgeGroupFunction &amp;ack)</argsstring>
+        <name>HandleLevelDiagnosticRangeRequest</name>
+        <qualifiedname>AVX3::ACUControlDiagnostics::HandleLevelDiagnosticRangeRequest</qualifiedname>
+        <param>
+          <type>const HamJet::Protocols::HJProtocol::LevelDiagnosticRangeParameterPairs &amp;</type>
+          <declname>fields</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+          <declname>sourceNetwork</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::ISO11783Protocol::Address</type>
+          <declname>sourceAddress</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::NMEA2000Protocol::AcknowledgeGroupFunction &amp;</type>
+          <declname>ack</declname>
+        </param>
+        <briefdescription>
+<para>Handle a request for ANY Level Diagnostic Range. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>fields</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>const reference to the Parameter Pairs defining the request </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>sourceNetwork</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the network on which the request was received </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>sourceAddress</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the address from which the request was received </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ack</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>acknowledgement message that can be filled out by the function</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>whether or not to send the acknowledgement.</para>
+</simplesect>
+<simplesect kind="par"><title>Attribute: Handler(ComplexRequest, HamJet::Protocols::HJProtocol::PGNumber::PGNLevelDiagnosticRange)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Generated/ACUControlDiagnostics.h" line="90" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ACUControlDiagnostics_1ae71d7045228f453786c6ca101765023a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::ACUControlDiagnostics::HandleTextDiagnosticRequest</definition>
+        <argsstring>(const HamJet::Protocols::HJProtocol::TextDiagnosticParameterPairs &amp;fields, HamJet::Comms::Network::NetworkPortReference sourceNetwork, HamJet::Protocols::ISO11783Protocol::Address sourceAddress, HamJet::Protocols::NMEA2000Protocol::AcknowledgeGroupFunction &amp;ack)</argsstring>
+        <name>HandleTextDiagnosticRequest</name>
+        <qualifiedname>AVX3::ACUControlDiagnostics::HandleTextDiagnosticRequest</qualifiedname>
+        <param>
+          <type>const HamJet::Protocols::HJProtocol::TextDiagnosticParameterPairs &amp;</type>
+          <declname>fields</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+          <declname>sourceNetwork</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::ISO11783Protocol::Address</type>
+          <declname>sourceAddress</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::NMEA2000Protocol::AcknowledgeGroupFunction &amp;</type>
+          <declname>ack</declname>
+        </param>
+        <briefdescription>
+<para>Handle a request for ANY Text Diagnostic. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>fields</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>const reference to the Parameter Pairs defining the request </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>sourceNetwork</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the network on which the request was received </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>sourceAddress</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the address from which the request was received </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ack</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>acknowledgement message that can be filled out by the function</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>whether or not to send the acknowledgement.</para>
+</simplesect>
+<simplesect kind="par"><title>Attribute: Handler(ComplexRequest, HamJet::Protocols::HJProtocol::PGNumber::PGNTextDiagnostic)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Generated/ACUControlDiagnostics.h" line="106" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ACUControlDiagnostics_1a4382d3fab7c25bd63dd75638240fdf01" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::ACUControlDiagnostics::HandleSourceDiagnosticRequest</definition>
+        <argsstring>(const HamJet::Protocols::AVX3Protocol::SourceDiagnosticParameterPairs &amp;fields, HamJet::Comms::Network::NetworkPortReference sourceNetwork, HamJet::Protocols::ISO11783Protocol::Address sourceAddress, HamJet::Protocols::NMEA2000Protocol::AcknowledgeGroupFunction &amp;ack)</argsstring>
+        <name>HandleSourceDiagnosticRequest</name>
+        <qualifiedname>AVX3::ACUControlDiagnostics::HandleSourceDiagnosticRequest</qualifiedname>
+        <param>
+          <type>const <ref refid="classHamJet_1_1Protocols_1_1AVX3Protocol_1_1SourceDiagnosticParameterPairs" kindref="compound">HamJet::Protocols::AVX3Protocol::SourceDiagnosticParameterPairs</ref> &amp;</type>
+          <declname>fields</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+          <declname>sourceNetwork</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::ISO11783Protocol::Address</type>
+          <declname>sourceAddress</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::NMEA2000Protocol::AcknowledgeGroupFunction &amp;</type>
+          <declname>ack</declname>
+        </param>
+        <briefdescription>
+<para>Handle a request for ANY Source Diagnostic. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>fields</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>const reference to the Parameter Pairs defining the request </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>sourceNetwork</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the network on which the request was received </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>sourceAddress</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the address from which the request was received </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ack</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>acknowledgement message that can be filled out by the function</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>whether or not to send the acknowledgement.</para>
+</simplesect>
+<simplesect kind="par"><title>Attribute: Handler(ComplexRequest, HamJet::Protocols::AVX3Protocol::PGNumber::PGNSourceDiagnostic)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Generated/ACUControlDiagnostics.h" line="122" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classAVX3_1_1ACUControlDiagnostics_1ab9d6bfad646ca57e970e3abd9e7d0448" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::ACUControlDiagnostics::ACUControlDiagnostics</definition>
+        <argsstring>()=delete</argsstring>
+        <name>ACUControlDiagnostics</name>
+        <qualifiedname>AVX3::ACUControlDiagnostics::ACUControlDiagnostics</qualifiedname>
+        <briefdescription>
+<para>Private constructor as this is a static class. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Generated/ACUControlDiagnostics.h" line="129" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ACUControlDiagnostics_1aa52dd54f7228e94ab6d4ece584d04ae0" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::ACUControlDiagnostics::~ACUControlDiagnostics</definition>
+        <argsstring>()=delete</argsstring>
+        <name>~ACUControlDiagnostics</name>
+        <qualifiedname>AVX3::ACUControlDiagnostics::~ACUControlDiagnostics</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Generated/ACUControlDiagnostics.h" line="130" column="5"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classAVX3_1_1ACUControlDiagnostics_1afb924f01b9067a0b82b5fd0ffdc04f89" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::ACUControlDiagnostics::IsAVX3SourceDiagnostic</definition>
+        <argsstring>(HamJet::Types::AVX3Types::DiagnosticCode diagnosticCode)</argsstring>
+        <name>IsAVX3SourceDiagnostic</name>
+        <qualifiedname>AVX3::ACUControlDiagnostics::IsAVX3SourceDiagnostic</qualifiedname>
+        <param>
+          <type>HamJet::Types::AVX3Types::DiagnosticCode</type>
+          <declname>diagnosticCode</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Generated/ACUControlDiagnostics.h" line="132" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ACUControlDiagnostics_1ac4d33a3475ceea4d1a47b3a186c7733b" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::ACUControlDiagnostics::IsExternalElectricalSystemSourceDiagnostic</definition>
+        <argsstring>(HamJet::Types::AVX3Types::DiagnosticCode diagnosticCode)</argsstring>
+        <name>IsExternalElectricalSystemSourceDiagnostic</name>
+        <qualifiedname>AVX3::ACUControlDiagnostics::IsExternalElectricalSystemSourceDiagnostic</qualifiedname>
+        <param>
+          <type>HamJet::Types::AVX3Types::DiagnosticCode</type>
+          <declname>diagnosticCode</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Generated/ACUControlDiagnostics.h" line="134" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1ACUControlDiagnostics_1a3d7d957d115560ef060a0ab5a59be134" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::ACUControlDiagnostics::IsXCPESourceDiagnostic</definition>
+        <argsstring>(HamJet::Types::AVX3Types::DiagnosticCode diagnosticCode)</argsstring>
+        <name>IsXCPESourceDiagnostic</name>
+        <qualifiedname>AVX3::ACUControlDiagnostics::IsXCPESourceDiagnostic</qualifiedname>
+        <param>
+          <type>HamJet::Types::AVX3Types::DiagnosticCode</type>
+          <declname>diagnosticCode</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/Generated/ACUControlDiagnostics.h" line="136" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Diagnostics Request functions for <ref refid="classAVX3_1_1ACUControl" kindref="compound">ACUControl</ref>. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Source/Generated/ACUControlDiagnostics.h" line="35" column="1" bodyfile="Source/Generated/ACUControlDiagnostics.h" bodystart="36" bodyend="139"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1ACUControlDiagnostics_1a0da7da2209ffd58df288c26837e51505" prot="private" virt="non-virtual"><scope>AVX3::ACUControlDiagnostics</scope><name>_psystemModel</name></member>
+      <member refid="classAVX3_1_1ACUControlDiagnostics_1ab9d6bfad646ca57e970e3abd9e7d0448" prot="private" virt="non-virtual"><scope>AVX3::ACUControlDiagnostics</scope><name>ACUControlDiagnostics</name></member>
+      <member refid="classAVX3_1_1ACUControlDiagnostics_1a54fe3a63e44fde4a0080c7338b858a74" prot="public" virt="non-virtual"><scope>AVX3::ACUControlDiagnostics</scope><name>HandleLevelDiagnosticRangeRequest</name></member>
+      <member refid="classAVX3_1_1ACUControlDiagnostics_1a9782ddee7332ee6baf0c1958cf679af0" prot="public" virt="non-virtual"><scope>AVX3::ACUControlDiagnostics</scope><name>HandleLevelDiagnosticRequest</name></member>
+      <member refid="classAVX3_1_1ACUControlDiagnostics_1a4382d3fab7c25bd63dd75638240fdf01" prot="public" virt="non-virtual"><scope>AVX3::ACUControlDiagnostics</scope><name>HandleSourceDiagnosticRequest</name></member>
+      <member refid="classAVX3_1_1ACUControlDiagnostics_1ae71d7045228f453786c6ca101765023a" prot="public" virt="non-virtual"><scope>AVX3::ACUControlDiagnostics</scope><name>HandleTextDiagnosticRequest</name></member>
+      <member refid="classAVX3_1_1ACUControlDiagnostics_1a0d62513059b76dd1c47ead47e77bc91a" prot="public" virt="non-virtual"><scope>AVX3::ACUControlDiagnostics</scope><name>HandleValueDiagnosticRequest</name></member>
+      <member refid="classAVX3_1_1ACUControlDiagnostics_1afb924f01b9067a0b82b5fd0ffdc04f89" prot="private" virt="non-virtual"><scope>AVX3::ACUControlDiagnostics</scope><name>IsAVX3SourceDiagnostic</name></member>
+      <member refid="classAVX3_1_1ACUControlDiagnostics_1ac4d33a3475ceea4d1a47b3a186c7733b" prot="private" virt="non-virtual"><scope>AVX3::ACUControlDiagnostics</scope><name>IsExternalElectricalSystemSourceDiagnostic</name></member>
+      <member refid="classAVX3_1_1ACUControlDiagnostics_1a3d7d957d115560ef060a0ab5a59be134" prot="private" virt="non-virtual"><scope>AVX3::ACUControlDiagnostics</scope><name>IsXCPESourceDiagnostic</name></member>
+      <member refid="classAVX3_1_1ACUControlDiagnostics_1ab7abafecbcfff10b136b7d64682d50e7" prot="public" virt="non-virtual"><scope>AVX3::ACUControlDiagnostics</scope><name>SetSystemModel</name></member>
+      <member refid="classAVX3_1_1ACUControlDiagnostics_1aa52dd54f7228e94ab6d4ece584d04ae0" prot="private" virt="non-virtual"><scope>AVX3::ACUControlDiagnostics</scope><name>~ACUControlDiagnostics</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

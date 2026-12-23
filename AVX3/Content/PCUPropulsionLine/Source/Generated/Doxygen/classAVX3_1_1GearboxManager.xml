@@ -1,0 +1,1403 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1GearboxManager" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::GearboxManager</compoundname>
+    <includes refid="GearboxManager_8h" local="no">GearboxManager.h</includes>
+    <innerclass refid="structAVX3_1_1GearboxManager_1_1SecondaryControl" prot="private">AVX3::GearboxManager::SecondaryControl</innerclass>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classAVX3_1_1GearboxManager_1acfdacd15ca59a7b7d150d454ed725347" prot="public" static="no">
+        <type><ref refid="namespaceHamJet_1_1RTE_1_1Patterns_1adeb9d32bd30a48f5d937889e5830f013" kindref="member">HamJet::RTE::Patterns::IFunctor1</ref>&lt; HamJet::Types::HJTypes::Discrete, bool &gt;</type>
+        <definition>using AVX3::GearboxManager::OutputIsEngagedGetter =  HamJet::RTE::Patterns::IFunctor1&lt;HamJet::Types::HJTypes::Discrete, bool&gt;</definition>
+        <argsstring></argsstring>
+        <name>OutputIsEngagedGetter</name>
+        <qualifiedname>AVX3::GearboxManager::OutputIsEngagedGetter</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="60" column="9" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="60" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classAVX3_1_1GearboxManager_1a86ea3c63669904d09eae47208850a8e6" prot="public" static="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Patterns_1_1IFunctor" kindref="compound">HamJet::RTE::Patterns::IFunctor</ref>&lt; HamJet::Types::HJTypes::RPM &gt;</type>
+        <definition>using AVX3::GearboxManager::RPMGetter =  HamJet::RTE::Patterns::IFunctor&lt;HamJet::Types::HJTypes::RPM&gt;</definition>
+        <argsstring></argsstring>
+        <name>RPMGetter</name>
+        <qualifiedname>AVX3::GearboxManager::RPMGetter</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="61" column="9" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="61" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1GearboxManager_1aff4a1fe5b4468a40a5b0f55fcf6c425f" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::GearboxManager::UpdateHardwareTickPeriod</definition>
+        <argsstring></argsstring>
+        <name>UpdateHardwareTickPeriod</name>
+        <qualifiedname>AVX3::GearboxManager::UpdateHardwareTickPeriod</qualifiedname>
+        <initializer>= 100</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="122" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="122" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1GearboxManager_1ab92e14b7b36b18f84e8284434750b7de" prot="private" static="yes" mutable="no">
+        <type>const bool</type>
+        <definition>const bool AVX3::GearboxManager::_Debug</definition>
+        <argsstring></argsstring>
+        <name>_Debug</name>
+        <qualifiedname>AVX3::GearboxManager::_Debug</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+<para>Debug output conditional. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="292" column="27" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="292" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1GearboxManager_1a3315cdc927844bb240f3b56b05356d0e" prot="private" static="yes" mutable="no">
+        <type><ref refid="classAVX3_1_1GearboxManager_1a86ea3c63669904d09eae47208850a8e6" kindref="member">RPMGetter</ref> *</type>
+        <definition>RPMGetter* AVX3::GearboxManager::_pengineRPMGetter</definition>
+        <argsstring></argsstring>
+        <name>_pengineRPMGetter</name>
+        <qualifiedname>AVX3::GearboxManager::_pengineRPMGetter</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="294" column="26" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="294" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1GearboxManager_1a524616335ea9a549a9fbde2bbb35dd52" prot="private" static="yes" mutable="no">
+        <type><ref refid="structAVX3_1_1JetShaftRPM" kindref="compound">JetShaftRPM</ref></type>
+        <definition>JetShaftRPM AVX3::GearboxManager::_jetShaftRPM</definition>
+        <argsstring></argsstring>
+        <name>_jetShaftRPM</name>
+        <qualifiedname>AVX3::GearboxManager::_jetShaftRPM</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="295" column="29" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="295" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1GearboxManager_1a10462b23624fd170af2fdbe699e86f89" prot="private" static="yes" mutable="no">
+        <type><ref refid="structAVX3_1_1JetShaftRPMBipolar" kindref="compound">JetShaftRPMBipolar</ref></type>
+        <definition>JetShaftRPMBipolar AVX3::GearboxManager::_electricMachineRPM</definition>
+        <argsstring></argsstring>
+        <name>_electricMachineRPM</name>
+        <qualifiedname>AVX3::GearboxManager::_electricMachineRPM</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="296" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="296" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1GearboxManager_1af6080503ce6995b98aa8f44e1756d9bb" prot="private" static="yes" mutable="no">
+        <type><ref refid="classAVX3_1_1GearboxSTM" kindref="compound">GearboxSTM</ref></type>
+        <definition>GearboxSTM AVX3::GearboxManager::_gearbox</definition>
+        <argsstring></argsstring>
+        <name>_gearbox</name>
+        <qualifiedname>AVX3::GearboxManager::_gearbox</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="322" column="27" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="322" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1GearboxManager_1a255bb85d436f9e6435189f82f52755bd" prot="private" static="yes" mutable="no">
+        <type>SecondaryControl</type>
+        <definition>SecondaryControl AVX3::GearboxManager::_auxiliaryClutch</definition>
+        <argsstring></argsstring>
+        <name>_auxiliaryClutch</name>
+        <qualifiedname>AVX3::GearboxManager::_auxiliaryClutch</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="354" column="40" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="354" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1GearboxManager_1a6d211dc87235b444725d7ab88878fb7d" prot="private" static="yes" mutable="no">
+        <type>SecondaryControl</type>
+        <definition>SecondaryControl AVX3::GearboxManager::_highRatioControl</definition>
+        <argsstring></argsstring>
+        <name>_highRatioControl</name>
+        <qualifiedname>AVX3::GearboxManager::_highRatioControl</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="355" column="40" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="355" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1GearboxManager_1a86fa3d03fea6dd992f244895f694c970" prot="private" static="yes" mutable="no">
+        <type>HamJet::Types::HJTypes::Discrete</type>
+        <definition>HamJet::Types::HJTypes::Discrete AVX3::GearboxManager::_highRatioSelect</definition>
+        <argsstring></argsstring>
+        <name>_highRatioSelect</name>
+        <qualifiedname>AVX3::GearboxManager::_highRatioSelect</qualifiedname>
+        <initializer>= HamJet::Types::HJTypes::Discrete::NotFitted</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="356" column="56" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="356" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1GearboxManager_1ae76489c03f0bd132577519201d395205" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::GearboxManager::_highRatioControlFaultIsPresent</definition>
+        <argsstring></argsstring>
+        <name>_highRatioControlFaultIsPresent</name>
+        <qualifiedname>AVX3::GearboxManager::_highRatioControlFaultIsPresent</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="361" column="28" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="361" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1GearboxManager_1a6a37bffa2bdb1dc846bdd5f4604aa70f" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Timing_1_1ExpiryTimer" kindref="compound">HamJet::RTE::Timing::ExpiryTimer</ref></type>
+        <definition>HamJet::RTE::Timing::ExpiryTimer AVX3::GearboxManager::_highRatioControlFaultTimer</definition>
+        <argsstring></argsstring>
+        <name>_highRatioControlFaultTimer</name>
+        <qualifiedname>AVX3::GearboxManager::_highRatioControlFaultTimer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="362" column="56" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="362" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1GearboxManager_1ad7c0e976b2d65677779f7b1341d07904" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::GearboxManager::_HighRatioControlFaultHealTime</definition>
+        <argsstring></argsstring>
+        <name>_HighRatioControlFaultHealTime</name>
+        <qualifiedname>AVX3::GearboxManager::_HighRatioControlFaultHealTime</qualifiedname>
+        <initializer>= 3000</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="363" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="363" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1GearboxManager_1a52613eb5c020ac5f644b9f06a38053cf" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto AVX3::GearboxManager::_MaxBackflushThrottle</definition>
+        <argsstring></argsstring>
+        <name>_MaxBackflushThrottle</name>
+        <qualifiedname>AVX3::GearboxManager::_MaxBackflushThrottle</qualifiedname>
+        <initializer>= <ref refid="structAVX3_1_1LinearThrottle" kindref="compound">LinearThrottle</ref>{ HamJet::Data::Utilities::Convert::ConstantTo&lt;HamJet::Types::HJTypes::PercentageUnipolar&gt;( 60 ) }</initializer>
+        <briefdescription>
+<para>Throttle Demand that should not be exceeded while in Backflush. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>See: &quot;Systems\AVX\03 System Design\01 System Requirements\02 Systems Models (SYSML)\Basic Controls.vsd&quot; Document: AVX3_R1_ACT_011 &apos;Act Back Flush&apos; </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="368" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="368" bodyend="368"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1GearboxManager_1a212ab5dfd2c80e7a503085076ecb83d3" prot="private" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t AVX3::GearboxManager::_BackflushErrorTime</definition>
+        <argsstring></argsstring>
+        <name>_BackflushErrorTime</name>
+        <qualifiedname>AVX3::GearboxManager::_BackflushErrorTime</qualifiedname>
+        <initializer>= 30000</initializer>
+        <briefdescription>
+<para>Time in ms that should not be exceeded in Backflush. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>See: &quot;Systems\AVX\03 System Design\01 System Requirements\02 Systems Models (SYSML)\Basic Controls.vsd&quot; Document: AVX3_R1_ACT_011 &apos;Act Back Flush&apos; </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="372" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="372" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1GearboxManager_1af651031bb8d961d9c50c19b00389bf75" prot="private" static="yes" mutable="no">
+        <type>const uint32_t</type>
+        <definition>const uint32_t AVX3::GearboxManager::_BackflushKickOutTime</definition>
+        <argsstring></argsstring>
+        <name>_BackflushKickOutTime</name>
+        <qualifiedname>AVX3::GearboxManager::_BackflushKickOutTime</qualifiedname>
+        <initializer>= _BackflushErrorTime + 10000</initializer>
+        <briefdescription>
+<para>Usually the Demand will go to Neutral soon after the <ref refid="structAVX3_1_1Error" kindref="compound">Error</ref> is raised, but in case it doesn&apos;t (such as in the case where the PCU goes Not Participating or loses its Demand), kick the Gearbox out of Backflush if it&apos;s still there 10s after. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><ulink url="http://hamctl/trac/ticket/5467">http://hamctl/trac/ticket/5467</ulink> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="376" column="31" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="376" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1GearboxManager_1aec9598659a7004f9bfad4729ed2667c7" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Timing_1_1ExpiryTimer" kindref="compound">HamJet::RTE::Timing::ExpiryTimer</ref></type>
+        <definition>HamJet::RTE::Timing::ExpiryTimer AVX3::GearboxManager::_backflushErrorTimer</definition>
+        <argsstring></argsstring>
+        <name>_backflushErrorTimer</name>
+        <qualifiedname>AVX3::GearboxManager::_backflushErrorTimer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="378" column="56" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="378" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1GearboxManager_1a95cbee30c9c85f749103aa3f79ffd0b3" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Timing_1_1ExpiryTimer" kindref="compound">HamJet::RTE::Timing::ExpiryTimer</ref></type>
+        <definition>HamJet::RTE::Timing::ExpiryTimer AVX3::GearboxManager::_backflushKickOutTimer</definition>
+        <argsstring></argsstring>
+        <name>_backflushKickOutTimer</name>
+        <qualifiedname>AVX3::GearboxManager::_backflushKickOutTimer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="379" column="56" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="379" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1GearboxManager_1ad73c4b8d9c5a7f96fb2a83732f2ef0f5" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Timing_1_1ExpiryTimer" kindref="compound">HamJet::RTE::Timing::ExpiryTimer</ref></type>
+        <definition>HamJet::RTE::Timing::ExpiryTimer AVX3::GearboxManager::_auxiliaryEngageInhibitTimer</definition>
+        <argsstring></argsstring>
+        <name>_auxiliaryEngageInhibitTimer</name>
+        <qualifiedname>AVX3::GearboxManager::_auxiliaryEngageInhibitTimer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="381" column="56" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="381" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1GearboxManager_1a7ef34b7f2fbccc100ac2e829945716a8" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::GearboxManager::_feedbackDoesntMatchGearboxSTMState</definition>
+        <argsstring></argsstring>
+        <name>_feedbackDoesntMatchGearboxSTMState</name>
+        <qualifiedname>AVX3::GearboxManager::_feedbackDoesntMatchGearboxSTMState</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="383" column="28" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="383" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1GearboxManager_1ae465342aa20e88b83a3031a177430f43" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::GearboxManager::_LeakyBucketIncrement</definition>
+        <argsstring></argsstring>
+        <name>_LeakyBucketIncrement</name>
+        <qualifiedname>AVX3::GearboxManager::_LeakyBucketIncrement</qualifiedname>
+        <initializer>= 8</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="389" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="389" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1GearboxManager_1a83dcfb0b51ddcfb94e450ae295071766" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::GearboxManager::_LeakyBucketDecrement</definition>
+        <argsstring></argsstring>
+        <name>_LeakyBucketDecrement</name>
+        <qualifiedname>AVX3::GearboxManager::_LeakyBucketDecrement</qualifiedname>
+        <initializer>= 4</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="390" column="35" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="390" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1GearboxManager_1a4201c3efb3a31f7eff649bfeb0c9108e" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Utilities_1_1SimpleLeakyBucket" kindref="compound">HamJet::RTE::Utilities::SimpleLeakyBucket</ref></type>
+        <definition>HamJet::RTE::Utilities::SimpleLeakyBucket AVX3::GearboxManager::_gearboxFeedbackFault</definition>
+        <argsstring></argsstring>
+        <name>_gearboxFeedbackFault</name>
+        <qualifiedname>AVX3::GearboxManager::_gearboxFeedbackFault</qualifiedname>
+        <initializer>{ _LeakyBucketIncrement, _LeakyBucketDecrement }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="391" column="65" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="391" bodyend="391"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1GearboxManager_1ae47cc51bb8d9125e28a9da72c754b0e3" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::GearboxManager::_isInAutomaticMode</definition>
+        <argsstring></argsstring>
+        <name>_isInAutomaticMode</name>
+        <qualifiedname>AVX3::GearboxManager::_isInAutomaticMode</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="397" column="28" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="397" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1GearboxManager_1a60b5f48f81b940b06d9e8e21a1f608d4" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Timing_1_1ExpiryTimer" kindref="compound">HamJet::RTE::Timing::ExpiryTimer</ref></type>
+        <definition>HamJet::RTE::Timing::ExpiryTimer AVX3::GearboxManager::_autoShaftDisengageDelayTimer</definition>
+        <argsstring></argsstring>
+        <name>_autoShaftDisengageDelayTimer</name>
+        <qualifiedname>AVX3::GearboxManager::_autoShaftDisengageDelayTimer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="400" column="56" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="400" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a710fcc57d3d8a60c463331cdf4fe82f8" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::GearboxManager::Init</definition>
+        <argsstring>(RPMGetter &amp;rpmGetter)</argsstring>
+        <name>Init</name>
+        <qualifiedname>AVX3::GearboxManager::Init</qualifiedname>
+        <param>
+          <type><ref refid="classAVX3_1_1GearboxManager_1a86ea3c63669904d09eae47208850a8e6" kindref="member">RPMGetter</ref> &amp;</type>
+          <declname>rpmGetter</declname>
+        </param>
+        <briefdescription>
+<para>Initialise the Gearbox and its internal State Machine. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="65" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a1e02fee19fb8b316e57b618e1d16440a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>const char *</type>
+        <definition>static const char * AVX3::GearboxManager::ParametersAreSupported</definition>
+        <argsstring>(const GearboxManagerParameterData &amp;parameters, const GearboxManagerConfigurationData &amp;configuration)</argsstring>
+        <name>ParametersAreSupported</name>
+        <qualifiedname>AVX3::GearboxManager::ParametersAreSupported</qualifiedname>
+        <param>
+          <type>const <ref refid="structAVX3_1_1GearboxManagerParameterData" kindref="compound">GearboxManagerParameterData</ref> &amp;</type>
+          <declname>parameters</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structAVX3_1_1GearboxManagerConfigurationData" kindref="compound">GearboxManagerConfigurationData</ref> &amp;</type>
+          <declname>configuration</declname>
+        </param>
+        <briefdescription>
+<para>Get whether the Parameters are supported. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Returns a diagnostic string if they are not, nullptr otherwise. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="70" column="27"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a16cf2c1c7dc7de13e3ab243e89467fd6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::GearboxManager::HandleDIOConfigurationUpdated</definition>
+        <argsstring>()</argsstring>
+        <name>HandleDIOConfigurationUpdated</name>
+        <qualifiedname>AVX3::GearboxManager::HandleDIOConfigurationUpdated</qualifiedname>
+        <briefdescription>
+<para>Handle when the <ref refid="classAVX3_1_1DIO" kindref="compound">DIO</ref> Configuration is updated. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(DIOConfigurationUpdated, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="77" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a125db90e4be45161c4c52dd94cf7b8e8" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::GearboxManager::Tick</definition>
+        <argsstring>()</argsstring>
+        <name>Tick</name>
+        <qualifiedname>AVX3::GearboxManager::Tick</qualifiedname>
+        <briefdescription>
+<para>Check the Backflush Kick Out Timer Updates every 500ms. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 500)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="84" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1ae7d83a5b11108f2edae9297a6b323173" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::GearboxManager::HandlePowertrainOutputUpdated</definition>
+        <argsstring>(const HamJet::Models::SystemModels::AVX3::PropulsionOutputController &amp;propulsionOutputController, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandlePowertrainOutputUpdated</name>
+        <qualifiedname>AVX3::GearboxManager::HandlePowertrainOutputUpdated</qualifiedname>
+        <param>
+          <type>const <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1PropulsionOutputController" kindref="compound">HamJet::Models::SystemModels::AVX3::PropulsionOutputController</ref> &amp;</type>
+          <declname>propulsionOutputController</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+<para>Handle when the GearboxOutput is updated. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(PowertrainOutputUpdated, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="90" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a9ecb8b7f3c85de815bf578b82a647b1e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::GearboxManager::HandleElectricMachineFeedbackUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::ElectricMachineInterface &amp;owner, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleElectricMachineFeedbackUpdated</name>
+        <qualifiedname>AVX3::GearboxManager::HandleElectricMachineFeedbackUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1ElectricMachineInterface" kindref="compound">HamJet::Models::SystemModels::AVX3::ElectricMachineInterface</ref> &amp;</type>
+          <declname>owner</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(ElectricMachineFeedbackUpdated, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="95" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a49e04d570196f5637de5b2162b3be46a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::GearboxManager::HandleJetControlSteeringFeedbackUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::JetSteering &amp;owner, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleJetControlSteeringFeedbackUpdated</name>
+        <qualifiedname>AVX3::GearboxManager::HandleJetControlSteeringFeedbackUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1JetSteering" kindref="compound">HamJet::Models::SystemModels::AVX3::JetSteering</ref> &amp;</type>
+          <declname>owner</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(JetControlSteeringFeedbackUpdated, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="100" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a8209d88baa2fa5220db456d23a0916d4" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::GearboxManager::HandleControlGearboxFeedbackUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::Gearbox &amp;gearbox, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleControlGearboxFeedbackUpdated</name>
+        <qualifiedname>AVX3::GearboxManager::HandleControlGearboxFeedbackUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1Gearbox" kindref="compound">HamJet::Models::SystemModels::AVX3::Gearbox</ref> &amp;</type>
+          <declname>gearbox</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+<para>Handle when the GearboxFeedback is updated (so that we can Synchronise our STM if we&apos;re in Standby) </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(ControlGearboxFeedbackUpdated, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="107" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a3c01644c7116e74554bd540adf9a8e51" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::GearboxManager::HandleStateChanged</definition>
+        <argsstring>(BaseGearboxSTM::State previous, BaseGearboxSTM::State current)</argsstring>
+        <name>HandleStateChanged</name>
+        <qualifiedname>AVX3::GearboxManager::HandleStateChanged</qualifiedname>
+        <param>
+          <type><ref refid="namespaceAVX3_1a908ccd7b233459fc8c2712a5b3bd9d59" kindref="member">BaseGearboxSTM::State</ref></type>
+          <declname>previous</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceAVX3_1a908ccd7b233459fc8c2712a5b3bd9d59" kindref="member">BaseGearboxSTM::State</ref></type>
+          <declname>current</declname>
+        </param>
+        <briefdescription>
+<para>Handler function for state machine state changes. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(GearboxSTMStateChanged, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="114" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a3065f782f0a4760d8dd0ab51a995015f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::GearboxManager::UpdateHardware</definition>
+        <argsstring>()</argsstring>
+        <name>UpdateHardware</name>
+        <qualifiedname>AVX3::GearboxManager::UpdateHardware</qualifiedname>
+        <briefdescription>
+<para>Updates the physical gearbox according to the state machine. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Updates every 100 ms and on state machine change.</para>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 100)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="121" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a501af44f08b5fa66e7d0e3bb8e6c9ea8" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::GearboxState</type>
+        <definition>static HamJet::Types::HJTypes::GearboxState AVX3::GearboxManager::Gear</definition>
+        <argsstring>()</argsstring>
+        <name>Gear</name>
+        <qualifiedname>AVX3::GearboxManager::Gear</qualifiedname>
+        <briefdescription>
+<para>Returns the gearbox feedback Note that even when gearbox feedback is fitted this may not always be the actual measured gearbox state, as following an unexpected gear shift the feedback will latch to the demand - see <ulink url="http://hamctl/trac/ticket/8182">http://hamctl/trac/ticket/8182</ulink>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="129" column="53"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a0ea89942f6900fee015a45afef11633c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::GearboxState</type>
+        <definition>static HamJet::Types::HJTypes::GearboxState AVX3::GearboxManager::RawGearboxFeedback</definition>
+        <argsstring>()</argsstring>
+        <name>RawGearboxFeedback</name>
+        <qualifiedname>AVX3::GearboxManager::RawGearboxFeedback</qualifiedname>
+        <briefdescription>
+<para>Alternatively, the raw Gearbox Feedback is exposed. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This will reflect the actual state of the Feedback pins, depending on what pins are fitted. If Gearbox Feedback is Simulated, then this will be the Simulated Feedback.</para>
+<para>PENDING: <ulink url="http://hamctl/trac/ticket/8182">http://hamctl/trac/ticket/8182</ulink> involves some outstanding design re-work around whether <ref refid="classAVX3_1_1GearboxManager_1a501af44f08b5fa66e7d0e3bb8e6c9ea8" kindref="member">Gear()</ref> should latch to the achieved demand. Usage of this alternative function should be checked with a principal/senior software engineer as it may introduce inconsistencies with the existing system design, or impede a future refactor.</para>
+<para><ref refid="classAVX3_1_1GearboxManager_1a501af44f08b5fa66e7d0e3bb8e6c9ea8" kindref="member">Gear()</ref> should still be preferred as the default Gearbox State accessor, with its limitations in mind. To repeat: THIS FUNCTION SHOULD NOT BE USED WITHOUT PRIOR CONSULTATION WITH A PRINCIPAL/SENIOR SOFTWARE ENGINEER </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="142" column="53"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1af404ef57923288244b08bc237d255cf7" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::Discrete</type>
+        <definition>static HamJet::Types::HJTypes::Discrete AVX3::GearboxManager::AuxiliaryClutchFeedback</definition>
+        <argsstring>()</argsstring>
+        <name>AuxiliaryClutchFeedback</name>
+        <qualifiedname>AVX3::GearboxManager::AuxiliaryClutchFeedback</qualifiedname>
+        <briefdescription>
+<para>The Feedback from the Auxiliary Clutch. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Does not (presently) latch in the same way as <ref refid="classAVX3_1_1GearboxManager_1a501af44f08b5fa66e7d0e3bb8e6c9ea8" kindref="member">Gear()</ref>.</para>
+<para>Will be NotFitted if there is no Auxiliary Clutch fitted, On represents the Clutch being Engaged, Off represents the Clutch being Disengaged, <ref refid="structAVX3_1_1Error" kindref="compound">Error</ref> represents that the <ref refid="classAVX3_1_1Input" kindref="compound">Input</ref> Pin used for Feedback is configured but could not be read. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="151" column="49" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="151" bodyend="151"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1acab14cc0c82c9c20c1736f3315457416" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::Discrete</type>
+        <definition>static HamJet::Types::HJTypes::Discrete AVX3::GearboxManager::HighRatioFeedback</definition>
+        <argsstring>()</argsstring>
+        <name>HighRatioFeedback</name>
+        <qualifiedname>AVX3::GearboxManager::HighRatioFeedback</qualifiedname>
+        <briefdescription>
+<para>The Feedback from the High/Low Ratio Control. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Will be NotFitted if there is no High/Low Feedback fitted, On represents the High Ratio being engaged, Off represents the Low Ratio being engaged, <ref refid="structAVX3_1_1Error" kindref="compound">Error</ref> represents that the <ref refid="classAVX3_1_1Input" kindref="compound">Input</ref> Pin(s) used for Feedback are configured but could not be read, or they conflict. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="160" column="49" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="160" bodyend="160"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a80913d16a6c99298e96b6390017bd1a4" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structAVX3_1_1LinearThrottle" kindref="compound">LinearThrottle</ref></type>
+        <definition>static LinearThrottle AVX3::GearboxManager::MaximumSafeThrottle</definition>
+        <argsstring>()</argsstring>
+        <name>MaximumSafeThrottle</name>
+        <qualifiedname>AVX3::GearboxManager::MaximumSafeThrottle</qualifiedname>
+        <briefdescription>
+<para>Returns the maximum throttle that can be safely applied during a shift. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Aligns with CheckThrottleShiftInhibitOk. If no shift is in progress, or if the gearbox state is unknown, invalid or can&apos;t be read, it will return Percentage::Maximum </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="167" column="31"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a6b5d1fc7f889be08932a8a218de2d909" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structAVX3_1_1JetShaftRPM" kindref="compound">JetShaftRPM</ref></type>
+        <definition>static JetShaftRPM AVX3::GearboxManager::MaximumSafeRPM</definition>
+        <argsstring>()</argsstring>
+        <name>MaximumSafeRPM</name>
+        <qualifiedname>AVX3::GearboxManager::MaximumSafeRPM</qualifiedname>
+        <briefdescription>
+<para>Returns the maximum jet shaft RPM that can be safely achieved during a shift. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Aligns with CheckThrottleShiftInhibitOk (and therefore MaximumSafeThrottle). If no shift is in progress, or if the gearbox state is unknown, invalid or can&apos;t be read, it will return RPM::Maximum </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="174" column="28"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a45745c701f71cd056a87413a84719d95" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::GearboxManager::ShiftInhibited</definition>
+        <argsstring>(HamJet::Types::HJTypes::GearboxState toState)</argsstring>
+        <name>ShiftInhibited</name>
+        <qualifiedname>AVX3::GearboxManager::ShiftInhibited</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::GearboxState</type>
+          <declname>toState</declname>
+        </param>
+        <briefdescription>
+<para>Check state of all of the Shift Inhibit sources. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>toState</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The gearbox state to shift to. If the State given is Unknown, will be interpreted as a general query. If a known State is given, it will enable additional checks and short-circuits. It may be possible to be inhibited for Unknown but not for a specific state, and vice-versa. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if shift INHIBITED, false if shift OK. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="185" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a74d51e7718c4ef27f21f68bcc92d6709" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::GearboxManager::CheckExternalShiftInhibitsOk</definition>
+        <argsstring>()</argsstring>
+        <name>CheckExternalShiftInhibitsOk</name>
+        <qualifiedname>AVX3::GearboxManager::CheckExternalShiftInhibitsOk</qualifiedname>
+        <briefdescription>
+<para>Check state of the Shift Inhibit inputs from the gearbox and engine. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Returns false if the gearbox or engine drives their shift inhibit line active. True if shift OK. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="192" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a016d1b3de36cf943dabaee03e6768c93" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::GearboxManager::CheckThrottleShiftInhibitOk</definition>
+        <argsstring>()</argsstring>
+        <name>CheckThrottleShiftInhibitOk</name>
+        <qualifiedname>AVX3::GearboxManager::CheckThrottleShiftInhibitOk</qualifiedname>
+        <briefdescription>
+<para>Check Throttle constraints before shifting. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Aligns with MaximumSafeThrottle.</para>
+<para><simplesect kind="return"><para>Returns false if the throttle is too high to shift. True if shift OK. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="199" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a5c2aba7e036f4dec773b6b290e74a81a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::GearboxManager::CheckShaftSpeedMatchShiftInhibitOk</definition>
+        <argsstring>(HamJet::Types::HJTypes::GearboxState toState)</argsstring>
+        <name>CheckShaftSpeedMatchShiftInhibitOk</name>
+        <qualifiedname>AVX3::GearboxManager::CheckShaftSpeedMatchShiftInhibitOk</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::GearboxState</type>
+          <declname>toState</declname>
+        </param>
+        <briefdescription>
+<para>Check the engine and jet shafts are spinning within the engage threshold Used to allow engaging the clutch at speed for hybrid vessels. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Returns false if the shaft speeds are not matched OR if high-speed transitions are not enabled by parameters. True if shift OK. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="208" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a3f113380452bba3b57308042379c6451" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::GearboxManager::AuxiliaryShiftInhibited</definition>
+        <argsstring>(HamJet::Types::HJTypes::Discrete toState)</argsstring>
+        <name>AuxiliaryShiftInhibited</name>
+        <qualifiedname>AVX3::GearboxManager::AuxiliaryShiftInhibited</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::Discrete</type>
+          <declname>toState</declname>
+        </param>
+        <briefdescription>
+<para>Check state of all of the Shift Inhibit sources for the auxiliary clutch. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>toState</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The clutch state to shift to. If the State given is NotFitted, will be interpreted as a general query. If a known State is given, it will enable additional checks and short-circuits. It may be possible to be inhibited for NotFitted but not for a specific state, and vice-versa. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if shift INHIBITED, false if shift OK. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="219" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a7009f60f34f6cce984a0ece46b81beef" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::GearboxManager::InBackflushAndThrottleExceeded</definition>
+        <argsstring>()</argsstring>
+        <name>InBackflushAndThrottleExceeded</name>
+        <qualifiedname>AVX3::GearboxManager::InBackflushAndThrottleExceeded</qualifiedname>
+        <briefdescription>
+<para>Check if the <ref refid="classAVX3_1_1GearboxManager" kindref="compound">GearboxManager</ref> is in Backflush and the Throttle is too high. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="223" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a9cac83cb116d70db4a14dfe70ad8c704" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::GearboxManager::InBackflushAndTimeExceeded</definition>
+        <argsstring>()</argsstring>
+        <name>InBackflushAndTimeExceeded</name>
+        <qualifiedname>AVX3::GearboxManager::InBackflushAndTimeExceeded</qualifiedname>
+        <briefdescription>
+<para>Check if the <ref refid="classAVX3_1_1GearboxManager" kindref="compound">GearboxManager</ref> is in Backflush and has been so for too long. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="227" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a1d04e73e485b125b97a76ff826bdcb43" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>static uint32_t AVX3::GearboxManager::ShiftInhibitCount</definition>
+        <argsstring>()</argsstring>
+        <name>ShiftInhibitCount</name>
+        <qualifiedname>AVX3::GearboxManager::ShiftInhibitCount</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="229" column="25" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="229" bodyend="229"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1af2d9cb1a04462dfa73e73a8be9be56f8" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>static uint32_t AVX3::GearboxManager::AuxiliaryShiftInhibitCount</definition>
+        <argsstring>()</argsstring>
+        <name>AuxiliaryShiftInhibitCount</name>
+        <qualifiedname>AVX3::GearboxManager::AuxiliaryShiftInhibitCount</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="231" column="25" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="231" bodyend="231"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a2bbc0e53bcce6d0b10c999c4efec274b" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::GearboxManager::UncommandedGearChangeFaultIsPresent</definition>
+        <argsstring>()</argsstring>
+        <name>UncommandedGearChangeFaultIsPresent</name>
+        <qualifiedname>AVX3::GearboxManager::UncommandedGearChangeFaultIsPresent</qualifiedname>
+        <briefdescription>
+<para>Is the uncommanded gear change fault present right now? </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The fault will set whenever the <ref refid="classAVX3_1_1GearboxSTM" kindref="compound">GearboxSTM</ref> is in an &quot;achieved&quot; state (i.e. Drive / Neutral / Backflush, not engaging/disengaging) and the feedback doesn&apos;t match what is expected in that state. It will clear as soon as the feedback matches the state again, or the STM changes to an engaging/disengaging state </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="239" column="21" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="239" bodyend="239"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a8fc19dc4b5423114a810344effda496c" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::GearboxManager::UncommandedAuxiliaryClutchChangeFaultIsPresent</definition>
+        <argsstring>()</argsstring>
+        <name>UncommandedAuxiliaryClutchChangeFaultIsPresent</name>
+        <qualifiedname>AVX3::GearboxManager::UncommandedAuxiliaryClutchChangeFaultIsPresent</qualifiedname>
+        <briefdescription>
+<para>Is the uncommanded auxiliary clutch change fault present right now? </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The fault will set if the auxiliary clutch state changes unexpectedly, and clear once the demand matches the feedback again </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="244" column="21" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="244" bodyend="244"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1ae27c6d60d9479f8dafbbf10fb99606ad" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::GearboxManager::UncommandedHighRatioChangeFaultIsPresent</definition>
+        <argsstring>()</argsstring>
+        <name>UncommandedHighRatioChangeFaultIsPresent</name>
+        <qualifiedname>AVX3::GearboxManager::UncommandedHighRatioChangeFaultIsPresent</qualifiedname>
+        <briefdescription>
+<para>Is the uncommanded High Ratio change fault present right now? </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The fault will set if the feedback state changes unexpectedly, and clear once the demand matches the feedback again </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="249" column="21" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="249" bodyend="249"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a90263817387aa934af4bc58be058b84c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::GearboxManager::AnyOutputHasFault</definition>
+        <argsstring>()</argsstring>
+        <name>AnyOutputHasFault</name>
+        <qualifiedname>AVX3::GearboxManager::AnyOutputHasFault</qualifiedname>
+        <briefdescription>
+<para>Get whether any of the Gearbox or Auxiliary Clutch Outputs have a Fault Will only detect faults for Gearbox functions that are mapped to output channels with monitoring (e.g. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>on PCU/CCU, the Gearbox Drive/Neutral/Backflush outputs). </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="255" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a0e2a68e34dcf6a9907edab76dd5efb23" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::GearboxManager::DriveOutputHasFault</definition>
+        <argsstring>()</argsstring>
+        <name>DriveOutputHasFault</name>
+        <qualifiedname>AVX3::GearboxManager::DriveOutputHasFault</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="257" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1ac69ba1a64342edd147ea4fd57ea56845" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::GearboxManager::NeutralOutputHasFault</definition>
+        <argsstring>()</argsstring>
+        <name>NeutralOutputHasFault</name>
+        <qualifiedname>AVX3::GearboxManager::NeutralOutputHasFault</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="258" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1aca9799c0abba84c5182f7e7180d85b84" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::GearboxManager::BackflushOutputHasFault</definition>
+        <argsstring>()</argsstring>
+        <name>BackflushOutputHasFault</name>
+        <qualifiedname>AVX3::GearboxManager::BackflushOutputHasFault</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="259" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a9564eafb50b8466f5506260ccfe7932f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::GearboxManager::AuxiliaryClutchOutputHasFault</definition>
+        <argsstring>()</argsstring>
+        <name>AuxiliaryClutchOutputHasFault</name>
+        <qualifiedname>AVX3::GearboxManager::AuxiliaryClutchOutputHasFault</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="260" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a0d03070fc145c24179d45082e3c39d19" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::GearboxManager::GearboxFeedbackHasFault</definition>
+        <argsstring>()</argsstring>
+        <name>GearboxFeedbackHasFault</name>
+        <qualifiedname>AVX3::GearboxManager::GearboxFeedbackHasFault</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="262" column="21" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="262" bodyend="262"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1ae78de09b2122434fd5bcda395269473b" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::GearboxManager::AuxiliaryClutchFeedbackHasFault</definition>
+        <argsstring>()</argsstring>
+        <name>AuxiliaryClutchFeedbackHasFault</name>
+        <qualifiedname>AVX3::GearboxManager::AuxiliaryClutchFeedbackHasFault</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="264" column="21" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="264" bodyend="264"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1aa9d5df196a80e7e7fa9efaaadd7adbe2" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::GearboxManager::HighRatioFeedbackHasFault</definition>
+        <argsstring>()</argsstring>
+        <name>HighRatioFeedbackHasFault</name>
+        <qualifiedname>AVX3::GearboxManager::HighRatioFeedbackHasFault</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="266" column="21" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="266" bodyend="266"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a9d7872adb4ecda4d05106cb69afbda41" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::GearboxManager::HighRatioControlIsFaulty</definition>
+        <argsstring>()</argsstring>
+        <name>HighRatioControlIsFaulty</name>
+        <qualifiedname>AVX3::GearboxManager::HighRatioControlIsFaulty</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="268" column="21" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="268" bodyend="268"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1ab6ac4e1fb8895bc1272878eacfd6e711" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::GearboxManager::ForceAuxiliaryClutchContinuousOutput</definition>
+        <argsstring>(bool forceContinuous)</argsstring>
+        <name>ForceAuxiliaryClutchContinuousOutput</name>
+        <qualifiedname>AVX3::GearboxManager::ForceAuxiliaryClutchContinuousOutput</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>forceContinuous</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="270" column="21" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="270" bodyend="270"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a200db607b9390e0d3d61ca8a4b8ac14f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::GearboxManager::SetJetSetupGearState</definition>
+        <argsstring>(HamJet::Types::HJTypes::GearboxState gear)</argsstring>
+        <name>SetJetSetupGearState</name>
+        <qualifiedname>AVX3::GearboxManager::SetJetSetupGearState</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::GearboxState</type>
+          <declname>gear</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="272" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a25d46ef1138f101962fde37d1398fe57" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::Discrete</type>
+        <definition>static HamJet::Types::HJTypes::Discrete AVX3::GearboxManager::HighRatioSelect</definition>
+        <argsstring>()</argsstring>
+        <name>HighRatioSelect</name>
+        <qualifiedname>AVX3::GearboxManager::HighRatioSelect</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="278" column="49" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="278" bodyend="278"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a6b61817dabfceb29f742b574e8593184" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::GearboxManager::SetHighRatioSelect</definition>
+        <argsstring>(bool selected)</argsstring>
+        <name>SetHighRatioSelect</name>
+        <qualifiedname>AVX3::GearboxManager::SetHighRatioSelect</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>selected</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="279" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a3ee81d793e9d868a8302b5854207bede" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>HamJet::Types::HJTypes::Discrete</type>
+        <definition>static HamJet::Types::HJTypes::Discrete AVX3::GearboxManager::HighRatioOutput</definition>
+        <argsstring>()</argsstring>
+        <name>HighRatioOutput</name>
+        <qualifiedname>AVX3::GearboxManager::HighRatioOutput</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="284" column="49" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="284" bodyend="284"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a378f3c1f164502d3f7be706053b79623" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::GearboxManager::GearboxManager</definition>
+        <argsstring>()=delete</argsstring>
+        <name>GearboxManager</name>
+        <qualifiedname>AVX3::GearboxManager::GearboxManager</qualifiedname>
+        <briefdescription>
+<para>Private constructor as this is a static class. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="288" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a52ca78de3f858b2d2c6600709d21deff" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::GearboxManager::~GearboxManager</definition>
+        <argsstring>()=delete</argsstring>
+        <name>~GearboxManager</name>
+        <qualifiedname>AVX3::GearboxManager::~GearboxManager</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="289" column="9"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a2e89acf8c47efc2f8e90687af3de8217" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::GearboxManager::Synchronise</definition>
+        <argsstring>(HamJet::Types::HJTypes::GearboxState feedback)</argsstring>
+        <name>Synchronise</name>
+        <qualifiedname>AVX3::GearboxManager::Synchronise</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::GearboxState</type>
+          <declname>feedback</declname>
+        </param>
+        <briefdescription>
+<para>Synchronise a Standby Gearbox Manager with the Active one If this is not done, a PCU that starts up after a shift has been achieved, and the throttles have been raised will demand the correct gear but will not think that it has been achieved! </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This changes the STM without taking into account any shift inhibits, therefore this should only be done off Feedback (not Demand or Output!) </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="306" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a6b5d2f207e0afb6d48734671111240dd" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::GearboxManager::UpdateStateMachine</definition>
+        <argsstring>(HamJet::Types::HJTypes::GearboxState output)</argsstring>
+        <name>UpdateStateMachine</name>
+        <qualifiedname>AVX3::GearboxManager::UpdateStateMachine</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::GearboxState</type>
+          <declname>output</declname>
+        </param>
+        <briefdescription>
+<para>Update the state machine with the current output. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="310" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a2ff4060b1ebdda8206cd376ee4ee2ea3" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::GearboxManager::UpdateFeedback</definition>
+        <argsstring>()</argsstring>
+        <name>UpdateFeedback</name>
+        <qualifiedname>AVX3::GearboxManager::UpdateFeedback</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="312" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a80b44905cd2927a80ab2a4bf1edd37c5" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::GearboxManager::WriteOutput</definition>
+        <argsstring>(HamJet::Types::HJTypes::GearboxState gearboxState, bool isFullyInGear)</argsstring>
+        <name>WriteOutput</name>
+        <qualifiedname>AVX3::GearboxManager::WriteOutput</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::GearboxState</type>
+          <declname>gearboxState</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>isFullyInGear</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="314" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a9037b2cc1d97c14e423d8ec6605b260d" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::GearboxManager::UpdateOutputs</definition>
+        <argsstring>()</argsstring>
+        <name>UpdateOutputs</name>
+        <qualifiedname>AVX3::GearboxManager::UpdateOutputs</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="316" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1aa30822105473de1cfb7bf19a231a8c2f" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::GearboxManager::CheckOutputs</definition>
+        <argsstring>(HamJet::Types::HJTypes::GearboxState gearboxState, bool isFullyInGear)</argsstring>
+        <name>CheckOutputs</name>
+        <qualifiedname>AVX3::GearboxManager::CheckOutputs</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::GearboxState</type>
+          <declname>gearboxState</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>isFullyInGear</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="318" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1GearboxManager_1a636883e7e5a19912abd2588d1b23a393" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::GearboxManager::DelayBeforeNeutral</definition>
+        <argsstring>()</argsstring>
+        <name>DelayBeforeNeutral</name>
+        <qualifiedname>AVX3::GearboxManager::DelayBeforeNeutral</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="320" column="21"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" line="53" column="5" bodyfile="C:/Development/AVX3Linux/AVX3/Content/PropulsionControlCommon/Interface/GearboxManager.h" bodystart="54" bodyend="401"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1GearboxManager_1a60b5f48f81b940b06d9e8e21a1f608d4" prot="private" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>_autoShaftDisengageDelayTimer</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a255bb85d436f9e6435189f82f52755bd" prot="private" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>_auxiliaryClutch</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1ad73c4b8d9c5a7f96fb2a83732f2ef0f5" prot="private" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>_auxiliaryEngageInhibitTimer</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a212ab5dfd2c80e7a503085076ecb83d3" prot="private" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>_BackflushErrorTime</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1aec9598659a7004f9bfad4729ed2667c7" prot="private" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>_backflushErrorTimer</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1af651031bb8d961d9c50c19b00389bf75" prot="private" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>_BackflushKickOutTime</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a95cbee30c9c85f749103aa3f79ffd0b3" prot="private" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>_backflushKickOutTimer</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1ab92e14b7b36b18f84e8284434750b7de" prot="private" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>_Debug</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a10462b23624fd170af2fdbe699e86f89" prot="private" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>_electricMachineRPM</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a7ef34b7f2fbccc100ac2e829945716a8" prot="private" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>_feedbackDoesntMatchGearboxSTMState</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1af6080503ce6995b98aa8f44e1756d9bb" prot="private" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>_gearbox</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a4201c3efb3a31f7eff649bfeb0c9108e" prot="private" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>_gearboxFeedbackFault</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a6d211dc87235b444725d7ab88878fb7d" prot="private" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>_highRatioControl</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1ad7c0e976b2d65677779f7b1341d07904" prot="private" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>_HighRatioControlFaultHealTime</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1ae76489c03f0bd132577519201d395205" prot="private" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>_highRatioControlFaultIsPresent</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a6a37bffa2bdb1dc846bdd5f4604aa70f" prot="private" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>_highRatioControlFaultTimer</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a86fa3d03fea6dd992f244895f694c970" prot="private" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>_highRatioSelect</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1ae47cc51bb8d9125e28a9da72c754b0e3" prot="private" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>_isInAutomaticMode</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a524616335ea9a549a9fbde2bbb35dd52" prot="private" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>_jetShaftRPM</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a83dcfb0b51ddcfb94e450ae295071766" prot="private" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>_LeakyBucketDecrement</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1ae465342aa20e88b83a3031a177430f43" prot="private" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>_LeakyBucketIncrement</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a52613eb5c020ac5f644b9f06a38053cf" prot="private" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>_MaxBackflushThrottle</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a3315cdc927844bb240f3b56b05356d0e" prot="private" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>_pengineRPMGetter</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a90263817387aa934af4bc58be058b84c" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>AnyOutputHasFault</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1af404ef57923288244b08bc237d255cf7" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>AuxiliaryClutchFeedback</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1ae78de09b2122434fd5bcda395269473b" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>AuxiliaryClutchFeedbackHasFault</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a9564eafb50b8466f5506260ccfe7932f" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>AuxiliaryClutchOutputHasFault</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1af2d9cb1a04462dfa73e73a8be9be56f8" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>AuxiliaryShiftInhibitCount</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a3f113380452bba3b57308042379c6451" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>AuxiliaryShiftInhibited</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1aca9799c0abba84c5182f7e7180d85b84" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>BackflushOutputHasFault</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a74d51e7718c4ef27f21f68bcc92d6709" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>CheckExternalShiftInhibitsOk</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1aa30822105473de1cfb7bf19a231a8c2f" prot="private" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>CheckOutputs</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a5c2aba7e036f4dec773b6b290e74a81a" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>CheckShaftSpeedMatchShiftInhibitOk</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a016d1b3de36cf943dabaee03e6768c93" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>CheckThrottleShiftInhibitOk</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a636883e7e5a19912abd2588d1b23a393" prot="private" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>DelayBeforeNeutral</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a0e2a68e34dcf6a9907edab76dd5efb23" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>DriveOutputHasFault</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1ab6ac4e1fb8895bc1272878eacfd6e711" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>ForceAuxiliaryClutchContinuousOutput</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a501af44f08b5fa66e7d0e3bb8e6c9ea8" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>Gear</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a0d03070fc145c24179d45082e3c39d19" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>GearboxFeedbackHasFault</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a378f3c1f164502d3f7be706053b79623" prot="private" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>GearboxManager</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a8209d88baa2fa5220db456d23a0916d4" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>HandleControlGearboxFeedbackUpdated</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a16cf2c1c7dc7de13e3ab243e89467fd6" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>HandleDIOConfigurationUpdated</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a9ecb8b7f3c85de815bf578b82a647b1e" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>HandleElectricMachineFeedbackUpdated</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a49e04d570196f5637de5b2162b3be46a" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>HandleJetControlSteeringFeedbackUpdated</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1ae7d83a5b11108f2edae9297a6b323173" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>HandlePowertrainOutputUpdated</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a3c01644c7116e74554bd540adf9a8e51" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>HandleStateChanged</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a9d7872adb4ecda4d05106cb69afbda41" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>HighRatioControlIsFaulty</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1acab14cc0c82c9c20c1736f3315457416" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>HighRatioFeedback</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1aa9d5df196a80e7e7fa9efaaadd7adbe2" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>HighRatioFeedbackHasFault</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a3ee81d793e9d868a8302b5854207bede" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>HighRatioOutput</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a25d46ef1138f101962fde37d1398fe57" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>HighRatioSelect</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a7009f60f34f6cce984a0ece46b81beef" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>InBackflushAndThrottleExceeded</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a9cac83cb116d70db4a14dfe70ad8c704" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>InBackflushAndTimeExceeded</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a710fcc57d3d8a60c463331cdf4fe82f8" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>Init</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a6b5d1fc7f889be08932a8a218de2d909" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>MaximumSafeRPM</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a80913d16a6c99298e96b6390017bd1a4" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>MaximumSafeThrottle</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1ac69ba1a64342edd147ea4fd57ea56845" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>NeutralOutputHasFault</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1acfdacd15ca59a7b7d150d454ed725347" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>OutputIsEngagedGetter</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a1e02fee19fb8b316e57b618e1d16440a" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>ParametersAreSupported</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a0ea89942f6900fee015a45afef11633c" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>RawGearboxFeedback</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a86ea3c63669904d09eae47208850a8e6" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>RPMGetter</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a6b61817dabfceb29f742b574e8593184" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>SetHighRatioSelect</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a200db607b9390e0d3d61ca8a4b8ac14f" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>SetJetSetupGearState</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a1d04e73e485b125b97a76ff826bdcb43" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>ShiftInhibitCount</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a45745c701f71cd056a87413a84719d95" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>ShiftInhibited</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a2e89acf8c47efc2f8e90687af3de8217" prot="private" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>Synchronise</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a125db90e4be45161c4c52dd94cf7b8e8" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>Tick</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a8fc19dc4b5423114a810344effda496c" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>UncommandedAuxiliaryClutchChangeFaultIsPresent</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a2bbc0e53bcce6d0b10c999c4efec274b" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>UncommandedGearChangeFaultIsPresent</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1ae27c6d60d9479f8dafbbf10fb99606ad" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>UncommandedHighRatioChangeFaultIsPresent</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a2ff4060b1ebdda8206cd376ee4ee2ea3" prot="private" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>UpdateFeedback</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a3065f782f0a4760d8dd0ab51a995015f" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>UpdateHardware</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1aff4a1fe5b4468a40a5b0f55fcf6c425f" prot="public" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>UpdateHardwareTickPeriod</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a9037b2cc1d97c14e423d8ec6605b260d" prot="private" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>UpdateOutputs</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a6b5d2f207e0afb6d48734671111240dd" prot="private" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>UpdateStateMachine</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a80b44905cd2927a80ab2a4bf1edd37c5" prot="private" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>WriteOutput</name></member>
+      <member refid="classAVX3_1_1GearboxManager_1a52ca78de3f858b2d2c6600709d21deff" prot="private" virt="non-virtual"><scope>AVX3::GearboxManager</scope><name>~GearboxManager</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

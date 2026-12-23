@@ -1,0 +1,1568 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1XCPOutputManager" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::XCPOutputManager</compoundname>
+    <includes refid="XCPOutputManager_8h" local="no">XCPOutputManager.h</includes>
+    <innerclass refid="structAVX3_1_1XCPOutputManager_1_1ModelItemSender" prot="private">AVX3::XCPOutputManager::ModelItemSender</innerclass>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classAVX3_1_1XCPOutputManager_1ae422eccbfe57c653bf7b0f1732c95869" prot="private" static="no">
+        <type>ModelItemSender&lt; HamJet::Protocols::XCProtocol::ControlSetFeedback, <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteControlSet</ref> &gt;</type>
+        <definition>using AVX3::XCPOutputManager::ControlSetFeedbackSender =  ModelItemSender&lt;HamJet::Protocols::XCProtocol::ControlSetFeedback,
+                                                     HamJet::Models::SystemModels::AVX3::RemoteControlSet&gt;</definition>
+        <argsstring></argsstring>
+        <name>ControlSetFeedbackSender</name>
+        <qualifiedname>AVX3::XCPOutputManager::ControlSetFeedbackSender</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="262" column="5" bodyfile="Source/XCPOutputManager.h" bodystart="262" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classAVX3_1_1XCPOutputManager_1a5017f818bcf2a52054df7f22119444ac" prot="private" static="no">
+        <type>ModelItemSender&lt; HamJet::Protocols::XCProtocol::OperatorPositionStatus, <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1OperatingPosition" kindref="compound">HamJet::Models::SystemModels::AVX3::OperatingPosition</ref> &gt;</type>
+        <definition>using AVX3::XCPOutputManager::OperatingPositionStatusSender =  ModelItemSender&lt;HamJet::Protocols::XCProtocol::OperatorPositionStatus,
+                                                          HamJet::Models::SystemModels::AVX3::OperatingPosition&gt;</definition>
+        <argsstring></argsstring>
+        <name>OperatingPositionStatusSender</name>
+        <qualifiedname>AVX3::XCPOutputManager::OperatingPositionStatusSender</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="264" column="5" bodyfile="Source/XCPOutputManager.h" bodystart="264" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1XCPOutputManager_1a07933f4a2e79a4d997c5eabb467ce4ca" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>uint_fast8_t</type>
+        <definition>uint_fast8_t AVX3::XCPOutputManager::SupplyStatusTicksPerSecond</definition>
+        <argsstring></argsstring>
+        <name>SupplyStatusTicksPerSecond</name>
+        <qualifiedname>AVX3::XCPOutputManager::SupplyStatusTicksPerSecond</qualifiedname>
+        <initializer>= 20</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="190" column="35" bodyfile="Source/XCPOutputManager.h" bodystart="190" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1XCPOutputManager_1ab6f6334ae319eb3a244f728496a668a9" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::XCPOutputManager::_MaximumOperatingPositions</definition>
+        <argsstring></argsstring>
+        <name>_MaximumOperatingPositions</name>
+        <qualifiedname>AVX3::XCPOutputManager::_MaximumOperatingPositions</qualifiedname>
+        <initializer>= <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SystemConstraints_1aa3a879cc3c3bb55c35b465db8147aec7" kindref="member">HamJet::Models::SystemModels::AVX3::SystemConstraints::MaximumOperatingPositions</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="239" column="31" bodyfile="Source/XCPOutputManager.h" bodystart="239" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPOutputManager_1a29809208fa7b7f78c5d80a21a6fe68c7" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::XCPOutputManager::_MaximumRemoteControlSets</definition>
+        <argsstring></argsstring>
+        <name>_MaximumRemoteControlSets</name>
+        <qualifiedname>AVX3::XCPOutputManager::_MaximumRemoteControlSets</qualifiedname>
+        <initializer>= <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1SystemConstraints_1ab106db1a41f62d4ab3449e82ba8e81c4" kindref="member">HamJet::Models::SystemModels::AVX3::SystemConstraints::MaximumRemoteControlSets</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="240" column="31" bodyfile="Source/XCPOutputManager.h" bodystart="240" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPOutputManager_1af583b47e33ea6d816dc45315718e7083" prot="private" static="yes" mutable="no">
+        <type>HamJet::Types::XCTypes::Address</type>
+        <definition>HamJet::Types::XCTypes::Address AVX3::XCPOutputManager::_stationInControl</definition>
+        <argsstring></argsstring>
+        <name>_stationInControl</name>
+        <qualifiedname>AVX3::XCPOutputManager::_stationInControl</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="285" column="44" bodyfile="Source/XCPOutputManager.h" bodystart="285" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPOutputManager_1aeb09db8e4a84ddcf9e8a92058a23b1d3" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::XCPOutputManager::_controlLocked</definition>
+        <argsstring></argsstring>
+        <name>_controlLocked</name>
+        <qualifiedname>AVX3::XCPOutputManager::_controlLocked</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="286" column="17" bodyfile="Source/XCPOutputManager.h" bodystart="286" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPOutputManager_1ac7c9fb27f3756b7f076f6e91dcebb468" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::XCPOutputManager::_alarmPresent</definition>
+        <argsstring></argsstring>
+        <name>_alarmPresent</name>
+        <qualifiedname>AVX3::XCPOutputManager::_alarmPresent</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="287" column="17" bodyfile="Source/XCPOutputManager.h" bodystart="287" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPOutputManager_1ad4f9e4dd8e5cba63107f2236611672eb" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::XCPOutputManager::_warningPresent</definition>
+        <argsstring></argsstring>
+        <name>_warningPresent</name>
+        <qualifiedname>AVX3::XCPOutputManager::_warningPresent</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="288" column="17" bodyfile="Source/XCPOutputManager.h" bodystart="288" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPOutputManager_1a50fde7186b759c33943afce808e3b5d8" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::XCPOutputManager::_cautionPresent</definition>
+        <argsstring></argsstring>
+        <name>_cautionPresent</name>
+        <qualifiedname>AVX3::XCPOutputManager::_cautionPresent</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="289" column="17" bodyfile="Source/XCPOutputManager.h" bodystart="289" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPOutputManager_1afc75344e84d0067ffe71ea7156d5ad10" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::XCPOutputManager::_xciInControl</definition>
+        <argsstring></argsstring>
+        <name>_xciInControl</name>
+        <qualifiedname>AVX3::XCPOutputManager::_xciInControl</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="290" column="17" bodyfile="Source/XCPOutputManager.h" bodystart="290" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPOutputManager_1aa90d4f27deeff52c4c891db510776f70" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::XCPOutputManager::_onAutopilot</definition>
+        <argsstring></argsstring>
+        <name>_onAutopilot</name>
+        <qualifiedname>AVX3::XCPOutputManager::_onAutopilot</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="291" column="17" bodyfile="Source/XCPOutputManager.h" bodystart="291" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPOutputManager_1a7aebf7436d42c37fb4df204625cf76a0" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::XCPOutputManager::_onAdvancedControl</definition>
+        <argsstring></argsstring>
+        <name>_onAdvancedControl</name>
+        <qualifiedname>AVX3::XCPOutputManager::_onAdvancedControl</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="292" column="17" bodyfile="Source/XCPOutputManager.h" bodystart="292" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPOutputManager_1a320f13cca48ef6f7c4052b6311555a3e" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::XCPOutputManager::_jetAnchorModesAreAvailable</definition>
+        <argsstring></argsstring>
+        <name>_jetAnchorModesAreAvailable</name>
+        <qualifiedname>AVX3::XCPOutputManager::_jetAnchorModesAreAvailable</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="293" column="17" bodyfile="Source/XCPOutputManager.h" bodystart="293" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPOutputManager_1ada1b14e8330e16fbdc16fe1a893bfd5c" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::XCPOutputManager::_headingAndVelocityModesAreAvailable</definition>
+        <argsstring></argsstring>
+        <name>_headingAndVelocityModesAreAvailable</name>
+        <qualifiedname>AVX3::XCPOutputManager::_headingAndVelocityModesAreAvailable</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="294" column="17" bodyfile="Source/XCPOutputManager.h" bodystart="294" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPOutputManager_1a4c6718bac45a9fec600ebc617efc0e4a" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::XCPOutputManager::_propulsionLinesAreAvailable</definition>
+        <argsstring></argsstring>
+        <name>_propulsionLinesAreAvailable</name>
+        <qualifiedname>AVX3::XCPOutputManager::_propulsionLinesAreAvailable</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="295" column="17" bodyfile="Source/XCPOutputManager.h" bodystart="295" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPOutputManager_1a361f6abd56d1b5adb59dcc5fe4e5e9a9" prot="private" static="yes" mutable="no">
+        <type>HamJet::Types::XCTypes::AdvancedControlDetail</type>
+        <definition>HamJet::Types::XCTypes::AdvancedControlDetail AVX3::XCPOutputManager::_advancedControlDetail</definition>
+        <argsstring></argsstring>
+        <name>_advancedControlDetail</name>
+        <qualifiedname>AVX3::XCPOutputManager::_advancedControlDetail</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="296" column="58" bodyfile="Source/XCPOutputManager.h" bodystart="296" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPOutputManager_1aa1bba72fbe5515cf2b5721ae4348cc46" prot="private" static="yes" mutable="no">
+        <type>HamJet::Types::XCTypes::AdvancedControlMode</type>
+        <definition>HamJet::Types::XCTypes::AdvancedControlMode AVX3::XCPOutputManager::_advancedControlMode</definition>
+        <argsstring></argsstring>
+        <name>_advancedControlMode</name>
+        <qualifiedname>AVX3::XCPOutputManager::_advancedControlMode</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="297" column="56" bodyfile="Source/XCPOutputManager.h" bodystart="297" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPOutputManager_1af798dd1bce79ac82156d8f8610e58abe" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteControlSet</ref> *</type>
+        <definition>HamJet::Models::SystemModels::AVX3::RemoteControlSet* AVX3::XCPOutputManager::_pcontrolSetForFeedback</definition>
+        <argsstring></argsstring>
+        <name>_pcontrolSetForFeedback</name>
+        <qualifiedname>AVX3::XCPOutputManager::_pcontrolSetForFeedback</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="300" column="65" bodyfile="Source/XCPOutputManager.h" bodystart="300" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPOutputManager_1a400027b56de07cf20358a0dc8d0a2152" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteControlSet</ref> *</type>
+        <definition>HamJet::Models::SystemModels::AVX3::RemoteControlSet* AVX3::XCPOutputManager::_pcontrolSetInControl</definition>
+        <argsstring></argsstring>
+        <name>_pcontrolSetInControl</name>
+        <qualifiedname>AVX3::XCPOutputManager::_pcontrolSetInControl</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="302" column="65" bodyfile="Source/XCPOutputManager.h" bodystart="302" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPOutputManager_1a1e529a0d481937ea2b0f6ea40a24138e" prot="private" static="yes" mutable="no">
+        <type>HamJet::Protocols::XCProtocol::ControlSetFeedback</type>
+        <definition>HamJet::Protocols::XCProtocol::ControlSetFeedback AVX3::XCPOutputManager::_controlsFeedbackMessage</definition>
+        <argsstring></argsstring>
+        <name>_controlsFeedbackMessage</name>
+        <qualifiedname>AVX3::XCPOutputManager::_controlsFeedbackMessage</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="304" column="62" bodyfile="Source/XCPOutputManager.h" bodystart="304" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPOutputManager_1a61c0af4f98870799cb211b4cd2f35bf5" prot="private" static="yes" mutable="no">
+        <type>HamJet::Protocols::XCProtocol::ElectricAndHybridVesselStatus</type>
+        <definition>HamJet::Protocols::XCProtocol::ElectricAndHybridVesselStatus AVX3::XCPOutputManager::_electricAndHybridVesselStatusMessage</definition>
+        <argsstring></argsstring>
+        <name>_electricAndHybridVesselStatusMessage</name>
+        <qualifiedname>AVX3::XCPOutputManager::_electricAndHybridVesselStatusMessage</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="305" column="73" bodyfile="Source/XCPOutputManager.h" bodystart="305" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPOutputManager_1a91c9153ffbed64b58e372abb98a81abf" prot="private" static="yes" mutable="no">
+        <type>HamJet::Protocols::XCProtocol::ElectricRangeFeedback</type>
+        <definition>HamJet::Protocols::XCProtocol::ElectricRangeFeedback AVX3::XCPOutputManager::_electricRangeFeedbackMessage</definition>
+        <argsstring></argsstring>
+        <name>_electricRangeFeedbackMessage</name>
+        <qualifiedname>AVX3::XCPOutputManager::_electricRangeFeedbackMessage</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="306" column="65" bodyfile="Source/XCPOutputManager.h" bodystart="306" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPOutputManager_1aba67c72958e7afca471f85aa19253560" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Collections_1_1FixedSizeVector" kindref="compound">HamJet::RTE::Collections::FixedSizeVector</ref>&lt; ControlSetFeedbackSender, _MaximumRemoteControlSets &gt;</type>
+        <definition>HamJet::RTE::Collections::FixedSizeVector&lt;ControlSetFeedbackSender, _MaximumRemoteControlSets&gt; AVX3::XCPOutputManager::_controlSetFeedbackSenders</definition>
+        <argsstring></argsstring>
+        <name>_controlSetFeedbackSenders</name>
+        <qualifiedname>AVX3::XCPOutputManager::_controlSetFeedbackSenders</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="308" column="61" bodyfile="Source/XCPOutputManager.h" bodystart="308" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPOutputManager_1a9a01e233308afa9bea72650a2226906a" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Collections_1_1FixedSizeVector" kindref="compound">HamJet::RTE::Collections::FixedSizeVector</ref>&lt; OperatingPositionStatusSender, _MaximumOperatingPositions &gt;</type>
+        <definition>HamJet::RTE::Collections::FixedSizeVector&lt;OperatingPositionStatusSender, _MaximumOperatingPositions&gt; AVX3::XCPOutputManager::_operatingPositionStatusSenders</definition>
+        <argsstring></argsstring>
+        <name>_operatingPositionStatusSenders</name>
+        <qualifiedname>AVX3::XCPOutputManager::_operatingPositionStatusSenders</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="309" column="61" bodyfile="Source/XCPOutputManager.h" bodystart="309" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1XCPOutputManager_1a60aae3288ba8ab38cb95c3aae859704c" prot="private" static="yes" mutable="no">
+        <type><ref refid="classAVX3_1_1SummaryNotificationDatabase" kindref="compound">SummaryNotificationDatabase</ref></type>
+        <definition>SummaryNotificationDatabase AVX3::XCPOutputManager::_notificationDatabase</definition>
+        <argsstring></argsstring>
+        <name>_notificationDatabase</name>
+        <qualifiedname>AVX3::XCPOutputManager::_notificationDatabase</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="313" column="47" bodyfile="Source/XCPOutputManager.h" bodystart="313" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1a3f5ef310b8549decdb1243863877711c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPOutputManager::HandleSystemModelUpdated</definition>
+        <argsstring>()</argsstring>
+        <name>HandleSystemModelUpdated</name>
+        <qualifiedname>AVX3::XCPOutputManager::HandleSystemModelUpdated</qualifiedname>
+        <briefdescription>
+<para>Handle the System Model being updated by an attempt to load a NodeRecord. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(SystemModelUpdated, Function) </title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="32" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1aeae66a1d0e645142232be61bf53d5583" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPOutputManager::HandleStandardControlSteeringUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::StandardControlSet &amp;controlSet, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleStandardControlSteeringUpdated</name>
+        <qualifiedname>AVX3::XCPOutputManager::HandleStandardControlSteeringUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1StandardControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::StandardControlSet</ref> &amp;</type>
+          <declname>controlSet</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+<para>Handle when a Standard Control Set Steering is updated or expires, etc. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>What we&apos;re looking for here is changes in the currently assigned &apos;Operating Position Feedback&apos; Control Set.</para>
+<para><simplesect kind="par"><title>Attribute: Handler(StandardControlSteeringInputUpdated, Function) </title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="39" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1acde0cad373707bda8ca1726accc3f413" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPOutputManager::HandleStandardControlDualInputUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::DualInput &amp;dualInput, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleStandardControlDualInputUpdated</name>
+        <qualifiedname>AVX3::XCPOutputManager::HandleStandardControlDualInputUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1DualInput" kindref="compound">HamJet::Models::SystemModels::AVX3::DualInput</ref> &amp;</type>
+          <declname>dualInput</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+<para>Handle when a Standard Control Set Dual <ref refid="classAVX3_1_1Input" kindref="compound">Input</ref> is updated or expires, etc. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>What we&apos;re looking for here is changes in the currently assigned &apos;Operating Position Feedback&apos; Control Set.</para>
+<para><simplesect kind="par"><title>Attribute: Handler(StandardControlDualInputUpdated, Function) </title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="46" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1a2b0d28acf01ec2a43e69dab6b39aadf3" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPOutputManager::HandleThreeAxisControlInputsUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::ThreeAxisControlSet &amp;controlSet, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleThreeAxisControlInputsUpdated</name>
+        <qualifiedname>AVX3::XCPOutputManager::HandleThreeAxisControlInputsUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1ThreeAxisControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::ThreeAxisControlSet</ref> &amp;</type>
+          <declname>controlSet</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+<para>Handle when a Three-Axis Control Set <ref refid="classAVX3_1_1Input" kindref="compound">Input</ref> is updated or expires, etc. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>What we&apos;re looking for here is changes in the currently assigned &apos;Operating Position Feedback&apos; Control Set.</para>
+<para><simplesect kind="par"><title>Attribute: Handler(ThreeAxisControlInputsUpdated, Function) </title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="53" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1a50afa41e1a0574aa79d732efd37a33a8" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPOutputManager::HandleInControlSetUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::RemoteController &amp;remoteController, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleInControlSetUpdated</name>
+        <qualifiedname>AVX3::XCPOutputManager::HandleInControlSetUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteController" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteController</ref> &amp;</type>
+          <declname>remoteController</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+<para>Handle when the In-Control Set source is updated or expires, etc. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(InControlSetUpdated, Function) </title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="59" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1a06a9a2de012de03d74adf634f09384db" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPOutputManager::HandleControlTransferLockedUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::RemoteController &amp;remoteController, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleControlTransferLockedUpdated</name>
+        <qualifiedname>AVX3::XCPOutputManager::HandleControlTransferLockedUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteController" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteController</ref> &amp;</type>
+          <declname>remoteController</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+<para>Handle when the Control Transfer Locked source is updated or expires, etc. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(ControlTransferLockedUpdated, Function) </title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="65" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1ad211d7ebd7d933f9803e623329339fb2" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPOutputManager::HandleRemoteNotificationLevelUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::RemoteController &amp;remoteController, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleRemoteNotificationLevelUpdated</name>
+        <qualifiedname>AVX3::XCPOutputManager::HandleRemoteNotificationLevelUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteController" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteController</ref> &amp;</type>
+          <declname>remoteController</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+<para>Handle when the <ref refid="structAVX3_1_1Notification" kindref="compound">Notification</ref> Level source is updated or expires, etc. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(RemoteNotificationLevelUpdated, Function) </title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="71" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1ac5b8613c2d120f5943861965a98aff60" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPOutputManager::HandleAutopilotStateUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::AutopilotController &amp;autopilotController, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleAutopilotStateUpdated</name>
+        <qualifiedname>AVX3::XCPOutputManager::HandleAutopilotStateUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1AutopilotController" kindref="compound">HamJet::Models::SystemModels::AVX3::AutopilotController</ref> &amp;</type>
+          <declname>autopilotController</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+<para>Handle when the Autopilot State source is updated or expires, etc. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(AutopilotStateUpdated, Function) </title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="77" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1a02761a1e2894dac8444a56ebefc52306" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPOutputManager::HandleControlModeAndActionUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::RemoteController &amp;remoteController, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleControlModeAndActionUpdated</name>
+        <qualifiedname>AVX3::XCPOutputManager::HandleControlModeAndActionUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteController" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteController</ref> &amp;</type>
+          <declname>remoteController</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+<para>Handle when the Control Mode &amp; Action sources are updated or expire, etc. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(ControlModeAndActionUpdated, Function) </title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="83" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1a5a4b83e91f6e8059437101459643f9e7" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPOutputManager::HandleVesselPowerModeUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::RemoteController &amp;remoteController, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleVesselPowerModeUpdated</name>
+        <qualifiedname>AVX3::XCPOutputManager::HandleVesselPowerModeUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteController" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteController</ref> &amp;</type>
+          <declname>remoteController</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+<para>Handle when the Vessel Power Mode changes or expires, etc. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(VesselPowerModeUpdated, Function) </title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="89" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1a26aca33b6cd5ee8ad7fc57d5b1e32948" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPOutputManager::HandleRemoteAvailabilityUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::RemoteController &amp;remoteController, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleRemoteAvailabilityUpdated</name>
+        <qualifiedname>AVX3::XCPOutputManager::HandleRemoteAvailabilityUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteController" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteController</ref> &amp;</type>
+          <declname>remoteController</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+<para>Handle when the Remote Availability sources are updated or expire, etc. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(RemoteAvailabilityUpdated, Function) </title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="95" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1a1e6a154ca0b2799480a3b025598aa7db" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPOutputManager::HandleRemoteHybridAvailabilityUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::RemoteController &amp;remoteController, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleRemoteHybridAvailabilityUpdated</name>
+        <qualifiedname>AVX3::XCPOutputManager::HandleRemoteHybridAvailabilityUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteController" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteController</ref> &amp;</type>
+          <declname>remoteController</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+<para>Handle when the Remote Hybrid Availability sources are updated or expire, etc. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(RemoteHybridAvailabilityUpdated, Function) </title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="101" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1adb6725284c60bccb14ada3854f7441c6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPOutputManager::HandleRemoteElectricalSystemControlAvailabilityUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::RemoteController &amp;remoteController, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleRemoteElectricalSystemControlAvailabilityUpdated</name>
+        <qualifiedname>AVX3::XCPOutputManager::HandleRemoteElectricalSystemControlAvailabilityUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteController" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteController</ref> &amp;</type>
+          <declname>remoteController</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+<para>Handle when the Remote Shore Charging Availability sources are updated or expire, etc. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(RemoteElectricalSystemControlAvailabilityUpdated, Function) </title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="107" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1ac6065803cf34619ffa1aec4793e68416" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPOutputManager::HandleIndicatedNotificationUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::NotificationIndicator &amp;notificationIndicator, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleIndicatedNotificationUpdated</name>
+        <qualifiedname>AVX3::XCPOutputManager::HandleIndicatedNotificationUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1NotificationIndicator" kindref="compound">HamJet::Models::SystemModels::AVX3::NotificationIndicator</ref> &amp;</type>
+          <declname>notificationIndicator</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(IndicatedNotificationUpdated, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="111" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1adcd93d4cde0fa01743f92d3a5432a692" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPOutputManager::HandleEnergyStorageSystemStatusUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::EnergyStorageSystem &amp;ess, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleEnergyStorageSystemStatusUpdated</name>
+        <qualifiedname>AVX3::XCPOutputManager::HandleEnergyStorageSystemStatusUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1EnergyStorageSystem" kindref="compound">HamJet::Models::SystemModels::AVX3::EnergyStorageSystem</ref> &amp;</type>
+          <declname>ess</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(EnergyStorageSystemStatusUpdated, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="116" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1ab52795874c0c2638f3c4ce802373ca4f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::XCPOutputManager::HandleAdvancedControlGPSDynamicsRequest</definition>
+        <argsstring>(HamJet::Comms::Network::NetworkPortReference sourceNetwork, HamJet::Protocols::ISO11783Protocol::Address sourceAddress, HamJet::Protocols::ISO11783Protocol::Address destinationAddress, HamJet::Protocols::ISO11783Protocol::AcknowledgementMessage &amp;ack)</argsstring>
+        <name>HandleAdvancedControlGPSDynamicsRequest</name>
+        <qualifiedname>AVX3::XCPOutputManager::HandleAdvancedControlGPSDynamicsRequest</qualifiedname>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+          <declname>sourceNetwork</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::ISO11783Protocol::Address</type>
+          <declname>sourceAddress</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::ISO11783Protocol::Address</type>
+          <declname>destinationAddress</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::ISO11783Protocol::AcknowledgementMessage &amp;</type>
+          <declname>ack</declname>
+        </param>
+        <briefdescription>
+<para>Handle a request for GPS Dynamics from the External Controller (XCP-Side). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>sourceNetwork</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Network on which the request was received </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>sourceAddress</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Address from which the request was received </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>destinationAddress</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Address the Request was directed at (must NOT be &apos;Global&apos;) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ack</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Acknowledgement message that can be filled out by the function</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Whether or not to send the Acknowledgement (&apos;true&apos; means &apos;Send ACK/NACK&apos;).</para>
+</simplesect>
+<simplesect kind="par"><title>Attribute: Handler(Request, HamJet::Protocols::XCProtocol::PGNumber::PGNAdvancedControlGPSDynamics) </title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="129" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1a15d91d5b42fefc53a91dd5dc3503be1e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::XCPOutputManager::HandleAdvancedControlGPSPositionAndAccuracyRequest</definition>
+        <argsstring>(HamJet::Comms::Network::NetworkPortReference sourceNetwork, HamJet::Protocols::ISO11783Protocol::Address sourceAddress, HamJet::Protocols::ISO11783Protocol::Address destinationAddress, HamJet::Protocols::ISO11783Protocol::AcknowledgementMessage &amp;ack)</argsstring>
+        <name>HandleAdvancedControlGPSPositionAndAccuracyRequest</name>
+        <qualifiedname>AVX3::XCPOutputManager::HandleAdvancedControlGPSPositionAndAccuracyRequest</qualifiedname>
+        <param>
+          <type><ref refid="namespaceHamJet_1_1Comms_1_1Network_1a06e719260e9bb98e45e486a0afad008f" kindref="member">HamJet::Comms::Network::NetworkPortReference</ref></type>
+          <declname>sourceNetwork</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::ISO11783Protocol::Address</type>
+          <declname>sourceAddress</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::ISO11783Protocol::Address</type>
+          <declname>destinationAddress</declname>
+        </param>
+        <param>
+          <type>HamJet::Protocols::ISO11783Protocol::AcknowledgementMessage &amp;</type>
+          <declname>ack</declname>
+        </param>
+        <briefdescription>
+<para>Handle a request for GPS Position and Accuracy from the External Controller (XCP-Side). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>sourceNetwork</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Network on which the request was received </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>sourceAddress</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Address from which the request was received </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>destinationAddress</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Address the Request was directed at (must NOT be &apos;Global&apos;) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ack</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Acknowledgement message that can be filled out by the function</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Whether or not to send the Acknowledgement (&apos;true&apos; means &apos;Send ACK/NACK&apos;).</para>
+</simplesect>
+<simplesect kind="par"><title>Attribute: Handler(Request, HamJet::Protocols::XCProtocol::PGNumber::PGNAdvancedControlGPSPositionAndAccuracy) </title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="144" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1a9e5af7424769d32c6164186932041a8f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPOutputManager::SendSystemStatus</definition>
+        <argsstring>()</argsstring>
+        <name>SendSystemStatus</name>
+        <qualifiedname>AVX3::XCPOutputManager::SendSystemStatus</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 1000)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="153" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1a1e9c1d737d25758d308a7b874e0fbeb3" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPOutputManager::SendExternalControlInterface</definition>
+        <argsstring>()</argsstring>
+        <name>SendExternalControlInterface</name>
+        <qualifiedname>AVX3::XCPOutputManager::SendExternalControlInterface</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 1000)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="156" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1a129c8fdb7ea2d3f0297331df42c104c7" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPOutputManager::SendAutopilotStatus</definition>
+        <argsstring>()</argsstring>
+        <name>SendAutopilotStatus</name>
+        <qualifiedname>AVX3::XCPOutputManager::SendAutopilotStatus</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 100)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="159" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1a1fcbf46e3e5ae011ec138d589b2d8777" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPOutputManager::SendWaterjetSteeringStatus</definition>
+        <argsstring>()</argsstring>
+        <name>SendWaterjetSteeringStatus</name>
+        <qualifiedname>AVX3::XCPOutputManager::SendWaterjetSteeringStatus</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 100)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="162" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1ac79fbea1c007874815f9aff9c162624c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPOutputManager::SendWaterjetReverseStatus</definition>
+        <argsstring>()</argsstring>
+        <name>SendWaterjetReverseStatus</name>
+        <qualifiedname>AVX3::XCPOutputManager::SendWaterjetReverseStatus</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 100)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="165" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1aa09ff1230b714e2560f9a00ea6bf4a83" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPOutputManager::SendThrustBearing</definition>
+        <argsstring>()</argsstring>
+        <name>SendThrustBearing</name>
+        <qualifiedname>AVX3::XCPOutputManager::SendThrustBearing</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 1000)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="168" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1abce0a3dfb79398b8198e294d993d62d1" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPOutputManager::SendHydraulicPowerUnit</definition>
+        <argsstring>()</argsstring>
+        <name>SendHydraulicPowerUnit</name>
+        <qualifiedname>AVX3::XCPOutputManager::SendHydraulicPowerUnit</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 1000)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="171" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1a59a7c0bdece2553688b7d58fad60b278" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPOutputManager::SendWaterjetControllerStatus</definition>
+        <argsstring>()</argsstring>
+        <name>SendWaterjetControllerStatus</name>
+        <qualifiedname>AVX3::XCPOutputManager::SendWaterjetControllerStatus</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 1000)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="174" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1a69e2554ce8dd2538e51abebab768ca08" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPOutputManager::SendShaftStatus</definition>
+        <argsstring>()</argsstring>
+        <name>SendShaftStatus</name>
+        <qualifiedname>AVX3::XCPOutputManager::SendShaftStatus</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 100)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="177" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1a790d11d6b61c715fac474f65f4b91079" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPOutputManager::SendTransmissionStatus</definition>
+        <argsstring>()</argsstring>
+        <name>SendTransmissionStatus</name>
+        <qualifiedname>AVX3::XCPOutputManager::SendTransmissionStatus</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 1000)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="180" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1a5128b06508651cd9d8ecd1fb6c027802" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPOutputManager::SendEngineStatus</definition>
+        <argsstring>()</argsstring>
+        <name>SendEngineStatus</name>
+        <qualifiedname>AVX3::XCPOutputManager::SendEngineStatus</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 100)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="183" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1a656a071c731a7fcaa525bc505ce289c6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPOutputManager::SendEngineControllerStatus</definition>
+        <argsstring>()</argsstring>
+        <name>SendEngineControllerStatus</name>
+        <qualifiedname>AVX3::XCPOutputManager::SendEngineControllerStatus</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 1000)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="186" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1aa2468cff7af4648a247c53ce86f01c5f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPOutputManager::SendSupplyStatus</definition>
+        <argsstring>()</argsstring>
+        <name>SendSupplyStatus</name>
+        <qualifiedname>AVX3::XCPOutputManager::SendSupplyStatus</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 50)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="189" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1aa4ccb6ef9025c9651a62a44999e7938c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPOutputManager::SendAdvancedControlStatus</definition>
+        <argsstring>()</argsstring>
+        <name>SendAdvancedControlStatus</name>
+        <qualifiedname>AVX3::XCPOutputManager::SendAdvancedControlStatus</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 1000)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="193" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1a17d21f5a441bf4a9b2f63d1abbef22dd" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPOutputManager::SendAdvancedControlErrors</definition>
+        <argsstring>()</argsstring>
+        <name>SendAdvancedControlErrors</name>
+        <qualifiedname>AVX3::XCPOutputManager::SendAdvancedControlErrors</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 250)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="196" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1a3c527dbc6c941576dcdbe672869900ce" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPOutputManager::SendVesselHeadingAndVelocityStatus</definition>
+        <argsstring>()</argsstring>
+        <name>SendVesselHeadingAndVelocityStatus</name>
+        <qualifiedname>AVX3::XCPOutputManager::SendVesselHeadingAndVelocityStatus</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 100)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="199" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1a4401b66d4a678217c6c6da43c85561c0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPOutputManager::SendAllControlSetFeedback</definition>
+        <argsstring>()</argsstring>
+        <name>SendAllControlSetFeedback</name>
+        <qualifiedname>AVX3::XCPOutputManager::SendAllControlSetFeedback</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 50)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="202" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1a6e1b8d62c2dba89517f8d03a58803e31" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPOutputManager::SendElectricAndHybridVesselStatus</definition>
+        <argsstring>()</argsstring>
+        <name>SendElectricAndHybridVesselStatus</name>
+        <qualifiedname>AVX3::XCPOutputManager::SendElectricAndHybridVesselStatus</qualifiedname>
+        <briefdescription>
+<para>Tick at 100 ms but will only send every 1 s, or on change. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 100) </title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="206" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1ab1b9a0b1419281533d05b8b59ea05b20" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPOutputManager::SendElectricRangeFeedback</definition>
+        <argsstring>()</argsstring>
+        <name>SendElectricRangeFeedback</name>
+        <qualifiedname>AVX3::XCPOutputManager::SendElectricRangeFeedback</qualifiedname>
+        <briefdescription>
+<para>Tick at 100 ms but will only send every 1 s, or on change. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 100) </title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="210" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1ad28ffdbab53c3879d699918188d5058a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPOutputManager::SendAllOperatingPositionStatus</definition>
+        <argsstring>()</argsstring>
+        <name>SendAllOperatingPositionStatus</name>
+        <qualifiedname>AVX3::XCPOutputManager::SendAllOperatingPositionStatus</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 50)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="213" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1ae0badf5f66daf0db0158b97e99beeece" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPOutputManager::SetOperatorPositionFeedbackControlSet</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::RemoteControlSet *pcontrolSetToUse=nullptr)</argsstring>
+        <name>SetOperatorPositionFeedbackControlSet</name>
+        <qualifiedname>AVX3::XCPOutputManager::SetOperatorPositionFeedbackControlSet</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteControlSet</ref> *</type>
+          <declname>pcontrolSetToUse</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>Set the currently assigned magic JETsense Control Set - use <computeroutput>nullptr</computeroutput> to clear (which means &quot;Use the Control Set In-Control&quot;) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="220" column="17" bodyfile="Source/XCPOutputManager.h" bodystart="220" bodyend="223"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1a42163dde3af644e9dd7ebe0e849cf46b" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::XCPOutputManager::XCIUIsInControl</definition>
+        <argsstring>()</argsstring>
+        <name>XCIUIsInControl</name>
+        <qualifiedname>AVX3::XCPOutputManager::XCIUIsInControl</qualifiedname>
+        <briefdescription>
+<para>Get the current &quot;In-Control&quot; state of the XCIU - this is what is currently being reported to the XCP-side. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="227" column="17" bodyfile="Source/XCPOutputManager.h" bodystart="227" bodyend="227"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1af8fd1641b9345db547225c1261526021" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::XCPOutputManager::HeadingAndVelocityIsAvailable</definition>
+        <argsstring>()</argsstring>
+        <name>HeadingAndVelocityIsAvailable</name>
+        <qualifiedname>AVX3::XCPOutputManager::HeadingAndVelocityIsAvailable</qualifiedname>
+        <briefdescription>
+<para>Get the current &quot;Heading And Velocity Modes Are Available&quot; state as reported by the AVX Remote Controller. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="231" column="17" bodyfile="Source/XCPOutputManager.h" bodystart="231" bodyend="231"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1ab08f767132cdd56dc46d9cc142624130" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>HamJet::Types::XCTypes::AdvancedControlMode</type>
+        <definition>static HamJet::Types::XCTypes::AdvancedControlMode AVX3::XCPOutputManager::ReportedAdvancedControlMode</definition>
+        <argsstring>()</argsstring>
+        <name>ReportedAdvancedControlMode</name>
+        <qualifiedname>AVX3::XCPOutputManager::ReportedAdvancedControlMode</qualifiedname>
+        <briefdescription>
+<para>Report the Advanced Control Mode currently being reported to the XCP-side. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="235" column="56" bodyfile="Source/XCPOutputManager.h" bodystart="235" bodyend="235"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1a4bf33f9af8e0861e7ecea22664a44b14" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::XCPOutputManager::XCPOutputManager</definition>
+        <argsstring>()=delete</argsstring>
+        <name>XCPOutputManager</name>
+        <qualifiedname>AVX3::XCPOutputManager::XCPOutputManager</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="268" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1a23adc0fa31232982230287a47c23c419" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::XCPOutputManager::~XCPOutputManager</definition>
+        <argsstring>()=default</argsstring>
+        <name>~XCPOutputManager</name>
+        <qualifiedname>AVX3::XCPOutputManager::~XCPOutputManager</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="269" column="5"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1aa8d67c828b29866f10b6319df0c2fa0c" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>OperatingPositionStatusSender *</type>
+        <definition>static OperatingPositionStatusSender * AVX3::XCPOutputManager::FindOperatingPositionStatusSender</definition>
+        <argsstring>(const HamJet::Models::SystemModels::AVX3::OperatingPosition *poperatingPosition)</argsstring>
+        <name>FindOperatingPositionStatusSender</name>
+        <qualifiedname>AVX3::XCPOutputManager::FindOperatingPositionStatusSender</qualifiedname>
+        <param>
+          <type>const <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1OperatingPosition" kindref="compound">HamJet::Models::SystemModels::AVX3::OperatingPosition</ref> *</type>
+          <declname>poperatingPosition</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="271" column="42"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1ac3129089e2d6efde1546de63bd80651a" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::XCPOutputManager::UpdateOperatingPositionStatus</definition>
+        <argsstring>(OperatingPositionStatusSender &amp;sender, HamJet::Models::SystemModels::AVX3::NotificationIndicator *pnotificationIndicator)</argsstring>
+        <name>UpdateOperatingPositionStatus</name>
+        <qualifiedname>AVX3::XCPOutputManager::UpdateOperatingPositionStatus</qualifiedname>
+        <param>
+          <type>OperatingPositionStatusSender &amp;</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1NotificationIndicator" kindref="compound">HamJet::Models::SystemModels::AVX3::NotificationIndicator</ref> *</type>
+          <declname>pnotificationIndicator</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="272" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1a00d733ce1e0e9ab0f59ffbda759069ff" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPOutputManager::SendOperatingPositionStatus</definition>
+        <argsstring>(OperatingPositionStatusSender &amp;sender, bool changed)</argsstring>
+        <name>SendOperatingPositionStatus</name>
+        <qualifiedname>AVX3::XCPOutputManager::SendOperatingPositionStatus</qualifiedname>
+        <param>
+          <type>OperatingPositionStatusSender &amp;</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>changed</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="274" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1ab71c2ed41d98802706745ef7b0483c30" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>ControlSetFeedbackSender *</type>
+        <definition>static ControlSetFeedbackSender * AVX3::XCPOutputManager::FindControlSetFeedbackSender</definition>
+        <argsstring>(const HamJet::Models::SystemModels::AVX3::RemoteControlSet *pcontrolSet)</argsstring>
+        <name>FindControlSetFeedbackSender</name>
+        <qualifiedname>AVX3::XCPOutputManager::FindControlSetFeedbackSender</qualifiedname>
+        <param>
+          <type>const <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1RemoteControlSet" kindref="compound">HamJet::Models::SystemModels::AVX3::RemoteControlSet</ref> *</type>
+          <declname>pcontrolSet</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="276" column="37"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1a20b8a0ae66d11a1f8f730d5a8669ff9b" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AVX3::XCPOutputManager::UpdateControlSetFeedback</definition>
+        <argsstring>(ControlSetFeedbackSender &amp;sender)</argsstring>
+        <name>UpdateControlSetFeedback</name>
+        <qualifiedname>AVX3::XCPOutputManager::UpdateControlSetFeedback</qualifiedname>
+        <param>
+          <type>ControlSetFeedbackSender &amp;</type>
+          <declname>sender</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="280" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1a499744ffca3c593f0eedb56d5ea53ad9" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::XCPOutputManager::SendControlSetFeedback</definition>
+        <argsstring>(ControlSetFeedbackSender &amp;sender, bool changed=false)</argsstring>
+        <name>SendControlSetFeedback</name>
+        <qualifiedname>AVX3::XCPOutputManager::SendControlSetFeedback</qualifiedname>
+        <param>
+          <type>ControlSetFeedbackSender &amp;</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>changed</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="281" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1XCPOutputManager_1af80621f29109ff8d364c345faa47e3bc" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>HamJet::Types::XCTypes::PercentageShortish</type>
+        <definition>static HamJet::Types::XCTypes::PercentageShortish AVX3::XCPOutputManager::ToInputPosition</definition>
+        <argsstring>(const HamJet::Models::SystemModels::AVX3::Source&lt; HamJet::Types::HJTypes::SignalBipolar &gt; &amp;source)</argsstring>
+        <name>ToInputPosition</name>
+        <qualifiedname>AVX3::XCPOutputManager::ToInputPosition</qualifiedname>
+        <param>
+          <type>const <ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1Source" kindref="compound">HamJet::Models::SystemModels::AVX3::Source</ref>&lt; HamJet::Types::HJTypes::SignalBipolar &gt; &amp;</type>
+          <declname>source</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/XCPOutputManager.h" line="282" column="55"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Manages the XCP messages that go OUT on the J1939/ISO11783 External Network. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Source/XCPOutputManager.h" line="26" column="1" bodyfile="Source/XCPOutputManager.h" bodystart="27" bodyend="315"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1XCPOutputManager_1a361f6abd56d1b5adb59dcc5fe4e5e9a9" prot="private" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>_advancedControlDetail</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1aa1bba72fbe5515cf2b5721ae4348cc46" prot="private" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>_advancedControlMode</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1ac7c9fb27f3756b7f076f6e91dcebb468" prot="private" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>_alarmPresent</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a50fde7186b759c33943afce808e3b5d8" prot="private" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>_cautionPresent</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1aeb09db8e4a84ddcf9e8a92058a23b1d3" prot="private" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>_controlLocked</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1aba67c72958e7afca471f85aa19253560" prot="private" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>_controlSetFeedbackSenders</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a1e529a0d481937ea2b0f6ea40a24138e" prot="private" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>_controlsFeedbackMessage</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a61c0af4f98870799cb211b4cd2f35bf5" prot="private" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>_electricAndHybridVesselStatusMessage</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a91c9153ffbed64b58e372abb98a81abf" prot="private" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>_electricRangeFeedbackMessage</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1ada1b14e8330e16fbdc16fe1a893bfd5c" prot="private" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>_headingAndVelocityModesAreAvailable</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a320f13cca48ef6f7c4052b6311555a3e" prot="private" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>_jetAnchorModesAreAvailable</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1ab6f6334ae319eb3a244f728496a668a9" prot="private" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>_MaximumOperatingPositions</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a29809208fa7b7f78c5d80a21a6fe68c7" prot="private" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>_MaximumRemoteControlSets</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a60aae3288ba8ab38cb95c3aae859704c" prot="private" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>_notificationDatabase</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a7aebf7436d42c37fb4df204625cf76a0" prot="private" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>_onAdvancedControl</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1aa90d4f27deeff52c4c891db510776f70" prot="private" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>_onAutopilot</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a9a01e233308afa9bea72650a2226906a" prot="private" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>_operatingPositionStatusSenders</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1af798dd1bce79ac82156d8f8610e58abe" prot="private" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>_pcontrolSetForFeedback</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a400027b56de07cf20358a0dc8d0a2152" prot="private" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>_pcontrolSetInControl</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a4c6718bac45a9fec600ebc617efc0e4a" prot="private" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>_propulsionLinesAreAvailable</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1af583b47e33ea6d816dc45315718e7083" prot="private" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>_stationInControl</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1ad4f9e4dd8e5cba63107f2236611672eb" prot="private" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>_warningPresent</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1afc75344e84d0067ffe71ea7156d5ad10" prot="private" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>_xciInControl</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1ae422eccbfe57c653bf7b0f1732c95869" prot="private" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>ControlSetFeedbackSender</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1ab71c2ed41d98802706745ef7b0483c30" prot="private" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>FindControlSetFeedbackSender</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1aa8d67c828b29866f10b6319df0c2fa0c" prot="private" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>FindOperatingPositionStatusSender</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1ab52795874c0c2638f3c4ce802373ca4f" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>HandleAdvancedControlGPSDynamicsRequest</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a15d91d5b42fefc53a91dd5dc3503be1e" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>HandleAdvancedControlGPSPositionAndAccuracyRequest</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1ac5b8613c2d120f5943861965a98aff60" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>HandleAutopilotStateUpdated</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a02761a1e2894dac8444a56ebefc52306" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>HandleControlModeAndActionUpdated</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a06a9a2de012de03d74adf634f09384db" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>HandleControlTransferLockedUpdated</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1adcd93d4cde0fa01743f92d3a5432a692" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>HandleEnergyStorageSystemStatusUpdated</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a50afa41e1a0574aa79d732efd37a33a8" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>HandleInControlSetUpdated</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1ac6065803cf34619ffa1aec4793e68416" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>HandleIndicatedNotificationUpdated</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a26aca33b6cd5ee8ad7fc57d5b1e32948" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>HandleRemoteAvailabilityUpdated</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1adb6725284c60bccb14ada3854f7441c6" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>HandleRemoteElectricalSystemControlAvailabilityUpdated</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a1e6a154ca0b2799480a3b025598aa7db" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>HandleRemoteHybridAvailabilityUpdated</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1ad211d7ebd7d933f9803e623329339fb2" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>HandleRemoteNotificationLevelUpdated</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1acde0cad373707bda8ca1726accc3f413" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>HandleStandardControlDualInputUpdated</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1aeae66a1d0e645142232be61bf53d5583" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>HandleStandardControlSteeringUpdated</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a3f5ef310b8549decdb1243863877711c" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>HandleSystemModelUpdated</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a2b0d28acf01ec2a43e69dab6b39aadf3" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>HandleThreeAxisControlInputsUpdated</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a5a4b83e91f6e8059437101459643f9e7" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>HandleVesselPowerModeUpdated</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1af8fd1641b9345db547225c1261526021" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>HeadingAndVelocityIsAvailable</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a5017f818bcf2a52054df7f22119444ac" prot="private" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>OperatingPositionStatusSender</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1ab08f767132cdd56dc46d9cc142624130" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>ReportedAdvancedControlMode</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a17d21f5a441bf4a9b2f63d1abbef22dd" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>SendAdvancedControlErrors</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1aa4ccb6ef9025c9651a62a44999e7938c" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>SendAdvancedControlStatus</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a4401b66d4a678217c6c6da43c85561c0" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>SendAllControlSetFeedback</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1ad28ffdbab53c3879d699918188d5058a" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>SendAllOperatingPositionStatus</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a129c8fdb7ea2d3f0297331df42c104c7" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>SendAutopilotStatus</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a499744ffca3c593f0eedb56d5ea53ad9" prot="private" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>SendControlSetFeedback</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a6e1b8d62c2dba89517f8d03a58803e31" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>SendElectricAndHybridVesselStatus</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1ab1b9a0b1419281533d05b8b59ea05b20" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>SendElectricRangeFeedback</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a656a071c731a7fcaa525bc505ce289c6" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>SendEngineControllerStatus</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a5128b06508651cd9d8ecd1fb6c027802" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>SendEngineStatus</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a1e9c1d737d25758d308a7b874e0fbeb3" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>SendExternalControlInterface</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1abce0a3dfb79398b8198e294d993d62d1" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>SendHydraulicPowerUnit</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a00d733ce1e0e9ab0f59ffbda759069ff" prot="private" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>SendOperatingPositionStatus</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a69e2554ce8dd2538e51abebab768ca08" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>SendShaftStatus</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1aa2468cff7af4648a247c53ce86f01c5f" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>SendSupplyStatus</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a9e5af7424769d32c6164186932041a8f" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>SendSystemStatus</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1aa09ff1230b714e2560f9a00ea6bf4a83" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>SendThrustBearing</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a790d11d6b61c715fac474f65f4b91079" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>SendTransmissionStatus</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a3c527dbc6c941576dcdbe672869900ce" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>SendVesselHeadingAndVelocityStatus</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a59a7c0bdece2553688b7d58fad60b278" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>SendWaterjetControllerStatus</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1ac79fbea1c007874815f9aff9c162624c" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>SendWaterjetReverseStatus</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a1fcbf46e3e5ae011ec138d589b2d8777" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>SendWaterjetSteeringStatus</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1ae0badf5f66daf0db0158b97e99beeece" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>SetOperatorPositionFeedbackControlSet</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a07933f4a2e79a4d997c5eabb467ce4ca" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>SupplyStatusTicksPerSecond</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1af80621f29109ff8d364c345faa47e3bc" prot="private" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>ToInputPosition</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a20b8a0ae66d11a1f8f730d5a8669ff9b" prot="private" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>UpdateControlSetFeedback</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1ac3129089e2d6efde1546de63bd80651a" prot="private" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>UpdateOperatingPositionStatus</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a42163dde3af644e9dd7ebe0e849cf46b" prot="public" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>XCIUIsInControl</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a4bf33f9af8e0861e7ecea22664a44b14" prot="private" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>XCPOutputManager</name></member>
+      <member refid="classAVX3_1_1XCPOutputManager_1a23adc0fa31232982230287a47c23c419" prot="private" virt="non-virtual"><scope>AVX3::XCPOutputManager</scope><name>~XCPOutputManager</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

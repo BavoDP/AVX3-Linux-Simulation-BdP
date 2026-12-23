@@ -1,0 +1,472 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
+  <compounddef id="classAVX3_1_1SDUConsoleButtonMonitor" kind="class" language="C++" prot="public">
+    <compoundname>AVX3::SDUConsoleButtonMonitor</compoundname>
+    <includes refid="SDUConsoleButtonMonitor_8h" local="no">SDUConsoleButtonMonitor.h</includes>
+    <innerclass refid="structAVX3_1_1SDUConsoleButtonMonitor_1_1BoundButtonFunction" prot="private">AVX3::SDUConsoleButtonMonitor::BoundButtonFunction</innerclass>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classAVX3_1_1SDUConsoleButtonMonitor_1a75e96b519437a6c92e79453cf4b3502b" prot="private" static="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Collections_1_1FixedSizeArray" kindref="compound">HamJet::RTE::Collections::FixedSizeArray</ref>&lt; BoundButtonFunction, _MaxSDUSoftButtonCount &gt;</type>
+        <definition>using AVX3::SDUConsoleButtonMonitor::BoundButtons =  HamJet::RTE::Collections::FixedSizeArray&lt; BoundButtonFunction, _MaxSDUSoftButtonCount &gt;</definition>
+        <argsstring></argsstring>
+        <name>BoundButtons</name>
+        <qualifiedname>AVX3::SDUConsoleButtonMonitor::BoundButtons</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SDUConsoleButtonMonitor.h" line="90" column="5" bodyfile="Source/SDUConsoleButtonMonitor.h" bodystart="90" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAVX3_1_1SDUConsoleButtonMonitor_1a2f501178a93db9bb6a75427fa1157430" prot="private" static="yes" mutable="no">
+        <type><ref refid="namespaceAVX3_1a47ec6845e5d199a0b77c4755a6c072fc" kindref="member">ButtonVector</ref> *</type>
+        <definition>ButtonVector* AVX3::SDUConsoleButtonMonitor::_pbuttons</definition>
+        <argsstring></argsstring>
+        <name>_pbuttons</name>
+        <qualifiedname>AVX3::SDUConsoleButtonMonitor::_pbuttons</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SDUConsoleButtonMonitor.h" line="75" column="25" bodyfile="Source/SDUConsoleButtonMonitor.h" bodystart="75" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1SDUConsoleButtonMonitor_1ac6134b9f8d3965c6718a2fab3de5f97b" prot="private" static="yes" mutable="no">
+        <type><ref refid="classAVX3_1_1RateLimitedSender" kindref="compound">RateLimitedSender</ref></type>
+        <definition>RateLimitedSender AVX3::SDUConsoleButtonMonitor::_remoteButtonSender</definition>
+        <argsstring></argsstring>
+        <name>_remoteButtonSender</name>
+        <qualifiedname>AVX3::SDUConsoleButtonMonitor::_remoteButtonSender</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SDUConsoleButtonMonitor.h" line="77" column="30" bodyfile="Source/SDUConsoleButtonMonitor.h" bodystart="77" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1SDUConsoleButtonMonitor_1a55935dbe0537be946cf1d1de54b8de06" prot="private" static="yes" mutable="no">
+        <type><ref refid="classAVX3_1_1LockableButtonStateReceiver" kindref="compound">LockableButtonStateReceiver</ref></type>
+        <definition>LockableButtonStateReceiver AVX3::SDUConsoleButtonMonitor::_upButton</definition>
+        <argsstring></argsstring>
+        <name>_upButton</name>
+        <qualifiedname>AVX3::SDUConsoleButtonMonitor::_upButton</qualifiedname>
+        <briefdescription>
+<para>Generate button events locally so classes in this <ref refid="classAVX3_1_1Node" kindref="compound">Node</ref> can handle its own buttons if required. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SDUConsoleButtonMonitor.h" line="80" column="40" bodyfile="Source/SDUConsoleButtonMonitor.h" bodystart="80" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1SDUConsoleButtonMonitor_1ac810403f2ea454687523d5f476d5e619" prot="private" static="yes" mutable="no">
+        <type><ref refid="classAVX3_1_1LockableButtonStateReceiver" kindref="compound">LockableButtonStateReceiver</ref></type>
+        <definition>LockableButtonStateReceiver AVX3::SDUConsoleButtonMonitor::_downButton</definition>
+        <argsstring></argsstring>
+        <name>_downButton</name>
+        <qualifiedname>AVX3::SDUConsoleButtonMonitor::_downButton</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SDUConsoleButtonMonitor.h" line="81" column="40" bodyfile="Source/SDUConsoleButtonMonitor.h" bodystart="81" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1SDUConsoleButtonMonitor_1a8e7c466d961880e45b2ac96ba1a7e350" prot="private" static="yes" mutable="no">
+        <type><ref refid="classAVX3_1_1LockableButtonStateReceiver" kindref="compound">LockableButtonStateReceiver</ref></type>
+        <definition>LockableButtonStateReceiver AVX3::SDUConsoleButtonMonitor::_alarmButton</definition>
+        <argsstring></argsstring>
+        <name>_alarmButton</name>
+        <qualifiedname>AVX3::SDUConsoleButtonMonitor::_alarmButton</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SDUConsoleButtonMonitor.h" line="82" column="40" bodyfile="Source/SDUConsoleButtonMonitor.h" bodystart="82" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1SDUConsoleButtonMonitor_1a60365852a9f4fd7df5a401a5c1e5b8b4" prot="private" static="yes" mutable="no">
+        <type><ref refid="classAVX3_1_1LockableButtonStateReceiver" kindref="compound">LockableButtonStateReceiver</ref></type>
+        <definition>LockableButtonStateReceiver AVX3::SDUConsoleButtonMonitor::_associatedAlarmButton</definition>
+        <argsstring></argsstring>
+        <name>_associatedAlarmButton</name>
+        <qualifiedname>AVX3::SDUConsoleButtonMonitor::_associatedAlarmButton</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SDUConsoleButtonMonitor.h" line="83" column="40" bodyfile="Source/SDUConsoleButtonMonitor.h" bodystart="83" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1SDUConsoleButtonMonitor_1a6aa44517e4f5df7e21a6c529644d6a2a" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::SDUConsoleButtonMonitor::_navUpButtonActive</definition>
+        <argsstring></argsstring>
+        <name>_navUpButtonActive</name>
+        <qualifiedname>AVX3::SDUConsoleButtonMonitor::_navUpButtonActive</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SDUConsoleButtonMonitor.h" line="85" column="17" bodyfile="Source/SDUConsoleButtonMonitor.h" bodystart="85" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1SDUConsoleButtonMonitor_1a9a060f1fc2255209d5efbf1fe348e0bd" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::SDUConsoleButtonMonitor::_navDownButtonActive</definition>
+        <argsstring></argsstring>
+        <name>_navDownButtonActive</name>
+        <qualifiedname>AVX3::SDUConsoleButtonMonitor::_navDownButtonActive</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SDUConsoleButtonMonitor.h" line="86" column="17" bodyfile="Source/SDUConsoleButtonMonitor.h" bodystart="86" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1SDUConsoleButtonMonitor_1aa47cbdd6e939af48748acf49ccba5ca7" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AVX3::SDUConsoleButtonMonitor::_alarmButtonsActive</definition>
+        <argsstring></argsstring>
+        <name>_alarmButtonsActive</name>
+        <qualifiedname>AVX3::SDUConsoleButtonMonitor::_alarmButtonsActive</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SDUConsoleButtonMonitor.h" line="87" column="17" bodyfile="Source/SDUConsoleButtonMonitor.h" bodystart="87" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1SDUConsoleButtonMonitor_1a9986c973c733cf5e20dedf4d12617dcd" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AVX3::SDUConsoleButtonMonitor::_MaxSDUSoftButtonCount</definition>
+        <argsstring></argsstring>
+        <name>_MaxSDUSoftButtonCount</name>
+        <qualifiedname>AVX3::SDUConsoleButtonMonitor::_MaxSDUSoftButtonCount</qualifiedname>
+        <initializer>= 5</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SDUConsoleButtonMonitor.h" line="89" column="31" bodyfile="Source/SDUConsoleButtonMonitor.h" bodystart="89" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAVX3_1_1SDUConsoleButtonMonitor_1ac5c855f0d702a7b499e2c1fc4f3674b7" prot="private" static="yes" mutable="no">
+        <type><ref refid="classHamJet_1_1RTE_1_1Collections_1_1FixedSizeArray" kindref="compound">BoundButtons</ref></type>
+        <definition>BoundButtons AVX3::SDUConsoleButtonMonitor::_boundButtons</definition>
+        <argsstring></argsstring>
+        <name>_boundButtons</name>
+        <qualifiedname>AVX3::SDUConsoleButtonMonitor::_boundButtons</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SDUConsoleButtonMonitor.h" line="91" column="25" bodyfile="Source/SDUConsoleButtonMonitor.h" bodystart="91" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classAVX3_1_1SDUConsoleButtonMonitor_1a7579e34b18d76abfc65949dbd3ccb23c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::SDUConsoleButtonMonitor::Init</definition>
+        <argsstring>(ButtonVector &amp;buttons)</argsstring>
+        <name>Init</name>
+        <qualifiedname>AVX3::SDUConsoleButtonMonitor::Init</qualifiedname>
+        <param>
+          <type><ref refid="namespaceAVX3_1a47ec6845e5d199a0b77c4755a6c072fc" kindref="member">ButtonVector</ref> &amp;</type>
+          <declname>buttons</declname>
+        </param>
+        <briefdescription>
+<para>Initialise the buttons for this node. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SDUConsoleButtonMonitor.h" line="24" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1SDUConsoleButtonMonitor_1a792e524de2e71e1724a4cc9047e5fa9b" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::SDUConsoleButtonMonitor::Tick</definition>
+        <argsstring>()</argsstring>
+        <name>Tick</name>
+        <qualifiedname>AVX3::SDUConsoleButtonMonitor::Tick</qualifiedname>
+        <briefdescription>
+<para>Poll the state to see if anything has changed. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(CommandTick, 10)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SDUConsoleButtonMonitor.h" line="29" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1SDUConsoleButtonMonitor_1ae63c863245175043965ad884d513726e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::SDUConsoleButtonMonitor::SetNavUpButtonActive</definition>
+        <argsstring>(bool active)</argsstring>
+        <name>SetNavUpButtonActive</name>
+        <qualifiedname>AVX3::SDUConsoleButtonMonitor::SetNavUpButtonActive</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>active</declname>
+        </param>
+        <briefdescription>
+<para>Enable/Disable events from the Local trigger for the Nav Up button. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SDUConsoleButtonMonitor.h" line="33" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1SDUConsoleButtonMonitor_1aee34eb7f27554d6204e0e7591e5239c9" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::SDUConsoleButtonMonitor::SetNavDownButtonActive</definition>
+        <argsstring>(bool active)</argsstring>
+        <name>SetNavDownButtonActive</name>
+        <qualifiedname>AVX3::SDUConsoleButtonMonitor::SetNavDownButtonActive</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>active</declname>
+        </param>
+        <briefdescription>
+<para>Enable/Disable events from the Local trigger for the Nav Down button. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SDUConsoleButtonMonitor.h" line="37" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1SDUConsoleButtonMonitor_1a7846b82fed806cf3a5210c3490cadae5" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::SDUConsoleButtonMonitor::SetAlarmButtonActive</definition>
+        <argsstring>(bool active)</argsstring>
+        <name>SetAlarmButtonActive</name>
+        <qualifiedname>AVX3::SDUConsoleButtonMonitor::SetAlarmButtonActive</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>active</declname>
+        </param>
+        <briefdescription>
+<para>Enable/Disable events from the Local trigger for the Alarm button This is required every time the <ref refid="structAVX3_1_1Notification" kindref="compound">Notification</ref> changes, even if the level doesn&apos;t. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SDUConsoleButtonMonitor.h" line="42" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1SDUConsoleButtonMonitor_1a23d3b29591d3059a119077433525af4a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::SDUConsoleButtonMonitor::SetBoundButtonFunction</definition>
+        <argsstring>(uint32_t index, Button::Function function)</argsstring>
+        <name>SetBoundButtonFunction</name>
+        <qualifiedname>AVX3::SDUConsoleButtonMonitor::SetBoundButtonFunction</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>index</declname>
+        </param>
+        <param>
+          <type><ref refid="classAVX3_1_1Button_1a4b2e296e136b87c0acc3d9ae6812582f" kindref="member">Button::Function</ref></type>
+          <declname>function</declname>
+        </param>
+        <briefdescription>
+<para>Sets the Bound <ref refid="classAVX3_1_1Button" kindref="compound">Button</ref> Function. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SDUConsoleButtonMonitor.h" line="46" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1SDUConsoleButtonMonitor_1a4fc3bf8aca9d05cd9c151dd285f8ef29" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::SDUConsoleButtonMonitor::HandleAssociatedAlarmAckOrSilenceButtonInputUpdated</definition>
+        <argsstring>(HamJet::Models::SystemModels::AVX3::AssociatedAlarmAckOrSilenceHMI &amp;sender, const HamJet::Models::SystemModels::AVX3::SourceEvents &amp;eventFlags)</argsstring>
+        <name>HandleAssociatedAlarmAckOrSilenceButtonInputUpdated</name>
+        <qualifiedname>AVX3::SDUConsoleButtonMonitor::HandleAssociatedAlarmAckOrSilenceButtonInputUpdated</qualifiedname>
+        <param>
+          <type><ref refid="classHamJet_1_1Models_1_1SystemModels_1_1AVX3_1_1AssociatedAlarmAckOrSilenceHMI" kindref="compound">HamJet::Models::SystemModels::AVX3::AssociatedAlarmAckOrSilenceHMI</ref> &amp;</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceHamJet_1_1Models_1_1SystemModels_1_1AVX3_1a39894de72441e3b3ced8e22e63c8f96c" kindref="member">HamJet::Models::SystemModels::AVX3::SourceEvents</ref> &amp;</type>
+          <declname>eventFlags</declname>
+        </param>
+        <briefdescription>
+<para>Handle <ref refid="classAVX3_1_1Button" kindref="compound">Button</ref> updates and generate events from the associated Alarm Ack Or Silence <ref refid="classAVX3_1_1Input" kindref="compound">Input</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Handler(AssociatedAlarmAckOrSilenceButtonInputUpdated, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SDUConsoleButtonMonitor.h" line="52" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classAVX3_1_1SDUConsoleButtonMonitor_1aebebfe91dec8a38538e60a028c136e2d" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::SDUConsoleButtonMonitor::SDUConsoleButtonMonitor</definition>
+        <argsstring>()=default</argsstring>
+        <name>SDUConsoleButtonMonitor</name>
+        <qualifiedname>AVX3::SDUConsoleButtonMonitor::SDUConsoleButtonMonitor</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SDUConsoleButtonMonitor.h" line="57" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1SDUConsoleButtonMonitor_1aef6fc53b7e55b382e1234fc9d32dcc03" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AVX3::SDUConsoleButtonMonitor::~SDUConsoleButtonMonitor</definition>
+        <argsstring>()=default</argsstring>
+        <name>~SDUConsoleButtonMonitor</name>
+        <qualifiedname>AVX3::SDUConsoleButtonMonitor::~SDUConsoleButtonMonitor</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SDUConsoleButtonMonitor.h" line="58" column="5"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classAVX3_1_1SDUConsoleButtonMonitor_1a495afd30562b97b650f7faf421216e0d" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::SDUConsoleButtonMonitor::SendRemoteButtons</definition>
+        <argsstring>()</argsstring>
+        <name>SendRemoteButtons</name>
+        <qualifiedname>AVX3::SDUConsoleButtonMonitor::SendRemoteButtons</qualifiedname>
+        <briefdescription>
+<para>Send the state of the Remote buttons. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SDUConsoleButtonMonitor.h" line="73" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1SDUConsoleButtonMonitor_1a7e64a63a2f7142f1c26dc67c67db931e" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::SDUConsoleButtonMonitor::UpButtonEvent</definition>
+        <argsstring>(HamJet::Types::HJTypes::ButtonEvent buttonEvent)</argsstring>
+        <name>UpButtonEvent</name>
+        <qualifiedname>AVX3::SDUConsoleButtonMonitor::UpButtonEvent</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::ButtonEvent</type>
+          <declname>buttonEvent</declname>
+        </param>
+        <briefdescription>
+<para>An event has occurred on the &quot;Up&quot; <ref refid="classAVX3_1_1Button" kindref="compound">Button</ref> Will not fire for ButtonEvent::None, or when the NavUpButtonActive has been set false. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Trigger(UpButtonEvent, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SDUConsoleButtonMonitor.h" line="99" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1SDUConsoleButtonMonitor_1ab6a43c95260172b05371775b94ce5923" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::SDUConsoleButtonMonitor::DownButtonEvent</definition>
+        <argsstring>(HamJet::Types::HJTypes::ButtonEvent buttonEvent)</argsstring>
+        <name>DownButtonEvent</name>
+        <qualifiedname>AVX3::SDUConsoleButtonMonitor::DownButtonEvent</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::ButtonEvent</type>
+          <declname>buttonEvent</declname>
+        </param>
+        <briefdescription>
+<para>An event has occurred on the &quot;Down&quot; <ref refid="classAVX3_1_1Button" kindref="compound">Button</ref> Will not fire for ButtonEvent::None, or when the NavDownButtonActive has been set false. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Trigger(DownButtonEvent, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SDUConsoleButtonMonitor.h" line="106" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAVX3_1_1SDUConsoleButtonMonitor_1a17c891f1a95d08601682c36e61ed56f9" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AVX3::SDUConsoleButtonMonitor::AlarmButtonEvent</definition>
+        <argsstring>(HamJet::Types::HJTypes::ButtonEvent buttonEvent)</argsstring>
+        <name>AlarmButtonEvent</name>
+        <qualifiedname>AVX3::SDUConsoleButtonMonitor::AlarmButtonEvent</qualifiedname>
+        <param>
+          <type>HamJet::Types::HJTypes::ButtonEvent</type>
+          <declname>buttonEvent</declname>
+        </param>
+        <briefdescription>
+<para>An event has occurred on the &quot;Alarm&quot; <ref refid="classAVX3_1_1Button" kindref="compound">Button</ref> Will not fire for ButtonEvent::None, or when the AlarmButtonActive has been set false. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="par"><title>Attribute: Trigger(AlarmButtonEvent, Function)</title><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Source/SDUConsoleButtonMonitor.h" line="113" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Source/SDUConsoleButtonMonitor.h" line="18" column="1" bodyfile="Source/SDUConsoleButtonMonitor.h" bodystart="19" bodyend="114"/>
+    <listofallmembers>
+      <member refid="classAVX3_1_1SDUConsoleButtonMonitor_1a8e7c466d961880e45b2ac96ba1a7e350" prot="private" virt="non-virtual"><scope>AVX3::SDUConsoleButtonMonitor</scope><name>_alarmButton</name></member>
+      <member refid="classAVX3_1_1SDUConsoleButtonMonitor_1aa47cbdd6e939af48748acf49ccba5ca7" prot="private" virt="non-virtual"><scope>AVX3::SDUConsoleButtonMonitor</scope><name>_alarmButtonsActive</name></member>
+      <member refid="classAVX3_1_1SDUConsoleButtonMonitor_1a60365852a9f4fd7df5a401a5c1e5b8b4" prot="private" virt="non-virtual"><scope>AVX3::SDUConsoleButtonMonitor</scope><name>_associatedAlarmButton</name></member>
+      <member refid="classAVX3_1_1SDUConsoleButtonMonitor_1ac5c855f0d702a7b499e2c1fc4f3674b7" prot="private" virt="non-virtual"><scope>AVX3::SDUConsoleButtonMonitor</scope><name>_boundButtons</name></member>
+      <member refid="classAVX3_1_1SDUConsoleButtonMonitor_1ac810403f2ea454687523d5f476d5e619" prot="private" virt="non-virtual"><scope>AVX3::SDUConsoleButtonMonitor</scope><name>_downButton</name></member>
+      <member refid="classAVX3_1_1SDUConsoleButtonMonitor_1a9986c973c733cf5e20dedf4d12617dcd" prot="private" virt="non-virtual"><scope>AVX3::SDUConsoleButtonMonitor</scope><name>_MaxSDUSoftButtonCount</name></member>
+      <member refid="classAVX3_1_1SDUConsoleButtonMonitor_1a9a060f1fc2255209d5efbf1fe348e0bd" prot="private" virt="non-virtual"><scope>AVX3::SDUConsoleButtonMonitor</scope><name>_navDownButtonActive</name></member>
+      <member refid="classAVX3_1_1SDUConsoleButtonMonitor_1a6aa44517e4f5df7e21a6c529644d6a2a" prot="private" virt="non-virtual"><scope>AVX3::SDUConsoleButtonMonitor</scope><name>_navUpButtonActive</name></member>
+      <member refid="classAVX3_1_1SDUConsoleButtonMonitor_1a2f501178a93db9bb6a75427fa1157430" prot="private" virt="non-virtual"><scope>AVX3::SDUConsoleButtonMonitor</scope><name>_pbuttons</name></member>
+      <member refid="classAVX3_1_1SDUConsoleButtonMonitor_1ac6134b9f8d3965c6718a2fab3de5f97b" prot="private" virt="non-virtual"><scope>AVX3::SDUConsoleButtonMonitor</scope><name>_remoteButtonSender</name></member>
+      <member refid="classAVX3_1_1SDUConsoleButtonMonitor_1a55935dbe0537be946cf1d1de54b8de06" prot="private" virt="non-virtual"><scope>AVX3::SDUConsoleButtonMonitor</scope><name>_upButton</name></member>
+      <member refid="classAVX3_1_1SDUConsoleButtonMonitor_1a17c891f1a95d08601682c36e61ed56f9" prot="private" virt="non-virtual"><scope>AVX3::SDUConsoleButtonMonitor</scope><name>AlarmButtonEvent</name></member>
+      <member refid="classAVX3_1_1SDUConsoleButtonMonitor_1a75e96b519437a6c92e79453cf4b3502b" prot="private" virt="non-virtual"><scope>AVX3::SDUConsoleButtonMonitor</scope><name>BoundButtons</name></member>
+      <member refid="classAVX3_1_1SDUConsoleButtonMonitor_1ab6a43c95260172b05371775b94ce5923" prot="private" virt="non-virtual"><scope>AVX3::SDUConsoleButtonMonitor</scope><name>DownButtonEvent</name></member>
+      <member refid="classAVX3_1_1SDUConsoleButtonMonitor_1a4fc3bf8aca9d05cd9c151dd285f8ef29" prot="public" virt="non-virtual"><scope>AVX3::SDUConsoleButtonMonitor</scope><name>HandleAssociatedAlarmAckOrSilenceButtonInputUpdated</name></member>
+      <member refid="classAVX3_1_1SDUConsoleButtonMonitor_1a7579e34b18d76abfc65949dbd3ccb23c" prot="public" virt="non-virtual"><scope>AVX3::SDUConsoleButtonMonitor</scope><name>Init</name></member>
+      <member refid="classAVX3_1_1SDUConsoleButtonMonitor_1aebebfe91dec8a38538e60a028c136e2d" prot="private" virt="non-virtual"><scope>AVX3::SDUConsoleButtonMonitor</scope><name>SDUConsoleButtonMonitor</name></member>
+      <member refid="classAVX3_1_1SDUConsoleButtonMonitor_1a495afd30562b97b650f7faf421216e0d" prot="private" virt="non-virtual"><scope>AVX3::SDUConsoleButtonMonitor</scope><name>SendRemoteButtons</name></member>
+      <member refid="classAVX3_1_1SDUConsoleButtonMonitor_1a7846b82fed806cf3a5210c3490cadae5" prot="public" virt="non-virtual"><scope>AVX3::SDUConsoleButtonMonitor</scope><name>SetAlarmButtonActive</name></member>
+      <member refid="classAVX3_1_1SDUConsoleButtonMonitor_1a23d3b29591d3059a119077433525af4a" prot="public" virt="non-virtual"><scope>AVX3::SDUConsoleButtonMonitor</scope><name>SetBoundButtonFunction</name></member>
+      <member refid="classAVX3_1_1SDUConsoleButtonMonitor_1aee34eb7f27554d6204e0e7591e5239c9" prot="public" virt="non-virtual"><scope>AVX3::SDUConsoleButtonMonitor</scope><name>SetNavDownButtonActive</name></member>
+      <member refid="classAVX3_1_1SDUConsoleButtonMonitor_1ae63c863245175043965ad884d513726e" prot="public" virt="non-virtual"><scope>AVX3::SDUConsoleButtonMonitor</scope><name>SetNavUpButtonActive</name></member>
+      <member refid="classAVX3_1_1SDUConsoleButtonMonitor_1a792e524de2e71e1724a4cc9047e5fa9b" prot="public" virt="non-virtual"><scope>AVX3::SDUConsoleButtonMonitor</scope><name>Tick</name></member>
+      <member refid="classAVX3_1_1SDUConsoleButtonMonitor_1a7e64a63a2f7142f1c26dc67c67db931e" prot="private" virt="non-virtual"><scope>AVX3::SDUConsoleButtonMonitor</scope><name>UpButtonEvent</name></member>
+      <member refid="classAVX3_1_1SDUConsoleButtonMonitor_1aef6fc53b7e55b382e1234fc9d32dcc03" prot="private" virt="non-virtual"><scope>AVX3::SDUConsoleButtonMonitor</scope><name>~SDUConsoleButtonMonitor</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>
