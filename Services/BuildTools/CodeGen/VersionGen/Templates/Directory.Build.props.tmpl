@@ -1,0 +1,51 @@
+## Template for the implementation of .NET Directory.Build.props file.
+##
+## @file Directory.Build.props.tmpl
+##
+<% import sys %>\
+<% import os %>\
+<%
+    # Start with a pile of pre-processing to get things nicely arranged for easy use later...
+    doc = params['doc']
+    helpers = params['helpers']
+
+    defines = params['defines']
+    build = defines.get('BUILD_NUMBER', '0')
+    BuildNum = int(build, 0)
+
+    if doc.version.package is not None:
+        if doc.version.package.PatchNum is not None:
+            PackagePatchStr = '.' + str(doc.version.package.PatchNum)
+        else:
+            PackagePatchStr = ''
+%>\
+<!--
+    ${doc.version.description}.
+
+    Automagically generated - Do not edit!
+
+    For an explanation of Versioning in HJ code, see:
+    "\\hamctl\Information Libraries\Activities Library\Asset Activities\Control Systems\AVX3\Development\Design\2015-01 Source Code Organisation\Deliverables\Software Versioning.pdf"
+
+    Generator:
+        ${helpers.standardise_gen_path(sys.argv[0])}
+    XML Model:
+        ${helpers.standardise_gen_path(params['model'].__file__)}
+    Generator Command Line:
+        ${' '.join(sys.argv[1:])}
+-->
+% if doc.version.group is not None:
+<Project>
+  <PropertyGroup>
+    <Company>CWF Hamilton &amp; Co Ltd</Company>
+    <Copyright>Copyright © 2023 CWF Hamilton &amp; Co Ltd</Copyright>
+    % if doc.version.component is not None:
+    <Version>${doc.version.group.MajorNum}.${doc.version.group.MinorNum}.${BuildNum}.${doc.version.group.PatchNum}${doc.version.component.StageSuffix}</Version>
+    % else:
+    <Version>${doc.version.group.MajorNum}.${doc.version.group.MinorNum}.${BuildNum}.${doc.version.group.PatchNum}</Version>
+    % endif
+    <Authors />
+  </PropertyGroup>
+</Project>
+% else:
+% endif

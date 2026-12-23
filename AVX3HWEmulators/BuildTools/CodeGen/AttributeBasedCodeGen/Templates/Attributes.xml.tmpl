@@ -1,0 +1,49 @@
+## Template for the implementation of an Attribute summary.
+##
+## @file Attributes.tmpl.xml
+## @date 10/06/2015
+##
+<%def name="do_function(func)">
+        <function name="${func.name}" access="${func.access}" static="${func.static.__str__().lower()}">
+            <definition>${func.definition}</definition>
+            <args>${func.argsstring.replace('&', '&amp;')}</args>
+            <type>${func.type}</type>
+            % for param in func.params:
+            <param name="${param.name}" type="${param.type.replace('&', '&amp;')}"/>
+            % endfor
+            <owner name="${func.parent.name}" kind="${func.parent.kind}"/>
+            <file_location>${func.parent.location}</file_location>
+        </function>
+</%def>\
+<?xml version='1.0' encoding='utf-8'?>
+<% import sys %>\
+<% import os %>\
+<!--
+/// Automagically generated - Do not edit!
+///
+/// Generator:
+///     ${params['helpers'].standardise_gen_path(sys.argv[0])}
+/// XML Model:
+///     ${params['helpers'].standardise_gen_path(params['model'].__file__)}
+/// Generator Command Line:
+///     ${' '.join(sys.argv[1:])}
+-->
+<% doc = params['doc'] %>\
+<% model = params['model'] %>\
+<% helpers = params['helpers'] %>\
+<attributes>
+% for key in sorted(doc.attributes):
+    % for attr in doc.attributes[key]:
+    <${attr.name.lower()} tag="${attr.tag}" arg="${"%s" % attr.args[0] if len(attr.args) > 0 else ""}">\
+        % if attr.parent.__class__ is model.Function:
+            ${do_function(attr.parent)}\
+        % elif attr.parent.__class__ is model.Variable:
+            ## PENDING:(WLF:) ToDo!
+            ${do_variable(attr.parent)}\
+        % else:
+            <% pass %>
+        % endif
+    </${attr.name.lower()}>
+    % endfor
+% endfor
+</attributes>

@@ -1,0 +1,469 @@
+## Template for html documentation of the External Control Protocol
+##
+<% import sys %>\
+<%
+    doc = params['doc']
+
+    defines = params['defines']
+    if defines.get('PUBLISH') == "Advanced":
+        docnumber = "TECH-02-0022"
+        doctitle = "HamiltonJet XCP - Advanced External Control Protocol Definition"
+        publishers = [ "True", "Advanced", "advanced" ]
+    else:
+        docnumber = "TECH-02-0024"
+        doctitle = "HamiltonJet XCP - External Control Protocol Definition"
+        publishers = [ "True" ]
+    endif
+
+    collections = []
+    collections.extend(doc.codemodel.collections)
+
+    allpgns = []
+    allpgns.extend(doc.codemodel.pgns)
+    [allpgns.extend(p) for p in [c.pgns for c in doc.codemodel.collections]]
+
+    rxmodulemap = { 'ALL': 'Any module', 'ENGINE': 'Engine Controllers', 'WATERJET': 'Waterjet Controllers', 'XCI': 'XCI' }
+    txmodulemap = { 'ALL': 'Any module', 'ENGINE': 'PCU Module', 'WATERJET': 'JCU Module', 'STATION': 'SDU Module', 'XCI': 'XCI' }
+%>\
+<%
+    #BEGIN DOCUMENT
+%>\
+
+<!-- DOCUMENT INFO: ${docnumber} ${doctitle} - Version ${doc.codemodel.version}-->
+<!DOCTYPE html
+    PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+    <head>
+    <title>${docnumber} ${doctitle}</title>
+        <link rel="stylesheet" href="http://hamctl/trac/chrome/common/css/trac.css" type="text/css" />
+    </head>
+    <body>
+        <div id="main">
+            <div id="content" class="wiki">
+                <div class="wikipage">
+                    <h1>${doctitle}</h1>
+                    <h3>CONFIDENTIAL CWF HAMILTON LTD 2021</h3>
+                    <p>This document is proprietary. Further distribution only with permission from HamiltonJet Global</p>
+                    <table class="wiki" border=2 cellspacing=0 cellpadding=0>
+                        <tr><td width=750 valign=top align=center>
+                        <p><b>CONFIDENTIAL CWF HAMILTON & Co Limited 2021 <span>&#169;</span></b><br>
+                        This document is confidential and covered under NDA.<br>
+                        Distribution is limited to CUSTOMER_NAME ONLY.<br>
+                        Further distribution only with permission from CWF Hamilton & Co. Limited.</p>
+                        </td></tr>
+                    </table>
+
+                    <h2>Document Control</h2>
+                    <p>${docnumber} ${doctitle} - Version ${doc.codemodel.version}</p>
+
+                    <% section = 1 %>\
+                    <% subsection = 1 %>\
+                    <h2>Document Navigation</h2>
+                    <p>Quick links:
+                    <ul>
+                        <li><a href="#pgngroups">${section}  PGN groups</a></li>
+                        <ul>
+                            <li><a href="#collectionJ1939">${section}.${subsection}  J1939</a></li>
+                            <% subsection += 1 %>\
+                            <li><a href="#collectionNMEA2000">${section}.${subsection}  NMEA 2000</a></li>
+                            <% subsection += 1 %>\
+                        % for collection in sorted(collections, key=lambda x: x.name):
+                            % if collection.publish in publishers:
+                                <li><a href="#collection${collection.name}">${section}.${subsection}  ${collection.name}</a></li>
+                                <% subsection += 1 %>\
+                            % endif
+                        % endfor
+                        </ul>
+
+                        <% section += 1 %>\
+                        <% subsection = 1 %>\
+                        <li><a href="#pgndetails">${section}  PGN details</a></li>
+
+                        <% section += 1 %>\
+                        <% subsection = 1 %>\
+                        <li><a href="#pgnindex">${section}  PGN index</a></li>
+                    </ul>
+                    </p>
+
+                    <hr>
+                    ## ------------------------------------------------------------------------------------------------------
+
+                    <% section = 1 %>\
+                    <% subsection = 1 %>\
+                    ## Output the PGN groups, showing a high level view of the Fields in the PGNs
+                    <a name="pgngroups"></a><h2>${section}  PGN Groups</h2>
+                    <p>Below is a summary of all of the PGNs defined in this binding.</p>
+
+                    <a name="collectionJ1939"></a><h3>${section}.${subsection}  J1939 Group</h3>
+                    <p>PGNs from SAE J1939-71. </p>
+                    <table class="wiki">
+                    <tr><th width="55 em">PGN</th><th width="180 em">Label</th><th colspan="9">Fields</th></tr>
+                    <tr><td><a href="#pgn59392">59392</a></td><td>Acknowledgement Message</td>
+                        <td width="80 em" style="text-align:center">Control Byte</td>
+                        <td width="80 em" style="text-align:center">Group Function Value</td>
+                        <td width="80 em" style="text-align:center">Parameter Group Number</td>
+                        <td colspan="6"></td>
+                    </tr>
+                    <tr><td><a href="#pgn59904">59904</a></td><td>Request</td>
+                        <td width="80 em" style="text-align:center">Parameter Group Number</td>
+                        <td colspan="8"></td>
+                    </tr>
+                    <tr><td><a href="#pgn60160">60160</a></td><td>Data Transfer</td>
+                        <td width="80 em" style="text-align:center">Sequence Number</td>
+                        <td width="80 em" style="text-align:center">Data</td>
+                        <td colspan="7"></td>
+                    </tr>
+                    <tr><td><a href="#pgn60416">60416</a></td><td>Connection Mgmt</td>
+                        <td width="80 em" style="text-align:center">Control Byte</td>
+                        <td width="80 em" style="text-align:center">Total Message Size</td>
+                        <td width="80 em" style="text-align:center">Total Number of Packets</td>
+                        <td width="80 em" style="text-align:center">Inner PGN</td>
+                        <td colspan="5"></td>
+                    </tr>
+                    <tr><td><a href="#pgn60928">60928</a></td><td>Address Claimed</td>
+                        <td width="80 em" style="text-align:center">Manufacturer and Identity</td>
+                        <td width="80 em" style="text-align:center">ECU Instance</td>
+                        <td width="80 em" style="text-align:center">Function Instance</td>
+                        <td width="80 em" style="text-align:center">Function</td>
+                        <td width="80 em" style="text-align:center">Vehicle System</td>
+                        <td width="80 em" style="text-align:center">Vehicle System Instance</td>
+                        <td width="80 em" style="text-align:center">Industry Group</td>
+                        <td width="80 em" style="text-align:center">Arbitrary Address Capable</td>
+                    </tr>
+                    <tr><td><a href="#pgn65242">65242</a></td><td>Software Identification</td>
+                        <td width="80 em" style="text-align:center">Number of Fields</td>
+                        <td width="80 em" style="text-align:center">Identification</td>
+                        <td colspan="7"></td>
+                    </tr>
+                    <tr><td><a href="#pgn65259">65259</a></td><td>Component Identification</td>
+                        <td width="80 em" style="text-align:center">Identification</td>
+                        <td colspan="8"></td>
+                    </tr>
+                    </table>
+                    <% subsection += 1 %>\
+
+                    <a name="collectionNMEA2000"></a><h3>${section}.${subsection}  NMEA 2000 Group</h3>
+                    <p>PGNs from NMEA 2000 1.200 and above.</p>
+                    <table class="wiki">
+                    <tr><th width="55 em">PGN</th><th width="180 em">Label</th><th colspan="2">Fields</th></tr>
+                    <tr><td><a href="#pgn126464">126464</a></td><td>PGN List</td>
+                        <td width="80 em" style="text-align:center">Group Function</td>
+                        <td width="80 em" style="text-align:center">Parameter Group Numbers</td>
+                    </tr>
+                    </table>
+                    <% subsection += 1 %>\
+
+            % for collection in sorted(collections, key=lambda x: x.name):
+                % if collection.publish in publishers:
+                    <a name="collection${collection.name}"></a><h3>${section}.${subsection}  ${collection.name} Group</h3>
+                    <p>${collection.description}</p>
+
+                    ## Calculate the widest number of fields in the collection
+                    <% widest = 0 %>\
+                    % for pgn in collection.pgns:
+                        % if pgn.publish in publishers and not pgn.isdummy:
+                            <% width = 0 %>\
+                            % for field in [f for f in pgn.fields if f.fieldtype == "field" or f.fieldtype == "blob"]:
+                                % if field.publish in publishers:
+                                    <% width += 1 %>\
+                                % endif
+                            % endfor
+                            % if width > widest:
+                                <% widest = width %>\
+                            % endif
+                        % endif
+                    % endfor
+
+                    <table class="wiki">
+                    <tr><th width="55 em">PGN</th><th width="180 em">Label</th><th colspan="${widest}">Fields</th></tr>
+                % for pgn in collection.pgns:
+                    % if pgn.publish in publishers and not pgn.isdummy:
+                        <% column = 0 %>\
+                        <tr><td><a href="#pgn${pgn.number}">${pgn.number}</a></td><td>${pgn.name}</td>
+                        % for field in [f for f in pgn.fields if f.fieldtype == "field" or f.fieldtype == "blob"]:
+                            % if field.publish in publishers:
+                                <td width="80 em" style="text-align:center">${field.name}</td>
+                                <% column += 1 %>\
+                            % endif
+                        % endfor
+                        % if column < widest:
+                            <td colspan="${widest-column}"></td>
+                        % endif
+                        </tr>
+                    % endif
+                % endfor
+                    </table>
+
+                    <% subsection += 1 %>\
+                % endif
+            % endfor
+
+                    <hr>
+                    ## ------------------------------------------------------------------------------------------------------
+
+                    <% section += 1 %>\
+                    <% subsection = 1 %>\
+                    ## Output the PGNs, showing a detailed view of the Fields in the PGNs
+                    <a name="pgndetails"></a><h2>${section}  PGN Details</h2>
+
+                    <a name="pgn59392"></a><h3>${section}.${subsection}  PGN 59392 Acknowledgement Message</h3>
+                    <p>Used to provide a handshaking mechanism between transmitting and receiving devices.
+                      <ul>
+                        <li>Transmission rate: On request only</li>
+                        <li>Length:  64 bits</li>
+                        <li>Priority: 6</li>
+                        <li>Direction: Sent to the external controller</li>
+                        <li>Sent by: Any module</li>
+                      </ul>
+                    </p>
+
+                    <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                        <tr><td>Control Byte</td><td style="text-align:center">uint8<td style="text-align:center">0</td>
+                            <td style="text-align:center">8</td><td>Type of acknowledgement.</td></tr>
+                        <tr><td>Group Function Value</td><td style="text-align:center">uint8</td><td style="text-align:center">8</td>
+                            <td style="text-align:center">8</td><td>Group Function Value (if applicable).</td></tr>
+                        <tr><td>Parameter Group Number</td><td style="text-align:center">PGNumber</td><td style="text-align:center">40</td>
+                            <td style="text-align:center">24</td><td>Parameter Group Number of requested information.</td></tr>
+                    </table>
+                    <% subsection += 1 %>\
+
+                    <a name="pgn59904"></a><h3>${section}.${subsection}  PGN 59904 Request</h3>
+                    <p>Sent to a module to request a PGN from that module.
+                        <ul>
+                            <li>Transmission rate: On request only</li>
+                            <li>Length:  24 bits</li>
+                            <li>Priority: 6</li>
+                            <li>Direction: Received from the external controller</li>
+                            <li>Sent to: Any module</li>
+                        </ul>
+                    </p>
+
+                    <table class="wiki">
+                      <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                      <tr><td>Parameter Group Number</td><td style="text-align:center">PGNumber</td><td style="text-align:center">0</td>
+                        <td style="text-align:center">24</td><td>The number of the requested PGN.</td></tr>
+                    </table>
+                    <% subsection += 1 %>\
+
+                    <a name="pgn60160"></a><h3>${section}.${subsection}  PGN 60160 Data Transfer</h3>
+                    <p>Transport Protocol Data Transfer
+                        <ul>
+                            <li>Transmission rate: On request only</li>
+                            <li>Length: At least 8 bits</li>
+                            <li>Priority: 7</li>
+                            <li>Direction: Sent to the external controller</li>
+                            <li>Sent by: Any module</li>
+                        </ul>
+                    </p>
+
+                    <table class="wiki">
+                      <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                      <tr><td>Sequence Number</td><td style="text-align:center">uint8</td><td style="text-align:center">0</td>
+                          <td style="text-align:center">8</td><td>Sequence number of this frame.</td></tr>
+                      <tr><td>Data</td><td style="text-align:center">ByteArray</td><td style="text-align:center">8</td>
+                          <td style="text-align:center">Variable</td><td>The data in this packet.</td></tr>
+                    </table>
+                    <% subsection += 1 %>\
+
+                    <a name="pgn60416"></a><h3>${section}.${subsection}  PGN 60416 Connection Mgmt</h3>
+                    <p>Transport Protocol Connection Management
+                      <ul>
+                        <li>Transmission rate: On request only</li>
+                        <li>Length:  64 bits</li>
+                        <li>Priority: 7</li>
+                        <li>Direction: Sent to the external controller</li>
+                        <li>Sent by: Any module</li>
+                      </ul>
+                    </p>
+
+                    <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                        <tr><td>Control Byte</td><td style="text-align:center">uint8</td><td style="text-align:center">0</td>
+                            <td style="text-align:center">8</td><td>Group function code.</td></tr>
+                        <tr><td>Total Message Size</td><td style="text-align:center">uint16</td><td style="text-align:center">8</td>
+                            <td style="text-align:center">16</td><td>Total message size in bytes.</td></tr>
+                        <tr><td>Total Number of Packets</td><td style="text-align:center">uint24</td><td style="text-align:center">24</td>
+                            <td style="text-align:center">8</td><td>Total number of packets.</td></tr>
+                        <tr><td>Inner PGN</td><td style="text-align:center">PGNumber</td><td style="text-align:center">40</td>
+                            <td style="text-align:center">24</td><td>The number of the transmitted PGN.</td></tr>
+                    </table>
+                    <% subsection += 1 %>\
+
+                    <a name="pgn60928"></a><h3>${section}.${subsection}  PGN 60928 Address Claimed</h3>
+                    <p>Notifies the other nodes which NAME has claimed an address.  See SAE J1939/81. <p>
+                        <ul>
+                            <li>Transmission rate: On request only</li>
+                            <li>Length:  64 bits</li>
+                            <li>Priority: 6</li>
+                            <li>Direction: Sent to the external controller</li>
+                            <li>Sent by: Any module</li>
+                        </ul>
+                    </p>
+
+                    <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                        <tr><td>Manufacturer and Identity</td><td style="text-align:center">uint32</td><td style="text-align:center">0</td>
+                            <td style="text-align:center">32</td><td>The Manufacturer Code and Identity Number.</td></tr>
+                        <tr><td>ECU Instance</td><td style="text-align:center">ECUInstance</td><td style="text-align:center">32</td>
+                            <td style="text-align:center">3</td><td>ECU Instance.</td></tr>
+                        <tr><td>Function Instance</td><td style="text-align:center">FunctionInstance</td><td style="text-align:center">35</td>
+                            <td style="text-align:center">5</td><td>Function Instance </td></tr>
+                        <tr><td>Function</td><td style="text-align:center">Function</td><td style="text-align:center">40</td>
+                            <td style="text-align:center">8</td><td>Function.</td></tr>
+                        <tr><td>Vehicle System</td><td style="text-align:center">VehicleSystem<td style="text-align:center">49</td>
+                            <td style="text-align:center">7</td><td>Vehicle System.</td></tr>
+                        <tr><td>Vehicle System Instance</td><td style="text-align:center">VehicleSystemInstance</td><td style="text-align:center">56</td>
+                            <td style="text-align:center">4</td><td>Vehicle System Instance.</td></tr>
+                        <tr><td>Industry Group</td><td style="text-align:center">IndustryGroup</td><td style="text-align:center">60</td>
+                            <td style="text-align:center">3</td><td>Part of the NAME field.</td></tr>
+                        <tr><td>Arbitrary Address Capable</td><td style="text-align:center">bool</td><td style="text-align:center">63</td>
+                            <td style="text-align:center">1</td><td>Arbitrary Address Capable.</td></tr>
+                    </table>
+                    <% subsection += 1 %>\
+
+                    <a name="pgn65242"></a><h3>${section}.${subsection}  PGN 65242 Software Identification</h3>
+                    <p>Software Identification formatted as <tt>software-version**protocol-version*</tt>. The protocol version is optional but required for any gateways. <p>An example identification for an ACI is <tt>5.4.0*2.0*</tt>. ACI software v5.4.0 with XCP protocol version 2.0.
+                        <ul>
+                            <li>Transmission rate: On request only</li>
+                            <li>Length: At least 8 bits</li>
+                            <li>Priority: 6</li>
+                            <li>Direction: Sent to the external controller</li>
+                            <li>Sent by: Any module</li>
+                        </ul>
+                    </p>
+
+                    <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                        <tr><td>Number of Fields</td><td style="text-align:center">uint8</td><td style="text-align:center">0</td>
+                            <td style="text-align:center">8</td><td>Number of software identification designators represented in the software identification parameter group.</td></tr>
+                        <tr><td>Identification</td><td style="text-align:center">ByteArray</td><td style="text-align:center">8</td>
+                            <td style="text-align:center">Variable</td><td>The multi-part software identification of an electronic module.</td></tr>
+                    </table>
+                    <% subsection += 1 %>\
+
+                    <a name="pgn65259"></a><h3>${section}.${subsection}  PGN 65259 Component Identification</h3>
+                    <p>Identification of the component split into make, model, serial number, and unit number components separated by '<tt>*</tt>'.<p>
+                        <ul>
+                            <li>Transmission rate: On request only</li>
+                            <li>Length: At least 0 bits</li>
+                            <li>Priority: 6</li>
+                            <li>Direction: Sent to the external controller</li>
+                            <li>Sent by: Any module</li>
+                        </ul>
+                    </p>
+
+                    <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                        <tr><td>Identification</td><td style="text-align:center">ByteArray</td><td style="text-align:center">0</td>
+                            <td style="text-align:center">Variable</td><td>The multi-part component identification. </td></tr>
+                    </table>
+                    <% subsection += 1 %>\
+
+                % for pgn in sorted(allpgns, key=lambda x: x.number):
+                    % if pgn.publish in publishers and not pgn.isdummy:
+                        <a name="pgn${pgn.number}"></a><h3>${section}.${subsection}  PGN ${pgn.number} ${pgn.name}</h3>
+                        <p>${pgn.description.split(":")[0]}
+                            <ul>
+                            % if pgn.rate == "0":
+                            <li>Transmission rate: On request only</li>
+                            % else:
+                            <li>Transmission rate: Every ${pgn.rate}</li>
+                            % endif
+                            <li>Priority: ${pgn.priority}</li>
+                            % if pgn.txers != "None":
+                            <li>Direction: Sent to the external controller</li>
+                            <li>Sent by: ${txmodulemap.get(pgn.txers.upper())}</li>
+                            % elif pgn.rxers != "None":
+                            <li>Direction: Received from the external controller</li>
+                            <li>Sent by: ${rxmodulemap.get(pgn.rxers.upper())}</li>
+                            % endif
+                            </ul>
+                        </p>
+
+                        ## Scan and see if the PGN has any fields
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                        <% offset = 0 %>\
+                        % for field in [f for f in pgn.fields if not f.isUnsentArg]:
+                            % if field.fieldtype == "field":
+                                % if field.publish in publishers:
+                                    <tr><td>${field.name}</td><td style="text-align:center">${field.cppDatatype.split("::")[-1]}</td><td style="text-align:center">${offset}</td><td style="text-align:center">${field.width}</td><td>${field.description}</td></tr>
+                                % else:
+                                    <tr><td>Reserved</td><td style="text-align:center">none</td><td style="text-align:center">${offset}</td><td style="text-align:center">${field.width}</td><td>Reserved for future use</td></tr>
+                                % endif
+                            % elif field.fieldtype == "blob":
+                                % if field.publish in publishers:
+                                    <tr><td>${field.name}</td><td style="text-align:center">${field.cppDatatype.split("::")[-1].replace("Blob","ByteArray")}</td><td style="text-align:center">${offset}</td><td style="text-align:center">Variable</td><td>${field.description}</td></tr>
+                                % else:
+                                    <tr><td>Reserved</td><td style="text-align:center">none</td><td style="text-align:center">${offset}</td><td style="text-align:center">${field.width}</td><td>Reserved for future use</td></tr>
+                                % endif
+                            % elif field.fieldtype == "fill":
+                                ## Don't write the ''fill'' however increment the offset
+                            % elif field.fieldtype == "array":
+                                % if field.publish in publishers:
+                                    <tr><td>${field.name}</td><td style="text-align:center">${field.cppDatatype.split("::")[-1]}</td><td style="text-align:center">${offset}</td><td style="text-align:center">Variable</td><td>${field.description}</td></tr>
+                                % else:
+                                    <tr><td>Reserved</td><td style="text-align:center">none</td><td style="text-align:center">${offset}</td><td style="text-align:center">${field.width}</td><td>Reserved for future use</td></tr>
+                                % endif
+                            % else:
+                                <tr><td>WARNING: Unrecognised fieldtype specified for field ${field.name}</td><td>
+                            % endif
+                            <% offset += field.width %>\
+                        % endfor
+                        </table>
+                        <% subsection += 1 %>\
+
+                    % endif
+                % endfor
+
+                    <a name="pgn126464"></a><h3>${section}.${subsection}  PGN 126464 PGN List</h3>
+                    <p>The list of PGNs transmitted or received by this module. <p>On J1939 networks, requesting this PGN will cause a receive list PGN and a separate transmit list PGN to be transmitted. See the function code field for the type. <p>
+                        <ul>
+                        <li>Transmission rate: On request only</li>
+                        <li>Length: At least 8 bits</li>
+                        <li>Priority: 6</li>
+                        <li>Direction: Sent to the external controller</li>
+                        <li>Sent by: Any module</li>
+                        </ul>
+                    </p>
+
+                    <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                        <tr><td>Group Function</td><td style="text-align:center">uint8</td><td style="text-align:center">0</td>
+                            <td style="text-align:center">8</td><td>The type of this PGN.</td></tr>
+                        <tr><td>Parameter Group Numbers</td><td>ByteArray</td><td style="text-align:center">8</td>
+                            <td style="text-align:center">Variable</td><td>A list of PGNs.</td></tr>
+                    </table>
+
+                    <hr>
+                    ## ------------------------------------------------------------------------------------------------------
+
+                    <% section += 1 %>\
+                    <% subsection = 1 %>\
+                    ## Generate the PGN list for easy access
+                    <a name="pgnindex"></a><h2>${section}  PGN Index</h2>
+
+                    <li><a href="#pgn59392">PGN 59392</a>: Acknowledgement Message</li>
+                    <li><a href="#pgn59904">PGN 59904</a>: Request</li>
+                    <li><a href="#pgn60160">PGN 60160</a>: Data Transfer</li>
+                    <li><a href="#pgn60416">PGN 60416</a>: Connection Mgmt</li>
+                    <li><a href="#pgn60928">PGN 60928</a>: Address Claimed</li>
+                    <li><a href="#pgn65242">PGN 65242</a>: Software Identification</li>
+                    <li><a href="#pgn65259">PGN 65259</a>: Component Identification</li>
+
+                % for pgn in sorted(allpgns, key=lambda x: x.number):
+                    % if pgn.publish in publishers and not pgn.isdummy:
+                        <li><a href="#pgn${pgn.number}">PGN ${pgn.number}:</a> ${pgn.name}</li>
+                    % endif
+                % endfor
+
+                    <li><a href="#pgn126464">PGN 126464</a>: PGN List</li>
+
+                    </p>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

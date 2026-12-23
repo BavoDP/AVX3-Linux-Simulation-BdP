@@ -1,0 +1,47 @@
+## Template for the Parameter Group number definitions in a CAN Protocol.
+##
+## @file PGN.cs.tmpl
+## @date 13/07/2015
+##
+<% import sys %>\
+<% import os %>\
+""" PGN definition for ${params['doc'].codemodel.name}.
+
+    Automagically generated - Do not edit!
+    
+    Generator:
+        ${params['helpers'].standardise_gen_path(sys.argv[0])}
+    XML Model:
+        ${params['helpers'].standardise_gen_path(params['model'].__file__)}
+    Generator Command Line:
+        ${' '.join(sys.argv[1:])}
+"""
+<%
+    doc = params['doc']
+%>
+
+from enum import Enum
+
+# All of the parameter group numbers
+
+class PGNumber(Enum):
+% for collection in sorted(doc.codemodel.collections, key=lambda x: x.first):
+        '''_________________________${collection.name.upper()}_________________________'''
+    % if collection.description:
+        ''' ${collection.description}''' 
+    % endif
+
+    % for pgn in collection.pgns:
+        % if pgn.description:
+        ''' ${pgn.description}'''
+        % endif
+        ${pgn.numbername} = ${pgn.number}
+    % endfor
+% endfor
+        '''_________________________GENERAL_________________________'''
+% for pgn in sorted(doc.codemodel.pgns, key=lambda x: x.number):
+    % if pgn.description:
+        ''' ${pgn.description}'''
+    % endif
+        ${pgn.numbername} = ${pgn.number}
+%endfor

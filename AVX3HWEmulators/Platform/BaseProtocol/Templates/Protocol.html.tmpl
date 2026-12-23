@@ -1,0 +1,209 @@
+## Template for html documentation of the Protocol
+##
+<% import sys %>\
+<%
+    doc = params['doc']
+
+    defines = params['defines']
+    if defines.get('PUBLISH') == "Advanced":
+        publishers = [ "True", "Advanced", "advanced" ]
+    else:
+        publishers = [ "True" ]
+    endif
+
+    collections = []
+    collections.extend(doc.codemodel.collections)
+
+    allpgns = []
+    allpgns.extend(doc.codemodel.pgns)
+    [allpgns.extend(p) for p in [c.pgns for c in doc.codemodel.collections]]
+
+    rxmodulemap = { 'ALL': 'Any module', 'ENGINE': 'Engine Controllers', 'WATERJET': 'Waterjet Controllers', 'XCI': 'XCI' }
+    txmodulemap = { 'ALL': 'Any module', 'ENGINE': 'PCU Module', 'WATERJET': 'JCU Module', 'STATION': 'SDU Module', 'XCI': 'XCI' }
+%>\
+<%
+    #BEGIN DOCUMENT
+%>\
+
+
+<!DOCTYPE html
+    PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+    <head>
+    <title>Protocol Definition</title>
+        <link rel="stylesheet" href="http://hamctl/trac/chrome/common/css/trac.css" type="text/css" />
+    </head>
+    <body>
+        <div id="main">
+            <div id="content" class="wiki">
+                <div class="wikipage">
+                    <h1>Protocol Document</h1>
+
+                    <h2>Document Control</h2>
+                    <p>Protocol Document - Version ${doc.codemodel.version}</p>
+
+                    <% section = 1 %>\
+                    <% subsection = 1 %>\
+                    <h2>Document Navigation</h2>
+                    <p>Quick links:
+                    <ul>
+                        <li><a href="#pgngroups">${section}  PGN groups</a></li>
+                        <ul>
+                        % for collection in sorted(collections, key=lambda x: x.name):
+                            % if collection.publish in publishers:
+                                <li><a href="#collection${collection.name}">${section}.${subsection}  ${collection.name}</a></li>
+                                <% subsection += 1 %>\
+                            % endif
+                        % endfor
+                        </ul>
+
+                        <% section += 1 %>\
+                        <% subsection = 1 %>\
+                        <li><a href="#pgndetails">${section}  PGN details</a></li>
+
+                        <% section += 1 %>\
+                        <% subsection = 1 %>\
+                        <li><a href="#pgnindex">${section}  PGN index</a></li>
+                    </ul>
+                    </p>
+
+                    <hr>
+                    ## ------------------------------------------------------------------------------------------------------
+
+                    <% section = 1 %>\
+                    <% subsection = 1 %>\
+                    ## Output the PGN groups, showing a high level view of the Fields in the PGNs
+                    <a name="pgngroups"></a><h2>${section}  PGN Groups</h2>
+                    <p>Below is a summary of all of the PGNs defined in this protocol.</p>
+
+            % for collection in sorted(collections, key=lambda x: x.name):
+                % if collection.publish in publishers:
+                    <a name="collection${collection.name}"></a><h3>${section}.${subsection}  ${collection.name} Group</h3>
+                    <p>${collection.description}</p>
+
+                    ## Calculate the widest number of fields in the collection
+                    <% widest = 0 %>\
+                    % for pgn in collection.pgns:
+                        % if pgn.publish in publishers and not pgn.isdummy:
+                            <% width = 0 %>\
+                            % for field in [f for f in pgn.fields if f.fieldtype == "field" or f.fieldtype == "blob"]:
+                                % if field.publish in publishers:
+                                <% width += 1 %>\
+                                % endif
+                            % endfor
+                            % if width > widest:
+                                <% widest = width %>\
+                            % endif
+                        % endif
+                    % endfor
+
+                    <table class="wiki">
+                    <tr><th width="55 em">PGN</th><th width="180 em">Label</th><th colspan="${widest}">Fields</th></tr>
+                % for pgn in collection.pgns:
+                    % if pgn.publish in publishers and not pgn.isdummy:
+                        <% column = 0 %>\
+                        <tr><td><a href="#pgn${pgn.number}">${pgn.number}</a></td><td>${pgn.name}</td>
+                        % for field in [f for f in pgn.fields if f.fieldtype == "field" or f.fieldtype == "blob"]:
+                            % if field.publish in publishers:
+                            <td width="80 em" style="text-align:center">${field.name}</td>
+                            <% column += 1 %>\
+                            % endif
+                        % endfor
+                        % if column < widest:
+                            <td colspan="${widest-column}"></td>
+                        % endif
+                        </tr>
+                    % endif
+                % endfor
+                    </table>
+
+                    <% subsection += 1 %>\
+                % endif
+            % endfor
+
+                    <hr>
+                    ## ------------------------------------------------------------------------------------------------------
+
+                    <% section += 1 %>\
+                    <% subsection = 1 %>\
+                    ## Output the PGNs, showing a detailed view of the Fields in the PGNs
+                    <a name="pgndetails"></a><h2>${section}  PGN Details</h2>
+
+                % for pgn in sorted(allpgns, key=lambda x: x.number):
+                    % if pgn.publish in publishers and not pgn.isdummy:
+                        <a name="pgn${pgn.number}"></a><h3>${section}.${subsection}  PGN ${pgn.number} ${pgn.name}</h3>
+                        <p>${pgn.description.split(":")[0]}
+                            <ul>
+                            % if pgn.rate == "0":
+                            <li>Transmission rate: On request only</li>
+                            % else:
+                            <li>Transmission rate: Every ${pgn.rate}</li>
+                            % endif
+                            <li>Priority: ${pgn.priority}</li>
+                            % if pgn.txers != "None":
+                            <li>Direction: Sent to the external controller</li>
+                            <li>Sent by: ${txmodulemap.get(pgn.txers.upper())}</li>
+                            % elif pgn.rxers != "None":
+                            <li>Direction: Received from the external controller</li>
+                            <li>Sent by: ${rxmodulemap.get(pgn.rxers.upper())}</li>
+                            % endif
+                            </ul>
+                        </p>
+
+                        ## Scan and see if the PGN has any fields
+                        <table class="wiki">
+                        <tr><th>Field</th><th>Type</th><th>Offset</th><th>Width</th><th>Description</th></tr>
+                        <% offset = 0 %>\
+                        % for field in [f for f in pgn.fields if not f.isUnsentArg]:
+                            % if field.fieldtype == "field":
+                                % if field.publish in publishers:
+                                    <tr><td>${field.name}</td><td style="text-align:center">${field.cppDatatype.split("::")[-1]}</td><td style="text-align:center">${offset}</td><td style="text-align:center">${field.width}</td><td>${field.description}</td></tr>
+                                % else:
+                                    <tr><td>Reserved</td><td style="text-align:center">none</td><td style="text-align:center">${offset}</td><td style="text-align:center">${field.width}</td><td>Reserved for future use</td></tr>
+                                % endif
+                            % elif field.fieldtype == "blob":
+                                % if field.publish in publishers:
+                                    <tr><td>${field.name}</td><td style="text-align:center">${field.cppDatatype.split("::")[-1].replace("Blob","ByteArray")}</td><td style="text-align:center">${offset}</td><td style="text-align:center">Variable</td><td>${field.description}</td></tr>
+                                % else:
+                                    <tr><td>Reserved</td><td style="text-align:center">none</td><td style="text-align:center">${offset}</td><td style="text-align:center">${field.width}</td><td>Reserved for future use</td></tr>
+                                % endif
+                            % elif field.fieldtype == "fill":
+                                ## Don't write the ''fill'' however increment the offset
+                            % elif field.fieldtype == "array":
+                                % if field.publish in publishers:
+                                    <tr><td>${field.name}</td><td style="text-align:center">${field.cppDatatype.split("::")[-1]}</td><td style="text-align:center">${offset}</td><td style="text-align:center">Variable</td><td>${field.description}</td></tr>
+                                % else:
+                                    <tr><td>Reserved</td><td style="text-align:center">none</td><td style="text-align:center">${offset}</td><td style="text-align:center">${field.width}</td><td>Reserved for future use</td></tr>
+                                % endif
+                            % else:
+                                <tr><td>WARNING: Unrecognised fieldtype specified for field ${field.name}</td><td>
+                            % endif
+                            <% offset += field.width %>\
+                        % endfor
+                        </table>
+                        <% subsection += 1 %>\
+
+                    % endif
+                % endfor
+
+                    <hr>
+                    ## ------------------------------------------------------------------------------------------------------
+
+                    <% section += 1 %>\
+                    <% subsection = 1 %>\
+                    ## Generate the PGN list for easy access
+                    <a name="pgnindex"></a><h2>${section}  PGN Index</h2>
+
+                % for pgn in sorted(allpgns, key=lambda x: x.number):
+                    % if pgn.publish in publishers and not pgn.isdummy:
+                        <li><a href="#pgn${pgn.number}">PGN ${pgn.number}:</a> ${pgn.name}</li>
+                    % endif
+                % endfor
+
+                    </p>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,104 @@
+## Template for the implementation of a HJ "Periodic" Trigger functions.
+##
+## @file PeriodicTriggers.tmpl.cpp
+## @date 19/06/2015
+##
+<% import sys %>\
+<% import os %>\
+///
+/// Automagically generated - Do not edit!
+///
+/// Generator:
+///     ${params['helpers'].standardise_gen_path(sys.argv[0])}
+/// XML Model:
+///     ${params['helpers'].standardise_gen_path(params['model'].__file__)}
+/// Generator Command Line:
+///     ${' '.join(sys.argv[1:])}
+///
+/// $generated
+///
+<% 
+    model = params['doc'].codemodel
+    helpers = params['helpers']
+
+    # Convert header absolute paths to relative paths
+    headers = []
+    this_dir = os.path.dirname(os.path.abspath(params['outfile']))
+    for abs_path in model.headers:
+        if abs_path.endswith('.h'):
+            rel_path = os.path.relpath(abs_path, this_dir).replace('\\', '/')
+            headers.append(rel_path)
+        else:
+            assert False, 'Invalid header file path %s' % (abs_path)
+%>
+// Includes
+
+% if len(headers) > 0:
+    % for path in sorted(headers):
+#include "${path}"
+    % endfor
+% endif
+#include "HamRTime/Diagnostics/Debug.h"
+
+// Defines & Macros
+
+// Types
+
+// External Data & Functions
+
+// Global data
+
+// Constant Data
+
+// Local Data
+
+// Local Functions
+
+% for trigger in model.periodicTriggers:
+
+${trigger.functionDefinition}
+{
+% if len(trigger.handlers) > 0:
+    static bool first = true;
+    static ${trigger.tickVarType} previous = 0;
+    static ${trigger.tickVarType} counter = 0;
+    
+    if (first)
+    {
+        previous = ${trigger.tickVarName};
+        counter = 0;
+        first = false;
+        return false;
+    }
+    else
+    {
+        if (previous != ${trigger.tickVarName})
+        {
+%   if trigger.tickIDOutName is not None:
+            ${trigger.tickIDOutName} = counter;
+%   endif
+%   for handler in trigger.handlers:
+            if ((counter % ${handler.interval}) == ${handler.offset})
+            {
+                ${handler.name}();
+            }
+%   endfor
+
+            if (++counter == ${trigger.resetCount})
+            {
+                counter = 0;
+            }
+            
+            return (++previous != ${trigger.tickVarName});
+        }
+        else
+        {
+            return false;
+        }
+    }
+% else:
+    return false;
+% endif
+}
+% endfor
+

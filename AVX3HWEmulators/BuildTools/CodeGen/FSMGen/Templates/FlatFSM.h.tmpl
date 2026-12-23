@@ -1,0 +1,321 @@
+## Template for the definitions of a flat state machine.
+##
+<% import os %>\
+<% import sys %>\
+%if 'static' in params['flat_machine'].klass.stereotypes:
+#error 'static' machines not supported
+%endif
+<%
+    base = ''
+    op = ''
+    comma = ''
+    powerstates_str = ''
+%>\
+/// ${params['flat_machine'].name} state machine implementation.  Implements all
+/// of the transitions and state changes for this state machine.
+///
+/// Automagically generated - Do not edit!
+///
+/// Generator:
+///     ${params['helpers'].standardise_gen_path(sys.argv[0])}
+/// XML Model:
+///     ${params['helpers'].standardise_gen_path(params['xmlmodel'].__file__)}
+/// Generator Command Line:
+///     ${' '.join(sys.argv[1:])}
+///
+/// $generated
+///
+
+#pragma once
+
+//Includes
+% if 'include_name' in params['defines']:
+#include <${params['defines']['include_name']}>
+
+% endif
+#include "HamRTime/Patterns/IStateMachine.h"
+
+##
+## Function to write out the prototype for an operation
+##
+<%def name="writeOperation(operation)">
+    % if operation.comment:
+    /// ${params['helpers'].fill_with_attr(operation.comment.body, indent=4, prefix='/// ')}
+    % endif
+    % if operation.is_abstract:
+virtual \
+    % endif
+    % if operation.returnp:
+${operation.returnp.xtype.codename}\
+    % else:
+void \
+    % endif
+${operation.codename}(\
+    <%
+        comma = ''
+    %>\
+    % for parameter in operation.parameters:
+        % if isinstance(parameter.xtype, fsmmodel.PrimitiveType):
+            % if hasattr(parameter, 'parent'):
+${comma}${parameter.xtype.fqn} ${parameter.name}\
+            % else:
+${comma}${parameter.xtype.codename} ${parameter.name}\
+            % endif
+        % else:
+            % if parameter.direction != 'out':
+const\
+            % endif
+${comma}{$parameter.xtype.fqn}& ${parameter.name}\
+        % endif
+        % if parameter.default_value is not None:
+=${parameter.default_value}\
+        % endif
+        <%
+            comma = ', '
+        %>\
+    % endfor
+)\
+    % if operation.is_abstract:
+ = 0\
+    % endif
+</%def>\
+##
+## Function to write the operations on a class for the given visibility
+##
+<%def name="writeOperations(klass, visibility, start_region = False)">
+    <% 
+        operations = klass.by_visibility.get(visibility, [])
+        operations = [x for x in operations if x.call_events]
+    %>
+    % if operations:
+        % if start_region:
+${visibility}:
+        % endif
+    // Events
+        % for operation in operations:
+${writeOperation(operation)}; 
+        % endfor
+    % endif
+</%def>\
+##
+## Function to write out the body of a state machine
+##
+<%def name="writeDeclarations(flat)">
+    ##
+    ## Main code that writes out the state machine
+    ##
+    <%
+        codename = params['helpers'].make_codename(params['flat_machine'].name)
+        codename_machine = 'Base' + codename
+    %>
+    /** The possible states of the machine.
+        Do not use this enum directly - use the alias ${codename_machine}::State instead.
+        This is only declared here so it can be passed into the IStateMachine template.
+    */
+    enum class _${codename}State
+    {
+        /** For internal use */
+        Invalid,
+    % for i, state in enumerate(flat.states):
+        % if state.comment:
+        /** ${params['helpers'].fill(state.comment.body, indent=8, prefix='/// ')} 
+        */
+        % endif
+        % if 'power_2_states' in params['defines']:
+            <%
+                ## FIXME  ?????? 
+                v = 1 << (i + 1)
+                assert v < 0x80000000, "Number of states will overflow an integer"
+                tmpvar = '%X' % v
+            %>\
+        ${state.codename} = 0x${tmpvar},
+        % else:
+        ${state.codename},
+        % endif
+    % endfor
+    };
+    
+    /** The possible signals emitted by the machine.
+        Do not use this enum directly - use the alias ${codename_machine}::Signal instead.
+        This is only declared here so it can be passed into the IStateMachine template.
+    */
+    enum class _${codename}Signal
+    {
+    % if flat.events != []:
+        % for event in flat.events:
+        ${event},
+        %endfor
+    % else:
+        /** No signals are emitted */
+        None
+    % endif
+    };
+    
+    class ${codename_machine} : protected HamJet::RTE::Patterns::IStateMachine<_${codename}State, _${codename}Signal>
+    {
+    <%
+        done = {}
+        klass = flat.klass
+    %>
+    public:
+    
+        /** The possible states of the machine. */
+        using State = _${codename}State;
+        /** The possible signals emitted by the machine. */
+        using Signal = _${codename}Signal;
+        
+        State GetState() const override { return _state; }
+    % if flat.regions:
+        % for region in flat.regions:
+            % if region.states:
+        bool SubstateOf${region.parent.codename}(State state) const;
+        bool In${region.parent.codename}() const;
+            % endif
+        % endfor
+    % endif
+
+    ##
+    ## Write out public CallEvent operations
+    ##
+${writeOperations(params['flat_machine'].klass, 'public')} \
+    ##
+    ## Write out public Activity operations
+    ## Note that to avoid writing out operations used for Activity's, set
+    ## their visibility to 'package'
+    ##
+
+    % if flat.operations:
+    // Actions
+        % for operation in flat.operations:
+            <%
+                ## FIXME ???
+                base = operation[:operation.index('(')]
+            %>\
+            % if base in params['flat_machine'].klass.by_name:
+                <%
+                    op = params['flat_machine'].klass.by_name[base]
+                %>\
+                % if op.visibility == 'public':
+${writeOperation(params['flat_machine'].klass.by_name[base])};
+                % endif
+            % endif
+        % endfor
+    % endif
+    ##
+    ##  Write out protected CallEvent operations
+    ##
+    protected:
+${writeOperations(params['flat_machine'].klass, 'protected', True)}\
+    <%
+        powerstates_str = ''
+        if 'power_2_states' in params['defines']:
+            powerstates_str = "true" 
+        else:
+            powerstates_str = "false"
+    %> 
+        static const bool _Power2States = ${powerstates_str};
+    
+    ## PENDING - Everything is protected not private, and many of our state machine
+    ##           implementations rely on this (access _state directly and
+    ##           need to be able to call StartMachine), however it looks like the
+    ##           intent here was to have separate private and protected operations?
+    ##           That said, it aint really broke, so maybe best not try to fix it
+
+    ##
+    ## Write out private CallEvent operations
+    ##
+${writeOperations(params['flat_machine'].klass, 'private')}\
+    ##
+    ## Write out Guards (always private)
+    ##
+    % if flat.guards:
+        // Guards
+        % for guard in flat.guards:
+            <% 
+                ## FIXME ???
+                base = guard[:guard.index('(')]
+            %>
+            % if base in flat.klass.by_name:
+${writeOperation(flat.klass.by_name[base])};
+            % else:
+        virtual bool ${guard} = 0;
+            <%
+                done[base] = True
+            %>
+            % endif
+        % endfor
+    % endif
+
+    ##
+    ## Write out private Activity operations
+    ## Note that to avoid writing out operations used for Activity's, set
+    ## their visibility to 'package'
+    ##
+    % if flat.operations:
+        // Actions
+        % for operation in flat.operations:
+            <%
+                ## FIXME ???
+                base = operation[:operation.index('(')]
+            %>
+            % if base in flat.klass.by_name:
+                <%
+                    op = flat.klass.by_name[base]
+                %>
+                % if op.visibility == 'private':
+${writeOperation(flat.klass.by_name[base])};
+                % endif
+            % else:
+        virtual void ${operation} = 0;
+            % endif
+        % endfor
+
+    % endif
+
+    ##
+    ## Write out generic state machine stuff
+    ##
+        // Generic state machine functions
+        void SetState(State state) override;
+        void ExitTo(State next) override;
+        void EnterFrom(State previous) override;
+        void StartMachine() override;
+
+        // Variable to store current state
+        State _state;
+
+    ##
+    ## Write out any required history variables to support history pseudostates
+    ##
+    % if flat.regions:
+        % for region in flat.regions:
+            % if region.states and region.hasHistory:
+        State _last${region.parent.codename.capitalize()}State;
+            % endif
+        % endfor
+    % endif
+
+    };
+</%def>\
+##
+## Construct the namespace for the state machine based on the structure of the models
+## in the .mdxml file
+##
+<%
+    parent = params['flat_machine'].klass.parent
+    namespaces = []
+    while parent is not None and parent.parent is not None:
+        namespaces.insert(0, parent.codename)
+        parent = parent.parent
+%>\
+
+% for name in namespaces:
+namespace ${name} {
+% endfor
+## Write out the selected machine
+${writeDeclarations(params['flat_machine'])}\
+
+<% namespaces.reverse() %>
+% for name in namespaces:
+}
+% endfor
