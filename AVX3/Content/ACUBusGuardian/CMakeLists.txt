@@ -20,6 +20,18 @@ include_directories(
 )
 
 #ACUBusGuardian
+set(ACU_GENERATED_SOURCES
+    ${AVX3_ROOT}/Content/ACUBusGuardian/Source/Generated/ACUBusGuardianDiagnostics.cpp
+    ${AVX3_ROOT}/Content/ACUBusGuardian/Source/Generated/FunctionTriggers.cpp
+    ${AVX3_ROOT}/Content/ACUBusGuardian/Source/Generated/NetworkPools-Win32.cpp
+    ${AVX3_ROOT}/Content/ACUBusGuardian/Source/Generated/NetworkStack.cpp
+    ${AVX3_ROOT}/Content/ACUBusGuardian/Source/Generated/PeriodicTriggers.cpp
+    ${AVX3_ROOT}/Content/ACUBusGuardian/Source/Generated/PGCommandTriggers.cpp
+    ${AVX3_ROOT}/Content/ACUBusGuardian/Source/Generated/PGComplexRequestTriggers.cpp
+    ${AVX3_ROOT}/Content/ACUBusGuardian/Source/Generated/PGRequestTriggers.cpp
+    ${AVX3_ROOT}/Content/ACUBusGuardian/Source/Generated/PGTriggers.cpp
+)
+set_source_files_properties(${ACU_GENERATED_SOURCES} PROPERTIES GENERATED TRUE)
 add_executable(ACUBusGuardian 
      ${AVX3_ROOT}/Content/ACUBusGuardian/Source/ACUBusGuardian.cpp
      ${AVX3_ROOT}/Content/ACUBusGuardian/Source/ACUBusGuardianFaultMonitor.cpp
@@ -81,4 +93,5 @@ target_link_libraries(ACUBusGuardian     PRIVATE
     SystemModelBase
     XCTypes
 )
-#target_link_options(ACUBusGuardian PRIVATE "-Wl,--unresolved-symbols=ignore-all")
+add_dependencies(ACUBusGuardian run_external_make)
+
