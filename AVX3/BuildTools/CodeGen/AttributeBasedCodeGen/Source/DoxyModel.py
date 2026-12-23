@@ -460,7 +460,8 @@ def parse_single_doc(doc, fname):
     currentVersions = \
     [
         "1.8.17", # Default provided by Ubuntu 20.04 WSL `apt install doxygen`
-        "1.14.0"  # PENDING: TS2025: Clean up versions once we are already to flick the switch
+        "1.14.0",  # PENDING: TS2025: Clean up versions once we are already to flick the switch
+        "1.15.0"
     ]
     assert version in legacyVersions or version in currentVersions, \
     "Unsupported Doxygen version: " + version + ".\nCheck and add to DoxyModel.py if this is a new supported version."
