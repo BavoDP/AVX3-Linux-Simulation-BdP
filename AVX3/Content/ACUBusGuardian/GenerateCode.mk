@@ -3,7 +3,7 @@
 #
 
 TOPDIR = ../../
-COMMONDIR = ../Common/
+COMMONDIR = ../../../../Common/
 SOURCEDIR = Source/
 TARGETDIR = Source/Generated/
 
