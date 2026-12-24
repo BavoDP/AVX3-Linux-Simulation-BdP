@@ -4,7 +4,7 @@ project(JCUControl VERSION 1.0 LANGUAGES CXX)
 add_custom_target(JetControlCommon_run_external_make ALL
     COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Content/JetControlCommon/GenerateCode.mk all
     PYTHON=python3 DOXYGEN=doxygen
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../JetControlCommon/
     COMMENT "Running code generation Makefile"
 )
 
