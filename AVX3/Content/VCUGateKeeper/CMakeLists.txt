@@ -1,6 +1,13 @@
 cmake_minimum_required(VERSION 3.16)
 project(VCUGateKeeper VERSION 1.0 LANGUAGES CXX)
 
+add_custom_target(VCUGateKeeper_run_external_make ALL
+    COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Content/VCUGateKeeper/GenerateCode.mk all
+    PYTHON=python3 DOXYGEN=doxygen
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+    COMMENT "Running code generation Makefile"
+)
+
 include(${AVX3_ROOT}/BuildTools/cmake/AVX3Common.cmake)
 
 #app specific include directories
@@ -11,6 +18,18 @@ include_directories(
 )
 
 #VCUGateKeeper
+set(VCUGATEKEEPER_GENERATED_SOURCES
+     ${AVX3_ROOT}/Content/VCUGateKeeper/Source/Generated/FunctionTriggers.cpp
+     ${AVX3_ROOT}/Content/VCUGateKeeper/Source/Generated/NetworkPools-Win32.cpp
+     ${AVX3_ROOT}/Content/VCUGateKeeper/Source/Generated/NetworkStack.cpp
+     ${AVX3_ROOT}/Content/VCUGateKeeper/Source/Generated/PeriodicTriggers.cpp
+     ${AVX3_ROOT}/Content/VCUGateKeeper/Source/Generated/PGCommandTriggers.cpp
+     ${AVX3_ROOT}/Content/VCUGateKeeper/Source/Generated/PGComplexRequestTriggers.cpp
+     ${AVX3_ROOT}/Content/VCUGateKeeper/Source/Generated/PGRequestTriggers.cpp
+     ${AVX3_ROOT}/Content/VCUGateKeeper/Source/Generated/PGTriggers.cpp
+     ${AVX3_ROOT}/Content/VCUGateKeeper/Source/Generated/VCUGateKeeperDiagnostics.cpp
+     ${AVX3_ROOT}/Content/VCUGateKeeper/Source/Generated/HAL-LinuxSim.cpp
+)
 add_executable(VCUGateKeeper 
      ${AVX3_ROOT}/Content/VCUGateKeeper/Source/GateKeeperFrameFilters.cpp
      ${AVX3_ROOT}/Content/VCUGateKeeper/Source/MainTask.cpp
@@ -36,7 +55,7 @@ add_executable(VCUGateKeeper
      ${AVX3_ROOT}/Platform/HJConsoleApp/Source/LinuxIniParser.cpp #created a copy as was very WIN32
      ${AVX3_ROOT}/Platform/HJConsoleApp/Source/LinuxConfiguration.cpp #created a copy as was very WIN32
 
-     ${AVX3_ROOT}/Content/VCUGateKeeper/Source/Generated/HAL-Linux.cpp #edited - not generated
+     ${AVX3_ROOT}/Content/VCUGateKeeper/Source/Generated/HAL-LinuxSim.cpp
 )
 target_precompile_headers(VCUGateKeeper PRIVATE 
      ${AVX3_ROOT}/Content/Common/Interface/PCH.h
@@ -72,4 +91,4 @@ target_link_libraries(VCUGateKeeper PRIVATE
     SystemModelBase
     XCTypes
 )
-#target_link_options(VCUGateKeeper PRIVATE "-Wl,--unresolved-symbols=ignore-all")
+add_dependencies(VCUGateKeeper VCUGateKeeper_run_external_make)
