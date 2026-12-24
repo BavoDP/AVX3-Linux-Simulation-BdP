@@ -1,13 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 project(PCUBackupControl VERSION 1.0 LANGUAGES CXX)
 
-add_custom_target(PCUBackupControl_run_external_make ALL
-    COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Content/PCUBackupControl/GenerateCode-v2.mk all
-    PYTHON=python3 DOXYGEN=doxygen
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    COMMENT "Running code generation Makefile"
-)
-
 include(${AVX3_ROOT}/BuildTools/cmake/AVX3Common.cmake)
 
 #app specific include directories
@@ -30,7 +23,7 @@ set(PCUBACKUPCONTROL_GENERATED_SOURCES
     ${AVX3_ROOT}/Content/PCUBackupControl/Source/Generated/PGTriggers.cpp
     ${AVX3_ROOT}/Content/PCUBackupControl/Source/Implementations/V2/Generated/HAL-LinuxSim.cpp
 )
-set_source_files_properties(${PCUBACKUPCONTROL_GENERATED_SOURCES} PROPERTIES GENERATED TRUE)
+
 add_executable(PCUBackupControl 
      ${AVX3_ROOT}/Content/PCUBackupControl/Source/BackupAvailabilityManager.cpp
      ${AVX3_ROOT}/Content/PCUBackupControl/Source/BackupAvailabilitySTM.cpp
@@ -108,4 +101,7 @@ target_link_libraries(PCUBackupControl PRIVATE
     SystemModelBase
     XCTypes
 )
-add_dependencies(PCUBackupControl PCUBackupControl_run_external_make)
+avx3_codegen(PCUBackupControl 
+    MAKEFILE GenerateCode-v2.mk
+    OUTPUTS ${PCUBACKUPCONTROL_GENERATED_SOURCES}
+)
