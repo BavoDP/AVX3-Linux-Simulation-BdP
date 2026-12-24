@@ -1,7 +1,7 @@
 
 include(${AVX3_ROOT}/BuildTools/cmake/AVX3CodeGen.cmake)
 
-#HJTYpes
+#AVX3Types
 set(AVX3TYPES_GENERATED_SOURCES
     ${AVX3_ROOT}/Platform/AVX3Types/Source/Generated/Types.cpp
 )

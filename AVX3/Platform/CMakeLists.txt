@@ -3,6 +3,7 @@
 # include all libraries
 add_subdirectory(HJTypes)
 add_subdirectory(AVX3Types)
+add_subdirectory(NMEA0183Types)
 
 # file generation
 
@@ -208,18 +209,6 @@ add_library(HJThrustModels STATIC
 target_link_libraries(HJThrustModels PRIVATE
     HJTypes
 )
-#NMEA0183Types
-set(NMEA0183TYPES_GENERATED_SOURCES
-    ${AVX3_ROOT}/Platform/NMEA0183Types/Source/Generated/Types.cpp
-)
-set_source_files_properties(${NMEA0183TYPES_GENERATED_SOURCES} PROPERTIES GENERATED TRUE)
-set(NMEA0183TYPES_GENERATED_SOURCES
-    ${AVX3_ROOT}/Platform/NMEA0183Types/Source/Generated/Types.cpp
-)
-add_library(NMEA0183Types STATIC
-    ${AVX3_ROOT}/Platform/NMEA0183Types/Source/Generated/Types.cpp
-)
-add_dependencies(NMEA0183Types NMEA0183Types_run_external_make)
 #XCTypes
 set(XCTYPES_GENERATED_SOURCES
     ${AVX3_ROOT}/Platform/XCTypes/Source/Generated/Types.cpp
