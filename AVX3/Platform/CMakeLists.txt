@@ -5,23 +5,9 @@ add_subdirectory(HJTypes)
 add_subdirectory(AVX3Types)
 add_subdirectory(NMEA0183Types)
 add_subdirectory(XCTypes)
-
+add_subdirectory(AVX3Protocol)
 
 # file generation
-
-add_custom_target(XCTypes_run_external_make ALL
-    COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Platform/XCTypes/XCTypes-CodeGen.mk all
-    PYTHON=python3 DOXYGEN=doxygen
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    COMMENT "Running code generation Makefile for XCTypes"
-)
-
-add_custom_target(AVX3Protocol_run_external_make ALL
-    COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Platform/AVX3Protocol/AVX3Protocol-CodeGen.mk all
-    PYTHON=python3 DOXYGEN=doxygen
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    COMMENT "Running code generation Makefile for AVX3Protocol"
-)
 
 add_custom_target(IPCProtocol_run_external_make ALL
     COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Platform/IPCProtocol/IPCProtocol-CodeGen.mk all
@@ -214,21 +200,6 @@ add_library(BaseProtocol STATIC
     ${AVX3_ROOT}/Platform/BaseProtocol/Source/NILEncoderDecoder.cpp
     ${AVX3_ROOT}/Platform/BaseProtocol/Source/NMEA0183Codec.cpp
     ${AVX3_ROOT}/Platform/BaseProtocol/Source/NMEA0183Frame.cpp
-)
-#AVX3Protocol
-set(AVX3PROTOCOL_GENERATED_SOURCES
-    ${AVX3_ROOT}/Platform/AVX3Protocol/Source/Generated/Protocol.cpp
-)
-set_source_files_properties(${AVX3PROTOCOL_GENERATED_SOURCES} PROPERTIES GENERATED TRUE)
-add_library(AVX3Protocol STATIC
-    ${AVX3_ROOT}/Platform/AVX3Protocol/Source/Generated/Protocol.cpp
-)
-add_dependencies(AVX3Protocol AVX3Protocol_run_external_make)
-target_link_libraries(AVX3Protocol PRIVATE
-    HJTypes
-    AVX3Types
-    NMEA0183Types
-    XCTypes
 )
 #IPCProtocol
 set(IPC_PROTOCOL_GENERATED_SOURCES
