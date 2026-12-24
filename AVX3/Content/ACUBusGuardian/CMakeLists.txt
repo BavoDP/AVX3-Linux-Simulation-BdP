@@ -4,7 +4,7 @@ project(ACUBusGuardian VERSION 1.0 LANGUAGES CXX)
 find_program(MAKE_EXE NAMES gmake make)
 
 add_custom_target(run_external_make ALL
-    COMMAND make -w -f ${AVX3_ROOT}/Content/ACUBusGuardian/GenerateCode.mk all
+    COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Content/ACUBusGuardian/GenerateCode.mk all
     PYTHON=python3 DOXYGEN=doxygen
     WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
     COMMENT "Running code generation Makefile"
