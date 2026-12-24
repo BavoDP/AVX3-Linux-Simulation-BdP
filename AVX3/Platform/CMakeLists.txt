@@ -208,7 +208,6 @@ add_library(HJThrustModels STATIC
 target_link_libraries(HJThrustModels PRIVATE
     HJTypes
 )
-add_dependencies(AVX3Types AVX3Types_run_external_make)
 #NMEA0183Types
 set(NMEA0183TYPES_GENERATED_SOURCES
     ${AVX3_ROOT}/Platform/NMEA0183Types/Source/Generated/Types.cpp
