@@ -2,15 +2,9 @@
 
 # include all libraries
 add_subdirectory(HJTypes)
+add_subdirectory(AVX3Types)
 
 # file generation
-
-add_custom_target(AVX3Types_run_external_make ALL
-    COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Platform/AVX3Types/AVX3Types-CodeGen.mk all
-    PYTHON=python3 DOXYGEN=doxygen
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    COMMENT "Running code generation Makefile for AVX3Types"
-)
 
 add_custom_target(NMEA0183Types_run_external_make ALL
     COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Platform/NMEA0183Types/NMEA0183Types-CodeGen.mk all
@@ -212,19 +206,6 @@ add_library(HJThrustModels STATIC
     ${AVX3_ROOT}/Platform/HJThrustModels/Source/VesselModel.cpp
 )
 target_link_libraries(HJThrustModels PRIVATE
-    HJTypes
-)
-#AVX3Types
-set(AVX3TYPES_GENERATED_SOURCES
-    ${AVX3_ROOT}/Platform/AVX3Types/Source/Generated/Types.cpp
-)
-set_source_files_properties(${AVX3TYPES_GENERATED_SOURCES} PROPERTIES GENERATED TRUE)
-add_library(AVX3Types STATIC
-    ${AVX3_ROOT}/Platform/AVX3Types/Source/Convert.cpp
-    ${AVX3_ROOT}/Platform/AVX3Types/Source/Utilities.cpp
-    ${AVX3_ROOT}/Platform/AVX3Types/Source/Generated/Types.cpp
-)
-target_link_libraries(AVX3Types PRIVATE
     HJTypes
 )
 add_dependencies(AVX3Types AVX3Types_run_external_make)
