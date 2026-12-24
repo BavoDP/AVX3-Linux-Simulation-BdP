@@ -7,6 +7,9 @@ add_subdirectory(NMEA0183Types)
 add_subdirectory(XCTypes)
 add_subdirectory(AVX3Protocol)
 add_subdirectory(HJProtocol)
+add_subdirectory(ISO11783Types)
+add_subdirectory(ISO11783Protocol)
+
 
 # file generation
 
@@ -15,13 +18,6 @@ add_custom_target(IPCProtocol_run_external_make ALL
     PYTHON=python3 DOXYGEN=doxygen
     WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
     COMMENT "Running code generation Makefile for IPCProtocol"
-)
-
-add_custom_target(ISO11783Types_run_external_make ALL
-    COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Platform/ISO11783Types/ISO11783Types-CodeGen.mk all
-    PYTHON=python3 DOXYGEN=doxygen
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    COMMENT "Running code generation Makefile for ISO11783Types"
 )
 
 add_custom_target(ISO11783Protocol_run_external_make ALL
@@ -208,27 +204,6 @@ target_link_libraries(IPCProtocol PRIVATE
     BaseProtocol
 )
 add_dependencies(IPCProtocol IPCProtocol_run_external_make)
-#ISO11783Types
-set(ISO11783TYPES_GENERATED_SOURCES
-    ${AVX3_ROOT}/Platform/ISO11783Types/Source/Generated/Types.cpp
-)
-set_source_files_properties(${ISO11783TYPES_GENERATED_SOURCES} PROPERTIES GENERATED TRUE)
-add_library(ISO11783Types STATIC
-    ${ISO11783TYPES_GENERATED_SOURCES}
-)
-add_dependencies(ISO11783Types ISO11783Types_run_external_make)
-#ISO11783Protocol
-set(ISO11783PROTOCOL_GENERATED_SOURCES
-    ${AVX3_ROOT}/Platform/ISO11783Protocol/Source/Generated/Protocol.cpp
-)
-set_source_files_properties(${ISO11783PROTOCOL_GENERATED_SOURCES} PROPERTIES GENERATED TRUE)
-add_library(ISO11783Protocol STATIC
-    ${ISO11783PROTOCOL_GENERATED_SOURCES}
-)
-target_link_libraries(ISO11783Protocol PRIVATE
-    ISO11783Types
-)
-add_dependencies(ISO11783Protocol ISO11783Protocol_run_external_make)
 #NMEA0183Protocol
 set(NMEA0183PROTOCOL_GENERATED_SOURCES
     ${AVX3_ROOT}/Platform/NMEA0183Protocol/Source/Generated/Protocol.cpp
