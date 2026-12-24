@@ -1,21 +1,8 @@
 cmake_minimum_required(VERSION 3.16)
 project(JCUControl VERSION 1.0 LANGUAGES CXX)
 
-add_custom_target(JetControlCommon_run_external_make ALL
-    COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Content/JetControlCommon/GenerateCode.mk all
-    PYTHON=python3 DOXYGEN=doxygen
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../JetControlCommon/
-    COMMENT "Running code generation Makefile"
-)
-
-add_custom_target(JCUControl_run_external_make ALL
-    COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Content/JCUControl/GenerateCode.mk all
-    PYTHON=python3 DOXYGEN=doxygen
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    COMMENT "Running code generation Makefile"
-)
-
 include(${AVX3_ROOT}/BuildTools/cmake/AVX3Common.cmake)
+include(${AVX3_ROOT}/BuildTools/cmake/AVX3CodeGen.cmake)
 
 #app specific include directories
 include_directories(
@@ -24,43 +11,6 @@ include_directories(
     ${AVX3_ROOT}/Content/JCUControl/Source
 )
 
-#JetControlCommon
-set(JETCONTROLCOMMON_GENERATED_SOURCES
-     ${AVX3_ROOT}/Content/JetControlCommon/Source/Generated/BaseCaptureEndStopSTM.cpp
-     ${AVX3_ROOT}/Content/JetControlCommon/Source/Generated/BaseFindEndStopSTM.cpp
-     ${AVX3_ROOT}/Content/JetControlCommon/Source/Generated/BaseFindMovementSTM.cpp
-     ${AVX3_ROOT}/Content/JetControlCommon/Source/Generated/BaseGoToPositionSTM.cpp
-     ${AVX3_ROOT}/Content/JetControlCommon/Source/Generated/BaseJetAxisSupervisorSTM.cpp
-)
-set_source_files_properties(${JETCONTROLCOMMON_GENERATED_SOURCES} PROPERTIES GENERATED TRUE)
-add_library(JetControlCommon STATIC
-     ${AVX3_ROOT}/Content/JetControlCommon/Source/CaptureEndStopSTM.cpp
-     ${AVX3_ROOT}/Content/JetControlCommon/Source/FindEndStopSTM.cpp
-     ${AVX3_ROOT}/Content/JetControlCommon/Source/FindMovementSTM.cpp
-     ${AVX3_ROOT}/Content/JetControlCommon/Source/GoToPositionSTM.cpp
-     ${AVX3_ROOT}/Content/JetControlCommon/Source/Interpolator.cpp
-     ${AVX3_ROOT}/Content/JetControlCommon/Source/JetAxesManager.cpp
-     ${AVX3_ROOT}/Content/JetControlCommon/Source/JetAxisController.cpp
-     ${AVX3_ROOT}/Content/JetControlCommon/Source/JetAxisSupervisorSTM.cpp
-     ${AVX3_ROOT}/Content/JetControlCommon/Source/JetControlParameters.cpp
-     ${AVX3_ROOT}/Content/JetControlCommon/Source/JetLocationLamp.cpp
-     ${AVX3_ROOT}/Content/JetControlCommon/Source/JetOilMonitor.cpp
-     ${AVX3_ROOT}/Content/JetControlCommon/Source/JetSetupSlave.cpp
-     ${AVX3_ROOT}/Content/JetControlCommon/Source/JetShaftSpeedMonitor.cpp
-     ${AVX3_ROOT}/Content/JetControlCommon/Source/Generated/BaseCaptureEndStopSTM.cpp
-     ${AVX3_ROOT}/Content/JetControlCommon/Source/Generated/BaseFindEndStopSTM.cpp
-     ${AVX3_ROOT}/Content/JetControlCommon/Source/Generated/BaseFindMovementSTM.cpp
-     ${AVX3_ROOT}/Content/JetControlCommon/Source/Generated/BaseGoToPositionSTM.cpp
-     ${AVX3_ROOT}/Content/JetControlCommon/Source/Generated/BaseJetAxisSupervisorSTM.cpp
-)
-target_link_libraries(JetControlCommon PRIVATE
-    AVX3Protocol
-    AVX3Types
-    HJTypes
-    NMEA2000Protocol
-    Common
-)
-add_dependencies(JetControlCommon JetControlCommon_run_external_make)
 #JCUControl
 set(JCUCONTROL_GENERATED_SOURCES
      ${AVX3_ROOT}/Content/JCUControl/Source/Generated/FunctionTriggers.cpp
@@ -74,7 +24,6 @@ set(JCUCONTROL_GENERATED_SOURCES
      ${AVX3_ROOT}/Content/JCUControl/Source/Generated/PGTriggers.cpp
      ${AVX3_ROOT}/Content/JCUControl/Source/Generated/HAL-LinuxSim.cpp
 )
-set_source_files_properties(${JCUCONTROL_GENERATED_SOURCES} PROPERTIES GENERATED TRUE)
 add_executable(JCUControl 
      ${AVX3_ROOT}/Content/JCUControl/Source/Context.cpp
      ${AVX3_ROOT}/Content/JCUControl/Source/JCUControl.cpp
@@ -143,4 +92,6 @@ target_link_libraries(JCUControl PRIVATE
     SystemModelBase
     XCTypes
 )
-add_dependencies(JCUControl JCUControl_run_external_make)
+avx3_codegen(JCUControl 
+    OUTPUTS ${JCUCONTROL_GENERATED_SOURCES}
+)
