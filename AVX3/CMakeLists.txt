@@ -5,6 +5,8 @@ cmake_minimum_required(VERSION 3.16)
 project(AVX3LinuxSimulators LANGUAGES CXX)
 
 get_filename_component(AVX3_ROOT "${CMAKE_CURRENT_LIST_DIR}" ABSOLUTE)
+find_program(MAKE_EXE NAMES gmake make)
+
 
 add_subdirectory(Content/ACUBusGuardian)
 add_subdirectory(Content/BIUConsole)

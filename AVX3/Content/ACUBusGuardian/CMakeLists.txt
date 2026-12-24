@@ -1,9 +1,7 @@
 cmake_minimum_required(VERSION 3.16)
 project(ACUBusGuardian VERSION 1.0 LANGUAGES CXX)
 
-find_program(MAKE_EXE NAMES gmake make)
-
-add_custom_target(run_external_make ALL
+add_custom_target(ACUBusGuardian_run_external_make ALL
     COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Content/ACUBusGuardian/GenerateCode.mk all
     PYTHON=python3 DOXYGEN=doxygen
     WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
@@ -94,5 +92,5 @@ target_link_libraries(ACUBusGuardian     PRIVATE
     SystemModelBase
     XCTypes
 )
-add_dependencies(ACUBusGuardian run_external_make)
+add_dependencies(ACUBusGuardian ACUBusGuardian_run_external_make)
 
