@@ -2,6 +2,7 @@ cmake_minimum_required(VERSION 3.16)
 project(PCUBackupControl VERSION 1.0 LANGUAGES CXX)
 
 include(${AVX3_ROOT}/BuildTools/cmake/AVX3Common.cmake)
+include(${AVX3_ROOT}/BuildTools/cmake/AVX3CodeGen.cmake)
 
 #app specific include directories
 include_directories(
