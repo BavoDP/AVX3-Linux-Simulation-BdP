@@ -5,6 +5,8 @@ add_subdirectory(HJTypes)
 add_subdirectory(AVX3Types)
 add_subdirectory(NMEA0183Types)
 add_subdirectory(NMEA2000Types)
+add_subdirectory(NMEA0183Protocol)
+add_subdirectory(NMEA2000Protocol)
 add_subdirectory(XCTypes)
 add_subdirectory(AVX3Protocol)
 add_subdirectory(HJProtocol)
@@ -26,20 +28,6 @@ add_custom_target(ISO11783Protocol_run_external_make ALL
     PYTHON=python3 DOXYGEN=doxygen
     WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
     COMMENT "Running code generation Makefile for ISO11783Protocol"
-)
-
-add_custom_target(NMEA0183Protocol_run_external_make ALL
-    COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Platform/NMEA0183Protocol/NMEA0183Protocol-CodeGen.mk all
-    PYTHON=python3 DOXYGEN=doxygen
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    COMMENT "Running code generation Makefile for NMEA0183Protocol"
-)
-
-add_custom_target(NMEA2000Protocol_run_external_make ALL
-    COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Platform/NMEA2000Protocol/NMEA2000Protocol-CodeGen.mk all
-    PYTHON=python3 DOXYGEN=doxygen
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    COMMENT "Running code generation Makefile for NMEA2000Protocol"
 )
 
 add_custom_target(AVX3MemoryStructures_run_external_make ALL
@@ -198,32 +186,6 @@ target_link_libraries(IPCProtocol PRIVATE
     BaseProtocol
 )
 add_dependencies(IPCProtocol IPCProtocol_run_external_make)
-#NMEA0183Protocol
-set(NMEA0183PROTOCOL_GENERATED_SOURCES
-    ${AVX3_ROOT}/Platform/NMEA0183Protocol/Source/Generated/Protocol.cpp
-)
-set_source_files_properties(${NMEA0183PROTOCOL_GENERATED_SOURCES} PROPERTIES GENERATED TRUE)
-add_library(NMEA0183Protocol STATIC
-    ${NMEA0183PROTOCOL_GENERATED_SOURCES}
-)
-target_link_libraries(NMEA0183Protocol PRIVATE
-    HJTypes
-    NMEA0183Types
-)
-add_dependencies(NMEA0183Protocol NMEA0183Protocol_run_external_make)
-#NMEA2000Protocol
-set(NMEA2000PROTOCOL_GENERATED_SOURCES
-    ${AVX3_ROOT}/Platform/NMEA2000Protocol/Source/Generated/Protocol.cpp
-)
-set_source_files_properties(${NMEA2000PROTOCOL_GENERATED_SOURCES} PROPERTIES GENERATED TRUE)
-add_library(NMEA2000Protocol STATIC
-    ${NMEA2000PROTOCOL_GENERATED_SOURCES}
-)
-target_link_libraries(NMEA2000Protocol PRIVATE
-    NMEA2000Types
-    HJDataUtilities
-)
-add_dependencies(NMEA2000Protocol NMEA2000Protocol_run_external_make)
 #NMEA2000Comms
 add_library(NMEA2000Comms STATIC
      ${AVX3_ROOT}/Platform/NMEA2000Comms/Source/Commander.cpp
