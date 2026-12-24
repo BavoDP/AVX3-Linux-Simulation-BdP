@@ -315,28 +315,28 @@ namespace HamJet::Types
 % for myenum in doc.codemodel.enums:
     % if myenum.default is not None:
         % if myenum.default.isdigit():
-    template <>
-    constexpr inline ${doc.codemodel.codename}::${myenum.codename} Default<${doc.codemodel.codename}::${myenum.codename}>()
+    template<>
+    inline constexpr ${doc.codemodel.codename}::${myenum.codename} Default<${doc.codemodel.codename}::${myenum.codename}>()
     {
         return ${doc.codemodel.codename}::${myenum.codename}{ ${myenum.default} };
     }
 
         % else:
-    template <>
-    constexpr inline ${doc.codemodel.codename}::${myenum.codename} Default<${doc.codemodel.codename}::${myenum.codename}>()
+    template<>
+    inline constexpr ${doc.codemodel.codename}::${myenum.codename} Default<${doc.codemodel.codename}::${myenum.codename}>()
     {
         return ${doc.codemodel.codename}::${myenum.codename}::${myenum.default};
     }
         % endif
     % endif
     template<>
-    constexpr inline uint32_t Width<${doc.codemodel.codename}::${myenum.codename}>()
+    inline constexpr uint32_t Width<${doc.codemodel.codename}::${myenum.codename}>()
     {
         return ${doc.codemodel.codename}::${myenum.codename}Width;
     }
 
     template<>
-    constexpr inline bool IsValid( ${doc.codemodel.codename}::${myenum.codename} value )
+    inline constexpr bool IsValid( ${doc.codemodel.codename}::${myenum.codename} value )
     {
     % if len(myenum.entries) != 0:
         switch ( value )
@@ -371,7 +371,7 @@ namespace HamJet::Types
 
     % if myenum.bigEndian:
     template<>
-    constexpr inline bool HamJet::Types::IsBigEndian<${doc.codemodel.codename}::${myenum.codename}, true>() { return true; }
+    inline constexpr bool HamJet::Types::IsBigEndian<${doc.codemodel.codename}::${myenum.codename}, true>() { return true; }
     % endif
 
 %endfor
