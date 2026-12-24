@@ -1,6 +1,13 @@
 cmake_minimum_required(VERSION 3.16)
 project(SDUDisplay VERSION 1.0 LANGUAGES CXX)
 
+add_custom_target(SDUDisplay_run_external_make ALL
+    COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Content/SDUDisplay/GenerateCode.mk all
+    PYTHON=python3 DOXYGEN=doxygen
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+    COMMENT "Running code generation Makefile"
+)
+
 include(${AVX3_ROOT}/BuildTools/cmake/AVX3Common.cmake)
 
 #app specific include directories
@@ -9,6 +16,22 @@ include_directories(
 )
 
 #SDUDisplay
+set(SDUDISPLAY_GENERATED_SOURCES
+     ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/BaseMainAreaSTM.cpp
+     ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/BaseSoftwareUpdateSTM.cpp
+     ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/DisplayNotificationDatabase.cpp
+     ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/LinuxFunctionTriggers.cpp #not generated -> needs to be
+     ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/NetworkPools-Win32.cpp
+     ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/NetworkStack.cpp
+     ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/LinuxPeriodicTriggers.cpp #not generated -> needs to be
+     ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/PGCommandTriggers.cpp
+     ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/PGComplexRequestTriggers.cpp
+     ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/PGRequestTriggers.cpp
+     ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/LinuxPGTriggers.cpp
+     ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/SDUDisplayDiagnostics.cpp
+    ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/HAL-LinuxSim.cpp
+)
+set_source_files_properties(${SDUDISPLAY_GENERATED_SOURCES} PROPERTIES GENERATED TRUE)
 add_executable(SDUDisplay 
      ${AVX3_ROOT}/Content/SDUDisplay/Source/Context.cpp
     # ${AVX3_ROOT}/Content/SDUDisplay/Source/DisplayButtonManager.cpp
@@ -77,7 +100,7 @@ add_executable(SDUDisplay
      ${AVX3_ROOT}/Platform/HJConsoleApp/Source/LinuxIniParser.cpp #created a copy as was very WIN32
      ${AVX3_ROOT}/Platform/HJConsoleApp/Source/LinuxConfiguration.cpp #created a copy as was very WIN32
 
-     ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/HAL-LinuxSim.cpp #edited - not generated - there is already a HAL-Linux.cpp for the SDU hardware
+     ${AVX3_ROOT}/Content/SDUDisplay/Source/Generated/HAL-LinuxSim.cpp
 )
 target_precompile_headers(SDUDisplay PRIVATE 
      ${AVX3_ROOT}/Content/Common/Interface/PCH.h
@@ -115,4 +138,4 @@ target_link_libraries(SDUDisplay PRIVATE
     SystemModelBase
     XCTypes
 )
-#target_link_options(SDUDisplay PRIVATE "-Wl,--unresolved-symbols=ignore-all")
+add_dependencies(SDUDisplay SDUDisplay_run_external_make)

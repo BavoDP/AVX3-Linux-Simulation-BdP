@@ -1,6 +1,13 @@
 cmake_minimum_required(VERSION 3.16)
 project(SDUAPI VERSION 1.0 LANGUAGES CXX)
 
+add_custom_target(SDUAPI_run_external_make ALL
+    COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Content/SDUAPI/GenerateCode.mk all
+    PYTHON=python3 DOXYGEN=doxygen
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+    COMMENT "Running code generation Makefile"
+)
+
 include(${AVX3_ROOT}/BuildTools/cmake/AVX3Common.cmake)
 
 #app specific include directories
@@ -9,6 +16,19 @@ include_directories(
 )
 
 #SDUAPI
+set(SDUAPI_GENERATED_SOURCES
+    ${AVX3_ROOT}/Content/SDUAPI/Source/Generated/FunctionTriggers.cpp
+    ${AVX3_ROOT}/Content/SDUAPI/Source/Generated/NetworkPools-Win32.cpp
+    ${AVX3_ROOT}/Content/SDUAPI/Source/Generated/NetworkStack.cpp
+    ${AVX3_ROOT}/Content/SDUAPI/Source/Generated/PeriodicTriggers.cpp
+    ${AVX3_ROOT}/Content/SDUAPI/Source/Generated/PGCommandTriggers.cpp
+    ${AVX3_ROOT}/Content/SDUAPI/Source/Generated/PGComplexRequestTriggers.cpp
+    ${AVX3_ROOT}/Content/SDUAPI/Source/Generated/PGRequestTriggers.cpp
+    ${AVX3_ROOT}/Content/SDUAPI/Source/Generated/PGTriggers.cpp
+    ${AVX3_ROOT}/Content/SDUAPI/Source/Generated/SDUAPIDiagnostics.cpp
+    ${AVX3_ROOT}/Content/SDUAPI/Source/Generated/HAL-LinuxSim.cpp
+)
+set_source_files_properties(${SDUAPI_GENERATED_SOURCES} PROPERTIES GENERATED TRUE)
 add_executable(SDUAPI 
      ${AVX3_ROOT}/Content/SDUAPI/Source/APIModelManager.cpp
      ${AVX3_ROOT}/Content/SDUAPI/Source/APISourceManager.cpp
@@ -45,7 +65,7 @@ add_executable(SDUAPI
      ${AVX3_ROOT}/Platform/HJConsoleApp/Source/LinuxIniParser.cpp #created a copy as was very WIN32
      ${AVX3_ROOT}/Platform/HJConsoleApp/Source/LinuxConfiguration.cpp #created a copy as was very WIN32
 
-     ${AVX3_ROOT}/Content/SDUAPI/Source/Generated/HAL-Linux.cpp #edited - not generated
+     ${AVX3_ROOT}/Content/SDUAPI/Source/Generated/HAL-LinuxSim.cpp
 )
 target_precompile_headers(SDUAPI PRIVATE 
      ${AVX3_ROOT}/Content/Common/Interface/PCH.h
@@ -82,4 +102,4 @@ target_link_libraries(SDUAPI PRIVATE
     SystemModelBase
     XCTypes
 )
-#target_link_options(SDUAPI PRIVATE "-Wl,--unresolved-symbols=ignore-all")
+add_dependencies(SDUAPI SDUAPI_run_external_make)
