@@ -30,6 +30,7 @@ set(VCUGATEKEEPER_GENERATED_SOURCES
      ${AVX3_ROOT}/Content/VCUGateKeeper/Source/Generated/VCUGateKeeperDiagnostics.cpp
      ${AVX3_ROOT}/Content/VCUGateKeeper/Source/Generated/HAL-LinuxSim.cpp
 )
+set_source_files_properties(${VCUGATEKEEPER_GENERATED_SOURCES} PROPERTIES GENERATED TRUE)
 add_executable(VCUGateKeeper 
      ${AVX3_ROOT}/Content/VCUGateKeeper/Source/GateKeeperFrameFilters.cpp
      ${AVX3_ROOT}/Content/VCUGateKeeper/Source/MainTask.cpp
