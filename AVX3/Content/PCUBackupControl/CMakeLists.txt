@@ -108,4 +108,4 @@ target_link_libraries(PCUBackupControl PRIVATE
     SystemModelBase
     XCTypes
 )
-add_dependencies(PCUBackupControl PCRUBackupControl_run_external_make)
+add_dependencies(PCUBackupControl PCUBackupControl_run_external_make)
