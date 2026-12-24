@@ -6,6 +6,7 @@ add_subdirectory(AVX3Types)
 add_subdirectory(NMEA0183Types)
 add_subdirectory(XCTypes)
 add_subdirectory(AVX3Protocol)
+add_subdirectory(HJProtocol)
 
 # file generation
 
@@ -14,13 +15,6 @@ add_custom_target(IPCProtocol_run_external_make ALL
     PYTHON=python3 DOXYGEN=doxygen
     WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
     COMMENT "Running code generation Makefile for IPCProtocol"
-)
-
-add_custom_target(HJProtocol_run_external_make ALL
-    COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Platform/HJProtocol/HJProtocol-CodeGen.mk all
-    PYTHON=python3 DOXYGEN=doxygen
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    COMMENT "Running code generation Makefile for HJProtocol"
 )
 
 add_custom_target(ISO11783Types_run_external_make ALL
@@ -214,18 +208,6 @@ target_link_libraries(IPCProtocol PRIVATE
     BaseProtocol
 )
 add_dependencies(IPCProtocol IPCProtocol_run_external_make)
-#HJProtocol
-set(HJPROTOCOL_GENERATED_SOURCES
-    ${AVX3_ROOT}/Platform/HJProtocol/Source/Generated/Protocol.cpp
-)
-set_source_files_properties(${HJPROTOCOL_GENERATED_SOURCES} PROPERTIES GENERATED TRUE)
-add_library(HJProtocol STATIC
-    ${AVX3_ROOT}/Platform/HJProtocol/Source/Generated/Protocol.cpp
-)
-target_link_libraries(HJProtocol PRIVATE
-    HJTypes
-)
-add_dependencies(HJProtocol HJProtocol_run_external_make)
 #ISO11783Types
 set(ISO11783TYPES_GENERATED_SOURCES
     ${AVX3_ROOT}/Platform/ISO11783Types/Source/Generated/Types.cpp
