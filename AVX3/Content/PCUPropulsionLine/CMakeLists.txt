@@ -1,6 +1,20 @@
 cmake_minimum_required(VERSION 3.16)
 project(PCUPropulsionLine VERSION 1.0 LANGUAGES CXX)
 
+add_custom_target(PropulsionControlCommon_run_external_make ALL
+    COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Content/PropulsionControlCommon/GenerateCode.mk all
+    PYTHON=python3 DOXYGEN=doxygen
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+    COMMENT "Running code generation Makefile"
+)
+
+add_custom_target(PCUPropulsionLine_run_external_make ALL
+    COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Content/PCUPropulsionLine/GenerateCode-v2.mk all
+    PYTHON=python3 DOXYGEN=doxygen
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+    COMMENT "Running code generation Makefile"
+)
+
 include(${AVX3_ROOT}/BuildTools/cmake/AVX3Common.cmake)
 
 #app specific include directories
@@ -12,6 +26,17 @@ include_directories(
 )
 
 #PropulsionControlCommon
+set(PROPULSIONCONTROLCOMMON_GENERATED_SOURCES
+     ${AVX3_ROOT}/Content/PropulsionControlCommon/Source/Generated/BaseExternalHybridPowerModeSTM.cpp
+     ${AVX3_ROOT}/Content/PropulsionControlCommon/Source/Generated/BaseFFSInterfaceSTM.cpp
+     ${AVX3_ROOT}/Content/PropulsionControlCommon/Source/Generated/BaseGearboxSTM.cpp
+     ${AVX3_ROOT}/Content/PropulsionControlCommon/Source/Generated/BaseMeasureEndStopsSTM.cpp
+     ${AVX3_ROOT}/Content/PropulsionControlCommon/Source/Generated/BaseMeasureIDeadbandSTM.cpp
+     ${AVX3_ROOT}/Content/PropulsionControlCommon/Source/Generated/BaseParallelHybridPowerModeSTM.cpp
+     ${AVX3_ROOT}/Content/PropulsionControlCommon/Source/Generated/BasePropulsionLineModeSTM.cpp
+     ${AVX3_ROOT}/Content/PropulsionControlCommon/Source/Generated/BaseShaftBrakeSTM.cpp
+)
+set_source_files_properties(${PROPULSIONCONTROLCOMMON_GENERATED_SOURCES} PROPERTIES GENERATED TRUE)
 add_library(PropulsionControlCommon STATIC
      ${AVX3_ROOT}/Content/PropulsionControlCommon/Source/AuxiliaryElectricTransmission.cpp
      ${AVX3_ROOT}/Content/PropulsionControlCommon/Source/AuxiliaryRelayManager.cpp
@@ -87,7 +112,21 @@ target_link_libraries(PropulsionControlCommon PRIVATE
     NMEA2000Protocol
     Common
 )
+add_dependencies(PropulsionControlCommon PropulsionControlCommon_run_external_make)
 #PCUPropulsionLine
+set(PCUPROPULSIONLINE_GENERATED_SOURCES
+     ${AVX3_ROOT}/Content/PCUPropulsionLine/Source/Generated/FunctionTriggers.cpp
+     ${AVX3_ROOT}/Content/PCUPropulsionLine/Source/Generated/NetworkPools-Win32.cpp
+     ${AVX3_ROOT}/Content/PCUPropulsionLine/Source/Generated/NetworkStack.cpp
+     ${AVX3_ROOT}/Content/PCUPropulsionLine/Source/Generated/PCUPropulsionLineDiagnostics.cpp
+     ${AVX3_ROOT}/Content/PCUPropulsionLine/Source/Generated/PeriodicTriggers.cpp
+     ${AVX3_ROOT}/Content/PCUPropulsionLine/Source/Generated/PGCommandTriggers.cpp
+     ${AVX3_ROOT}/Content/PCUPropulsionLine/Source/Generated/PGComplexRequestTriggers.cpp
+     ${AVX3_ROOT}/Content/PCUPropulsionLine/Source/Generated/PGRequestTriggers.cpp
+     ${AVX3_ROOT}/Content/PCUPropulsionLine/Source/Generated/PGTriggers.cpp
+     ${AVX3_ROOT}/Content/PCUPropulsionLine/Source/Implementations/V2/Generated/HAL-LinuxSim.cpp
+)
+set_source_files_properties(${PCUPROPULSIONLINE_GENERATED_SOURCES} PROPERTIES GENERATED TRUE)
 add_executable(PCUPropulsionLine 
      ${AVX3_ROOT}/Content/PCUPropulsionLine/Source/Context.cpp
      ${AVX3_ROOT}/Content/PCUPropulsionLine/Source/ControlSyncManager.cpp
@@ -127,7 +166,7 @@ add_executable(PCUPropulsionLine
      ${AVX3_ROOT}/Platform/HJConsoleApp/Source/LinuxIniParser.cpp #created a copy as was very WIN32
      ${AVX3_ROOT}/Platform/HJConsoleApp/Source/LinuxConfiguration.cpp #created a copy as was very WIN32
 
-     ${AVX3_ROOT}/Content/PCUPropulsionLine/Source/Implementations/V2/Generated/HAL-Linux.cpp #edited - not generated
+     ${AVX3_ROOT}/Content/PCUPropulsionLine/Source/Implementations/V2/Generated/HAL-LinuxSim.cpp
 )
 target_precompile_headers(PCUPropulsionLine PRIVATE 
      ${AVX3_ROOT}/Content/Common/Interface/PCH.h
@@ -165,4 +204,4 @@ target_link_libraries(PCUPropulsionLine PRIVATE
     SystemModelBase
     XCTypes
 )
-#target_link_options(PCUPropulsionLine PRIVATE "-Wl,--unresolved-symbols=ignore-all")
+add_dependencies(PCUPropulsionLine PCUPropulsionLine_run_external_make)
