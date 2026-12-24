@@ -71,6 +71,7 @@ BUILD_NUMBER ?= 0
 # Triggers src
 TRIGGERS =  PeriodicTriggers.cpp
 TRIGGERS += FunctionTriggers.cpp
+TRIGGERS += LinuxFunctionTriggers.cpp
 
 PGTRIGGERS = PGTriggers.cpp
 PGTRIGGERS += PGRequestTriggers.cpp
@@ -85,7 +86,7 @@ all: Triggers NOTIFICATION HAL DIAGNOSTICS PARAMETERS NETWORK Version
 # Triggers is dependent on DIAGNOSTICS (& PARAMETERS) because we need to generate the xxxDiagnostics.h file *before* running
 # Doxygen so that the diagnostic request handlers get hooked to the appropriate trigger.
 Triggers: DIAGNOSTICS PARAMETERS $(TARGETDIR)Attributes.xml $(TRIGGERTIMESTAMPS) $(PGTRIGGERTIMESTAMPS)
-HAL: $(TARGETDIR)HAL-STM32F4xx.cpp $(TARGETDIR)HAL-Win32.cpp $(TARGETDIR)HWMap.h
+HAL: $(TARGETDIR)HAL-STM32F4xx.cpp $(TARGETDIR)HAL-Win32.cpp $(TARGETDIR)HAL-LinuxSim.cpp $(TARGETDIR)HWMap.h
 NOTIFICATION: $(TARGETDIR)LocalNotificationDatabase.cpp $(TARGETDIR)LocalNotificationIDTextMap.cpp
 DIAGNOSTICS: $(TARGETDIR)$(NODENAME)Diagnostics.h $(TARGETDIR)$(NODENAME)Diagnostics.cpp
 PARAMETERS: $(TARGETDIR)Parameters.h $(TARGETDIR)Parameters.cpp
@@ -126,6 +127,11 @@ $(TARGETDIR)HAL-Win32.cpp: $(HALXMLFILE) $(HALOVERRIDEXMLFILE) $(HALGENTEMPLATED
 	mkdir -p $(TARGETDIR)
 	$(PYTHON) $(HALGENSOURCEDIR)HALGen.py -t $(HALGENTEMPLATEDIR)HAL-Win32.cpp.tmpl -o $(TARGETDIR)HAL-Win32.cpp $(HALXMLFILE) $(HALOVERRIDEXMLFILE)
 	$(PYTHON) $(GENRESTYLER) $(TARGETDIR)HAL-Win32.cpp $(TARGETDIR)HAL-Win32.cpp
+
+$(TARGETDIR)HAL-LinuxSim.cpp: $(HALXMLFILE) $(HALOVERRIDEXMLFILE) $(HALGENTEMPLATEDIR)HAL-LinuxSim.cpp.tmpl
+	mkdir -p $(TARGETDIR)
+	$(PYTHON) $(HALGENSOURCEDIR)HALGen.py -t $(HALGENTEMPLATEDIR)HAL-LinuxSim.cpp.tmpl -o $(TARGETDIR)HAL-LinuxSim.cpp $(HALXMLFILE) $(HALOVERRIDEXMLFILE)
+	$(PYTHON) $(GENRESTYLER) $(TARGETDIR)HAL-LinuxSim.cpp $(TARGETDIR)HAL-LinuxSim.cpp
 
 $(TARGETDIR)HWMap.h: $(HALXMLFILE) $(HALOVERRIDEXMLFILE) $(HALGENTEMPLATEDIR)HWMap.h.tmpl
 	mkdir -p $(TARGETDIR)
