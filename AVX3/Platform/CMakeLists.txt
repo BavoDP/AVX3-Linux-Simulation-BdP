@@ -17,6 +17,41 @@ add_custom_target(AVX3Types_run_external_make ALL
     COMMENT "Running code generation Makefile for AVX3Types"
 )
 
+add_custom_target(NMEA0183Types_run_external_make ALL
+    COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Platform/NMEA0183Types/NMEA0183Types-CodeGen.mk all
+    PYTHON=python3 DOXYGEN=doxygen
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+    COMMENT "Running code generation Makefile for NMEA0183Types"
+)
+
+add_custom_target(XCTypes_run_external_make ALL
+    COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Platform/XCTypes/XCTypes-CodeGen.mk all
+    PYTHON=python3 DOXYGEN=doxygen
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+    COMMENT "Running code generation Makefile for XCTypes"
+)
+
+add_custom_target(AVX3Protocol_run_external_make ALL
+    COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Platform/AVX3Protocol/AVX3Protocol-CodeGen.mk all
+    PYTHON=python3 DOXYGEN=doxygen
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+    COMMENT "Running code generation Makefile for AVX3Protocol"
+)
+
+add_custom_target(IPCProtocol_run_external_make ALL
+    COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Platform/IPCProtocol/IPCProtocol-CodeGen.mk all
+    PYTHON=python3 DOXYGEN=doxygen
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+    COMMENT "Running code generation Makefile for IPCProtocol"
+)
+
+add_custom_target(HJProtocol_run_external_make ALL
+    COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Platform/HJProtocol/HJProtocol-CodeGen.mk all
+    PYTHON=python3 DOXYGEN=doxygen
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+    COMMENT "Running code generation Makefile for HJProtocol"
+)
+
 #Libraries
 
 #HamRTime
@@ -131,14 +166,27 @@ target_link_libraries(AVX3Types PRIVATE
 )
 add_dependencies(AVX3Types AVX3Types_run_external_make)
 #NMEA0183Types
+set(NMEA0183TYPES_GENERATED_SOURCES
+    ${AVX3_ROOT}/Platform/NMEA0183Types/Source/Generated/Types.cpp
+)
+set_source_files_properties(${NMEA0183TYPES_GENERATED_SOURCES} PROPERTIES GENERATED TRUE)
+set(NMEA0183TYPES_GENERATED_SOURCES
+    ${AVX3_ROOT}/Platform/NMEA0183Types/Source/Generated/Types.cpp
+)
 add_library(NMEA0183Types STATIC
     ${AVX3_ROOT}/Platform/NMEA0183Types/Source/Generated/Types.cpp
 )
+add_dependencies(NMEA0183Types NMEA0183Types_run_external_make)
 #XCTypes
+set(XCTYPES_GENERATED_SOURCES
+    ${AVX3_ROOT}/Platform/XCTypes/Source/Generated/Types.cpp
+)
+set_source_files_properties(${XCTYPES_GENERATED_SOURCES} PROPERTIES GENERATED TRUE)
 add_library(XCTypes STATIC
     ${AVX3_ROOT}/Platform/XCTypes/Source/Utilities.cpp
     ${AVX3_ROOT}/Platform/XCTypes/Source/Generated/Types.cpp
 )
+add_dependencies(XCTypes XCTypes_run_external_make)
 #BaseProtocol
 add_library(BaseProtocol STATIC
     ${AVX3_ROOT}/Platform/BaseProtocol/Source/EncodedFields.cpp
@@ -151,9 +199,14 @@ add_library(BaseProtocol STATIC
     ${AVX3_ROOT}/Platform/BaseProtocol/Source/NMEA0183Frame.cpp
 )
 #AVX3Protocol
+set(AVX3PROTOCOL_GENERATED_SOURCES
+    ${AVX3_ROOT}/Platform/AVX3Protocol/Source/Generated/Protocol.cpp
+)
+set_source_files_properties(${AVX3PROTOCOL_GENERATED_SOURCES} PROPERTIES GENERATED TRUE)
 add_library(AVX3Protocol STATIC
     ${AVX3_ROOT}/Platform/AVX3Protocol/Source/Generated/Protocol.cpp
 )
+add_dependencies(AVX3Protocol AVX3Protocol_run_external_make)
 target_link_libraries(AVX3Protocol PRIVATE
     HJTypes
     AVX3Types
@@ -161,6 +214,10 @@ target_link_libraries(AVX3Protocol PRIVATE
     XCTypes
 )
 #IPCProtocol
+set(IPC_PROTOCOL_GENERATED_SOURCES
+    ${AVX3_ROOT}/Platform/IPCProtocol/Source/Generated/Protocol.cpp
+)
+set_source_files_properties(${IPC_PROTOCOL_GENERATED_SOURCES} PROPERTIES GENERATED TRUE )
 add_library(IPCProtocol STATIC
     ${AVX3_ROOT}/Platform/IPCProtocol/Source/Generated/Protocol.cpp
 )
@@ -168,13 +225,19 @@ target_link_libraries(IPCProtocol PRIVATE
     HJTypes
     BaseProtocol
 )
+add_dependencies(IPCProtocol IPCProtocol_run_external_make)
 #HJProtocol
+set(HJPROTOCOL_GENERATED_SOURCES
+    ${AVX3_ROOT}/Platform/HJProtocol/Source/Generated/Protocol.cpp
+)
+set_source_files_properties(${HJPROTOCOL_GENERATED_SOURCES} PROPERTIES GENERATED TRUE)
 add_library(HJProtocol STATIC
     ${AVX3_ROOT}/Platform/HJProtocol/Source/Generated/Protocol.cpp
 )
 target_link_libraries(HJProtocol PRIVATE
     HJTypes
 )
+add_dependencies(HJProtocol HJProtocol_run_external_make)
 #ISO11783Types
 add_library(ISO11783Types STATIC
     ${AVX3_ROOT}/Platform/ISO11783Types/Source/Generated/Types.cpp
