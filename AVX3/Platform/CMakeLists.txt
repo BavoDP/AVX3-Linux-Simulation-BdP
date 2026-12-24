@@ -17,8 +17,6 @@ add_custom_target(AVX3Types_run_external_make ALL
     COMMENT "Running code generation Makefile for AVX3Types"
 )
 
-custom target for AVX3Types etc
-
 #Libraries
 
 #HamRTime
