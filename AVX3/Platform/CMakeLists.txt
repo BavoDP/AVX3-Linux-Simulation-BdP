@@ -4,15 +4,10 @@
 add_subdirectory(HJTypes)
 add_subdirectory(AVX3Types)
 add_subdirectory(NMEA0183Types)
+add_subdirectory(XCTypes)
+
 
 # file generation
-
-add_custom_target(NMEA0183Types_run_external_make ALL
-    COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Platform/NMEA0183Types/NMEA0183Types-CodeGen.mk all
-    PYTHON=python3 DOXYGEN=doxygen
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    COMMENT "Running code generation Makefile for NMEA0183Types"
-)
 
 add_custom_target(XCTypes_run_external_make ALL
     COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Platform/XCTypes/XCTypes-CodeGen.mk all
@@ -209,16 +204,6 @@ add_library(HJThrustModels STATIC
 target_link_libraries(HJThrustModels PRIVATE
     HJTypes
 )
-#XCTypes
-set(XCTYPES_GENERATED_SOURCES
-    ${AVX3_ROOT}/Platform/XCTypes/Source/Generated/Types.cpp
-)
-set_source_files_properties(${XCTYPES_GENERATED_SOURCES} PROPERTIES GENERATED TRUE)
-add_library(XCTypes STATIC
-    ${AVX3_ROOT}/Platform/XCTypes/Source/Utilities.cpp
-    ${AVX3_ROOT}/Platform/XCTypes/Source/Generated/Types.cpp
-)
-add_dependencies(XCTypes XCTypes_run_external_make)
 #BaseProtocol
 add_library(BaseProtocol STATIC
     ${AVX3_ROOT}/Platform/BaseProtocol/Source/EncodedFields.cpp
