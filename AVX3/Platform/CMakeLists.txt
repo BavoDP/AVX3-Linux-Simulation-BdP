@@ -4,6 +4,7 @@
 add_subdirectory(HJTypes)
 add_subdirectory(AVX3Types)
 add_subdirectory(NMEA0183Types)
+add_subdirectory(NMEA2000Types)
 add_subdirectory(XCTypes)
 add_subdirectory(AVX3Protocol)
 add_subdirectory(HJProtocol)
@@ -32,13 +33,6 @@ add_custom_target(NMEA0183Protocol_run_external_make ALL
     PYTHON=python3 DOXYGEN=doxygen
     WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
     COMMENT "Running code generation Makefile for NMEA0183Protocol"
-)
-
-add_custom_target(NMEA2000Types_run_external_make ALL
-    COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Platform/NMEA2000Types/NMEA2000Types-CodeGen.mk all
-    PYTHON=python3 DOXYGEN=doxygen
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    COMMENT "Running code generation Makefile for NMEA2000Types"
 )
 
 add_custom_target(NMEA2000Protocol_run_external_make ALL
@@ -217,15 +211,6 @@ target_link_libraries(NMEA0183Protocol PRIVATE
     NMEA0183Types
 )
 add_dependencies(NMEA0183Protocol NMEA0183Protocol_run_external_make)
-#NMEA2000Types
-set(NMEA2000TYPES_GENERATED_SOURCES
-    ${AVX3_ROOT}/Platform/NMEA2000Types/Source/Generated/Types.cpp
-)
-set_source_files_properties(${NMEA2000TYPES_GENERATED_SOURCES} PROPERTIES GENERATED TRUE)
-add_library(NMEA2000Types STATIC
-    ${NMEA2000TYPES_GENERATED_SOURCES}
-)
-add_dependencies(NMEA2000Types NMEA2000Types_run_external_make)
 #NMEA2000Protocol
 set(NMEA2000PROTOCOL_GENERATED_SOURCES
     ${AVX3_ROOT}/Platform/NMEA2000Protocol/Source/Generated/Protocol.cpp
