@@ -1,15 +1,8 @@
 cmake_minimum_required(VERSION 3.16)
 project(ACUBusGuardian VERSION 1.0 LANGUAGES CXX)
 
-add_custom_target(ACUBusGuardian_run_external_make ALL
-    COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Content/ACUBusGuardian/GenerateCode.mk all
-    PYTHON=python3 DOXYGEN=doxygen
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    COMMENT "Running code generation Makefile"
-)
-
-
 include(${AVX3_ROOT}/BuildTools/cmake/AVX3Common.cmake)
+include(${AVX3_ROOT}/BuildTools/cmake/AVX3CodeGen.cmake)
 
 
 #app specific include directories
@@ -30,7 +23,6 @@ set(ACU_GENERATED_SOURCES
     ${AVX3_ROOT}/Content/ACUBusGuardian/Source/Generated/PGTriggers.cpp
     ${AVX3_ROOT}/Content/ACUBusGuardian/Source/Generated/HAL-LinuxSim.cpp
 )
-set_source_files_properties(${ACU_GENERATED_SOURCES} PROPERTIES GENERATED TRUE)
 add_executable(ACUBusGuardian 
      ${AVX3_ROOT}/Content/ACUBusGuardian/Source/ACUBusGuardian.cpp
      ${AVX3_ROOT}/Content/ACUBusGuardian/Source/ACUBusGuardianFaultMonitor.cpp
@@ -92,5 +84,6 @@ target_link_libraries(ACUBusGuardian     PRIVATE
     SystemModelBase
     XCTypes
 )
-add_dependencies(ACUBusGuardian ACUBusGuardian_run_external_make)
-
+avx3_codegen(ACUBusGuardian 
+    OUTPUTS ${ACU_GENERATED_SOURCES}
+)
