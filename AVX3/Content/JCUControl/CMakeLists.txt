@@ -36,15 +36,6 @@ add_executable(JCUControl
      ${AVX3_ROOT}/Content/JCUControl/Source/JetControlSourceManager.cpp
      ${AVX3_ROOT}/Content/JCUControl/Source/JCUmainPowerMonitor.cpp
      ${AVX3_ROOT}/Content/JCUControl/Source/MainTask.cpp
-     ${AVX3_ROOT}/Content/JCUControl/Source/Generated/FunctionTriggers.cpp
-     ${AVX3_ROOT}/Content/JCUControl/Source/Generated/JCUControlDiagnostics.cpp
-     ${AVX3_ROOT}/Content/JCUControl/Source/Generated/NetworkPools-Win32.cpp
-     ${AVX3_ROOT}/Content/JCUControl/Source/Generated/NetworkStack.cpp
-     ${AVX3_ROOT}/Content/JCUControl/Source/Generated/PeriodicTriggers.cpp
-     ${AVX3_ROOT}/Content/JCUControl/Source/Generated/PGCommandTriggers.cpp
-     ${AVX3_ROOT}/Content/JCUControl/Source/Generated/PGComplexRequestTriggers.cpp
-     ${AVX3_ROOT}/Content/JCUControl/Source/Generated/PGRequestTriggers.cpp
-     ${AVX3_ROOT}/Content/JCUControl/Source/Generated/PGTriggers.cpp
      ${AVX3_ROOT}/Content/Common/Source/AppHeader.cpp
      ${AVX3_ROOT}/Content/Common/Source/ParameterManagerTemp.cpp
      ${AVX3_ROOT}/Content/Common/Source/SoftwareVersionReporter.cpp
@@ -55,7 +46,7 @@ add_executable(JCUControl
      ${AVX3_ROOT}/Platform/HJConsoleApp/Source/LinuxIniParser.cpp #created a copy as was very WIN32
      ${AVX3_ROOT}/Platform/HJConsoleApp/Source/LinuxConfiguration.cpp #created a copy as was very WIN32
 
-     ${AVX3_ROOT}/Content/JCUControl/Source/Generated/HAL-LinuxSim.cpp
+     ${JCUCONTROL_GENERATED_SOURCES }
 )
 target_precompile_headers(JCUControl PRIVATE 
      ${AVX3_ROOT}/Content/Common/Interface/PCH.h

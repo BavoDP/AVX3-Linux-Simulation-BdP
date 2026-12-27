@@ -104,7 +104,7 @@ $(TARGETDIR)%.pgtrigger.ts: $(PGTRIGGERGENTEMPLATEDIR)%.tmpl $(TARGETDIR)Attribu
 $(TARGETDIR)Attributes.xml: FORCE
 	mkdir -p $(TARGETDIR)
 	echo Running doxygen $(DOXYPATHWIN)
-	cmd.exe /C "del /F /Q $(shell echo "$(TARGETDIR)Doxygen" | sed 's/\//\\/g') 1>nul"
+	-rm -rf $(TARGETDIR)Doxygen
 	$(DOXYGEN)
 	echo Building Attributes.xml
 	$(PYTHON) $(TRIGGERGENSOURCEDIR)AttributeGen.py -t $(TRIGGERGENTEMPLATEDIR)Attributes.xml.tmpl -o $@ "$(TARGETDIR)Doxygen/class*.xml" "$(TARGETDIR)Doxygen/namespace*.xml"
