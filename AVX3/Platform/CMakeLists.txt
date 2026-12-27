@@ -16,13 +16,6 @@ add_subdirectory(ISO11783Protocol)
 
 # file generation
 
-add_custom_target(IPCProtocol_run_external_make ALL
-    COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Platform/IPCProtocol/IPCProtocol-CodeGen.mk all
-    PYTHON=python3 DOXYGEN=doxygen
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    COMMENT "Running code generation Makefile for IPCProtocol"
-)
-
 add_custom_target(ISO11783Protocol_run_external_make ALL
     COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Platform/ISO11783Protocol/ISO11783Protocol-CodeGen.mk all
     PYTHON=python3 DOXYGEN=doxygen
@@ -173,19 +166,6 @@ add_library(BaseProtocol STATIC
     ${AVX3_ROOT}/Platform/BaseProtocol/Source/NMEA0183Codec.cpp
     ${AVX3_ROOT}/Platform/BaseProtocol/Source/NMEA0183Frame.cpp
 )
-#IPCProtocol
-set(IPC_PROTOCOL_GENERATED_SOURCES
-    ${AVX3_ROOT}/Platform/IPCProtocol/Source/Generated/Protocol.cpp
-)
-set_source_files_properties(${IPC_PROTOCOL_GENERATED_SOURCES} PROPERTIES GENERATED TRUE )
-add_library(IPCProtocol STATIC
-    ${AVX3_ROOT}/Platform/IPCProtocol/Source/Generated/Protocol.cpp
-)
-target_link_libraries(IPCProtocol PRIVATE
-    HJTypes
-    BaseProtocol
-)
-add_dependencies(IPCProtocol IPCProtocol_run_external_make)
 #NMEA2000Comms
 add_library(NMEA2000Comms STATIC
      ${AVX3_ROOT}/Platform/NMEA2000Comms/Source/Commander.cpp
