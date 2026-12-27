@@ -12,30 +12,11 @@ add_subdirectory(AVX3Protocol)
 add_subdirectory(HJProtocol)
 add_subdirectory(ISO11783Types)
 add_subdirectory(ISO11783Protocol)
-
+add_subdirectory(IPCProtocol)
+add_subdirectory(AVX3MemoryStructures)
+add_subdirectory(AVX3NodeDataStore)
 
 # file generation
-
-add_custom_target(ISO11783Protocol_run_external_make ALL
-    COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Platform/ISO11783Protocol/ISO11783Protocol-CodeGen.mk all
-    PYTHON=python3 DOXYGEN=doxygen
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    COMMENT "Running code generation Makefile for ISO11783Protocol"
-)
-
-add_custom_target(AVX3MemoryStructures_run_external_make ALL
-    COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Platform/AVX3MemoryStructures/AVX3MemoryStructures-CodeGen.mk all
-    PYTHON=python3 DOXYGEN=doxygen
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    COMMENT "Running code generation Makefile for AVX3MemoryStructures"
-)
-
-add_custom_target(AVX3NodeDataStore_run_external_make ALL
-    COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Platform/AVX3NodeDataStore/AVX3NodeDataStore-CodeGen.mk all
-    PYTHON=python3 DOXYGEN=doxygen
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    COMMENT "Running code generation Makefile for AVX3NodeDataStore"
-)
 
 add_custom_target(CorvusESSTypes_run_external_make ALL
     COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Platform/CorvusESSTypes/CorvusESSTypes-CodeGen.mk all
@@ -319,43 +300,6 @@ target_link_libraries(HJMemoryStructures PRIVATE
     HJDataUtilities
     HJTypes
 )
-#AVX3MemoryStructures
-set(AVX3MEMORYSTRUCTURES_GENERATED_SOURCES
-    ${AVX3_ROOT}/Platform/AVX3MemoryStructures/Source/Generated/Win32ACUacEnvironmentHardwareTable.cpp
-    ${AVX3_ROOT}/Platform/AVX3MemoryStructures/Source/Generated/Win32ACUmainEnvironmentHardwareTable.cpp
-    ${AVX3_ROOT}/Platform/AVX3MemoryStructures/Source/Generated/Win32BIUmainEnvironmentHardwareTable.cpp
-    ${AVX3_ROOT}/Platform/AVX3MemoryStructures/Source/Generated/Win32CCUmainEnvironmentHardwareTable.cpp
-    ${AVX3_ROOT}/Platform/AVX3MemoryStructures/Source/Generated/Win32CIUmainEnvironmentHardwareTable.cpp
-    ${AVX3_ROOT}/Platform/AVX3MemoryStructures/Source/Generated/Win32EIUethEnvironmentHardwareTable.cpp
-    ${AVX3_ROOT}/Platform/AVX3MemoryStructures/Source/Generated/Win32EIUmainEnvironmentHardwareTable.cpp
-    ${AVX3_ROOT}/Platform/AVX3MemoryStructures/Source/Generated/Win32GPIUmainEnvironmentHardwareTable.cpp
-    ${AVX3_ROOT}/Platform/AVX3MemoryStructures/Source/Generated/Win32HRIUmainEnvironmentHardwareTable.cpp
-    ${AVX3_ROOT}/Platform/AVX3MemoryStructures/Source/Generated/Win32JCUmainEnvironmentHardwareTable.cpp
-    ${AVX3_ROOT}/Platform/AVX3MemoryStructures/Source/Generated/Win32LCUmainEnvironmentHardwareTable.cpp
-    ${AVX3_ROOT}/Platform/AVX3MemoryStructures/Source/Generated/Win32MBUmainEnvironmentHardwareTable.cpp
-    ${AVX3_ROOT}/Platform/AVX3MemoryStructures/Source/Generated/Win32NTUmainEnvironmentHardwareTable.cpp
-    ${AVX3_ROOT}/Platform/AVX3MemoryStructures/Source/Generated/Win32PCUbackupEnvironmentHardwareTable.cpp
-    ${AVX3_ROOT}/Platform/AVX3MemoryStructures/Source/Generated/Win32PCUbackupV2EnvironmentHardwareTable.cpp
-    ${AVX3_ROOT}/Platform/AVX3MemoryStructures/Source/Generated/Win32PCUmainEnvironmentHardwareTable.cpp
-     ${AVX3_ROOT}/Platform/AVX3MemoryStructures/Source/Generated/Win32PCUmainV2EnvironmentHardwareTable.cpp
-     ${AVX3_ROOT}/Platform/AVX3MemoryStructures/Source/Generated/Win32SDUapiEnvironmentHardwareTable.cpp
-     ${AVX3_ROOT}/Platform/AVX3MemoryStructures/Source/Generated/Win32SDUmainEnvironmentHardwareTable.cpp
-     ${AVX3_ROOT}/Platform/AVX3MemoryStructures/Source/Generated/Win32VCUgateEnvironmentHardwareTable.cpp
-     ${AVX3_ROOT}/Platform/AVX3MemoryStructures/Source/Generated/Win32VCUmainEnvironmentHardwareTable.cpp
-     ${AVX3_ROOT}/Platform/AVX3MemoryStructures/Source/Generated/Win32XIUmainEnvironmentHardwareTable.cpp
-     ${AVX3_ROOT}/Platform/AVX3MemoryStructures/Source/Generated/Win32XIUxiEnvironmentHardwareTable.cpp
-     ${AVX3_ROOT}/Platform/AVX3MemoryStructures/Source/Generated/Win32xJUmainEnvironmentHardwareTable.cpp
-)
-set_source_files_properties(${AVX3MEMORYSTRUCTURES_GENERATED_SOURCES} PROPERTIES GENERATED TRUE)
-add_library(AVX3MemoryStructures STATIC
-     ${AVX3MEMORYSTRUCTURES_GENERATED_SOURCES}
-)
-target_link_libraries(AVX3MemoryStructures PRIVATE
-    HJDataUtilities
-    HJMemoryStructures
-    HJTypes
-)
-add_dependencies(AVX3MemoryStructures AVX3MemoryStructures_run_external_make)
 #AVX3Calibration
 add_library(AVX3Calibration STATIC
      ${AVX3_ROOT}/Platform/AVX3Calibration/Source/ACUacCalibration.cpp
@@ -386,31 +330,6 @@ target_link_libraries(AVX3Calibration PRIVATE
     AVX3MemoryStructures
     HJTypes
 )
-#AVX3NodeDataStore
-set(AVX3NODEDATASTORE_GENERATED_SOURCES
-    ${AVX3_ROOT}/Platform/AVX3NodeDataStore/Source/Generated/BaseNodeDataRetrievalSTM.cpp
-    ${AVX3_ROOT}/Platform/AVX3NodeDataStore/Source/Generated/BaseIndividualNodeDataRetrievalSTM.cpp
-)
-set_source_files_properties(${AVX3NODEDATASTORE_GENERATED_SOURCES} PROPERTIES GENERATED TRUE)
-add_library(AVX3NodeDataStore STATIC
-    ${AVX3_ROOT}/Platform/AVX3NodeDataStore/Source/CumulativeRegistrationUpdateData.cpp
-    ${AVX3_ROOT}/Platform/AVX3NodeDataStore/Source/IndividualNodeDataRetrievalSTM.cpp
-    ${AVX3_ROOT}/Platform/AVX3NodeDataStore/Source/MemberMap.cpp
-    ${AVX3_ROOT}/Platform/AVX3NodeDataStore/Source/NodeDataManager.cpp
-    ${AVX3_ROOT}/Platform/AVX3NodeDataStore/Source/NodeDataRetrievalSTM.cpp
-    ${AVX3_ROOT}/Platform/AVX3NodeDataStore/Source/NodeDataStorage.cpp
-    ${AVX3_ROOT}/Platform/AVX3NodeDataStore/Source/NodeRecord.cpp
-    ${AVX3_ROOT}/Platform/AVX3NodeDataStore/Source/RegistrationData.cpp
-    ${AVX3_ROOT}/Platform/AVX3NodeDataStore/Source/Generated/BaseNodeDataRetrievalSTM.cpp
-    ${AVX3_ROOT}/Platform/AVX3NodeDataStore/Source/Generated/BaseIndividualNodeDataRetrievalSTM.cpp
-)
-target_link_libraries(AVX3NodeDataStore PRIVATE
-    AVX3Protocol
-    AVX3Types
-    HJTypes
-    NMEA2000Protocol
-)
-add_dependencies(AVX3NodeDataStore AVX3NodeDataStore_run_external_make)
 #CorvusESSTypes
 set(CORVUSESSTYPES_GENERATED_SOURCES
     ${AVX3_ROOT}/Platform/CorvusESSTypes/Source/Generated/Types.cpp
