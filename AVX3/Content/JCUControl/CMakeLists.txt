@@ -46,7 +46,7 @@ add_executable(JCUControl
      ${AVX3_ROOT}/Platform/HJConsoleApp/Source/LinuxIniParser.cpp #created a copy as was very WIN32
      ${AVX3_ROOT}/Platform/HJConsoleApp/Source/LinuxConfiguration.cpp #created a copy as was very WIN32
 
-     ${JCUCONTROL_GENERATED_SOURCES }
+     ${JCUCONTROL_GENERATED_SOURCES}
 )
 target_precompile_headers(JCUControl PRIVATE 
      ${AVX3_ROOT}/Content/Common/Interface/PCH.h
