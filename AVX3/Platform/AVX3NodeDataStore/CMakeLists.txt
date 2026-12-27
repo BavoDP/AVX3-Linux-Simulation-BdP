@@ -6,7 +6,6 @@ set(AVX3NODEDATASTORE_GENERATED_SOURCES
     ${AVX3_ROOT}/Platform/AVX3NodeDataStore/Source/Generated/BaseNodeDataRetrievalSTM.cpp
     ${AVX3_ROOT}/Platform/AVX3NodeDataStore/Source/Generated/BaseIndividualNodeDataRetrievalSTM.cpp
 )
-set_source_files_properties(${AVX3NODEDATASTORE_GENERATED_SOURCES} PROPERTIES GENERATED TRUE)
 add_library(AVX3NodeDataStore STATIC
     ${AVX3_ROOT}/Platform/AVX3NodeDataStore/Source/CumulativeRegistrationUpdateData.cpp
     ${AVX3_ROOT}/Platform/AVX3NodeDataStore/Source/IndividualNodeDataRetrievalSTM.cpp

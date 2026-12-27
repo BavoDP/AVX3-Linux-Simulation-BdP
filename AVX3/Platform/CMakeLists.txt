@@ -15,37 +15,10 @@ add_subdirectory(ISO11783Protocol)
 add_subdirectory(IPCProtocol)
 add_subdirectory(AVX3MemoryStructures)
 add_subdirectory(AVX3NodeDataStore)
-
-# file generation
-
-add_custom_target(CorvusESSTypes_run_external_make ALL
-    COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Platform/CorvusESSTypes/CorvusESSTypes-CodeGen.mk all
-    PYTHON=python3 DOXYGEN=doxygen
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    COMMENT "Running code generation Makefile for CorvusESSTypes"
-)
-
-add_custom_target(DanfossECSTypes_run_external_make ALL
-    COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Platform/DanfossECSTypes/DanfossECSTypes-CodeGen.mk all
-    PYTHON=python3 DOXYGEN=doxygen
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    COMMENT "Running code generation Makefile for DanfossECSTypes"
-)
-
-add_custom_target(AVX3NodeRecords_run_external_make ALL
-    COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords-CodeGen.mk all
-    PYTHON=python3 DOXYGEN=doxygen
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    COMMENT "Running code generation Makefile for AVX3NodeRecords"
-)
-
-add_custom_target(ISO11783Comms_run_external_make ALL
-    COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Platform/ISO11783Comms/ISO11783Comms-CodeGen.mk all
-    PYTHON=python3 DOXYGEN=doxygen
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    COMMENT "Running code generation Makefile for ISO11783Comms"
-)
-
+add_subdirectory(CorvusESSTypes)
+add_subdirectory(DanfossECSTypes)
+add_subdirectory(AVX3NodeRecords/AVX3NodeRecords)
+add_subdirectory(ISO11783Comms)
 
 
 #Libraries
@@ -330,102 +303,6 @@ target_link_libraries(AVX3Calibration PRIVATE
     AVX3MemoryStructures
     HJTypes
 )
-#CorvusESSTypes
-set(CORVUSESSTYPES_GENERATED_SOURCES
-    ${AVX3_ROOT}/Platform/CorvusESSTypes/Source/Generated/Types.cpp
-)
-set_source_files_properties(${CORVUSESSTYPES_GENERATED_SOURCES} PROPERTIES GENERATED TRUE)
-add_library(CorvusESSTypes STATIC
-     ${AVX3_ROOT}/Platform/CorvusESSTypes/Source/Convert.cpp
-     ${AVX3_ROOT}/Platform/CorvusESSTypes/Source/Generated/Types.cpp
-)
-add_dependencies(CorvusESSTypes CorvusESSTypes_run_external_make)
-#DanfossECSTypes
-set(DANFOSS_ECS_TYPES_GENERATED_SOURCES
-    ${AVX3_ROOT}/Platform/DanfossECSTypes/Source/Generated/Types.cpp
-)
-set_source_files_properties(${DANFOSS_ECS_TYPES_GENERATED_SOURCES} PROPERTIES GENERATED TRUE)
-add_library(DanfossECSTypes STATIC
-     ${AVX3_ROOT}/Platform/DanfossECSTypes/Source/Convert.cpp
-     ${AVX3_ROOT}/Platform/DanfossECSTypes/Source/Generated/Types.cpp
-)
-target_link_libraries(DanfossECSTypes PRIVATE
-    HJTypes
-)
-add_dependencies(DanfossECSTypes DanfossECSTypes_run_external_make)
-#AVX3NodeRecords
-set(AVX3NODERECORDS_GENERATED_SOURCES
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/ACUBusGuardianNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/ACUControlNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/BIUConsoleNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/CCUControlNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/CIUConsoleNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/DPIUExternalInterfaceNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/ESIUBusGuardianNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/ESIUControlInterfaceNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/FFCUConsoleNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/HRIURemoteInterfaceNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/JCUControlNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/LCULocalControlNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/MBUConsoleNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/NTUMonitorNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/PCUBackupControlNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/PCUPropulsionLineNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/PCXUInputOutputNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/SDUAPINodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/SDUConsoleNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/SDUDisplayNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/VCUControlNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/VCUGateKeeperNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/VDRIUBusGuardianNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/VDRIUExternalInterfaceNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/XCIUBusGuardianNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/XCIUControlInterfaceNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/XIUBusGuardianNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/XIUExternalInterfaceNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/xJUConsoleNodeRecord.cpp
-)
-set_source_files_properties(${AVX3NODERECORDS_GENERATED_SOURCES} PROPERTIES GENERATED TRUE)
-add_library(AVX3NodeRecords STATIC
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/ACUBusGuardianNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/ACUControlNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/BIUConsoleNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/CCUControlNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/CIUConsoleNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/DPIUExternalInterfaceNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/ESIUBusGuardianNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/ESIUControlInterfaceNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/FFCUConsoleNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/HRIURemoteInterfaceNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/JCUControlNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/LCULocalControlNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/MBUConsoleNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/NTUMonitorNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/PCUBackupControlNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/PCUPropulsionLineNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/PCXUInputOutputNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/SDUAPINodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/SDUConsoleNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/SDUDisplayNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/VCUControlNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/VCUGateKeeperNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/VDRIUBusGuardianNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/VDRIUExternalInterfaceNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/XCIUBusGuardianNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/XCIUControlInterfaceNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/XIUBusGuardianNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/XIUExternalInterfaceNodeRecord.cpp
-     ${AVX3_ROOT}/Platform/AVX3NodeRecords/AVX3NodeRecords/Source/Generated/xJUConsoleNodeRecord.cpp
-)
-target_link_libraries(AVX3NodeRecords PRIVATE
-    AVX3Types
-    CorvusESSTypes
-    DanfossECSTypes
-    HJTypes
-    NMEA0183Types
-    XCTypes
-)
-add_dependencies(AVX3NodeRecords AVX3NodeRecords_run_external_make)
 #AVX3Population
 add_library(AVX3Population STATIC
      ${AVX3_ROOT}/Platform/AVX3Population/Source/ACUacPopulation.cpp
@@ -578,31 +455,6 @@ target_link_libraries(HJNetworkComms PRIVATE
     #IPCProtocol
     NMEA2000Protocol
 )
-#ISO11783Comms
-set(ISO11783COMMS_GENERATED_SOURCES
-     ${AVX3_ROOT}/Platform/ISO11783Comms/Source/Generated/BaseAddressClaimSTM.cpp
-     ${AVX3_ROOT}/Platform/ISO11783Comms/Source/Generated/BaseConnectedModeOriginatorSTM.cpp
-     ${AVX3_ROOT}/Platform/ISO11783Comms/Source/Generated/BaseConnectedModeReceiverSTM.cpp
-)
-set_source_files_properties(${ISO11783COMMS_GENERATED_SOURCES} PROPERTIES GENERATED TRUE)
-add_library(ISO11783Comms STATIC
-     ${AVX3_ROOT}/Platform/ISO11783Comms/Source/AddressClaimSTM.cpp
-     ${AVX3_ROOT}/Platform/ISO11783Comms/Source/ConnectedModeOriginatorSTM.cpp
-     ${AVX3_ROOT}/Platform/ISO11783Comms/Source/ConnectedModeReceiverSTM.cpp
-     ${AVX3_ROOT}/Platform/ISO11783Comms/Source/FrameMaker.cpp
-     ${AVX3_ROOT}/Platform/ISO11783Comms/Source/PDU.cpp
-     ${AVX3_ROOT}/Platform/ISO11783Comms/Source/PDUBuffer.cpp
-     ${AVX3_ROOT}/Platform/ISO11783Comms/Source/PDUForge.cpp
-     ${AVX3_ROOT}/Platform/ISO11783Comms/Source/PDUMaker.cpp
-     ${AVX3_ROOT}/Platform/ISO11783Comms/Source/Generated/BaseAddressClaimSTM.cpp
-     ${AVX3_ROOT}/Platform/ISO11783Comms/Source/Generated/BaseConnectedModeOriginatorSTM.cpp
-     ${AVX3_ROOT}/Platform/ISO11783Comms/Source/Generated/BaseConnectedModeReceiverSTM.cpp
-)
-target_link_libraries(ISO11783Comms PRIVATE
-    ISO11783Protocol
-    ISO11783Types
-)
-add_dependencies(ISO11783Comms AVX3NodeRecords_run_external_make)
 #SystemModelBase
 add_library(SystemModelBase STATIC
      ${AVX3_ROOT}/Platform/SystemModelBase/Source/ElectricalSystemScopeSpecific.cpp
