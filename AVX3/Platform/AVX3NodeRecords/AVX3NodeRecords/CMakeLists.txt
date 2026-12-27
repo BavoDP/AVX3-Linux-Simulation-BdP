@@ -73,7 +73,7 @@ target_link_libraries(AVX3NodeRecords PRIVATE
     XCTypes
 )
 avx3_codegen(AVX3NodeRecords 
-    MAKEFILE AVX3NodeRecords-CodeGen.mk
+    MAKEFILE GenerateCode.mk
     OUTPUTS ${AVX3NODERECORDS_GENERATED_SOURCES}
 )
 
