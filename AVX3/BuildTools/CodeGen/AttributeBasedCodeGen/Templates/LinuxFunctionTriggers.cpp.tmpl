@@ -24,6 +24,9 @@
     doc = params['doc']
     helpers = params['helpers']
 
+    def keep(path):
+        return os.path.basename(path) not in excluded
+
     excluded = ('LocalDisplayManager.h','Widgets.h')
     functriggers = [trigger for trigger in doc.attributes.triggers if trigger.arg == 'Function' and keep(trigger.function.file_location)]
     functriggers.sort(key = lambda x: x.function.owner.name)
@@ -34,9 +37,6 @@
     trigger_paths = set()
     handler_paths = set()
     this_dir = os.path.dirname(os.path.abspath(params['outfile']))
-
-    def keep(path):
-        return os.path.basename(path) not in excluded
 
     for trigger in functriggers:
         if trigger.function.file_location.endswith('.h'):
