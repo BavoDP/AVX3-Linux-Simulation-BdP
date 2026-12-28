@@ -95,4 +95,5 @@ target_link_libraries(PCUPropulsionLine PRIVATE
 )
 avx3_codegen(PCUPropulsionLine
      OUTPUTS ${PCUPROPULSION_GENERATED_SOURCES}
+     MAKEFILE GenerateCode-v2.mk
      )
