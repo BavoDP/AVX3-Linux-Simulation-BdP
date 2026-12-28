@@ -33,11 +33,7 @@ add_library(JetControlCommon STATIC
      ${AVX3_ROOT}/Content/JetControlCommon/Source/JetOilMonitor.cpp
      ${AVX3_ROOT}/Content/JetControlCommon/Source/JetSetupSlave.cpp
      ${AVX3_ROOT}/Content/JetControlCommon/Source/JetShaftSpeedMonitor.cpp
-     ${AVX3_ROOT}/Content/JetControlCommon/Source/Generated/BaseCaptureEndStopSTM.cpp
-     ${AVX3_ROOT}/Content/JetControlCommon/Source/Generated/BaseFindEndStopSTM.cpp
-     ${AVX3_ROOT}/Content/JetControlCommon/Source/Generated/BaseFindMovementSTM.cpp
-     ${AVX3_ROOT}/Content/JetControlCommon/Source/Generated/BaseGoToPositionSTM.cpp
-     ${AVX3_ROOT}/Content/JetControlCommon/Source/Generated/BaseJetAxisSupervisorSTM.cpp
+     ${JETCONTROLCOMMON_GENERATED_SOURCES}
 )
 target_link_libraries(JetControlCommon PRIVATE
     AVX3Protocol

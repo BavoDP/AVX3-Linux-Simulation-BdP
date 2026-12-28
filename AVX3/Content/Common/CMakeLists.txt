@@ -1,13 +1,7 @@
 # Libraries shared by the AVX3 Linux simulators. Added through cmake/AVX3Common.cmake.
 
-add_custom_target(Common_run_external_make ALL
-    COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Content/Common/GenerateCode.mk all
-    PYTHON=python3 DOXYGEN=doxygen
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    COMMENT "Running code generation Makefile for Common"
-)
-
-
+include(${AVX3_ROOT}/BuildTools/cmake/AVX3Common.cmake)
+include(${AVX3_ROOT}/BuildTools/cmake/AVX3CodeGen.cmake)
 
 #Libraries
 
@@ -21,7 +15,6 @@ set(COMMON_GENERATED_SOURCES
      ${AVX3_ROOT}/Content/Common/Source/Generated/SounderNotificationDatabase.cpp
      ${AVX3_ROOT}/Content/Common/Source/Generated/SummaryNotificationDatabase.cpp
 )
-set_source_files_properties(${COMMON_GENERATED_SOURCES} PROPERTIES GENERATED TRUE)
 add_library(Common STATIC
      ${AVX3_ROOT}/Content/Common/Source/AbsoluteSensor.cpp
      ${AVX3_ROOT}/Content/Common/Source/AbsoluteSensorBuilder.cpp
@@ -140,14 +133,8 @@ add_library(Common STATIC
      ${AVX3_ROOT}/Content/Common/Source/VirtualButton.cpp
      ${AVX3_ROOT}/Content/Common/Source/XCPTypeConvert.cpp
      ${AVX3_ROOT}/Content/Common/Source/Watchdog.cpp
-     ${AVX3_ROOT}/Content/Common/Source/Generated/BaseAutomaticGearboxDemandSTM.cpp
-     ${AVX3_ROOT}/Content/Common/Source/Generated/BaseGearboxDemandSTM.cpp
-     ${AVX3_ROOT}/Content/Common/Source/Generated/BaseLeadershipSTM.cpp
-     ${AVX3_ROOT}/Content/Common/Source/Generated/BaseOperatingConditionSTM.cpp
-     ${AVX3_ROOT}/Content/Common/Source/Generated/NotificationDatabase.cpp
-     ${AVX3_ROOT}/Content/Common/Source/Generated/SounderNotificationDatabase.cpp
-     ${AVX3_ROOT}/Content/Common/Source/Generated/SummaryNotificationDatabase.cpp
      ${AVX3_ROOT}/Content/Common/Source/Implementations/Win32NodeIdentity.cpp #although this is Win32 I think it means 'Simulation'
+     ${COMMON_GENERATED_SOURCES}
 )
 target_precompile_headers(Common PRIVATE 
      ${AVX3_ROOT}/Content/Common/Interface/PCH.h
@@ -167,4 +154,6 @@ target_link_libraries(Common PRIVATE
     SystemModelBase
     XCTypes
 )
-add_dependencies(Common Common_run_external_make)
+avx3_codegen(Common
+    OUTPUTS ${COMMON_GENERATED_SOURCES}
+)

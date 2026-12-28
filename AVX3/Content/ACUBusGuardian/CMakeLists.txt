@@ -28,15 +28,6 @@ add_executable(ACUBusGuardian
      ${AVX3_ROOT}/Content/ACUBusGuardian/Source/ACUBusGuardianFaultMonitor.cpp
      ${AVX3_ROOT}/Content/Common/Source/ACUmainPowerMonitor.cpp
      ${AVX3_ROOT}/Content/ACUBusGuardian/Source/MainTask.cpp
-     ${AVX3_ROOT}/Content/ACUBusGuardian/Source/Generated/ACUBusGuardianDiagnostics.cpp
-     ${AVX3_ROOT}/Content/ACUBusGuardian/Source/Generated/FunctionTriggers.cpp
-     ${AVX3_ROOT}/Content/ACUBusGuardian/Source/Generated/NetworkPools-Win32.cpp
-     ${AVX3_ROOT}/Content/ACUBusGuardian/Source/Generated/NetworkStack.cpp
-     ${AVX3_ROOT}/Content/ACUBusGuardian/Source/Generated/PeriodicTriggers.cpp
-     ${AVX3_ROOT}/Content/ACUBusGuardian/Source/Generated/PGCommandTriggers.cpp
-     ${AVX3_ROOT}/Content/ACUBusGuardian/Source/Generated/PGComplexRequestTriggers.cpp
-     ${AVX3_ROOT}/Content/ACUBusGuardian/Source/Generated/PGRequestTriggers.cpp
-     ${AVX3_ROOT}/Content/ACUBusGuardian/Source/Generated/PGTriggers.cpp
      ${AVX3_ROOT}/Content/Common/Source/AppHeader.cpp
      ${AVX3_ROOT}/Content/Common/Source/ParameterManagerTemp.cpp
      ${AVX3_ROOT}/Content/Common/Source/SoftwareVersionReporter.cpp
@@ -47,7 +38,7 @@ add_executable(ACUBusGuardian
      ${AVX3_ROOT}/Platform/HJConsoleApp/Source/LinuxIniParser.cpp #created a copy as was very WIN32
      ${AVX3_ROOT}/Platform/HJConsoleApp/Source/LinuxConfiguration.cpp #created a copy as was very WIN32
 
-     ${AVX3_ROOT}/Content/ACUBusGuardian/Source/Generated/HAL-LinuxSim.cpp #generated now
+     ${ACU_GENERATED_SOURCES}
 )
 target_precompile_headers(ACUBusGuardian PRIVATE 
      ${AVX3_ROOT}/Content/Common/Interface/PCH.h
