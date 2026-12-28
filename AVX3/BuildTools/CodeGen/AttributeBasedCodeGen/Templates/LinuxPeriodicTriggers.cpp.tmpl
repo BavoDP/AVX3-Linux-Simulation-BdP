@@ -29,10 +29,11 @@
     # Convert header absolute paths to relative paths
     headers = []
     this_dir = os.path.dirname(os.path.abspath(params['outfile']))
-    for abs_path in model.headers if keep(abs_path):
+    for abs_path in model.headers:
         if abs_path.endswith('.h'):
-            rel_path = os.path.relpath(abs_path, this_dir).replace('\\', '/')
-            headers.append(rel_path)
+            if keep(abs_path):
+                rel_path = os.path.relpath(abs_path, this_dir).replace('\\', '/')
+                headers.append(rel_path)
         else:
             assert False, 'Invalid header file path %s' % (abs_path)
 %>
