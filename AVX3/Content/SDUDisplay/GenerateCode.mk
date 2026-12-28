@@ -76,6 +76,7 @@ BUILD_NUMBER ?= 0
 
 # Triggers src
 TRIGGERS =  PeriodicTriggers.cpp
+TRIGGERS += LinuxPeriodicTriggers.cpp
 TRIGGERS += FunctionTriggers.cpp
 TRIGGERS += LinuxFunctionTriggers.cpp
 
