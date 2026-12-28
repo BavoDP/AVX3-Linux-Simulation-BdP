@@ -92,6 +92,6 @@ target_link_libraries(PCUPropulsionLine PRIVATE
     SystemModelBase
     XCTypes
 )
-avx3_add_target(PCUPropulsionLine
+avx3_codegen(PCUPropulsionLine
      OUTPUTS ${PCUPROPULSION_GENERATED_SOURCES}
      )
