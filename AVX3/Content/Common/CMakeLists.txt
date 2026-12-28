@@ -1,6 +1,5 @@
 # Libraries shared by the AVX3 Linux simulators. Added through cmake/AVX3Common.cmake.
 
-include(${AVX3_ROOT}/BuildTools/cmake/AVX3Common.cmake)
 include(${AVX3_ROOT}/BuildTools/cmake/AVX3CodeGen.cmake)
 
 #Libraries
