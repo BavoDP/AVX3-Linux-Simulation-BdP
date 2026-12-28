@@ -28,7 +28,7 @@
         return os.path.basename(path) not in excluded
 
     excluded = ('LocalDisplayManager.h','Widgets.h')
-    functriggers = [t for trigger in doc.attributes.triggers if t.arg == 'Function' and keep(t.function.file_location)]
+    functriggers = [t for t in doc.attributes.triggers if t.arg == 'Function' and keep(t.function.file_location)]
     functriggers.sort(key = lambda x: x.function.owner.name)
 
     # handlers that survive, per trigger
@@ -50,7 +50,7 @@
                 trigger_paths.add(rel_path)
         else:
             assert False, 'Trigger function %s is not in Header file (%s)' % (trigger.function.name, trigger.function.file_location)
-        for handler in handlers_of(trigger.tag):
+        for handler in handlers_of[trigger.tag]:
             if handler.function.file_location.endswith('.h'):
                 rel_path = os.path.relpath(handler.function.file_location, this_dir).replace('\\', '/')
                 if rel_path not in handler_paths and rel_path not in trigger_paths:
