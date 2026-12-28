@@ -80,6 +80,7 @@ TRIGGERS += FunctionTriggers.cpp
 TRIGGERS += LinuxFunctionTriggers.cpp
 
 PGTRIGGERS = PGTriggers.cpp
+PGTRIGGERS += LinuxPGTriggers.cpp
 PGTRIGGERS += PGRequestTriggers.cpp
 PGTRIGGERS += PGCommandTriggers.cpp
 PGTRIGGERS += PGComplexRequestTriggers.cpp
