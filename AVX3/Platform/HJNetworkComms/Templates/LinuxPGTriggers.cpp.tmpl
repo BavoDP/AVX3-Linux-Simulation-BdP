@@ -81,7 +81,7 @@ using namespace HamJet::Protocols;
 // Class Implementation
 
 % for trigger in trigger_set.triggers:
-%   if class_ok(trigger.functionDefinition):
+%   if class_ok(trigger.handles_function_definition):
 ${trigger.handles_function_definition}
 {
 <% handlers = [h for h in trigger.protocol_handlers if class_ok(h.name)] %>\
@@ -111,7 +111,8 @@ ${trigger.handles_function_definition}
     % endif
     return false;
 }
-
+% endif
+%   if class_ok(trigger.function_definition):
 ${trigger.function_definition}
 {
 <% handlers = [h for h in trigger.protocol_handlers if class_ok(h.name)] %>\
