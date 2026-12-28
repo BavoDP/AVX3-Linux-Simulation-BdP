@@ -44,16 +44,6 @@ add_executable(PCUBackupControl
      ${AVX3_ROOT}/Content/PCUBackupControl/Source/Implementations/V2PCUbackupPowerMonitor.cpp
      ${AVX3_ROOT}/Content/PCUBackupControl/Source/Implementations/V2PCUBackupControl.cpp
      ${AVX3_ROOT}/Content/PCUBackupControl/Source/Implementations/V2PCUBackupControlFaultMonitor.cpp
-     ${AVX3_ROOT}/Content/PCUBackupControl/Source/Generated/BaseBackupAvailabilitySTM.cpp
-     ${AVX3_ROOT}/Content/PCUBackupControl/Source/Generated/FunctionTriggers.cpp
-     ${AVX3_ROOT}/Content/PCUBackupControl/Source/Generated/NetworkPools-Win32.cpp
-     ${AVX3_ROOT}/Content/PCUBackupControl/Source/Generated/NetworkStack.cpp
-     ${AVX3_ROOT}/Content/PCUBackupControl/Source/Generated/PCUBackupControlDiagnostics.cpp
-     ${AVX3_ROOT}/Content/PCUBackupControl/Source/Generated/PeriodicTriggers.cpp
-     ${AVX3_ROOT}/Content/PCUBackupControl/Source/Generated/PGCommandTriggers.cpp
-     ${AVX3_ROOT}/Content/PCUBackupControl/Source/Generated/PGComplexRequestTriggers.cpp
-     ${AVX3_ROOT}/Content/PCUBackupControl/Source/Generated/PGRequestTriggers.cpp
-     ${AVX3_ROOT}/Content/PCUBackupControl/Source/Generated/PGTriggers.cpp
      ${AVX3_ROOT}/Content/Common/Source/AppHeader.cpp
      ${AVX3_ROOT}/Content/Common/Source/ButtonReceiver.cpp
      ${AVX3_ROOT}/Content/Common/Source/SoftwareVersionReporter.cpp
@@ -64,7 +54,7 @@ add_executable(PCUBackupControl
      ${AVX3_ROOT}/Platform/HJConsoleApp/Source/LinuxIniParser.cpp #created a copy as was very WIN32
      ${AVX3_ROOT}/Platform/HJConsoleApp/Source/LinuxConfiguration.cpp #created a copy as was very WIN32
 
-     ${AVX3_ROOT}/Content/PCUBackupControl/Source/Implementations/V2/Generated/HAL-LinuxSim.cpp
+     ${PCUBACKUPCONTROL_GENERATED_SOURCES}
 )
 target_precompile_headers(PCUBackupControl PRIVATE 
      ${AVX3_ROOT}/Content/Common/Interface/PCH.h
