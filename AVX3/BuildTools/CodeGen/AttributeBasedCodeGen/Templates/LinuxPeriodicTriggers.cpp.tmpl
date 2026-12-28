@@ -21,10 +21,15 @@
     model = params['doc'].codemodel
     helpers = params['helpers']
 
+    def keep(path):
+        return os.path.basename(path) not in excluded
+
+    excluded = ('LocalDisplayManager.h','LocalAvailabilityManager.h','LocalNotificationController.h', 'LCULocalControl.h','','Widgets.h','ActiveFaultListScreen.h','UnitFaultListScreen.h')
+
     # Convert header absolute paths to relative paths
     headers = []
     this_dir = os.path.dirname(os.path.abspath(params['outfile']))
-    for abs_path in model.headers:
+    for abs_path in model.headers if keep(abs_path):
         if abs_path.endswith('.h'):
             rel_path = os.path.relpath(abs_path, this_dir).replace('\\', '/')
             headers.append(rel_path)
