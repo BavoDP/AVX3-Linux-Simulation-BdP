@@ -7,6 +7,7 @@ include(${AVX3_ROOT}/BuildTools/cmake/AVX3CodeGen.cmake)
 
 #app specific include directories
 include_directories(
+    ${AVX3_ROOT}/Content/PropulsionControlCommon/Interface
     ${AVX3_ROOT}/Content/PCUPropulsionLine/Source
     ${AVX3_ROOT}/Content/PCUPropulsionLine/Source/Implementations/V2
 )
