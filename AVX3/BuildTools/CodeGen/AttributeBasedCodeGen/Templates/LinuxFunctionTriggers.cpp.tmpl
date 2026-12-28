@@ -46,7 +46,7 @@
     for trigger in functriggers:
         if trigger.function.file_location.endswith('.h'):
             rel_path = os.path.relpath(trigger.function.file_location, this_dir).replace('\\', '/')
-            if rel_path not in trigger_paths
+            if rel_path not in trigger_paths:
                 trigger_paths.add(rel_path)
         else:
             assert False, 'Trigger function %s is not in Header file (%s)' % (trigger.function.name, trigger.function.file_location)
