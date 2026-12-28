@@ -36,6 +36,15 @@
     def class_ok(text):
         return not any(('::' + c + '::') in text for c in excluded_classes)
         
+    def live_handlers(pg):
+        return [h for h in pg.handlers if class_ok(h.function_call)]
+
+    def live_pgs(ph):
+        return [pg for pg in ph.pg_handlers if live_handlers(pg)]
+
+    def live_protocols(trigger):
+        return [ph for ph in trigger.protocol_handlers if live_pgs(ph)]
+
    # Convert header absolute paths to relative paths
     headers = []
     this_dir = os.path.dirname(os.path.abspath(params['outfile']))
@@ -84,7 +93,7 @@ using namespace HamJet::Protocols;
 %   if class_ok(trigger.handles_function_definition):
 ${trigger.handles_function_definition}
 {
-<% handlers = [h for h in trigger.protocol_handlers if class_ok(h.name)] %>\
+<% handlers = live_protocols(trigger) %>\
     % if len(handlers) > 0:
     uint32_t pgn = pdu.PGN();
 
@@ -98,7 +107,7 @@ ${trigger.handles_function_definition}
     {
         switch ( pgn )
         {
-            % for pgn_handler in protocol_handler.pg_handlers:
+            % for pgn_handler in live_pgs(protocol_handler):
             case ${pgn_handler.pgn}:
             % endfor
                 return true;
@@ -115,7 +124,7 @@ ${trigger.handles_function_definition}
 %   if class_ok(trigger.function_definition):
 ${trigger.function_definition}
 {
-<% handlers = [h for h in trigger.protocol_handlers if class_ok(h.name)] %>\
+<% handlers = live_protocols(trigger) %>\
     % if len(handlers) > 0:
     uint32_t pgn = pdu.PGN();
     ISO11783Protocol::Address sourceAddress = pdu.SourceAddress();
@@ -132,7 +141,7 @@ ${trigger.function_definition}
     {
         switch ( pgn )
         {
-        % for pgn_handler in protocol_handler.pg_handlers:
+        % for pgn_handler in live_pgfs(protocol_handler):
             case ${pgn_handler.pgn}:
             {
                 // Decode PDU into ${pgn_handler.pgn[(pgn_handler.pgn.find('PGNumber')+13):]}
@@ -140,7 +149,7 @@ ${trigger.function_definition}
                 // Only pass the PG to Handlers if we can successfully unpack it (meaning it is a supported Size)
                 if ( parameterGroup.UnpackFromBytes( pdu.EncodedParameterGroup(), pdu.EncodedParameterGroupLength() ) )
                 {
-            % for handler in pgn_handler.handlers:
+            % for handler in live_handlers(pgn_handler):
                     ${handler.function_call_pg_triggers};
             % endfor
                 }
