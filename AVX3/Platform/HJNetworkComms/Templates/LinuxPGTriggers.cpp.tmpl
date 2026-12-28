@@ -31,6 +31,11 @@
                 'DiagnosticsMonitor.h',
                 'UnitFaultListScreen.h')
 
+    excluded_classes = ('DiagnosticsMonitor')   # classes whose code isn't built on Linux
+
+    def class_ok(text):
+        return not any(('::' + c + '::') in text for c in excluded_classes)
+        
    # Convert header absolute paths to relative paths
     headers = []
     this_dir = os.path.dirname(os.path.abspath(params['outfile']))
@@ -76,9 +81,11 @@ using namespace HamJet::Protocols;
 // Class Implementation
 
 % for trigger in trigger_set.triggers:
+%   if class_ok(trigger.functionDefinition):
 ${trigger.handles_function_definition}
 {
-    % if len(trigger.protocol_handlers) > 0:
+<% handlers = [h for h in trigger.protocol_handlers if class_ok(h.name)] %>\
+    % if len(handlers) > 0:
     uint32_t pgn = pdu.PGN();
 
     // Not all Protocols can peacefully co-exist on the same Port. So to avoid false positives here, we only check against the Protocols
@@ -86,7 +93,7 @@ ${trigger.handles_function_definition}
     // This prevents a "YES" answer if (for example) we receive XC PGN 65123 - which we don't handle - yet we DO handle AVX3 PGN 65123.
     // These would get filtered out in the actual "PG Trigger" functions anyway, but good to catch them early and the extra processing is
     // considered insignificant.
-        % for protocol_handler in trigger.protocol_handlers:
+        % for protocol_handler in handlers:
     if ( NetworkStack::ProtocolIsSupported( pdu.SourceNetwork(), BaseProtocol::ProtocolName::${protocol_handler.protocol} ) )
     {
         switch ( pgn )
@@ -107,7 +114,8 @@ ${trigger.handles_function_definition}
 
 ${trigger.function_definition}
 {
-    % if len(trigger.protocol_handlers):
+<% handlers = [h for h in trigger.protocol_handlers if class_ok(h.name)] %>\
+    % if len(handlers) > 0:
     uint32_t pgn = pdu.PGN();
     ISO11783Protocol::Address sourceAddress = pdu.SourceAddress();
     uint32_t sourceNetwork = pdu.SourceNetwork();
@@ -118,7 +126,7 @@ ${trigger.function_definition}
     % endif
     // Not all Protocols can peacefully co-exist on the same Port. We MUST NOT misinterpret the PGN here - so we only check against the Protocols
     // we SHOULD be expecting...
-    % for protocol_handler in trigger.protocol_handlers:
+    % for protocol_handler in handlers:
     if ( NetworkStack::ProtocolIsSupported( pdu.SourceNetwork(), BaseProtocol::ProtocolName::${protocol_handler.protocol} ) )
     {
         switch ( pgn )
@@ -163,4 +171,5 @@ ${trigger.function_definition}
     % endfor
 }
 
+% endif
 % endfor
