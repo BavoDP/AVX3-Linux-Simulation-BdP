@@ -26,6 +26,11 @@
 
     excluded = ('LocalDisplayManager.h','LocalAvailabilityManager.h','LocalNotificationManager.h', 'LCULocalControl.h','','Widgets.h','ActiveFaultListScreen.h','UnitFaultListScreen.h')
 
+    excluded_classes = ('LocalDisplayManager', 'LocalNotificationController')   # classes whose code isn't built on Linux
+
+    def class_ok(text):
+        return not any(('::' + c + '::') in text for c in excluded_classes)
+        
     # Convert header absolute paths to relative paths
     headers = []
     this_dir = os.path.dirname(os.path.abspath(params['outfile']))
@@ -61,10 +66,12 @@
 // Local Functions
 
 % for trigger in model.periodicTriggers:
+%   if class_ok(trigger.functionDefinition):
 
 ${trigger.functionDefinition}
 {
-% if len(trigger.handlers) > 0:
+<% handlers = [h for h in trigger.handlers if class_ok(h.name)] %>\
+% if len(handlers) > 0:
     static bool first = true;
     static ${trigger.tickVarType} previous = 0;
     static ${trigger.tickVarType} counter = 0;
@@ -83,7 +90,7 @@ ${trigger.functionDefinition}
 %   if trigger.tickIDOutName is not None:
             ${trigger.tickIDOutName} = counter;
 %   endif
-%   for handler in trigger.handlers:
+%   for handler in handlers:
             if ((counter % ${handler.interval}) == ${handler.offset})
             {
                 ${handler.name}();
@@ -106,5 +113,6 @@ ${trigger.functionDefinition}
     return false;
 % endif
 }
+% endif
 % endfor
 
