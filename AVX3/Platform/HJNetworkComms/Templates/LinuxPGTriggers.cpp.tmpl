@@ -31,7 +31,7 @@
                 'DiagnosticsMonitor.h',
                 'UnitFaultListScreen.h')
 
-    excluded_classes = ('DiagnosticsMonitor')   # classes whose code isn't built on Linux
+    excluded_classes = ('DiagnosticsMonitor',)   # classes whose code isn't built on Linux
 
     def class_ok(text):
         return not any(('::' + c + '::') in text for c in excluded_classes)
@@ -46,10 +46,10 @@
         return [ph for ph in trigger.protocol_handlers if live_pgs(ph)]
 
     def live_default_handlers(trigger):
-        return [dh for dh in trigger.default_handlers if live_pgs(dh)]
+        return [dh for dh in trigger.default_handlers if class_ok(dh.function_call)]
 
     def live_global_handlers(trigger):
-        return [gh for gh in trigger.global_handlers if live_pgs(gh)]
+        return [gh for gh in trigger.global_handlers if class_ok(gh.function_call)]
 
    # Convert header absolute paths to relative paths
     headers = []
