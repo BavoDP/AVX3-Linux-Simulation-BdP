@@ -27,7 +27,37 @@
     def keep(path):
         return os.path.basename(path) not in excluded
 
-    excluded = ('LocalDisplayManager.h','LocalAvailabilityManager.h','LocalNotificationController.h', 'LCULocalControl.h','','Widgets.h','ActiveFaultListScreen.h','UnitFaultListScreen.h')
+    excluded = ('LocalDisplayManager.h',
+                'LocalAvailabilityManager.h',
+                'LocalNotificationController.h', 
+                'LCULocalControl.h',
+                'Widgets.h',
+                'ActiveFaultListScreen.h',
+                'UnitFaultListScreen.h',
+                'MainAreaManager.h',
+                'MainAreaSTM.h',
+                'JetSetupProcedureListScreen.h',
+                'JetSetupScreen.h',
+                'WifiSettingsScreen.h',
+                'AdvancedControllerModel.h',
+                'IndicatorAreaManager.h',
+                'RemoteBackupConfirmationScreen.h',
+                'RemoteBackupControlFeedbackScreen.h',
+                'HeadingAndVelocityyScreen.h',
+                'NotInControlInputScreen.h',
+                'NotInRemotePropulsionScreen.h',
+                'SetPointTrackingScreen.h',
+                'ThreeAxisInControlFeedbackScreen.h',
+                'ThreeAxisNotInControlInputScreen.h',
+                'VirtualAnchorScreen.h',
+                'ActiveAlarmListScreen.h',
+                'DisplayDiagnosticsMonitor.h',
+                'PropulsionSettingsMenuScreen.h',
+                'RegistrationStatusScreen.h',
+                'UpdateRegistrationScreen.h',
+                'AlignmentNotification.h',
+                'SoftKeyAreaManager.h'
+                )
     functriggers = [t for t in doc.attributes.triggers if t.arg == 'Function' and keep(t.function.file_location)]
     functriggers.sort(key = lambda x: x.function.owner.name)
 
