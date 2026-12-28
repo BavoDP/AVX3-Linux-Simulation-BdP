@@ -55,7 +55,7 @@ add_executable(PCUPropulsionLine
      ${AVX3_ROOT}/Platform/HJConsoleApp/Source/LinuxIniParser.cpp #created a copy as was very WIN32
      ${AVX3_ROOT}/Platform/HJConsoleApp/Source/LinuxConfiguration.cpp #created a copy as was very WIN32
 
-     ${PCUPROPULSION_GENERATED_SOURCES}
+     ${PCUPROPULSIONLINE_GENERATED_SOURCES}
 )
 target_precompile_headers(PCUPropulsionLine PRIVATE 
      ${AVX3_ROOT}/Content/Common/Interface/PCH.h
@@ -94,6 +94,6 @@ target_link_libraries(PCUPropulsionLine PRIVATE
     XCTypes
 )
 avx3_codegen(PCUPropulsionLine
-     OUTPUTS ${PCUPROPULSION_GENERATED_SOURCES}
+     OUTPUTS ${PCUPROPULSIONLINE_GENERATED_SOURCES}
      MAKEFILE GenerateCode-v2.mk
      )
