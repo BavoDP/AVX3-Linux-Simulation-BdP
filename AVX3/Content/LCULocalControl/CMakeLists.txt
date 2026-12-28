@@ -1,14 +1,9 @@
 cmake_minimum_required(VERSION 3.16)
 project(LCULocalControl VERSION 1.0 LANGUAGES CXX)
 
-add_custom_target(LCULocalControl_run_external_make ALL
-    COMMAND ${MAKE_EXE} -w -f ${AVX3_ROOT}/Content/LCULocalControl/GenerateCode.mk all
-    PYTHON=python3 DOXYGEN=doxygen
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    COMMENT "Running code generation Makefile"
-)
-
 include(${AVX3_ROOT}/BuildTools/cmake/AVX3Common.cmake)
+include(${AVX3_ROOT}/BuildTools/cmake/AVX3CodeGen.cmake)
+
 
 #app specific include directories
 include_directories(
@@ -20,7 +15,7 @@ set(LCULOCALCONTROL_GENERATED_SOURCES
      ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/LinuxFunctionTriggers.cpp #Linux version without GUI
      ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/LCULocalControlDiagnostics.cpp
      ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/LocalNotificationDatabase.cpp
-     ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/LocalNotificationIDTextMap.cpp
+     ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/LinuxLocalNotificationIDTextMap.cpp
      ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/NetworkPools-Win32.cpp
      ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/NetworkStack.cpp
      ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/LinuxPeriodicTriggers.cpp #Linux version without GUI
@@ -30,7 +25,6 @@ set(LCULOCALCONTROL_GENERATED_SOURCES
      ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/PGTriggers.cpp
      ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/HAL-LinuxSim.cpp 
 )
-set_source_files_properties(${LCULOCALCONTROL_GENERATED_SOURCES} PROPERTIES GENERATED TRUE)
 add_executable(LCULocalControl 
      ${AVX3_ROOT}/Content/LCULocalControl/Source/Context.cpp
      ${AVX3_ROOT}/Content/LCULocalControl/Source/LCUJetSetupController.cpp
@@ -54,17 +48,6 @@ add_executable(LCULocalControl
      ${AVX3_ROOT}/Content/LCULocalControl/Source/LocalPropulsionLineLamp.cpp
      ${AVX3_ROOT}/Content/LCULocalControl/Source/LinuxLocalNotificationManager.cpp #Linux version without GUI
      ${AVX3_ROOT}/Content/LCULocalControl/Source/MainTask.cpp
-     ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/LinuxFunctionTriggers.cpp #Linux version without GUI
-     ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/LCULocalControlDiagnostics.cpp
-     ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/LocalNotificationDatabase.cpp
-     ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/LocalNotificationIDTextMap.cpp
-     ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/NetworkPools-Win32.cpp
-     ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/NetworkStack.cpp
-     ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/LinuxPeriodicTriggers.cpp #Linux version without GUI
-     ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/PGCommandTriggers.cpp
-     ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/PGComplexRequestTriggers.cpp
-     ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/PGRequestTriggers.cpp
-     ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/PGTriggers.cpp
      ${AVX3_ROOT}/Content/LCULocalControl/Source/GUI/LocalSystemFaultTrackerConfiguration.cpp
      ${AVX3_ROOT}/Content/LCULocalControl/Source/GUI/DiagnosticScreens/LocalDiagnosticsMonitor.cpp
      ${AVX3_ROOT}/Content/Common/Source/AppHeader.cpp
@@ -77,7 +60,7 @@ add_executable(LCULocalControl
      ${AVX3_ROOT}/Platform/HJConsoleApp/Source/LinuxIniParser.cpp #created a copy as was very WIN32
      ${AVX3_ROOT}/Platform/HJConsoleApp/Source/LinuxConfiguration.cpp #created a copy as was very WIN32
 
-     ${AVX3_ROOT}/Content/LCULocalControl/Source/Generated/HAL-LinuxSim.cpp 
+     ${LCULOCALCONTROL_GENERATED_SOURCES}
 )
 target_precompile_headers(LCULocalControl PRIVATE 
      ${AVX3_ROOT}/Content/Common/Interface/PCH.h
@@ -115,4 +98,6 @@ target_link_libraries(LCULocalControl PRIVATE
     SystemModelBase
     XCTypes
 )
-add_dependencies(LCULocalControl LCULocalControl_run_external_make)
+avx3_codegen(LCULocalControl 
+    OUTPUTS ${LCULOCALCONTROL_GENERATED_SOURCES}
+)

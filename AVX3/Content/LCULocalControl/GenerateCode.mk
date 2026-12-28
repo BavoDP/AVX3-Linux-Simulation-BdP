@@ -88,7 +88,7 @@ all: Triggers NOTIFICATION HAL DIAGNOSTICS PARAMETERS NETWORK Version
 # Doxygen so that the diagnostic request handlers get hooked to the appropriate trigger.
 Triggers: DIAGNOSTICS PARAMETERS $(TARGETDIR)Attributes.xml $(TRIGGERTIMESTAMPS) $(PGTRIGGERTIMESTAMPS)
 HAL: $(TARGETDIR)HAL-STM32F4xx.cpp $(TARGETDIR)HAL-Win32.cpp $(TARGETDIR)HAL-LinuxSim.cpp $(TARGETDIR)HWMap.h
-NOTIFICATION: $(TARGETDIR)LocalNotificationDatabase.cpp $(TARGETDIR)LocalNotificationIDTextMap.cpp
+NOTIFICATION: $(TARGETDIR)LocalNotificationDatabase.cpp $(TARGETDIR)LocalNotificationIDTextMap.cpp $(TARGETDIR)LinuxLocalNotificationIDTextMap.cpp
 DIAGNOSTICS: $(TARGETDIR)$(NODENAME)Diagnostics.h $(TARGETDIR)$(NODENAME)Diagnostics.cpp
 PARAMETERS: $(TARGETDIR)Parameters.h $(TARGETDIR)Parameters.cpp
 NETWORK: $(TARGETDIR)NetworkMap.h $(TARGETDIR)NetworkStack.cpp $(TARGETDIR)NetworkPools-Win32.cpp $(TARGETDIR)NetworkPools-STM32.cpp
@@ -146,6 +146,12 @@ $(TARGETDIR)LocalNotificationDatabase.cpp: $(NOTIFICATIONTEMPLATEDIR)LocalNotifi
 	$(PYTHON) $(GENRESTYLER) $@ $@
 
 $(TARGETDIR)LocalNotificationIDTextMap.cpp: $(NOTIFICATIONTEMPLATEDIR)LocalNotificationIDTextMap.cpp.tmpl $(NOTIFICATIONXMLFILE) $(NOTIFICATIONGENSOURCEDIR)NotificationDatabaseGen.py
+	mkdir -p $(TARGETDIR)
+	$(PYTHON) $(NOTIFICATIONGENSOURCEDIR)NotificationDatabaseGen.py -o $@ -t $< -d $(AVX3TYPESXMLFILE) \
+		$(NOTIFICATIONXMLFILE)
+	$(PYTHON) $(GENRESTYLER) $@ $@
+
+$(TARGETDIR)LinuxLocalNotificationIDTextMap.cpp: $(NOTIFICATIONTEMPLATEDIR)LinuxLocalNotificationIDTextMap.cpp.tmpl $(NOTIFICATIONXMLFILE) $(NOTIFICATIONGENSOURCEDIR)NotificationDatabaseGen.py
 	mkdir -p $(TARGETDIR)
 	$(PYTHON) $(NOTIFICATIONGENSOURCEDIR)NotificationDatabaseGen.py -o $@ -t $< -d $(AVX3TYPESXMLFILE) \
 		$(NOTIFICATIONXMLFILE)
