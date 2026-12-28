@@ -28,9 +28,14 @@
         return os.path.basename(path) not in excluded
 
     excluded = ('LocalDisplayManager.h','Widgets.h')
-    functriggers = [trigger for trigger in doc.attributes.triggers if trigger.arg == 'Function' and keep(trigger.function.file_location)]
+    functriggers = [t for trigger in doc.attributes.triggers if t.arg == 'Function' and keep(t.function.file_location)]
     functriggers.sort(key = lambda x: x.function.owner.name)
 
+    # handlers that survive, per trigger
+    handlers_of = {}
+    for trigger in functriggers:
+        handlers_of[trigger.tag] = [h for h in trigger.handlers if keep(h.function.file_location)]
+    
     # Determine all the #include files with their paths relative to where the
     # output file is going...
 
@@ -41,14 +46,14 @@
     for trigger in functriggers:
         if trigger.function.file_location.endswith('.h'):
             rel_path = os.path.relpath(trigger.function.file_location, this_dir).replace('\\', '/')
-            if rel_path not in trigger_paths and keep(trigger.function.file_location):
+            if rel_path not in trigger_paths
                 trigger_paths.add(rel_path)
         else:
             assert False, 'Trigger function %s is not in Header file (%s)' % (trigger.function.name, trigger.function.file_location)
-        for handler in trigger.handlers:
+        for handler in handlers_of(trigger.tag):
             if handler.function.file_location.endswith('.h'):
                 rel_path = os.path.relpath(handler.function.file_location, this_dir).replace('\\', '/')
-                if rel_path not in handler_paths and rel_path not in trigger_paths and keep(trigger.function.file_location):
+                if rel_path not in handler_paths and rel_path not in trigger_paths:
                     handler_paths.add(rel_path)
             else:
                 assert False, 'Handler function %s is not in Header file (%s)' % (handler.function.name, handler.function.file_location)
@@ -102,12 +107,12 @@ ${func.definition.rpartition('static ')[2]}${func.args}
     // PENDING: WLF: Requires more merging from trunk!!!
     // static_assert( false, "Duplicate function trigger found!" );
     % endif
-    % if len(trigger.handlers) == 0:
+    % if len(handlers_of[trigger.tag]) == 0:
         % for param in func.params:
     (void)${param.name};
         % endfor
     % else:
-        % for handler in trigger.handlers:
+        % for handler in handlers_of[trigger.tag]:
 <%
     funcArgs = []
     for param in handler.function.params:
