@@ -45,6 +45,12 @@
     def live_protocols(trigger):
         return [ph for ph in trigger.protocol_handlers if live_pgs(ph)]
 
+    def live_default_handlers(trigger):
+        return [dh for dh in trigger.default_handlers if live_pgs(dh)]
+
+    def live_global_handlers(trigger):
+        return [gh for gh in trigger.global_handlers if live_pgs(gh)]
+
    # Convert header absolute paths to relative paths
     headers = []
     this_dir = os.path.dirname(os.path.abspath(params['outfile']))
@@ -131,7 +137,7 @@ ${trigger.function_definition}
     uint32_t sourceNetwork = pdu.SourceNetwork();
     % endif
 
-    % if len(trigger.default_handlers) > 0:
+    % if len(live_default_handlers(trigger)) > 0:
     bool handled = false;
     % endif
     // Not all Protocols can peacefully co-exist on the same Port. We MUST NOT misinterpret the PGN here - so we only check against the Protocols
@@ -153,7 +159,7 @@ ${trigger.function_definition}
                     ${handler.function_call_pg_triggers};
             % endfor
                 }
-            % if len(trigger.default_handlers) > 0:
+            % if len(live_default_handlers(trigger)) > 0:
                 handled = true;
             % endif
                 break;
@@ -166,17 +172,19 @@ ${trigger.function_definition}
     % endfor
 
 ## Default handlers
-    % if len(trigger.default_handlers):
+<% defaulthandlers = live_default_handlers(trigger) %>\
+    % if len(defaulthandlers):
     if ( !handled )
     {
-        % for handler in trigger.default_handlers:
+        % for handler in defaulthandlers:
         ${handler.function_call};
         % endfor
     }
     % endif
 
 ## "Global" handlers
-    % for handler in trigger.global_handlers:
+<% globalhandlers = live_global_handlers(trigger) %>\
+    % for handler in globalhandlers:
     ${handler.function_call};
     % endfor
 }
