@@ -24,7 +24,8 @@
     doc = params['doc']
     helpers = params['helpers']
 
-    functriggers = [trigger for trigger in doc.attributes.triggers if trigger.arg == 'Function']
+    excluded = ('LocalDisplayManager.h','Widgets.h')
+    functriggers = [trigger for trigger in doc.attributes.triggers if trigger.arg == 'Function' and keep(trigger.function.file_location)]
     functriggers.sort(key = lambda x: x.function.owner.name)
 
     # Determine all the #include files with their paths relative to where the
@@ -33,7 +34,6 @@
     trigger_paths = set()
     handler_paths = set()
     this_dir = os.path.dirname(os.path.abspath(params['outfile']))
-    excluded = ('LocalDisplayManager.h','Widgets.h')
 
     def keep(path):
         return os.path.basename(path) not in excluded
