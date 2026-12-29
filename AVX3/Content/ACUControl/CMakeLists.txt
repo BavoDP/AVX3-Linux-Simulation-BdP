@@ -33,6 +33,7 @@ add_executable(ACUControl
      ${AVX3_ROOT}/Content/Common/Source/ACUacPowerMonitor.cpp
      ${AVX3_ROOT}/Content/ACUControl/Source/AxisController.cpp
      ${AVX3_ROOT}/Content/ACUControl/Source/ExternalInterfacesManager.cpp
+     ${AVX3_ROOT}/Content/ACUControl/Source/GPSLamp.cpp
      ${AVX3_ROOT}/Content/ACUControl/Source/GPSStatusReporter.cpp
      ${AVX3_ROOT}/Content/ACUControl/Source/MainTask.cpp
      ${AVX3_ROOT}/Content/ACUControl/Source/ManoeuvringInput.cpp
@@ -76,6 +77,7 @@ target_link_libraries(ACUControl PRIVATE
     HJIdentity
     HJNetworkComms
     HJProtocol
+    HJThrustModels
     HJTypes
     IPCProtocol
     ISO11783Comms
