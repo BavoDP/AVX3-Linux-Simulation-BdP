@@ -70,7 +70,7 @@ add_executable(SDUDisplay
      ${AVX3_ROOT}/Content/SDUDisplay/Source/Win32WifiAccessPoint.cpp
      ${AVX3_ROOT}/Content/SDUDisplay/Source/GUI/DisplaySystemFaultTrackerConfiguration.cpp
      #${AVX3_ROOT}/Content/SDUDisplay/Source/GUI/SoftkeyArea/SoftkeyAreaManager.cpp
-     ${AVX3_ROOT}/Content/SDUDisplay/Source/GUI/DiagnosticScreens/LocalDiagnosticsMonitor.cpp
+     ${AVX3_ROOT}/Content/SDUDisplay/Source/GUI/DiagnosticScreens/DisplayDiagnosticsMonitor.cpp
      ${AVX3_ROOT}/Content/Common/Source/AppHeader.cpp
      ${AVX3_ROOT}/Content/Common/Source/ParameterManagerTemp.cpp
      ${AVX3_ROOT}/Content/Common/Source/SoftwareVersionReporter.cpp
