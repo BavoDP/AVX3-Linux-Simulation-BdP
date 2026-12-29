@@ -37,7 +37,7 @@ LinuxVRUDataHandler::LinuxVRUDataHandler( const char* ppipeName, HamJet::RTE::Bl
         _preactor->Add( ppipe );
 
         // Start thread for the reactor
-        DWORD reactorThreadId;
+        unit32_t reactorThreadId;
 
         _reactorThread = std::thread([this]{_preactor->Run();});
     }
@@ -157,6 +157,7 @@ const IPCProtocol::VRUMessage* LinuxVRUDataHandler::Measurements( uint16_t port 
     return msg;
 }
 
-
+}
+}
 
 
