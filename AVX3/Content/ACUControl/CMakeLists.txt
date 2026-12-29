@@ -23,17 +23,24 @@ set(ACUCONTROL_GENERATED_SOURCES
      ${AVX3_ROOT}/Content/ACUControl/Source/Generated/HAL-LinuxSim.cpp
 )
 add_executable(ACUControl 
-     ${AVX3_ROOT}/Content/ACUControl/Source/Context.cpp
      ${AVX3_ROOT}/Content/ACUControl/Source/ACUControl.cpp
      ${AVX3_ROOT}/Content/ACUControl/Source/ACUControlAdjustmentsCache.cpp
      ${AVX3_ROOT}/Content/ACUControl/Source/ACUControlFaultMonitor.cpp
      ${AVX3_ROOT}/Content/ACUControl/Source/ACUControlMeasurements.cpp
      ${AVX3_ROOT}/Content/ACUControl/Source/ACUControlParameters.cpp
-     ${AVX3_ROOT}/Content/ACUControl/Source/ACUJetOilMonitor.cpp
-     ${AVX3_ROOT}/Content/ACUControl/Source/JetControlModelManager.cpp
-     ${AVX3_ROOT}/Content/ACUControl/Source/JetControlSourceManager.cpp
-     ${AVX3_ROOT}/Content/ACUControl/Source/ACUmainPowerMonitor.cpp
+     ${AVX3_ROOT}/Content/ACUControl/Source/ACUModelManager.cpp
+     ${AVX3_ROOT}/Content/ACUControl/Source/ACUSourceManager.cpp
+     ${AVX3_ROOT}/Content/ACUControl/Source/ACUacPowerMonitor.cpp
+     ${AVX3_ROOT}/Content/ACUControl/Source/AxisController.cpp
+     ${AVX3_ROOT}/Content/ACUControl/Source/ExternalInterfacesManager.cpp
+     ${AVX3_ROOT}/Content/ACUControl/Source/GPSStatusReporter.cpp
      ${AVX3_ROOT}/Content/ACUControl/Source/MainTask.cpp
+     ${AVX3_ROOT}/Content/ACUControl/Source/ManouevringInput.cpp
+     ${AVX3_ROOT}/Content/ACUControl/Source/VesselDynamicsController.cpp
+     ${AVX3_ROOT}/Content/ACUControl/Source/VesselDynamicsManager.cpp
+     ${AVX3_ROOT}/Content/ACUControl/Source/VesselKineticsMonitor.cpp
+     ${AVX3_ROOT}/Content/ACUControl/Source/VesselSetPoint.cpp
+     ${AVX3_ROOT}/Content/ACUControl/Source/VesselVelocity.cpp
      ${AVX3_ROOT}/Content/Common/Source/AppHeader.cpp
      ${AVX3_ROOT}/Content/Common/Source/ParameterManagerTemp.cpp
      ${AVX3_ROOT}/Content/Common/Source/SoftwareVersionReporter.cpp
