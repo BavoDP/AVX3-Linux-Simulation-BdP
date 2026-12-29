@@ -9,6 +9,7 @@ find_program(MAKE_EXE NAMES gmake make)
 
 
 add_subdirectory(Content/ACUBusGuardian)
+add_subdirectory(Content/ACUControl)
 add_subdirectory(Content/BIUConsole)
 add_subdirectory(Content/CIUConsole)
 add_subdirectory(Content/JetControlCommon)
