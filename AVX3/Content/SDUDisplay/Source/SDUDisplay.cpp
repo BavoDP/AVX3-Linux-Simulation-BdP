@@ -2,6 +2,7 @@
 ///
 
 // Includes
+#include "BacklightIndicator.h"
 #include "SDUDisplay.h"
 #include "DisplayModelManager.h"
 #include "DisplaySourceManager.h"

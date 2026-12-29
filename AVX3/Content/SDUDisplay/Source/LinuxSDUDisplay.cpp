@@ -2,7 +2,7 @@
 ///
 
 // Includes
-#include "LinuxSDUDisplay.h"
+#include "SDUDisplay.h"
 #include "DisplayModelManager.h"
 #include "DisplaySourceManager.h"
 #include "SDUcomPowerMonitor.h"

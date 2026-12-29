@@ -6,7 +6,6 @@
 // Includes
 #include "Node.h"
 #include "DisplayModelManager.h"
-#include "BacklightIndicator.h"
 #include "AVX3NodeRecords/SDUDisplayNodeRecord.h"
 #include "Generated/SDUDisplayDiagnostics.h"
 #include "HJProtocol/Protocol.h"
