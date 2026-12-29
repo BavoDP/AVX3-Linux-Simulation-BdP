@@ -46,10 +46,10 @@ add_executable(ACUControl
 
      ${ACUCONTROL_GENERATED_SOURCES}
 )
-target_precompile_headers(JCUControl PRIVATE 
+target_precompile_headers(ACUControl PRIVATE 
      ${AVX3_ROOT}/Content/Common/Interface/PCH.h
 )
-target_link_libraries(JCUControl PRIVATE
+target_link_libraries(ACUControl PRIVATE
     AVX3Calibration
     AVX3MemoryStructures
     AVX3NodeDataStore
