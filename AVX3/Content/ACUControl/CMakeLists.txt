@@ -35,7 +35,7 @@ add_executable(ACUControl
      ${AVX3_ROOT}/Content/ACUControl/Source/ExternalInterfacesManager.cpp
      ${AVX3_ROOT}/Content/ACUControl/Source/GPSStatusReporter.cpp
      ${AVX3_ROOT}/Content/ACUControl/Source/MainTask.cpp
-     ${AVX3_ROOT}/Content/ACUControl/Source/ManouevringInput.cpp
+     ${AVX3_ROOT}/Content/ACUControl/Source/ManoeuvringInput.cpp
      ${AVX3_ROOT}/Content/ACUControl/Source/VesselDynamicsController.cpp
      ${AVX3_ROOT}/Content/ACUControl/Source/VesselDynamicsManager.cpp
      ${AVX3_ROOT}/Content/ACUControl/Source/VesselKineticsMonitor.cpp
