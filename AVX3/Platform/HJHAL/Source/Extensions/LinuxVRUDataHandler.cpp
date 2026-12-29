@@ -37,7 +37,7 @@ LinuxVRUDataHandler::LinuxVRUDataHandler( const char* ppipeName, HamJet::RTE::Bl
         _preactor->Add( ppipe );
 
         // Start thread for the reactor
-        unit32_t reactorThreadId;
+        uint32_t reactorThreadId;
 
         _reactorThread = std::thread([this]{_preactor->Run();});
     }
