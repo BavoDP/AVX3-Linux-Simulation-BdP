@@ -415,6 +415,7 @@ add_library(HJHAL STATIC
      ${AVX3_ROOT}/Platform/HJHAL/Source/Extensions/LinuxISL28023ADCDriver.cpp
      ${AVX3_ROOT}/Platform/HJHAL/Source/Extensions/LinuxMulticastSocketDriver.cpp
      ${AVX3_ROOT}/Platform/HJHAL/Source/Extensions/LinuxNVDriver.cpp
+     ${AVX3_ROOT}/Platform/HJHAL/Source/Extensions/LinuxPGA116ADCDriver.cpp
      ${AVX3_ROOT}/Platform/HJHAL/Source/Extensions/LinuxPotentiometerDataHandler.cpp
      ${AVX3_ROOT}/Platform/HJHAL/Source/Extensions/LinuxPotentiometerDriver.cpp
      ${AVX3_ROOT}/Platform/HJHAL/Source/Extensions/LinuxPulseInDataHandler.cpp
