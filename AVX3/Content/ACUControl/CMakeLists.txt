@@ -84,6 +84,7 @@ target_link_libraries(ACUControl PRIVATE
     ISO11783Protocol
     JetControlCommon
     NMEA0183Types
+    NMEA0183Protocol
     NMEA2000Comms
     NMEA2000Protocol
     NMEA2000Types
