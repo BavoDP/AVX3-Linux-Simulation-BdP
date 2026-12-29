@@ -10,6 +10,7 @@
 #include "LinuxFormattedPipeDriver.h"
 #include "HJHAL/HAL.h"
 #include "HJTypes/Types.h"
+#include "HamRTime/Extensions/Blocking/LinuxReactor.h"
 #include <thread>
 
 // Defines

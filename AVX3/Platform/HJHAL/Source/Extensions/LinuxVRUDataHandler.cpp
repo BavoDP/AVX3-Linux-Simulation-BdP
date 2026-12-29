@@ -18,7 +18,6 @@ namespace HamJet {
 namespace Drivers
 {
 // Local routines
-void RunVRUReactor( void * arg );
 
 /// LinuxVRUDataHandler Constructor
 ///
@@ -38,7 +37,7 @@ LinuxVRUDataHandler::LinuxVRUDataHandler( const char* ppipeName, HamJet::RTE::Bl
         _preactor->Add( ppipe );
 
         // Start thread for the reactor
-        uint32_t reactorThreadId;
+        DWORD reactorThreadId;
 
         _reactorThread = std::thread([this]{_preactor->Run();});
     }
@@ -62,7 +61,7 @@ LinuxVRUDataHandler::~LinuxVRUDataHandler()
 
 if (_reactorThread.joinable())
     _reactorThread.join();
-
+    
 } // ~LinuxVRUDataHandler
 
 /// Called by reactor when data received event is triggered
@@ -159,15 +158,5 @@ const IPCProtocol::VRUMessage* LinuxVRUDataHandler::Measurements( uint16_t port 
 }
 
 
-/// Run the reactor
-///
-void RunVRUReactor( void * arg )
-{
-    Reactor * preactor = (Reactor *)arg;
 
-    preactor->Run();
 
-} // RunReactor
-
-}
-}

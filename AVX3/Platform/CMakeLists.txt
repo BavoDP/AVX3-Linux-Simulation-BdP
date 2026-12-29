@@ -438,6 +438,7 @@ target_precompile_headers(HJHAL PRIVATE
 )
 target_link_libraries(HJHAL PRIVATE
     Threads::Threads
+    HamRTime
     HJTypes
     HemisphereGNSSProtocol
     ISO11783Protocol
