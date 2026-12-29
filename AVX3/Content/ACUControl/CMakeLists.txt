@@ -30,7 +30,7 @@ add_executable(ACUControl
      ${AVX3_ROOT}/Content/ACUControl/Source/ACUControlParameters.cpp
      ${AVX3_ROOT}/Content/ACUControl/Source/ACUModelManager.cpp
      ${AVX3_ROOT}/Content/ACUControl/Source/ACUSourceManager.cpp
-     ${AVX3_ROOT}/Content/ACUControl/Source/ACUacPowerMonitor.cpp
+     ${AVX3_ROOT}/Content/Common/Source/ACUacPowerMonitor.cpp
      ${AVX3_ROOT}/Content/ACUControl/Source/AxisController.cpp
      ${AVX3_ROOT}/Content/ACUControl/Source/ExternalInterfacesManager.cpp
      ${AVX3_ROOT}/Content/ACUControl/Source/GPSStatusReporter.cpp
