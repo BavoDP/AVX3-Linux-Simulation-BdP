@@ -10,6 +10,7 @@
 #include "LinuxFormattedPipeDriver.h"
 #include "HJHAL/HAL.h"
 #include "HJTypes/Types.h"
+#include <thread>
 
 // Defines
 
@@ -73,7 +74,7 @@ private:
 
     FormattedPipeDriver<HamJet::Protocols::IPCProtocol::VRUMessage>* _ppipeDriver;
     HamJet::RTE::Blocking::Reactor* _preactor;
-    HANDLE _reactorThread;
+    std::thread _reactorThread;
     bool _notConnected;
 
 };

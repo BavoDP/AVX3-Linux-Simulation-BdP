@@ -38,9 +38,9 @@ LinuxVRUDataHandler::LinuxVRUDataHandler( const char* ppipeName, HamJet::RTE::Bl
         _preactor->Add( ppipe );
 
         // Start thread for the reactor
-        DWORD reactorThreadId;
+        uint32_t reactorThreadId;
 
-        _reactorThread = CreateThread( 0, 0, (LPTHREAD_START_ROUTINE)RunVRUReactor, _preactor, 0, &reactorThreadId );
+        _reactorThread = std::thread([this]{_preactor->Run();});
     }
     else
     {
@@ -60,7 +60,8 @@ LinuxVRUDataHandler::~LinuxVRUDataHandler()
     // Stop the reactor thread
     _preactor->WaitStopped();
 
-    CloseHandle( _reactorThread );
+if (_reactorThread.joinable())
+    _reactorThread.join();
 
 } // ~LinuxVRUDataHandler
 

@@ -1,9 +1,9 @@
-/// Win32 VRU Driver
+/// Linux VRU Driver
 /// Currently always returns flat and steady.
 ///
 
 // Includes
-#include "HJHAL/Extensions/Win32VRUDriver.h"
+#include "HJHAL/Extensions/LinuxVRUDriver.h"
 #include "IPCProtocol/Protocol.h"
 #include "HJDataUtilities/Convert.h"
 #include "HJTypes/Types.h"
@@ -18,7 +18,7 @@ using namespace HamJet::Types::HJTypes;
 
 // Local Functions
 
-Win32VRUDriver::Win32VRUDriver( uint16_t port, Win32VRUDataHandler& dataHandler ) :
+LinuxVRUDriver::LinuxVRUDriver( uint16_t port, LinuxVRUDataHandler& dataHandler ) :
     VRUDriver(),
     _port( port ),
     _dataHandler( dataHandler )
@@ -36,7 +36,7 @@ Win32VRUDriver::Win32VRUDriver( uint16_t port, Win32VRUDataHandler& dataHandler 
     _accelerationZ = AccelerationBipolar::NotFitted;
 }
 
-bool Win32VRUDriver::ReadAngularDisplacement( EulerAngles& displacement )
+bool LinuxVRUDriver::ReadAngularDisplacement( EulerAngles& displacement )
 {
     bool read = false;
     AngleRadiansBipolar orientationRoll;
@@ -57,7 +57,7 @@ bool Win32VRUDriver::ReadAngularDisplacement( EulerAngles& displacement )
     return read;
 }
 
-bool Win32VRUDriver::ReadAngularVelocity( EulerAngles& velocity )
+bool LinuxVRUDriver::ReadAngularVelocity( EulerAngles& velocity )
 {
     bool read = false;
     AngularVelocityBipolar velocityRoll;
@@ -78,7 +78,7 @@ bool Win32VRUDriver::ReadAngularVelocity( EulerAngles& velocity )
     return read;
 }
 
-bool Win32VRUDriver::ReadAcceleration( VesselAxes& acceleration )
+bool LinuxVRUDriver::ReadAcceleration( VesselAxes& acceleration )
 {
     bool read = false;
     AccelerationBipolar accelerationX;
