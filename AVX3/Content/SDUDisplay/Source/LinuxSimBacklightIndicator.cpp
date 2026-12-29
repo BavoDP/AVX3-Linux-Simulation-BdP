@@ -13,6 +13,9 @@ using namespace HamJet::RTE::Diagnostics;
 
 
 // Local Functions
+BacklightIndicator::BacklightIndicator() :
+{ }
+
 
 void BacklightIndicator::SetLevel( uint16_t level, bool calibrated, bool ramped )
 {
