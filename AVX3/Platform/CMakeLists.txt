@@ -443,6 +443,7 @@ target_link_libraries(HJHAL PRIVATE
     HemisphereGNSSProtocol
     ISO11783Protocol
     ISO11783Types
+    NMEA0183Protocol
     NMEA2000Protocol
 )
 #HJNetworkComms
