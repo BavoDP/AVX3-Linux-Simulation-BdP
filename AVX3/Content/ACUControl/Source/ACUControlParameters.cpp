@@ -3,7 +3,7 @@
 
 #include "ACUControlParameters.h"
 #include "ACUControl.h"
-#include "HJDataUtilities\Convert.h"
+#include "HJDataUtilities/Convert.h"
 
 using namespace AVX3;
 using namespace HamJet::Types;
