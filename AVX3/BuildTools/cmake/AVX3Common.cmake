@@ -59,6 +59,7 @@ include_directories(
     ${AVX3_ROOT}/Platform/NMEA2000Comms/Interface
     ${AVX3_ROOT}/Platform/NMEA2000Protocol/Interface
     ${AVX3_ROOT}/Platform/NMEA2000Types/Interface
+    ${AVX3_ROOT}/Content/PropulsionControlCommon/Interface
     ${AVX3_ROOT}/Platform/SystemModelBase/Interface
     ${AVX3_ROOT}/Platform/XCTypes/Interface
     ${AVX3_ROOT}/Platform/HamRTime/Source/Implementations/Threading
