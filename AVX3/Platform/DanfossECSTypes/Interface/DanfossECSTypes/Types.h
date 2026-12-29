@@ -2507,7 +2507,7 @@ namespace HamJet::Types::DanfossECSTypes
 namespace HamJet::Types
 {
     // Enums cannot have a default constructor (although they may be zero-initialised) so Default<T>() must be used to provide a proper default
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::V1ConverterStatusFlagID Default<DanfossECSTypes::V1ConverterStatusFlagID>()
     {
         return DanfossECSTypes::V1ConverterStatusFlagID{ 0 };
@@ -2535,7 +2535,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::V1ModuleState Default<DanfossECSTypes::V1ModuleState>()
     {
         return DanfossECSTypes::V1ModuleState::Initializing;
@@ -2565,7 +2565,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::InverterFault1FlagID Default<DanfossECSTypes::InverterFault1FlagID>()
     {
         return DanfossECSTypes::InverterFault1FlagID{ 0 };
@@ -2595,7 +2595,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::InverterFault2FlagID Default<DanfossECSTypes::InverterFault2FlagID>()
     {
         return DanfossECSTypes::InverterFault2FlagID{ 0 };
@@ -2632,7 +2632,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::V1InverterWarningFlagID Default<DanfossECSTypes::V1InverterWarningFlagID>()
     {
         return DanfossECSTypes::V1InverterWarningFlagID{ 0 };
@@ -2662,7 +2662,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::EnergyStorageSystemFaultFlagID Default<DanfossECSTypes::EnergyStorageSystemFaultFlagID>()
     {
         return DanfossECSTypes::EnergyStorageSystemFaultFlagID{ 0 };
@@ -2690,7 +2690,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::EnergyStorageSystemWarningFlagID Default<DanfossECSTypes::EnergyStorageSystemWarningFlagID>()
     {
         return DanfossECSTypes::EnergyStorageSystemWarningFlagID{ 0 };
@@ -2721,7 +2721,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::DCLinkStatusFlagID Default<DanfossECSTypes::DCLinkStatusFlagID>()
     {
         return DanfossECSTypes::DCLinkStatusFlagID{ 0 };
@@ -2746,7 +2746,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::DCLinkWarningFlagID Default<DanfossECSTypes::DCLinkWarningFlagID>()
     {
         return DanfossECSTypes::DCLinkWarningFlagID{ 0 };
@@ -2772,7 +2772,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::ModeStatusFlagID Default<DanfossECSTypes::ModeStatusFlagID>()
     {
         return DanfossECSTypes::ModeStatusFlagID{ 0 };
@@ -2801,7 +2801,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::VesselStatus1FlagID Default<DanfossECSTypes::VesselStatus1FlagID>()
     {
         return DanfossECSTypes::VesselStatus1FlagID{ 0 };
@@ -2826,7 +2826,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::V1ConverterFaultFlagID Default<DanfossECSTypes::V1ConverterFaultFlagID>()
     {
         return DanfossECSTypes::V1ConverterFaultFlagID{ 0 };
@@ -2860,7 +2860,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::PropulsionMode Default<DanfossECSTypes::PropulsionMode>()
     {
         return DanfossECSTypes::PropulsionMode::Unknown;
@@ -2888,7 +2888,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::AllowedPropulsionModesFlagID Default<DanfossECSTypes::AllowedPropulsionModesFlagID>()
     {
         return DanfossECSTypes::AllowedPropulsionModesFlagID{ 0 };
@@ -2916,7 +2916,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::VesselRequirementsFlagID Default<DanfossECSTypes::VesselRequirementsFlagID>()
     {
         return DanfossECSTypes::VesselRequirementsFlagID{ 0 };
@@ -2944,7 +2944,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::PropulsionStateFlagID Default<DanfossECSTypes::PropulsionStateFlagID>()
     {
         return DanfossECSTypes::PropulsionStateFlagID{ 0 };
@@ -2972,7 +2972,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::BatteryConnectionMode Default<DanfossECSTypes::BatteryConnectionMode>()
     {
         return DanfossECSTypes::BatteryConnectionMode::Unknown;
@@ -2998,7 +2998,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::PowerplantNotificationFlagID Default<DanfossECSTypes::PowerplantNotificationFlagID>()
     {
         return DanfossECSTypes::PowerplantNotificationFlagID{ 0 };
@@ -3025,7 +3025,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::ManualEnableFlagID Default<DanfossECSTypes::ManualEnableFlagID>()
     {
         return DanfossECSTypes::ManualEnableFlagID{ 0 };
@@ -3050,7 +3050,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::ManualDisableFlagID Default<DanfossECSTypes::ManualDisableFlagID>()
     {
         return DanfossECSTypes::ManualDisableFlagID{ 0 };
@@ -3075,7 +3075,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::FuseStatusFlagID Default<DanfossECSTypes::FuseStatusFlagID>()
     {
         return DanfossECSTypes::FuseStatusFlagID{ 0 };
@@ -3103,7 +3103,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::FuseWarningsFlagID Default<DanfossECSTypes::FuseWarningsFlagID>()
     {
         return DanfossECSTypes::FuseWarningsFlagID{ 0 };
@@ -3131,7 +3131,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::AlarmStatusFlagID Default<DanfossECSTypes::AlarmStatusFlagID>()
     {
         return DanfossECSTypes::AlarmStatusFlagID{ 0 };
@@ -3159,7 +3159,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::IOWarningWord1FlagID Default<DanfossECSTypes::IOWarningWord1FlagID>()
     {
         return DanfossECSTypes::IOWarningWord1FlagID{ 0 };
@@ -3199,7 +3199,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::IOWarningWord2FlagID Default<DanfossECSTypes::IOWarningWord2FlagID>()
     {
         return DanfossECSTypes::IOWarningWord2FlagID{ 0 };
@@ -3227,7 +3227,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::ConnectionLostWarningWordFlagID Default<DanfossECSTypes::ConnectionLostWarningWordFlagID>()
     {
         return DanfossECSTypes::ConnectionLostWarningWordFlagID{ 0 };
@@ -3252,7 +3252,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::ECSStatusFlagID Default<DanfossECSTypes::ECSStatusFlagID>()
     {
         return DanfossECSTypes::ECSStatusFlagID{ 0 };
@@ -3282,7 +3282,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::ECSWarningWord1FlagID Default<DanfossECSTypes::ECSWarningWord1FlagID>()
     {
         return DanfossECSTypes::ECSWarningWord1FlagID{ 0 };
@@ -3322,7 +3322,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::ECSWarningWord2FlagID Default<DanfossECSTypes::ECSWarningWord2FlagID>()
     {
         return DanfossECSTypes::ECSWarningWord2FlagID{ 0 };
@@ -3350,7 +3350,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::ECSFaultFlagID Default<DanfossECSTypes::ECSFaultFlagID>()
     {
         return DanfossECSTypes::ECSFaultFlagID{ 0 };
@@ -3376,7 +3376,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::VesselWarningsFlagID Default<DanfossECSTypes::VesselWarningsFlagID>()
     {
         return DanfossECSTypes::VesselWarningsFlagID{ 0 };
@@ -3416,7 +3416,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::ACIsolatorStatusFlagID Default<DanfossECSTypes::ACIsolatorStatusFlagID>()
     {
         return DanfossECSTypes::ACIsolatorStatusFlagID{ 0 };
@@ -3442,7 +3442,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::RemoteControlStatus Default<DanfossECSTypes::RemoteControlStatus>()
     {
         return DanfossECSTypes::RemoteControlStatus{ 0 };
@@ -3470,7 +3470,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::RCSControlStationStatusFlagID Default<DanfossECSTypes::RCSControlStationStatusFlagID>()
     {
         return DanfossECSTypes::RCSControlStationStatusFlagID{ 0 };
@@ -3496,7 +3496,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::StartInterlockedNotificationFlagID Default<DanfossECSTypes::StartInterlockedNotificationFlagID>()
     {
         return DanfossECSTypes::StartInterlockedNotificationFlagID{ 0 };
@@ -3525,7 +3525,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::RCSControlStationNotificationFlagID Default<DanfossECSTypes::RCSControlStationNotificationFlagID>()
     {
         return DanfossECSTypes::RCSControlStationNotificationFlagID{ 0 };
@@ -3551,7 +3551,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::SeriesMode Default<DanfossECSTypes::SeriesMode>()
     {
         return DanfossECSTypes::SeriesMode{ 0 };
@@ -3580,7 +3580,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::ModuleManualStatusFlagID Default<DanfossECSTypes::ModuleManualStatusFlagID>()
     {
         return DanfossECSTypes::ModuleManualStatusFlagID{ 0 };
@@ -3605,7 +3605,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::GensetModuleState Default<DanfossECSTypes::GensetModuleState>()
     {
         return DanfossECSTypes::GensetModuleState{ 0 };
@@ -3639,7 +3639,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::PropulsionInverterStatusFlagID Default<DanfossECSTypes::PropulsionInverterStatusFlagID>()
     {
         return DanfossECSTypes::PropulsionInverterStatusFlagID{ 0 };
@@ -3672,7 +3672,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::GensetInverterStatusFlagID Default<DanfossECSTypes::GensetInverterStatusFlagID>()
     {
         return DanfossECSTypes::GensetInverterStatusFlagID{ 0 };
@@ -3703,7 +3703,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::HouseInverterStatusFlagID Default<DanfossECSTypes::HouseInverterStatusFlagID>()
     {
         return DanfossECSTypes::HouseInverterStatusFlagID{ 0 };
@@ -3734,7 +3734,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::V2InverterStatus1FlagID Default<DanfossECSTypes::V2InverterStatus1FlagID>()
     {
         return DanfossECSTypes::V2InverterStatus1FlagID{ 0 };
@@ -3759,7 +3759,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::V2ElectricMachineInverterFaultFlagID Default<DanfossECSTypes::V2ElectricMachineInverterFaultFlagID>()
     {
         return DanfossECSTypes::V2ElectricMachineInverterFaultFlagID{ 0 };
@@ -3798,7 +3798,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::V2HouseLoadInverterFault1FlagID Default<DanfossECSTypes::V2HouseLoadInverterFault1FlagID>()
     {
         return DanfossECSTypes::V2HouseLoadInverterFault1FlagID{ 0 };
@@ -3835,7 +3835,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::V2HouseLoadInverterFault2FlagID Default<DanfossECSTypes::V2HouseLoadInverterFault2FlagID>()
     {
         return DanfossECSTypes::V2HouseLoadInverterFault2FlagID{ 0 };
@@ -3860,7 +3860,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::V2InverterWarning1FlagID Default<DanfossECSTypes::V2InverterWarning1FlagID>()
     {
         return DanfossECSTypes::V2InverterWarning1FlagID{ 0 };
@@ -3888,7 +3888,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::V2InverterWarning2FlagID Default<DanfossECSTypes::V2InverterWarning2FlagID>()
     {
         return DanfossECSTypes::V2InverterWarning2FlagID{ 0 };
@@ -3913,7 +3913,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::EngineStatusFlagID Default<DanfossECSTypes::EngineStatusFlagID>()
     {
         return DanfossECSTypes::EngineStatusFlagID{ 0 };
@@ -3940,7 +3940,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::EngineFaultFlagID Default<DanfossECSTypes::EngineFaultFlagID>()
     {
         return DanfossECSTypes::EngineFaultFlagID{ 0 };
@@ -3969,7 +3969,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::EngineWarningFlagID Default<DanfossECSTypes::EngineWarningFlagID>()
     {
         return DanfossECSTypes::EngineWarningFlagID{ 0 };
@@ -3995,7 +3995,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::GensetFaultFlagID Default<DanfossECSTypes::GensetFaultFlagID>()
     {
         return DanfossECSTypes::GensetFaultFlagID{ 0 };
@@ -4022,7 +4022,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::MotorFaultFlagID Default<DanfossECSTypes::MotorFaultFlagID>()
     {
         return DanfossECSTypes::MotorFaultFlagID{ 0 };
@@ -4051,7 +4051,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::TransformerFaultFlagID Default<DanfossECSTypes::TransformerFaultFlagID>()
     {
         return DanfossECSTypes::TransformerFaultFlagID{ 0 };
@@ -4079,7 +4079,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::MotorWarningFlagID Default<DanfossECSTypes::MotorWarningFlagID>()
     {
         return DanfossECSTypes::MotorWarningFlagID{ 0 };
@@ -4113,7 +4113,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::GensetWarningFlagID Default<DanfossECSTypes::GensetWarningFlagID>()
     {
         return DanfossECSTypes::GensetWarningFlagID{ 0 };
@@ -4143,7 +4143,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::TransformerWarningFlagID Default<DanfossECSTypes::TransformerWarningFlagID>()
     {
         return DanfossECSTypes::TransformerWarningFlagID{ 0 };
@@ -4175,7 +4175,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::V2ConverterState Default<DanfossECSTypes::V2ConverterState>()
     {
         return DanfossECSTypes::V2ConverterState{ 0 };
@@ -4205,7 +4205,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::V2StoreModuleState Default<DanfossECSTypes::V2StoreModuleState>()
     {
         return DanfossECSTypes::V2StoreModuleState{ 0 };
@@ -4243,7 +4243,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::V2DCDCConverterStatusFlagID Default<DanfossECSTypes::V2DCDCConverterStatusFlagID>()
     {
         return DanfossECSTypes::V2DCDCConverterStatusFlagID{ 0 };
@@ -4272,7 +4272,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::V2DCDCConverterFaultFlagID Default<DanfossECSTypes::V2DCDCConverterFaultFlagID>()
     {
         return DanfossECSTypes::V2DCDCConverterFaultFlagID{ 0 };
@@ -4310,7 +4310,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::V2DCDCConverterWarningFlagID Default<DanfossECSTypes::V2DCDCConverterWarningFlagID>()
     {
         return DanfossECSTypes::V2DCDCConverterWarningFlagID{ 0 };
@@ -4343,7 +4343,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::BatteryStringGroupStatusFlagID Default<DanfossECSTypes::BatteryStringGroupStatusFlagID>()
     {
         return DanfossECSTypes::BatteryStringGroupStatusFlagID{ 0 };
@@ -4369,7 +4369,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::BatteryStringGroupWarningFlagID Default<DanfossECSTypes::BatteryStringGroupWarningFlagID>()
     {
         return DanfossECSTypes::BatteryStringGroupWarningFlagID{ 2 };
@@ -4396,7 +4396,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::BatteryStringGroupFaultFlagID Default<DanfossECSTypes::BatteryStringGroupFaultFlagID>()
     {
         return DanfossECSTypes::BatteryStringGroupFaultFlagID{ 0 };
@@ -4426,7 +4426,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::HotelModuleState Default<DanfossECSTypes::HotelModuleState>()
     {
         return DanfossECSTypes::HotelModuleState{ 0 };
@@ -4460,7 +4460,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::PropulsionModuleState Default<DanfossECSTypes::PropulsionModuleState>()
     {
         return DanfossECSTypes::PropulsionModuleState{ 0 };
@@ -4489,7 +4489,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::ModuleResetCommandFlagID Default<DanfossECSTypes::ModuleResetCommandFlagID>()
     {
         return DanfossECSTypes::ModuleResetCommandFlagID{ 0 };
@@ -4514,7 +4514,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::ModeResetCommand Default<DanfossECSTypes::ModeResetCommand>()
     {
         return DanfossECSTypes::ModeResetCommand{ 0 };
@@ -4540,7 +4540,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::ModuleManualCommandFlagID Default<DanfossECSTypes::ModuleManualCommandFlagID>()
     {
         return DanfossECSTypes::ModuleManualCommandFlagID{ 0 };
@@ -4567,7 +4567,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::GensetInverterSubSections Default<DanfossECSTypes::GensetInverterSubSections>()
     {
         return DanfossECSTypes::GensetInverterSubSections{ 0 };
@@ -4594,7 +4594,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::PropulsionInverterSubSections Default<DanfossECSTypes::PropulsionInverterSubSections>()
     {
         return DanfossECSTypes::PropulsionInverterSubSections{ 0 };
@@ -4621,7 +4621,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::HouseInverterSubSections Default<DanfossECSTypes::HouseInverterSubSections>()
     {
         return DanfossECSTypes::HouseInverterSubSections{ 0 };
@@ -4648,7 +4648,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::FilterSubSections Default<DanfossECSTypes::FilterSubSections>()
     {
         return DanfossECSTypes::FilterSubSections{ 0 };
@@ -4674,7 +4674,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::DCDCConverterSubSections Default<DanfossECSTypes::DCDCConverterSubSections>()
     {
         return DanfossECSTypes::DCDCConverterSubSections{ 0 };
@@ -4700,7 +4700,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr DanfossECSTypes::BatteryStringGroupSubSections Default<DanfossECSTypes::BatteryStringGroupSubSections>()
     {
         return DanfossECSTypes::BatteryStringGroupSubSections{ 0 };

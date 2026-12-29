@@ -6430,7 +6430,7 @@ namespace HamJet::Types::AVX3Types
 namespace HamJet::Types
 {
     // Enums cannot have a default constructor (although they may be zero-initialised) so Default<T>() must be used to provide a proper default
-    template <>
+    template<>
     inline constexpr AVX3Types::AlertState Default<AVX3Types::AlertState>()
     {
         return AVX3Types::AlertState::Inactive;
@@ -6456,7 +6456,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::DEPRECATEDNotificationID Default<AVX3Types::DEPRECATEDNotificationID>()
     {
         return AVX3Types::DEPRECATEDNotificationID::None;
@@ -6731,7 +6731,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::NotificationID Default<AVX3Types::NotificationID>()
     {
         return AVX3Types::NotificationID::None;
@@ -7151,7 +7151,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::NotificationSound Default<AVX3Types::NotificationSound>()
     {
         return AVX3Types::NotificationSound::Invalid;
@@ -7181,7 +7181,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::PropulsionLineMode Default<AVX3Types::PropulsionLineMode>()
     {
         return AVX3Types::PropulsionLineMode::Unknown;
@@ -7210,7 +7210,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::OperatingCondition Default<AVX3Types::OperatingCondition>()
     {
         return AVX3Types::OperatingCondition::NonFunctional;
@@ -7237,7 +7237,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::BoundButtonFunction Default<AVX3Types::BoundButtonFunction>()
     {
         return AVX3Types::BoundButtonFunction::NoFunction;
@@ -7276,7 +7276,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::SDUConsoleButtonIndex Default<AVX3Types::SDUConsoleButtonIndex>()
     {
         return AVX3Types::SDUConsoleButtonIndex{ 0 };
@@ -7304,7 +7304,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::PCUBackupButtonIndex Default<AVX3Types::PCUBackupButtonIndex>()
     {
         return AVX3Types::PCUBackupButtonIndex{ 0 };
@@ -7329,7 +7329,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::MBUConsoleButtonIndex Default<AVX3Types::MBUConsoleButtonIndex>()
     {
         return AVX3Types::MBUConsoleButtonIndex{ 0 };
@@ -7356,7 +7356,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::XCIUControlInterfaceButtonIndex Default<AVX3Types::XCIUControlInterfaceButtonIndex>()
     {
         return AVX3Types::XCIUControlInterfaceButtonIndex{ 0 };
@@ -7384,7 +7384,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::EnvironmentDescriptor Default<AVX3Types::EnvironmentDescriptor>()
     {
         return AVX3Types::EnvironmentDescriptor::Invalid;
@@ -7464,7 +7464,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::UnitType Default<AVX3Types::UnitType>()
     {
         return AVX3Types::UnitType::Invalid;
@@ -7519,7 +7519,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::AppType Default<AVX3Types::AppType>()
     {
         return AVX3Types::AppType::Unknown;
@@ -7623,7 +7623,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::NodeType Default<AVX3Types::NodeType>()
     {
         return AVX3Types::NodeType::Invalid;
@@ -7686,7 +7686,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::LeadershipState Default<AVX3Types::LeadershipState>()
     {
         return AVX3Types::LeadershipState::Uninitialised;
@@ -7717,7 +7717,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::Group Default<AVX3Types::Group>()
     {
         return AVX3Types::Group::None;
@@ -7747,7 +7747,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::DirectoryID Default<AVX3Types::DirectoryID>()
     {
         return AVX3Types::DirectoryID{ 0 };
@@ -7784,7 +7784,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::RootFileID Default<AVX3Types::RootFileID>()
     {
         return AVX3Types::RootFileID::None;
@@ -7811,7 +7811,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::AdjustmentsRecordID Default<AVX3Types::AdjustmentsRecordID>()
     {
         return AVX3Types::AdjustmentsRecordID::None;
@@ -7845,7 +7845,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::AdjustmentItemID Default<AVX3Types::AdjustmentItemID>()
     {
         return AVX3Types::AdjustmentItemID::None;
@@ -7908,7 +7908,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::ACUBusGuardianFaultFlagID Default<AVX3Types::ACUBusGuardianFaultFlagID>()
     {
         return AVX3Types::ACUBusGuardianFaultFlagID{ 0 };
@@ -7950,7 +7950,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::GenericFaultFlagID Default<AVX3Types::GenericFaultFlagID>()
     {
         return AVX3Types::GenericFaultFlagID{ 0 };
@@ -7975,7 +7975,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::ACUControlFaultFlagID Default<AVX3Types::ACUControlFaultFlagID>()
     {
         return AVX3Types::ACUControlFaultFlagID{ 0 };
@@ -8033,7 +8033,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::BIUConsoleFaultFlagID Default<AVX3Types::BIUConsoleFaultFlagID>()
     {
         return AVX3Types::BIUConsoleFaultFlagID{ 0 };
@@ -8083,7 +8083,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::BTCUControlFaultFlagID Default<AVX3Types::BTCUControlFaultFlagID>()
     {
         return AVX3Types::BTCUControlFaultFlagID{ 0 };
@@ -8142,7 +8142,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::BTIUExternalInterfaceFaultFlagID Default<AVX3Types::BTIUExternalInterfaceFaultFlagID>()
     {
         return AVX3Types::BTIUExternalInterfaceFaultFlagID{ 0 };
@@ -8181,7 +8181,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::BTJUConsoleFaultFlagID Default<AVX3Types::BTJUConsoleFaultFlagID>()
     {
         return AVX3Types::BTJUConsoleFaultFlagID{ 0 };
@@ -8220,7 +8220,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::CCUControlFaultFlagID Default<AVX3Types::CCUControlFaultFlagID>()
     {
         return AVX3Types::CCUControlFaultFlagID{ 0 };
@@ -8319,7 +8319,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::CIUConsoleFaultFlagID Default<AVX3Types::CIUConsoleFaultFlagID>()
     {
         return AVX3Types::CIUConsoleFaultFlagID{ 0 };
@@ -8367,7 +8367,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::DPIUExternalInterfaceFaultFlagID Default<AVX3Types::DPIUExternalInterfaceFaultFlagID>()
     {
         return AVX3Types::DPIUExternalInterfaceFaultFlagID{ 0 };
@@ -8424,7 +8424,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::ESIUBusGuardianFaultFlagID Default<AVX3Types::ESIUBusGuardianFaultFlagID>()
     {
         return AVX3Types::ESIUBusGuardianFaultFlagID{ 0 };
@@ -8467,7 +8467,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::ESIUControlInterfaceFaultFlagID Default<AVX3Types::ESIUControlInterfaceFaultFlagID>()
     {
         return AVX3Types::ESIUControlInterfaceFaultFlagID{ 0 };
@@ -8537,7 +8537,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::FFCUConsoleFaultFlagID Default<AVX3Types::FFCUConsoleFaultFlagID>()
     {
         return AVX3Types::FFCUConsoleFaultFlagID{ 0 };
@@ -8582,7 +8582,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::HRIURemoteInterfaceFaultFlagID Default<AVX3Types::HRIURemoteInterfaceFaultFlagID>()
     {
         return AVX3Types::HRIURemoteInterfaceFaultFlagID{ 0 };
@@ -8635,7 +8635,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::JCUControlFaultFlagID Default<AVX3Types::JCUControlFaultFlagID>()
     {
         return AVX3Types::JCUControlFaultFlagID{ 0 };
@@ -8704,7 +8704,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::MBUConsoleFaultFlagID Default<AVX3Types::MBUConsoleFaultFlagID>()
     {
         return AVX3Types::MBUConsoleFaultFlagID{ 0 };
@@ -8761,7 +8761,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::NTUMonitorFaultFlagID Default<AVX3Types::NTUMonitorFaultFlagID>()
     {
         return AVX3Types::NTUMonitorFaultFlagID{ 0 };
@@ -8809,7 +8809,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::PCUBackupControlFaultFlagID Default<AVX3Types::PCUBackupControlFaultFlagID>()
     {
         return AVX3Types::PCUBackupControlFaultFlagID{ 0 };
@@ -8860,7 +8860,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::PCUPropulsionLineFaultFlagID Default<AVX3Types::PCUPropulsionLineFaultFlagID>()
     {
         return AVX3Types::PCUPropulsionLineFaultFlagID{ 0 };
@@ -8957,7 +8957,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::PCXUInputOutputFaultFlagID Default<AVX3Types::PCXUInputOutputFaultFlagID>()
     {
         return AVX3Types::PCXUInputOutputFaultFlagID{ 0 };
@@ -9012,7 +9012,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::SDUAPIFaultFlagID Default<AVX3Types::SDUAPIFaultFlagID>()
     {
         return AVX3Types::SDUAPIFaultFlagID{ 0 };
@@ -9058,7 +9058,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::SDUConsoleFaultFlagID Default<AVX3Types::SDUConsoleFaultFlagID>()
     {
         return AVX3Types::SDUConsoleFaultFlagID{ 0 };
@@ -9114,7 +9114,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::SDUDisplayFaultFlagID Default<AVX3Types::SDUDisplayFaultFlagID>()
     {
         return AVX3Types::SDUDisplayFaultFlagID{ 0 };
@@ -9158,7 +9158,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::VCUControlFaultFlagID Default<AVX3Types::VCUControlFaultFlagID>()
     {
         return AVX3Types::VCUControlFaultFlagID{ 0 };
@@ -9213,7 +9213,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::VCUGateKeeperFaultFlagID Default<AVX3Types::VCUGateKeeperFaultFlagID>()
     {
         return AVX3Types::VCUGateKeeperFaultFlagID{ 0 };
@@ -9256,7 +9256,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::XCIUBusGuardianFaultFlagID Default<AVX3Types::XCIUBusGuardianFaultFlagID>()
     {
         return AVX3Types::XCIUBusGuardianFaultFlagID{ 0 };
@@ -9299,7 +9299,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::XCIUControlInterfaceFaultFlagID Default<AVX3Types::XCIUControlInterfaceFaultFlagID>()
     {
         return AVX3Types::XCIUControlInterfaceFaultFlagID{ 0 };
@@ -9348,7 +9348,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::XIUBusGuardianFaultFlagID Default<AVX3Types::XIUBusGuardianFaultFlagID>()
     {
         return AVX3Types::XIUBusGuardianFaultFlagID{ 0 };
@@ -9391,7 +9391,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::XIUExternalInterfaceFaultFlagID Default<AVX3Types::XIUExternalInterfaceFaultFlagID>()
     {
         return AVX3Types::XIUExternalInterfaceFaultFlagID{ 0 };
@@ -9439,7 +9439,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::LCULocalControlFaultFlagID Default<AVX3Types::LCULocalControlFaultFlagID>()
     {
         return AVX3Types::LCULocalControlFaultFlagID{ 0 };
@@ -9498,7 +9498,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::VDRIUBusGuardianFaultFlagID Default<AVX3Types::VDRIUBusGuardianFaultFlagID>()
     {
         return AVX3Types::VDRIUBusGuardianFaultFlagID{ 0 };
@@ -9540,7 +9540,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::VDRIUExternalInterfaceFaultFlagID Default<AVX3Types::VDRIUExternalInterfaceFaultFlagID>()
     {
         return AVX3Types::VDRIUExternalInterfaceFaultFlagID{ 0 };
@@ -9585,7 +9585,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::xJUConsoleFaultFlagID Default<AVX3Types::xJUConsoleFaultFlagID>()
     {
         return AVX3Types::xJUConsoleFaultFlagID{ 0 };
@@ -9634,7 +9634,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::ErrorState Default<AVX3Types::ErrorState>()
     {
         return AVX3Types::ErrorState::None;
@@ -9662,7 +9662,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::RemoteErrorID Default<AVX3Types::RemoteErrorID>()
     {
         return AVX3Types::RemoteErrorID::None;
@@ -9738,7 +9738,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::DEPRECATEDPropulsionLineErrorID Default<AVX3Types::DEPRECATEDPropulsionLineErrorID>()
     {
         return AVX3Types::DEPRECATEDPropulsionLineErrorID::None;
@@ -9826,7 +9826,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::PropulsionLineErrorID Default<AVX3Types::PropulsionLineErrorID>()
     {
         return AVX3Types::PropulsionLineErrorID::None;
@@ -9944,7 +9944,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::BackupErrorID Default<AVX3Types::BackupErrorID>()
     {
         return AVX3Types::BackupErrorID::None;
@@ -9982,7 +9982,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::ElectricalSystemErrorID Default<AVX3Types::ElectricalSystemErrorID>()
     {
         return AVX3Types::ElectricalSystemErrorID::None;
@@ -10412,7 +10412,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::NotificationState Default<AVX3Types::NotificationState>()
     {
         return AVX3Types::NotificationState::Error;
@@ -10440,7 +10440,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::DiagnosticCode Default<AVX3Types::DiagnosticCode>()
     {
         return AVX3Types::DiagnosticCode::Invalid;
@@ -11802,7 +11802,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::SupplyID Default<AVX3Types::SupplyID>()
     {
         return AVX3Types::SupplyID::Invalid;
@@ -11828,7 +11828,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::AxisSupervisorFailedFlagID Default<AVX3Types::AxisSupervisorFailedFlagID>()
     {
         return AVX3Types::AxisSupervisorFailedFlagID{ 0 };
@@ -11859,7 +11859,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::AxisSupervisorDegradedFlagID Default<AVX3Types::AxisSupervisorDegradedFlagID>()
     {
         return AVX3Types::AxisSupervisorDegradedFlagID{ 0 };
@@ -11891,7 +11891,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::JetSetupMeasurement Default<AVX3Types::JetSetupMeasurement>()
     {
         return AVX3Types::JetSetupMeasurement{ 0 };
@@ -11918,7 +11918,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::JetSetupStep Default<AVX3Types::JetSetupStep>()
     {
         return AVX3Types::JetSetupStep{ 0 };
@@ -11949,7 +11949,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::JetSetupResult Default<AVX3Types::JetSetupResult>()
     {
         return AVX3Types::JetSetupResult{ 0 };
@@ -11980,7 +11980,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::JetSetupShaftEngagementState Default<AVX3Types::JetSetupShaftEngagementState>()
     {
         return AVX3Types::JetSetupShaftEngagementState::Unknown;
@@ -12007,7 +12007,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::JetSetupShaftEngagementError Default<AVX3Types::JetSetupShaftEngagementError>()
     {
         return AVX3Types::JetSetupShaftEngagementError::OK;
@@ -12035,7 +12035,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::InstanceCode Default<AVX3Types::InstanceCode>()
     {
         return AVX3Types::InstanceCode{ 0 };
@@ -12068,7 +12068,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::XCPElectricalSystemInstanceCode Default<AVX3Types::XCPElectricalSystemInstanceCode>()
     {
         return AVX3Types::XCPElectricalSystemInstanceCode{ 0 };
@@ -12097,7 +12097,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::ElectricalSystemInstanceCode Default<AVX3Types::ElectricalSystemInstanceCode>()
     {
         return AVX3Types::ElectricalSystemInstanceCode{ 0 };
@@ -12124,7 +12124,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::NotificationLevel Default<AVX3Types::NotificationLevel>()
     {
         return AVX3Types::NotificationLevel{ 0 };
@@ -12152,7 +12152,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::JetSensorInput Default<AVX3Types::JetSensorInput>()
     {
         return AVX3Types::JetSensorInput::Invalid;
@@ -12191,7 +12191,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::VoyageDataReportMode Default<AVX3Types::VoyageDataReportMode>()
     {
         return AVX3Types::VoyageDataReportMode{ 0 };
@@ -12219,7 +12219,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::VoyageDataSentenceRate Default<AVX3Types::VoyageDataSentenceRate>()
     {
         return AVX3Types::VoyageDataSentenceRate{ 0 };
@@ -12248,7 +12248,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::RegistrationStatus Default<AVX3Types::RegistrationStatus>()
     {
         return AVX3Types::RegistrationStatus::Unknown;
@@ -12277,7 +12277,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::SupportOperation Default<AVX3Types::SupportOperation>()
     {
         return AVX3Types::SupportOperation::Error;
@@ -12320,7 +12320,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::LeverOrdering Default<AVX3Types::LeverOrdering>()
     {
         return AVX3Types::LeverOrdering::Unknown;
@@ -12347,7 +12347,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::UnitStatus Default<AVX3Types::UnitStatus>()
     {
         return AVX3Types::UnitStatus::Error;
@@ -12375,7 +12375,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::NetworkContext Default<AVX3Types::NetworkContext>()
     {
         return AVX3Types::NetworkContext::Error;
@@ -12413,7 +12413,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::SystemContext Default<AVX3Types::SystemContext>()
     {
         return AVX3Types::SystemContext::Error;
@@ -12453,7 +12453,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::MeasurementsFunction Default<AVX3Types::MeasurementsFunction>()
     {
         return AVX3Types::MeasurementsFunction::Invalid;
@@ -12487,7 +12487,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::UnitFunction Default<AVX3Types::UnitFunction>()
     {
         return AVX3Types::UnitFunction::Error;
@@ -12516,7 +12516,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::VesselPowerMode Default<AVX3Types::VesselPowerMode>()
     {
         return AVX3Types::VesselPowerMode::Invalid;
@@ -12549,7 +12549,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::PropulsionLinePowerMode Default<AVX3Types::PropulsionLinePowerMode>()
     {
         return AVX3Types::PropulsionLinePowerMode::Invalid;
@@ -12583,7 +12583,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::ElectricalSystemPowerMode Default<AVX3Types::ElectricalSystemPowerMode>()
     {
         return AVX3Types::ElectricalSystemPowerMode::Invalid;
@@ -12617,7 +12617,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::PropulsionLinePowerModeLock Default<AVX3Types::PropulsionLinePowerModeLock>()
     {
         return AVX3Types::PropulsionLinePowerModeLock::Error;
@@ -12645,7 +12645,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::VirtualAnchorMode Default<AVX3Types::VirtualAnchorMode>()
     {
         return AVX3Types::VirtualAnchorMode::Error;
@@ -12670,7 +12670,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::FrameReference Default<AVX3Types::FrameReference>()
     {
         return AVX3Types::FrameReference::Error;
@@ -12698,7 +12698,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::OperatorHMIRole Default<AVX3Types::OperatorHMIRole>()
     {
         return AVX3Types::OperatorHMIRole{ 0 };
@@ -12726,7 +12726,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::DEPRECATEDGearboxControlStatus Default<AVX3Types::DEPRECATEDGearboxControlStatus>()
     {
         return AVX3Types::DEPRECATEDGearboxControlStatus::Available;
@@ -12756,7 +12756,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::GearboxControlStatus Default<AVX3Types::GearboxControlStatus>()
     {
         return AVX3Types::GearboxControlStatus::NotFitted;
@@ -12789,7 +12789,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::PropulsionLineEvent Default<AVX3Types::PropulsionLineEvent>()
     {
         return AVX3Types::PropulsionLineEvent::Error;
@@ -12816,7 +12816,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::ElectricalSystemControlStrategy Default<AVX3Types::ElectricalSystemControlStrategy>()
     {
         return AVX3Types::ElectricalSystemControlStrategy::Invalid;
@@ -12842,7 +12842,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::ElectricalSystemOperation Default<AVX3Types::ElectricalSystemOperation>()
     {
         return AVX3Types::ElectricalSystemOperation::NotFitted;
@@ -12873,7 +12873,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr AVX3Types::ElectricalSystemStartStopStatus Default<AVX3Types::ElectricalSystemStartStopStatus>()
     {
         return AVX3Types::ElectricalSystemStartStopStatus::NotFitted;

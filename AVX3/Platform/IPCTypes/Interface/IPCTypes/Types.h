@@ -49,7 +49,7 @@ namespace HamJet::Types::IPCTypes
 namespace HamJet::Types
 {
     // Enums cannot have a default constructor (although they may be zero-initialised) so Default<T>() must be used to provide a proper default
-    template <>
+    template<>
     inline constexpr IPCTypes::FrameType Default<IPCTypes::FrameType>()
     {
         return IPCTypes::FrameType{ 0 };

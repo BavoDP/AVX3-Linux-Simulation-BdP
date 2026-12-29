@@ -1603,7 +1603,7 @@ namespace HamJet::Types::CorvusESSTypes
 namespace HamJet::Types
 {
     // Enums cannot have a default constructor (although they may be zero-initialised) so Default<T>() must be used to provide a proper default
-    template <>
+    template<>
     inline constexpr CorvusESSTypes::Faults1FlagID Default<CorvusESSTypes::Faults1FlagID>()
     {
         return CorvusESSTypes::Faults1FlagID{ 0 };
@@ -1643,7 +1643,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr CorvusESSTypes::Faults2FlagID Default<CorvusESSTypes::Faults2FlagID>()
     {
         return CorvusESSTypes::Faults2FlagID{ 0 };
@@ -1683,7 +1683,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr CorvusESSTypes::Faults3FlagID Default<CorvusESSTypes::Faults3FlagID>()
     {
         return CorvusESSTypes::Faults3FlagID{ 0 };
@@ -1711,7 +1711,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr CorvusESSTypes::StringStatus Default<CorvusESSTypes::StringStatus>()
     {
         return CorvusESSTypes::StringStatus{ 0 };
@@ -1737,7 +1737,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr CorvusESSTypes::Gen4FaultsFlagID Default<CorvusESSTypes::Gen4FaultsFlagID>()
     {
         return CorvusESSTypes::Gen4FaultsFlagID{ 0 };
@@ -1770,7 +1770,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr CorvusESSTypes::Gen4StringFaultsFlagID Default<CorvusESSTypes::Gen4StringFaultsFlagID>()
     {
         return CorvusESSTypes::Gen4StringFaultsFlagID{ 0 };
@@ -1804,7 +1804,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr CorvusESSTypes::Gen4WarningsFlagID Default<CorvusESSTypes::Gen4WarningsFlagID>()
     {
         return CorvusESSTypes::Gen4WarningsFlagID{ 0 };
@@ -1833,7 +1833,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr CorvusESSTypes::Gen4StringWarningsFlagID Default<CorvusESSTypes::Gen4StringWarningsFlagID>()
     {
         return CorvusESSTypes::Gen4StringWarningsFlagID{ 0 };
@@ -1863,7 +1863,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr CorvusESSTypes::StringRedundancyStatusFlagID Default<CorvusESSTypes::StringRedundancyStatusFlagID>()
     {
         return CorvusESSTypes::StringRedundancyStatusFlagID{ 0 };
@@ -1888,7 +1888,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr CorvusESSTypes::Gen4StringStatusFlagID Default<CorvusESSTypes::Gen4StringStatusFlagID>()
     {
         return CorvusESSTypes::Gen4StringStatusFlagID{ 0 };
@@ -1919,7 +1919,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr CorvusESSTypes::StringPreChargeStatusFlagID Default<CorvusESSTypes::StringPreChargeStatusFlagID>()
     {
         return CorvusESSTypes::StringPreChargeStatusFlagID{ 0 };
@@ -1950,7 +1950,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr CorvusESSTypes::PackControllerStatusFlagID Default<CorvusESSTypes::PackControllerStatusFlagID>()
     {
         return CorvusESSTypes::PackControllerStatusFlagID{ 0 };
@@ -1975,7 +1975,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr CorvusESSTypes::StackAlarmStatusFlagID Default<CorvusESSTypes::StackAlarmStatusFlagID>()
     {
         return CorvusESSTypes::StackAlarmStatusFlagID{ 0 };
@@ -2003,7 +2003,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr CorvusESSTypes::ModbusInterfaceVersion Default<CorvusESSTypes::ModbusInterfaceVersion>()
     {
         return CorvusESSTypes::ModbusInterfaceVersion::Unknown;
@@ -2029,7 +2029,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr CorvusESSTypes::BatterySystemControllerSubSections Default<CorvusESSTypes::BatterySystemControllerSubSections>()
     {
         return CorvusESSTypes::BatterySystemControllerSubSections{ 0 };
@@ -2055,7 +2055,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr CorvusESSTypes::BatteryStringSubSections Default<CorvusESSTypes::BatteryStringSubSections>()
     {
         return CorvusESSTypes::BatteryStringSubSections{ 0 };
@@ -2081,7 +2081,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr CorvusESSTypes::BatteryStackSubSections Default<CorvusESSTypes::BatteryStackSubSections>()
     {
         return CorvusESSTypes::BatteryStackSubSections{ 0 };

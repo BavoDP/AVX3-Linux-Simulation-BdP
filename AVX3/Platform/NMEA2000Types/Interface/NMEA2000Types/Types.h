@@ -3379,7 +3379,7 @@ namespace HamJet::Types::NMEA2000Types
 namespace HamJet::Types
 {
     // Enums cannot have a default constructor (although they may be zero-initialised) so Default<T>() must be used to provide a proper default
-    template <>
+    template<>
     inline constexpr NMEA2000Types::GenericStatusPair Default<NMEA2000Types::GenericStatusPair>()
     {
         return NMEA2000Types::GenericStatusPair::Error;
@@ -3406,7 +3406,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr NMEA2000Types::ModeData Default<NMEA2000Types::ModeData>()
     {
         return NMEA2000Types::ModeData::Error;
@@ -3436,7 +3436,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr NMEA2000Types::ErrorCodesAcknowledgement Default<NMEA2000Types::ErrorCodesAcknowledgement>()
     {
         return NMEA2000Types::ErrorCodesAcknowledgement::HJErrorUnknown;
@@ -3467,7 +3467,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr NMEA2000Types::ModeGNSS Default<NMEA2000Types::ModeGNSS>()
     {
         return NMEA2000Types::ModeGNSS::Error;
@@ -3498,7 +3498,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr NMEA2000Types::TimeSource Default<NMEA2000Types::TimeSource>()
     {
         return NMEA2000Types::TimeSource::Null;
@@ -3528,7 +3528,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr NMEA2000Types::QualityGNSS Default<NMEA2000Types::QualityGNSS>()
     {
         return NMEA2000Types::QualityGNSS::Error;
@@ -3561,7 +3561,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr NMEA2000Types::DirectionReference Default<NMEA2000Types::DirectionReference>()
     {
         return NMEA2000Types::DirectionReference::Error;
@@ -3588,7 +3588,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr NMEA2000Types::CalculationType Default<NMEA2000Types::CalculationType>()
     {
         return NMEA2000Types::CalculationType::Error;
@@ -3615,7 +3615,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr NMEA2000Types::ErrorCodesTransmitIntervalAcknowledgement Default<NMEA2000Types::ErrorCodesTransmitIntervalAcknowledgement>()
     {
         return NMEA2000Types::ErrorCodesTransmitIntervalAcknowledgement::RequestOrCommandNotSupported;
@@ -3643,7 +3643,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr NMEA2000Types::ErrorCodesCommandAcknowledgement Default<NMEA2000Types::ErrorCodesCommandAcknowledgement>()
     {
         return NMEA2000Types::ErrorCodesCommandAcknowledgement::HJErrorUnknown;
@@ -3674,7 +3674,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr NMEA2000Types::GroupFunction Default<NMEA2000Types::GroupFunction>()
     {
         return NMEA2000Types::GroupFunction{ 0 };
@@ -3705,7 +3705,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr NMEA2000Types::PrioritySet Default<NMEA2000Types::PrioritySet>()
     {
         return NMEA2000Types::PrioritySet::DoNotChangePriority;
@@ -3730,7 +3730,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr NMEA2000Types::TypeOfSystem Default<NMEA2000Types::TypeOfSystem>()
     {
         return NMEA2000Types::TypeOfSystem{ 0 };
@@ -3759,7 +3759,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr NMEA2000Types::GNSSIntegrity Default<NMEA2000Types::GNSSIntegrity>()
     {
         return NMEA2000Types::GNSSIntegrity{ 0 };
@@ -3787,7 +3787,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr NMEA2000Types::NMEACertificationLevel Default<NMEA2000Types::NMEACertificationLevel>()
     {
         return NMEA2000Types::NMEACertificationLevel::NotApplicable;
@@ -3813,7 +3813,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr NMEA2000Types::CANState Default<NMEA2000Types::CANState>()
     {
         return NMEA2000Types::CANState::NotAvailable;
@@ -3840,7 +3840,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr NMEA2000Types::DeviceStatus Default<NMEA2000Types::DeviceStatus>()
     {
         return NMEA2000Types::DeviceStatus::NotAvailable;
@@ -3867,7 +3867,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr NMEA2000Types::TransmittedPGNGroupFunctionCode Default<NMEA2000Types::TransmittedPGNGroupFunctionCode>()
     {
         return NMEA2000Types::TransmittedPGNGroupFunctionCode{ 0 };
@@ -3893,7 +3893,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr NMEA2000Types::EngineDiscreteWarningStatus1FlagID Default<NMEA2000Types::EngineDiscreteWarningStatus1FlagID>()
     {
         return NMEA2000Types::EngineDiscreteWarningStatus1FlagID{ 0 };
@@ -3933,7 +3933,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr NMEA2000Types::EngineDiscreteWarningStatus2FlagID Default<NMEA2000Types::EngineDiscreteWarningStatus2FlagID>()
     {
         return NMEA2000Types::EngineDiscreteWarningStatus2FlagID{ 0 };

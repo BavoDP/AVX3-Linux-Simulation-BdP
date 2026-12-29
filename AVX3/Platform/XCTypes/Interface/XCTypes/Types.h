@@ -6150,7 +6150,7 @@ namespace HamJet::Types::XCTypes
 namespace HamJet::Types
 {
     // Enums cannot have a default constructor (although they may be zero-initialised) so Default<T>() must be used to provide a proper default
-    template <>
+    template<>
     inline constexpr XCTypes::Discrete Default<XCTypes::Discrete>()
     {
         return XCTypes::Discrete::Error;
@@ -6176,7 +6176,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr XCTypes::MonitoredStatus Default<XCTypes::MonitoredStatus>()
     {
         return XCTypes::MonitoredStatus::OK;
@@ -6202,7 +6202,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr XCTypes::OperationalStatus Default<XCTypes::OperationalStatus>()
     {
         return XCTypes::OperationalStatus::Invalid;
@@ -6230,7 +6230,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr XCTypes::GensetStatus Default<XCTypes::GensetStatus>()
     {
         return XCTypes::GensetStatus::Invalid;
@@ -6263,7 +6263,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr XCTypes::ElectricPropulsionStatus Default<XCTypes::ElectricPropulsionStatus>()
     {
         return XCTypes::ElectricPropulsionStatus::Invalid;
@@ -6293,7 +6293,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr XCTypes::HouseLoadStatus Default<XCTypes::HouseLoadStatus>()
     {
         return XCTypes::HouseLoadStatus::Invalid;
@@ -6326,7 +6326,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr XCTypes::BatteryStringGroupStatus Default<XCTypes::BatteryStringGroupStatus>()
     {
         return XCTypes::BatteryStringGroupStatus::Invalid;
@@ -6360,7 +6360,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr XCTypes::Function Default<XCTypes::Function>()
     {
         return XCTypes::Function::Invalid;
@@ -6393,7 +6393,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr XCTypes::TransmissionGear Default<XCTypes::TransmissionGear>()
     {
         return XCTypes::TransmissionGear::Error;
@@ -6423,7 +6423,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr XCTypes::ShiftDetail Default<XCTypes::ShiftDetail>()
     {
         return XCTypes::ShiftDetail::Unknown;
@@ -6466,7 +6466,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr XCTypes::ShaftDirection Default<XCTypes::ShaftDirection>()
     {
         return XCTypes::ShaftDirection::Error;
@@ -6494,7 +6494,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr XCTypes::SupplySource Default<XCTypes::SupplySource>()
     {
         return XCTypes::SupplySource::Unknown;
@@ -6523,7 +6523,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr XCTypes::TransferDetail Default<XCTypes::TransferDetail>()
     {
         return XCTypes::TransferDetail::Unknown;
@@ -6562,7 +6562,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr XCTypes::AlarmSeverity Default<XCTypes::AlarmSeverity>()
     {
         return XCTypes::AlarmSeverity{ 0 };
@@ -6590,7 +6590,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr XCTypes::AdvancedControlMode Default<XCTypes::AdvancedControlMode>()
     {
         return XCTypes::AdvancedControlMode::Unknown;
@@ -6620,7 +6620,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr XCTypes::SensorStatus Default<XCTypes::SensorStatus>()
     {
         return XCTypes::SensorStatus::None;
@@ -6647,7 +6647,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr XCTypes::ControlStatus Default<XCTypes::ControlStatus>()
     {
         return XCTypes::ControlStatus::None;
@@ -6674,7 +6674,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr XCTypes::AdvancedControlDetail Default<XCTypes::AdvancedControlDetail>()
     {
         return XCTypes::AdvancedControlDetail::Unknown;
@@ -6705,7 +6705,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr XCTypes::ElectricMachineMode Default<XCTypes::ElectricMachineMode>()
     {
         return XCTypes::ElectricMachineMode::Unknown;
@@ -6733,7 +6733,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr XCTypes::ElectricalSystemFaultFlagID Default<XCTypes::ElectricalSystemFaultFlagID>()
     {
         return XCTypes::ElectricalSystemFaultFlagID::Count;
@@ -6789,7 +6789,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr XCTypes::ElectricPropulsionFaultFlagID Default<XCTypes::ElectricPropulsionFaultFlagID>()
     {
         return XCTypes::ElectricPropulsionFaultFlagID::Count;
@@ -6827,7 +6827,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr XCTypes::EnergyStorageSystemStatus Default<XCTypes::EnergyStorageSystemStatus>()
     {
         return XCTypes::EnergyStorageSystemStatus::Unknown;
@@ -6855,7 +6855,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr XCTypes::VesselPowerMode Default<XCTypes::VesselPowerMode>()
     {
         return XCTypes::VesselPowerMode::Invalid;
@@ -6886,7 +6886,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr XCTypes::PropulsionLinePowerMode Default<XCTypes::PropulsionLinePowerMode>()
     {
         return XCTypes::PropulsionLinePowerMode::Error;
@@ -6920,7 +6920,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr XCTypes::ShoreChargingPlugState Default<XCTypes::ShoreChargingPlugState>()
     {
         return XCTypes::ShoreChargingPlugState::Invalid;
@@ -6947,7 +6947,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr XCTypes::ShoreChargingFaultsFlagID Default<XCTypes::ShoreChargingFaultsFlagID>()
     {
         return XCTypes::ShoreChargingFaultsFlagID::Count;
@@ -6973,7 +6973,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr XCTypes::ShoreChargingChargeState Default<XCTypes::ShoreChargingChargeState>()
     {
         return XCTypes::ShoreChargingChargeState::Invalid;
@@ -7007,7 +7007,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr XCTypes::ElectricConverterFunction Default<XCTypes::ElectricConverterFunction>()
     {
         return XCTypes::ElectricConverterFunction::Error;
@@ -7034,7 +7034,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr XCTypes::BatteryChargeLevel Default<XCTypes::BatteryChargeLevel>()
     {
         return XCTypes::BatteryChargeLevel::Invalid;
@@ -7061,7 +7061,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr XCTypes::ShaftBrakeStatus Default<XCTypes::ShaftBrakeStatus>()
     {
         return XCTypes::ShaftBrakeStatus::NotFitted;
@@ -7090,7 +7090,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr XCTypes::ElectricalSystemStartStopStatus Default<XCTypes::ElectricalSystemStartStopStatus>()
     {
         return XCTypes::ElectricalSystemStartStopStatus::NotFitted;
@@ -7126,7 +7126,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr XCTypes::ElectricalSystemPowerMode Default<XCTypes::ElectricalSystemPowerMode>()
     {
         return XCTypes::ElectricalSystemPowerMode::Invalid;
@@ -7160,7 +7160,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr XCTypes::BreakerState Default<XCTypes::BreakerState>()
     {
         return XCTypes::BreakerState::NotFitted;

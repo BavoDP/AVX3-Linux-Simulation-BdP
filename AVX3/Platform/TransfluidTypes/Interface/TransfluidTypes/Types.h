@@ -289,7 +289,7 @@ namespace HamJet::Types::TransfluidTypes
 namespace HamJet::Types
 {
     // Enums cannot have a default constructor (although they may be zero-initialised) so Default<T>() must be used to provide a proper default
-    template <>
+    template<>
     inline constexpr TransfluidTypes::DiagnosticCode Default<TransfluidTypes::DiagnosticCode>()
     {
         return TransfluidTypes::DiagnosticCode::Invalid;
@@ -330,7 +330,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr TransfluidTypes::NodeID Default<TransfluidTypes::NodeID>()
     {
         return TransfluidTypes::NodeID{ 0 };
@@ -361,7 +361,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr TransfluidTypes::GearState Default<TransfluidTypes::GearState>()
     {
         return TransfluidTypes::GearState{ 0 };
@@ -387,7 +387,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr TransfluidTypes::HeartbeatStatus Default<TransfluidTypes::HeartbeatStatus>()
     {
         return TransfluidTypes::HeartbeatStatus::Bootup;
@@ -414,7 +414,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr TransfluidTypes::DriveMode Default<TransfluidTypes::DriveMode>()
     {
         return TransfluidTypes::DriveMode::NoControl;

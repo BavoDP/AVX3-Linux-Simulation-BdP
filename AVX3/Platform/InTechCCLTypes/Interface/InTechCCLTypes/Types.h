@@ -5289,7 +5289,7 @@ namespace HamJet::Types::InTechCCLTypes
 namespace HamJet::Types
 {
     // Enums cannot have a default constructor (although they may be zero-initialised) so Default<T>() must be used to provide a proper default
-    template <>
+    template<>
     inline constexpr InTechCCLTypes::Discrete Default<InTechCCLTypes::Discrete>()
     {
         return InTechCCLTypes::Discrete::SignalNotAvailable;
@@ -5315,7 +5315,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr InTechCCLTypes::ButtonState Default<InTechCCLTypes::ButtonState>()
     {
         return InTechCCLTypes::ButtonState::SignalNotAvailable;
@@ -5342,7 +5342,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr InTechCCLTypes::SleepRequest Default<InTechCCLTypes::SleepRequest>()
     {
         return InTechCCLTypes::SleepRequest::None;
@@ -5369,7 +5369,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr InTechCCLTypes::SilentRequest Default<InTechCCLTypes::SilentRequest>()
     {
         return InTechCCLTypes::SilentRequest::None;
@@ -5395,7 +5395,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr InTechCCLTypes::SwitchStateDemand Default<InTechCCLTypes::SwitchStateDemand>()
     {
         return InTechCCLTypes::SwitchStateDemand::SignalNotAvailable;
@@ -5421,7 +5421,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr InTechCCLTypes::RestartSignal Default<InTechCCLTypes::RestartSignal>()
     {
         return InTechCCLTypes::RestartSignal::False;
@@ -5447,7 +5447,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr InTechCCLTypes::SwitchStateFeedback Default<InTechCCLTypes::SwitchStateFeedback>()
     {
         return InTechCCLTypes::SwitchStateFeedback::SignalNotAvailable;
@@ -5474,7 +5474,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr InTechCCLTypes::AggregatedSwitchStateFeedback Default<InTechCCLTypes::AggregatedSwitchStateFeedback>()
     {
         return InTechCCLTypes::AggregatedSwitchStateFeedback::SignalNotAvailable0b11;
@@ -5501,7 +5501,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr InTechCCLTypes::FakeDisconnectDemand Default<InTechCCLTypes::FakeDisconnectDemand>()
     {
         return InTechCCLTypes::FakeDisconnectDemand::SignalNotAvailable;
@@ -5527,7 +5527,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr InTechCCLTypes::AirConditioningPrecondition Default<InTechCCLTypes::AirConditioningPrecondition>()
     {
         return InTechCCLTypes::AirConditioningPrecondition::SignalNotAvailable;
@@ -5554,7 +5554,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr InTechCCLTypes::LockState Default<InTechCCLTypes::LockState>()
     {
         return InTechCCLTypes::LockState::SignalNotAvailable;
@@ -5583,7 +5583,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr InTechCCLTypes::CCSPlugType Default<InTechCCLTypes::CCSPlugType>()
     {
         return InTechCCLTypes::CCSPlugType::SignalNotAvailable;
@@ -5615,7 +5615,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr InTechCCLTypes::EVSEIDSequenceNumber Default<InTechCCLTypes::EVSEIDSequenceNumber>()
     {
         return InTechCCLTypes::EVSEIDSequenceNumber::SignalNotAvailable;
@@ -5646,7 +5646,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr InTechCCLTypes::CCLState Default<InTechCCLTypes::CCLState>()
     {
         return InTechCCLTypes::CCLState::SignalNotAvailable;
@@ -5678,7 +5678,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr InTechCCLTypes::WakeupReason Default<InTechCCLTypes::WakeupReason>()
     {
         return InTechCCLTypes::WakeupReason::SignalNotAvailable;
@@ -5713,7 +5713,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr InTechCCLTypes::EVSEACDCParameterID Default<InTechCCLTypes::EVSEACDCParameterID>()
     {
         return InTechCCLTypes::EVSEACDCParameterID::SignalNotAvailable;
@@ -5745,7 +5745,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr InTechCCLTypes::HighVoltageSwitchState Default<InTechCCLTypes::HighVoltageSwitchState>()
     {
         return InTechCCLTypes::HighVoltageSwitchState::SignalNotAvailable;
@@ -5773,7 +5773,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr InTechCCLTypes::EVSEStatus Default<InTechCCLTypes::EVSEStatus>()
     {
         return InTechCCLTypes::EVSEStatus::SignalNotAvailable;
@@ -5805,7 +5805,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr InTechCCLTypes::ChargingProtocol Default<InTechCCLTypes::ChargingProtocol>()
     {
         return InTechCCLTypes::ChargingProtocol::SignalNotAvailable;
@@ -5835,7 +5835,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr InTechCCLTypes::ChargingMode Default<InTechCCLTypes::ChargingMode>()
     {
         return InTechCCLTypes::ChargingMode::SignalNotAvailable;
@@ -5865,7 +5865,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr InTechCCLTypes::PlugState Default<InTechCCLTypes::PlugState>()
     {
         return InTechCCLTypes::PlugState::SignalNotAvailable;
@@ -5893,7 +5893,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr InTechCCLTypes::EVSEState Default<InTechCCLTypes::EVSEState>()
     {
         return InTechCCLTypes::EVSEState::SignalNotAvailable;
@@ -5931,7 +5931,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr InTechCCLTypes::VDV261VehicleConditioningParameterID Default<InTechCCLTypes::VDV261VehicleConditioningParameterID>()
     {
         return InTechCCLTypes::VDV261VehicleConditioningParameterID::SignalNotAvailable;
@@ -5960,7 +5960,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr InTechCCLTypes::ControlPilotState Default<InTechCCLTypes::ControlPilotState>()
     {
         return InTechCCLTypes::ControlPilotState::SignalNotAvailable;
@@ -5991,7 +5991,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr InTechCCLTypes::VCUErrorNumber Default<InTechCCLTypes::VCUErrorNumber>()
     {
         return InTechCCLTypes::VCUErrorNumber::NoData;
@@ -6026,7 +6026,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr InTechCCLTypes::EVSEPrecondition Default<InTechCCLTypes::EVSEPrecondition>()
     {
         return InTechCCLTypes::EVSEPrecondition::SignalNotAvailable;
@@ -6052,7 +6052,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr InTechCCLTypes::CCLErrorNumber Default<InTechCCLTypes::CCLErrorNumber>()
     {
         return InTechCCLTypes::CCLErrorNumber::SignalNotAvailable;
@@ -6157,7 +6157,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr InTechCCLTypes::VDV261ChargeState Default<InTechCCLTypes::VDV261ChargeState>()
     {
         return InTechCCLTypes::VDV261ChargeState::SignalNotAvailable;

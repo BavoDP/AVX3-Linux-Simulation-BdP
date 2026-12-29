@@ -1881,7 +1881,7 @@ namespace HamJet::Types::ISO11783Types
 namespace HamJet::Types
 {
     // Enums cannot have a default constructor (although they may be zero-initialised) so Default<T>() must be used to provide a proper default
-    template <>
+    template<>
     inline constexpr ISO11783Types::IndustryGroup Default<ISO11783Types::IndustryGroup>()
     {
         return ISO11783Types::IndustryGroup{ 0 };
@@ -1913,7 +1913,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr ISO11783Types::DeviceClass Default<ISO11783Types::DeviceClass>()
     {
         return ISO11783Types::DeviceClass{ 0 };
@@ -1949,7 +1949,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr ISO11783Types::Function Default<ISO11783Types::Function>()
     {
         return ISO11783Types::Function{ 0 };
@@ -1977,7 +1977,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr ISO11783Types::ManufacturerCode Default<ISO11783Types::ManufacturerCode>()
     {
         return ISO11783Types::ManufacturerCode{ 0 };
@@ -2047,7 +2047,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr ISO11783Types::AcknowledgementType Default<ISO11783Types::AcknowledgementType>()
     {
         return ISO11783Types::AcknowledgementType{ 0 };
@@ -2075,7 +2075,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr ISO11783Types::GroupFunction Default<ISO11783Types::GroupFunction>()
     {
         return ISO11783Types::GroupFunction::ConnectionAbort;

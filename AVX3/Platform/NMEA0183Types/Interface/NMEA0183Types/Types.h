@@ -2935,7 +2935,7 @@ namespace HamJet::Types::NMEA0183Types
 namespace HamJet::Types
 {
     // Enums cannot have a default constructor (although they may be zero-initialised) so Default<T>() must be used to provide a proper default
-    template <>
+    template<>
     inline constexpr NMEA0183Types::TalkerID Default<NMEA0183Types::TalkerID>()
     {
         return NMEA0183Types::TalkerID::Unknown;
@@ -2968,7 +2968,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr NMEA0183Types::HemisphereProprietaryID Default<NMEA0183Types::HemisphereProprietaryID>()
     {
         return NMEA0183Types::HemisphereProprietaryID::Unknown;
@@ -2994,7 +2994,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr NMEA0183Types::HeadingMode Default<NMEA0183Types::HeadingMode>()
     {
         return NMEA0183Types::HeadingMode::Unknown;
@@ -3020,7 +3020,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr NMEA0183Types::SystemType Default<NMEA0183Types::SystemType>()
     {
         return NMEA0183Types::SystemType::Unknown;
@@ -3044,7 +3044,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr NMEA0183Types::ControlStationName Default<NMEA0183Types::ControlStationName>()
     {
         return NMEA0183Types::ControlStationName::None;
@@ -3073,7 +3073,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr NMEA0183Types::ShaftSpeedSource Default<NMEA0183Types::ShaftSpeedSource>()
     {
         return NMEA0183Types::ShaftSpeedSource::NotFitted;
@@ -3098,7 +3098,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr NMEA0183Types::TransducerSwitchState Default<NMEA0183Types::TransducerSwitchState>()
     {
         return NMEA0183Types::TransducerSwitchState::Unknown;
@@ -3123,7 +3123,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr NMEA0183Types::SwitchState Default<NMEA0183Types::SwitchState>()
     {
         return NMEA0183Types::SwitchState::Unknown;
@@ -3148,7 +3148,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr NMEA0183Types::ValidState Default<NMEA0183Types::ValidState>()
     {
         return NMEA0183Types::ValidState::Unknown;
@@ -3173,7 +3173,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr NMEA0183Types::RPMValidState Default<NMEA0183Types::RPMValidState>()
     {
         return NMEA0183Types::RPMValidState::Unknown;
@@ -3198,7 +3198,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr NMEA0183Types::PercentageValidState Default<NMEA0183Types::PercentageValidState>()
     {
         return NMEA0183Types::PercentageValidState::Unknown;
@@ -3223,7 +3223,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr NMEA0183Types::CardinalDirection Default<NMEA0183Types::CardinalDirection>()
     {
         return NMEA0183Types::CardinalDirection::Unknown;
@@ -3250,7 +3250,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr NMEA0183Types::SatelliteMode Default<NMEA0183Types::SatelliteMode>()
     {
         return NMEA0183Types::SatelliteMode::Unknown;
@@ -3283,7 +3283,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr NMEA0183Types::NavigationalStatus Default<NMEA0183Types::NavigationalStatus>()
     {
         return NMEA0183Types::NavigationalStatus::Unknown;
@@ -3310,7 +3310,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr NMEA0183Types::GPSQuality Default<NMEA0183Types::GPSQuality>()
     {
         return NMEA0183Types::GPSQuality::Unknown;
@@ -3339,7 +3339,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr NMEA0183Types::GearboxState Default<NMEA0183Types::GearboxState>()
     {
         return NMEA0183Types::GearboxState::Unknown;
@@ -3367,7 +3367,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr NMEA0183Types::GearboxRatio Default<NMEA0183Types::GearboxRatio>()
     {
         return NMEA0183Types::GearboxRatio::Unknown;
@@ -3392,7 +3392,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr NMEA0183Types::JETfighterState Default<NMEA0183Types::JETfighterState>()
     {
         return NMEA0183Types::JETfighterState::Unknown;

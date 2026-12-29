@@ -17317,7 +17317,7 @@ namespace HamJet::Types::HJTypes
 namespace HamJet::Types
 {
     // Enums cannot have a default constructor (although they may be zero-initialised) so Default<T>() must be used to provide a proper default
-    template <>
+    template<>
     inline constexpr HJTypes::BootMessageID Default<HJTypes::BootMessageID>()
     {
         return HJTypes::BootMessageID{ 0 };
@@ -17373,7 +17373,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::BootInstructionCode Default<HJTypes::BootInstructionCode>()
     {
         return HJTypes::BootInstructionCode::NoOp;
@@ -17398,7 +17398,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::EnvironmentDescriptor Default<HJTypes::EnvironmentDescriptor>()
     {
         return HJTypes::EnvironmentDescriptor::Invalid;
@@ -17436,7 +17436,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::AppType Default<HJTypes::AppType>()
     {
         return HJTypes::AppType::Invalid;
@@ -17478,7 +17478,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::UnitType Default<HJTypes::UnitType>()
     {
         return HJTypes::UnitType::Invalid;
@@ -17505,7 +17505,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::VersionStage Default<HJTypes::VersionStage>()
     {
         return HJTypes::VersionStage{ 0 };
@@ -17533,7 +17533,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::DiagnosticCode Default<HJTypes::DiagnosticCode>()
     {
         return HJTypes::DiagnosticCode::Invalid;
@@ -17560,7 +17560,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::FailureCode Default<HJTypes::FailureCode>()
     {
         return HJTypes::FailureCode::NotAvailable;
@@ -17592,7 +17592,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::DirectoryID Default<HJTypes::DirectoryID>()
     {
         return HJTypes::DirectoryID{ 0 };
@@ -17618,7 +17618,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::ResetType Default<HJTypes::ResetType>()
     {
         return HJTypes::ResetType::Invalid;
@@ -17657,7 +17657,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::ProductFamily Default<HJTypes::ProductFamily>()
     {
         return HJTypes::ProductFamily::Invalid;
@@ -17685,7 +17685,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::uPType Default<HJTypes::uPType>()
     {
         return HJTypes::uPType::Invalid;
@@ -17715,7 +17715,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::LabelType Default<HJTypes::LabelType>()
     {
         return HJTypes::LabelType::Invalid;
@@ -17744,7 +17744,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::UnitMaturity Default<HJTypes::UnitMaturity>()
     {
         return HJTypes::UnitMaturity::Invalid;
@@ -17771,7 +17771,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::ButtonState Default<HJTypes::ButtonState>()
     {
         return HJTypes::ButtonState::IsNotFitted;
@@ -17799,7 +17799,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::ButtonEvent Default<HJTypes::ButtonEvent>()
     {
         return HJTypes::ButtonEvent::Invalid;
@@ -17829,7 +17829,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::LanguageCode Default<HJTypes::LanguageCode>()
     {
         return HJTypes::LanguageCode{ 0 };
@@ -17854,7 +17854,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::VesselImage Default<HJTypes::VesselImage>()
     {
         return HJTypes::VesselImage::Unknown;
@@ -17880,7 +17880,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::LEDState Default<HJTypes::LEDState>()
     {
         return HJTypes::LEDState{ 0 };
@@ -17906,7 +17906,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::SwitchState Default<HJTypes::SwitchState>()
     {
         return HJTypes::SwitchState::Invalid;
@@ -17932,7 +17932,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::RelayFunction Default<HJTypes::RelayFunction>()
     {
         return HJTypes::RelayFunction::NotFitted;
@@ -17970,7 +17970,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::OutputFunction Default<HJTypes::OutputFunction>()
     {
         return HJTypes::OutputFunction::NotFitted;
@@ -18029,7 +18029,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::InputFunction Default<HJTypes::InputFunction>()
     {
         return HJTypes::InputFunction::NotFitted;
@@ -18070,7 +18070,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::AnalogOutputFunction Default<HJTypes::AnalogOutputFunction>()
     {
         return HJTypes::AnalogOutputFunction::NotFitted;
@@ -18094,7 +18094,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::AnalogInputFunction Default<HJTypes::AnalogInputFunction>()
     {
         return HJTypes::AnalogInputFunction::NotFitted;
@@ -18119,7 +18119,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::Discrete Default<HJTypes::Discrete>()
     {
         return HJTypes::Discrete::Error;
@@ -18145,7 +18145,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::ThrottleSurface Default<HJTypes::ThrottleSurface>()
     {
         return HJTypes::ThrottleSurface::Invalid;
@@ -18171,7 +18171,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::ThrottleType Default<HJTypes::ThrottleType>()
     {
         return HJTypes::ThrottleType::Invalid;
@@ -18200,7 +18200,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::AnalogIOType Default<HJTypes::AnalogIOType>()
     {
         return HJTypes::AnalogIOType::NotFitted;
@@ -18228,7 +18228,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::HydraulicPowerDetectionMethod Default<HJTypes::HydraulicPowerDetectionMethod>()
     {
         return HJTypes::HydraulicPowerDetectionMethod::Invalid;
@@ -18257,7 +18257,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::ThrustDetectionMethod Default<HJTypes::ThrustDetectionMethod>()
     {
         return HJTypes::ThrustDetectionMethod::Invalid;
@@ -18285,7 +18285,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::ExternalProtocolType Default<HJTypes::ExternalProtocolType>()
     {
         return HJTypes::ExternalProtocolType::Invalid;
@@ -18309,7 +18309,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::AutopilotInputType Default<HJTypes::AutopilotInputType>()
     {
         return HJTypes::AutopilotInputType::Invalid;
@@ -18335,7 +18335,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::DEPRECATEDAutopilotFeedbackType Default<HJTypes::DEPRECATEDAutopilotFeedbackType>()
     {
         return HJTypes::DEPRECATEDAutopilotFeedbackType::Invalid;
@@ -18361,7 +18361,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::AutopilotFeedbackType Default<HJTypes::AutopilotFeedbackType>()
     {
         return HJTypes::AutopilotFeedbackType::Invalid;
@@ -18389,7 +18389,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::AnalogOutputSource Default<HJTypes::AnalogOutputSource>()
     {
         return HJTypes::AnalogOutputSource::Invalid;
@@ -18415,7 +18415,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::AutopilotState Default<HJTypes::AutopilotState>()
     {
         return HJTypes::AutopilotState::Error;
@@ -18441,7 +18441,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::GearboxState Default<HJTypes::GearboxState>()
     {
         return HJTypes::GearboxState::Unknown;
@@ -18471,7 +18471,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::GearboxOutputType Default<HJTypes::GearboxOutputType>()
     {
         return HJTypes::GearboxOutputType::NotFitted;
@@ -18498,7 +18498,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::GearboxFeedbackType Default<HJTypes::GearboxFeedbackType>()
     {
         return HJTypes::GearboxFeedbackType::NotFitted;
@@ -18525,7 +18525,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::ShaftDirection Default<HJTypes::ShaftDirection>()
     {
         return HJTypes::ShaftDirection::Error;
@@ -18553,7 +18553,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::IncDec Default<HJTypes::IncDec>()
     {
         return HJTypes::IncDec::Invalid;
@@ -18579,7 +18579,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::PropulsionLineLocation Default<HJTypes::PropulsionLineLocation>()
     {
         return HJTypes::PropulsionLineLocation::Unknown;
@@ -18609,7 +18609,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::JetRole Default<HJTypes::JetRole>()
     {
         return HJTypes::JetRole{ 0 };
@@ -18636,7 +18636,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::ControlSetLocation Default<HJTypes::ControlSetLocation>()
     {
         return HJTypes::ControlSetLocation{ 0 };
@@ -18662,7 +18662,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::DEPRECATEDControlSetType Default<HJTypes::DEPRECATEDControlSetType>()
     {
         return HJTypes::DEPRECATEDControlSetType::None;
@@ -18688,7 +18688,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::ControlSetType Default<HJTypes::ControlSetType>()
     {
         return HJTypes::ControlSetType::None;
@@ -18716,7 +18716,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::ControlMode Default<HJTypes::ControlMode>()
     {
         return HJTypes::ControlMode::Invalid;
@@ -18749,7 +18749,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::ControlAction Default<HJTypes::ControlAction>()
     {
         return HJTypes::ControlAction::Invalid;
@@ -18775,7 +18775,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::ControlMethod Default<HJTypes::ControlMethod>()
     {
         return HJTypes::ControlMethod::DirectSurface;
@@ -18800,7 +18800,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::SetpointType Default<HJTypes::SetpointType>()
     {
         return HJTypes::SetpointType::None;
@@ -18828,7 +18828,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::InputTarget Default<HJTypes::InputTarget>()
     {
         return HJTypes::InputTarget::None;
@@ -18855,7 +18855,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::MixedLeverOrientation Default<HJTypes::MixedLeverOrientation>()
     {
         return HJTypes::MixedLeverOrientation::NotFitted;
@@ -18882,7 +18882,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::DEPRECATEDHelmType Default<HJTypes::DEPRECATEDHelmType>()
     {
         return HJTypes::DEPRECATEDHelmType{ 0 };
@@ -18908,7 +18908,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::HelmType Default<HJTypes::HelmType>()
     {
         return HJTypes::HelmType{ 0 };
@@ -18936,7 +18936,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::ControlStationName Default<HJTypes::ControlStationName>()
     {
         return HJTypes::ControlStationName::Unknown;
@@ -19024,7 +19024,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::EngineeringStationRole Default<HJTypes::EngineeringStationRole>()
     {
         return HJTypes::EngineeringStationRole::Unknown;
@@ -19055,7 +19055,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::JetAxis Default<HJTypes::JetAxis>()
     {
         return HJTypes::JetAxis{ 0 };
@@ -19081,7 +19081,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::ControlSurface Default<HJTypes::ControlSurface>()
     {
         return HJTypes::ControlSurface{ 0 };
@@ -19109,7 +19109,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::ControlAllocationMethod Default<HJTypes::ControlAllocationMethod>()
     {
         return HJTypes::ControlAllocationMethod::Invalid;
@@ -19135,7 +19135,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::SwayAllocationMethod Default<HJTypes::SwayAllocationMethod>()
     {
         return HJTypes::SwayAllocationMethod::Invalid;
@@ -19161,7 +19161,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::GPSType Default<HJTypes::GPSType>()
     {
         return HJTypes::GPSType::Invalid;
@@ -19189,7 +19189,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::PositionFixStatus Default<HJTypes::PositionFixStatus>()
     {
         return HJTypes::PositionFixStatus::Error;
@@ -19219,7 +19219,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::HeadingMode Default<HJTypes::HeadingMode>()
     {
         return HJTypes::HeadingMode::Error;
@@ -19245,7 +19245,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::VesselAxis Default<HJTypes::VesselAxis>()
     {
         return HJTypes::VesselAxis::Invalid;
@@ -19274,7 +19274,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::ThreeAxisInput Default<HJTypes::ThreeAxisInput>()
     {
         return HJTypes::ThreeAxisInput{ 0 };
@@ -19301,7 +19301,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::SignalType Default<HJTypes::SignalType>()
     {
         return HJTypes::SignalType::Invalid;
@@ -19335,7 +19335,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::IlluminationStep Default<HJTypes::IlluminationStep>()
     {
         return HJTypes::IlluminationStep::Invalid;
@@ -19366,7 +19366,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::DuplexMode Default<HJTypes::DuplexMode>()
     {
         return HJTypes::DuplexMode::Invalid;
@@ -19392,7 +19392,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::EthernetSpeed Default<HJTypes::EthernetSpeed>()
     {
         return HJTypes::EthernetSpeed::Invalid;
@@ -19418,7 +19418,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::GearboxFeedbackSource Default<HJTypes::GearboxFeedbackSource>()
     {
         return HJTypes::GearboxFeedbackSource::Invalid;
@@ -19445,7 +19445,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::GenericStatus Default<HJTypes::GenericStatus>()
     {
         return HJTypes::GenericStatus::Invalid;
@@ -19475,7 +19475,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::OperationalStatus Default<HJTypes::OperationalStatus>()
     {
         return HJTypes::OperationalStatus::Invalid;
@@ -19503,7 +19503,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::ElectricMachineMode Default<HJTypes::ElectricMachineMode>()
     {
         return HJTypes::ElectricMachineMode::Unknown;
@@ -19532,7 +19532,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::VesselPropulsionType Default<HJTypes::VesselPropulsionType>()
     {
         return HJTypes::VesselPropulsionType::Invalid;
@@ -19560,7 +19560,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::ElectricalSystemInterfaceType Default<HJTypes::ElectricalSystemInterfaceType>()
     {
         return HJTypes::ElectricalSystemInterfaceType::Error;
@@ -19588,7 +19588,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::EnergyStorageSystemInterfaceType Default<HJTypes::EnergyStorageSystemInterfaceType>()
     {
         return HJTypes::EnergyStorageSystemInterfaceType::Error;
@@ -19614,7 +19614,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::ElectricalSystemModelType Default<HJTypes::ElectricalSystemModelType>()
     {
         return HJTypes::ElectricalSystemModelType::NotFitted;
@@ -19640,7 +19640,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::ChargeControllerInterfaceType Default<HJTypes::ChargeControllerInterfaceType>()
     {
         return HJTypes::ChargeControllerInterfaceType::Error;
@@ -19665,7 +19665,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::ElectricalSystemFunction Default<HJTypes::ElectricalSystemFunction>()
     {
         return HJTypes::ElectricalSystemFunction::Invalid;
@@ -19694,7 +19694,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::ElectricalSystemComponent Default<HJTypes::ElectricalSystemComponent>()
     {
         return HJTypes::ElectricalSystemComponent::Invalid;
@@ -19738,7 +19738,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::BatteryConnectionMode Default<HJTypes::BatteryConnectionMode>()
     {
         return HJTypes::BatteryConnectionMode::Unknown;
@@ -19765,7 +19765,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::ParameterInstance Default<HJTypes::ParameterInstance>()
     {
         return HJTypes::ParameterInstance::None;
@@ -19805,7 +19805,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::ElectricalSystemScope Default<HJTypes::ElectricalSystemScope>()
     {
         return HJTypes::ElectricalSystemScope::Unknown;
@@ -19839,7 +19839,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::EnergyStorageSystemStatus Default<HJTypes::EnergyStorageSystemStatus>()
     {
         return HJTypes::EnergyStorageSystemStatus::Unknown;
@@ -19867,7 +19867,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::ElectricMachineCoupling Default<HJTypes::ElectricMachineCoupling>()
     {
         return HJTypes::ElectricMachineCoupling::NotFitted;
@@ -19894,7 +19894,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::ShoreChargingInletStatusFlagID Default<HJTypes::ShoreChargingInletStatusFlagID>()
     {
         return HJTypes::ShoreChargingInletStatusFlagID::CommsFault;
@@ -19926,7 +19926,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::ShoreChargingChargeState Default<HJTypes::ShoreChargingChargeState>()
     {
         return HJTypes::ShoreChargingChargeState::NotFitted;
@@ -19962,7 +19962,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::MonitoredStatus Default<HJTypes::MonitoredStatus>()
     {
         return HJTypes::MonitoredStatus::OK;
@@ -19988,7 +19988,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::BatteryChargeLevel Default<HJTypes::BatteryChargeLevel>()
     {
         return HJTypes::BatteryChargeLevel::Unknown;
@@ -20016,7 +20016,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::BowThrusterState Default<HJTypes::BowThrusterState>()
     {
         return HJTypes::BowThrusterState::Unknown;
@@ -20046,7 +20046,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::JETfighterState Default<HJTypes::JETfighterState>()
     {
         return HJTypes::JETfighterState::Unknown;
@@ -20076,7 +20076,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::JETfighterRequestDeniedReason Default<HJTypes::JETfighterRequestDeniedReason>()
     {
         return HJTypes::JETfighterRequestDeniedReason::None;
@@ -20105,7 +20105,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::DirectPropulsionControlPriority Default<HJTypes::DirectPropulsionControlPriority>()
     {
         return HJTypes::DirectPropulsionControlPriority::None;
@@ -20132,7 +20132,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::TriggeringType Default<HJTypes::TriggeringType>()
     {
         return HJTypes::TriggeringType::Invalid;
@@ -20157,7 +20157,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::ShaftBrakeConfiguration Default<HJTypes::ShaftBrakeConfiguration>()
     {
         return HJTypes::ShaftBrakeConfiguration::NotFitted;
@@ -20184,7 +20184,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::ShaftBrakeStatus Default<HJTypes::ShaftBrakeStatus>()
     {
         return HJTypes::ShaftBrakeStatus::NotFitted;
@@ -20213,7 +20213,7 @@ namespace HamJet::Types
     }
 
 
-    template <>
+    template<>
     inline constexpr HJTypes::PreChargingState Default<HJTypes::PreChargingState>()
     {
         return HJTypes::PreChargingState{ 0 };
