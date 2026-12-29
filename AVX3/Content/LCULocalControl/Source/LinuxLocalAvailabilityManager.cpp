@@ -8,7 +8,7 @@
 ///
 
 // Includes
-#include "LinuxLocalAvailabilityManager.h"
+#include "LocalAvailabilityManager.h"
 #include "OperatingConditionManager.h"
 #include "MembershipManager.h"
 //#include "LocalDisplayManager.h"

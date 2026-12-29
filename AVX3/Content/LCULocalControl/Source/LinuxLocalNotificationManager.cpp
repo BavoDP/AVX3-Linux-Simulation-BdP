@@ -5,12 +5,12 @@
 ///
 
 // Includes
-#include "LinuxLocalNotificationManager.h"
+#include "LocalNotificationManager.h"
 #include "LocalNotificationController.h"
 #include "Sounder.h"
 #include "LCULocalControlButtonMonitor.h"
 //#include "LocalDisplayManager.h"
-#include "LinuxLocalAvailabilityManager.h"
+#include "LocalAvailabilityManager.h"
 #include "LocalNotificationIDTextMap.h"
 #include "SummaryNotificationData.h"
 
