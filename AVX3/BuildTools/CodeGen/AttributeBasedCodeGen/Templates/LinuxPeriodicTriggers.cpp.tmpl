@@ -56,7 +56,19 @@
                 'SoftKeyAreaManager.h'
                 )
 
-    excluded_classes = ('LocalDisplayManager', 'LocalNotificationController')   # classes whose code isn't built on Linux
+    # classes whose code isn't built on Linux
+    excluded_classes = ('LocalDisplayManager', 
+                        'LocalNotificationController', 
+                        'ThreeAxisNotInControlInputScreen', 
+                        'AlignmentNotification',
+                        'NotInControlInputScreen',
+                        'RemoteBackupControlFeedbackScreen',
+                        'VirtualAnchorScreen',
+                        'ThreeAxisInControlFeedbackScreen',
+                        'SetPointTrackingScreen',
+                        'IndicatorAreaManager',
+                        'MainAreaManager',
+                        '')   
 
     def class_ok(text):
         return not any(('::' + c + '::') in text for c in excluded_classes)
