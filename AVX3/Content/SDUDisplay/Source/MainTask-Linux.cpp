@@ -9,7 +9,7 @@
 #include "CommandTask.h"
 
 // Node Specific Classes
-#include "LinuxSDUDisplay.h"
+#include "SDUDisplay.h"
 #include "Generated/HWMap.h"
 #include "Generated/NetworkMap.h"
 #include "HamRTime/Utilities/StringHelper.h"
