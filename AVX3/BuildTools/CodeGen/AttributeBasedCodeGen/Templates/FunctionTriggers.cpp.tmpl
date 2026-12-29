@@ -24,9 +24,18 @@
     doc = params['doc']
     helpers = params['helpers']
 
-    functriggers = [trigger for trigger in doc.attributes.triggers if trigger.arg == 'Function']
+    functriggers = [t for t in doc.attributes.triggers if t.arg == 'Function']
     functriggers.sort(key = lambda x: x.function.owner.name)
 
+    seen = set()
+    unique = []
+    for t in functriggers:
+        key = (t.function.owner.name, t.function.name)
+        if key not in seen:
+            seen.add(key)
+            unique.append(t)
+    functriggers = unique
+    
     # Determine all the #include files with their paths relative to where the
     # output file is going...
 
