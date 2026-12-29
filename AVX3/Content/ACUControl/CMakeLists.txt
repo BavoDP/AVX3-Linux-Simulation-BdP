@@ -38,7 +38,7 @@ add_executable(ACUControl
      ${AVX3_ROOT}/Content/ACUControl/Source/ManoeuvringInput.cpp
      ${AVX3_ROOT}/Content/ACUControl/Source/VesselDynamicsController.cpp
      ${AVX3_ROOT}/Content/ACUControl/Source/VesselDynamicsManager.cpp
-     ${AVX3_ROOT}/Content/ACUControl/Source/VesselKineticsMonitor.cpp
+     ${AVX3_ROOT}/Content/ACUControl/Source/VesselKinematicsMonitor.cpp
      ${AVX3_ROOT}/Content/ACUControl/Source/VesselSetPoint.cpp
      ${AVX3_ROOT}/Content/ACUControl/Source/VesselVelocity.cpp
      ${AVX3_ROOT}/Content/Common/Source/AppHeader.cpp
