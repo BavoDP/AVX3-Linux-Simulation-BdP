@@ -35,6 +35,7 @@ include_directories(
     ${AVX3_ROOT}/Platform/AVX3Types/Interface
     ${AVX3_ROOT}/Platform/BaseProtocol/Interface
     ${AVX3_ROOT}/Platform/HamRTime/Interface
+    ${AVX3_ROOT}/Platform/HemisphereGNSSProtocol/Interface
     ${AVX3_ROOT}/Platform/HJConsoleApp/Interface
     ${AVX3_ROOT}/Platform/HJDataLinkComms/Interface
     ${AVX3_ROOT}/Platform/HJDataUtilities/Interface

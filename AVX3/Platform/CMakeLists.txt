@@ -362,11 +362,15 @@ target_link_libraries(HJFileSystem PRIVATE
     HJTypes
     NMEA2000Protocol
 )
-#IPCTypes
-    #TODO if needed
-#IPCPprotocol
-    #TODO if needed
-#HJHAL
+#HemisphereGNSSProtocol
+add_library(HemisphereGNSSProtocol STATIC
+    ${AVX3_ROOT}/Platform/HemisphereGNSSProtocol/Source/Message.cpp
+    ${AVX3_ROOT}/Platform/HemisphereGNSSProtocol/Source/Protocol.cpp
+)
+target_link_libraries(HemisphereGNSSProtocol PRIVATE
+    HJTypes
+    BaseProtocol
+)#HJHAL
 add_library(HJHAL STATIC
      ${AVX3_ROOT}/Platform/HJHAL/Source/AD575xAACDriver.cpp
      ${AVX3_ROOT}/Platform/HJHAL/Source/AD7327ADCDriver.cpp
@@ -435,7 +439,7 @@ target_precompile_headers(HJHAL PRIVATE
 target_link_libraries(HJHAL PRIVATE
     Threads::Threads
     HJTypes
-    #IPCProtocol
+    HemisphereGNSSProtocol
     ISO11783Protocol
     ISO11783Types
     NMEA2000Protocol
