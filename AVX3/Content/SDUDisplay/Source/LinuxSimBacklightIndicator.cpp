@@ -14,6 +14,10 @@ using namespace HamJet::RTE::Diagnostics;
 
 // Local Functions
 BacklightIndicator::BacklightIndicator() :
+    // It is not possible to turn off the Backlight (although this is actually managed elsewhere - see SetState() and SetLevel() overrides)
+    AdjustableIndicator( true ),
+    // Set the current level to an out of range value so that the first SetLevel always counts as a change.
+    _currentLevel( BacklightLevel::BacklightLevelCount )
 { }
 
 
